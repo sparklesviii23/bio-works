@@ -32,9 +32,9 @@ node build.mjs
 
 ## Publish on GitHub Pages
 
-The app is live at **<https://sparklesviii23.github.io/bio-works/>**.
+The app is live at **<https://sparklesviii23.github.io/bio-works/rna-designability/>**.
 
-The workflow `.github/workflows/pages.yml`, at the root of the `bio-works` repository, deploys it on every push to `main` that touches `companion-app/`. It runs `node test_solver.mjs` first, and a failing test or a stale bundle stops the deploy. You can also start it by hand from the repository's **Actions** tab (**Deploy companion app to GitHub Pages → Run workflow**). Pages is set to **Settings → Pages → Source: GitHub Actions**.
+The workflow `.github/workflows/pages.yml`, at the root of the `bio-works` repository, deploys it on every push to `main` that touches `companion-app/`. The site is laid out with one folder per project: the landing page `site/index.html` sits at <https://sparklesviii23.github.io/bio-works/>, and this app sits under `rna-designability/`. It runs `node test_solver.mjs` first, and a failing test or a stale bundle stops the deploy. You can also start it by hand from the repository's **Actions** tab (**Deploy bio-works to GitHub Pages → Run workflow**). Pages is set to **Settings → Pages → Source: GitHub Actions**.
 
 Theorem paths in the app link to `https://github.com/sparklesviii23/bio-works/blob/main/rna-designability/` (the constant `REPO_BASE` in `app.js`). All other paths in the app are relative, so the folder also works from any other static host.
 

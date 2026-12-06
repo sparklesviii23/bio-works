@@ -1,12 +1,15 @@
-# Publishes the RNA designability companion app on GitHub Pages.
-# Site: https://sparklesviii23.github.io/bio-works/
-# Runs the solver tests first; a failing test (or a stale companion.bundle.js) blocks the deploy.
-name: Deploy companion app to GitHub Pages
+# Publishes the bio-works site on GitHub Pages:
+#   https://sparklesviii23.github.io/bio-works/                    landing page (site/index.html)
+#   https://sparklesviii23.github.io/bio-works/rna-designability/  the RNA designability companion app
+# Each project gets its own folder in the site; add a copy step below for a new project.
+# The solver tests run first; a failing test (or a stale companion.bundle.js) blocks the deploy.
+name: Deploy bio-works to GitHub Pages
 
 on:
   push:
     branches: [main]
     paths:
+      - 'site/**'
       - 'rna-designability/companion-app/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
@@ -44,8 +47,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Assemble the site, one folder per project
+        run: |
+          mkdir -p _site
+          cp -R site/. _site/
+          mkdir -p _site/rna-designability
+          cp -R rna-designability/companion-app/. _site/rna-designability/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: rna-designability/companion-app
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
