@@ -123,5 +123,12 @@ for (const seed of [1, 2, 3]) {
   check(`mulberry32 stream seed ${seed}`, js === py);
 }
 
+// 8 · the classic bundle that index.html loads is up to date with the modules
+{
+  const { bundle, witnessModule } = await import('./build.mjs');
+  check('companion.bundle.js is current (run: node build.mjs)', readFileSync(here('./companion.bundle.js'), 'utf8') === bundle());
+  check('data/witnesses.js matches witnesses.json', readFileSync(here('./data/witnesses.js'), 'utf8') === witnessModule());
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

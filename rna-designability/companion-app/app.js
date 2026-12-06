@@ -6,11 +6,12 @@
 // Pomirleanu Vlad-Andrei · student research companion · no build step, no dependencies.
 import {
   MODELS, THEOREMS, analyze, classify, designFor, encodeWord, exhaustive, modelOf,
-  pairsToDb, parseStructure, g1Caterpillar, nativeHost, repeatFamily,
+  pairsToDb, parseStructure, g1Caterpillar, nativeHost, repeatFamily, runJob,
 } from './rna-core.js';
 import { Engraving, atmosphere, drawThumb } from './canvas-engraving.js';
 import { PLATES, STARTERS } from './presets.js';
 import { LEVELS } from './levels.js';
+import { WITNESSES } from './data/witnesses.js';
 
 // Optional: your GitHub blob root (e.g. 'https://github.com/USER/REPO/blob/main/'),
 // so theorem paths become links. Paths are relative to the rna-designability folder.
@@ -35,12 +36,23 @@ const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ------------------------------------------------------------------ solver
 
-/** One worker for the big structures; a new job cancels the previous one. */
+/**
+ * One worker for the big structures; a new job cancels the previous one.
+ * Pages opened straight from disk (file://) cannot start workers, so there the
+ * same jobs run on the page itself, a moment after the UI has drawn.
+ */
 class Solver {
   constructor() { this.seq = 0; this.spawn(); }
   spawn() {
-    this.worker = new Worker(new URL('./solver-worker.js', import.meta.url), { type: 'module' });
     this.pending = null;
+    this.worker = null;
+    if (location.protocol === 'file:') return;
+    try {
+      this.worker = new Worker('solver-worker.js', { type: 'module' });
+    } catch {
+      this.worker = null;
+      return;
+    }
     this.worker.onmessage = (ev) => {
       const m = ev.data;
       if (!this.pending || m.id !== this.pending.id) return;
@@ -50,22 +62,43 @@ class Solver {
       m.ok ? p.resolve(m.result) : p.reject(new Error(m.error));
     };
     this.worker.onerror = (e) => {
-      if (this.pending) { this.pending.reject(new Error(e.message || 'worker failed')); this.pending = null; }
+      // a worker that cannot load falls back to the page for good
+      const p = this.pending;
+      this.worker = null;
+      this.pending = null;
+      if (p) this.inline(p);
+      else if (e && e.preventDefault) e.preventDefault();
     };
   }
   run(msg, onProgress) {
     this.cancel();
     const id = ++this.seq;
     return new Promise((resolve, reject) => {
-      this.pending = { id, resolve, reject, onProgress };
-      this.worker.postMessage({ ...msg, id });
+      this.pending = { id, msg, resolve, reject, onProgress };
+      if (this.worker) this.worker.postMessage({ ...msg, id });
+      else this.inline(this.pending);
     });
+  }
+  inline(p) {
+    this.pending = p;
+    setTimeout(() => {
+      if (this.pending !== p) return; // cancelled meanwhile
+      try {
+        const result = runJob(p.msg);
+        if (this.pending !== p) return;
+        this.pending = null;
+        p.resolve(result);
+      } catch (err) {
+        this.pending = null;
+        p.reject(err);
+      }
+    }, 30);
   }
   cancel() {
     if (!this.pending) return;
     const p = this.pending;
-    this.worker.terminate();
-    this.spawn();
+    this.pending = null;
+    if (this.worker) { this.worker.terminate(); this.spawn(); }
     p.reject(Object.assign(new Error('cancelled'), { cancelled: true }));
   }
 }
@@ -766,7 +799,7 @@ async function boot() {
   $('stop').addEventListener('click', () => { solver.cancel(); ws.sandbox.busy = null; render(); });
   $('starters').append(...STARTERS.map((s) => el('button', { text: s.label, onclick: () => loadInto(ws.sandbox, { db: s.db, model: ws.sandbox.model, auto: 'design' }) })));
 
-  witnesses = await fetch(new URL('./data/witnesses.json', import.meta.url)).then((r) => r.json());
+  witnesses = WITNESSES;
   renderPlates();
   loadLevel(Math.min(LEVELS.length - 1, Math.max(0, game.progress.level | 0)));
   const start = location.hash.slice(1);

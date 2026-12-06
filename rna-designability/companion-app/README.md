@@ -5,22 +5,36 @@ An interactive companion to the paper on **combinatorial RNA designability**, fo
 
 *Student research by Pomirleanu Vlad-Andrei.*
 
-The site is fully static: HTML, CSS, ES modules and a Web Worker. It has no backend and no build step. The only network request is for web fonts, and the page falls back to local serif and monospace fonts without it.
+The site is fully static: HTML, CSS and JavaScript, with no backend. The only network request is for web fonts, and the page falls back to local serif and monospace fonts without it.
 
 ## Launch it locally
+
+Double-click `index.html`, or open it from the browser's File menu. That works because the page loads a single classic script, `companion.bundle.js`. Opened this way, the solver runs on the page itself, because browsers refuse to start workers for `file://` pages. That makes no difference for the levels and small shapes, but the 1,000-site witnesses can pause the page for a moment.
+
+To serve it instead, with the solver in a Web Worker:
 
 ```bash
 cd companion-app
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000>. A server is needed because browsers do not load ES-module workers from `file://` pages.
+Then open <http://localhost:8000>.
+
+### After editing the code
+
+The ES modules (`rna-core.js`, `presets.js`, `levels.js`, `canvas-engraving.js`, `app.js`) are the source. `build.mjs` joins them into `companion.bundle.js` and regenerates `data/witnesses.js` from `data/witnesses.json`. It needs only Node:
+
+```bash
+node build.mjs
+```
+
+`node test_solver.mjs` fails if the bundle is out of date.
 
 ## Publish on GitHub Pages
 
-1. On GitHub, open **Settings → Pages** of the `bio-works` repository.
-2. Under **Build and deployment**, choose **Deploy from a branch**, pick `main` and the folder `/ (root)`, and save.
-3. The app is then served at `https://sparklesviii23.github.io/bio-works/rna-designability/companion-app/`.
+The app is live at **<https://sparklesviii23.github.io/bio-works/>**.
+
+The workflow `.github/workflows/pages.yml`, at the root of the `bio-works` repository, deploys it on every push to `main` that touches `companion-app/`. It runs `node test_solver.mjs` first, and a failing test or a stale bundle stops the deploy. You can also start it by hand from the repository's **Actions** tab (**Deploy companion app to GitHub Pages → Run workflow**). Pages is set to **Settings → Pages → Source: GitHub Actions**.
 
 Theorem paths in the app link to `https://github.com/sparklesviii23/bio-works/blob/main/rna-designability/` (the constant `REPO_BASE` in `app.js`). All other paths in the app are relative, so the folder also works from any other static host.
 
@@ -115,7 +129,10 @@ The test suite (91 checks) covers the following:
 | `presets.js` | the six gallery plates |
 | `data/witnesses.json` | witness structures and words copied verbatim from the workspace |
 | `cli/rna_cert.py` | command-line twin of the core |
-| `test_solver.mjs` | tests |
+| `test_solver.mjs` | tests, including a check that the bundle is current |
+| `build.mjs` | joins the modules into `companion.bundle.js` (no dependencies) |
+| `companion.bundle.js` | generated; the script `index.html` loads |
+| `data/witnesses.js` | generated from `data/witnesses.json` |
 
 ## Provenance
 

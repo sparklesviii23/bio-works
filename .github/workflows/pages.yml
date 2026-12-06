@@ -1,0 +1,51 @@
+# Publishes the RNA designability companion app on GitHub Pages.
+# Site: https://sparklesviii23.github.io/bio-works/
+# Runs the solver tests first; a failing test (or a stale companion.bundle.js) blocks the deploy.
+name: Deploy companion app to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'rna-designability/companion-app/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Solver, CLI agreement and bundle freshness
+        working-directory: rna-designability/companion-app
+        run: node test_solver.mjs
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: rna-designability/companion-app
+      - id: deployment
+        uses: actions/deploy-pages@v4

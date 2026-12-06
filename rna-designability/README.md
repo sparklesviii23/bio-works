@@ -11,7 +11,7 @@ The subject is combinatorial RNA design: a word over A, C, G, U *designs* a seco
 | Paper (LaTeX source) | [`paper/main.tex`](paper/main.tex), [`paper/references.bib`](paper/references.bib) |
 | Lean 4 proofs | [`formal/`](formal/) — run `sh formal/verify_all.sh` |
 | Certificate files and replay | [`witnesses/`](witnesses/) — run `sh witnesses/replay.sh` |
-| Interactive companion | [`companion-app/`](companion-app/) — open `index.html` through any static file server |
+| Interactive companion | **<https://sparklesviii23.github.io/bio-works/>** · source in [`companion-app/`](companion-app/) |
 | Command-line certifier | [`companion-app/cli/rna_cert.py`](companion-app/cli/rna_cert.py) |
 
 ## The question
@@ -63,8 +63,7 @@ node test_solver.mjs             # solver tests
 python3 cli/rna_cert.py "(..)(..)(..)" --model iso
 ```
 
-To publish it with GitHub Pages: open **Settings → Pages** in the repository, choose **Deploy from a branch**, select `main` and the folder `/ (root)`, and save.
-The app is then served at `https://sparklesviii23.github.io/bio-works/rna-designability/companion-app/`.
+It is published at <https://sparklesviii23.github.io/bio-works/> by the GitHub Actions workflow `.github/workflows/pages.yml`, which runs the tests and redeploys on every push to `main` that changes `companion-app/`. You can also open `companion-app/index.html` straight from disk.
 
 ## Citation
 

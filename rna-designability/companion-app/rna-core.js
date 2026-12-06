@@ -766,3 +766,31 @@ export function designFor(db, modelKey, opts = {}) {
     analysis: ls.analysis, iterations: ls.iterations, notes,
   };
 }
+
+// ------------------------------------------------------------- job runner
+
+/**
+ * One solver job, as the worker runs it: analyze | design | exhaust.
+ * Shared by solver-worker.js and by the page itself when no worker can start
+ * (pages opened from file:// may not start workers).
+ */
+export function runJob(msg, onProgress) {
+  const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
+  let result;
+  if (msg.op === 'analyze') {
+    const S = parseStructure(msg.db);
+    result = { analysis: analyze(S, encodeWord(msg.word), modelOf(msg.model)), cls: classify(S) };
+  } else if (msg.op === 'design') {
+    result = designFor(msg.db, msg.model, {
+      seed: msg.seed ?? 1,
+      onProgress: onProgress ? (iter, a) => onProgress({ iter, best: a.best, count: a.count, verdict: a.verdict }) : undefined,
+    });
+  } else if (msg.op === 'exhaust') {
+    const S = parseStructure(msg.db);
+    const model = modelOf(msg.model);
+    result = { exhaustive: exhaustive(S, model, { budget: msg.budget ?? 2e7 }), cls: classify(S) };
+    if (result.exhaustive.word) result.analysis = analyze(S, encodeWord(result.exhaustive.word), model);
+  } else throw new Error(`unknown op ${msg.op}`);
+  result.ms = (typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0;
+  return result;
+}
