@@ -37,3 +37,17 @@ python3 companion-app/cli/rna_cert.py "(..)((.))(..)(.)" --model iso
 
 `balanced/gap49-words.json` gives designing words of the 49-site target `((...))((...((...))))((...((...))))((...((...))))` for each GC count from 22 to 27.
 `RNA.Balanced.Gap49.relaxation_gap` proves that no design exists at GC count 21 or 28.
+
+`balanced/sibling-words.txt` gives a balanced design with run at most three for arrays of three hairpins (364 arrays, stems of 2 to 5 pairs) and four hairpins (495 arrays, stems of 2 to 4 pairs), with loops of 1 to 3 sites.
+Each line has the target and the word.
+`tools/balanced_census.cpp` produces these words and the census of targets without a balanced design:
+
+```bash
+c++ -O2 -std=c++17 witnesses/tools/balanced_census.cpp -o balanced_census
+./balanced_census siblings 3 5
+./balanced_census siblings 4 4
+./balanced_census census 20 3
+./balanced_census census 13 0
+```
+
+`RNA.Balanced.Obstruction.thirteen_obstruction` proves that `...((...))...` has a design but no balanced design.

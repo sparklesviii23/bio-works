@@ -30,9 +30,10 @@ The paper asks whether designability stays local in four neighbouring models, an
    Every target in the class G1 with at most nine branching faces is designable with C at every unpaired site (`SixPair.Planted.nine_allC`).
    A 1,684-site target in G1 with ten branching faces is not designable in either model.
    The uniform Y-shaped family is designable exactly when its arms have length at most 15.
-   Inserting one stacked pair into a designable 1,418-site target gives an undesignable target.
+   In the class with at most nine branching faces, stack insertion preserves designability.
+   Inserting one stacked pair into a designable 1,418-site target outside this class gives an undesignable target.
    A 26-site target needs different letters at its unpaired sites.
-4. **40–60% GC and runs of at most three.** Exact criterion for stacks; explicit designs for hairpins and sibling hairpins; a 49-site target on which the local face relaxation fails; an exact optimizer that is fixed-parameter tractable in the number of pairs.
+4. **40–60% GC and runs of at most three.** Exact criterion for stacks; explicit designs for hairpins and sibling hairpins; a 13-site motif-free target that has designs but no balanced design; a 49-site target on which the local face relaxation fails; an exact optimizer that is fixed-parameter tractable in the number of pairs.
 
 ## Verification
 

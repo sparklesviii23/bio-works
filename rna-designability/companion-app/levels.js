@@ -59,7 +59,7 @@ export const LEVELS = [
     db: '((((..))))((((..))))',
     model: 'bal',
     start: 'GGGGCCCCCCGGGGCCCCCC',
-    tip: 'Now balance two side-by-side hairpins at once (our Lean theorem Sibling.lean).',
+    tip: 'Now balance two side-by-side hairpins at once (Lean theorem in Sibling.lean).',
     math: 'Two sibling hairpins with stems 4 and 4 and loops 2 and 2. sib_run_three_design proves that sibWord p m q k is the unique optimum, 40–60% GC and run ≤ 3 whenever 1 ≤ m, k ≤ 3, 2m ≤ p and 2k ≤ q. Unlike a single hairpin, the second stem must read its letters in the opposite orientation, or the stems would swap partners.',
     theorem: 'sibling',
     balanced: true,

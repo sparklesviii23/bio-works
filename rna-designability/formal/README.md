@@ -25,8 +25,8 @@ Set `SKIP_LEANCHECKER=1` to skip step 2.
 |---|---|---|
 | `IsolatedPairs` | 3 | `ExchangeColor.designable_iff`, `GapBasis.designable_iff_avoids`, `RepeatWindows.undesignable`, `EligibleAntichain.obstruction_spec`, `EligibleAntichain.antichain`, `RepeatCatalogue.no_bounded`, `ChainObstructions.no_finite_catalogue`, `PumpBoundary.boundary`, `ContourProof.all_targets` |
 | `HairpinMinimum` | 4 | `RNA.Hairpin.M5Family.unique_m5`, `RNA.Hairpin.MarkedFace.unique_marked_face`, `RNA.Hairpin.Locality.Forest.BandControl.all_positive_marked_depth`, `RNA.Hairpin.Locality.Forest.plain_no_finite_forbidden_cover`, `RNA.Hairpin.Locality.Forest.deep_plain_core`, `RNA.Hairpin.Locality.Windows.Native.bad_host`, `…Native.no_plain_forbidden_cover`, `…Native.unbounded_cores` |
-| `WobbleModels` | 5 | `SixPair.Planted.nine_allC`, `SixPair.Chart.Semantics.concrete_exclusion`, `SixPair.WeightedSemantics.no_design`, `SixPair.ShortRun.certificate`, `SixPair.UniformY.lowerCertificate`, `SixPair.UniformY.upperCertificate`, `SixPair.Seam12Witness.certificate`, `CommonGap.mixed_designs`, `CommonGap.separation`, `DirectInput.decideTarget` |
-| `BalancedDesign` | 6 | `RNA.Balanced.Cover.unique_of_ranked_cover`, `…stack_exact`, `…hairpin_run_three_design`, `…sib_run_three_design`, `RNA.Balanced.Gap49.relaxation_gap`, `RNA.Balanced.Compressed.optimize_spec` |
+| `WobbleModels` | 5 | `SixPair.Planted.nine_allC`, `SixPair.StackInsert.nine_insert`, `SixPair.Chart.Semantics.concrete_exclusion`, `SixPair.WeightedSemantics.no_design`, `SixPair.ShortRun.certificate`, `SixPair.UniformY.lowerCertificate`, `SixPair.UniformY.upperCertificate`, `SixPair.Seam12Witness.certificate`, `CommonGap.mixed_designs`, `CommonGap.separation`, `DirectInput.decideTarget` |
+| `BalancedDesign` | 6 | `RNA.Balanced.Cover.unique_of_ranked_cover`, `…stack_exact`, `…hairpin_run_three_design`, `…sib_run_three_design`, `RNA.Balanced.Obstruction.thirteen_obstruction`, `RNA.Balanced.Gap49.relaxation_gap`, `RNA.Balanced.Compressed.optimize_spec` |
 
 Each module is `formal/<Library>/<Module>.lean`; for example `ExchangeColor.designable_iff` is in `IsolatedPairs/ExchangeColor.lean`.
 
