@@ -1,0 +1,67 @@
+// levels.js — six hand-made puzzles for Play mode.
+// Each one was checked with rna-core.js: levels 1–4 and 6 start unsolved and have a
+// verified unique design; level 5 has none (exhaustive search, 570 steps).
+
+export const LEVELS = [
+  {
+    id: 'first-arch',
+    name: 'First Arch',
+    db: '((...))',
+    model: 'wc1',
+    start: 'AAAAAAA',
+    tip: 'Pair A–U and G–C to lock your first arch.',
+    math: 'Strict Watson–Crick pairing, and every pair must enclose at least one bead (θ = 1). A sequence locks a shape when that shape is its only maximum pairing: the exact interval DP counts every maximum pairing and needs the count to be exactly one.',
+  },
+  {
+    id: 'break-the-tie',
+    name: 'Break the Tie',
+    db: '((..))..((..))',
+    model: 'wc1',
+    start: 'GGCCGGCCGGCCGG',
+    tip: 'Two twin stems! When both use the same letters, a rust-red rival fold steals the shape. Vary your letters to break the tie.',
+    math: 'Repeated letters let beads swap partners across the two stems, so several maximum pairings tie and none is unique. The solver extracts one such rival by walking the target’s own decomposition and leaving it at the first point where another equally good choice exists.',
+  },
+  {
+    id: 'wobble-trap',
+    name: 'The Wobble Trap',
+    db: '((..((..))..))',
+    model: 'wob',
+    start: 'GGCCGGCCGGCCGG',
+    tip: 'Now G can also pair with U (shown in warm gold). Watch out for sneaky wobble rivals!',
+    math: 'In the unweighted six-pair model, G–U counts like any other pair. This shape satisfies G1 and has no branching faces, so the Lean theorem below guarantees a design whose unpaired beads are all C and whose pairs are all Watson–Crick.',
+    theorem: 'nine',
+  },
+  {
+    id: 'balanced-craft',
+    name: 'Balanced Craft',
+    db: '((((..))))',
+    model: 'bal',
+    start: 'GGGGGGCCCC',
+    tip: 'Lock the fold while keeping GC between 40% and 60% and no more than 3 identical letters in a row.',
+    math: 'Balanced design asks for uniqueness and a realistic recipe: 2n ≤ 5·GC ≤ 3n and no run longer than three. For a hairpin with stem p and loop m, where 1 ≤ m ≤ 3 and 2m ≤ p, the Lean word hairpinWord p m does all three at once. Here p = 4 and m = 2.',
+    theorem: 'hairpin',
+    balanced: true,
+  },
+  {
+    id: 'impossible-shape',
+    name: 'The Impossible Shape',
+    db: '(..)(..)(..)',
+    model: 'iso',
+    start: 'GCCAGCCAGCCA',
+    tip: 'Try as you might, NO sequence in the universe can lock this shape — every attempt spawns a rust-red rival fold!',
+    math: 'Three lonely pairs, each a single arch with no stacked neighbour. With adjacent pairs allowed, this 12-bead shape is the smallest motif-free target with an isolated pair that no sequence designs. ExchangeColor.designable_iff characterises designability exactly for every length, and the Discoveries tab shows that no finite list of forbidden patterns can do it.',
+    theorem: 'exchange',
+    impossible: true,
+  },
+  {
+    id: 'twin-hairpins',
+    name: 'Twin Balanced Hairpins',
+    db: '((((..))))((((..))))',
+    model: 'bal',
+    start: 'GGGGCCCCCCGGGGCCCCCC',
+    tip: 'Now balance two side-by-side hairpins at once (our Lean theorem Sibling.lean).',
+    math: 'Two sibling hairpins with stems 4 and 4 and loops 2 and 2. sib_run_three_design proves that sibWord p m q k is the unique optimum, 40–60% GC and run ≤ 3 whenever 1 ≤ m, k ≤ 3, 2m ≤ p and 2k ≤ q. Unlike a single hairpin, the second stem must read its letters in the opposite orientation, or the stems would swap partners.',
+    theorem: 'sibling',
+    balanced: true,
+  },
+];

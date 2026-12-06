@@ -1,0 +1,41 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{calc}
+\begin{document}
+\begin{tikzpicture}[
+  br/.style={circle, fill=black, inner sep=2.3pt},
+  tip/.style={circle, draw=black, fill=white, inner sep=1.6pt},
+  arm/.style={line width=0.8pt},
+  spoke/.style={line width=1.6pt, gray!70!black},
+  lab/.style={font=\scriptsize}]
+  \node[br, label={[lab]below:$c$}] (c) at (0,0) {};
+  % three spokes with lengths 4, 7, 10
+  \foreach \ang/\len/\nm/\r in {200/4/a/2.0, 340/7/b/2.6, 90/10/d/3.2} {
+    \node[br] (\nm) at (\ang:\r) {};
+    \draw[spoke] (c) -- node[lab, fill=white, inner sep=1pt] {$\len$} (\nm);
+  }
+  % the terminal arm of c points away from the spoke at 90 degrees
+  \node[tip] (c0) at (270:1.1) {};
+  \draw[arm] (c) -- (c0);
+  % each spoke end: one terminal arm and two adjacent branch faces with three arms each
+  \foreach \nm/\ang in {a/200, b/340, d/90} {
+    \node[tip] at ($(\nm)+(\ang:1.0)$) {};
+    \draw[arm] (\nm) -- ($(\nm)+(\ang:1.0)$);
+    \foreach \s in {-1,1} {
+      \pgfmathsetmacro{\bang}{\ang+\s*55}
+      \node[br] (\nm\s) at ($(\nm)+(\bang:0.9)$) {};
+      \draw[arm] (\nm) -- (\nm\s);
+      \foreach \t in {-45,0,45} {
+        \pgfmathsetmacro{\tang}{\bang+\t}
+        \node[tip] at ($(\nm\s)+(\tang:0.75)$) {};
+        \draw[arm] (\nm\s) -- ($(\nm\s)+(\tang:0.75)$);
+      }
+    }
+  }
+  \node[lab, align=left, anchor=north west] at (-5.2,-2.6) {%
+    $\bullet$ branching face (paired degree 4)\\
+    $\circ$ end of a terminal arm of length $r$\\
+    gray: spokes of lengths 4, 7, 10};
+\end{tikzpicture}
+\end{document}

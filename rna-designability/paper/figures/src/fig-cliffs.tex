@@ -1,0 +1,19 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\begin{document}
+\begin{tikzpicture}[x=0.78cm, y=0.78cm,
+  okbox/.style={draw=black, fill=gray!15, minimum size=0.62cm, inner sep=0pt, font=\small},
+  badbox/.style={draw=black, fill=black, text=white, minimum size=0.62cm, inner sep=0pt, font=\small}]
+  \node[anchor=east, align=right, font=\small] at (0.2,1.5) {branching faces $k$\\[-1pt]{\scriptsize (class $G_1$)}};
+  \foreach \k in {1,...,9} { \node[okbox] at (\k,1.5) {\k}; }
+  \node[badbox] at (10,1.5) {10};
+  \node[anchor=west, font=\scriptsize, align=left] at (10.6,1.5) {every target designable for $k\le 9$;\\ a 1{,}684-site target fails at $k=10$};
+  \node[anchor=east, align=right, font=\small] at (0.2,0) {arm length $r$\\[-1pt]{\scriptsize (uniform $(4,7,10)$-Y)}};
+  \foreach \r [count=\i] in {7,...,15} { \node[okbox] at (\i,0) {\r}; }
+  \foreach \r [count=\i from 10] in {16,17,18} { \node[badbox] at (\i,0) {\r}; }
+  \node[font=\small] at (13,0) {$\cdots$};
+  \node[anchor=west, font=\scriptsize, align=left] at (13.5,0) {designable iff $r\le 15$};
+  \node[font=\scriptsize] at (5,-0.9) {gray: designable \quad black: not designable (both scoring models)};
+\end{tikzpicture}
+\end{document}

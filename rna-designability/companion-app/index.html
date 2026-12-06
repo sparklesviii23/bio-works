@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Designability — a nocturnal RNA folding puzzle</title>
+  <meta name="description" content="Paint A, C, G, U onto glowing beads so only the silver arches form. A puzzle built on Lean 4–verified RNA designability theorems, by Pomirleanu Vlad-Andrei.">
+  <meta name="author" content="Pomirleanu Vlad-Andrei">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body data-tab="play">
+  <canvas id="atmosphere" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <a class="brand" href="#play" aria-label="Designability, by Pomirleanu Vlad-Andrei">
+      <span class="title">Designability</span>
+      <span class="by">by Pomirleanu Vlad-Andrei</span>
+    </a>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" data-tab="play" aria-selected="true">Play</button>
+      <button role="tab" data-tab="discoveries" aria-selected="false">Discoveries</button>
+      <button role="tab" data-tab="sandbox" aria-selected="false">Sandbox</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- the shared nocturnal canvas -->
+    <section class="stage" aria-label="The fold">
+      <div class="stage-top">
+        <div class="heading" id="heading"></div>
+        <div class="views" id="views" role="tablist" aria-label="Drawing">
+          <button role="tab" class="view on" data-view="arch" aria-selected="true">Arches</button>
+          <button role="tab" class="view" data-view="planar" aria-selected="false">Planar</button>
+        </div>
+      </div>
+      <p class="tip" id="tip"></p>
+      <canvas id="stage"></canvas>
+      <div class="banner" id="banner" role="status" aria-live="polite">
+        <span class="banner-text" id="banner-text"></span>
+        <button class="next" id="next" hidden>Next level →</button>
+      </div>
+    </section>
+
+    <!-- PLAY -->
+    <section class="panel" id="panel-play" data-panel="play">
+      <div class="meters" id="meters" hidden></div>
+      <div class="controls">
+        <div class="brushes" role="radiogroup" aria-label="Brush">
+          <button class="brush on" data-brush="cycle" role="radio" aria-checked="true" title="Each tap steps A → C → G → U">Cycle</button>
+          <button class="brush letter" data-brush="A" role="radio" aria-checked="false" title="Paint A (key A)">A</button>
+          <button class="brush letter" data-brush="U" role="radio" aria-checked="false" title="Paint U (key U)">U</button>
+          <button class="brush letter" data-brush="G" role="radio" aria-checked="false" title="Paint G (key G)">G</button>
+          <button class="brush letter" data-brush="C" role="radio" aria-checked="false" title="Paint C (key C)">C</button>
+        </div>
+        <span class="divider" aria-hidden="true"></span>
+        <div class="helpers">
+          <button id="hint">Hint</button>
+          <button id="solve">Auto-solve</button>
+          <button id="prove" hidden>Prove it’s impossible</button>
+          <button id="reset">Reset</button>
+        </div>
+      </div>
+      <p class="cue" id="cue">Pairs: A–U · G–C</p>
+      <div class="beads" id="beads" aria-label="Beads: tap a letter to paint it"></div>
+      <details class="drawer" id="play-drawer">
+        <summary>Curious about the math &amp; Lean 4 proof?</summary>
+        <div class="drawer-body" id="play-math"></div>
+      </details>
+    </section>
+
+    <!-- DISCOVERIES -->
+    <section class="panel" id="panel-discoveries" data-panel="discoveries" hidden>
+      <div class="plate-controls" id="plate-controls"></div>
+      <details class="drawer" id="disc-drawer">
+        <summary>Curious about the math &amp; Lean 4 proof?</summary>
+        <div class="drawer-body" id="disc-math"></div>
+      </details>
+      <div class="plates" id="plates"></div>
+    </section>
+
+    <!-- SANDBOX -->
+    <section class="panel" id="panel-sandbox" data-panel="sandbox" hidden>
+      <div class="sandbox">
+        <div class="sandbox-controls">
+          <label class="field">
+            <span>Structure <em>dot-bracket · x = blocked site</em></span>
+            <textarea id="db" rows="3" spellcheck="false" autocomplete="off"></textarea>
+          </label>
+          <div class="chips" id="starters"></div>
+          <label class="field">
+            <span>Sequence <em>A C G U</em></span>
+            <textarea id="word" rows="2" spellcheck="false" autocomplete="off" placeholder="designed or pasted letters appear here"></textarea>
+          </label>
+          <label class="field">
+            <span>Model</span>
+            <select id="model"></select>
+          </label>
+          <div class="actions">
+            <button id="design" class="primary">Design</button>
+            <button id="verify">Verify sequence</button>
+            <button id="decide" title="Exhaustive search over every word: a complete decision for small targets">Decide exactly</button>
+            <button id="stop" class="quiet" hidden>Stop</button>
+          </div>
+          <p class="small">Click two unpaired beads to join them, click a paired bead to free it, shift-click a bead to change its letter.</p>
+        </div>
+        <div class="sandbox-inspector">
+          <dl class="shape" id="shape"></dl>
+          <div class="inspector" id="inspector" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <p>Every verdict here comes from an exact dynamic program running in your browser, an exhaustive search, or a cited Lean 4 theorem. Student research on combinatorial RNA designability by Pomirleanu Vlad-Andrei.</p>
+  </footer>
+</body>
+</html>

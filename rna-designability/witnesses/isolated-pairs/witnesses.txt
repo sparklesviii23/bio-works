@@ -1,0 +1,14 @@
+# Isolated pairs, strict Watson-Crick model, adjacent pairs allowed, score = number of pairs.
+# Columns: role, target, designing word (or "none").
+
+smallest-obstruction   (..)(..)(..)                              none
+boundary-long          (..)(((.)))(..)(.)                        ACCUGAACUUCCUUGUGA
+boundary-short         (..)((.))(..)(.)                          none
+
+# Repeat family T(r) = L G(F^r(H)) L with L = (.), H = (..), F(X) = (((.)X).), G(X) = (.((.)X)).
+# T(r) has 18 + 8r sites and is undesignable for every r >= 2.
+T(2)                   (.)(.((.)(((.)(((.)(..)).)).)))(.)        none
+
+# Chart words for r = 2m (exponents mean repetition); they design the prefix and suffix charts.
+prefix-chart-word      GACACAGUC (CCCUGUUUCA)^m (AGAGAG)^m UUUGA   pairs 5+6m
+suffix-chart-word      (AACAGAAGAC)^m ACCU (UGUUCU)^m              pairs 1+6m

@@ -1,0 +1,30 @@
+name = "rna_designability"
+version = "1.0.0"
+keywords = ["RNA", "inverse folding", "designability", "formal verification"]
+defaultTargets = ["IsolatedPairs", "HairpinMinimum", "WobbleModels", "BalancedDesign"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.34.0-rc1"
+
+[[require]]
+name = "rna_at_most_two_short_helices_lean"
+git = "https://github.com/ajogalekar/rna-at-most-two-short-helices"
+rev = "bf7541f36d03d935f44745d4fc0a2ffc5f5e20be"
+
+[[lean_lib]]
+name = "IsolatedPairs"
+globs = ["IsolatedPairs.+"]
+
+[[lean_lib]]
+name = "HairpinMinimum"
+globs = ["HairpinMinimum.+"]
+
+[[lean_lib]]
+name = "WobbleModels"
+globs = ["WobbleModels.+"]
+
+[[lean_lib]]
+name = "BalancedDesign"
+globs = ["BalancedDesign.+"]

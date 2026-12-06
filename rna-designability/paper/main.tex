@@ -1,0 +1,975 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[hyphens]{url}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\emergencystretch=2.5em
+\hypersetup{
+  pdfauthor={Pomirleanu Vlad-Andrei},
+  pdftitle={Combinatorial RNA Designability Beyond the Strict Watson-Crick Model},
+  pdfkeywords={RNA design, inverse folding, designability, forbidden motifs, wobble pairs, GC content, Lean 4}}
+
+% ------------------------------------------------------------------ theorems
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{problem}{Open problem}{Open problems}
+
+% ------------------------------------------------------------------ notation
+\newcommand{\A}{\mathtt{A}}
+\newcommand{\C}{\mathtt{C}}
+\newcommand{\G}{\mathtt{G}}
+\newcommand{\U}{\mathtt{U}}
+\newcommand{\N}{\mathbb{N}}
+\DeclareUrlCommand\lean{\urlstyle{tt}\def\UrlBreaks{\do\.\do\_\do\/}}
+\newcommand{\db}[1]{\texttt{#1}}
+\newcommand{\formal}[1]{{\raggedright\noindent\emph{Formal statement:} #1.\par}\smallskip}
+\newcommand{\mfive}{m_5}
+\newcommand{\mthree}{m_{3\bullet}}
+\newcommand{\GC}{\operatorname{gc}}
+\newcommand{\run}{\operatorname{run}}
+\newcommand{\GOne}{G_1}
+\DeclareMathOperator{\score}{score}
+
+\title{Combinatorial RNA Designability Beyond the Strict Watson--Crick Model:\\
+Isolated Pairs, Minimum Hairpin Length, Wobble Pairs and Balanced Composition}
+\author{Pomirleanu Vlad-Andrei}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A word over $\{\A,\C,\G,\U\}$ designs a secondary structure when that structure is the unique maximum-score noncrossing structure compatible with the word.
+In the strict Watson--Crick maximum-pair model, a structure without isolated base pairs is designable if and only if it avoids two local motifs, $\mfive$ and $\mthree$.
+We study how this local picture changes in four neighbouring models.
+(1)~If isolated base pairs are allowed, designability has an exact characterization by an exchange colouring, but no finite list of forbidden patterns characterizes it: we construct an infinite antichain of minimal obstructions inside the motif-free class.
+Deleting one pair from a stem of length three can also destroy designability.
+(2)~With a minimum hairpin length $\theta\ge1$, the motifs $\mfive$ and $\mthree$ become designable, and for every $\theta\ge1$ there is no finite set of forbidden motifs, for marked and for ordinary targets; minimal obstructions have unbounded nesting depth.
+(3)~With $\G$--$\U$ wobble pairs, in the unit model and in the weighted model with Watson--Crick weight~2 and wobble weight~1, every target in a natural class $\GOne$ with at most nine branching faces is designable by a word with $\C$ at every unpaired site.
+A $1{,}684$-site target in $\GOne$ with ten branching faces is not designable in either model.
+A uniform family of Y-shaped targets is designable exactly when its terminal arms have length at most~15, and inserting one stacked pair can destroy designability.
+A $26$-site target needs different letters at its unpaired sites.
+(4)~With a GC content of 40--60\% and runs of at most three equal letters, we give explicit designs for stacks, hairpins and pairs of sibling hairpins, an exact criterion for stacks, a $49$-site target on which the natural local relaxation fails, and an exact optimizer that is fixed-parameter tractable in the number of pairs.
+All main theorems are formalized in Lean~4 with the standard axioms only.
+The results on the large wobble targets, with more than $1{,}300$ sites, combine kernel-checked soundness theorems with compiled runs of verified checkers.
+The package includes a command-line certifier and a browser application that runs exact dynamic programming and lets the reader test every model interactively.
+\end{abstract}
+
+\noindent\textbf{Keywords:} RNA design, inverse folding, secondary structure, designability, forbidden motifs, wobble pairs, GC content, formal verification, Lean~4.\\
+\noindent\textbf{MSC 2020:} 92D20, 05C70, 05C05, 68R15, 68V15.
+
+\tableofcontents
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+
+An RNA molecule folds when complementary bases pair, and its secondary structure is the set of base pairs of the fold.
+RNA design, or inverse folding, asks for a sequence that folds into a given target structure~\cite{hofacker1994}.
+Under nearest-neighbour thermodynamic models~\cite{zuker1981,turner2010} the design problem is computationally hard~\cite{bonnet2020}.
+A minimal combinatorial model keeps the central difficulty and permits exact mathematics~\cite{hales2017}.
+In this model the score of a structure is its number of compatible base pairs, as in the algorithm of Nussinov and coauthors~\cite{nussinov1978,nussinov1980}.
+A word designs a target when the target is the unique structure of maximum score.
+
+\paragraph{The strict Watson--Crick model.}
+Hale\v{s}, H\'eliou, Ma\v{n}uch, Ponty and Stacho introduced this question and identified two local motifs, $\mfive$ and $\mthree$, that make a target undesignable~\cite{hales2017}.
+Boury, Gardelle, Bulteau and Ponty proved that every motif-free target in which each maximal helix has at least three pairs is designable, with a linear-time algorithm~\cite{boury2025}.
+Jogalekar extended designability to targets with at most two helices of length two and formalized the proof in Lean~4~\cite{jogalekar2026,jogalekarlean}.
+In earlier work we removed the bound on short helices: a target without isolated base pairs is designable if and only if it avoids $\mfive$ and $\mthree$~\cite{pomirleanu2026general}.
+For this model, therefore, designability is a local property with exactly two forbidden motifs.
+
+\paragraph{The question of this paper.}
+Real design constraints differ from this model in several ways.
+Isolated base pairs occur.
+A hairpin loop has a minimum length.
+The wobble pair $\G$--$\U$ is common.
+Designed sequences must have a moderate GC content and must avoid long runs of one letter.
+We ask, for each of these four changes separately, whether designability stays local, and where it stops.
+The answers are different in each case, and they are sharp in a precise sense.
+
+\paragraph{Summary of results.}
+\Cref{tab:summary} lists the main theorems with their Lean declarations.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+Model & Result & Lean declaration \\
+\midrule
+WC, isolated pairs & Exact exchange-colouring criterion (\cref{thm:exchange}) & \lean{ExchangeColor.designable_iff} \\
+ & Infinite antichain of minimal obstructions; no finite catalogue (\cref{thm:antichain,thm:nocatalogue}) & \lean{EligibleAntichain.obstruction_spec}, \lean{ChainObstructions.no_finite_catalogue} \\
+ & Deleting a pair from a stem of length 3 can destroy designability (\cref{thm:boundary}) & \lean{PumpBoundary.boundary} \\
+\addlinespace
+WC, span $>\theta\ge1$ & $\mfive$ and $\mthree$ become designable (\cref{prop:motifs-hairpin}) & \lean{unique_m5}, \lean{unique_marked_face} \\
+ & No finite forbidden-motif cover, plain and marked, every $\theta\ge1$ (\cref{thm:hairpin}) & \lean{plain_no_finite_forbidden_cover}, \lean{no_plain_forbidden_cover}, \lean{unbounded_cores} \\
+\addlinespace
+Wobble, unit and weighted & Every $\GOne$ target with $\le 9$ branching faces is designable (\cref{thm:nine}) & \lean{SixPair.Planted.nine_allC} \\
+ & A $\GOne$ target with 10 branching faces is not (\cref{thm:ten}) & \lean{concrete_exclusion}, \lean{WeightedSemantics.no_design} \\
+ & Uniform Y cliff: designable iff arm length $\le15$ (\cref{thm:cliff}) & \lean{UniformY.lowerCertificate}, \lean{UniformY.upperCertificate} \\
+ & Stack insertion can destroy designability (\cref{thm:seam}) & \lean{SixPair.Seam12Witness.certificate} \\
+ & A design must use mixed letters at unpaired sites (\cref{thm:commongap}) & \lean{CommonGap.mixed_designs}, \lean{CommonGap.separation} \\
+\addlinespace
+WC, 40--60\% GC, run $\le 3$ & Stacks: exact criterion; hairpins and siblings: explicit designs (\cref{thm:stack,thm:hairpin-bal,thm:sibling}) & \lean{stack_exact}, \lean{hairpin_run_three_design}, \lean{sib_run_three_design} \\
+ & Local relaxation is not exact (\cref{thm:gap49}) & \lean{Gap49.relaxation_gap} \\
+ & Exact optimizer, FPT in the number of pairs (\cref{thm:optimizer}) & \lean{Compressed.optimize_spec} \\
+\bottomrule
+\end{tabularx}
+\caption{Main results. Namespaces are shortened; \cref{sec:software} gives the full names and module paths.}
+\label{tab:summary}
+\end{table}
+
+The isolated-pair model and the hairpin model behave in a similar way.
+In both, a minimal undesignable target can be arbitrarily large, and no finite list of forbidden patterns can replace the definition.
+The proofs construct explicit infinite families whose undesignability propagates along a chain of overlapping windows, and whose small restrictions are designable.
+
+The wobble models show a threshold of a different kind.
+Inside the class $\GOne$ (\cref{def:g1}) a single uniform construction, with $\C$ at every unpaired site, works up to nine branching faces.
+At ten branching faces an explicit target defeats every word.
+For the negative side the argument reduces the target to a propositional formula with $59$ letter variables and checks an LRAT refutation of it with a checker whose soundness is proved in Lean.
+
+The balanced model is the closest to laboratory practice.
+Here a target may be designable while every design has the wrong composition, so the questions become quantitative.
+We prove exact results for simple families and give an exact optimizer whose running time is polynomial in the length and exponential only in the number of pairs.
+
+\paragraph{Formal verification and software.}
+Every theorem in \cref{tab:summary} has a Lean~4 proof~\cite{lean4} on top of Mathlib~\cite{mathlib} and the RNA library of~\cite{jogalekarlean}.
+The kernel reports only the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}, and the sources contain no \lean{sorry} and no \lean{native_decide}.
+The package also contains a Python certifier, \lean{cli/rna_cert.py}, and an interactive browser application, \lean{companion-app/}.
+The application needs no server.
+It runs exact interval dynamic programming in the browser, so the reader can assign nucleotides to small targets and see a rival fold or a certified unique optimum at once.
+\Cref{sec:software} describes both tools.
+
+\paragraph{Organization.}
+\Cref{sec:model} fixes the common definitions.
+\Cref{sec:isolated,sec:hairpin,sec:wobble,sec:balanced} treat the four models.
+\Cref{sec:software} describes the formalization, the certificates and the companion application.
+\Cref{sec:open} lists open problems.
+
+% =====================================================================
+\section{Models and definitions}\label{sec:model}
+
+\subsection{Words, structures and scores}
+
+A \emph{word} of length $n$ is a map $w\colon\{0,\dots,n-1\}\to\{\A,\C,\G,\U\}$.
+Positions start at $0$ throughout the paper, as in the formal library.
+An \emph{arc} is a pair $(i,j)$ with $i<j$.
+Two arcs $(i,j)$ and $(k,l)$ \emph{cross} if $i<k<j<l$ or $k<i<l<j$.
+A \emph{structure} on $n$ sites is a set of arcs that share no endpoint and do not cross.
+We write a structure in dot-bracket notation: an opening bracket at $i$, a closing bracket at $j$ for each arc $(i,j)$, and a dot at every unpaired site.
+
+A \emph{pairing model} has three parameters.
+\begin{itemize}[nosep]
+\item A set of \emph{legal letter pairs} with positive weights.
+\item A \emph{minimum span} $\theta\ge0$: an arc $(i,j)$ is allowed only if $j-i>\theta$.
+\item Optional \emph{composition constraints} on the word.
+\end{itemize}
+An arc $(i,j)$ is \emph{compatible} with $w$ if $\{w(i),w(j)\}$ is a legal pair and $j-i>\theta$.
+A structure is compatible with $w$ if all its arcs are compatible.
+The \emph{score} of a compatible structure is the sum of the weights of its arcs.
+
+\begin{definition}[Design]\label{def:design}
+A word $w$ \emph{designs} a target structure $T$ if $T$ is compatible with $w$ and every other structure compatible with $w$ has a strictly smaller score.
+A target is \emph{designable} if some word designs it.
+\end{definition}
+
+The competitors range over \emph{all} compatible structures, not only over structures of the same shape.
+A word that designs $T$ makes $T$ the unique optimum of the Nussinov recursion for that word.
+
+\Cref{tab:models} lists the models of this paper.
+The Watson--Crick (WC) pairs are $\A$--$\U$ and $\C$--$\G$; the wobble pair is $\G$--$\U$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Model & Legal pairs and weights & $\theta$ & Composition \\
+\midrule
+Strict WC (\cref{sec:isolated}) & AU, CG: 1 & 0 & -- \\
+Minimum hairpin (\cref{sec:hairpin}) & AU, CG: 1 & $\theta\ge1$ & -- \\
+Unit wobble (\cref{sec:wobble}) & AU, CG, GU: 1 & 0 & -- \\
+Weighted wobble (\cref{sec:wobble}) & AU, CG: 2; GU: 1 & 0 & -- \\
+Balanced (\cref{sec:balanced}) & AU, CG: 1 & 0 & $2n\le 5\,\GC(w)\le 3n$; runs $\le3$ \\
+\bottomrule
+\end{tabular}
+\caption{The pairing models. $\GC(w)$ is the number of positions that carry $\C$ or $\G$.}
+\label{tab:models}
+\end{table}
+
+\subsection{Helices, faces and the two classical motifs}
+
+A \emph{helix} of $T$ is a maximal sequence of arcs $(i,j),(i+1,j-1),\dots,(i+\ell-1,j-\ell+1)$ in $T$; its \emph{length} is $\ell$.
+A helix of length one is an \emph{isolated pair}.
+The arcs of $T$, together with a virtual exterior arc, form a rooted tree under nesting.
+The \emph{face} of an arc $(i,j)$ consists of the sites strictly between $i$ and $j$ that no inner arc of $T$ encloses, together with the outermost inner arcs.
+Its \emph{paired degree} is the number of arcs on its boundary, counting the closing arc $(i,j)$ itself, and its \emph{unpaired sites} are the dots it contains.
+A face of paired degree at least three is a \emph{branching face} (a multiloop).
+
+Hale\v{s} et al.~\cite{hales2017} proved that two local configurations make a target undesignable in the strict WC model with $\theta=0$: a face of paired degree at least five ($\mfive$), and a face of paired degree at least three that contains an unpaired site ($\mthree$).
+We call a target \emph{motif-free} if it contains neither.
+This is the predicate \lean{MotifFree} of~\cite{jogalekarlean}.
+
+\begin{theorem}[\cite{pomirleanu2026general}]\label{thm:generalk}
+In the strict WC model with $\theta=0$, a target without isolated pairs is designable if and only if it is motif-free.
+\end{theorem}
+
+The formal statement is \lean{ContourProof.all_targets}; the package rebuilds it as a dependency (\cref{sec:software}).
+\Cref{thm:generalk} is the starting point for \cref{sec:isolated}: it settles every target without isolated pairs, so the open class consists of motif-free targets with at least one isolated pair.
+
+\subsection{Occurrence relations and forbidden-motif characterizations}
+
+A characterization by forbidden motifs needs three things: a family of patterns, an occurrence relation $\preceq$, and the property that designability is inherited by patterns, that is, $S\preceq T$ and $T$ designable imply $S$ designable.
+Then every undesignable target contains a \emph{minimal} undesignable pattern.
+The question is whether finitely many minimal patterns suffice.
+We use two occurrence relations.
+
+\begin{definition}[Gap restriction]\label{def:gap}
+Let $T$ be a structure on $n$ sites and let $e\colon\{0,\dots,m-1\}\to\{0,\dots,n-1\}$ be an order embedding.
+The restriction of $T$ to the image of $e$ is a \emph{gap restriction} if every arc of $T$ either has both endpoints in the image, or has all retained sites on one side: all strictly inside it or all outside it.
+The pulled-back arcs form a structure $S$ on $m$ sites, and we write $S\preceq_{\mathrm{gap}}T$.
+We write $S\preceq_{\mathrm{rc}}T$ (\emph{re-cut occurrence}) if a relabelling of $S$ by a permutation of its sites that preserves arc crossings has a gap occurrence in $T$.
+\end{definition}
+
+In the formal library, $\preceq_{\mathrm{gap}}$ is \lean{GapBasis.Occurs} and $\preceq_{\mathrm{rc}}$ is \lean{ChainAntichain.RecutOccurs}.
+Re-cuts allow a pattern to be read around a circle, which makes the impossibility results below stronger.
+Both relations inherit designability (\lean{GapBasis.Occurs.inherits}, \lean{RecutOccurs.inherits}): a rival structure for the pattern lifts to a rival for the host because the discarded arcs form a fixed frame.
+
+For the hairpin model we use a relation on \emph{forests} with blocked sites; \cref{sec:hairpin} defines it.
+
+% =====================================================================
+\section{Isolated base pairs}\label{sec:isolated}
+
+In this section the model is strict WC with $\theta=0$.
+By \cref{thm:generalk} we may assume that the target is motif-free and has at least one isolated pair.
+We call such a target \emph{eligible} (\lean{Eligible}).
+
+\subsection{Small examples}
+
+\Cref{fig:three} shows the smallest eligible undesignable targets.
+
+\begin{example}\label{ex:three}
+The target \db{(..)(..)(..)} on $12$ sites is motif-free.
+It has three isolated pairs and no branching face.
+It is not designable: an exhaustive search over all words finds, for each compatible word, a second structure with three pairs.
+The command-line certifier and the companion application of \cref{sec:software} reproduce this decision in well under a second.
+An exhaustive census shows that the cyclic cuts of this target are the shortest eligible undesignable targets.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[scale=0.9]{figures/fig-three.pdf}
+\caption{The 12-site target \db{(..)(..)(..)}: motif-free, three isolated pairs, not designable.}
+\label{fig:three}
+\end{figure}
+
+\begin{remark}[Census]\label{rem:census}
+An exhaustive enumeration of all targets of length at most $14$ that contain at least one isolated pair gives $178{,}258$ targets.
+Of these, $76{,}327$ are designable and $101{,}931$ are not; $101{,}823$ of the undesignable ones contain $\mfive$ or $\mthree$, and $108$ are motif-free.
+The census counts linear targets, including rotations.
+These numbers come from exact computation, not from a Lean proof.
+\end{remark}
+
+\subsection{An exact criterion by exchange colouring}
+
+A designing word must make every competing structure lose.
+Consider a set $X$ of new arcs, disjoint from $T$.
+Replacing the target arcs that conflict with $X$ by the arcs of $X$ gives a new structure.
+Let $N_T(X)$ denote the set of target arcs that share an endpoint with, or cross, an arc of $X$.
+If $|N_T(X)|\le|X|$, the exchange does not lose score, so at least one arc of $X$ must be incompatible with the word.
+The next theorem shows that these local exchange constraints, together with a two-level description of the letters, are exact.
+
+Encode each letter by a \emph{family} bit ($\A,\U$ versus $\C,\G$) and an \emph{orientation} bit ($\A,\C$ versus $\U,\G$).
+Two letters form a WC pair if and only if they have the same family and opposite orientations.
+
+\begin{theorem}[Exchange-colouring criterion]\label{thm:exchange}
+A target $T$ on $n$ sites is designable if and only if there exist a set $H$ of arcs disjoint from $T$ and a map $c\colon\{0,\dots,n-1\}\to\{0,1\}$ such that:
+\begin{enumerate}[nosep]
+\item every structure $X\ne\emptyset$ disjoint from $T$ with $|N_T(X)|\le|X|$ contains an arc of $H$;
+\item $c(i)=c(j)$ for every arc $(i,j)\in T$;
+\item in the signed graph on each class of $c$, whose odd edges are the arcs of $T$ and whose even edges are the arcs of $H$, every closed walk has an even number of odd edges.
+\end{enumerate}
+\end{theorem}
+
+The set $H$ lists the arcs that the word must make incompatible, the map $c$ is the family bit, and condition~3 says that an orientation bit exists that is opposite along target arcs and equal along arcs of $H$ inside one family.
+The proof is \lean{ExchangeColor.designable_iff}.
+The direction from a design to the criterion reads $H$, $c$ and the orientation off the word.
+The converse decodes a word from $c$ and a potential for the signed graph (\lean{ExchangeColor.potential_iff}), and shows that a structure of maximal score that differs from $T$ would give an exchange $X$ that avoids $H$.
+
+\Cref{thm:exchange} is exact but global: condition~1 quantifies over all exchanges.
+The next results show that this global character cannot be removed.
+
+\subsection{Minimal obstructions}
+
+Gap restriction inherits designability, so every undesignable target contains a minimal undesignable gap pattern (\lean{GapBasis.extract}).
+Here a pattern $S$ is \emph{minimal} if it is undesignable and every proper gap restriction of $S$ is designable.
+
+\begin{proposition}[\lean{GapBasis.designable_iff_avoids}]\label{prop:basis}
+A target is designable if and only if no minimal undesignable pattern has a gap occurrence in it.
+\end{proposition}
+
+So the minimal patterns form a complete basis of obstructions.
+The question is whether this basis is finite on the eligible class.
+
+\subsection{An infinite antichain}
+
+Let $L=\db{(.)}$ and $H=\db{(..)}$.
+Define two contexts with one placeholder $X$:
+\[
+F(X)=\db{(((.)}X\db{).)}, \qquad G(X)=\db{(.((.)}X\db{))}.
+\]
+For $r\ge0$ let
+\[
+T(r)=L\;G\bigl(F^{r}(H)\bigr)\;L,
+\]
+a structure on $18+8r$ sites.
+\Cref{fig:repeat} shows $T(2)$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig-repeat.pdf}
+\caption{The target $T(2)=\db{(.)(.((.)(((.)(((.)(..)).)).)))(.)}$ on $34$ sites.
+The two copies of $F$ are nested inside $G$; each contributes a head arc whose letter family propagates along the chain.}
+\label{fig:repeat}
+\end{figure}
+
+\begin{theorem}[\lean{RepeatWindows.undesignable}]\label{thm:repeat}
+For every $r\ge2$, the target $T(r)$ is eligible and not designable.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+The \emph{head} of the $d$-th copy of $F$ is the left endpoint of its outer arc.
+Three kinds of windows are gap restrictions of $T(r)$: a prefix window that contains heads $0$ and $1$; middle windows that contain heads $i$ and $i+2$ for $0\le i<r-2$; and a suffix window that contains heads $r-2$ and $r-1$.
+Each window is a fixed finite target, and a finite check shows a \emph{window law} for every design of it: the prefix law requires heads $0$ and $1$ to have different families; each middle law requires heads $i$ and $i+2$ to have equal families; the suffix law requires the last two heads to have equal families.
+A design of $T(r)$ restricts to designs of all windows.
+The prefix and middle laws then force consecutive heads to differ in family along the whole chain, while the suffix law forces the last two to agree.
+For $r=2$ the prefix and suffix laws contradict each other directly.
+\end{proof}
+
+The proof never assumes that a window design extends.
+It uses only that a restriction of a design is a design.
+
+Undesignability alone does not give an antichain, because $T(r)$ need not be minimal.
+The second ingredient is a pair of positive families.
+Remove from $T(r)$ either the central heavy hairpin $H$, or the two exterior hairpins $L$ together with the context $G$.
+Call the results the prefix chart $P(r)$ and the suffix chart $S(r)$.
+For $r=2m$ the following words design them; an exponent denotes repetition.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Chart & Designing word & Pairs \\
+\midrule
+$P(2m)$, central $H$ removed & \db{GACACAGUC}$\cdot$(\db{CCCUGUUUCA})$^m\cdot$(\db{AGAGAG})$^m\cdot$\db{UUUGA} & $5+6m$ \\
+$S(2m)$, exterior removed & (\db{AACAGAAGAC})$^m\cdot$\db{ACCU}$\cdot$(\db{UGUUCU})$^m$ & $1+6m$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{lem:charts}
+For every $m\ge0$ the displayed words design $P(2m)$ and $S(2m)$, and both charts are eligible.
+\end{lemma}
+\formal{\lean{PrefixDesign.certificate}, \lean{SuffixDesign.certificate}, \lean{ChartDesigns.Prefix.designs}, \lean{ChartDesigns.Suffix.designs}}
+
+
+The words are read from balanced walks on two finite graphs.
+A compatible competitor corresponds to a walk whose first coordinate is its excess score; a finite table caps that coordinate at zero, and equality forces the target's roles at every site, which determine the matching.
+The Lean proof carries out this argument for arbitrary $m$, including the identification of every chart arc by its coordinates.
+
+\begin{lemma}[Wall lemma]\label{lem:wall}
+Let $b\ge0$ and $r=2(b+1)$.
+Every gap restriction of $T(r)$ with at most $b$ sites is a gap restriction of $P(r)$ or of $S(r)$.
+\end{lemma}
+
+\begin{proof}
+A restriction that escapes both charts keeps a site of the central $H$ and a site of the exterior.
+These two sites lie on opposite sides of each of the $r$ outer arcs of the copies of $F$.
+A discarded arc with retained sites on both sides would violate the gap condition, so the left endpoint of each such arc is retained.
+These $r>b$ endpoints are distinct.
+\end{proof}
+
+\begin{theorem}[Infinite antichain;]\label{thm:antichain}
+There is a sequence $(M_k)_{k\ge0}$ of eligible targets with strictly increasing sizes such that each $M_k$ is a minimal undesignable pattern and $M_i\not\preceq_{\mathrm{rc}}M_j$ for all $i\ne j$.
+\end{theorem}
+\formal{\lean{EligibleAntichain.obstruction_spec}, \lean{EligibleAntichain.antichain}, \lean{RepeatCatalogue.cyclic_antichain}}
+
+
+\begin{proof}[Proof sketch]
+Start with $b_0=0$.
+Given $b_k$, choose an undesignable gap restriction $M_k$ of $T(2b_k+2)$ of smallest size.
+It exists because $T(2b_k+2)$ itself is a candidate, and it is minimal because a smaller undesignable restriction of $M_k$ would also restrict the host.
+By \cref{lem:wall,lem:charts}, every restriction of size at most $b_k$ factors through a designable chart and is designable, so $M_k$ has more than $b_k$ sites.
+Put $b_{k+1}=|M_k|$.
+Distinct terms are incomparable: the larger cannot occur in the smaller, and an occurrence of the smaller in the larger would contradict minimality.
+Re-cuts preserve designability (\lean{ChordTransport.designable_iff}), so the argument also holds for $\preceq_{\mathrm{rc}}$.
+Eligibility follows from \lean{ChainEligibility} and \lean{GapMotif.occurs_motif_free}.
+\end{proof}
+
+The Lean extraction of $M_k$ is classical.
+A computable version enumerates the gap restrictions of $T(2b_k+2)$ and breaks ties lexicographically; each candidate is decidable by exhaustive search over words and the pair-count dynamic program.
+
+\begin{theorem}[No finite catalogue]\label{thm:nocatalogue}
+There is no finite set $\mathcal P$ of structures such that, for every eligible target $T$,
+\[
+T\text{ is designable}\iff \text{no }S\in\mathcal P\text{ satisfies }S\preceq_{\mathrm{rc}}T.
+\]
+More generally, no family of patterns of bounded size has this property.
+\end{theorem}
+\formal{\lean{ChainObstructions.no_finite_catalogue}, \lean{RepeatCatalogue.no_bounded}}
+
+
+\begin{proof}
+Let $b$ bound the sizes of the patterns.
+The host $T(2b+2)$ is undesignable, so some pattern $S$ occurs in it.
+By \cref{lem:wall}, $S$ also occurs in $P(2b+2)$ or in $S(2b+2)$, which are eligible and designable.
+The catalogue rejects that chart, a contradiction.
+\end{proof}
+
+\Cref{thm:nocatalogue} quantifies over arbitrary patterns, including patterns that are not eligible.
+It does not exclude characterizations of another type, for example parameterized rules or different containment relations.
+
+\subsection{Helix pumping}
+
+For targets without isolated pairs, adding a pair to a long helix seems harmless, and one may ask whether designability is invariant under such pumping.
+The literal form of this statement fails at stem length three.
+
+\begin{theorem}[\lean{PumpBoundary.boundary}]\label{thm:boundary}
+The target \db{(..)(((.)))(..)(.)} on $18$ sites is eligible and designable; the word \db{ACCUGAACUUCCUUGUGA} designs it with a unique optimum of six pairs.
+Deleting the innermost pair of its helix of length three gives \db{(..)((.))(..)(.)}, which is eligible and not designable.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[scale=0.95]{figures/fig-boundary.pdf}
+\caption{\Cref{thm:boundary}. Top: the designable target with its designing word; the deleted pair is drawn in red. Bottom: the undesignable target.}
+\label{fig:boundary}
+\end{figure}
+
+The positive half uses a weighted bound: give each compatible arc weight $19$ and each compatible non-target arc one more unit.
+A structure with more than six pairs, or a six-pair structure with a non-target arc, would score more than $114$, and the interval bounds in \lean{PumpBoundary} certify that no structure exceeds $114$.
+The negative half is the archived theorem \lean{NestedArm.not_designable}.
+
+\begin{remark}
+An exhaustive test of the corrected statement, which measures the threshold on the \emph{shorter} helix, found no failure among $104{,}686$ insertions of a pair into a helix of length $\ell\ge3$ for targets with $n\le17$.
+We do not have a proof; see \cref{prob:pumping}.
+\end{remark}
+
+% =====================================================================
+\section{Minimum hairpin length}\label{sec:hairpin}
+
+In this section the model is strict WC with a minimum span: every arc $(i,j)$ of the target and of every competitor satisfies $j-i>\theta$, with $\theta\ge1$.
+Real hairpin loops have at least three unpaired bases, so $\theta=3$ is the biologically standard value.
+
+\subsection{The classical motifs disappear}
+
+\begin{proposition}\label{prop:motifs-hairpin}
+For every $\theta\ge1$ there is a target that contains $\mfive$ and is designable with span $>\theta$, and there is a target that contains $\mthree$ and is designable with span $>\theta$.
+\end{proposition}
+\formal{\lean{M5Family.unique_m5}, \lean{MarkedFace.unique_marked_face}}
+
+
+The proofs give explicit families of words.
+A minimum span removes the short competitors that drive the classical exchange arguments.
+So the local obstructions of the $\theta=0$ theory do not carry over.
+The natural guess is that a different finite list of motifs takes their place.
+The main theorem of this section rules this out.
+
+\subsection{Forests and reductions}
+
+We represent a target as a \emph{forest} over four symbols: an unpaired dot, a \emph{blocked} site, and a pair that encloses an inner forest.
+A blocked site may not pair in any structure.
+A forest is \emph{plain} if it has no blocked site; plain forests are ordinary targets.
+A forest is \emph{valid} for $\theta$ if all its arcs have span $>\theta$, and \emph{bad} if it is valid, has at least one pair, and is not designable.
+
+A \emph{reduction step} replaces a forest by one of the following, provided that the result is valid and has a pair:
+delete a dot; delete a blocked site; delete a complete sub-forest that contains a pair; keep only one sub-forest; replace a sub-forest that contains a pair by $k$ blocked sites, where $1\le k$ is at most its length.
+The relation \emph{reaches} (\lean{Reaches}) is the reflexive-transitive closure of these steps.
+A bad forest is a \emph{core} if every reduction step from it gives a designable forest.
+A finite set $\mathcal F$ is a \emph{basis} if, for every valid forest $f$, $f$ is bad if and only if $f$ reaches some member of $\mathcal F$.
+
+Blocked sites model the effect of a context.
+A sub-forest that is designable can be replaced by sites that never pair, and the replacement keeps the rest of the problem.
+
+\subsection{No finite basis}
+
+\begin{theorem}\label{thm:hairpin}
+Let $\theta\ge1$.
+\begin{enumerate}[nosep]
+\item (\lean{RNA.Hairpin.Locality.Forest.BandControl.all_positive_marked_depth}) For every $D$ there is a core of nesting depth greater than $D$, and no finite basis exists.
+\item (\lean{Forest.plain_no_finite_forbidden_cover},\\ \lean{Windows.Native.no_plain_forbidden_cover}) For every finite set $\mathcal F$ of bad forests there is a plain bad forest that reaches no member of $\mathcal F$.
+\item (\lean{Forest.no_plain_basis}) There is no finite set of plain forests that is a basis on plain forests.
+\item (\lean{Forest.deep_plain_core}; \lean{Windows.Native.unbounded_cores} for $\theta\ge2$) For every $D$ there is a plain bad forest of nesting depth greater than $D$ whose plain reductions are all designable.
+\end{enumerate}
+\end{theorem}
+
+Part~2 is the strongest form.
+It says that no finite list of intrinsically bad motifs, plain or marked, detects all ordinary undesignable targets.
+The case $\theta=1$ was proved first (\lean{PlainDepthOne.no_plain_forbidden_cover}); the general case uses a different host.
+
+\subsection{The host chain for \texorpdfstring{$\theta=2$}{theta = 2}}
+
+The proof for $\theta\ge2$ starts with a marked host for $\theta=2$.
+It consists of an exterior context, $k$ middle layers and a core of $15$ sites; for $k$ layers it has $9k+26$ sites.
+
+\begin{lemma}[\lean{Windows.Native.bad_host}]\label{lem:host}
+For every $k\ge2$, the host with $k$ layers is bad for $\theta=2$.
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+Three window crops of the host, of $31$, $29$ and $33$ sites, carry finite decision trees over all compatible letter assignments.
+Each leaf either exhibits a legal rival of equal or larger score or records a \emph{state}: a condition on twelve positions, six in each of two adjacent layers.
+The top crop forces the state on the first two layers.
+The middle crop propagates the state from two layers to the next two.
+The bottom crop contradicts the state on the last two layers.
+\lean{NativeWindowChain} tracks the crop embeddings and their shifts at each induction step.
+The argument never assumes that a window design extends to the host.
+\end{proof}
+
+The two \emph{terminal projections} of the host are designable.
+Masking everything outside the chain leaves a fixed bottom target; masking the core leaves a fixed top target with $13$ extra $\C$ sites.
+Both have explicit designs without $\G$ (\lean{NativeProjection}, \lean{NativeBottom}, \lean{NativeTop}).
+Every arc of a projection avoids its mask, so the masked forests are also designable.
+
+\paragraph{From $\theta=2$ to every $\theta\ge2$.}
+For $\theta=2+t$ define the spacing map $g(i)=i+\lfloor i/2\rfloor t$.
+Replace each blocked symbol by a dot and insert $g(i+1)-g(i)-1$ dots after symbol $i$ (\lean{PlainSpace}).
+The arc set of the new target is the image of the old one under $g$, so the result is plain and has the same number of pairs.
+The identity $g(i+2)=g(i)+\theta$ shows that $g$ preserves and reflects the span condition.
+A design of the spaced target restricts to a design of the marked host, so the spaced target is bad.
+The projected designs lift with $\C$ at every inserted site.
+
+\paragraph{Depth.}
+Each of the $k$ spine arcs of the host encloses the whole core and excludes everything outside the chain.
+A reduction that keeps a site in each region must keep all $k$ spine arcs (\lean{Trace.separator_count}), so it has nesting depth at least $k$.
+A reduction of depth less than $k$ therefore loses one region and inherits a projected design.
+With $k=D+2$ this gives part~4, and parts~2 and~3 follow.
+
+\begin{remark}[Locality]
+The predicate ``designable'' is not determined by stars of faces.
+\lean{Locality.P1.refutation} and \lean{Locality.P2.refutation} give forests at $\theta=1$ that are not designable although every face star of them is designable.
+\end{remark}
+
+% =====================================================================
+\section{Wobble pairs}\label{sec:wobble}
+
+In this section $\theta=0$ and the legal pairs are $\A$--$\U$, $\C$--$\G$ and $\G$--$\U$.
+In the \emph{unit model} every legal pair has weight $1$.
+In the \emph{weighted model} WC pairs have weight $2$ and $\G$--$\U$ pairs have weight $1$.
+These are the unit and weighted forms of the Nussinov--Jacobson model of~\cite{hales2017}.
+
+\subsection{Normalization and a decision procedure}
+
+The first tool is normalization.
+
+\begin{lemma}\label{lem:normalize}
+In the unit model, if a word designs $T$, then the word obtained by changing $\G$ to $\A$ on every target $\G$--$\U$ pair, and $\G$ to $\A$ and $\U$ to $\C$ at every unpaired site, also designs $T$.
+A normalized design (WC target pairs and only $\A$ or $\C$ at unpaired sites) for the unit model is a design for the weighted model.
+\end{lemma}
+\formal{\lean{SixPair.normalize_design}, \lean{SixPair.normal_models}}
+
+
+The changes keep the target compatible and can only remove legal alternatives, because $\A$ pairs only with $\U$, a subset of the partners of $\G$, and $\C$ pairs only with $\G$, a subset of the partners of $\U$.
+
+The next results reduce designability to a finite problem on the \emph{skeleton} of the target: the structure obtained by deleting all unpaired sites.
+For a design, each maximal run of unpaired sites (a \emph{gap}) can be clipped to a bounded length without changing designability (\lean{WeightedKernel.weighted_gap_kernel}, \lean{UnweightedKernel}).
+
+\begin{theorem}[\lean{DirectInput.decideTarget}]\label{thm:decide}
+In both wobble models, designability of an arbitrary target is decidable by a procedure that extracts the skeleton and the gap vector, clips the gaps, and enumerates budget vectors on the skeleton.
+The procedure is proved correct in Lean for every finite target.
+\end{theorem}
+
+\Cref{thm:decide} settles decidability, but the procedure is exponential in the skeleton.
+The structural results below explain which targets are designable.
+
+\subsection{Unpaired sites need mixed letters}
+
+In the strict WC model, the constructions of~\cite{boury2025,jogalekar2026,pomirleanu2026general} can use one letter at all unpaired sites of a face.
+In the unit wobble model this is false.
+
+\begin{theorem}\label{thm:commongap}
+The target $T_{26}=\db{((.)(.))((.)(.))(((.)(.)))}$ on $26$ sites, with $10$ pairs, is designed in the unit model by
+\[
+\db{ACAGGACUUUCACAGACUUCACAGAG}.
+\]
+No word that carries the same letter at all six unpaired sites designs $T_{26}$ in the unit model.
+\end{theorem}
+\formal{\lean{CommonGap.mixed_designs}, \lean{CommonGap.separation}}
+
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig-commongap.pdf}
+\caption{\Cref{thm:commongap}: the target $T_{26}$ and its designing word. The unpaired sites $2,5,10,13,19,22$ carry $\A$, $\A$, $\C$, $\A$, $\C$, $\A$.}
+\label{fig:commongap}
+\end{figure}
+
+For the positive half, give each target arc cost $11$ and each other legal arc cost $12$; an interval table bounds every structure by $110=10\cdot11$, so a structure with ten arcs that differs from the target is impossible.
+For the negative half, a normalized word with a common unpaired letter is determined by ten endpoint letters and one dot letter.
+A list of $41$ explicit ten-pair rivals covers all $4^{10}$ endpoint assignments for each dot letter.
+Normalization (\cref{lem:normalize}) extends the exclusion to all words.
+Replacing site $2$ by a run of $n-25$ equal letters gives an example at every length $n\ge26$.
+An exhaustive enumeration through length $25$ shows that $26$ is the minimum length; this last fact is computational.
+
+\subsection{The class \texorpdfstring{$\GOne$}{G1} and nine branching faces}
+
+\begin{definition}[\lean{G1}, \lean{branchCount}]\label{def:g1}
+A target is in $\GOne$ if every face has paired degree at most $4$ and every face that contains an unpaired site is neither a branching face nor adjacent to one in the face tree.
+The exterior face counts as a face.
+The \emph{branch count} of $T$ is its number of branching faces.
+\end{definition}
+
+The class has no restriction on helix lengths, the number of unpaired sites per face, or the plane order of children.
+
+\begin{theorem}[\lean{SixPair.Planted.nine_allC}]\label{thm:nine}
+Let $T$ be a target in $\GOne$ with at most nine branching faces.
+Then some word designs $T$ simultaneously in the unit model and in the weighted model, uses only WC pairs on the target, and carries $\C$ at every unpaired site.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+The construction plants a path through the tree of branching faces from one leaf to another.
+Along this path it assigns forward letters so that the incident ports at each face are distinct.
+Side branches attach to faces of the path, and guardedness forces the two adjacent path edges to be horizontal there, so their ports are $\G$ and $\C$ and the two visits give distinct $\A$--$\U$ orientations to the sides.
+With at most nine branching faces a suitable path and orientation always exist; this case analysis is the content of \lean{G1NineDesign} and its imported modules.
+A readout argument then shows that the rendered word, read on the original sites, has distinct letters in each face row, which implies uniqueness by the normal-rival theorem and transfers to the weighted model by \cref{lem:normalize}.
+\end{proof}
+
+An earlier route through colourings of every leaf failed: the leaf premise is false for the target \db{()((()())(()()))((()())(()()))} (\lean{G1LeafObstruction.two_heavy_unrealizable}).
+The planted path avoids this obstruction.
+
+\subsection{Ten branching faces}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[scale=0.82]{figures/fig-yjunction.pdf}
+\caption{The face tree of the 10-branch obstruction $Y_{19}$ (\cref{thm:ten}). A central face carries one terminal arm and three spokes of lengths $4$, $7$ and $10$. Each spoke ends in a face with one terminal arm and two adjacent branching faces, each with three terminal arms. All $22$ terminal arms have length $r=19$.}
+\label{fig:y}
+\end{figure}
+
+\begin{theorem}\label{thm:ten}
+The target $Y_{19}$ of \cref{fig:y}, with $1{,}684$ sites, $445$ pairs and $794$ unpaired sites, is in $\GOne$, has ten branching faces of paired degree four, and is designable in neither the unit nor the weighted model.
+\end{theorem}
+\formal{\lean{SixPair.Chart.Semantics.concrete_exclusion}, \lean{SixPair.WeightedSemantics.no_design}}
+
+
+Together with \cref{thm:nine}, ten is the smallest branch count of an undesignable target in $\GOne$.
+
+\begin{proof}[Proof outline]
+Suppose a word designs $Y_{19}$ in the unit model.
+By \cref{lem:normalize} we may assume WC target pairs and $\A$ or $\C$ at unpaired sites.
+Three local rules follow.
+Two equal ports at a face permit a two-arc exchange, so all ports of a face are distinct.
+An unpaired site cannot carry a letter of the family of an incident arc, since the light endpoint of that arc could pair with it instead.
+At a face of paired degree two with unpaired sites, the two arcs have equal forward letters.
+These rules leave one letter variable for each of $59$ classes of arcs, and the unpaired letters are determined by the families.
+
+Each of $51{,}367$ explicit rival structures with $445$ pairs gives a clause: at least one of its new arcs fails WC compatibility.
+With domain and gate clauses, the formula has $8{,}160$ Boolean variables and $180{,}460$ clauses.
+An LRAT certificate of $498{,}188$ proof steps refutes it.
+The Lean theorem \lean{concrete_exclusion} states: if the chart of the target passes a Boolean check, if every clause carries a valid reason with respect to the actual arcs, and if the LRAT checker of the Lean standard library accepts the certificate, then no word designs the target.
+
+For the weighted model, \lean{WeightedSemantics.no_design} has the same form with threshold gates interpreted by the actual pair weights.
+Its compact formula has $91{,}901$ clauses and its certificate has $1{,}956{,}430$ steps.
+\end{proof}
+
+\begin{remark}[Trusted base]\label{rem:trust}
+The implications in \cref{thm:ten} are kernel-checked.
+Their Boolean premises, chart validity, reason validity and \lean{LRAT.check}, are evaluated by a compiled run of the Lean checker on the certificate files (\lean{Chart.Archive.run}, \lean{WeightedCompact.run}).
+This run trusts the Lean compiler and runtime in addition to the kernel; it does not use \lean{native_decide} or any added axiom.
+The same holds for \cref{thm:cliff,thm:seam}.
+The certificate files and the replay commands are in \lean{witnesses/} (\cref{sec:software}).
+\end{remark}
+
+\subsection{A sharp cliff in arm length}
+
+Let $Y_r$ be the target of \cref{fig:y} with all $22$ terminal arms of length $r$.
+Thus $Y_{19}$ is the target of \cref{thm:ten}, $Y_{15}$ has $1{,}332$ sites, and $Y_{16}$ has $1{,}420$ sites and $379$ pairs.
+
+\begin{theorem}\label{thm:cliff}
+In both the unit and the weighted model, $Y_r$ is designable if and only if $r\le15$.
+\end{theorem}
+\formal{\lean{SixPair.UniformY.lowerCertificate}, \lean{SixPair.UniformY.upperCertificate}, \lean{SixPair.ShortRun.certificate}}
+
+\begin{proof}
+A design of $Y_{r+1}$ restricts to a design of $Y_r$: restrict the word to the shorter arms and adjoin the removed arcs to any competitor; a competitor that ties or wins on $Y_r$ lifts to one on $Y_{r+1}$.
+So designability is monotone decreasing in $r$ (\lean{G1TipEmbedding}).
+For $r=15$ an explicit word designs $Y_{15}$ with unique optimum $357$ in the unit model and $714$ in the weighted model; \lean{UniformY.lowerCertificate} checks it and transfers it to every $r\le15$.
+For $r=16$, \lean{ShortRun.certificate} returns a proof that $Y_{16}$ is designable in neither model, and \lean{UniformY.upperCertificate} transfers this to every $r\ge16$.
+Its formula has $10{,}958$ variables and $102{,}991$ clauses, and reuses the refutation of the weighted formula of $Y_{19}$ together with $684$ residual clauses, each of which is derived from the shorter formula by a checked LRAT block (\lean{ResidualCover.block_sound}).
+\end{proof}
+
+\Cref{fig:cliffs} summarizes \cref{thm:nine,thm:ten,thm:cliff}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig-cliffs.pdf}
+\caption{Two thresholds in the wobble models. Top: designability in $\GOne$ by number of branching faces (\cref{thm:nine,thm:ten}). Bottom: the uniform family $Y_r$ (\cref{thm:cliff}).}
+\label{fig:cliffs}
+\end{figure}
+
+\subsection{Stack insertion}
+
+In the strict WC model, adding a pair to a long helix seems to preserve designability.
+In the wobble models it can destroy it, even when every nucleotide may be redesigned.
+
+\begin{theorem}[\lean{SixPair.Seam12Witness.certificate}]\label{thm:seam}
+There is a target $Y'$ on $1{,}418$ sites with $378$ pairs such that:
+$Y'$ is designable in both models, with unique optimum $378$ in the unit model and $756$ in the weighted model for the same word;
+and inserting one pair, immediately nested inside an existing pair, gives $Y_{16}$, which is designable in neither model.
+\end{theorem}
+
+The source $Y'$ is $Y_{16}$ with the arc $(515,573)$ removed; its outer neighbour $(514,574)$ stays.
+The certificate checks the source word with an interval table in which every target arc costs $1{,}419$ and each other arc one unit more, so the root bound is $378\cdot1{,}419=536{,}382$.
+The parent exclusion is \cref{thm:cliff}.
+
+% =====================================================================
+\section{Balanced composition and bounded runs}\label{sec:balanced}
+
+In this section the pairs are strict WC with $\theta=0$.
+A word $w$ of length $n$ is \emph{balanced} if $2n\le5\,\GC(w)\le3n$, that is, its GC fraction lies in $[40\%,60\%]$, and its \emph{run} $\run(w)$ is the length of its longest block of equal letters.
+We ask for designs that are balanced and have run at most $3$.
+
+\subsection{A small example}
+
+\begin{example}\label{ex:six}
+The target \db{.((.))} is designed by \db{ACACUG}, which is balanced and has run $1$.
+In every balanced word compatible with this target the two unpaired sites have different GC classes.
+So a uniform letter at unpaired sites is impossible under balance even for six sites.
+\end{example}
+\formal{\lean{RankedCover.six_designed}, \lean{RankedCover.six_dot_classes}}
+
+
+\subsection{A ranked-cover lemma}
+
+All positive results of this section use one uniqueness criterion.
+
+\begin{lemma}\label{lem:ranked}
+Let $w$ be compatible with a target $T$ with $p$ pairs.
+Suppose that there are a slot map $\sigma$ from arcs to $\{1,\dots,p\}$ and a rank map $\rho$ from arcs to $\N$ such that:
+two distinct compatible arcs in the same slot cannot coexist in a structure;
+and for every compatible arc $a\notin T$ there is a slot $s$ such that every compatible arc $b$ in slot $s$ that coexists with $a$ satisfies $b\notin T$ and $\rho(b)<\rho(a)$.
+Then $w$ designs $T$.
+\end{lemma}
+\formal{\lean{RNA.Balanced.Cover.unique_of_ranked_cover}}
+
+
+The first condition bounds every structure by $p$ arcs.
+The second shows that a structure with $p$ arcs that contains a non-target arc contains one of smaller rank, which is impossible for the arc of least rank.
+
+\subsection{Stacks, hairpins and sibling hairpins}
+
+Let $\mathrm{op}(i)$ be $\A$ for even $i$ and $\C$ for odd $i$.
+
+\begin{theorem}\label{thm:stack}
+Let $\mathrm{stack}(p)$ be the fully paired stack of $p$ arcs on $2p$ sites.
+A word exists that designs $\mathrm{stack}(p)$, is balanced, and has run $1$, if and only if $p\notin\{1,3\}$.
+For $p\in\{1,3\}$ no compatible word is balanced.
+\end{theorem}
+\formal{\lean{stack_exact}, \lean{stack_balanced_design}}
+
+
+For $p$ even or $p\ge5$ the word $\mathrm{op}(0)\cdots\mathrm{op}(p-1)$ followed by its reverse complement works.
+For $p\in\{1,3\}$ every compatible word has $\GC$ equal to twice the number of $\C$--$\G$ arcs, and no even number lies in the balanced window $[0.8p,1.2p]$.
+
+\begin{theorem}\label{thm:hairpin-bal}
+Let $\mathrm{hp}(p,m)$ be the hairpin with a stem of $p$ arcs and a loop of $m$ unpaired sites.
+The word that writes $\mathrm{op}(0)\cdots\mathrm{op}(p-1)$, then $m$ copies of $\mathrm{op}(p)$, then the reverse complement of the opening strand, designs $\mathrm{hp}(p,m)$ for every $p\ge1$ and $m\ge0$.
+Its GC count is $2\lfloor p/2\rfloor+m\,(p\bmod 2)$.
+If $1\le m$ and $2m\le p$, it is balanced with run $\max(1,m)$; in particular, for $1\le m\le3$ and $p\ge2m$ it is balanced with run at most $3$.
+\end{theorem}
+\formal{\lean{hairpin_balanced_design}, \lean{hairpin_run_three_design}}
+
+
+The uniqueness proof is an instance of \cref{lem:ranked}.
+Every compatible arc joins the opening strand or the loop to the closing strand, so the right endpoints fill $p$ slots.
+At the deepest slot the left endpoint cannot be in the loop, because the loop letter differs from the opening letter complementary to that slot.
+Hence the left endpoints are exactly $0,\dots,p-1$.
+
+\begin{theorem}\label{thm:sibling}
+For two adjacent hairpins $\mathrm{hp}(p,m)\,\mathrm{hp}(q,k)$, the concatenation of the two words of \cref{thm:hairpin-bal} designs the target for all $p,q\ge1$ and $m,k\ge0$.
+If $1\le m\le3$, $2m\le p$, $1\le k\le3$ and $2k\le q$, it is balanced with run at most $3$.
+\end{theorem}
+\formal{\lean{sib_unique}, \lean{sib_run_three_design}}
+
+
+For $K\ge3$ siblings the natural extension with alternating orientations fails: in $400$ random instances for each $K=3,\dots,6$, the resulting word had a tie every time.
+We have no general construction for multiloops; see \cref{prob:balanced}.
+
+\subsection{Local relaxation is not exact}
+
+A natural heuristic replaces global uniqueness by local tests on each face: at most two incident arcs of the face open with a letter of each GC class, all unpaired sites of the face have one GC class, and that class differs from the class of every opening letter on the face.
+Call a word that passes these face tests \emph{locally admissible} (\lean{localClasses}).
+On the motif-free class without isolated pairs and with dots only on faces of paired degree at most two, one may ask whether every GC count that a locally admissible word attains is also attained by a design.
+
+\begin{theorem}[\lean{RNA.Balanced.Gap49.relaxation_gap}]\label{thm:gap49}
+Let $T_{49}$ be the target on $49$ sites
+\[
+\db{((...))((...((...))))((...((...))))((...((...))))}.
+\]
+$T_{49}$ satisfies the structural conditions above.
+For $g\in\{21,28\}$ some locally admissible word has GC count $g$, but no word with GC count $g$ designs $T_{49}$.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig-gap49.pdf}
+\caption{The target $T_{49}$ of \cref{thm:gap49}.}
+\label{fig:gap49}
+\end{figure}
+
+The balanced window for $n=49$ is $20\le\GC\le29$.
+Both $21$ and $28$ lie inside it, so the local relaxation overestimates the balanced design space.
+Designs exist for every GC count from $22$ to $27$; the package includes the six words and checks them by exact dynamic programming.
+The Lean proof enumerates $163$ blocks of rival moves (\lean{GapMoves0}--\lean{GapMoves4}) and checks each with kernel reduction.
+
+\subsection{An exact optimizer}
+
+\begin{theorem}\label{thm:optimizer}
+There is an executable Lean function $\mathrm{optimize}(T,\mathrm{allowed})$ that takes a target $T$ and a predicate on GC counts and returns either nothing or a word $v$.
+If it returns $v$, then $v$ designs $T$, $\mathrm{allowed}(\GC(v))$ holds, and $\run(v)\le\run(w)$ for every word $w$ that designs $T$ with $\mathrm{allowed}(\GC(w))$.
+It returns nothing exactly when no such word exists.
+For a target with $p\ge1$ pairs it examines at most $4^p2^{p+1}$ candidate words, and its interval dynamic program performs at most $4^p2^{p+1}M^3$ split checks, where $M=2p+p(2p+1)$.
+\end{theorem}
+\formal{\lean{Compressed.optimize_spec}, \lean{optimize_value}, \lean{compressed_paired_refinement}}
+
+
+Two ideas give the bound.
+First, a design can be normalized so that each face with unpaired sites uses at most two letters, and there are at most $p+1$ faces (\lean{faceWords_complete}).
+Second, two consecutive unpaired sites have the same enclosing arcs, so uniqueness can be decided on a \emph{capped tape} with at most $p$ consecutive unpaired sites (\lean{cappedTape_correct}); its length is at most $M$.
+GC and run are evaluated on the full word, never on the capped tape: the control \db{GGAAAACC} has run $4$ and GC $50\%$, while its capped tape has run $2$ and GC outside the window.
+For targets without pairs the optimizer is exact in closed form (\lean{PairFree.optimum_spec}): it needs $n+1$ candidates and its optimal run is $\lceil a/(b+1)\rceil$ for majority and minority counts $a$ and $b$.
+
+The Lean theorems bound the number of candidates and split checks.
+They do not model compiler run time.
+Under the usual word-RAM cost of the remaining scans, the optimizer runs in time $f(p)\cdot\mathrm{poly}(n)$, which is fixed-parameter tractable in the number of pairs.
+
+% =====================================================================
+\section{Software, formal verification, and interactive companion}\label{sec:software}
+
+The package \lean{rna-designability/} has four parts: the manuscript, the Lean development (\lean{formal/}), the certificate files (\lean{witnesses/}), and the companion application (\lean{companion-app/}).
+
+\subsection{Lean development}
+
+The Lean development uses Lean~4 \lean{v4.34.0-rc1}, Mathlib at the same tag, and the RNA library of~\cite{jogalekarlean} at commit \lean{bf7541f}, which supplies \lean{SecondaryStructure}, \lean{UniqueDesigns}, \lean{MotifFree} and the maximal-helix predicates.
+The $283$ modules are grouped into four libraries, one for each model:
+\lean{IsolatedPairs} ($68$ modules), \lean{HairpinMinimum} ($75$), \lean{WobbleModels} ($102$) and \lean{BalancedDesign} ($38$).
+Each declaration in \cref{tab:summary} lives in the library of its section; for example \lean{ExchangeColor.designable_iff} is in \lean{formal/IsolatedPairs/ExchangeColor.lean}.
+
+The script \lean{formal/verify_all.sh} runs four checks:
+\begin{enumerate}[nosep]
+\item \lean{lake build} of all four libraries;
+\item \lean{leanchecker}, an independent replay of every module through the kernel;
+\item \lean{#print axioms} for each headline theorem, with a test that only \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} occur;
+\item a scan of the sources for \lean{sorry}, \lean{admit}, \lean{native_decide}, \lean{axiom}, \lean{implemented_by} and \lean{extern}.
+\end{enumerate}
+Several finite checks use \lean{decide +kernel}, which reduces in the kernel and adds no axiom.
+
+\subsection{Certificate files}
+
+The three runtime certificates of \cref{rem:trust} need data files: the target in dot-bracket form, the chart, the clause reasons, and the LRAT proofs.
+The folder \lean{witnesses/} holds these files, compressed, with a replay script for each certificate.
+The script \lean{witnesses/replay.sh} decompresses the inputs and runs the Lean checks \lean{Chart.Archive.run}, \lean{WeightedCompact.run}, \lean{ShortRun.run}, \lean{UniformY.lowerCertificate}, \lean{UniformY.upperCertificate} and \lean{Seam12Witness.certificate}.
+The LRAT format is the standard clausal proof format~\cite{wetzler2014,cruzfilipe2017}; the checker is the one in the Lean standard library, and its soundness is part of that library.
+The witness folder also contains the small positive witnesses of this paper and the six balanced words for $T_{49}$.
+
+\subsection{Command-line certifier}
+
+The script \lean{companion-app/cli/rna_cert.py} is a Python~3 program without dependencies.
+For a dot-bracket target and a model it searches for a word, verifies it with the exact interval dynamic program, and prints either the certified unique optimum or a rival structure.
+For example,
+\begin{center}
+\lean{python3 cli/rna_cert.py "(..)(..)(..)" --model iso}
+\end{center}
+reports that the target of \cref{ex:three} has no design.
+For short targets the search is exhaustive and the answer is a decision; for long targets a failed search is reported as such and never as a proof of impossibility.
+
+\subsection{Interactive companion}
+
+The folder \lean{companion-app/} contains a browser application.
+It is a static page: it needs no server, and a local file server is only needed because browsers do not load module workers from \lean{file://} addresses.
+All computation runs in the browser with an exact interval dynamic program that returns the maximum score and the number of optimal structures, so ``$1$'' certifies a unique optimum.
+On a $1{,}684$-site target the dynamic program takes a few hundred milliseconds.
+The application has three views.
+\begin{enumerate}[nosep]
+\item \emph{Play.} The reader assigns nucleotides to small targets and sees at once either the rival fold that defeats the word or a certified unique optimum.
+The last level is an undesignable target, and the application proves this by exhaustive search.
+\item \emph{Discoveries.} Six plates illustrate the main theorems with parameter sliders: the repeat family $T(r)$ and the general-$k$ obstruction families of \cref{sec:isolated}, the host chain of \cref{sec:hairpin}, the $9$ versus $10$ branch threshold and the arm cliff of \cref{sec:wobble}, and the balanced families of \cref{sec:balanced}.
+Each plate names the Lean declarations that settle it.
+\item \emph{Sandbox.} The reader pastes any dot-bracket structure and selects one of six models: strict WC with $\theta=1$ or $\theta=2$, isolated pairs, unit wobble, weighted wobble, and balanced 40--60\% GC with run at most $3$.
+The application first tries a construction proved in Lean whose hypotheses hold, then a local search, and reports a certified design or a rival.
+\end{enumerate}
+The test file \lean{test_solver.mjs} checks the solver against hand-computed optimum counts, the exact decisions of \cref{thm:boundary}, the recorded wobble witnesses, every balanced word of \cref{sec:balanced}, and the agreement between the browser core and the command-line certifier.
+
+% =====================================================================
+\section{Open problems}\label{sec:open}
+
+The results above settle locality questions; they leave algorithmic and structural questions open.
+
+\begin{problem}[Isolated pairs]\label{prob:pumping}
+Find an effective characterization of designability for eligible targets in the strict WC model.
+By \cref{thm:nocatalogue} it cannot be a finite list of patterns under re-cut occurrence, but \cref{thm:exchange} suggests a characterization by bounded-width exchanges.
+A related question: for a helix of length $\ell\ge3$, is designability invariant under inserting one pair?
+\Cref{thm:boundary} shows that the threshold must be measured on the shorter helix; the census supports the statement through $n\le17$.
+\end{problem}
+
+\begin{problem}[Minimum hairpin length]
+For $\theta\ge1$, is designability decidable in polynomial time?
+\Cref{thm:hairpin} excludes finite motif lists, but it does not exclude an automaton or a dynamic program over the face tree.
+The biologically standard case $\theta=3$ is of particular interest.
+\end{problem}
+
+\begin{problem}[Complexity]
+Determine the complexity of designability in each of the four models: is it in P, or NP-hard?
+Bonnet, Rz\k{a}\.zewski and Sikora proved hardness for energy models~\cite{bonnet2020}; for the maximum-pair models of this paper no hardness result is known.
+For the wobble models, \cref{thm:decide} gives decidability but an exponential bound.
+\end{problem}
+
+\begin{problem}[Wobble pairs]
+Characterize designability in $\GOne$ for ten or more branching faces.
+Does stack insertion preserve designability for targets in $\GOne$ with at most nine branching faces?
+Is the weighted model always at least as permissive as the unit model on $\GOne$?
+\end{problem}
+
+\begin{problem}[Balanced design]\label{prob:balanced}
+Give balanced designs with run at most $3$ for multiloops with three or more siblings, or show that some motif-free target without isolated pairs has designs but no balanced design with run at most $3$.
+\Cref{thm:gap49} shows that the local face relaxation cannot answer this question by itself.
+\end{problem}
+
+\begin{problem}[Thermodynamic models]
+Extend certified designability to integer nearest-neighbour energy models of Turner type~\cite{turner2010}.
+The methods of this paper, exact interval programs with weighted arcs and LRAT certificates for finite exclusions, apply to integer energies in principle, but stacking and loop terms break the arc-additive structure that the uniqueness lemmas use.
+\end{problem}
+
+% =====================================================================
+\section*{Data and code availability}
+
+The manuscript source, the Lean development, the certificate files and the companion application are available in the folder \lean{rna-designability} of the repository \url{https://github.com/sparklesviii23/bio-works}.
+Run \lean{formal/verify_all.sh} to rebuild and check all formal proofs, and the scripts in \lean{witnesses/} to replay the runtime certificates.
+
+\section*{Acknowledgements}
+
+The formal development builds on the open Lean library of A.~S.~Jogalekar~\cite{jogalekarlean}, released under the Apache License 2.0, and on Mathlib.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,131 @@
+# Designability — a nocturnal companion to the RNA proofs
+
+An interactive companion to the paper on **combinatorial RNA designability**, formalised in Lean 4.
+**Play** is a puzzle: paint A, C, G, U onto glowing beads so only the silver arches form, with no rust-red rival fold. Six levels end on a shape that no sequence can lock, and the game proves it. **Discoveries** opens the six research plates with their k sliders. **Sandbox** takes any dot-bracket structure and any model, and shows a certified unique design or the rival fold that defeats it. Progress is saved in `localStorage`.
+
+*Student research by Pomirleanu Vlad-Andrei.*
+
+The site is fully static: HTML, CSS, ES modules and a Web Worker. It has no backend and no build step. The only network request is for web fonts, and the page falls back to local serif and monospace fonts without it.
+
+## Launch it locally
+
+```bash
+cd companion-app
+python3 -m http.server 8000
+```
+
+Then open <http://localhost:8000>. A server is needed because browsers do not load ES-module workers from `file://` pages.
+
+## Publish on GitHub Pages
+
+1. On GitHub, open **Settings → Pages** of the `bio-works` repository.
+2. Under **Build and deployment**, choose **Deploy from a branch**, pick `main` and the folder `/ (root)`, and save.
+3. The app is then served at `https://sparklesviii23.github.io/bio-works/rna-designability/companion-app/`.
+
+Theorem paths in the app link to `https://github.com/sparklesviii23/bio-works/blob/main/rna-designability/` (the constant `REPO_BASE` in `app.js`). All other paths in the app are relative, so the folder also works from any other static host.
+
+## The model
+
+A structure is a noncrossing partial matching of the sites. A pair (i, j) is allowed when j − i > θ and its letters pair in the model, and the score is the sum of the pair weights. A word **designs** a target when the target is its *unique* maximum-score structure.
+
+| Model in the app | Pairs and weights | θ | Extra demands |
+|---|---|---|---|
+| Strict Watson–Crick (θ = 1) | AU, GC = 1 | 1 | — |
+| Strict Watson–Crick (θ = 2) | AU, GC = 1 | 2 | — |
+| Isolated Pairs | AU, GC = 1 | 0 (adjacent pairs allowed) | — |
+| Wobble GU — Unweighted | AU, GC, GU = 1 | 0 | — |
+| Wobble GU — Weighted | AU, GC = 2; GU = 1 | 0 | — |
+| Balanced Design | AU, GC = 1 | 0 | 2n ≤ 5·GC ≤ 3n, max run ≤ 3 |
+
+## What the page can certify, and how
+
+The inspector keeps three kinds of evidence apart.
+
+- **Certified by Lean theorem.** The designer first tries a construction proved in Lean whose hypotheses hold for the target: the general-k R1/R2 word (`ContourProof.all_targets`), `stackWord`, `hairpinWord` and `sibWord` (`RNA.Balanced.Cover`). For G1 targets with at most nine branching faces in the wobble models, `SixPair.Planted.nine_allC` guarantees that an all-C design exists, and the designer searches in that shape. Gallery plates also attach the Lean theorem that settles their exact target.
+- **Verified by exact DP in browser.** Every word is checked by an exact interval dynamic program. It computes the maximum score and the number of maximum structures, saturating at 2⁵², so "1" means a certified unique optimum. The cost is O(n³). A 1,684-site Y takes a few hundred milliseconds.
+- **Obstruction / rival fold.** When the target is not the unique optimum, the solver extracts an actual rival. It walks the target's own decomposition and leaves it at the first interval where another optimal choice exists, so the rival is optimal. The engraving shows it in rust below the baseline.
+- **Decide exactly.** For small targets (up to about 30 sites) the exhaustive search is a complete decision. It assigns letters from right to left, filling one DP row per site. It prunes a branch as soon as a target-closed interval no longer has the target as its unique optimum, because a rival inside such an interval extends to a rival of the whole target. Letter symmetries of the model fix the last site. This reproduces `PumpBoundary.boundary` and `TripleWitness.obstruction` in well under a second.
+
+When the local search fails to find a design, the page says so. That is never presented as a proof of impossibility.
+
+## Gallery of Discoveries
+
+| Plate | Paper section | What it shows | Lean declarations |
+|---|---|---|---|
+| I · 9 vs. 10 branches | 5, wobble | k-slider over G1 caterpillars with k branching faces; the 1,684-site 10-branch obstruction | `SixPair.Planted.nine_allC`, `SixPair.Chart.Semantics.concrete_exclusion`, `SixPair.WeightedSemantics.no_design` |
+| II · 15 vs. 16 arms | 5, wobble | the 1,332-site arm-15 Y with its designer, verified live; the 1,420-site arm-16 Y | `SixPair.ShortRun.certificate` |
+| III · seam 12 | 5, wobble | the 1,418-site source (unit 378, weighted 756, both unique) and its one-pair expansion | `SixPair.Seam12Witness.certificate`, `SixPair.ShortRun.certificate` |
+| IV · antichain | 3, isolated pairs | r-slider over T(r) = L·G(Fʳ(H))·L; exact decisions for `(..)(..)(..)`, the pump boundary and the 26-site triple witness | `RepeatWindows.undesignable`, `RepeatCatalogue.no_bounded`, `ChainObstructions.no_finite_catalogue`, `EligibleAntichain.antichain`, `ExchangeColor.designable_iff`, `PumpBoundary.boundary` |
+| V · no finite motifs | 4, θ ≥ 2 | k-slider over the native host chain (× = blocked site) | `…Windows.Native.bad_host`, `…no_plain_forbidden_cover`, `…unbounded_cores`, `RNA.Hairpin.Locality.Forest.plain_no_finite_forbidden_cover` |
+| VI · balanced | 6, balanced | hairpins, stacks and sibling pairs with the Lean words; gap49 witnesses for GC 22–27 | `…stack_balanced_design`, `…hairpin_run_three_design`, `…sib_run_three_design`, `RNA.Balanced.Gap49.relaxation_gap`, `RNA.Balanced.Compressed.optimize_spec` |
+
+Two honest notes on scope:
+
+- The ten-branch exclusions are kernel-checked semantics plus a runtime evaluation of their Boolean premises. Plate I says so.
+- The arm-16 certificate `SixPair.ShortRun.certificate` settles the arm threshold at 16 in both models. Plate II says so.
+
+## Companion CLI
+
+`cli/rna_cert.py` is pure Python 3 with no dependencies. It mirrors `rna-core.js` line for line: the same DP, the same tie order, and the same seeded mulberry32 stream. For the same structure, model and seed it therefore prints the same word as the web app.
+
+```bash
+python3 cli/rna_cert.py "(..)(..)(..)" --model iso
+```
+
+```bash
+python3 cli/rna_cert.py "((((((...))))))" --model bal
+```
+
+```bash
+python3 cli/rna_cert.py "((((...))))((((...))))" --model iso --word GGGGAAACCCCGGGGAAACCCC
+```
+
+```bash
+python3 cli/rna_cert.py "$(python3 cli/rna_cert.py --family repeat --k 2)" --model iso
+```
+
+Add `--json` for machine-readable output. The exit status is 0 when a design is certified. Python runs the O(n³) DP about a hundred times slower than the browser, so use the web app for the thousand-site witnesses.
+
+## Tests
+
+```bash
+node test_solver.mjs
+```
+
+The test suite (91 checks) covers the following:
+
+- hand-checked optimum counts;
+- exact decisions matching `PumpBoundary` and `TripleWitness`;
+- the recorded wobble witnesses: seam-12 source 378/1 and 756/1, arm-15 357/1 and 714/1, the 1,684-site witness's shape, and the seam-12 insertion reproducing the arm-16 Y byte for byte;
+- the native host strings against the Lean evaluation in `host-eval.txt`;
+- every Lean balanced word, and all six gap49 witnesses;
+- the R1/R2 construction;
+- agreement between the browser core and the CLI on twelve design problems across all six models.
+
+## Files
+
+| File | Role |
+|---|---|
+| `index.html`, `styles.css` | page and typography (Cormorant Garamond, EB Garamond, JetBrains Mono) |
+| `app.js` | three tabs: Play (puzzle levels, brushes, hints), Discoveries (plates, sliders), Sandbox (editor, certificate inspector) |
+| `levels.js` | the six Play levels, each checked against the solver |
+| `canvas-engraving.js` | stipple/mezzotint renderer: arch and planar views, starbursts, breathing dust |
+| `rna-core.js` | exact DP, rival extraction, constructions, exhaustive decision, families, theorem table |
+| `solver-worker.js` | runs the core off the main thread |
+| `presets.js` | the six gallery plates |
+| `data/witnesses.json` | witness structures and words copied verbatim from the workspace |
+| `cli/rna_cert.py` | command-line twin of the core |
+| `test_solver.mjs` | tests |
+
+## Provenance
+
+The structures and words in `data/witnesses.json` are copied from the certificate files of this package, relative to the `rna-designability` folder:
+
+- `witnesses/wobble/y19-unit/g1-y-compact-witness.db` — 10-branch obstruction (1,684 sites)
+- `witnesses/wobble/y16/short.db` — arm-16 Y (1,420 sites)
+- `witnesses/wobble/y15/end.db`, `witnesses/wobble/y15/word.txt` — arm-15 Y and its designing word
+- `witnesses/wobble/seam12/seam12-record.json` — seam-12 source and its word
+- `witnesses/balanced/gap49-words.json` — gap49 words
+- `witnesses/hairpin/host-eval.txt` — native hosts
+
+The R1/R2 construction follows the proof of `ContourProof.all_targets` (`formal/IsolatedPairs/ContourProof.lean`). The balanced words follow `Stack.lean`, `HairpinDesign.lean` and `Sibling.lean` in `formal/BalancedDesign/`, definition by definition.
