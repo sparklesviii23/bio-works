@@ -1,0 +1,43 @@
+name = "rna_tier1_frontiers"
+version = "0.1.0"
+keywords = ["RNA", "inverse folding", "partition function", "minimum free energy", "verified algorithm", "complexity"]
+defaultTargets = ["Tier1"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.34.0-rc1"
+
+[[require]]
+name = "rna_at_most_two_short_helices_lean"
+git = "https://github.com/ajogalekar/rna-at-most-two-short-helices"
+rev = "bf7541f36d03d935f44745d4fc0a2ffc5f5e20be"
+
+# The libraries of ../turner-designability and ../rna-complexity are read from their source folders and compiled into
+# this package; nothing is written there.
+[[lean_lib]]
+name = "Turner"
+srcDir = "../../turner-designability/formal"
+moreLeanArgs = ["-M", "20000"]
+
+[[lean_lib]]
+name = "FullTurner"
+srcDir = "../../turner-designability/formal"
+moreLeanArgs = ["-M", "20000"]
+
+[[lean_lib]]
+name = "Complexity"
+srcDir = "../../rna-complexity/formal"
+moreLeanArgs = ["-M", "20000"]
+
+# Lean stops with an error instead of exhausting the memory of the machine (limit in MB).
+[[lean_lib]]
+name = "Tier1"
+globs = ["Tier1.+"]
+moreLeanArgs = ["-M", "20000"]
+
+# Command line front end; it imports only modules without Mathlib.
+[[lean_exe]]
+name = "tier1dp"
+root = "Main"
+srcDir = "exe"
