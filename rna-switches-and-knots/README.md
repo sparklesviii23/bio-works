@@ -1,0 +1,40 @@
+# Certified Multi-State, Pseudoknotted, and Biophysical RNA Design Under Nearest-Neighbour Thermodynamics
+
+Pomirleanu Vlad-Andrei
+
+[Manuscript (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Companion frontier package](../rna-grand-frontiers)
+
+The proof package covers two-state and masked switches, pair-count classifications with crossings, and design in an exterior H-type pseudoknot energy model. The companion package adds neutral networks, folding funnels, temperature intervals, homodimers, and synonymous-code design.
+
+## Results and audit
+
+- [Switch and pseudoknot results](SWITCHES_AND_KNOTS_RESULTS.md) gives theorem names, sequences, target structures, and finite enumeration results.
+- [Integer H-type model](PK_MODEL.md) specifies the allowed structures, energy terms, parameter sources, and model limits.
+- [Verification log](formal/verify_all.log) and [headline declaration list](formal/audit/Headline.lean) record 47 builds and kernel replays and 61 theorem audits.
+- The [companion log](../rna-grand-frontiers/formal/verify_all.log) records 45 builds and kernel replays and 88 theorem audits. The combined count is 92 replays, representing 76 distinct module names, and 149 headline declarations.
+
+Both logs report only the standard axioms `propext`, `Classical.choice`, and `Quot.sound` for the headline declarations. Both report that all checked source files passed their proof-token scan. Appendix A of the manuscript maps every headline declaration to a result.
+
+## Reproduce the certificates
+
+Use a fresh checkout or extract the full archive so the two project directories are adjacent. The scripts use POSIX shell commands, Python 3, Git, and `shasum`. Install [Elan](https://github.com/leanprover/elan) and make sure `lake` and `leanchecker` are available in the shell. The two `formal/lean-toolchain` files select `leanprover/lean4:v4.34.0-rc1`, and the Lake manifests pin the Mathlib dependencies.
+
+From the directory that contains both projects, run the following in order.
+
+```sh
+sh rna-switches-and-knots/setup.sh
+(cd rna-switches-and-knots/formal && LEAN_NUM_THREADS=1 lake exe cache get)
+LEAN_NUM_THREADS=1 sh rna-switches-and-knots/formal/verify_all.sh
+(cd rna-grand-frontiers/formal && LEAN_NUM_THREADS=1 lake exe cache get)
+LEAN_NUM_THREADS=1 sh rna-grand-frontiers/formal/verify_all.sh
+```
+
+The setup command installs the bundled Turner library as `turner-designability/` if it is absent. If the directory already exists, setup checks its files against the bundled checksums. The verifier builds and replays one module at a time, audits the headline declarations, checks the proof sources, and compares model parameters with the reference file. Each run writes `formal/verify_all.log` in its project. The run in a fresh checkout starts with an empty project build directory.
+
+To repeat the numerical scans and regenerate certificate data, use a separate checkout with a C++17 compiler. From this project run `sh tools/reproduce.sh`. The companion has its own instructions. Run the numerical scripts outside any ongoing Lean build. The checked-in certificate data suffice for the Lean checks above.
+
+To compile the manuscript from this directory, run `tectonic paper/main.tex`.
+
+## Archive and reuse
+
+Cite the release using [CITATION.cff](CITATION.cff). The [Zenodo metadata](.zenodo.json) describes the software and manuscript. The two projects together form the archive, including the bundled shared library. Code is under MIT, and original manuscript and figures are under CC BY 4.0. See [LICENSE](LICENSE) and the [ViennaRNA copyright notice](library/VIENNARNA-COPYING) for the scope of each licence.

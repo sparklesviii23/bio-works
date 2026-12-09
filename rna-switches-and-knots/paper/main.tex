@@ -1,0 +1,490 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,letterpaper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs,longtable,tabularx}
+\usepackage{placeins,tikz}
+\usetikzlibrary{arrows.meta,backgrounds,fit}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Certified Multi-State, Pseudoknotted, and Biophysical RNA Design Under Nearest-Neighbour Thermodynamics},
+  pdfauthor={Pomirleanu Vlad-Andrei},
+  pdfkeywords={RNA inverse folding, formal verification, pseudoknots, nearest-neighbour thermodynamics}
+}
+\definecolor{bluefold}{HTML}{15617A}
+\definecolor{redfold}{HTML}{A14832}
+\definecolor{greenfold}{HTML}{406948}
+\definecolor{guide}{HTML}{CED9DC}
+\definecolor{ink}{HTML}{18282E}
+\color{ink}
+\newcommand{\leanname}[1]{\textup{\texttt{\detokenize{#1}}}}
+\newcommand{\rna}[1]{\textup{\texttt{\detokenize{#1}}}}
+\newcommand{\kcal}{\ensuremath{\mathrm{kcal\,mol^{-1}}}}
+\newcommand{\degC}{\ensuremath{\,{}^{\circ}\mathrm C}}
+\newcommand{\Molar}{\ensuremath{\mathrm{mol\,L^{-1}}}}
+\newcommand{\micromolar}{\ensuremath{\mu\mathrm{mol\,L^{-1}}}}
+\newcommand{\PK}{\mathcal{S}_{\mathrm H}}
+\newtheorem{result}{Result}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\emergencystretch}{2em}
+
+\title{\bfseries Certified Multi-State, Pseudoknotted, and Biophysical RNA Design Under Nearest-Neighbour Thermodynamics}
+\author{Pomirleanu Vlad-Andrei}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+RNA inverse folding can impose several conditions on the same sequence. This study uses Lean to verify those conditions in discrete and nearest-neighbour models. Three bistable sequences assign at least \(46.12\%\) probability to each of two equally favourable folds and have barriers of at least \(12.1~\kcal\) in both directions. Two further sequences switch their preferred fold when a specified region must stay unpaired. In a Watson--Crick pair-count model with no minimum loop length, the designable unrestricted matchings and the designable two-page H-types admit exact classifications. An exterior H-type energy model gives four finite designs, an obstruction for stems of at most two pairs, and a family with an exact gap of \(3.40~\kcal\). For five further design problems, the certificates give six point-mutation islands for one fold, distinct barrier bounds for two sequences with the same fold, continuous temperature guarantees on \(20\degC\) to \(42\degC\), a universal homodimer obstruction at the standard concentration, and design and impossibility results under a fixed translation. The two proof projects audit 149 headline declarations. All conclusions refer to the stated models.
+\end{abstract}
+
+\section{Introduction and theorem map}\label{sec:intro}
+
+Inverse folding seeks a sequence with a prescribed structure as its unique minimum-free-energy fold. The requirement concerns every compatible competitor in the chosen structure class. Multistable design further controls several folds and their relative energies \cite{flamm}. Probability depends on the full partition sum \cite{mccaskill}. A barrier bound must account for all paths between structures. A sequence can satisfy one of these conditions and fail another.
+
+The results use three settings. First, Full Turner 2004 describes noncrossing structures at \(37\degC\), with the ViennaRNA \rna{-d2} dangling-end convention \cite{mathews,turner,lorenz}. Second, a pair-count model uses only strict Watson--Crick pairs and permits different classes of crossings. Third, an integer energy model adds a restricted class of exterior H-type pseudoknots. Neutral networks, folding barriers, temperatures, homodimers, and fixed translations use the noncrossing model or the extensions specified below.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Master theorem table. The counts come from the two axiom audit lists. Appendix~\ref{sec:index} gives every declaration and its group.}
+\label{tab:master}
+\begin{tabularx}{\linewidth}{@{}Xlr@{}}
+\toprule
+Result group & Section & Declarations\\
+\midrule
+Switch foundations, finite designs, obstructions, and family & \ref{sec:switches} & 21\\
+Watson--Crick crossings and H-type classification & \ref{sec:crossing} & 15\\
+H-type energy model, certificates, and obstructions & \ref{sec:pkenergy} & 25\\
+Neutral networks & \ref{sec:neutral} & 17\\
+Energy barriers and folding funnels & \ref{sec:funnel} & 17\\
+Continuous temperature intervals & \ref{sec:thermal} & 17\\
+Homodimers and concentration & \ref{sec:dimer} & 24\\
+Fixed translation and forbidden patterns & \ref{sec:codons} & 11\\
+Enthalpy and dimer energy comparisons & \ref{sec:verification} & 2\\
+\midrule
+Total & & 149\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+\section{Models and certificates}\label{sec:methods}
+
+A structure is a matching of nucleotide positions. In the noncrossing case, two paired arcs cannot have interleaved endpoints. The thermodynamic model admits A--U, C--G, and G--U pairs and their reverse orientations. A compatible structure \(S\) of sequence \(w\) has free energy \(E_w(S)\). A gap of \(g>0\) for \(T\) means \(E_w(S)-E_w(T)\ge g\) for every \(S\ne T\). Integer energy entries have units of \(0.01~\kcal\). This article gives energies in \(\kcal\) unless it explicitly states integer units.
+
+For temperature \(t\) in kelvin, the probability of \(T\) in the applicable ensemble is
+\[
+ P_w(T;t)=
+ \frac{\exp[-E_w(T)/(Rt)]}
+ {\sum_{S}\exp[-E_w(S)/(Rt)]}.
+\]
+Single-pair additions and removals define a graph on compatible structures. The barrier from \(S\) to \(T\) is the smallest, over all paths from \(S\) to \(T\), of the highest energy on the path minus \(E_w(S)\). This definition includes both endpoints.
+
+A certificate supplies finite data that the Lean kernel can check against a proof of soundness. Zuker-style recurrences certify energy bounds \cite{zuker}. McCaskill-style recurrences and checked bounds on Boltzmann weights certify probabilities \cite{mccaskill}. A decision tree for impossibility partitions the candidate words and certifies a rival or excludes compatibility in each branch. The unbounded families instead use structural arguments that hold for all stated lengths. The proof files and their audit records are listed in Section~\ref{sec:verification}.
+
+\section{Two-state and masked-region switches}\label{sec:switches}
+
+A strict two-state pair comprises two compatible folds \(T_1,T_2\) for which every third fold has greater energy than either one. The balance is the absolute difference between the two energies. For a pair of folds that exclude each other, one can pick incompatible pairs \(p\in T_1\) and \(q\in T_2\). Every fold lacks \(p\) or lacks \(q\). A certificate on each of these two restricted ensembles then bounds all competitors (\leanname{Switches.twoState_of_cut}). The bistability certificates add probability and barrier bounds. A barrier certificate proves that the two folds cannot connect below the stated height. Table~\ref{tab:bistable} gives the three designs. Figure~\ref{fig:bistable} shows the hairpin case.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Bistable designs at \(37\degC\). Each entry in the probability column applies to both folds. The energy of the two folds is equal in each case. The gap to the best third fold is exact.}
+\label{tab:bistable}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Design & nt & \(E(T_i)\) & Gap & \(P(T_i)\) at least & Barrier at least\\
+\midrule
+Hairpin registers & 26 & \(-11.30\) & \(2.90\) & \(49.10\%\) & \(12.50\)\\
+Rod and two hairpins & 35 & \(-22.10\) & \(1.80\) & \(47.35\%\) & \(17.70\)\\
+Junction and two stems & 43 & \(-28.70\) & \(1.80\) & \(46.12\%\) & \(12.10\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small}, >=Stealth]
+% Panel a: schematic base-pair registers.
+\node[anchor=west,font=\small\bfseries] at (0,2.4) {(a) Mutually exclusive registers};
+\foreach \level/\shift/\tone/\tag in {1.38/0/bluefold/{\(T_1\)},0.15/1.53/redfold/{\(T_2\)}}{
+  \draw[guide, thick] (0.65,\level) -- (4.65,\level);
+  \begin{scope}[shift={(\shift,\level)}]
+  \foreach \left/\right in {.83/3.03,1.05/2.81,1.27/2.59}
+    \draw[\tone,line width=.9pt] (\left,0) to[bend left=40] (\right,0);
+  \end{scope}
+  \node[anchor=east,text=\tone] at (.55,\level) {\tag};
+}
+% Panel b: a schematic height, with the bound labelled separately.
+\begin{scope}[shift={(6.1,0)}]
+\node[anchor=west,font=\small\bfseries] at (0,2.4) {(b) Barrier from either fold};
+\draw[->,thin] (.2,-.12) -- (.2,2.0);
+\node[anchor=east,font=\scriptsize] at (.09,1.88) {energy};
+\draw[guide,densely dashed] (.4,.2)--(5,.2);
+\draw[guide,densely dashed] (.4,1.68)--(5,1.68);
+\draw[bluefold,line width=1.1pt] (.66,.20)
+  .. controls (1.51,.20) and (1.62,1.68) .. (2.55,1.68)
+  .. controls (3.45,1.68) and (3.58,.20) .. (4.44,.20);
+\fill[bluefold] (.66,.20) circle (1.5pt) (4.44,.20) circle (1.5pt);
+\node[below] at (.66,.16) {\(T_1\)};
+\node[below] at (4.44,.16) {\(T_2\)};
+\draw[<->,redfold] (4.82,.22)--(4.82,1.66)
+  node[midway,right,font=\scriptsize,align=left] {\(\ge 12.5\)\\\(\kcal\)};
+\end{scope}
+\end{tikzpicture}
+\caption{Bistability at 26 nt. The arcs illustrate the two shifted hairpins. The energy profile is schematic. The bound applies to the highest energy on every path of single-pair steps in either direction.}
+\label{fig:bistable}
+\end{figure}
+\FloatBarrier
+
+A mask fixes specified sites as unpaired. The masked probability is the conditional probability of a fold in the same ensemble given that all mask sites are unpaired (\leanname{Switches.maskedP_eq}). The unmasked design favours \(T_a\). The conditional ensemble favours \(T_b\) (Table~\ref{tab:mask}). The model uses the unpaired-site condition alone.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Masked switch certificates. Positions start at zero. Both probability columns give lower bounds.}
+\label{tab:mask}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Length & Mask sites & \(P_w(T_a)\) & \(P_w(T_b\mid\text{mask})\)\\
+\midrule
+26 nt & \(1\)--\(6\) & \(99.43\%\) & \(99.33\%\)\\
+43 nt & \(1\)--\(5\) & \(97.83\%\) & \(97.75\%\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+The 9- and 13-nt shifted pairs and a 26-nt pair of two-interval folds are individually designable and jointly compatible. The impossibility theorems rule out a strict two-state design for each pair at any balance. For all lengths, the exchange obstruction applies when \(T_1=AB\) and \(T_2=A'B'\) differ on both of two adjacent intervals. The mixed folds \(AB'\) and \(A'B\) have a total energy equal to \(E(T_1)+E(T_2)\). At least one of the two mixed folds has energy at most the higher target energy (\leanname{Switches.exchange_impossible}).
+
+\begin{result}[Symmetric two-state family]
+For every integer \(p\ge3\), the word \(A\,G^{p}\,A^{8}\,C^{p}\,A^{8}\,G^{p}\,A\) has two degenerate hairpins. The central tract pairs with the left or the right tract. Each has energy \(6.20-3.30p\) in \(\kcal\). The exact gap to the best third fold is \(2.90~\kcal\), and every path between the hairpins has a barrier of at least \(5.80~\kcal\) in either direction
+(\leanname{Switches.switch_family}, \leanname{Switches.switch_family_barrier}).
+\end{result}
+
+Independent finite enumeration covered every word at lengths 8 through 13. At length 9 it found two pairs that could not be realised out of five mutually exclusive pairs of designable targets. At length 13 the counts were 2,214 of 4,007. These figures are scan results. The named impossibility and family theorems have kernel-checked proofs.
+
+\section{Crossing arcs and H-type pseudoknots}\label{sec:crossing}
+
+\subsection{Watson--Crick pair-count model}
+
+An arc must connect strict Watson--Crick complements at distance greater than \(\theta\). Designability in a class means that a word makes the target the unique legal matching of maximum cardinality in that class. A two-page matching admits a colouring by two pages such that arcs on the same page do not cross. In an H-type, every pair of one stem crosses every pair of the other stem (Figure~\ref{fig:htype}).
+
+\begin{result}[Exact classifications at \(\theta=0\)]
+With all crossings allowed, the designable matchings have at most one pair, or have exactly two pairs on four sites. Among two-page matchings, an H-type is designable exactly when every site is paired
+(\leanname{Pseudoknots.Crossing.unrestricted_iff}, \leanname{Pseudoknots.Crossing.htype_iff}).
+\end{result}
+
+In the two-page class at \(\theta=0\), any unpaired site precludes a design for a matching with at least two pairs. Noncrossing folds with four or more pairs have no design against two-page competitors, and three pairs can occur in a design. The motifs \(m_5\) and \(m_{3\bullet}\) from noncrossing combinatorial design \cite{hales} remain obstructions in the two-page and unrestricted classes at \(\theta=0\). A helix with at least four pairs separates the noncrossing and the two-page classes. It admits a design in the former and no design in the latter.
+
+For general \(\theta\), an unrestricted design has at most \(2(2\theta+1)\) pairs. The bound gives 14 at \(\theta=3\). A perfect H-type with stem lengths \(a,b\) is designable on two pages whenever \(\theta\le \min(a,b)\). At \(\theta=3\), the sharp unrestricted bound, the classification of H-types with unpaired sites, and the two-page status of the two classical motifs remain open.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1.03cm,y=.94cm, every node/.style={font=\small}]
+\draw[guide,thick] (-.25,0)--(10.12,0);
+\foreach \a/\b in {0/6, .35/5.65, .70/5.30}
+  \draw[bluefold,line width=.95pt] (\a,0) .. controls (\a,2.55) and (\b,2.55) .. (\b,0);
+\foreach \a/\b in {3.55/9.60, 3.90/9.25, 4.25/8.90}
+  \draw[redfold,line width=.95pt,densely dashed] (\a,0) .. controls (\a,2.30) and (\b,2.30) .. (\b,0);
+\foreach \p in {0,.35,.70,3.55,3.90,4.25,5.30,5.65,6,8.90,9.25,9.60}
+  \fill[ink] (\p,0) circle (1.2pt);
+\foreach \where/\index in {2.15/1,4.78/2,7.44/3} {
+  \fill[white,draw=ink] (\where,0) circle (1.15pt);
+  \node[below=2pt] at (\where,0) {\(L_{\index}\)};
+}
+\draw[bluefold,line width=.95pt] (2.6,-.83)--(3.12,-.83) node[right,ink] {stem \(S_1\)};
+\draw[redfold,line width=.95pt,densely dashed] (5.45,-.83)--(5.97,-.83) node[right,ink] {stem \(S_2\)};
+\end{tikzpicture}
+\caption{Exterior H-type geometry. The two stems occupy alternate intervals along the backbone. Filled marks show paired sites. Open marks identify the three unpaired loop regions. The diagram does not specify loop lengths.}
+\label{fig:htype}
+\end{figure}
+\FloatBarrier
+
+\subsection{Integer energy model for exterior H-types}\label{sec:pkenergy}
+
+A legal structure consists of exterior elements. An element can be an unpaired site, a helix with noncrossing contents, or an H-type with two uninterrupted stems and three unpaired loops. The endpoints of each pair differ by at least four positions. The noncrossing components retain the Full Turner 2004 energy. An H-type at the exterior contributes
+\[
+ E_{\mathrm H}
+ = \beta_1 + 2\beta_2 + \beta_3 (|L_1|+|L_2|+|L_3|)
+   + E_{\mathrm{stack}}(S_1)+E_{\mathrm{stack}}(S_2)
+   + E_{\mathrm{terminal}}.
+\]
+The three constants in the integer representation are \(960,10,10\), or \(9.6,0.1,0.1~\kcal\), from Dirks and Pierce \cite{dirks03}. The two stem borders give \(2\beta_2\). Each exposed A--U or G--U stem end adds \(0.50~\kcal\). Pseudoknot helices receive no dangle terms. Lower bounds from a complete enumeration of possible exterior H-type elements combine with the noncrossing recurrences. The probability proof sums over the full class \(\PK\). Table~\ref{tab:knots} gives the four finite designs. Arc injectivity prevents double counting. Every noncrossing structure retains its energy in the larger class, so a noncrossing target designable in \(\PK\) is designable in the noncrossing class.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Finite exterior H-type design certificates. Each gap is exact. Each probability is a lower bound in \(\PK\) at \(37\degC\).}
+\label{tab:knots}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Declaration (namespace \leanname{Pseudoknots}) & nt & \(E(T)\) & Gap & \(P_w(T)\) at least\\
+\midrule
+\leanname{knot12} & 12 & \(-3.40\) & \(1.80\) & \(84.69\%\)\\
+\leanname{knot19} & 19 & \(-8.90\) & \(3.40\) & \(97.89\%\)\\
+\leanname{knot23} & 23 & \(-15.70\) & \(3.50\) & \(98.67\%\)\\
+\leanname{knot35} & 35 & \(-17.10\) & \(3.50\) & \(98.68\%\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+Opening a stem of at most two pairs gives a hairpin of equal or lower energy for every compatible word in the allowed contexts. The other stem and all three loops may vary. Both the tight 15-nt and frustrated 18-nt targets have three pairs in each stem and still have no design. The 18-nt target has a word that beats every fold using a proper subset of its pairs by at least \(0.20~\kcal\). The impossibility therefore requires competitors beyond deletions for that word. The 12-nt design makes both the three-pair threshold and the minimum length sharp.
+
+\begin{result}[Exterior H-type family]
+For integers \(p,q\ge5\), the word \(G^{p}\,A\,C^{q}\,A\,C^{p}\,A\,G^{q}\) has a unique minimum in \(\PK\). Its two stems have lengths \(p,q\), and each of the three loops has one site. The energy is \(16.70-3.30(p+q)\) in \(\kcal\). The exact gap is \(3.40~\kcal\) for all these lengths (\leanname{Pseudoknots.knot_family}).
+\end{result}
+
+\section{Neutral networks}\label{sec:neutral}
+
+For target \(T\), the neutral graph contains all words for which \(T\) is a unique minimum. Edges connect words that differ at one site. For a fixed pair of \(T\), a single-site change that preserves pairing cannot switch which side carries the purine. Every connected component therefore has a constant orientation at each target pair. Different realised orientations imply different components. A 16-nt hairpin realises all 64 orientations of its six pairs, with gaps of at least \(1.80~\kcal\).
+
+The target \rna{(((....).))} has exactly 12 designs in six point-mutation components (Figure~\ref{fig:neutral}). The components have sizes \(3,1,1,3,1,3\) in order of the least vertex index. When simultaneous replacement of both letters of a target pair is allowed, three components remain. Two designs with the same orientations and Hamming distance two lie in different point-mutation components. One of them is isolated. The complete classification combines a decision tree that excludes other words with checked edges and component labels.
+
+An explicit 23-step walk for the bulged target \rna{.((((.((((....)))))))).} changes every letter of its initial word. All 24 words along the walk realise the same target with a gap of at least \(1.60~\kcal\) (\leanname{Frontiers.neutral_walk23}). A 43-step full-divergence walk for a junction was also found in a computation. The 43-step result is separate from the certified 23-step walk.
+
+\begin{figure}[!htbp]
+\centering
+\input{neutral-graph.tex}
+\caption{Complete point-mutation graph of \rna{(((....).))}. Nodes use the order of the certified list of 12 words. Solid lines are all Hamming-distance-one edges. Faint boxes show the six components. Dashed lines are the additional edges from simultaneous replacement at a target pair. Together the solid and dashed lines give three components.}
+\label{fig:neutral}
+\end{figure}
+\FloatBarrier
+
+\section{Energy barriers and folding funnels}\label{sec:funnel}
+
+A funnel constant bounds the barrier from every structure of the word to the target. For a single target, the same equilibrium requirement can hold for two words with very different barriers. The glassy word for the 23-nt bulged target has \(P_w(T)\ge99\%\). From a disjoint local minimum of energy \(-10.80~\kcal\), its exact barrier to the target is \(11.70~\kcal\). A set of 68 structures is closed under all moves below \(0.90~\kcal\), so every path out of that set reaches at least \(0.90~\kcal\). A 13-step path attains the bound.
+
+The smooth funnel word has \(P_w(T)\ge97\%\) and has an exact funnel constant of \(1.90~\kcal\). The certificate covers all 3,774 compatible structures. Each is the target, has a lower-energy neighbour, or is one of 12 local minima with a two-step route to a lower-energy structure. A starting structure that needs a climb of \(1.90~\kcal\) proves sharpness. These are graph barrier results. A model of folding rates or transition times would require further assumptions.
+
+\section{Continuous temperature intervals}\label{sec:thermal}
+
+Let \(t\) be an absolute temperature in kelvin and \(t_{37}=310.15~\mathrm{K}\). For each structure, the model uses
+\[
+ E_t(T)=\Delta H(T)-\frac{t}{t_{37}}\bigl[\Delta H(T)-\Delta G_{37}(T)\bigr].
+\]
+This is the affine law \(\Delta H-t\,\Delta S\) with entropy inferred from the enthalpy and the free energy at \(37\degC\). At every interior point the difference of two fold energies is a convex combination of the endpoint differences. A unique minimum at both endpoints keeps at least the smaller endpoint gap for every real temperature between them. Also,
+\[
+ \frac{1}{P_w(T;t)}
+   = \sum_S \exp\left[-\frac{E_t(S)-E_t(T)}{Rt}\right]
+\]
+is a sum of exponentials of affine functions of \(1/t\). Convexity bounds the reciprocal probability by the larger endpoint value. Table~\ref{tab:stable} gives four examples. Two probability bounds suffice for each interval (\leanname{Frontiers.prob_on_interval}).
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Certified lower bounds at every real temperature from \(20\degC\) to \(42\degC\), inclusive. Each fold is the unique optimum throughout.}
+\label{tab:stable}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Motif & nt & Gap at least (\(\kcal\)) & \(P_w(T)\) at least\\
+\midrule
+Hairpin & 18 & \(3.64\) & \(99.64\%\)\\
+Bulged stem & 23 & \(3.64\) & \(99.54\%\)\\
+Internal loop & 26 & \(3.64\) & \(99.61\%\)\\
+Junction & 43 & \(3.59\) & \(98.60\%\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 28-nt thermal switch has three phases. At \(t_1=t_{37}(214/219)\) and \(t_2=t_{37}(135/134)\), the two neighbouring phase folds are both optimal. The transitions round to \(29.92\degC\) and \(39.31\degC\), respectively. Each open phase segment has the indicated unique optimum, and uniqueness holds also at \(20\degC\) and \(42\degC\) (\leanname{Frontiers.phase_diagram}).
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=.46cm,y=1cm,every node/.style={font=\small}]
+\draw[line width=3pt,bluefold] (0,0)--(9.92,0);
+\draw[line width=3pt,redfold] (9.92,0)--(19.31,0);
+\draw[line width=3pt,greenfold] (19.31,0)--(22,0);
+\foreach \value/\lab in {0/{20},9.92/{29.92},19.31/{39.31},22/{42}}{
+  \draw[ink,thin] (\value,-.12)--(\value,.12);
+  \node[below=7pt,font=\scriptsize] at (\value,0) {\(\lab\degC\)};
+}
+\fill[bluefold] (0,0) circle (2.05pt);
+\fill[greenfold] (22,0) circle (2.05pt);
+\foreach \p in {9.92,19.31}\fill[white,draw=ink] (\p,0) circle (2.2pt);
+\node[above,bluefold] at (4.96,.14) {Fold 1};
+\node[above,redfold] at (14.62,.14) {Fold 2};
+\node[above,greenfold] at (20.66,.14) {Fold 3};
+\end{tikzpicture}
+\par\medskip
+{\small\begin{tabular}{@{}rl@{}}
+1 & \rna{(.((..((((.......))))..)).).}\\
+2 & \rna{(((((.(.((......)).).)))))..}\\
+3 & \rna{............((((.....))))...}
+\end{tabular}}
+\caption{Certified phase diagram. A hollow point marks each two-fold tie. The decimal temperatures label rounded values of the exact transition temperatures.}
+\label{fig:phase}
+\end{figure}
+\FloatBarrier
+
+The model applies affine scaling to energy differences before any rounding. At temperatures other than \(37\degC\), ViennaRNA truncates individual rescaled entries, clips positive exterior and multiloop dangles and mismatches, and caps a rescaled asymmetry term. Numerical checks with the two clipping rules leave the printed results for the four stable motifs unchanged. Per-entry truncation is outside the certificate.
+
+\section{Homodimers and concentration}\label{sec:dimer}
+
+The homodimer model joins two copies of \(w\) at a nick. The loop containing the nick is treated as exterior. A structure with an interstrand pair has an initiation energy of \(4.10~\kcal\). Define its standard-state gap to two copies of \(T\) by \(E_{\rm duplex}-2E_w(T)\). All structures in this model are noncrossing on the joined chain.
+
+\begin{result}[Standard-state obstruction]
+For every sequence and every compatible target with a pair, some homodimer has \(E_{\rm duplex}\le2E_w(T)-0.60~\kcal\). Thus a strictly positive standard-state gap to every homodimer is impossible at \(1~\Molar\) (\leanname{Frontiers.always_dimer}).
+\end{result}
+
+The construction selects a path of enclosing pairs to a hairpin. Across the two copies it exchanges the corresponding pairing partners between strands (Figure~\ref{fig:swap}). The other loop contributions occur twice, as in the two separate folds. The initiation term and the change at the selected hairpin sum to at most \(-0.60~\kcal\) across all hairpin cases, including the 22 special loops. Four examples attain this upper bound on the best possible standard-state gap. The junction gap in Table~\ref{tab:dimer} is a certified lower bound. A separate numerical calculation attains it.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},>=Stealth]
+\node[font=\small\bfseries] at (2.15,1.85) {Two copies of the target};
+\node[font=\small\bfseries] at (8.65,1.85) {One domain-swapped dimer};
+\foreach \k/\tone/\leftend/\rightend in {0/bluefold/{\(5'\)}/{\(3'\)},2.4/redfold/{\(5'\)}/{\(3'\)}}{
+  \begin{scope}[shift={(\k,0)}]
+  \draw[\tone,line width=1.15pt] (0,0)--(1.95,0);
+  \draw[\tone,line width=.9pt] (.23,0) to[bend left=54] (1.72,0);
+  \draw[\tone,line width=.9pt] (.51,0) to[bend left=51] (1.44,0);
+  \node[below,font=\scriptsize] at (0,-.02) {\leftend};
+  \node[below,font=\scriptsize] at (1.95,-.02) {\rightend};
+  \end{scope}
+}
+\draw[->,thick] (4.78,.46)--(5.92,.46);
+\begin{scope}[shift={(6.48,0)}]
+\draw[bluefold,line width=1.15pt] (0,0)--(2.04,0);
+\draw[redfold,line width=1.15pt] (2.31,0)--(4.35,0);
+\draw[ink,line width=.87pt] (.23,0) .. controls (.23,1.87) and (4.12,1.87) .. (4.12,0);
+\draw[ink,line width=.87pt] (.51,0) .. controls (.51,1.60) and (3.84,1.60) .. (3.84,0);
+\draw[ink,line width=.87pt] (1.55,0) to[bend left=58] (2.80,0);
+\draw[ink,line width=.87pt] (1.83,0) to[bend left=57] (2.52,0);
+\node[below,font=\scriptsize] at (0,-.02) {\(5'\)};
+\node[below,font=\scriptsize] at (4.35,-.02) {\(3'\)};
+\node[below,font=\scriptsize] at (2.175,-.02) {nick \(3'\mid5'\)};
+\end{scope}
+\end{tikzpicture}
+\caption{Domain swapping in the nicked-chain model. The two separate backbones keep their colours. On the right, the outer and inner groups of arcs both connect opposite copies. The diagram omits the additional interstrand pairs that some special loops require.}
+\label{fig:swap}
+\end{figure}
+
+At positive strand concentration \(c\), expressed relative to \(1~\Molar\), an interstrand structure has the correction \(Rt\ln(1/c)\). The corrected dimer gap compares its energy with that of two target folds. Five designs keep a positive corrected gap to every interstrand structure for all \(0<c\le1~\micromolar\). Their monomer probabilities apply to the single-strand ensemble.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Homodimer certificates at \(37\degC\). The last column gives lower bounds after the concentration correction for \(0<c\le1~\micromolar\). Gaps are in \(\kcal\).}
+\label{tab:dimer}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Target & Monomer \(P_w(T)\) at least & Standard gap at least & Corrected gap\\
+\midrule
+20-nt hairpin & \(99.10\%\) & \(-0.60\) & \(\ge 7.91\)\\
+25-nt bulged stem & \(99.15\%\) & \(-0.60\) & \(\ge 7.91\)\\
+26-nt internal loop & \(99.08\%\) & \(-0.60\) & \(\ge 7.91\)\\
+28-nt internal loop & \(99.01\%\) & \(-0.60\) & \(\ge 7.91\)\\
+43-nt junction & \(99.06\%\) & \(-5.20\) & \(\ge 3.31\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+A different word for the same 20-nt hairpin has monomer probability at least \(99.10\%\) and monomer gap \(3.80~\kcal\), yet has a particular dimer that is \(14.70~\kcal\) below two monomers at standard concentration. It still favours that dimer at \(1~\mathrm{nmol\,L^{-1}}\). Over \(1~\mathrm{nmol\,L^{-1}}\) to \(1~\micromolar\), the first certificate favours the monomer over each individual dimer structure and the second favours at least one dimer. This comparison concerns individual structures. It gives no bound on total dimer occupancy in a mixture.
+
+\section{Synonymous-code and pattern-free design}\label{sec:codons}
+
+A synonymous word must translate to the specified peptide in the standard genetic code without a stop codon. The two designs also impose \(40\%\) to \(60\%\) GC content, a maximum run length of three, and exclusion of the sequence pattern
+\[
+ G_{\ge3}N_{1\text{--}7}G_{\ge3}N_{1\text{--}7}G_{\ge3}N_{1\text{--}7}G_{\ge3}.
+\]
+Here \(N\) can be any RNA nucleotide. This is a check for a specified G-quadruplex motif in primary sequence. Table~\ref{tab:codon} gives the two peptide targets and certified folds.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Unique fold certificates under simultaneous translation and sequence constraints.}
+\label{tab:codon}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Peptide & Target & Gap (\(\kcal\)) & \(P_w(T)\) at least & GC\\
+\midrule
+\rna{LEVLFQGP} & \rna{(((((((....)))))))......} & \(2.90\) & \(97.41\%\) & \(14/24\)\\
+\rna{YPYDVPDYA} & \rna{.....(((((((.......))))))).} & \(2.90\) & \(96.85\%\) & \(11/27\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+The hairpin \rna{.......((((.....))))....} has a sequence with a \(3.80~\kcal\) gap and probability at least \(99.74\%\) when the translation requirement is removed. Of the 18,432 words for \rna{LEVLFQGP}, 6,144 can form that fold. None of the 18,432 has it as the unique minimum. For each compatible word one of four rival structures suffices to refute uniqueness (\leanname{Frontiers.code_impossibility}). The obstruction thus holds even if the run, GC, and motif requirements are removed.
+
+\section{Verification and numerical comparisons}\label{sec:verification}
+
+The two projects each record a clean sequential build, sequential \leanname{leanchecker} replay, source scan, and axiom audit. The switch and pseudoknot project replayed 47 modules and audited 61 headline declarations. The frontier project replayed 45 modules and audited 88 headline declarations. There were 92 module replays across the two logs, with 76 distinct module names because of shared dependencies. The reported axioms are \leanname{propext}, \leanname{Classical.choice}, and \leanname{Quot.sound}. The two audit lists provide the Lean names in Appendix~\ref{sec:index}. The free-energy audit compares 12,849 entries, 22 special loops, and the scalar parameters with the reference file. The temperature audit compares 12,878 enthalpy entries with the same source.
+
+Numerical comparisons check the implementations separately. For the H-type model, direct enumeration covered 2,700 words of length 8--16 and 20,502,017 legal-pair matchings. Of these matchings, 841,679 were in the exterior H-type class, including 498,379 with a pseudoknot. The optimum, second-best energy and list of structures agreed with the dynamic program. The largest relative partition-sum difference was \(2.8\times10^{-14}\). The Lean evaluator also agreed on the energies of 200 sampled structures, of which 186 had a pseudoknot.
+
+For the temperature and dimer models, the Lean evaluator comparison covered 200 sampled single-strand structures up to 81 sites and 200 sampled dimer structures. Separate direct enumeration checks covered 300 complete single-strand structure graphs, 384 words with the structures of both strands, and 1,650 words with 344,341 structures evaluated at four temperatures. The earlier reference checks against ViennaRNA concern the noncrossing \(37\degC\) engine. The temperature and dimer extensions used the comparisons described here.
+
+\section{Scope and open problems}\label{sec:scope}
+
+The two-page results use pair counts. The exterior H-type results use a separate thermodynamic ensemble. The latter is narrower than the full Dirks--Pierce class \cite{dirks03,dirks04}: pseudoknots occur only at the exterior, the stems have no bulges, and the three loops are unpaired. Apart from the minimum pair distance, there is no steric condition on loop length. In particular, the one-site loops of the unbounded H-type family can span long stems. The family is a result about the model. A steric constraint would change the target and competitor classes.
+
+The \(\theta=3\) crossing classification remains open. The continuous temperature bounds apply to the affine model. Exact bounds under the distinct rounding rules of a folding program need a separate analysis. The dimer results exclude higher oligomers and compare single structures. A computation that sums over all monomer and dimer states would answer a different equilibrium question. Heuristic search supplied some witness sequences, and exact certificates determine their stated properties within the models.
+
+\section*{Data and code availability}
+The records, witness sequences, proof sources, and reproduction commands are available in the
+\href{https://github.com/sparklesviii23/bio-works/tree/main/rna-switches-and-knots}{switch and pseudoknot package}
+and the
+\href{https://github.com/sparklesviii23/bio-works/tree/main/rna-grand-frontiers}{companion frontier package}.
+The shared library snapshot and checksums are in the first package. The Turner parameter data come from ViennaRNA 2.8.0, with credit to the ViennaRNA developers and the Institute for Theoretical Chemistry, University of Vienna.
+
+\FloatBarrier
+\appendix
+\section{Index of audited declarations}\label{sec:index}
+The index uses the namespace written above each group. Each entry appends to that namespace to form the full Lean name. The two audit files give the same lists in executable form.
+\input{theorem-index.tex}
+
+\begin{thebibliography}{10}
+\bibitem{flamm}
+Flamm C, Hofacker IL, Maurer-Stroh S, Stadler PF, Zehl M.
+Design of multistable RNA molecules.
+\emph{RNA}. 2001;7(2):254--265.
+\href{https://pubmed.ncbi.nlm.nih.gov/11233982/}{PMID 11233982}.
+
+\bibitem{mccaskill}
+McCaskill JS.
+The equilibrium partition function and base pair binding probabilities for RNA secondary structure.
+\emph{Biopolymers}. 1990;29(6--7):1105--1119.
+\href{https://doi.org/10.1002/bip.360290621}{doi:10.1002/bip.360290621}.
+
+\bibitem{mathews}
+Mathews DH, Disney MD, Childs JL, Schroeder SJ, Zuker M, Turner DH.
+Incorporating chemical modification constraints into a dynamic programming algorithm for prediction of RNA secondary structure.
+\emph{Proc Natl Acad Sci USA}. 2004;101(19):7287--7292.
+\href{https://doi.org/10.1073/pnas.0401799101}{doi:10.1073/pnas.0401799101}.
+
+\bibitem{turner}
+Turner DH, Mathews DH.
+NNDB: the nearest neighbor parameter database for predicting stability of nucleic acid secondary structure.
+\emph{Nucleic Acids Res}. 2010;38(Database issue):D280--D282.
+\href{https://doi.org/10.1093/nar/gkp892}{doi:10.1093/nar/gkp892}.
+
+\bibitem{lorenz}
+Lorenz R, Bernhart SH, H\"oner zu Siederdissen C, Tafer H, Flamm C, Stadler PF, Hofacker IL.
+ViennaRNA Package 2.0.
+\emph{Algorithms Mol Biol}. 2011;6:26.
+\href{https://doi.org/10.1186/1748-7188-6-26}{doi:10.1186/1748-7188-6-26}.
+
+\bibitem{zuker}
+Zuker M, Stiegler P.
+Optimal computer folding of large RNA sequences using thermodynamics and auxiliary information.
+\emph{Nucleic Acids Res}. 1981;9(1):133--148.
+\href{https://doi.org/10.1093/nar/9.1.133}{doi:10.1093/nar/9.1.133}.
+
+\bibitem{hales}
+Hale\v{s} J, H\'eliou A, Ma\v{n}uch J, Ponty Y, Stacho L.
+Combinatorial RNA design: designability and structure-approximating algorithm in Watson--Crick and Nussinov--Jacobson energy models.
+\emph{Algorithmica}. 2017;79:835--856.
+\href{https://arxiv.org/abs/1603.03577}{arXiv:1603.03577}.
+
+\bibitem{dirks03}
+Dirks RM, Pierce NA.
+A partition function algorithm for nucleic acid secondary structure including pseudoknots.
+\emph{J Comput Chem}. 2003;24(13):1664--1677.
+\href{https://doi.org/10.1002/jcc.10296}{doi:10.1002/jcc.10296}.
+
+\bibitem{dirks04}
+Dirks RM, Pierce NA.
+An algorithm for computing nucleic acid base-pairing probabilities including pseudoknots.
+\emph{J Comput Chem}. 2004;25(10):1295--1304.
+\href{https://doi.org/10.1002/jcc.20057}{doi:10.1002/jcc.20057}.
+\end{thebibliography}
+\end{document}

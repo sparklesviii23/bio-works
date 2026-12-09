@@ -1,0 +1,31 @@
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  vertex/.style={draw=bluefold,circle,fill=white,minimum size=18pt,inner sep=0pt,font=\scriptsize},
+  island/.style={draw=guide,fill=guide!27,rounded corners=3pt,inner sep=4pt},
+  mutation/.style={bluefold,line width=.9pt},
+  exchange/.style={redfold,densely dashed,line width=.9pt}
+]
+\node[vertex] (v1) at (1.68,2.52) {1};
+\node[vertex] (v2) at (.25,2.92) {2};
+\node[vertex] (v3) at (.25,2.12) {3};
+\node[vertex] (v5) at (3.15,2.52) {5};
+\node[vertex] (v9) at (4.65,2.52) {9};
+\node[vertex] (v4) at (6.28,2.52) {4};
+\node[vertex] (v6) at (1.95,1.08) {6};
+\node[vertex] (v7) at (3.15,1.08) {7};
+\node[vertex] (v8) at (4.35,1.08) {8};
+\node[vertex] (v10) at (1.95,-.54) {10};
+\node[vertex] (v11) at (3.15,-.54) {11};
+\node[vertex] (v12) at (4.35,-.54) {12};
+\begin{scope}[on background layer]
+\node[island,fit=(v1)(v2)(v3)] {};
+\foreach \p in {4,5,9} \node[island,fit=(v\p)] {};
+\node[island,fit=(v6)(v7)(v8)] {};
+\node[island,fit=(v10)(v11)(v12)] {};
+\end{scope}
+\draw[mutation] (v1)--(v2)--(v3)--(v1);
+\draw[mutation] (v6)--(v7)--(v8) (v6) to[bend left=27] (v8);
+\draw[mutation] (v10)--(v11)--(v12) (v10) to[bend right=27] (v12);
+\draw[exchange] (v1)--(v5)--(v9);
+\draw[exchange] (v6)--(v10) (v7)--(v11) (v8)--(v12);
+\end{tikzpicture}

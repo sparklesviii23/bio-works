@@ -1,0 +1,26 @@
+name = "rna_grand_frontiers"
+version = "0.1.0"
+keywords = ["RNA", "inverse folding", "neutral network", "energy landscape", "nearest-neighbor model", "formal verification"]
+defaultTargets = ["Frontiers"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.34.0-rc1"
+
+# The libraries of ../turner-designability are read from their source folder and compiled into this
+# package; nothing is written there.
+[[lean_lib]]
+name = "Turner"
+srcDir = "../../turner-designability/formal"
+
+[[lean_lib]]
+name = "FullTurner"
+srcDir = "../../turner-designability/formal"
+moreLeanArgs = ["-M", "5000"]
+
+# Lean stops with an error instead of exhausting the memory of the machine (limit in MB).
+[[lean_lib]]
+name = "Frontiers"
+globs = ["Frontiers.+"]
+moreLeanArgs = ["-M", "5000"]
