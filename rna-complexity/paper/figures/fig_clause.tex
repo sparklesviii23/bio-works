@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,line cap=round,
+  br/.style={circle,draw=black!75,fill=white,line width=0.7pt,minimum size=0.78cm,inner sep=0pt},
+  see/.style={line width=1pt}]
+\draw[-{Stealth[length=2mm]},stackcol,line width=1.2pt] (-0.9,0) -- (10.9,0) node[right,text=stackcol!90!black,font=\footnotesize,align=left] {spine\\level};
+\node[br,fill=bridgecol!12,draw=bridgecol] (K) at (0,0) {$K$};
+\node[br] (Va) at (2.5,0) {$V_a$}; \node[br] (Na) at (3.9,0) {$N_a$};
+\node[br] (Vb) at (5.6,0) {$V_b$}; \node[br] (Nb) at (7.0,0) {$N_b$};
+\node[br] (Vd) at (8.6,0) {$V_d$}; \node[br] (Nd) at (10.0,0) {$N_d$};
+% fixed visibility
+\foreach \p/\q in {Va/Na,Vb/Nb,Vd/Nd} \draw[see,black!75] (\p) to[bend left=55] (\q);
+\draw[see,black!75] (K) to[bend left=44] node[above,pos=0.36,font=\footnotesize] {always} (Na);
+% flip dependent
+\draw[see,bridgecol,densely dashed] (K) to[bend right=32] node[below,pos=0.40,font=\footnotesize,text=bridgecol] {first line upwards} (Vb);
+\draw[see,nevercol,dash pattern=on 4pt off 1.6pt on 0.8pt off 1.6pt] (K) to[bend right=44] node[below,pos=0.62,font=\footnotesize,text=nevercol] {second line upwards} (Vd);
+\end{tikzpicture}
+
+\medskip
+\small
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+values of $(a,b,d)$ & 000 & 100 & 010 & 110 & 001 & 101 & 011 & 111\\
+\midrule
+first line upwards, needs $a\ne b$ & -- & yes & yes & -- & -- & yes & yes & --\\
+second line upwards, needs $a\ne d$ & -- & yes & -- & yes & yes & -- & yes & --\\
+\midrule
+design exists & \textbf{no} & yes & yes & yes & yes & yes & yes & \textbf{no}\\
+\bottomrule
+\end{tabular}

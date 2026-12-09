@@ -1,0 +1,944 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{alltt}
+\usepackage[section]{placeins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hyphens]{url}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\emergencystretch=2.5em
+\hypersetup{
+  pdfauthor={Pomirleanu Vlad-Andrei},
+  pdftitle={A Complexity Dichotomy for Combinatorial RNA Designability: Unified NP-Completeness and Canonical Collapse in Lean 4},
+  pdfkeywords={RNA design, inverse folding, designability, NP-completeness, maximum-pair model, canonical structures, Turner model, formal verification, Lean 4}}
+
+% ------------------------------------------------------------------ theorems
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{problem}{Open problem}{Open problems}
+
+% ------------------------------------------------------------------ notation
+\newcommand{\A}{\mathtt{A}}
+\newcommand{\C}{\mathtt{C}}
+\newcommand{\G}{\mathtt{G}}
+\newcommand{\U}{\mathtt{U}}
+\newcommand{\N}{\mathbb{N}}
+% Lean names: upright typewriter, also inside italic theorem statements; a line may break after each \_
+\newcommand{\lean}[1]{\textup{\texttt{\begingroup\def\_{\textunderscore\allowbreak}#1\endgroup}}}
+\newcommand{\db}[1]{\textup{\texttt{#1}}}
+\newcommand{\Yes}{\mathrm{Yes}}
+\newcommand{\lev}{\operatorname{lev}}
+\DeclareMathOperator{\score}{score}
+\DeclareMathOperator{\gc}{gc}
+
+\input{figures/colors}
+
+\title{A Complexity Dichotomy for Combinatorial RNA Designability:\\
+Unified NP-Completeness and Canonical Collapse in Lean~4}
+\author{Pomirleanu Vlad-Andrei}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A word over $\{\A,\C,\G,\U\}$ \emph{designs} a secondary structure when that structure is the unique maximum-score fold of the word.
+This study determines the complexity of the design question when the target structure is the only input and no letter is prescribed.
+The problem is NP-complete in four maximum-pair models: Watson--Crick pairs with isolated pairs allowed; Watson--Crick pairs with a minimum span $\theta$, for every fixed $\theta\ge1$; $\G$--$\U$ wobble pairs with unit or with weighted scores; and Watson--Crick pairs with a GC content of 40--60\% and runs of at most three equal letters.
+A single reduction from 3-SAT, through not-all-equal 3-SAT, covers all of them.
+Its long-range constraint is a rival fold that exchanges two isolated base pairs and re-pairs an arbitrarily long stretch of stem between them.
+Both directions of the reduction, a quadratic size bound, a cubic step bound and a cubic verifier are checked by the Lean~4 kernel with the standard axioms only; the NP-completeness of 3-SAT is cited, not formalized.
+For the Watson--Crick model with zero span, the same statement was announced earlier and independently by Foote (Zenodo, 30 November 2026) with a different proof.
+The hardness depends on isolated pairs.
+When the target and all rivals must be canonical (every pair stacked), every canonical target with at most four helices per loop is designable, and with a minimum span $\theta\ge1$ the same holds for five helices with one excluded loop shape.
+Without the composition constraint, the stacked version of every target of the reduction is designable, for satisfiable and unsatisfiable formulas.
+A loop with more than 504 inner helices is never designable.
+Between these bounds the complexity remains open.
+NP-hardness in the full Turner 2004 model also remains open; there, the same targets of the reduction are undesignable for every formula.
+\end{abstract}
+
+\noindent\textbf{Keywords:} RNA design, inverse folding, designability, NP-completeness, maximum-pair model, canonical structures, nearest-neighbour model, formal verification, Lean~4.\\
+\noindent\textbf{MSC 2020:} 68Q17, 92D20, 68V15, 05C70.\quad
+\textbf{ACM CCS:} Theory of computation $\to$ Problems, reductions and completeness; Applied computing $\to$ Molecular structural biology.
+
+\tableofcontents
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+
+An RNA molecule folds into a secondary structure, a noncrossing set of base pairs.
+RNA design, or inverse folding, reverses the question: a target structure is given, and a word is wanted that folds into it.
+The maximum-pair model of Nussinov and coauthors~\cite{nussinov1978,nussinov1980} keeps the main difficulty of this task and permits exact statements~\cite{hales2017}.
+In this model, the score of a fold is the sum of the weights of its pairs, and a word \emph{designs} the target if the target is its unique fold of maximum score.
+
+\paragraph{The question.}
+Condon asked for the complexity of this decision problem~\cite{condon2003}.
+Bonnet, Rz\k{a}\.zewski and Sikora proved NP-completeness in the Watson--Crick model when the letters at some positions are prescribed~\cite{bonnet2020}.
+Without prescribed letters, the known results are positive and local.
+Hale\v{s}, H\'eliou, Ma\v{n}uch, Ponty and Stacho identified two forbidden motifs~\cite{hales2017}.
+Boury, Gardelle, Bulteau and Ponty proved that every motif-free target whose helices have at least three pairs is designable, with a linear-time algorithm~\cite{boury2025}.
+Jogalekar extended this guarantee to targets with at most two helices of length two~\cite{jogalekar2026}.
+An earlier manuscript of the present author removed the bound on short helices: in the Watson--Crick model with zero span, a target without isolated pairs is designable if and only if it avoids both motifs~\cite{pomirleanu2026general}.
+A companion manuscript studied four neighbouring models and found exact local results and non-local obstructions, but left their complexity open~\cite{pomirleanu2026beyond}.
+This study answers that complexity question.
+
+\paragraph{Main result.}
+Designability is NP-complete in all four models of~\cite{pomirleanu2026beyond}: isolated pairs with $\theta=0$, every minimum span $\theta\ge1$, unit and weighted wobble pairs, and balanced composition (\cref{thm:main}).
+One construction covers the four models.
+A design must give each \emph{bridge}, an isolated $\A$--$\U$ pair, one of two orientations.
+Two bridges that \emph{see} each other must have different orientations, because otherwise a rival fold exchanges their $\U$ letters and re-pairs the whole stretch of stem between them (\cref{thm:swap}).
+This rival acts over an arbitrary distance, and the target decides which pairs of bridges see each other.
+The resulting constraint system is not-all-equal 3-SAT.
+All parts of the proof except the cited NP-completeness of 3-SAT are checked by the Lean~4 kernel~\cite{lean4}.
+
+\paragraph{Prior announcement.}
+Foote announced the Watson--Crick case with zero span in a preprint on Zenodo dated 30 November 2026~\cite{foote2026}.
+That preprint states NP-completeness of the unique maximum-pair fold problem without prescribed letters, by a reduction from gap hypergraph colouring.
+According to its record, it contains Lean~4 formalizations of supporting lemmas and computational certificates, and an end-to-end formal verification is outstanding.
+Priority for the statement in this model therefore belongs to Foote.
+The present proof was found independently, and it differs from Foote's in three respects.
+It uses a different source problem and a different gadget.
+It applies, with the same targets or small variants of them, to every $\theta\ge1$, to both wobble models and to the balanced model.
+Its reduction, both directions, both size bounds and the verifier are checked end to end in Lean~4, with 3-SAT as the only cited ingredient.
+
+\paragraph{The other side.}
+The hardness depends on isolated pairs.
+In the Watson--Crick model with $\theta=0$, targets without isolated pairs are decidable in linear time~\cite{pomirleanu2026general}.
+The second part of this paper summarizes results that are formalized in a sibling development~\cite{pomirleanu2026tier1} and cites them without change.
+If the target and every rival must be \emph{canonical}, so that each pair is stacked on a neighbouring pair, then the gadgets collapse.
+Every canonical target with at most four helices per loop is designable; for $\theta\ge1$ this extends to five helices, with one shape excluded (\cref{thm:collapse}).
+The stacked version of each target of the reduction for models 1--3 is designable, whatever the formula (\cref{thm:stacked}).
+In the opposite direction, a loop with more than 504 inner helices is never designable (\cref{thm:degree}).
+In the full Turner 2004 model~\cite{turner2010}, every target of the reduction for models 1--3 is undesignable (\cref{thm:turner}).
+\Cref{fig:map} shows the resulting picture.
+
+\paragraph{The word ``dichotomy''.}
+In this paper the word has a restricted meaning.
+On one side, the problem is NP-complete on targets made of isolated pairs.
+On the other side, the problem is trivial on canonical targets with at most four or five helices per loop.
+The paper does not claim a classification of all target classes.
+Canonical loops with 6 to 504 helices form a gap in which the complexity is unknown (\cref{sec:scope}).
+
+\begin{figure}[!htbp]
+\centering
+\input{figures/fig_map}
+\caption{The complexity picture. Top: the four maximum-pair models in which this paper proves NP-completeness. Bottom left: the canonical problem, by the number of helices on the worst loop (the closing helix counts; $^{\ast}$one shape of five-helix loop is excluded). The bound 504 counts inner helices; the theorems for at most four or five helices do not cover the range between. Bottom right: the full Turner 2004 model. Every statement except ``open'' is a Lean theorem.}
+\label{fig:map}
+\end{figure}
+
+\paragraph{Summary of results.}
+\Cref{tab:summary} lists the main statements with their Lean declarations.
+The declarations of the first block are in the namespace \lean{RNAComplexity} of the package of this paper.
+The declarations of the second and third blocks are in the namespaces \lean{Tier1.Canonical} and \lean{Tier1} of the sibling development, which imports the first block without change.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{1.9cm}@{}}
+\toprule
+Statement & Lean declaration & Reference \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Maximum-pair models, isolated pairs allowed: NP-complete}}\\
+Watson--Crick, $\theta=0$ & \lean{isolated\_NPComplete} & \cref{thm:main} \\
+Watson--Crick, span $>\theta$, every $\theta\ge1$ & \lean{hairpin\_NPComplete} $\theta$ & \cref{thm:main} \\
+Unit wobble ($\A\U,\C\G,\G\U$: 1) & \lean{unit\_NPComplete} & \cref{thm:main} \\
+Weighted wobble ($\A\U,\C\G$: 2; $\G\U$: 1) & \lean{weighted\_NPComplete} & \cref{thm:main} \\
+40--60\% GC, runs $\le3$ & \lean{balanced\_NPComplete} & \cref{thm:main} \\
+Long-range swap & \lean{no\_swap} & \cref{thm:swap} \\
+Verifier, $100(n+1)^3$ steps & \lean{in\_NP}, \lean{verify\_steps} & \cref{thm:np} \\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{Canonical targets and canonical rivals}}\\
+$\le4$ helices per loop, $\theta\ge1$: designable & \lean{canonical\_collapse} & \cref{thm:collapse} \\
+$\le4$ helices per loop, $\theta=0$: designable & \lean{canonical\_zero} & \cref{thm:collapse} \\
+$\le5$ helices per loop, $\theta\ge1$, one shape excluded & \lean{canonical\_five} & \cref{thm:collapse} \\
+Stacked hard targets, every $k\ge2$, every formula & \lean{stacked\_zero}, \lean{stacked\_theta} & \cref{thm:stacked} \\
+More than 504 inner helices on a loop: undesignable & \lean{canonical\_degree} & \cref{thm:degree} \\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{Full Turner 2004 model}}\\
+Line targets with clusters of $\ge3$ sites: undesignable & \lean{gadget\_collapse},\newline \lean{reduce\_collapse} & \cref{thm:turner} \\
+Membership in NP, $600(n+1)^3$ steps & \lean{turner\_in\_NP} & \cref{thm:turner} \\
+\bottomrule
+\end{tabularx}
+\caption{Main statements. The NP-completeness declarations hold under the cited NP-completeness of 3-SAT~\cite{cook1971,levin1973,karp1972}; all statements use only the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.}
+\label{tab:summary}
+\end{table}
+
+\paragraph{Organization.}
+\Cref{sec:model} defines the models and the decision problem.
+\Cref{sec:reduction} gives the reduction.
+\Cref{sec:lean} describes the formalization and the cost model.
+\Cref{sec:tests} reports independent C++ tests.
+\Cref{sec:canonical} summarizes the canonical collapse, and \cref{sec:turner} the Turner obstruction.
+\Cref{sec:scope} states the scope of the results and the open problems.
+
+% =====================================================================
+\section{Models and the decision problem}\label{sec:model}
+
+\subsection{Words, structures and scores}
+
+A \emph{word} of length $n$ is a sequence $w=w_0w_1\cdots w_{n-1}$ over $\{\A,\C,\G,\U\}$.
+A \emph{secondary structure} on $n$ sites is a set of \emph{arcs} $(i,j)$ with $i<j$ that share no endpoint and do not cross.
+It is written in dot-bracket notation over the symbols \db{(}, \db{)} and \db{.}.
+A \emph{pairing model} $m$ has a weight $m(x,y)\in\N$ for each ordered pair of letters and a \emph{minimum span} $\theta\ge0$.
+An arc $(i,j)$ is \emph{legal} for $w$ if $m(w_i,w_j)>0$ and $j-i>\theta$.
+A structure is legal for $w$ if all its arcs are legal, and its \emph{score} is
+\[
+\score_m(w,S)=\sum_{(i,j)\in S} m(w_i,w_j).
+\]
+
+\begin{definition}[Design]\label{def:design}
+A word $w$ \emph{designs} a structure $T$ in model $m$ if $T$ is legal for $w$ and every other legal structure has a strictly smaller score.
+The structure $T$ is \emph{designable} if some word designs it.
+\end{definition}
+
+The rivals range over all legal structures.
+A design therefore makes the target the unique optimum of the Nussinov dynamic program for its word.
+
+\Cref{tab:models} lists the models.
+The Watson--Crick (WC) pairs are $\A$--$\U$ and $\C$--$\G$, and the wobble pair is $\G$--$\U$.
+For $\theta=0$ and WC pairs, the Lean predicate \lean{Designs} agrees with \lean{RNA.UniqueDesigns} of the RNA library of~\cite{jogalekar2026} (\lean{designs\_wc\_iff}).
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Model & Legal pairs and weights & Span & Composition of the word \\
+\midrule
+1. Isolated pairs & AU, CG: 1 & $j-i>0$ & none \\
+2. Minimum span & AU, CG: 1 & $j-i>\theta$, fixed $\theta\ge1$ & none \\
+3a. Unit wobble & AU, CG, GU: 1 & $j-i>0$ & none \\
+3b. Weighted wobble & AU, CG: 2; GU: 1 & $j-i>0$ & none \\
+4. Balanced & AU, CG: 1 & $j-i>0$ & $2n\le5\gc(w)\le3n$, runs $\le3$ \\
+\bottomrule
+\end{tabular}
+\caption{The pairing models. $\gc(w)$ is the number of letters $\C$ and $\G$ in $w$. A run is a maximal block of equal consecutive letters.}
+\label{tab:models}
+\end{table}
+
+\subsection{The decision problem}
+
+A \emph{variant} $v$ consists of a pairing model and a predicate on words, the composition constraint.
+For models 1--3 the predicate is always true.
+
+\begin{definition}[Decision problem]\label{def:yes}
+An instance is a string $t$ over \db{(}, \db{)}, \db{.}.
+It is a yes-instance of $v$, written $\Yes_v(t)$, if $t$ is the dot-bracket string of a structure $T$ and some word $w$ that satisfies the composition constraint designs $T$.
+\end{definition}
+
+The target is the only input.
+No letter is prescribed, and the parameter $\theta$ is fixed for each problem.
+In Lean the definition is \lean{Yes} in \lean{Complexity/Model.lean}.
+The file \lean{Complexity/Fold.lean} proves that structures and recursive derivations on lists describe the same objects (\lean{designs\_iff}, \lean{yes\_iff}); all later proofs work on lists.
+
+\subsection{What ``NP-complete'' means in Lean}\label{sec:npdef}
+
+\Cref{fig:npcomplete} shows the Lean structure that the five main declarations construct.
+It contains a verifier with a proved step bound and a many-one reduction from 3-SAT with both directions of the equivalence, a quadratic size bound and a cubic step bound.
+A value of this structure, together with the NP-completeness of 3-SAT, gives NP-completeness of the variant.
+The NP-completeness of 3-SAT is the theorem of Cook, Levin and Karp~\cite{cook1971,levin1973,karp1972}; it is cited and not formalized.
+
+\begin{figure}[!htbp]
+\centering
+\footnotesize
+\begin{minipage}{0.97\textwidth}
+\begin{alltt}
+structure NPComplete (v : Variant) where
+  ver         : List Nucleotide \(\to\) List Br \(\to\) Tick Bool
+  ver_correct : \(\forall\) t, Yes v t \(\leftrightarrow\) \(\exists\) w, w.length = t.length \(\wedge\) (ver w t).val = true
+  ver_steps   : \(\forall\) t w, w.length = t.length \(\to\) (ver w t).steps \(\le\) 100 * (t.length + 1) ^ 3
+  red         : SAT3 \(\to\) Tick (List Br)
+  red_correct : \(\forall\) \(\varphi\), \(\varphi\).Sat \(\leftrightarrow\) Yes v (red \(\varphi\)).val
+  c           : \(\mathbb{N}\)
+  red_steps   : \(\forall\) \(\varphi\), (red \(\varphi\)).steps \(\le\) c * (\(\varphi\).size + 1) ^ 3
+  red_length  : \(\forall\) \(\varphi\), (red \(\varphi\)).val.length \(\le\) c * (\(\varphi\).size + 1) ^ 2
+\end{alltt}
+\end{minipage}
+\caption{The structure \lean{NPComplete} of \lean{Complexity/Main.lean}. \lean{Tick} is a monad that adds up explicit step charges (\cref{sec:cost}). The size of a 3-CNF formula is its number of variables plus its number of clauses.}
+\label{fig:npcomplete}
+\end{figure}
+
+% =====================================================================
+\section{The reduction}\label{sec:reduction}
+
+\subsection{Why a local argument cannot work}
+
+A secondary structure is a tree of faces.
+Constraints between neighbouring faces can be solved by dynamic programming over this tree.
+A hardness proof therefore needs constraints between faces at unbounded distance in the tree.
+In this reduction they come from rival folds that re-pair a whole stretch of a stem.
+
+\subsection{From 3-SAT to not-all-equal 3-SAT}
+
+A not-all-equal formula (NAE formula) has clauses of three variables, and an assignment satisfies a clause if the three values are not all equal.
+A variable may occur more than once in a clause.
+The NAE version of a 3-CNF formula $\varphi$ with $r$ variables and $m$ clauses has $2r+2m+1$ variables: $x_i$ and $\bar x_i$ for each variable, $z_c$ and $\bar z_c$ for each clause, and one reference variable $f$.
+Its $r+3m$ clauses are
+\[
+(x_i,x_i,\bar x_i)\ \text{for each } i,\qquad
+(z_c,z_c,\bar z_c),\ (\ell_1,\ell_2,z_c),\ (\bar z_c,\ell_3,f)\ \text{for each clause } c=\ell_1\vee\ell_2\vee\ell_3,
+\]
+where a literal $\ell$ stands for $x_i$ or $\bar x_i$.
+The first and second kinds force $\bar x_i=\neg x_i$ and $\bar z_c=\neg z_c$.
+NAE satisfaction is invariant under complement of all values, so $f$ can be taken as false.
+Then $(\ell_1,\ell_2,z_c)$ and $(\bar z_c,\ell_3,f)$ are both satisfiable exactly when $\ell_1\vee\ell_2\vee\ell_3$ is true: if $\ell_1=\ell_2=0$, the first clause forces $z_c=1$, and the second then forces $\ell_3=1$.
+
+\begin{lemma}[\lean{SAT3.sat\_iff\_nae}]\label{lem:nae}
+A 3-CNF formula is satisfiable if and only if its NAE version is.
+\end{lemma}
+
+For example, the clause $x_1\vee\neg x_2\vee x_3$ gives the NAE clauses $(z,z,\bar z)$, $(x_1,\bar x_2,z)$ and $(\bar z,x_3,f)$, together with $(x_i,x_i,\bar x_i)$ for $i=1,2,3$.
+
+\subsection{Lines, clusters and bridges}
+
+All targets of the reduction consist of \emph{lines}.
+A line is a stack of single arcs.
+The face just inside the $t$-th arc of a line contains one of two things:
+\begin{itemize}[nosep]
+\item a \emph{cluster}: a run of unpaired sites (three sites for models 1 and 3);
+\item a \emph{bridge}: one isolated arc whose face starts two further lines, the \emph{first} and the \emph{second} line of the bridge.
+\end{itemize}
+After the cluster or the bridge, the face contains the next arc of the line.
+For models 1 and 3 the dot-bracket strings are defined by
+\[
+s(\varepsilon)=\varepsilon,\qquad
+s(\mathrm{D}\,R)=\db{(}\,\db{...}\,s(R)\,\db{)},\qquad
+s(\mathrm{B}(u,d)\,R)=\db{(}\,\db{(}\,s(u)\,s(d)\,\db{)}\,s(R)\,\db{)},
+\]
+where $\mathrm{D}$ is a cluster entry, $\mathrm{B}(u,d)$ a bridge entry with lines $u$ and $d$, and $R$ the rest of the line.
+The full target is a cluster followed by one line, the \emph{spine}.
+\Cref{fig:arcs} shows a target with 56 sites built in this way.
+
+The reduction needs only lines in which bridges stand at even positions and the last entry is a cluster (\lean{Alt} in \lean{Complexity/Lines.lean}).
+A bridge that only fills a position and carries no information is a \emph{dummy bridge}; each of its two lines consists of one cluster entry.
+
+\subsection{Rigidity}
+
+A design of such a target is almost unique.
+The next theorem fixes all letters except two bits per bridge.
+An \emph{automorphism} of WC pairing is a permutation of the four letters that maps complementary letters to complementary letters.
+
+\begin{theorem}[Rigidity, \lean{labelled\_of\_design}]\label{thm:rigid}
+Let the target be a line target with clusters of three sites, in model 1, 3a or 3b.
+After an automorphism of WC pairing, every design has these properties:
+\begin{enumerate}[nosep]
+\item every cluster consists of letters $\A$;
+\item every line is a stack of $\C$--$\G$ pairs that all point in the same direction;
+\item the two lines of a bridge point in opposite directions;
+\item every bridge is an $\A$--$\U$ pair.
+\end{enumerate}
+\end{theorem}
+
+The \emph{direction} of a line is the letter of the left ends of its arcs, $\C$ or $\G$.
+The free choices that remain are two bits for each bridge.
+Its \emph{orientation} says whether it reads $\A\cdots\U$ or $\U\cdots\A$.
+Its \emph{flip} says which of its two lines points in the direction of the host line.
+
+\begin{proof}[Proof outline]
+Each statement is local.
+It concerns a \emph{window}: a few arcs and sites around one face, together with \emph{gaps} that stand for unknown unpaired sites and \emph{blocks} that stand for folded pieces.
+For each kind of window, a finite list of rival structures excludes every other assignment of letters.
+A Python program generates the rival lists, and the Lean kernel checks them by evaluation (\lean{decide +kernel}) against an evaluator whose soundness is proved in \lean{Complexity/Window.lean}.
+A rival of a window lifts to a rival of the whole target, so the local conclusions hold in every design.
+Recursion along the lines propagates them (\lean{rigid}).
+For the wobble models the same windows are checked through each of the four automorphisms that fix the cluster letter (\lean{br0}).
+\end{proof}
+
+\Cref{tab:windows} explains the cluster size.
+The window \db{...(((...)(...))(...))} is a bridge with its four neighbouring clusters.
+With clusters of three sites it has exactly 32 designs in the WC model: two families for the lines, two cluster letters, two directions, two orientations and two flips.
+With clusters of one or two sites, further designs exist.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Model & cluster size 1 & cluster size 2 & cluster size 3 \\
+\midrule
+WC, $\theta=0$ & 176 & 48 & \textbf{32} \\
+Unit wobble & 36 & 16 & 16 \\
+Weighted wobble & 152 & 40 & \textbf{32} \\
+\bottomrule
+\end{tabular}
+\caption{Number of designs of the bridge window \db{...(((...)(...))(...))} with clusters of 1, 2 and 3 sites (exhaustive enumeration, \lean{tools/window.cpp}).}
+\label{tab:windows}
+\end{table}
+
+\subsection{Levels and the long-range swap}
+
+The \emph{level} of a site is the number of letters $\C$ minus the number of letters $\G$ to its left.
+In a design of the form of \cref{thm:rigid}, a line in direction $\C$ climbs one level per arc, and a line in direction $\G$ descends one level per arc.
+Bridges stand at even levels on the spine.
+A cluster of the $t$-th arc of a line that starts at level $h$ lies at level $h+t$ (upward line) or $h-t$ (downward line).
+
+\begin{lemma}[Level lemma]\label{lem:level}
+Consider a fold of a word that uses only WC pairs and leaves only letters $\A$ unpaired.
+Then the two letters of each $\A$--$\U$ pair of the fold have the same level.
+\end{lemma}
+
+\begin{proof}
+The fold is noncrossing, so the sites strictly between the two letters consist of closed pairs and unpaired letters $\A$.
+Each closed $\C$--$\G$ pair contains one $\C$ and one $\G$, and the other sites contain neither letter.
+So the level does not change from one end of the pair to the other.
+\end{proof}
+
+Take two bridges $\beta$ and $\gamma$ on the spine, at levels $j<k$.
+
+\begin{definition}[Visibility]\label{def:see}
+The bridges $\beta$ and $\gamma$ \emph{see} each other if the upward line of $\beta$ has a cluster at level $k$ and the downward line of $\gamma$ has a cluster at level $j$.
+\end{definition}
+
+\begin{theorem}[Long-range swap, \lean{no\_swap}]\label{thm:swap}
+In every design of a line target, two bridges that see each other have different orientations.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Assume that $\beta$ and $\gamma$ see each other and have the same orientation, say $\A\cdots\U$.
+Let $r=k-j$.
+\Cref{fig:levels} shows the levels.
+The rival leaves both bridge letters $\A$ unpaired.
+It pairs the $\U$ of $\beta$ with an $\A$ of the cluster at level $j$ on the downward line of $\gamma$, and the $\U$ of $\gamma$ with an $\A$ of the cluster at level $k$ on the upward line of $\beta$.
+These two new $\A$--$\U$ pairs force a new pairing of three stacks of $r$ letters each:
+the opening $\C$ letters of the upward line of $\beta$ pair with the closing $\G$ letters of the spine,
+the closing $\G$ letters of the upward line pair with the closing $\C$ letters of the downward line of $\gamma$,
+and the opening $\C$ letters of the spine pair with the opening $\G$ letters of the downward line.
+Every other piece between these letters is closed and stays folded as before.
+The rival removes $3r+2$ pairs and adds $3r+2$ pairs of the same weights, and it differs from the target.
+So the target is not the unique optimum.
+The Lean proof constructs this rival for every distance $r$ and every content between the two bridges.
+\end{proof}
+
+\begin{figure}[!htbp]
+\centering
+\input{figures/fig_levels}
+\caption{Visibility by levels. Horizontal position is the level. The bridges $\beta$ (level $j=2$) and $\gamma$ (level $k=8$) see each other: the upward line of $\beta$ has a cluster at level 8, and the downward line of $\gamma$ has a cluster at level 2 (highlighted). Diamonds are dummy bridges, which remove a cluster at an even offset. If $\beta$ and $\gamma$ have the same orientation, the two dashed pairs exist, and by \cref{lem:level} they join letters of equal level.}
+\label{fig:levels}
+\end{figure}
+
+\begin{example}\label{ex:swap}
+The target of \cref{fig:arcs} has 56 sites and 13 pairs.
+Its two main bridges are at levels 2 and 4 and see each other.
+With equal orientations, an exact interval program finds ten optimal folds: the target and nine rivals, one for each choice of an $\A$ in each of the two clusters.
+Each rival exchanges $3\cdot2+2=8$ pairs.
+With opposite orientations, the target is the unique optimum.
+The script \lean{paper/figures/swap\_example.py} reproduces these numbers and the figure.
+\end{example}
+
+\begin{figure}[!htbp]
+\centering
+\input{figures/fig_swap_arcs}
+\caption{The swap of \cref{ex:swap}, with equal orientations. Word \db{AAACAAACACAAACAAAGGGAAACUCAAACACAAAGGAAAGAAACCUCAAAGGGGG}; the target is drawn above the letters, and one of its nine rivals below them. Grey arcs are common to both folds. Red arcs are $\A$--$\U$ pairs: the two bridges above, and the two new pairs below. Blue arcs are the $3\cdot2$ stacked pairs that change partners. Target in dot-bracket notation: \db{...(...(((...(...))(...))(...(((...)(...(...)))(...)))))}.}
+\label{fig:arcs}
+\end{figure}
+
+The distance $r$ is arbitrary, and bridges between $\beta$ and $\gamma$ play no role.
+To remove a cluster at an even offset, a line receives a dummy bridge there.
+Clusters at odd offsets cannot create visibility, because bridges stand at even levels.
+So, for each pair of bridges and each choice of their flips, the target decides whether they see each other.
+
+\subsection{The spine of a formula}
+
+Let $\psi$ be an NAE formula with $p$ variables and $q$ clauses.
+The spine of $\psi$ carries one \emph{clause bridge} $K_c$ for each clause and two \emph{variable bridges} $V_x$ and $N_x$ for each variable.
+Their levels are
+\[
+\lev K_c=2c+2,\qquad \lev V_x=B+6x,\qquad \lev N_x=B+6x+2,\qquad B=4q+6p+2,
+\]
+for $c<q$ and $x<p$, and every line has $B+6p+1$ entries.
+A line of a bridge has a cluster at every odd offset.
+At an even offset it has a cluster only in these cases:
+\begin{itemize}[nosep]
+\item both lines of $V_x$ and of $N_x$ have a cluster at offset 2, so that $V_x$ and $N_x$ always see each other;
+\item for a clause $(a,b,d)$ at index $c$, both lines of $K_c$ reach level $\lev N_a$; the first line of $K_c$ reaches $\lev V_b$, and the second line reaches $\lev V_d$;
+\item the downward lines of $N_a$, $V_b$ and $V_d$ have the matching clusters at the level of $K_c$.
+\end{itemize}
+The gap $B$ keeps these clusters apart.
+The distance from any clause bridge to any variable bridge is at least $2q+6p+2$.
+This is larger than any distance between two clause bridges or two variable bridges, so a cluster placed for one pair of bridges never creates visibility for another pair.
+In Lean the spine is \lean{NAE3.spine} and the target is \lean{reduce} in \lean{Complexity/Hardness.lean}.
+For the one-variable formula with the clause $(x,x,x)$ the levels are 2, 12 and 14, and the target of model 1 has 1{,}043 sites.
+
+\subsection{The clause gadget}
+
+Consider a clause $(a,b,d)$ and write $o(\cdot)$ for orientations.
+Since $V_x$ and $N_x$ see each other, $o(N_x)=\neg o(V_x)$, and the value of $x$ is $o(V_x)$.
+The clause bridge $K$ sees $N_a$, so $o(K)=o(V_a)=a$.
+If the first line of $K$ points upwards, $K$ also sees $V_b$, which needs $a\ne b$.
+If the second line points upwards, $K$ sees $V_d$, which needs $a\ne d$.
+A flip that works exists if and only if $a\ne b$ or $a\ne d$, that is, if the clause is not all equal (\cref{fig:clause}).
+
+\begin{figure}[!htbp]
+\centering
+\input{figures/fig_clause}
+\caption{The clause gadget for the NAE clause $(a,b,d)$. Arcs join bridges that see each other. The orientation of $K$ equals the value of $a$, and the flip of $K$ selects one of the two lower arcs. The table lists the assignments for which a flip works. The same truth table was confirmed by validated rivals and exact folding on a 5{,}669-site target (\cref{sec:tests}).}
+\label{fig:clause}
+\end{figure}
+
+\begin{proposition}[Soundness, \lean{NAE3.sat\_of\_rel}, \lean{sound}]\label{prop:sound}
+If the target of $\psi$ is designable, then $\psi$ is NAE-satisfiable.
+\end{proposition}
+
+\begin{proof}
+By \cref{thm:rigid}, a design defines an orientation and a flip for each bridge.
+By \cref{thm:swap}, bridges that see each other have different orientations.
+The assignment $x\mapsto o(V_x)$ satisfies every clause by the argument above.
+\end{proof}
+
+\subsection{Completeness: the labelled target is the unique optimum}
+
+Conversely, let $a$ satisfy $\psi$.
+The labelled word gives $V_x$ the orientation $a(x)$, $N_x$ the opposite orientation, and each clause bridge a flip that works.
+Each line of a dummy bridge has a single cluster at offset 1, so a dummy bridge sees no other bridge, and its orientation is free.
+It remains to prove that no rival has the same score.
+The Lean proof has four steps.
+\begin{enumerate}[nosep]
+\item Every legal pair contains a letter $\G$ or $\U$, and its weight is at most $\omega$, the weight of a WC pair.
+So the score of any fold is at most $\omega$ times the number of letters $\G$ and $\U$.
+The target reaches this bound, because it pairs every $\G$ and every $\U$ in a WC pair and leaves only letters $\A$ unpaired.
+A rival with the same score must also pair every $\G$ and $\U$ in a WC pair, and then every $\C$ is paired as well.
+A $\G$--$\U$ pair spends two such letters on one pair, so it cannot occur.
+This argument holds in the WC model and in both wobble models (\lean{Fold.saturated}).
+\item In such a rival, the paired letters $\A$ and $\U$, tagged with their levels, form a word that is trivial in the free group on the levels (\cref{lem:level}).
+\item \emph{Core theorem} (\lean{core}). If no two bridges of equal orientation see each other, every $\U$ is paired with the $\A$ of its own bridge.
+The proof is an induction on balanced lists: it cuts the list at a wrong match, and one of the two sides, or a rotation of it, is a shorter list of the same kind.
+\item A fold that pairs the same letters as the target equals the target, because around every face the outward letters are distinct (\lean{unique\_of\_good}).
+\end{enumerate}
+Together these steps give:
+
+\begin{proposition}[Completeness, \lean{complete}, \lean{final\_unique}]\label{prop:complete}
+If $\psi$ is NAE-satisfiable, an explicit word designs the target of $\psi$.
+\end{proposition}
+
+\subsection{The four models}\label{sec:variants}
+
+\Cref{tab:variants} lists the parameters for each model.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Model & cluster size (left / right) & extra parts \\
+\midrule
+1, 3a, 3b & 3 / 0 & none \\
+2, span $>\theta\ge1$ & $(\theta+3)(\theta+1)+\theta$ / $\theta$ & four filler hairpins at each bridge \\
+4, balanced & 3 / 1 & padding stack $\G\G\A\,\G\G\A\cdots$ in front \\
+\bottomrule
+\end{tabular}
+\caption{Parameters of the reduction. The right cluster is a run of unpaired sites after the inner arc of a cluster face.}
+\label{tab:variants}
+\end{table}
+
+\paragraph{Minimum span $\theta\ge1$.}
+With $\theta\ge1$, two neighbouring arcs whose ends touch may carry equal letters, so the uniqueness argument of step~4 must allow this case.
+Four \emph{filler hairpins} at each bridge remove the new freedom by counting.
+At a face with four arcs next to clusters, only two letters are available, and each of them can be used at most twice.
+The clusters have $\theta+3$ sample letters separated by gaps of $\theta$ sites.
+Because a gap in a window stands for any number of at least $\theta$ unpaired sites, one finite check covers every $\theta\ge1$.
+
+\paragraph{Wobble pairs.}
+The wobble models need no new target.
+By \cref{thm:rigid}, every design uses WC pairs on the target arcs.
+The rivals that matter in steps 1--4 use no $\G$--$\U$ pair, by the counting of step~1; in the unit model a $\G$--$\U$ pair has the full weight but uses two letters of the bound, and in the weighted model it also has half the weight.
+
+\paragraph{Balanced composition.}
+A single unpaired site after each inner arc breaks the runs of closing letters, and the words have no run of four equal letters (\lean{balanced\_final}).
+The number of $\C$ and $\G$ letters is the same for every labelled word.
+A padding stack of $\lfloor n_0/24\rfloor+2$ periods $\G\G\A$, where $n_0$ is the length without padding, moves the GC content into the window from 40 to 60 percent.
+The padding is a closed stack in front of the target, so it does not change the rivals of the rest.
+
+\begin{theorem}[NAE equivalence, \lean{nae\_wc}, \lean{nae\_hairpin}, \lean{nae\_unit}, \lean{nae\_weighted}, \lean{nae\_balanced}]\label{thm:nae}
+For every NAE formula $\psi$ and in each of the five settings, $\psi$ is satisfiable if and only if its target is a yes-instance.
+\end{theorem}
+
+\subsection{Size, time and membership in NP}\label{sec:bounds}
+
+Let $n$ be the length of an instance, and let $s$ be the number of variables plus the number of clauses of a 3-CNF formula.
+For cluster sizes $l$ and $r$, let $c(P)=6l+r+16$.
+Then $c=34$ for models 1 and 3, and $c=6((\theta+3)(\theta+1)+\theta)+\theta+16$ for model 2.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Bound & Declaration \\
+\midrule
+Steps of the verifier & $100\,(n+1)^3$ & \lean{verify\_steps} \\
+Steps of the dynamic program alone & $24\,(n+1)^3$ & \lean{dpM\_steps} \\
+Length of the target, parameters $P$ & $14400\cdot c(P)\cdot(s+1)^2$ & \lean{SAT3.red\_len} \\
+Steps of the reduction, parameters $P$ & $16000000\cdot c(P)\cdot(s+1)^3$ & \lean{SAT3.redM\_steps} \\
+Length of the target, model 4 & $1100000\,(s+1)^2$ & \lean{SAT3.redBal\_len} \\
+Steps of the reduction, model 4 & $600000000\,(s+1)^3$ & \lean{SAT3.redBalM\_steps} \\
+\bottomrule
+\end{tabular}
+\caption{Proved polynomial bounds. The constants are generous: the formula with one variable and the clause $(x,x,x)$ gives a target with 1{,}043 sites in model 1.}
+\label{tab:bounds}
+\end{table}
+
+\begin{theorem}[Membership in NP, \lean{in\_NP}, \lean{verify\_iff}]\label{thm:np}
+For each variant, $\Yes_v(t)$ holds if and only if some word $w$ with $|w|=|t|$ makes the verifier accept $(w,t)$.
+The verifier makes at most $100(n+1)^3$ steps.
+\end{theorem}
+
+The verifier checks the composition constraint, computes the score of $t$ for $w$, and runs an interval dynamic program that returns the maximum score of a legal fold and whether it is attained once.
+It accepts if the constraint holds, the two scores agree and the optimum is unique.
+
+\begin{theorem}[Main theorem]\label{thm:main}
+Assume that 3-SAT is NP-complete.
+Then the design problem is NP-complete in each of the following settings: WC pairs with $\theta=0$ (\lean{isolated\_NPComplete}); WC pairs with span $>\theta$, for each fixed $\theta\ge1$ (\lean{hairpin\_NPComplete} $\theta$); unit wobble pairs (\lean{unit\_NPComplete}); weighted wobble pairs (\lean{weighted\_NPComplete}); WC pairs with 40--60\% GC and runs of at most three (\lean{balanced\_NPComplete}).
+\end{theorem}
+
+\begin{proof}
+\Cref{lem:nae} and \cref{thm:nae} give the equivalence, \cref{tab:bounds} the bounds, and \cref{thm:np} membership in NP.
+Each declaration assembles these parts into a value of \lean{NPComplete}.
+\end{proof}
+
+For the WC model with $\theta=0$, \lean{isolated\_designable} restates the result with the predicate \lean{RNA.Designable} of the RNA library of~\cite{jogalekar2026}.
+
+\begin{remark}[Isolated pairs are the source of hardness in model 1]\label{rem:isolated}
+By \lean{ContourProof.all\_targets}~\cite{pomirleanu2026general}, targets without isolated pairs are decidable in linear time in model 1: they are designable if and only if they avoid the two motifs of~\cite{hales2017}.
+The targets of the reduction consist almost entirely of isolated pairs.
+\end{remark}
+
+% =====================================================================
+\section{Formalization}\label{sec:lean}
+
+\subsection{The development}
+
+The development uses Lean \texttt{v4.34.0-rc1}, Mathlib~\cite{mathlib} at the same tag, and the RNA library of~\cite{jogalekar2026} at a fixed commit.
+It has 23 modules with 9{,}057 lines in the namespace \lean{RNAComplexity} (\cref{tab:modules}).
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{6.4cm}X@{}}
+\toprule
+Modules & Content \\
+\midrule
+\lean{Model}, \lean{Fold} & models, decision problem, structures and folds on lists \\
+\lean{InNP} & counted verifier: interval dynamic program, correctness, step bound \\
+\lean{Full}, \lean{Core}, \lean{Immersion}, \lean{Lines}, \lean{Trace}, \lean{Complete} & completeness: the labelled target is the unique optimum \\
+\lean{Window}, \lean{Finite}, \lean{FiniteWobble}, \lean{Local}, \lean{Rigid}, \lean{RigidLine}, \lean{Trim} & rigidity of all designs \\
+\lean{Swap} & the long-range rival \\
+\lean{Reduction}, \lean{Hardness} & the target of a formula, soundness and completeness \\
+\lean{SAT}, \lean{Composition}, \lean{Compile}, \lean{Main} & 3-SAT, GC content and runs, sizes, step counts, final statements \\
+\bottomrule
+\end{tabularx}
+\caption{Modules of \lean{formal/Complexity/}.}
+\label{tab:modules}
+\end{table}
+
+\subsection{Verification}
+
+The script \lean{formal/verify\_all.sh} deletes the build directory and rebuilds the library one module at a time with \lean{LEAN\_NUM\_THREADS=1}.
+It then replays every module with \lean{leanchecker}, prints the axioms of the 55 headline declarations, and scans the sources for \lean{sorry}, \lean{admit}, \lean{native\_decide}, \lean{bv\_decide}, \lean{axiom}, \lean{implemented\_by}, \lean{extern} and \lean{unsafe}.
+On 8 December 2026 the script passed all four stages: 23 modules built, 23 modules accepted by \lean{leanchecker}, 55 headline declarations with the standard axioms only, and no forbidden token.
+A complete run takes about 11 minutes with one thread.
+The module \lean{Complexity.FiniteWobble} needs about 11~GB of memory.
+
+The finite window checks use \lean{decide +kernel}.
+This tactic makes the kernel evaluate a Boolean program, and it adds no axiom.
+The tactic \lean{native\_decide}, which trusts compiled code, does not occur.
+
+\subsection{Cost model}\label{sec:cost}
+
+The step counts are proved for programs in the monad \lean{Tick}, which adds up explicit charges.
+One step is one arithmetic operation, one comparison or one indexed read, as on a random-access machine.
+Tables are lists in Lean; an indexed read is charged one step, as for an array.
+In the reduction, a concatenation is charged a multiple of the length of its result, and one evaluation of the visibility predicate is charged $q+40$ steps for a formula with $q$ clauses.
+The charges are part of the program text, so the bounds are only as faithful as these charges.
+The step counts refer to this model and not to Turing machines (\cref{sec:scope}).
+
+% =====================================================================
+\section{Independent C++ tests}\label{sec:tests}
+
+A separate C++ implementation in \lean{tools/} builds the targets from the same definitions, but it shares no code with the Lean development.
+It decides designability without using the theory.
+
+\paragraph{Undesignable instances.}
+The program builds explicit rival structures.
+It validates each rival from scratch: the rival arises from the target by an exchange, it has no crossing, it respects the span, it has at least as many pairs as the target, and it differs from the target.
+Each rival becomes a clause over the letters of all sites, and the SAT solver CaDiCaL~2.1.2~\cite{cadical2024} reports that the clauses are unsatisfiable.
+The solver's answer is not accompanied by a checked proof.
+
+\paragraph{Designable instances.}
+The solver returns letters.
+The program applies an automorphism that maps the first unpaired letter to $\A$, writes $\A$ at all unpaired sites, and an exact interval program confirms that the word is a design.
+The word of the satisfying assignment is checked in the same way.
+
+\paragraph{Results.}
+\Cref{tab:stress} lists 571 random NAE formulas with 1 to 3 variables and 1 to 4 clauses, drawn so that about half of them are satisfiable.
+All formulas within one setting are different.
+In all 571 instances, designability agrees with satisfiability.
+Fewer instances were run for $\theta=2$ and $\theta=3$, because the targets grow with $\theta$: the smallest satisfiable instance for $\theta=3$ has more than 30{,}000 sites.
+In the weighted setting the solver considers designs whose target pairs are WC pairs; the Lean proof shows that no design has a $\G$--$\U$ target pair (\lean{br0\_weighted}, \lean{port0}, \lean{down0}).
+For the balanced setting the test also checks the GC window and the run condition of the assignment word.
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Setting & Instances & Sat. & Unsat. & Disagreements & Validated rivals & Largest target \\
+\midrule
+Model 1 ($\theta=0$) & 120 & 63 & 57 & \textbf{0} & 2{,}575{,}763 & 8{,}565 \\
+Model 2, $\theta=1$ & 104 & 55 & 49 & \textbf{0} & 3{,}933{,}221 & 20{,}838 \\
+Model 2, $\theta=2$ & 11 & 6 & 5 & \textbf{0} & 285{,}591 & 20{,}449 \\
+Model 2, $\theta=3$ & 6 & 3 & 3 & \textbf{0} & 157{,}803 & 30{,}910 \\
+Model 3a, unit wobble & 110 & 58 & 52 & \textbf{0} & 2{,}269{,}630 & 8{,}565 \\
+Model 3b, weighted wobble & 110 & 58 & 52 & \textbf{0} & 2{,}332{,}342 & 8{,}547 \\
+Model 4, balanced & 110 & 58 & 52 & \textbf{0} & 2{,}078{,}244 & 9{,}362 \\
+\midrule
+Total & 571 & 301 & 270 & \textbf{0} & 13{,}632{,}594 & \\
+\bottomrule
+\end{tabular}
+\caption{Stress test of the reduction (\lean{tools/stress.cpp}, logs in \lean{tools/logs/}). Sat.\ and Unsat.: number of satisfiable and unsatisfiable formulas. Target sizes in sites.}
+\label{tab:stress}
+\end{table}
+
+\paragraph{Two implementations, one target.}
+A C++ program and a Lean program print the targets of five formulas in five settings: model 1, model 4, and $\theta=1,2,3$.
+The C++ program is \lean{tools/emit.cpp}; the Lean program, \lean{formal/audit/Emit.lean}, evaluates the function \lean{reduce} of the formal development.
+The 25 strings, with up to 91{,}338 sites, are identical character by character.
+
+\paragraph{All labellings.}
+The program \lean{tools/labellings.cpp} runs through the labellings (orientation and flip of every main bridge) of small targets.
+The exact interval program declares a labelled word a design exactly when no two bridges of equal orientation see each other.
+This holds for all 64 labellings of the formula with one variable and one clause in model 1, in model 4, and for $\theta=1,2$; for 16 sampled labellings with $\theta=3$; and for 60 sampled labellings of a formula with two variables in model 1, of which 4 are designs.
+
+\paragraph{Truth table of the clause gadget.}
+For the formula with three variables and the clause $(x,y,z)$, the program \lean{tools/gadget\_search.cpp} lists which orientations of the three variable bridges occur in designs.
+Rows without a design are refuted by validated rivals and the solver; the other rows are confirmed by the interval program.
+In the WC model and in both wobble models (5{,}669 sites), and in the WC model with one right site (6{,}020 sites), the allowed rows are exactly the six not-all-equal rows of \cref{fig:clause}.
+This relation is neither a 2-SAT relation nor an affine relation, which by Schaefer's theorem~\cite{schaefer1978} is the condition for an NP-complete Boolean constraint.
+
+\paragraph{Census of small structures.}
+For every structure with at least three pairs and at most 12 sites, the program computes all designs and the Boolean relation of the letter families (AU against CG) of the pairs.
+In the WC model with $\theta=0$, 3{,}252 of the 11{,}691 designable structures among 21{,}998 give a relation that is neither 2-SAT nor affine; the smallest example is \db{()()()}, where the three arcs cannot all belong to one family.
+Such a three-way constraint at a single face is still local, so it does not give hardness; in the reduction the hardness comes from visibility.
+As a control, the same enumeration applied to all structures with at least one isolated pair and at most 14 sites gives 178{,}258 structures, 76{,}327 of them designable and 101{,}931 not, the numbers published in~\cite{pomirleanu2026beyond}.
+
+% =====================================================================
+\section{Canonical collapse}\label{sec:canonical}
+
+This section and the next summarize results of the sibling development \lean{rna-tier1-frontiers}~\cite{pomirleanu2026tier1}.
+That development imports the models and the reduction of \cref{sec:reduction} without change.
+Its verification script passed on 8 December 2026: 74 modules built one at a time, \lean{leanchecker} replay, 97 headline declarations with the standard axioms only, and a source scan of 76 files.
+
+\subsection{Definitions}
+
+A structure is \emph{canonical} (\lean{IsCanonical}) if every pair $(i,j)$ is stacked on $(i+1,j-1)$ or on $(i-1,j+1)$.
+A word designs $T$ \emph{among canonical structures} (\lean{CanonicalDesigns}) if $T$ is legal and canonical, and every other legal canonical structure has a strictly smaller score.
+The pair rules are WC, unit wobble and weighted wobble, with the weights of \cref{tab:models}.
+A \emph{helix} is a maximal stack of pairs; the closing helix of a loop counts as one of its helices.
+The exterior loop has no closing helix.
+
+\subsection{Theorems}
+
+\begin{theorem}[Canonical collapse]\label{thm:collapse}
+Let the pair rule be WC, unit wobble or weighted wobble.
+A target $T$ is designable among canonical structures if and only if $T$ is canonical and all its pairs have span larger than $\theta$, in each of these cases:
+\begin{enumerate}[nosep]
+\item $\theta\ge1$ and every loop has at most four helices (\lean{canonical\_collapse}, \lean{canonical\_decision});
+\item $\theta=0$ and every loop has at most four helices (\lean{canonical\_zero});
+\item $\theta\ge1$, every loop has at most five helices, and $T$ satisfies \lean{FiveOK} (\lean{canonical\_five}).
+\end{enumerate}
+\end{theorem}
+
+The condition \lean{FiveOK} excludes one shape.
+It is a loop with five helices whose inner helices all have exactly two pairs, are not hairpins, and are separated by unpaired sites.
+One inner helix with at least three pairs, one hairpin, or two inner helices without unpaired sites between them satisfy the condition.
+For the exterior loop all five helices count as inner helices.
+
+On these classes the decision problem is trivial.
+Consequently, unless P${}={}$NP, no NP-hard problem reduces to designability restricted to them.
+
+\begin{theorem}[Stacked hard targets, \lean{stacked\_zero}, \lean{stacked\_theta}]\label{thm:stacked}
+Let $\psi$ be any NAE formula, satisfiable or not, and let $k\ge2$.
+Replace every pair of the target of $\psi$ from \cref{sec:reduction} by $k$ stacked pairs.
+The result is designable among canonical structures for $\theta=0$, for every $\theta\ge1$, and for all three pair rules.
+\end{theorem}
+
+The declarations \lean{stacked\_contrast} and \lean{stacked\_contrast\_zero} state this next to \cref{thm:nae}: the original target is designable if and only if $\psi$ is satisfiable, and its stacked versions are always designable.
+The targets for $\theta\ge1$ have loops with five helices, so their proof uses part~3 of \cref{thm:collapse}.
+For the unsatisfiable formula $(x,x,x)$, the target of model 1 has 1{,}043 sites and 262 isolated pairs; its stacked version with $k=2$ has 1{,}567 sites and a design.
+The balanced targets with their padding stack are not part of \cref{thm:stacked}.
+
+\begin{theorem}[Large loops, \lean{canonical\_degree}]\label{thm:degree}
+In a target that is designable among canonical structures, at most 504 inner helices start on any loop.
+This holds for every $\theta$ and all three pair rules.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Code each inner helix by the letters of its outer end: its first two pairs, and also its third pair if the helix has exactly three pairs.
+There are $36+216=252$ codes (\lean{card\_codes}).
+With more than $2\cdot252=504$ inner helices, three helices on the loop have the same code.
+Exchange the outer ends of the leftmost and the rightmost of them.
+The new structure is canonical, has the same score, and differs from the target; the middle helix keeps the new pairs longer than $\theta$.
+\end{proof}
+
+The bound 504 is not sharp.
+A computation found designs for exterior loops with 5 to 9 separated hairpins of two pairs, and no design for 10 such hairpins in a random search of 4{,}000 labellings, which proves nothing.
+
+\subsection{Why the gadgets collapse}
+
+In \cref{sec:reduction} the state of a wire is forced, because an isolated pair between two clusters has no freedom (\cref{tab:windows}).
+Two stacked pairs have four labels from $\C$ and $\G$ alone, and the target cannot prescribe them.
+The proof of \cref{thm:collapse} writes $\A$ at every unpaired site and gives each helix a two-letter label at each of its two loops.
+For $\theta\ge1$ and at most four helices, $\C$--$\G$ and $\G$--$\C$ pairs suffice: if the labels around every loop differ, and two neighbours of a helix that touches both of them start with different letters, the target is the only optimum (\lean{unique\_core}, \lean{exists\_labels}).
+For $\theta=0$, or for five helices, four labels are not enough, and $\A$--$\U$ pairs are used at chosen places; the local conditions \lean{Good} exclude the rivals that this permits (\lean{Good.unique}).
+The function \lean{selectLab} chooses the labels of a loop from lists of at most 21 vectors, and the kernel checks all loop shapes (\lean{selectLab\_ok}).
+Wobble pairs do not help a rival, because to reach the score of the target it must pair every letter $\C$, $\G$ and $\U$, and then it has no wobble pair (\lean{saturate}).
+
+\subsection{Computed evidence}
+
+Before the proof, the labelling rule was tested with an exact folding program on 80{,}000 random canonical targets with up to 202 sites, for $\theta=0,1,2,3$ and the three pair rules, with no failure.
+Changing one pair of the word destroyed the design in 10 to 20 percent of the cases.
+For 6{,}000 random targets with the excluded five-helix shape ($\theta=1,2,3$), a random search found a design for each of them.
+The restriction \lean{FiveOK} therefore seems to belong to the labelling rule, not to the problem; this is not proved.
+
+\subsection{Relation to stacked-pair maximization}
+
+Boury, Bulteau and Ponty~\cite{boury2026} study the closest model.
+There, the target and the rivals have no isolated pairs, but the score is the number of stacks, not the number of pairs.
+They prove that a target is designable when all helices are longer than $\lceil\log_{3.56}(m)+6.2\rceil$, where $m$ is the largest loop degree, and that short helices on loops of large degree are not.
+So, under the stack score, long helices make loops of every degree designable.
+Under the pair score of this paper, \cref{thm:degree} shows that loops with more than 504 inner helices are undesignable for every helix length.
+Their necessary condition and \cref{thm:degree} both use an exchange of two helices with equal ends.
+The authors leave the complexity of their problem open and suspect that it is NP-hard.
+
+% =====================================================================
+\section{The full Turner model}\label{sec:turner}
+
+In the full Turner 2004 model~\cite{turner2010}, with the dangling-end treatment \lean{-d2} of ViennaRNA~\cite{lorenz2011} at 37\,\textdegree C, a word designs $T$ if $T$ is its unique structure of minimum free energy.
+The sibling development defines this problem on dot-bracket strings as \lean{TurnerYes}.
+
+\begin{theorem}[Turner obstruction]\label{thm:turner}
+\leavevmode
+\begin{enumerate}[nosep]
+\item \lean{turner\_in\_NP}: a string is a yes-instance if and only if some word of the same length passes the verifier \lean{verifyT}, which makes at most $600(n+1)^3$ steps.
+\item \lean{gadget\_collapse}: no line target in which every cluster has at least three sites is designable in the Turner model.
+\item \lean{reduce\_collapse}: for every NAE formula and every parameter set with clusters of at least three sites, the target of \cref{sec:reduction} without padding is undesignable in the Turner model, whether the formula is satisfiable or not. This includes the targets of models 1--3.
+\end{enumerate}
+\end{theorem}
+
+The reason is energetic.
+A structure without stacks, without the four smallest internal loops, and with at most seven inner helices per multiloop has a free energy of at least $10$\,dcal/mol for every word (\lean{loose\_energy}), and the open chain has energy~0.
+More generally, a designable target with $p$ pairs has more than $p/38$ places where a pair between two neighbouring interior or hairpin loops can be opened (\lean{designable\_openings}).
+The declarations \lean{gadget\_contrast} and \lean{gadget\_contrast\_zero} place this result next to \cref{thm:nae}: the same target encodes satisfiability in the maximum-pair model and is never designable in the Turner model.
+The balanced targets with their padding stack are not covered by part~3.
+
+\paragraph{Search for stacked gadgets.}
+A reduction in the Turner model needs a wire: a part of the target that forces a relation between two distant places in all designs.
+An exhaustive search over all words of length 10 to 15 ($1.07\cdot10^9$ words at length 15) and heuristic searches over helices between motifs found no coupling of end-pair types that survives a helix of six or more pairs, and chains of short helices lose the coupling after two interior loops.
+All 16{,}549 designs found in these searches were confirmed by the verified dynamic program of the sibling development.
+``No design found'' in the heuristic searches proves nothing, and the searches do not show that the problem is easy.
+
+% =====================================================================
+\section{Scope and open problems}\label{sec:scope}
+
+\subsection{What is proved, and how}
+
+\begin{itemize}[nosep]
+\item \textbf{3-SAT.} The NP-completeness of 3-SAT is cited, not formalized. The Lean statements give a verifier and a reduction with proved bounds; they become NP-completeness only together with this cited theorem.
+\item \textbf{Cost model.} The step bounds hold in the RAM-style cost model of \cref{sec:cost}. A translation to Turing machines is not formalized.
+\item \textbf{Fixed parameters.} The span $\theta$ is fixed for each problem. The combination of wobble pairs or balanced composition with $\theta\ge1$ is not covered by \cref{thm:main}.
+\item \textbf{Tests.} The C++ tests in \cref{sec:tests} use small formulas, and the solver answers for unsatisfiable instances are not certified. They support the formal proof; they do not replace it.
+\item \textbf{Canonical and Turner results.} \Cref{sec:canonical,sec:turner} cite the sibling development~\cite{pomirleanu2026tier1}. The Turner part of that development reads two Lean libraries from the source folder of a further sibling package, \lean{turner-designability}.
+\end{itemize}
+
+\subsection{Open problems}
+
+\begin{problem}[Canonical loops of medium degree]\label{prob:canon}
+Determine the complexity of designability among canonical structures for targets with loops of 6 to 504 helices, and for the excluded five-helix shape. A hardness proof would need targets with such loops; the computation suggests that the true degree bound is near 10 for separated hairpins of two pairs.
+\end{problem}
+
+\begin{problem}[Turner model]\label{prob:turner}
+Decide whether designability in the full Turner 2004 model is NP-hard. Membership in NP is proved, and the known gadgets fail; a wire would need states that pass through helices of six or more pairs.
+\end{problem}
+
+\begin{problem}[Linear-size reduction]\label{prob:eth}
+The reduction has quadratic size. Under the exponential time hypothesis~\cite{impagliazzo2001}, with sparsification, 3-SAT with $s$ variables and clauses has no $2^{o(s)}$ algorithm, so the quadratic size gives no $2^{o(\sqrt n)}$ algorithm for the design problem on targets of length $n$. This consequence is not formalized. A reduction of linear size would raise the bound to $2^{\Omega(n)}$, which matches the brute-force search over $4^n$ words up to a polynomial factor.
+\end{problem}
+
+\begin{problem}[Restricted target classes]\label{prob:restricted}
+Settle the complexity for targets without isolated pairs when $\theta\ge1$, in the wobble models and in the balanced model; for the class $G_1$ of the wobble models, in which no face with unpaired sites is branching or next to a branching face; for targets with a bounded number of isolated pairs, together with the parameterized complexity in this number; and for approximate versions, such as the smallest number of sites that must change to make a target designable.
+\end{problem}
+
+% =====================================================================
+\section*{Data and code availability}
+\addcontentsline{toc}{section}{Data and code availability}
+
+The Lean development, the C++ programs, their logs and the source of this paper are in \url{https://github.com/sparklesviii23/bio-works/tree/main/rna-complexity}.
+Run \lean{sh formal/verify\_all.sh} for the Lean part (about 11 minutes, one thread) and \lean{sh tools/run\_stress.sh} for the C++ tests; do not run them at the same time.
+The sibling development of \cref{sec:canonical,sec:turner} is in \url{https://github.com/sparklesviii23/bio-works/tree/main/rna-tier1-frontiers}.
+Code and proofs are released under the MIT License; the manuscript and its figures under CC BY 4.0.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+% =====================================================================
+\appendix
+\section{Index of Lean declarations}\label{app:index}
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Module & Headline declarations (namespace \lean{RNAComplexity}) \\
+\midrule
+\lean{Model}, \lean{Fold} & \lean{designs\_wc\_iff}, \lean{designs\_iff}, \lean{yes\_iff}, \lean{str\_injective} \\
+\lean{InNP} & \lean{verify\_iff}, \lean{verify\_steps}, \lean{in\_NP}, \lean{balancedTest} \\
+\lean{Core}, \lean{Immersion}, \lean{Complete} & \lean{core}, \lean{unique\_of\_good}, \lean{final\_unique} \\
+\lean{Finite}, \lean{FiniteWobble} & \lean{start0}, \lean{dot0}, \lean{port0}, \lean{down0}, \lean{br0\_wc}, \lean{start1}, \lean{dot1}, \lean{port1}, \lean{down1}, \lean{br1}, \lean{br0} \\
+\lean{RigidLine}, \lean{Trim}, \lean{Swap} & \lean{rigid}, \lean{labelled\_of\_design}, \lean{no\_swap} \\
+\lean{Hardness}, \lean{Composition} & \lean{sound}, \lean{complete}, \lean{balanced\_final}, \lean{len\_reduce} \\
+\lean{SAT}, \lean{Compile} & \lean{SAT3.sat\_iff\_nae}, \lean{SAT3.redM\_steps}, \lean{SAT3.redBalM\_steps}, \lean{SAT3.red\_len}, \lean{SAT3.redBal\_len} \\
+\lean{Main} & \lean{nae\_wc}, \lean{nae\_unit}, \lean{nae\_weighted}, \lean{nae\_hairpin}, \lean{nae\_balanced}, \lean{completeness\_}$\ast$ and \lean{soundness\_}$\ast$ for \lean{isolated}, \lean{hairpin}, \lean{unit}, \lean{weighted}, \lean{balanced}; \lean{isolated\_NPComplete}, \lean{hairpin\_NPComplete}, \lean{unit\_NPComplete}, \lean{weighted\_NPComplete}, \lean{balanced\_NPComplete}, \lean{isolated\_designable} \\
+\bottomrule
+\end{tabularx}
+
+
+\bigskip
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Module (sibling development) & Declarations (namespace \lean{Tier1}) \\
+\midrule
+\lean{Tier1.Collapse} & \lean{Canonical.canonical\_collapse}, \lean{Canonical.canonical\_decision}, \lean{Canonical.unique\_core}, \lean{Canonical.exists\_labels} \\
+\lean{Tier1.Collapse5} & \lean{Canonical.canonical\_zero}, \lean{Canonical.canonical\_five}, \lean{Canonical.FiveOK} \\
+\lean{Tier1.Stacked} & \lean{Canonical.stacked\_zero}, \lean{Canonical.stacked\_theta}, \lean{Canonical.stacked\_contrast}, \lean{Canonical.stacked\_contrast\_zero} \\
+\lean{Tier1.LargeLoops} & \lean{Canonical.canonical\_degree}, \lean{Canonical.card\_codes} \\
+\lean{Tier1.TurnerGadget} & \lean{loose\_energy}, \lean{designable\_openings}, \lean{gadget\_collapse}, \lean{reduce\_collapse}, \lean{gadget\_contrast}, \lean{gadget\_contrast\_zero} \\
+\lean{Tier1.Unique} & \lean{turner\_in\_NP} \\
+\bottomrule
+\end{tabularx}
+\caption{Top: the 55 headline declarations of \lean{formal/audit/headline.json}, namespace \lean{RNAComplexity}. Bottom: declarations of the sibling development~\cite{pomirleanu2026tier1} cited in \cref{sec:canonical,sec:turner}, namespace \lean{Tier1}. Each declaration depends only on \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.}
+\label{tab:index}
+\end{table}
+
+\end{document}

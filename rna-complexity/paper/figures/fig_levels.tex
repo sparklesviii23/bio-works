@@ -1,0 +1,40 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,line cap=round]
+\def\u{1.3}
+\foreach \l in {0,...,11} {\draw[black!13,line width=0.4pt] (\l*\u,-1.95) -- (\l*\u,1.95);
+  \node[font=\scriptsize,text=black!60] at (\l*\u,-2.25) {\l};}
+\draw[-{Stealth[length=2mm]},black!60] (-0.3,-2.5) -- (11.55*\u,-2.5) node[right,text=black,font=\footnotesize] {level};
+% spine
+\draw[stackcol,line width=1.3pt,-{Stealth[length=2mm]}] (0.55*\u,0) -- (11.5*\u,0);
+\node[above left,font=\footnotesize,text=stackcol!90!black] at (0.55*\u,-0.02) {spine};
+% bridge beta at level 2: upward line to the right, downward line to the left
+\draw[stackcol,line width=0.9pt,-{Stealth[length=1.8mm]}] (2*\u,1.4) -- (11.5*\u,1.4);
+\draw[stackcol,line width=0.9pt,-{Stealth[length=1.8mm]}] (2*\u,1.4) -- (0.6*\u,1.4);
+\draw[bridgecol,line width=1.2pt] (2*\u,0) -- (2*\u,1.4);
+% bridge gamma at level 8: downward line to the left, upward line to the right
+\draw[stackcol,line width=0.9pt,-{Stealth[length=1.8mm]}] (8*\u,-1.4) -- (11.5*\u,-1.4);
+\draw[stackcol,line width=0.9pt,-{Stealth[length=1.8mm]}] (8*\u,-1.4) -- (-0.45*\u,-1.4);
+\draw[bridgecol,line width=1.2pt] (8*\u,0) -- (8*\u,-1.4);
+% clusters and dummy bridges
+\newcommand{\clus}[2]{\foreach \d in {-0.1,0,0.1} \fill[black] (#1*\u+\d,#2) circle (1.2pt);}
+\newcommand{\clusH}[2]{\draw[bridgecol,line width=0.7pt,fill=white] (#1*\u,#2) ellipse (0.25 and 0.16); \foreach \d in {-0.1,0,0.1} \fill[bridgecol] (#1*\u+\d,#2) circle (1.2pt);}
+\newcommand{\dummy}[2]{\node[draw=black!70,fill=white,line width=0.5pt,inner sep=0pt,minimum size=4.4pt,rotate=45] at (#1*\u,#2) {};}
+\foreach \l in {1,3,4,5,6,7,9,10,11} {\clus{\l}{0}}
+\foreach \l in {3,5,7,9,11} {\clus{\l}{1.4}}
+\foreach \l in {4,6,10} {\dummy{\l}{1.4}}
+\clusH{8}{1.4}
+\clus{1}{1.4}
+\foreach \l in {7,5,3,1} {\clus{\l}{-1.4}}
+\foreach \l in {6,4,0} {\dummy{\l}{-1.4}}
+\clusH{2}{-1.4}
+\clus{9}{-1.4}\dummy{10}{-1.4}\clus{11}{-1.4}
+% bridge heads
+\node[circle,draw=bridgecol,fill=bridgecol!12,inner sep=1.2pt,font=\scriptsize] at (2*\u,0) {$\beta$};
+\node[circle,draw=bridgecol,fill=bridgecol!12,inner sep=1.2pt,font=\scriptsize] at (8*\u,0) {$\gamma$};
+% rival pairs
+\draw[bridgecol,densely dashed,line width=1pt,{Stealth[length=1.7mm]}-{Stealth[length=1.7mm]}] (2*\u,-0.24) -- (2*\u,-1.2);
+\draw[bridgecol,densely dashed,line width=1pt,{Stealth[length=1.7mm]}-{Stealth[length=1.7mm]}] (8*\u,0.24) -- (8*\u,1.2);
+\node[right,font=\footnotesize,align=left,fill=white,inner sep=1pt] at (2*\u+0.1,-0.7) {the $\mathtt{U}$ of $\beta$ pairs with an $\mathtt{A}$ at level $j=2$};
+\node[left,font=\footnotesize,align=right,fill=white,inner sep=1pt] at (8*\u-0.1,0.7) {the $\mathtt{U}$ of $\gamma$ pairs with an $\mathtt{A}$ at level $k=8$};
+\node[above,font=\footnotesize] at (5*\u,1.46) {upward line of $\beta$};
+\node[below,font=\footnotesize] at (5*\u,-1.46) {downward line of $\gamma$};
+\end{tikzpicture}
