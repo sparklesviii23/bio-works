@@ -1,0 +1,681 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{seqsplit}
+\usepackage{tikz}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hyphens]{url}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\emergencystretch=2.5em
+\hypersetup{
+  pdfauthor={Pomirleanu Vlad-Andrei},
+  pdftitle={A Complete Unique-MFE Classification of the Eterna100 RNA Design Benchmarks with Formally Verified Impossibility Certificates},
+  pdfkeywords={RNA design, inverse folding, Eterna100, ArchiveII, ViennaRNA, minimum free energy, formal verification, Lean 4}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\lean}[1]{\textup{\texttt{#1}}}
+\newcommand{\puz}[1]{\mbox{\##1}}
+\newcommand{\kcal}{\,\textup{kcal/mol}}
+\newcommand{\seqentry}[2]{\noindent\textbf{\small #1}\\{\scriptsize\ttfamily\seqsplit{#2}}\par\smallskip}
+\DeclareMathOperator{\gap}{gap}
+\makeatletter\newcommand{\tableinput}[1]{\@@input #1.tex }\makeatother
+\input{figures/colors}
+\input{tables/numbers}
+
+\title{A Complete Unique-MFE Classification of the Eterna100 RNA Design Benchmarks with Formally Verified Impossibility Certificates}
+\author{Pomirleanu Vlad-Andrei}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Motivation.}
+RNA inverse folding programs are compared on the Eterna100 benchmarks.
+When a program fails on a target, the reason stays unknown: the search may be too weak, or the energy model may permit no solution at all.
+For the criterion of a unique minimum free energy (MFE) structure, three targets of Eterna100-V1 were undecided, and the designability of the revised benchmark, Eterna100-V2, had not been determined.
+
+\noindent\textbf{Results.}
+This study classifies all 200 targets in the default model of ViennaRNA~2.
+Eterna100-V1 has 80 designable and 20 impossible targets.
+Eterna100-V2 has 98 designable and two impossible targets, \puz{72} and \puz{87}.
+No target remains open.
+New sequences with a unique MFE are given for \puz{68}, \puz{90}-V2, \puz{99}-V2 and \puz{100}-V2; the public sources that were examined contain none for these targets.
+Each impossibility result has a certificate: a decision tree over the nucleotides of a local motif, in which every leaf names a rival structure that is at least as stable.
+A general soundness theorem for such certificates is proved in Lean~4, together with the impossibility of five Eterna100 targets and three natural RNA structures.
+On the natural RNAs of ArchiveII, the same method refutes 507 of 2{,}183 distinct structures inside the model.
+The certificates separate solver failure from thermodynamic impossibility and fix the highest score that a program can reach on each benchmark.
+
+\noindent\textbf{Availability.}
+Sequences, certificates, programs, Lean proofs and replay scripts: \url{https://github.com/sparklesviii23/bio-works/tree/main/eterna-open}.
+\end{abstract}
+
+\noindent\textbf{Keywords:} RNA design, inverse folding, Eterna100, ArchiveII, ViennaRNA, minimum free energy, undesignable motifs, formal verification, Lean~4.
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+
+Many functions of RNA depend on its secondary structure, the set of base pairs that a molecule forms.
+RNA design turns the folding problem around.
+A target structure is given, and a sequence is wanted that folds into it~\cite{hofacker1994}.
+Programs for this task support the construction of riboswitches, guide RNAs and structured therapeutics, and the Eterna project has shown that human players can compete with them~\cite{lee2014}.
+If some nucleotides are fixed in advance, the problem is NP-complete even in the simplest model, which counts base pairs~\cite{bonnet2020}. Practical programs therefore search heuristically.
+
+The standard test for these programs is Eterna100, a set of 100 target structures of 12 to 400 nucleotides selected by Eterna players for their difficulty~\cite{andersonlee2016}.
+The targets were built for version~1 of the ViennaRNA folding engine.
+Under version~2, which uses the Turner 2004 parameters, 19 of them appeared to be unsolvable, and players adapted these 19 with small insertions and deletions~\cite{koodli2021}.
+The two sets are now called Eterna100-V1 and Eterna100-V2.
+
+A failed search on such a target is hard to interpret.
+A better program might succeed, or no sequence might exist.
+The second case is real.
+Some local motifs can never be part of the best structure, whatever nucleotides are chosen~\cite{yao2019,yao2026}.
+Zhou and coauthors searched for \emph{rival} structures that are always at least as stable as the target, first for complete structures~\cite{zhou2024rigende} and then for small motifs~\cite{zhou2025fastmotif,zhou2026theory}.
+Their program FastMotif found undesignable motifs in 18 targets of Eterna100-V1.
+A recent comparison counts 79 targets of V1 with known solutions and these 18 without any~\cite{tang2026}.
+It names \puz{68}, \puz{97} and \puz{100} as the three that had been neither solved nor proven undesignable.
+All of these statements concern V1.
+For the 19 targets that were changed in V2, no source that was examined for this study contains a proof of undesignability.
+
+The criterion matters here.
+The rule of the benchmark accepts a sequence if the program RNAfold prints the target~\cite{eternarepo}.
+When several structures share the minimum free energy (MFE), RNAfold prints only one of them, so the rule also accepts ties.
+Several recent studies report a stricter criterion in addition: the target must be the \emph{unique} MFE structure (uMFE)~\cite{zhou2023samfeo,tang2026}.
+A tie says that the model cannot decide between the target and something else.
+A unique MFE is the weakest condition under which the model predicts the target and nothing else.
+
+This study settles the uMFE question for both benchmarks.
+Its results are as follows.
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item All 200 targets are classified (\cref{fig:classification}). In V1, 80 targets are designable and 20 are impossible. In V2, 98 are designable and two are impossible.
+\item Target \puz{87}-V2 is impossible, although players had revised it to make it solvable. This is a new negative result for the V2 benchmark, and the Lean kernel has checked its proof.
+\item Targets \puz{68}, \puz{90}-V2, \puz{99}-V2 and \puz{100}-V2 have explicit sequences with a unique MFE. Targets \puz{97}-V1 and \puz{100}-V1 have none.
+\item In the ArchiveII collection of natural RNAs~\cite{sloma2016}, 507 of 2{,}183 distinct structures inside the model have no design. Thirteen of them need a motif with four or five loops.
+\item The proof method itself is verified. A theorem in Lean~4~\cite{lean4} states that every certificate that passes a simple check excludes all targets that contain the motif.
+\end{enumerate}
+
+Two levels of evidence occur in this paper, and every result carries one of them.
+\emph{Lean} means that a statement about the energy model was proved and checked by the Lean kernel.
+\emph{Computed} means that programs produced the result and that a second, separately written program or the official ViennaRNA programs confirmed it.
+All sequences are computed results.
+Of the 22 impossibility results, five are Lean results and 17 are computed.
+
+\begin{figure}[!htbp]
+\centering
+\input{figures/fig_classification}
+\caption{Classification of all 200 Eterna100 targets under unique MFE, ViennaRNA~2 defaults. Each cell is one target. ``First unique-MFE sequence'' means that no earlier sequence with a unique MFE was found in the public sources listed in \cref{sec:prior}. The revision changed 19 targets; the other 81, among them \puz{68} and \puz{72}, have the same structure in both versions.}
+\label{fig:classification}
+\end{figure}
+
+% =====================================================================
+\section{Model and criterion}\label{sec:model}
+
+\paragraph{Energy model.}
+All results use the defaults of ViennaRNA~2~\cite{lorenz2011}: the Turner 2004 nearest-neighbor parameters~\cite{mathews2004,turner2010}, dangling ends as in option \code{-d2}, and 37\,\textdegree C.
+The free energy of a structure is the sum of the energies of its loops, where a loop is a region that is enclosed by base pairs.
+A hairpin loop has at least three unpaired nucleotides.
+A bulge or internal loop has at most 30, because RNAfold considers no larger ones.
+If a structure obeys these limits and has only Watson--Crick or G--U pairs, it is called \emph{valid} for the sequence.
+
+\paragraph{Gap.}
+Let $E(x,S)$ be the energy of structure $S$ on sequence $x$, and let $y$ be the target.
+The quantity
+\[
+  \gap(x,y)=\min_{S\neq y}E(x,S)-E(x,y),
+\]
+where $S$ runs over all valid structures of $x$, measures the distance to the best competitor.
+It is positive exactly when $y$ is the unique MFE structure of $x$.
+It is zero when $y$ is tied with another structure, and negative when some structure is better.
+
+\begin{definition}
+A target $y$ is \emph{designable} if some sequence $x$ has $\gap(x,y)>0$.
+It is \emph{impossible} if no such sequence exists.
+\end{definition}
+
+ViennaRNA stores energies as integer multiples of 0.01\kcal.
+The comparison with zero is therefore exact and needs no numerical tolerance.
+
+\paragraph{Why a tie is different.}
+The sample solution for \puz{90}-V2 in the public dataset shows the effect.
+RNAfold prints the target, and the sequence counts as a solution of the benchmark.
+The program RNAsubopt~\cite{wuchty1999}, which lists all structures up to a given energy, finds 256 structures with exactly the same energy.
+The printed structure is one of 256 equal answers.
+
+% =====================================================================
+\section{Proofs of impossibility}\label{sec:refute}
+
+\subsection{Motifs and rivals}
+
+A \emph{motif} is a connected set of loops of a target, with the pairs at its border.
+With option \code{-d2}, the energy of a loop depends only on the nucleotides of that loop and on the direct neighbors of its pairs inside the same loop.
+If two structures differ only inside a motif and share its border pairs, their energy difference therefore depends only on the nucleotides of the motif.
+The rest of the molecule cancels.
+
+A \emph{rival} of a motif is a different set of pairs on the same sites, with the same border pairs.
+If some rival is at least as stable as the motif for every choice of nucleotides, the motif has no design.
+The same then holds for every target that contains the motif.
+FastMotif uses the same principle~\cite{zhou2025fastmotif}.
+
+\begin{figure}[!htbp]
+\centering
+\input{figures/fig_certificate}
+\caption{The certificate for target \puz{91}-V1 (Thunderbolt). \textbf{a}~The motif: a multiloop with one branch that can continue in any way, and a hairpin that is closed by a single pair (red). \textbf{b}~The rival has the same outer pairs and opens the single pair. \textbf{c}~The decision tree has one split, on the red pair, and six leaves.}
+\label{fig:certificate}
+\end{figure}
+
+\paragraph{A worked example.}
+\Cref{fig:certificate} shows the complete proof for target \puz{91}-V1.
+The motif is a multiloop with a hairpin that consists of one base pair around four nucleotides.
+A single pair gains no stacking energy, but it pays for a hairpin loop and turns the region into a multiloop.
+The rival opens this pair, which leaves one internal loop.
+For each of the six possible letter pairs at this position, the figure gives the largest value of $E(\text{rival})-E(\text{motif})$ over all other nucleotides.
+The worst case is a G--C pair, and even there the rival is better by 0.40\kcal.
+So no sequence has this motif in its MFE structure, not even as a tie.
+A complete enumeration of the 884{,}736 nucleotide choices with ViennaRNA energies confirms the six values.
+
+\subsection{Decision trees with joint bounds}
+
+One rival is often not enough.
+A certificate is therefore a decision tree.
+An inner node fixes a nucleotide or the two nucleotides of a pair and has one child for every choice.
+A leaf names one rival from a list.
+At the leaf, some nucleotides are fixed and the others are open, and the rival must be at least as stable as the motif for all choices of the open ones.
+
+At a leaf, the energy difference is a sum of loop terms.
+A simple bound maximizes each term on its own and adds the maxima.
+This bound is correct but weak, because two terms that read the same nucleotide can then use contradictory letters.
+The refuter of this study maximizes terms that share open nucleotides \emph{jointly}, over up to 20{,}000 letter combinations.
+On 352 motifs that were known to be refutable, the number of motifs proved within 20\,s rises from 328 with separate terms to 350 with joint bounds.
+The total number of leaves on the 328 motifs that both variants prove falls from 39{,}654 to 3{,}636.
+The 352 motifs had been found with joint bounds, so the first comparison favors them; the second one shows how much shorter the proofs become.
+
+For a given target, the program tests motifs in the order of their size.
+A short annealing search first looks for a design of the motif.
+If it finds one, the motif is no obstruction.
+If it finds none, the decision tree is built, within a time limit.
+A motif that reaches the limit is \emph{undecided}, and nothing follows from it.
+
+\subsection{Soundness theorem}
+
+The correctness of the method rests on one statement, which is proved in Lean~4.
+The formal model defines sequences, valid structures and the complete energy function with all Turner 2004 tables and special hairpins.
+A checker function tests a certificate.
+It confirms that the tree covers all letter choices, that every new pair of a rival is decided and legal at its leaf, and that the limit of 30 holds.
+Finally, the joint bound of every leaf must be below a threshold.
+
+\begin{theorem}[Soundness of motif certificates]\label{thm:sound}
+Let $M$ be a motif with a certificate that passes the check with threshold $\theta\in\{0,1\}$, in units of $0.01\kcal$.
+Let $y$ be any target that contains $M$, with any context outside and any content inside the border pairs of $M$, and let $x$ be any sequence for which $y$ is valid.
+Then there is a valid structure $S\neq y$ with
+\[
+  E(x,S)<E(x,y)+\theta .
+\]
+Consequently, for $\theta=0$ the target is not an MFE structure of any sequence, not even a tied one.
+For $\theta=1$ it is not the unique MFE structure of any sequence.
+\end{theorem}
+
+The corresponding Lean theorems are \lean{Motif.exists\_rival}, \lean{Motif.never\_mfe} and \lean{Motif.never\_unique}.
+The key step is \lean{Motif.place\_energy}, which states that the energy difference of two structures that differ only inside a motif is the difference of the local terms.
+One certificate therefore excludes infinitely many targets, namely all targets that contain the motif.
+
+\subsection{Independent checks}\label{sec:checks}
+
+Every certificate was also checked by a Python program that shares no code with the refuter.
+It takes all loop energies from the ViennaRNA library, computes the exact maximum at every leaf by variable elimination, and expands each refuted target to its full length.
+The program accepted all certificates of this study.
+Negative controls were included: forged certificates for designable motifs and truncated versions of valid certificates.
+All of them were rejected.
+
+% =====================================================================
+\section{Search for sequences}\label{sec:design}
+
+\paragraph{Exact evaluation.}
+All searches use an exact folding engine that returns the two lowest energies of a sequence, and so the gap, without any approximation.
+The engine folds a sequence of 300 nucleotides in about 8\,ms.
+It was compared with a slower reference implementation and with ViennaRNA, without a mismatch.
+
+Most targets need no new search.
+The dataset of the benchmark contains sample solutions, and 163 of the 178 designable targets have one with a unique MFE in the current release.
+Simple annealing from the samples gave sequences for \puz{16}, \puz{31}, \puz{63} and \puz{82} in both versions and for \puz{50}-V2 and \puz{78}-V2.
+The four remaining structures needed the methods below.
+
+\begin{figure}[!htbp]
+\centering
+\input{figures/fig_targets}
+\caption{Six targets that are discussed in the text. \textbf{a}--\textbf{c}~Impossible targets; the motif of the certificate is red. \textbf{d}--\textbf{f}~Targets with new unique-MFE sequences. Blue marks the eleven hairpins of \puz{68}, the four isolated pairs of the chain in \puz{90}-V2, and the pair 93--121 that decides the tie in \puz{99}-V2. Target \puz{100}-V2, not shown, differs from \textbf{c} by one nucleotide.}
+\label{fig:targets}
+\end{figure}
+
+\paragraph{Outside-in beam search (\puz{68}).}
+Target \puz{68}, Taraxacum officinale, is a branched central domain between eleven hairpins of 13 nucleotides (\cref{fig:targets}d).
+Each hairpin has good sequences when it is alone.
+Together they fail, because in the Turner 2004 model each branch of a multiloop contributes $-0.9$\kcal, and a short extra helix can enclose ten branches at almost no cost.
+The beam search starts at the two ends.
+Everything that is not yet placed is contracted to its closing pair, the two outermost hairpins are enumerated exactly, and the others follow inward.
+Opening a contracted branch can only add competitors, so a partial sequence with a small gap can be discarded early.
+The letters of a contracted pair are provisional, which makes this cut a heuristic.
+The final gap is always computed for the complete sequence.
+
+\paragraph{Forced-arm seeding (\puz{100}-V2).}
+Target \puz{100}, Teslagon, is a ring of sparse junctions in which helices of two pairs alternate with large loops.
+Each junction is tested together with one complete arm as a motif.
+The program fixes the arm that resists longest to nucleotides that are known to work in the motif and anneals the rest of the molecule.
+
+\paragraph{Complete lists of strict sequences (\puz{90}-V2 and \puz{99}-V2).}
+Call a sequence \emph{strict} for a motif if its gap on this motif is positive.
+A sequence that is strict for a motif is also strict for every connected part of it.
+All strict sequences of a motif can therefore be listed by growth, loop by loop, or by joining the lists of two overlapping parts.
+An empty list would prove impossibility.
+A list that is not empty becomes a building block: the annealing search exchanges complete list entries instead of single nucleotides, and it changes the other sites with moves that aim at the current best competitor.
+
+In \puz{90}-V2, Gladius, the right arm contains four isolated pairs, each between two internal loops of size $1\times2$ (\cref{fig:targets}e).
+This chain looked like an obstruction.
+One unit of it has only 16 strict sequences among 884{,}736.
+The complete lists show the opposite.
+Two units have 1{,}635 strict sequences, three have 88{,}676 and four have 2{,}362{,}547.
+With these lists as blocks, the two long arms and then the complete target were solved with each of three random seeds.
+
+In \puz{99}-V2, Shooting Star, the sample solution of the dataset has exactly two optimal structures.
+The competitor lacks only one pair, between sites 93 and 121 counted from 0, which stands alone between two bulges of one nucleotide (\cref{fig:targets}f).
+Around this pair, the motif has six strict sequences among 3{,}456.
+Each search started from the sample, put a strict sequence into this place and repaired the rest.
+All three seeds succeeded, after 119, 20 and 58\,s.
+
+\paragraph{Partition function without overflow.}
+The annealing score combines the gap with the logarithm of the target probability at a low temperature, $RT=0.20\kcal$.
+The partition function $Z=\sum_S\exp(-E(x,S)/RT)$ then exceeds the range of double precision for long, stable sequences.
+For the sample of \puz{90}-V2, with an MFE of $-169$\kcal, the result was infinite.
+A shift removes the problem.
+Each of the $n$ nucleotides carries the factor $\exp(E_{\min}/(n\,RT))$, where $E_{\min}$ is the MFE.
+The recursion then computes
+\[
+  Z'=\sum_S\exp\!\left(-\frac{E(x,S)-E_{\min}}{RT}\right),
+  \qquad \ln Z=\ln Z'-\frac{E_{\min}}{RT},
+\]
+in which every term is at most one.
+The corrected ensemble energies agree with ViennaRNA on 27 sequences of 316 to 400 nucleotides with MFE values down to $-237$\kcal.
+
+
+% =====================================================================
+\section{Results}\label{sec:results}
+
+\subsection{All 200 targets}\label{sec:all}
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Designable} & \multicolumn{2}{c}{Impossible} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Benchmark & all & dataset sample & this study & Lean & computed & Open \\
+\midrule
+Eterna100-V1 & 80 & 75 & 5 & 4 & 16 & 0 \\
+Eterna100-V2 & 98 & 88 & 10 & 1 & 1 & 0 \\
+\midrule
+\textbf{both} & \textbf{178} & \textbf{163} & \textbf{15} & \textbf{5} & \textbf{17} & \textbf{0} \\
+\bottomrule
+\end{tabular}
+\caption{Classification under unique MFE, ViennaRNA~2 defaults. ``Dataset sample'': a sample solution in the current public table~\cite{eternarepo} has a unique MFE. ``This study'': no current sample has one, and a sequence of this study is used.}
+\label{tab:counts}
+\end{table}
+
+\Cref{tab:counts} reports the counts, and \cref{fig:classification} shows every target.
+Eighteen of the 20 impossible targets of V1 are in Table~4 of the FastMotif paper~\cite{zhou2025fastmotif}; \puz{97} and \puz{100} are new.
+Both studies agree on all 18, although they used different programs.
+Eterna players had judged 19 targets to be unsolvable and replaced them~\cite{koodli2021}.
+These are exactly the impossible targets of V1 except \puz{72}, so the certificates confirm the judgement of the players.
+
+In V2 only \puz{72} and \puz{87} are impossible.
+Target \puz{72} was not changed in the revision, so its result follows from the earlier work on V1.
+Target \puz{87} was changed, and its result is new.
+\Cref{tab:impossible} in the appendix lists the motif for each impossible target.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}llr>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+Target & Name & nt & Result & Evidence \\
+\midrule
+\puz{68} (V1 = V2) & Taraxacum officinale & 282 & designable, gap 0.20\kcal & computed \\
+\puz{90}-V2 & Gladius & 400 & designable, gap 0.10\kcal & computed \\
+\puz{99}-V2 & Shooting Star & 370 & designable, gap 0.10\kcal & computed \\
+\puz{100}-V2 & Teslagon & 381 & designable, gap 0.10\kcal & computed \\
+\addlinespace
+\puz{87}-V2 & Cat's Toy 2 & 100 & impossible; a tie exists (computed) & Lean \\
+\puz{97}-V1 & Hoglafractal & 400 & impossible; gap at most $-0.30$\kcal & Lean \\
+\puz{100}-V1 & Teslagon & 382 & impossible; a tie exists (computed) & Lean \\
+\bottomrule
+\end{tabularx}
+\caption{Targets whose uMFE status is settled for the first time here, as far as the examined sources show.}
+\label{tab:settled}
+\end{table}
+
+\subsection{New impossibility results}\label{sec:impossible}
+
+\paragraph{\puz{87}-V2, Cat's Toy 2.}
+The V1 version of this target has 97 nucleotides and fails because of a motif with three loops.
+The revision to 100 nucleotides removed this obstruction, and the dataset contains a sample that RNAfold folds into the target.
+The sample is a tie of two structures.
+No motif with at most five loops was found that excludes the revised target.
+A motif with seven loops does (\cref{fig:targets}a).
+Its certificate has 321 leaves and 29 rivals, and the largest gap that any sequence can reach is exactly zero.
+The revision therefore made the target solvable under the printed-structure rule, but not under unique MFE.
+
+\paragraph{\puz{97}-V1, Hoglafractal.}
+A motif with four loops at the exterior of the molecule excludes this target with six leaves and two rivals.
+The target is worse than some rival by at least 0.30\kcal{} for every sequence, so ties are excluded as well.
+Its V2 version is designable, and the dataset sample has a gap of 0.50\kcal.
+
+\paragraph{\puz{100}-V1, Teslagon.}
+The central junction has seven helices.
+Together with one complete arm it forms a motif with 298 leaves and 38 rivals (\cref{fig:targets}c), and the target is never a unique MFE structure.
+The bound is sharp.
+A sequence with exactly two optimal structures was found, and the target is one of them.
+RNAfold prints the other one.
+In a walk through 12{,}418 tied sequences, RNAfold never printed the target.
+Whether a tied sequence with the opposite choice exists is not known, so the status of \puz{100}-V1 under the printed-structure rule stays open.
+The V2 version has one unpaired nucleotide less, and this small change makes it designable.
+
+\subsection{New sequences with a unique MFE}\label{sec:new}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\begin{tabular}{@{}llrrrrrl@{}}
+\toprule
+Target & Sequence & MFE & Gap & Optima & $P(\text{target})$ & NED & Without limit \\
+\midrule
+\tableinput{tables/metrics}
+\bottomrule
+\end{tabular}
+\caption{New sequences and dataset samples, evaluated with RNAfold and RNAsubopt 2.6.4. Energies in kcal/mol. Optima: number of structures with minimum energy. $P$: equilibrium probability of the target at 37\,\textdegree C. NED: normalized ensemble defect. Last column: status of the target if loops with more than 30 unpaired nucleotides are permitted (a modified build of the same release).}
+\label{tab:metrics}
+\end{table}
+
+\Cref{tab:metrics} lists twelve new sequences for four targets; \cref{app:seq} prints them.
+Four checks confirm each of them as the unique MFE solution: RNAfold and RNAsubopt 2.6.4, the ViennaRNA 2.8.0 library, the reference engine of this project, and the validator of the Eterna project~\cite{eternavalidator} with option \code{-{}-unique-mfe}.
+These checks are not all independent.
+Both ViennaRNA versions come from one code base, and the validator calls the 2.6.4 programs.
+The reference engine is a separate implementation of the same model.
+
+The gaps are small.
+They are 0.20\kcal{} for \puz{68} and 0.10\kcal{} for the other three targets, which is far below the uncertainty of the parameters~\cite{zuber2019}.
+The probability of the target is about $10^{-3}$ for \puz{68}, $10^{-5}$ for \puz{100}-V2, and only $10^{-8}$ for \puz{90}-V2 and \puz{99}-V2.
+These sequences answer a question about the model.
+They are no candidates for a laboratory experiment.
+
+\subsection{Earlier sequences}\label{sec:prior}
+
+A claim that a sequence is the first of its kind needs a search.
+For each target without a unique-MFE sample in the current dataset, 22 to 34 distinct earlier sequences were evaluated.
+They come from three releases of the dataset (February 2025, September 2026 and November 2026) and from the published benchmark results of DesiRNA, EternaBrain, LEARNA, NEMO, RNAinverse and SentRNA~\cite{eternarepo}.
+For \puz{16}, \puz{31}, \puz{63}, \puz{82}, \puz{50}-V2 and \puz{78}-V2, some of these sequences already have a unique MFE.
+For \puz{68}, \puz{90}-V2, \puz{99}-V2 and \puz{100}-V2, none has.
+A solution of \puz{100}-V2 by Eterna players exists but is not public, so its gap is unknown.
+KnitNet~\cite{panescu2026} reports 97 solved targets of V2 under the printed-structure rule, all except \puz{68}, \puz{99} and \puz{100}.
+Its sequences are not public either, so the gap of its solution for \puz{90} is unknown.
+
+\subsection{Comparison with published programs}\label{sec:published}
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+ & \multicolumn{2}{c}{Eterna100-V1} & \multicolumn{2}{c}{Eterna100-V2} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Method & MFE & uMFE & MFE & uMFE & Counts taken from \\
+\midrule
+SentRNA~\cite{shi2018} & 63 & -- & 68 & -- & \cite{koodli2021}, Table 1 \\
+LEARNA~\cite{runge2019} & 66 & -- & 69 & -- & \cite{koodli2021}, Table 1 \\
+SAMFEO~\cite{zhou2023samfeo} & 77 & 74 & 83 & 79 & \cite{gautam2026}, Table 1 \\
+NEMO~\cite{portela2018} & 79 & 77 & 90 & 87 & \cite{gautam2026}, Table 1 \\
+SamplingDesign~\cite{tang2026} & 80 & 76 & -- & -- & \cite{tang2026} \\
+FastDesign~\cite{zhou2026fastdesign} & 80 & 78 & -- & -- & \cite{zhou2026fastdesign}, Table 4 \\
+KnitNet, extended run~\cite{panescu2026} & -- & -- & 97 & -- & \cite{panescu2026} \\
+\midrule
+\textbf{Highest possible score} & & \textbf{80} & & \textbf{98} & this study \\
+\bottomrule
+\end{tabular}
+\caption{Solved targets out of 100 with ViennaRNA~2 parameters, as published. MFE: the target is an MFE structure or is printed by RNAfold, depending on the source. The budgets differ between rows, so the table compares each method with the highest possible score, not the methods with each other.}
+\label{tab:published}
+\end{table}
+
+The classification bounds every uMFE score (\cref{tab:published}).
+On V1, the best published program reaches 78 of 80 possible targets, so this benchmark is almost exhausted under uMFE.
+On V2, the distance is larger: 87 against 98.
+Results for the Turner 1999 parameters are left out.
+Montparnasse, for example, solves all 100 targets of V1 with ViennaRNA 1.8.5~\cite{cazenave2026}.
+That is a different energy model, and the impossibility results of this paper do not apply to it.
+
+\subsection{Which search method helps}\label{sec:ablation}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+ & & & & \multicolumn{2}{c}{Gap (kcal/mol)} & Median time \\
+\cmidrule(lr){5-6}
+Target & Method & Budget (s) & Solved & best & median & to success (s) \\
+\midrule
+\tableinput{tables/ablation}
+\bottomrule
+\end{tabular}
+\caption{Ablation with seeds 1 to 5, 10 threads, Apple M4 Pro. A run is solved when ViennaRNA confirms a unique MFE. $^{\ast}$The budget of 360\,s was chosen after the result at 180\,s was known. With 360\,s each baseline has two independent runs of 180\,s, and the better one counts. The first version of the forced-arm seeding contained a defect: it fixed an easy arm instead of the critical one.}
+\label{tab:ablation}
+\end{table}
+
+\Cref{tab:ablation} compares the two structured searches with annealing on their development targets.
+On \puz{68} the beam search succeeds with four of five seeds, and both annealing baselines fail with all five.
+On \puz{100}-V2 the result is weaker and needs a careful reading.
+With the budget of 180\,s, which was fixed in advance, forced-arm seeding succeeds with one seed of five.
+With 360\,s it succeeds with three, against none for the baselines.
+However, this longer budget was set after the first result was known.
+Five seeds are also few: Fisher's exact test gives a one-sided $p=0.083$ for three of five against zero of five.
+This is an indication and no proof of superiority.
+All runs were made before the correction of the partition function in \cref{sec:design}, and they were not repeated.
+
+\FloatBarrier
+\subsection{Natural RNAs: ArchiveII}\label{sec:archive}
+
+\paragraph{Data.}
+ArchiveII is a collection of known secondary structures from ten RNA families~\cite{sloma2016}.
+The file used here is the input of the FastMotif study~\cite{rnaundesign} and has 3{,}857 entries.
+After the removal of pseudoknotted pairs, 2{,}391 distinct structures remain.
+For 208 of them the question does not arise in this model, and they were not tested.
+Among these, 135 have a hairpin loop with fewer than three nucleotides and 71 have a bulge or internal loop with more than 30, so RNAfold can never return them.
+Two have no pair at all and are designed by a chain of adenines.
+The other 2{,}183 structures are \emph{inside the model}.
+
+\begin{figure}[!htbp]
+\centering
+\input{figures/fig_archive}
+\caption{ArchiveII by family, as a share of the distinct structures. A refuted structure has no sequence with this structure as its unique MFE. ``Not refuted'' does not mean designable: no design was searched for these structures.}
+\label{fig:archive}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+ & & & & \multicolumn{4}{c}{Refuted} & \multicolumn{2}{c}{Certificates} & FastMotif \\
+\cmidrule(lr){5-8}\cmidrule(lr){9-10}
+Family & Distinct & Outside & Tested & $\le3$ loops & 4--5 & junction & all & motifs & leaves & (Table 3) \\
+\midrule
+\tableinput{tables/archive}
+\bottomrule
+\end{tabular}
+\caption{ArchiveII under unique MFE. Motifs: minimal refuted motifs, counted up to rotation. Leaves: largest decision tree. All certificates passed the independent check. Last column: undesignable structures in Table~3 of the FastMotif paper~\cite{zhou2025fastmotif}, which also includes structures outside the model used here.}
+\label{tab:archive}
+\end{table}
+
+\paragraph{Result.}
+The refuter excludes 507 structures (\cref{fig:archive,tab:archive}).
+Motifs with at most three loops exclude 494 of them.
+Motifs with four or five loops add 13 structures, or 2.6\% of all refuted ones.
+Larger junction motifs add none.
+Families differ strongly: SRP RNAs and 16S rRNAs often contain an excluded motif, whereas tRNAs rarely do.
+
+\paragraph{The same total as FastMotif.}
+The rows of Table~3 in the FastMotif paper also sum to 507 structures.
+This equality is a coincidence, and the two sets are different.
+FastMotif counts all structures, including those with loops of more than 30 unpaired nucleotides.
+It lists all 22 structures of 16S rRNA and all five of 23S rRNA, of which three and four lie outside the model used here.
+For Group~I introns and telomerase RNAs the published numbers are larger by three each.
+Together, the published count exceeds the 494 structures of the first stage by 13.
+The second stage of this study also adds 13 structures, but different ones, with motifs of four or five loops.
+FastMotif scans a loop with at most three of its neighbors, so most motifs of this size are outside its range.
+The complete list behind the published table is not available, but the motif libraries of the same group are~\cite{rnaundesign}.
+Of the ArchiveII structures, 379 contain a library motif.
+Among them, 339 are also refuted here and 37 lie outside the model.
+Three structures are inside the model and are not refuted here, because their motifs exceeded the size limit of 150 sites (two) or the time limit of 8\,s (one).
+None of the eleven motifs with four or five loops occurs in the libraries.
+
+\paragraph{Three examples.}
+Three of the 13 structures were certified in Lean.
+The mitochondrial tRNA-Ser(GCU) of \emph{Aedes albopictus} (67 nucleotides) has only four annotated pairs outside its anticodon arm: two single pairs and one stack of two.
+One rival opens all four and is better by at least 0.20\kcal{} for every sequence.
+In the 5S rRNA of \emph{Lactococcus lactis} (116 nucleotides), a junction with two weakly closed branches needs 80 leaves and 12 rivals.
+In the SRP RNA of \emph{Clostridium kluyveri} (234 nucleotides), the motif includes the exterior loop and needs 40 leaves and five rivals.
+These results concern annotated structures after the removal of pseudoknots.
+They show a limit of the energy model and say nothing against the natural molecules, which fold with tertiary contacts, proteins and ions that the model does not contain.
+
+\FloatBarrier
+\subsection{Formal verification}\label{sec:lean}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\begin{tabular}{@{}lllrrrr@{}}
+\toprule
+Module & Statement & Theorem & Leaves & Rivals & Time (s) & Memory (GB) \\
+\midrule
+\tableinput{tables/lean}
+\bottomrule
+\end{tabular}
+\caption{Certificates in Lean~4. Time and peak memory of the build with one thread. ``Not even tied'': the target is not an MFE structure of any sequence. ``Never unique'': it is not the unique MFE structure of any sequence.}
+\label{tab:lean}
+\end{table}
+
+The Lean development has 17 modules and uses no external library.
+Seven modules define the energy model, two contain the decomposition of the energy and \cref{thm:sound}, and eight contain certificates (\cref{tab:lean}).
+An audit prints the axioms of 25 headline theorems.
+All of them depend at most on the three standard axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+The sources contain no \lean{sorry}, no \lean{native\_decide} and no added axiom, so the kernel itself evaluates every certificate.
+
+The script \code{formal/verify\_all.sh} repeats the complete verification.
+It builds the modules one after the other with \code{LEAN\_NUM\_THREADS=1}, replays each of them with \code{leanchecker}, runs \code{\#print axioms} for the headline theorems, scans the sources, and regenerates the certificate files and the decision trees byte for byte.
+The build takes about \leanbuild{} minutes and the replay about \leanreplay{} minutes, with a peak memory of \leanpeak\,GB.
+
+The theorems speak about the energy function that is defined in Lean.
+Its link to ViennaRNA is tested but not proved.
+All 12{,}849 table entries equal the parameter file of the package.
+On the reference sequences of the ViennaRNA test suite, and on the full-length energy differences of every certificate, both energy functions agree.
+
+% =====================================================================
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{Failure and impossibility.}
+A benchmark score mixes two quantities, the strength of a program and the number of solvable targets.
+The classification separates them.
+A program that does not solve \puz{87}-V2 under uMFE has made no mistake, whereas a failure on \puz{90}-V2 is a weakness of the search.
+For this reason uMFE scores on V1 should be read against 80, and scores on V2 against 98.
+
+Plausible obstructions can also mislead.
+The chain of isolated pairs in \puz{90}-V2 has only 16 solutions for its smallest unit, and none of the six programs in the public benchmark results reached this target.
+Four units together have more than two million.
+Exact enumeration of growing motifs decided the question, and the same lists then led to a solution.
+
+\paragraph{What the biology reader can use.}
+The certificates are small and local.
+A certificate names the loops that cannot coexist and the alternative that always wins.
+For example, the small multiloop of \cref{fig:certificate}, with a hairpin that has a single closing pair, can never be stable.
+A designer can avoid such motifs before any search starts.
+For natural RNAs the reading is reversed.
+A known structure with an excluded motif marks a place where the Turner 2004 parameters, or the assumption of a pseudoknot-free MFE structure, disagree with the annotation.
+FastMotif made this point first~\cite{zhou2025fastmotif}.
+The present study adds certificates that can be checked without trust in the program that found them.
+Probability-based designability~\cite{zhou2026prob} is a complementary view, and the small values in \cref{tab:metrics} show why it matters.
+
+\paragraph{Limits.}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \emph{Model.} All statements hold for the Turner 2004 parameters in ViennaRNA~2 with \code{-d2} at 37\,\textdegree C. Other parameters, dangling-end options or temperatures are not covered.
+\item \emph{Evidence.} Sixteen impossible targets of V1, target \puz{72}-V2 and all positive designs, including \puz{90}-V2 and \puz{99}-V2, are computed and independently checked. They are not certified in Lean.
+\item \emph{Narrow gaps.} The sequences for \puz{90}-V2 and \puz{99}-V2 have gaps of 0.10\kcal{} and target probabilities near $10^{-8}$. Larger gaps were not searched for.
+\item \emph{Use of the sample.} The sequences for \puz{99}-V2 were started from the tied sample of the dataset and share 333, 322 and 297 of 370 nucleotides with it. An attempt to build the difficult arm from lists alone failed.
+\item \emph{Loop limit.} Sequence 2 for \puz{100}-V2 is a solution only with the limit of 30 unpaired nucleotides. The impossibility results hold with and without this limit.
+\item \emph{Search budgets.} The ablation covers two targets, five seeds and one machine, and it predates the corrected partition function.
+\item \emph{Undecided natural structures.} For 1{,}676 ArchiveII structures inside the model, no certificate was found. In 148 of them some motifs were skipped because of their size, and 320 motifs reached the time limit.
+\end{enumerate}
+
+\paragraph{Next steps.}
+A formal certificate for a positive design would need a verified folding computation for sequences of about 400 nucleotides.
+The same refuter can be applied to other parameter sets, which would show the motifs that are excluded by every current model and those that depend on a single table.
+In simpler models that count base pairs, designability has exact characterizations~\cite{pomirleanu2026}.
+For the Turner model, certificates for individual targets are at present the most that can be proved.
+
+% =====================================================================
+\section*{Data and code availability}
+
+The folder \code{eterna-open} of the repository \url{https://github.com/sparklesviii23/bio-works} contains the manuscript source, all sequences (\code{designs/}), tables and certificates (\code{results/}), the search and refutation programs (\code{methods/}, \code{tools/}) and the Lean development (\code{formal/}).
+After a clone, \code{tools/setup.sh} fetches the third-party files at fixed versions and builds ViennaRNA 2.6.4.
+The command \code{tools/replay.sh lean} then checks all sequences, certificates and Lean proofs of this paper.
+The searches themselves have separate scripts, which are listed in the README file.
+Code and data are released under the MIT License, the manuscript and its figures under CC BY 4.0.
+
+\section*{Acknowledgements}
+
+This work depends on the Eterna players and developers, who created the targets and sample solutions, on the authors of the ViennaRNA Package, and on the authors of FastMotif, whose public data made the comparison on ArchiveII possible.
+
+{\small\setlength{\bibsep}{3pt plus 1pt}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+}
+
+\clearpage
+\appendix
+\section{Impossible targets and their motifs}\label{app:impossible}
+
+In the motif strings, \code{()} is a pair of the motif, \code{[]} is a border pair with arbitrary content, and a dot is an unpaired nucleotide.
+The letter \code{R} marks a motif that includes the exterior loop.
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrrrl>{\raggedright\arraybackslash}p{5.8cm}@{}}
+\toprule
+Target & Name & nt & Loops & Leaves & Rivals & Evidence & Motif \\
+\midrule
+\tableinput{tables/impossible}
+\bottomrule
+\end{tabular}
+\caption{The 22 impossible targets with one excluded motif each. $^{\dagger}$Status settled for the first time in this study; the other targets of V1 are in Table~4 of the FastMotif paper~\cite{zhou2025fastmotif}, and \puz{72} has the same structure in both versions.}
+\label{tab:impossible}
+\end{table}
+\FloatBarrier
+
+\section{New sequences with a unique MFE}\label{app:seq}
+
+{\raggedright
+\input{tables/sequences}
+}
+
+\end{document}

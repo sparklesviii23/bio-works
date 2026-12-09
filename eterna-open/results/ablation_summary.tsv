@@ -1,0 +1,12 @@
+target	method	seeds	successes	best_margin_dcal	median_margin_dcal	median_seconds_to_success	what_was_run
+#68-V1	annealing	5	0	-30	-50		baseline, 180 s
+#68-V1	library annealing	5	0	-20	-30		baseline, 180 s
+#68-V1	outside-in beam	5	4	20	10	116.5	contracted-core beam search, 180 s
+#68-V1	outside-in beam with restarts	5	4	20	10	124	as before, with restarts, 180 s
+#100-V2	annealing	5	0	-17	-17		baseline, 180 s
+#100-V2	library annealing	5	0	-17	-17		baseline, 180 s
+#100-V2	forced-arm seeding	5	0	-17	-17		FAILED FIRST VERSION, 180 s: a defect made it fix an easy arm instead of the critical one
+#100-V2	forced-arm seeding (corrected)	5	1	10	-30	178	CORRECTED VERSION, 180 s (budget fixed in advance)
+#100-V2	annealing, 360 s	5	0	-17	-17		baseline, two independent runs of 180 s, the better one counts
+#100-V2	library annealing, 360 s	5	0	-17	-17		baseline, two independent runs of 180 s, the better one counts
+#100-V2	forced-arm seeding, 360 s	5	3	10	10	215	CORRECTED VERSION, 360 s; this budget was chosen after the result at 180 s was known

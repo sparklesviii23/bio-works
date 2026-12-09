@@ -1,0 +1,52 @@
+@exists_rival : ∀ {root : Bool} {M : Turner.SS} {thr : Nat} {rs : List Rival} {t : Turner.Tree},
+  thr ≤ 1 →
+    motifOK root M = true →
+      rs.all (rivalOK root M) = true →
+        check M thr rs 0 t = true →
+          ∀ (C : Ctx) (fl : Nat → Turner.SS) (w : List Turner.Base),
+            Valid w (place root C fl M) →
+              ∃ S,
+                Valid w S ∧
+                  S ≠ place root C fl M ∧ FullTurner.energy w S < FullTurner.energy w (place root C fl M) + ↑thr
+@never_mfe : ∀ {root : Bool} {M : Turner.SS} {rs : List Rival} {t : Turner.Tree},
+  motifOK root M = true →
+    rs.all (rivalOK root M) = true →
+      check M 0 rs 0 t = true → ∀ (C : Ctx) (fl : Nat → Turner.SS) (w : List Turner.Base), ¬IsMFE w (place root C fl M)
+@never_unique : ∀ {root : Bool} {M : Turner.SS} {rs : List Rival} {t : Turner.Tree},
+  motifOK root M = true →
+    rs.all (rivalOK root M) = true →
+      check M 1 rs 0 t = true →
+        ∀ (C : Ctx) (fl : Nat → Turner.SS) (w : List Turner.Base), ¬IsUniqueMFE w (place root C fl M)
+P78V1.target_never_mfe : ∀ (w : List Turner.Base), ¬IsMFE w P78V1.target
+P91V1.target_never_mfe : ∀ (w : List Turner.Base), ¬IsMFE w P91V1.target
+P97V1.target_never_mfe : ∀ (w : List Turner.Base), ¬IsMFE w P97V1.target
+P100V1.target_never_unique : ∀ (w : List Turner.Base), ¬IsUniqueMFE w P100V1.target
+P87V2.target_never_unique : ∀ (w : List Turner.Base), ¬IsUniqueMFE w P87V2.target
+NatTRNA.target_never_mfe : ∀ (w : List Turner.Base), ¬IsMFE w NatTRNA.target
+Nat5S.target_never_unique : ∀ (w : List Turner.Base), ¬IsUniqueMFE w Nat5S.target
+NatSRP.target_never_unique : ∀ (w : List Turner.Base), ¬IsUniqueMFE w NatSRP.target
+'Motif.place_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motif.exists_rival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motif.never_mfe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motif.never_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motif.P78V1.motif_never_mfe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motif.P78V1.target_never_mfe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motif.P91V1.motif_never_mfe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motif.P91V1.target_never_mfe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motif.P97V1.motif_never_mfe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motif.P97V1.target_never_mfe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motif.P100V1.motif_never_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motif.P100V1.target_never_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motif.P78V1.target_undesignable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motif.P91V1.target_undesignable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motif.P97V1.target_undesignable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motif.P100V1.target_undesignable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motif.P87V2.motif_never_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motif.P87V2.target_never_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motif.P87V2.target_undesignable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motif.NatTRNA.motif_never_mfe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motif.NatTRNA.target_never_mfe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motif.Nat5S.motif_never_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motif.Nat5S.target_never_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motif.NatSRP.motif_never_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motif.NatSRP.target_never_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
