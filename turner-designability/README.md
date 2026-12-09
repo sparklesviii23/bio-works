@@ -2,6 +2,8 @@
 
 **Pomirleanu Vlad-Andrei** · December 2026 · version 1.0.0
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24992947.svg)](https://doi.org/10.5281/zenodo.24992947)
+
 This folder contains a manuscript, its Lean 4 proofs, the C++ programs that found the designs and certificates, and all logs.
 The subject is the nearest-neighbour model of RNA secondary structure: the model of ViennaRNA 2 with the Turner 2004 parameters, dangles `-d2`, at 37 °C.
 All 12,849 entries of the official parameter file `rna_turner2004.par` are in Lean, and all energies are exact integers in dcal/mol (100 dcal/mol = 1 kcal/mol).
@@ -62,7 +64,7 @@ Do not run the C++ searches at the same time as a Lean build; both need much mem
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff).
+Pomirleanu Vlad-Andrei, *Certified Nearest-Neighbour RNA Thermodynamics in Lean 4: Verified Cubic Folding, Equilibrium Limits, Co-Transcriptional Traps, and Parameter Robustness*, version 1.0.0, Zenodo, 2026, [doi:10.5281/zenodo.24992947](https://doi.org/10.5281/zenodo.24992947). See also [`CITATION.cff`](CITATION.cff).
 
 ## License
 
