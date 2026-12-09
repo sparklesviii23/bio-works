@@ -93,7 +93,7 @@ High occupancy bounds the **number of pairs**:
 
 * The design with 8,600 pairs is `A s GAAA s' A`, where `s` consists of G-runs and C-runs of 20 to 26 letters (`data/occupancy/strand_runs20_26_long.txt`). The value is an evaluation of the complete recurrence in double precision. Interior loops with more than 30 unpaired sites are left out; they do not change 12 digits for up to 300 pairs (`loop_bound_log.txt`).
 * The measured loss is 1.16·10⁻⁵ per pair, against the proved minimum of 8.44·10⁻⁶. The number 59,000 assumes this rate also beyond 8,600 pairs.
-* The branch-and-bound search over all structures that the task suggests was not carried out: the thresholds are at thousands of pairs. Whether branched structures can exceed the ceiling for stems is open.
+* A branch-and-bound search over all structures was not carried out: the thresholds are at thousands of pairs. Whether branched structures can exceed the ceiling for stems is open.
 
 ## 6. Track 1A: canonical structures
 

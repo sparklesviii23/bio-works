@@ -19,7 +19,7 @@ Proofs: `Tree`, `Grammar`, `Spec`, `Sums`, `Steps`, `Zuker`, `TraceSound`, `McCa
 | `M1` | stretch `[i, e)` with one branch that starts at `i` | `V`, then `u ≥ 0` unpaired sites |
 | `M` | stretch `[i, e)` with at least one branch | `u ≥ 0` unpaired sites and `M1`; or `M M1` |
 
-A multiloop is `M M1`, so it has at least two inner branches. In the notation of the task, "`M` with at least two branches" is this pair.
+A multiloop is `M M1`, so it has at least two inner branches. This pair takes the place of a separate nonterminal for "at least two branches".
 
 * `derivW : D .W ≃ SS` and `derivV : D .V ≃ SS` are bijections with explicit inverse functions (`parseW`, `parseV`). Injectivity (`D.toSS_inj`) means that nothing is counted twice, surjectivity (`D.toSS_parseW`) that nothing is missed.
 * `derivM`, `derivM2`, `derivM1`: the other nonterminals correspond to structures with at least one, at least two, and exactly one (leading) outermost pair.
