@@ -2,6 +2,8 @@
 
 **Pomirleanu Vlad-Andrei** · December 2026 · version 1.0.0
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24992959.svg)](https://doi.org/10.5281/zenodo.24992959)
+
 Which RNA design targets have a solution at all?
 This folder answers the question for both Eterna100 benchmarks: **all 200 targets are classified, and none remains open.**
 The criterion is strict. The target must be the *unique* minimum free energy (MFE) structure of the sequence in the default model of ViennaRNA 2 (Turner 2004, `-d2`, 37 °C).
@@ -77,5 +79,5 @@ The output says that 1 of 1 targets is refuted, and the certificate is in `/tmp/
 
 ## Citation and license
 
-Cite this work with [`CITATION.cff`](CITATION.cff).
+Cite this work with [`CITATION.cff`](CITATION.cff). Archived version: [doi:10.5281/zenodo.24992959](https://doi.org/10.5281/zenodo.24992959); the concept DOI [10.5281/zenodo.24992958](https://doi.org/10.5281/zenodo.24992958) always points to the latest version.
 Code, proofs and data: MIT. Manuscript and figures: CC BY 4.0. Third-party material: see [`LICENSE`](LICENSE).
