@@ -4,6 +4,8 @@
 
 **Pomirleanu Vlad-Andrei** · December 2026 · version 1.0.0
 
+Archived version: [doi:10.5281/zenodo.24992916](https://doi.org/10.5281/zenodo.24992916)
+
 A word over A, C, G, U *designs* a secondary structure when that structure is the unique maximum-score fold of the word.
 This folder proves that deciding whether a target has a design is NP-complete in four maximum-pair models, when the target is the only input.
 It contains the manuscript, the Lean 4 proofs, and independent C++ tests.
@@ -105,7 +107,7 @@ Logs are in [`tools/logs/`](tools/logs/). The answers of the SAT solver for unsa
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff).
+See [`CITATION.cff`](CITATION.cff). Archived version on Zenodo: [doi:10.5281/zenodo.24992916](https://doi.org/10.5281/zenodo.24992916).
 
 ## License
 
