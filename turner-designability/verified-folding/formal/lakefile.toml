@@ -1,0 +1,34 @@
+name = "verified_folding"
+version = "1.0.0"
+keywords = ["RNA", "partition function", "minimum free energy", "verified algorithm"]
+defaultTargets = ["Tier1"]
+# Mathlib is shared with the package in ../../formal.
+packagesDir = "../../formal/.lake/packages"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.34.0-rc1"
+
+# The libraries of ../../formal are read from their source folder and compiled into this package; nothing is written there.
+[[lean_lib]]
+name = "Turner"
+srcDir = "../../formal"
+moreLeanArgs = ["-M", "10000"]
+
+[[lean_lib]]
+name = "FullTurner"
+srcDir = "../../formal"
+moreLeanArgs = ["-M", "10000"]
+
+# Lean stops with an error instead of exhausting the memory of the machine (limit in MB).
+[[lean_lib]]
+name = "Tier1"
+globs = ["Tier1.+"]
+moreLeanArgs = ["-M", "10000"]
+
+# Command line front end; it imports only modules without Mathlib.
+[[lean_exe]]
+name = "tier1dp"
+root = "Main"
+srcDir = "exe"

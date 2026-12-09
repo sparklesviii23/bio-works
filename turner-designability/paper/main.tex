@@ -1,0 +1,1062 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[section]{placeins}
+\usepackage{fancyvrb}
+\usepackage{seqsplit}
+\usepackage{newunicodechar}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hyphens]{url}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\emergencystretch=2.5em
+\hypersetup{
+  pdfauthor={Pomirleanu Vlad-Andrei},
+  pdftitle={Certified Nearest-Neighbour RNA Thermodynamics in Lean 4},
+  pdfkeywords={RNA secondary structure, nearest-neighbour model, Turner 2004, partition function, RNA design, co-transcriptional folding, parameter uncertainty, formal verification, Lean 4}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Lean names: upright typewriter, also inside italic theorems; a line may break after each _ (outside tables)
+\newif\ifleanbreak\leanbreaktrue
+\DeclareRobustCommand{\lean}[1]{{\ifleanbreak\renewcommand{\_}{\textunderscore\allowbreak}\fi\textup{\texttt{#1}}}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\db}[1]{\textup{\texttt{#1}}}
+\newcommand{\seq}[1]{\textup{\ttfamily\seqsplit{#1}}}
+\newcommand{\kcal}{\,\textup{kcal/mol}}
+\newcommand{\dcal}{\,\textup{dcal/mol}}
+\newcommand{\A}{\mathtt{A}}
+\newcommand{\C}{\mathtt{C}}
+\newcommand{\G}{\mathtt{G}}
+\newcommand{\U}{\mathtt{U}}
+\renewcommand{\Pr}{P}
+\DeclareMathOperator{\gap}{gap}
+\newcommand{\dtwo}{\code{-d2}}
+\newcommand{\LeanTag}{\textsc{lean}}
+\newcommand{\CompTag}{\textsc{computed}}
+
+% verification counts (formal/verify_all.log, verified-folding/formal/verify_all.log)
+\newcommand{\nModA}{61}
+\newcommand{\nThmA}{140}
+\newcommand{\nModB}{39}
+\newcommand{\nOwnB}{20}
+\newcommand{\nReuseB}{19}
+\newcommand{\nThmB}{66}
+\newcommand{\nModAll}{81}
+\newcommand{\nThmAll}{206}
+
+\newunicodechar{∀}{\ensuremath{\forall}}
+\newunicodechar{∃}{\ensuremath{\exists}}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\newunicodechar{≤}{\ensuremath{\le}}
+\newunicodechar{≥}{\ensuremath{\ge}}
+\newunicodechar{≠}{\ensuremath{\ne}}
+\newunicodechar{∧}{\ensuremath{\wedge}}
+\newunicodechar{∨}{\ensuremath{\vee}}
+\newunicodechar{¬}{\ensuremath{\neg}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{∉}{\ensuremath{\notin}}
+\newunicodechar{∑}{\ensuremath{\Sigma}}
+\newunicodechar{ℝ}{\ensuremath{\mathbb{R}}}
+\newunicodechar{θ}{\ensuremath{\theta}}
+\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{ε}{\ensuremath{\varepsilon}}
+\newunicodechar{γ}{\ensuremath{\gamma}}
+\newunicodechar{ᵖ}{\ensuremath{^p}}
+\newunicodechar{⁸}{\ensuremath{^8}}
+\newunicodechar{₀}{\ensuremath{_0}}
+\newunicodechar{·}{\ensuremath{\cdot}}
+\fvset{fontsize=\footnotesize,xleftmargin=1em,commandchars=\\\{\}}
+
+\input{figures/colors}
+\input{figures/arcs}
+
+\title{Certified Nearest-Neighbour RNA Thermodynamics in Lean~4:\\
+Verified Cubic Folding, Equilibrium Limits, Co-Transcriptional Traps, and Parameter Robustness}
+\author{Pomirleanu Vlad-Andrei}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Motivation.}
+Programs that fold RNA compute a minimum free energy (MFE) structure and a partition function in the nearest-neighbour model, and programs for RNA design build on both.
+The algorithms, the parameter tables and the conclusions drawn from them are usually tested, not proved.
+In particular, it is not clear what a design with a unique MFE structure guarantees about its equilibrium probability, its folding during transcription, or its behaviour when the energy parameters are slightly wrong.
+
+\noindent\textbf{Results.}
+The ViennaRNA model with the Turner 2004 parameters and dangles \dtwo{} at 37\,\textdegree C is formalized in the Lean~4 theorem prover, with all 12{,}849 entries of the official parameter file.
+Zuker's MFE algorithm and McCaskill's partition function algorithm are proved exact for interior loops of every size, with at most $240(n+1)^3$ steps, and $1130(n+1)^3$ steps with traceback.
+Unique-MFE designability is therefore in NP.
+For every word and every structure with $p$ base pairs, the equilibrium probability is at most $\exp(-p/4{,}800{,}000)$.
+A target with a stacked outermost pair never has a gap above 4.10\kcal{} or a probability above 0.9988, and no design of such a target survives independent errors of 1.37\kcal{} per loop.
+A 43-nucleotide three-way junction has a unique MFE with a gap of 2.50\kcal{}, but its probability is below one half.
+Words with a probability of at least 99\,\% can be trapped in a wrong structure during transcription, and one designable 14-nucleotide target is at least 57\,\% misfolded at one moment of transcription in every design.
+A table within 0.08\kcal{} per loop of Turner 2004 can destroy a design with a probability above 95\,\%.
+Five designs are certified on all three counts.
+The Lean kernel checks all \nThmAll{} headline theorems in \nModAll{} modules with the three standard axioms only.
+
+\noindent\textbf{Availability.}
+Lean sources, certificates, programs and logs: \url{https://github.com/sparklesviii23/bio-works/tree/main/turner-designability} (MIT License; manuscript CC~BY~4.0).
+\end{abstract}
+
+\noindent\textbf{Keywords:} RNA secondary structure, nearest-neighbour model, Turner 2004, minimum free energy, partition function, RNA design, co-transcriptional folding, parameter uncertainty, formal verification, Lean~4.
+
+\tableofcontents
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+
+RNA secondary structure is predicted with the nearest-neighbour model.
+The free energy of a structure is a sum of loop energies, and the loop energies come from optical melting experiments~\cite{mathews2004,turner2010}.
+Zuker's algorithm finds a structure of minimum free energy (MFE)~\cite{zuker1981}.
+McCaskill's algorithm computes the partition function and from it the equilibrium probability of every structure~\cite{mccaskill1990}.
+ViennaRNA~\cite{hofacker1994,lorenz2011} and similar packages implement both algorithms, and design programs call them in their inner loops.
+
+These programs are large.
+They use floating-point arithmetic, special cases for small loops, and limits on loop sizes.
+Their results are checked by tests and by comparison with other programs.
+A test can show an error, but it cannot show that no error exists.
+The conclusions drawn from the programs have the same problem.
+A design program reports that a word folds into a target.
+This report usually means one of two things: the target is the unique MFE structure, or the target has a high equilibrium probability.
+The relation between the two criteria is known to be loose~\cite{zadeh2011,zhou2026prob}.
+Other questions are less studied.
+How stable can a design be at all?
+Does a design that is perfect at equilibrium also fold correctly while the polymerase makes it?
+Does a design survive when the parameter tables are wrong by a few tenths of a kcal/mol, which is the size of their experimental error~\cite{layton2005,zuber2017,zuber2019}?
+
+This paper answers these questions with proofs.
+The model of ViennaRNA 2 is written down in the Lean~4 theorem prover~\cite{lean4}, and every theorem below is checked by the Lean kernel.
+The main results are as follows.
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \textbf{Verified folding} (\cref{sec:model}).
+All 12{,}849 table entries of the official file \code{rna\_turner2004.par} are in Lean.
+Zuker's algorithm and McCaskill's algorithm are proved exact, in cubic time, for interior loops of every size.
+The same proof gives the number of structures at every energy and rigorous bounds for the partition function.
+A design can be checked in cubic time, so unique-MFE designability is in NP.
+\item \textbf{Gaps, probabilities and impossible targets} (\cref{sec:designs}).
+A sharp ceiling of 4.10\kcal{} holds for the gap of every target with a stacked outermost pair.
+Seven motifs, among them a three-way junction of 43 nucleotides, have certified designs with a probability of at least 99\,\%.
+A unique MFE with a gap of 2.50\kcal{} can have a probability below one half.
+A simplified model without mismatches and special loops gives different answers in both directions.
+\item \textbf{Exponential decay} (\cref{sec:decay}).
+For every word and every structure with $p$ pairs, $\Pr(T\mid w)\le\exp(-p/4{,}800{,}000)$.
+No largest length of a stable design exists, but a stem with $\Pr\ge0.9$ has at most 12{,}486 pairs.
+\item \textbf{Folding during transcription} (\cref{sec:kinetics}).
+Two words for the same target can both have $\Pr\ge99\,\%$ at full length, while one of them is caught in a wrong hairpin after 16 of 23 nucleotides.
+One designable target is at least 57\,\% misfolded at one moment of transcription, in every one of its designs.
+\item \textbf{Parameter errors} (\cref{sec:robust}).
+One table within 0.08\kcal{} of Turner 2004 destroys a design with $\Pr\ge95\,\%$.
+If the target has a stacked outermost pair, no design survives independent errors of 1.37\kcal{} per loop.
+Five designs are certified at equilibrium, during transcription and under parameter errors at the same time.
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}\leanbreakfalse
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{5.3cm}@{}}
+\toprule
+Topic & Result & Lean declaration \\
+\midrule
+Model & 12{,}849 entries of \code{rna\_turner2004.par}; energies equal the C++ evaluator on 300 structures & \lean{crosscheck}, \lean{tables\_symm} \\
+Verified folding & Zuker exact, $\le240(n+1)^3$ steps (\cref{thm:zuker}) & \lean{zuker\_mfe\_exact}, \lean{zuker\_steps} \\
+ & Traceback optimal, $\le1130(n+1)^3$ steps & \lean{zuker\_fold\_exact}, \lean{zukerFold\_steps} \\
+ & McCaskill exact; density of states; rigorous bounds (\cref{thm:mccaskill}) & \lean{mccaskill\_Z\_exact}, \lean{density\_exact}, \lean{mccaskill\_bounds} \\
+ & Designability in NP, verifier $\le600(n+1)^3$ (\cref{thm:np}) & \lean{turner\_in\_NP} \\
+\addlinespace
+Gaps and designs & Core gap ceiling 3.42, attained (\cref{thm:coreceiling}) & \lean{gap\_ceiling}, \lean{hairpin16\_gap\_optimal} \\
+ & \seq{GCGGCAACGCUGC}: maximal core gap, not optimal in \dtwo{} & \lean{word\_separation13} \\
+ & Full gap ceilings 4.10 and 2.40, attained; $\Pr<0.9988$ (\cref{thm:ceiling}) & \lean{gap\_le\_stacked}, \lean{gap\_ceilings\_attained}, \lean{prob\_le\_stacked} \\
+ & Seven motifs with $\Pr\ge99\,\%$ (\cref{tab:designs}) & \lean{junction43\_design} and six more \\
+ & Unique MFE, gap 2.50, $\Pr<1/2$ (\cref{thm:outvoted}) & \lean{crowd43\_separation}, \lean{gap\_does\_not\_order} \\
+ & Frustrated targets with 13 sites; undesignable families (\cref{thm:frustrated}) & \lean{frustrated13\_spec}, \lean{bulge\_family\_undesignable} \\
+ & Counting and Turner models incomparable, infinite families (\cref{thm:counting}) & \lean{three\_family}, \lean{bulged\_family} \\
+ & Core and full models incomparable & \lean{target\_separation} \\
+\addlinespace
+Decay & One opening costs at most 7.20 (\cref{thm:open}) & \lean{merge\_interior}, \lean{merge\_hairpin} \\
+ & $\Pr(T\mid w)\le\exp(-p/4{,}800{,}000)$ (\cref{thm:universal}) & \lean{universal\_exp}, \lean{occupancy\_vanishes} \\
+ & No largest length; stems with $\Pr\ge0.9$ have $\le12{,}486$ pairs (\cref{thm:length}) & \lean{no\_maximal\_length}, \lean{stem\_ninety}, \lean{certified\_range} \\
+ & $\G^p\A^8\C^p\A$: gap exactly 3.70, $\Pr\ge0.9$ up to $p=125$ (\cref{thm:family}) & \lean{hp\_exact\_gap}, \lean{hp\_prob\_ranges}, \lean{family\_separation} \\
+\addlinespace
+Transcription & Nucleation lag: some prefix target below 5\,\% (\cref{thm:lag}) & \lean{nucleation\_lag}, \lean{literal\_safety\_impossible} \\
+ & Traps at $k=16$ and $k=30$ with certified barriers (\cref{thm:traps}) & \lean{bulge\_separation}, \lean{junction\_separation} \\
+ & Unavoidable trap: $\ge57\,\%$ misfolded in every design (\cref{thm:forced}) & \lean{forced\_trap}, \lean{forced\_never\_safe} \\
+\addlinespace
+Parameter errors & One worst-case table per target (\cref{thm:worst}) & \lean{robust\_diff}, \lean{robust\_zuker}, \lean{robust\_mccaskill} \\
+ & Fragile designs fail at 0.14 and 0.08 (\cref{thm:fragile}) & \lean{bulge\_robust\_separation}, \lean{junction\_robust\_separation} \\
+ & Radius ceiling: no design at 1.37 (\cref{thm:radiusceiling}) & \lean{radius\_le\_stacked} \\
+ & $\G^p\A^8\C^p\A$: radius exactly 0.73 for all $p\ge3$ (\cref{thm:hpradius}) & \lean{hp\_radius} \\
+ & Five triple-certified designs (\cref{tab:triple}) & \lean{junction\_triple} and four more \\
+\bottomrule
+\end{tabularx}
+\caption{Overview of the main results. Energies in kcal/mol. All entries are \LeanTag{} statements; the full model with dangles \dtwo{} is used unless the core model is named.}
+\label{tab:overview}
+\end{table}
+\Cref{tab:overview} maps each result to its Lean declaration.
+\Cref{sec:scope} states what the results do not cover.
+\Cref{sec:formal} describes the formal development and how to replay it.
+
+\paragraph{Labels.}
+A statement marked \LeanTag{} is a theorem in Lean, checked by the kernel, with no axioms other than \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+A statement marked \CompTag{} comes from an exact integer computation or a double-precision computation in C++; it is not formalized.
+Energies are integers in dcal/mol ($1\dcal=0.01\kcal$).
+The text gives energies in kcal/mol, and the tables give them in dcal/mol, as Lean states them.
+
+\paragraph{Related work.}
+Exact algorithms for the nearest-neighbour model go back to Zuker and Stiegler~\cite{zuker1981} and McCaskill~\cite{mccaskill1990}.
+The cubic treatment of interior loops of every size is due to Lyngs{\o}, Zuker and Pedersen~\cite{lyngso1999}.
+The searches for this work found no earlier machine-checked version of these algorithms; a few searches without a hit are weak evidence of absence.
+Design in the maximum-pair model is studied with combinatorial methods~\cite{hales2017,boury2025,pomirleanu2026}.
+Bonnet, Rz{\k{a}}{\.z}ewski and Sikora proved that design with some prescribed letters is NP-hard in that model~\cite{bonnet2020}, and NP-completeness without prescribed letters was shown for Watson--Crick pairs~\cite{foote2026} and for several pair rules and minimum hairpin sizes~\cite{pomirleanu2026complexity}.
+For the Turner model, undesignable motifs are found with rival structures~\cite{zhou2024rigende,zhou2025fastmotif}, and the number of designable structures decays exponentially in the length~\cite{yao2019}.
+Probability-based design minimizes the ensemble defect~\cite{zadeh2011}, and Zhou, Mathews and Huang bound the probability of a target from above~\cite{zhou2026prob}.
+Co-transcriptional folding is reviewed in~\cite{pan2006,lai2013}; folding paths and barriers in~\cite{flamm2000,wuchty1999}; a prediction method that uses it in~\cite{proctor2013}.
+The effect of parameter errors is studied by sampling~\cite{layton2005,zuber2017,zuber2019}.
+The present work differs in method: every bound holds for all words, all structures or all tables in a stated range, and the kernel checks it.
+
+
+% =====================================================================
+\section{The model and verified folding}\label{sec:model}
+
+\subsection{Words, structures and energies}
+
+A \emph{word} $w$ is a list over $\{\A,\C,\G,\U\}$ with sites $0,\dots,n-1$.
+A \emph{secondary structure} $S$ of length $n$ is a set of pairs $(i,j)$ with $i<j$ that do not cross; Lean represents it as a tree $S\to\varepsilon\mid{.}\,S\mid(\,S\,)\,S$ and proves that this grammar and the balanced dot-bracket strings correspond one to one (\lean{parse\_render}, \lean{render\_parse}).
+$S$ is \emph{compatible} with $w$ if every pair is $\A\U$, $\U\A$, $\C\G$, $\G\C$, $\G\U$ or $\U\G$ and every hairpin loop has at least three unpaired sites.
+The free energy $E(w,S)$ is the sum of the loop energies.
+All energies are exact integers in dcal/mol at 37\,\textdegree C, and no floating-point number enters the model.
+The Lean names in this paper are those of the sources; namespaces are omitted.
+
+\begin{definition}[Unique MFE, gap, probability]\label{def:unique}
+Let $T$ be compatible with $w$ and $g\ge1$.
+$T$ is the \emph{unique MFE structure of $w$ with gap $g$} if $E(w,S)\ge E(w,T)+g$ for every compatible $S\ne T$ (Lean: \lean{UniqueMFE w T g}).
+$T$ is \emph{designable} if some $w$ and $g$ satisfy this.
+With $RT=310.15\cdot1.98717/10=61.63207755\dcal$, the partition function is $Z(w)=\sum_S e^{-E(w,S)/RT}$ over all compatible $S$, and $\Pr(T\mid w)=e^{-E(w,T)/RT}/Z(w)$ is the equilibrium probability.
+The ensemble defect is the expected number of sites whose state differs from $T$.
+\end{definition}
+
+The probability is a real number, built on the real exponential function of Mathlib~\cite{mathlib}.
+Lean proves that $\Pr(T\mid w)>1/2$ implies a unique optimum (\lean{unique\_of\_majority}) and that the ensemble defect is at most $n(1-\Pr(T\mid w))$ (\lean{defect\_le}).
+
+\subsection{Two parameter sets}
+
+The paper uses two models (\cref{tab:models}).
+
+The \emph{full model} is the model of ViennaRNA~2.8.0 with the file \code{rna\_turner2004.par} and dangles \dtwo{}, the default of \code{RNAfold}.
+All its 12{,}849 table entries are generated into Lean from the official file (GitHub tag v2.8.0; checksum in \code{data/vienna/SHA256SUMS}).
+A second script decodes the Lean tables again and compares every entry with the file.
+The loop rules follow the ViennaRNA functions \code{vrna\_E\_hairpin}, \code{E\_IntLoop}, \code{vrna\_E\_multibranch\_stem} and \code{vrna\_E\_exterior\_stem}.
+In \dtwo{}, every helix in a multiloop or in the exterior loop gets the mismatch energy of its two neighbours, paired or unpaired, and a single dangling end at an end of the word.
+Loops with more than 30 sites use $\lfloor\lfloor1869\log_2(\ell/30)\rfloor/25\rfloor$, which equals the value $\lfloor107.856\ln(\ell/30)\rfloor$ of ViennaRNA for $31\le\ell\le5198$.
+The convention \code{-d0} is also available in Lean; all theorems on probabilities and designs use \dtwo{}.
+
+The \emph{core model} keeps only the terms that depend on the paired letters: the 36 stacks of the Nearest Neighbor Database~\cite{turner2010}, initiation of hairpins, bulges and interior loops, the asymmetry of interior loops, terminal $\A\U$ and $\G\U$ penalties, and linear multiloop initiation.
+It has no mismatches, no dangling ends, no special hairpin loops and no tables for small interior loops.
+Its values were transcribed from the NNDB on 7 December 2026; the internal-loop initiation 1.00\kcal{} for two and three sites is the value of the ViennaRNA file, because the NNDB tabulates these loops completely instead.
+Above 30 sites the core model uses $\lfloor75\log_2(\ell/30)\rfloor$, which differs from $1.75\,RT\ln(\ell/30)$ by at most 1.24\dcal{} for $31\le\ell\le1000$.
+The core model is a test bed: the first theorems were proved in it, and \cref{sec:corefull} compares it with the full model.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+ & Core model (\code{Turner.*}) & Full model (\code{FullTurner.*}) \\
+\midrule
+Source & NNDB html tables~\cite{turner2010}, transcribed & \code{rna\_turner2004.par}, ViennaRNA 2.8.0, generated \\
+Stacks & 36 entries & complete tables \\
+Hairpins & initiation, terminal penalty & initiation, terminal mismatch, 22 special loops \\
+Interior loops & initiation, asymmetry $0.60|a-b|$, terminal penalties & tables $1\times1$, $1\times2$, $2\times2$; otherwise initiation, asymmetry $\min(3.00,0.60|a-b|)$, mismatches \\
+Multiloops & $9.25-0.63\cdot(\text{helices})$ & $9.30-0.90\cdot(\text{helices})$, mismatches of every helix \\
+Exterior loop & terminal penalty & terminal penalty and mismatch (\dtwo{}) \\
+Lean & core library only & Mathlib (real exponential function) \\
+\bottomrule
+\end{tabularx}
+\caption{The two models. In both models a pair needs at least three unpaired sites inside, pseudoknots are excluded, and loops of every size are allowed.}
+\label{tab:models}
+\end{table}
+
+\subsection{A grammar for structures}
+
+The verified programs use four nonterminals, as in ViennaRNA.
+$W$ is the exterior loop on a prefix $[0,e)$.
+$V$ is the inside of a pair $(i,j)$: a hairpin loop, an interior loop around one inner pair, or a multiloop.
+$M_1$ is a stretch with exactly one branch that starts at its left end, and $M$ is a stretch with at least one branch.
+A multiloop is $M\,M_1$, so it has at least two inner branches.
+Lean defines derivation trees for these nonterminals and proves that they correspond one to one to secondary structures (\lean{derivW}, \lean{derivV}, \lean{derivM}, \lean{derivM1}, \lean{derivation}).
+Injectivity says that no structure is counted twice, and surjectivity says that no structure is missed.
+The cost of a tree, as the sum of the costs of its productions, is the free energy of its structure (\lean{energy\_derivation}).
+With \dtwo{}, the neighbours of a helix contribute whether they are paired or not; therefore a branch costs the same in every context, and the grammar needs no further states.
+
+\subsection{One program for all semirings}
+
+The recurrences fill tables for $W$, $V$, $M$ and $M_1$ with the operations \emph{zero}, \emph{one}, \emph{add} and \emph{mul} only.
+Interior loops are the expensive part.
+A table $G(i,j,s)$ collects the interior loops with $s$ unpaired sites and at least two on each side; it is updated along $(i,j)\mapsto(i+1,j-1)$, as in the method of Lyngs{\o}, Zuker and Pedersen~\cite{lyngso1999}.
+Lean proves this update for every commutative semiring (\lean{genV\_step}).
+A bound $B$ on the unpaired sites of interior loops is a parameter: $B=30$ is the rule of ViennaRNA, and $B=n$ means no bound.
+
+The key statement is \lean{total\_rel}: if a relation between program values and the elements of a commutative semiring respects the four operations, then the program value is related to the sum over all structures.
+\lean{turner\_exact} applies it to the full model.
+Each result below chooses a semiring:
+
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Program values & Semiring & Result & Theorem \\
+\midrule
+$\mathbb{Z}\cup\{\infty\}$, $(\min,+)$ & min-plus & minimum free energy & \lean{zuker\_mfe\_exact} \\
+energy with multiplicity, cut at 2 & exact counts & optimum and its multiplicity & \lean{optimum\_exact} \\
+real numbers & $(\mathbb{R},+,\cdot)$, weights $e^{-E/RT}$ & partition function & \lean{mccaskill\_Z\_exact} \\
+lists of (energy, number) & every multiplicative weight & density of states & \lean{density\_exact} \\
+intervals, 64-bit mantissas & $\mathbb{R}$, outward rounding & rigorous bounds for $Z$ & \lean{mccaskill\_bounds} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[Zuker's algorithm is exact; \LeanTag]\label{thm:zuker}
+For every word $w$ of length $n$, the value \lean{zukerMFE w} is the minimum of $E(w,S)$ over all compatible structures $S$, and the traceback \lean{zukerFold w} is a compatible structure with this energy.
+The table program makes at most $240(n+1)^3$ steps, and with traceback at most $1130(n+1)^3$ steps, for interior loops of every size.
+With a bound $B$ on interior loops, the same holds for the structures that respect $B$.
+\end{theorem}
+\noindent Lean: \lean{zuker\_mfe\_exact}, \lean{zuker\_fold\_exact}, \lean{zuker\_steps}, \lean{zukerFold\_steps}, \lean{zukerB\_exact}, \lean{zukerFoldB\_exact}.
+
+\begin{theorem}[McCaskill's algorithm is exact; \LeanTag]\label{thm:mccaskill}
+For every word $w$, the program value \lean{mccaskillZ w} equals $\sum_S e^{-E(w,S)/RT}$ over all compatible $S$, with at most $240(n+1)^3$ operations.
+The density-of-states program returns, for every energy $e$, the exact number of compatible structures with energy $e$.
+The interval program returns two numbers that enclose $Z(w)$.
+\end{theorem}
+\noindent Lean: \lean{mccaskill\_Z\_exact}, \lean{mccaskill\_steps}, \lean{density\_exact}, \lean{density\_count}, \lean{Z\_density}, \lean{mccaskill\_bounds}.
+
+A step is one operation of the algebra, one comparison, one index operation, one array access, or one evaluation of a loop parameter; the program runs in a monad that counts them.
+The cost model does not charge for the size of integers or for the logarithm of loops beyond 30 sites, and it charges $8(n+1)^2$ steps for the conversion of the derivation tree into a structure.
+For the density of states the values grow with $n$; the cubic bound then counts operations of the algebra, not bit operations.
+The measured count of the table program with traceback is $40(n+1)^3$ for $n=20,40,80,160$; 100 nucleotides take 0.4\,s, with two loop bounds, traceback and multiplicity (\CompTag).
+
+\begin{theorem}[Designability is in NP; \LeanTag]\label{thm:np}
+A dot-bracket string $t$ of length $n$ is the target of a design in the full model if and only if some word $w$ of length $n$ makes the verifier \lean{verifyT w t} return \code{true}.
+The verifier makes at most $600(n+1)^3$ steps.
+\end{theorem}
+\noindent Lean: \lean{turner\_in\_NP}, \lean{verifyT\_iff}, \lean{uniqueMFE\_iff}.
+The verifier runs the counting program and accepts if the target has the minimum energy and multiplicity one.
+NP-hardness in this model is not proved; \cref{sec:scope} comments on it.
+
+\subsection{Cross-checks}
+
+The verified programs are compiled into a command-line program.
+\Cref{tab:crosscheck} lists the comparisons with enumeration and with the reference output of the ViennaRNA test suite.
+All of them show zero mismatches.
+These comparisons do not add to the proofs; they test that the Lean model is the model that ViennaRNA computes.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}X r@{}}
+\toprule
+Comparison & Scope & Mismatches \\
+\midrule
+Verified Lean programs vs.\ enumeration & 540 words, $n=8..16$, 48{,}805 structures: density of states, MFE, multiplicity, bounds for $Z$ & 0 \\
+Verified Lean programs vs.\ \code{RNAfold -d2} & 50 words of 100\,nt, loop bound 30: all MFE energies; identical structure for 48 (ties for 2) & 0 \\
+Verified Lean programs vs.\ C++ engine & the same 50 words, $B=30$ and $B=n$: MFE and $Z$ & 0 \\
+Lean kernel vs.\ C++ evaluator & 300 random structures up to 171 sites, \dtwo{} and \code{-d0}, all loop types; 240 in the core model & 0 \\
+C++ engine vs.\ enumeration & 3{,}600 words per dangle convention, $n=8..16$, 496{,}599 structures: MFE, gap, $Z$, $\Pr$, ensemble defect & 0 \\
+C++ engine vs.\ \code{RNAfold} & 100 MFE energies (50 \code{-d0}, 50 \dtwo{}), 50 ensemble free energies, 50 MFE frequencies & 0 \\
+Core C++ engine vs.\ enumeration & 74{,}000 words, five pair models, 8{,}403{,}061 structures & 0 \\
+\bottomrule
+\end{tabularx}
+\caption{Cross-checks. The \code{RNAfold} outputs are the reference files of the ViennaRNA test suite; \code{RNAfold} itself was not run. For the ensemble comparison two details of \code{RNAfold -p} were switched on (\cref{sec:scope}); the largest deviation of the ensemble free energy is 0.005\kcal{}.}
+\label{tab:crosscheck}
+\end{table}
+
+\subsection{Certificates}\label{sec:certs}
+
+Most theorems about specific words do not run the verified programs inside the kernel.
+They check certificates, which are smaller and faster to check.
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+\item \emph{Unique optimum} (\lean{unique\_of\_check}).
+The certificate is a set of integer tables for pairs, multiloop segments and exterior suffixes.
+If the tables satisfy the local inequalities of the Zuker recursion, they bound all energies from below.
+A second pass along the target bounds all structures that differ from it.
+\item \emph{Probability} (\lean{prob\_ge\_of\_check}, \lean{prob\_le\_of\_check}).
+Integer tables that satisfy McCaskill's recursion with $\ge$ or $\le$ bound $Z$ (\lean{partition\_le\_of\_upper}, \lean{partition\_ge\_of\_lower}).
+Boltzmann weights enter as rationals with denominator $2^{100}$, bounded by Taylor polynomials (\lean{boltz\_le\_UB}, \lean{boltz\_ge\_LB}).
+\item \emph{Upper bound from rivals} (\lean{prob\_le\_of\_rivals}).
+A list of explicit structures whose weights add up to more than the weight of the target.
+\item \emph{Impossibility} (\lean{undesignable\_of\_tree}).
+A decision tree over the letters of the target pairs and unpaired sites; each leaf names a rival that is at least as good.
+\end{itemize}
+
+% =====================================================================
+\section{Gaps, probabilities and impossible targets}\label{sec:designs}
+
+\subsection{The core model}
+
+In the core model, the energy depends on the letters only through the paired sites.
+This makes exact ceilings easy to state.
+
+\begin{theorem}[Core gap ceiling; \LeanTag]\label{thm:coreceiling}
+If an outermost pair of a target is stacked on an inner pair, no word has a gap above 342\dcal{} in the core model.
+For the hairpin, bulge, interior-loop and junction targets of \cref{tab:core} no word has a gap of 323.
+\end{theorem}
+\noindent Lean: \lean{gap\_ceiling}, \lean{hairpin16\_gap\_optimal}, \lean{bulge21\_gap\_optimal}, \lean{internal24\_gap\_optimal}, \lean{junction41\_gap\_optimal}.
+Opening the outermost pair removes one stack, worth at most 342, and changes no other loop.
+For the tetraloop stems, opening the innermost pair loses one stack and replaces the hairpin initiation 5.60 by 5.40, so 322 is the optimum.
+
+The word \seq{GCGGCAACGCUGC} attains the core maximum 342 for \db{(((((...)))))}.
+In the full model the same word does not fold into the target at all: the triloop \seq{C(AAC)G} has a special penalty, and \db{(((....)))...} is better by 0.40\kcal{} (\lean{word\_separation13}).
+Similarly, \seq{GGGGUGGGCAACGGCUCCUCC} has the optimal core gap 322 for the 21-nt bulge target, but its probability in the full model is at most 0.17 (\lean{word\_separation21}).
+The best core score is therefore no proxy for the full model.
+
+\subsection{Core against full}\label{sec:corefull}
+
+\Cref{tab:core} evaluates the designs of the core model in the full model.
+All of them stay unique optima, but the gaps shrink, and the five adjacent hairpins keep only a gap of 1.00\kcal{}.
+With \code{-d0}, the five-hairpin word is only tied for the optimum (\CompTag).
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l r r r l@{}}
+\toprule
+Target and word & $n$ & Core gap & Full gap & $\Pr$ (full) \\
+\midrule
+\db{((((((....))))))} \quad \seq{GGUAGCUAAUGCUACC} & 16 & 322 & 230 & $\ge0.974$ \\
+\db{((((.((((....))))))))} \quad \seq{GGGCGCAGCAAAGGCUGGCCC} & 21 & 322 & 230 & $\ge0.967$ \\
+\db{((((..((((....))))..))))} \quad \seq{GCUGAACAGCAAUAGCUGGCCAGC} & 24 & 322 & 230 & $\ge0.971$ \\
+\db{(((((.(((((....))))).(((((....))))).)))))} & \multirow{2}{*}{41} & \multirow{2}{*}{322} & \multirow{2}{*}{230} & \multirow{2}{*}{$\ge0.941$} \\
+\seq{GGUGCCGGUGCACAAGCGCCACCCGCGAAAGCGGGAGCACC} & & & & \\
+\db{((((...))))} five times, adjacent & \multirow{2}{*}{55} & \multirow{2}{*}{326} & \multirow{2}{*}{100} & \multirow{2}{*}{0.610 (\CompTag)} \\
+\seq{GGGGAAACCCCGGGGAAACCCCCCGCAAAGCGGGCGCAAAGCGCGGGCAAAGCCC} & & & & \\
+\bottomrule
+\end{tabular}
+\caption{Designs of the core model in the full model (\dtwo{}). Gaps in dcal/mol. Lean: \lean{hairpin16\_design} and four more (core model), \lean{phase1\_survive} (full model); the first four core gaps are optimal over all words, and all full gaps are exact.}
+\label{tab:core}
+\end{table}
+
+The two models also differ on targets.
+\db{((....))} has a design only in the full model: the special tetraloop \seq{C(CUCG)G} makes \seq{GCCUCGGC} a design with gap 0.90\kcal{}.
+\db{(((((...)))..))} has a design only in the core model (\lean{target\_separation}).
+Exhaustive folding of all $4^n$ words gives the number of designable targets for each length (\cref{tab:exhaust}).
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+$n$ & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 & 17 \\
+\midrule
+core model & 1 & 2 & 4 & 8 & 16 & 32 & 58 & 110 & 197 & 351 \\
+full model (\dtwo{}) & 2 & 5 & 10 & 23 & 48 & 95 & 181 & 346 & 648 & 1{,}210 \\
+designable only in the core model & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 3 & 7 & -- \\
+\bottomrule
+\end{tabular}
+\caption{Designable targets, the open chain included, by exhaustive folding of all words (\CompTag). For $n=17$ the core number comes from a target-by-target classification, and the last row was not computed. The undesignability of the three targets with 15 sites in the full model is \LeanTag{} (\lean{bulge15\_separation}, \lean{coreOnly15\_undesignable}).}
+\label{tab:exhaust}
+\end{table}
+
+\subsection{Certified designs and ceilings in the full model}
+
+\Cref{tab:designs} lists certified designs for common motifs.
+Each theorem states the exact energy, the exact gap with a structure that attains it, a rational lower bound for $\Pr(T\mid w)$, and the resulting bound $n(1-\Pr)$ for the ensemble defect.
+Seven of the eight designs have $\Pr\ge99\,\%$.
+The eighth design has no unpaired site at its ends, and \cref{thm:ceiling} explains why its gap cannot exceed 2.40\kcal{}.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l l r r r@{}}
+\toprule
+Motif & Target and word & $\Delta G$ & Gap & $\Pr\ge$ \\
+\midrule
+\seq{UUCG} tetraloop & \db{.((((((....)))))).} \quad \seq{AGGCGGCUUCGGCCGCCA} & $-1360$ & 380 & 0.9961 \\
+GNRA tetraloop & \db{.((((((....)))))).} \quad \seq{AGGCCCCGAAAGGGGCCA} & $-1480$ & 380 & 0.9970 \\
+blunt hairpin & \db{((((((....))))))} \quad \seq{GGCGGCCUCGGCCGCC} & $-1330$ & 230 & 0.9761 \\
+bulge & \db{.((((.((((....)))))))).} \quad \seq{AGCGGACCGCCUCGGCGGCCGCA} & $-1680$ & 380 & 0.9969 \\
+$1\times1$ loop & \db{.((((.((((....)))).)))).} \quad \seq{AGGGCGCCGCCUCGGCGGGGCCCA} & $-2030$ & 380 & 0.9969 \\
+$1\times2$ loop & \db{.((((.((((....))))..)))).} \quad \seq{AGGGCACCGCUCCGGCGGCCGCCCA} & $-1620$ & 380 & 0.9953 \\
+$2\times2$ loop & \db{.((((..((((....))))..)))).} \quad \seq{AGGCGGACCGCCUCGGCGGGACGCCA} & $-1980$ & 380 & 0.9974 \\
+\multirow{2}{*}{junction, 43\,nt} & \db{.(((((.(((((....))))).(((((....))))).))))).} & \multirow{2}{*}{$-3350$} & \multirow{2}{*}{380} & \multirow{2}{*}{0.9908} \\
+ & \seq{AGGGCCAGGCGCCUCGGCGCCAGGGGCCUCGGCCCCAGGCCCA} & & & \\
+\bottomrule
+\end{tabular}
+\caption{Certified designs in the full model at 37\,\textdegree C (\LeanTag: \lean{uucg18\_design}, \lean{gnra18\_design}, \lean{blunt16\_design}, \lean{bulge23\_design}, \lean{loop11\_design}, \lean{loop12\_design}, \lean{loop22\_design}, \lean{junction43\_design}). $\Delta G$ and gap in dcal/mol, both exact. The computed ensemble defects are between 0.005 and 0.05 sites.}
+\label{tab:designs}
+\end{table}
+
+\begin{theorem}[Gap and probability ceilings; \LeanTag]\label{thm:ceiling}
+Let the target $T$ have an outermost pair that is stacked on an inner pair.
+Then every word has a gap of at most 410\dcal{} and $\Pr(T\mid w)\le1/(1+e^{-410/RT})<0.9988$.
+If the stem closes the whole word, every word has a gap of at most 240\dcal{}.
+Both gap ceilings are attained: \seq{GUACCAAGGUGCA} folds into \db{((((....)))).} with gap 410, and \seq{GUACCAAGGUGC} into \db{((((....))))} with gap 240.
+\end{theorem}
+\noindent Lean: \lean{gap\_le\_stacked}, \lean{gap\_le\_blunt}, \lean{prob\_le\_stacked}, \lean{gap\_ceilings\_attained}.
+The proof opens the outermost pair.
+In the full model this changes three loop terms: the stack disappears, and the exterior loop sees a different helix end with a different mismatch.
+A finite check over all letters bounds the net change by 410.
+The theorem needs its hypothesis.
+It says nothing about the open chain or about targets whose outermost pairs are all isolated.
+
+\subsection{A unique optimum can be outvoted}
+
+A gap says how much better the target is than the best rival.
+The probability also depends on how many rivals there are.
+
+\begin{theorem}[Outvoted optimum; \LeanTag]\label{thm:outvoted}
+Let $T$ be the 43-nt three-way junction of \cref{tab:designs}.
+The word \seq{GGCUUGGGAGGCAUAUGUUUCGCCCGCGGGAGCGGGGCGAGCG} has $T$ as its unique optimum with gap 250\dcal{}, and $\Pr(T\mid w)<1/2$.
+The word of \cref{tab:designs} has $\Pr(T\mid w)\ge99\,\%$.
+The same holds for the 18-nt hairpin (\seq{GGGUCUCUCCUGGGGUCA}, gap 140) and for the open chain of the 27-nt word above (gap 310), whose probability is below one half although every rival has less than 0.66\,\% of its weight.
+\end{theorem}
+\noindent Lean: \lean{crowd43\_separation}, \lean{crowd18\_separation}, \lean{crowd27\_separation}, \lean{gap\_does\_not\_order}.
+
+For the junction, 308 explicit rivals together outweigh the target, although none of them has more than 1.8\,\% of its weight.
+The computed probability is 0.480.
+The verified density of states gives the complete picture (\cref{fig:ensemble}a): the outvoted word has 3{,}504{,}295{,}207 compatible structures, and the 295 best rivals already reach the weight of the target (\CompTag, from the exact counts).
+For the open chain at least 153 rivals are needed, and the Lean proof derives this number from the gap.
+A larger gap does not imply a larger probability: the gap 250 above gives $\Pr<1/2$, while \seq{GGCGGCCUCGGCCGCC} has the smaller exact gap 230 and $\Pr>97\,\%$ (\cref{fig:ensemble}b).
+
+\begin{figure}[!htbp]
+\centering
+\input{figures/fig-ensemble}
+\caption{MFE gap and equilibrium probability. (a)~Total Boltzmann weight of all rivals within a given energy above the target, relative to the weight of the target, for the two words of \cref{thm:outvoted} on the same 43-nt junction. The curves come from the exact density of states that the verified program computes. Above the dashed line the rivals outweigh the target. (b)~Gap against probability for the unique optima that appear in this paper (probabilities computed with the C++ engine; the three orange points are below one half by \LeanTag{} theorems). The vertical line is the ceiling of \cref{thm:ceiling} for targets with a stacked outermost pair.}
+\label{fig:ensemble}
+\end{figure}
+
+\subsection{Impossible targets}
+
+Some targets have no design.
+In the core model, \db{((....(((...)))))} and its mirror image are undesignable, although all stems have at least two pairs and a negative energy is reachable (\lean{bulged17\_undesignable}, \lean{bulged17m\_undesignable}, \lean{bulged17\_negative}).
+With 17 sites they are the smallest such targets (\CompTag, all words for $n\le16$).
+A stem of two pairs behind a bulge of four sites returns at most 3.42\kcal{} and costs at least 3.60\kcal{}.
+This obstruction is local: deleting the outer stem always helps.
+
+\begin{definition}[Frustrated target]
+A target $T$ is \emph{frustrated} if some word makes $T$ strictly better than every structure obtained from $T$ by deleting pairs, and still no word designs $T$ (Lean: \lean{Frustrated}).
+\end{definition}
+
+\begin{theorem}[Frustrated and undesignable targets; \LeanTag]\label{thm:frustrated}
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item In the full model, \db{((.(....)..))} and \db{.(.(......).)} are frustrated; the witnesses \seq{GCACCUCGGGAGC} and \seq{ACGACAGUGUUGG} use the special tetraloop \seq{C(CUCG)G} and the special hexaloop \seq{A(CAGUGU)U}.
+\item In the core model, \db{(((.....(((...)).))))} and \db{((..((.((.....))..))))} are frustrated, with their mirror images; they stay undesignable in the full model.
+\item For every structure $x$ and every $b\ge3$, the target formed by two pairs that close the word, a bulge of $b$ sites, and $(x)$ is undesignable in the full model; on the 3$'$ side $b\ge2$ is enough, and with arbitrary surroundings $b\ge7$.
+\end{enumerate}
+\end{theorem}
+\noindent Lean: \lean{frustrated13\_spec}, \lean{frustrated21\_spec}, \lean{frustrated22\_spec}, \lean{frustrated21\_still}, \lean{frustrated22\_still}, \lean{bulge\_family\_undesignable}, \lean{bulge\_undesignable}.
+The core proofs are decision trees with 3{,}261 leaves ($n=21$) and 2{,}156 leaves ($n=22$).
+By exhaustive search, 13 is the smallest length of a frustrated target in the full model, and the two targets in (a) are the only ones of this length; in the core model the smallest length is 21 (\CompTag).
+
+The core model also differs from base-pair counting, the combinatorial model in which the score of a structure is its number of pairs~\cite{nussinov1978,hales2017}.
+
+\begin{theorem}[Counting against Turner energies; \LeanTag]\label{thm:counting}
+Both directions hold for infinitely many targets, at the same minimum hairpin size 3.
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item For all $m_1,m_2\ge8$, the target \db{((((...))))}$\,\cdot^{m_1}$\db{((((...))))}$\,\cdot^{m_2}$\db{((((...))))} has no design in base-pair counting, with Watson--Crick or wobble pairs and every minimum hairpin size $\theta\le3$, and has a core-model design with gap 342, the largest possible.
+\item For every $b\ge4$, the target \db{((}$\,\cdot^{b}$\db{(((...)))))} has designs in base-pair counting and none in the core model.
+\end{enumerate}
+\end{theorem}
+\noindent Lean: \lean{three\_family}, \lean{bulged\_family}; for finite targets also \lean{five55\_separation}, \lean{junction41\_separation}, \lean{frustrated\_counting}.
+A single certificate covers all lengths: in a word without $\U$ the letter $\A$ never pairs, and a lower bound for the rivals on $u\A^rv$ passes to $u\A^mv$ for all $m\ge r$ (\lean{avoid\_inflate}).
+
+% =====================================================================
+\section{Exponential decay of the equilibrium probability}\label{sec:decay}
+
+Long targets are hard to design with a high probability.
+This section turns this observation into a bound that holds for every word and every structure.
+
+\begin{theorem}[Cost of one opening; \LeanTag]\label{thm:open}
+Let $(k,l)$ be a pair between two interior loops, or between an interior loop and a hairpin loop.
+For every word, opening $(k,l)$ and merging the two loops into one raises the free energy by at most 720\dcal{}, for all letters, all loop shapes and all loop sizes.
+\end{theorem}
+\noindent Lean: \lean{merge\_interior}, \lean{merge\_hairpin}.
+The value 720 is attained by two stacks that become a $1\times1$ loop (\CompTag, by enumeration of all letters).
+
+Let $\eta=e^{-720/RT}=8.44\cdot10^{-6}$.
+Take $m$ openings at disjoint places.
+Each subset of them gives a rival whose energy exceeds $E(w,T)$ by at most 720 per opening, so $Z(w)\ge e^{-E(w,T)/RT}(1+\eta)^m$ and $\Pr(T\mid w)\le(1+\eta)^{-m}$ (\lean{prob\_le\_opens}).
+A structure with few openings has a positive energy: $E(w,T)\ge22p-816m$ for $p$ pairs and $m$ openings (\lean{energy\_ge}).
+The two cases together give a bound in the number of pairs alone.
+
+\begin{theorem}[Universal exponential decay; \LeanTag]\label{thm:universal}
+For every word $w$ and every structure $T$ with $p$ pairs,
+\[
+\Pr(T\mid w)^{38}\le(1+\eta)^{-p},\qquad\text{in particular}\qquad \Pr(T\mid w)\le\exp\!\left(-\frac{p}{4{,}800{,}000}\right).
+\]
+Along every sequence of targets whose number of pairs tends to infinity, the largest probability over all words tends to 0.
+\end{theorem}
+\noindent Lean: \lean{universal\_ceiling}, \lean{universal\_exp}, \lean{Pmax\_le}, \lean{occupancy\_vanishes}.
+No assumption on the topology is needed.
+The constant 4{,}800{,}000 is not sharp: it comes from a worst case in which junctions with isolated hairpins are paid for by long GC helices.
+For explicit families the bound is much stronger (\cref{tab:families}).
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Family, for every word & Bound on $\Pr(T\mid w)$ & Lean \\
+\midrule
+stem with $p$ pairs, arbitrary stacks, bulges and interior loops & $(1+\eta-\eta^2)^{-(p-1)}$ & \lean{stem\_sharp} \\
+binary tree of depth $d$, helices with $\ge2$ pairs & $(1+\eta)^{-2^d}$ & \lean{tree\_ceiling} \\
+comb of $d$ junctions, teeth with $\ge2$ pairs & $(1+\eta)^{-d}$ & \lean{comb\_ceiling} \\
+multiloop with $k+2$ hairpins of $\ge2$ pairs & $(1+\eta)^{-(k+2)}$ & \lean{star\_ceiling} \\
+$k$ pairs stacked on both sides, any target & $1/(1+k\,e^{-720/RT})$ & \lean{prob\_le\_openings} \\
+\bottomrule
+\end{tabular}
+\caption{Ceilings for families of targets (\LeanTag), with $\eta=e^{-720/RT}$.}
+\label{tab:families}
+\end{table}
+
+\subsection{Length or number of pairs}
+
+A natural question asks for the largest length of a word that folds into some target with $\Pr\ge0.9$.
+This question has no finite answer.
+
+\begin{theorem}[No largest length; \LeanTag]\label{thm:length}
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item The open chain of $\A^n$ has probability 1 for every $n$, and for every $n\ge18$ some word of length $n$ folds into a hairpin with six pairs with $\Pr\ge0.997$.
+\item Every structure with $\Pr\ge0.9$ has at most 505{,}730 pairs, and every structure with $\Pr\ge1/2$ at most 3{,}327{,}106 pairs, for every word.
+\item A stem with $\Pr\ge0.9$ has at most 12{,}486 pairs, and a stem with $\Pr\ge1/2$ at most 82{,}140 pairs.
+\item Some helix with 125 pairs has $\Pr\ge0.9$, and some helix with 1{,}100 pairs has $\Pr\ge1/2$.
+\end{enumerate}
+\end{theorem}
+\noindent Lean: \lean{open\_chain\_one}, \lean{no\_maximal\_length}, \lean{certified\_range}, \lean{stem\_ninety}, \lean{stem\_half}, \lean{helix\_half}.
+Part (a) holds because letters $\A$ at the 3$'$ end of a word without $\U$ change no probability (\lean{tail\_prob}).
+The number of pairs is therefore the right measure.
+
+Between the proved bounds lies a computation.
+The word $\A s\,\G\A\A\A\,s'\A$, where $s$ consists of runs of $\G$ and $\C$ of 20 to 26 letters and $s'$ pairs with $s$, has 8{,}600 pairs, 17{,}206 nucleotides and $\Pr=0.9010$ (\CompTag, double precision; interior loops with more than 30 unpaired sites left out, which does not change 12 digits up to 300 pairs).
+The measured loss is $1.16\cdot10^{-5}$ per pair, against the proved minimum $8.44\cdot10^{-6}$.
+The stem ceiling 12{,}486 is therefore within a factor of 1.5 of a real design (\cref{fig:decay}).
+Whether branched structures can exceed the ceiling for stems is open.
+
+\begin{theorem}[A family with a constant gap; \LeanTag]\label{thm:family}
+For every $p\ge3$, the word $\G^p\A^8\C^p\A$ has the hairpin with $p$ pairs and one 3$'$ unpaired site as its unique optimum with gap exactly 370\dcal{}, and $\Delta G=600-330p$.
+Its probability is at least $0.97/1.0006^{p-1}$, hence at least 0.95 for $p\le35$ and at least 0.90 for $p\le125$.
+Nevertheless, the probability of this target tends to 0 as $p\to\infty$, for every choice of the words.
+\end{theorem}
+\noindent Lean: \lean{hp\_exact\_gap}, \lean{hp\_prob\_ge}, \lean{hp\_prob\_ranges}, \lean{long\_helix\_limit}, \lean{family\_separation}.
+A constant gap is therefore compatible with a vanishing probability.
+The certified floor is not sharp: the computed probability is 0.992 for $p=20$ and 0.990 for $p=60$.
+
+\begin{figure}[!htbp]
+\centering
+\input{figures/fig-decay}
+\caption{Equilibrium probability against the number of base pairs. Black: the ceiling $\exp(-p/4{,}800{,}000)$ for every word and every structure (\cref{thm:universal}). Blue: the ceiling for stems (\lean{stem\_sharp}). Dashed aqua: the certified lower bound for $\G^p\A^8\C^p\A$ (\cref{thm:family}); triangles: its computed probabilities. Orange dots: computed probabilities of the best stems found, up to 8{,}600 pairs. Horizontal axis logarithmic.}
+\label{fig:decay}
+\end{figure}
+
+% =====================================================================
+\section{Folding during transcription}\label{sec:kinetics}
+
+RNA folds while the polymerase makes it, from the 5$'$ end~\cite{pan2006,lai2013}.
+An early structure can trap the molecule and keep it from the target.
+This section asks what equilibrium statements can say about this process.
+
+\subsection{Prefixes and native structures}
+
+After $k$ letters the molecule is the prefix $w[0..k-1]$.
+The prefix target $T|_k$ has the pairs $(i,j)$ of $T$ with $j<k$ (\lean{prefixSS}, \lean{mem\_arcs\_prefix}).
+A structure is \emph{native} if all its pairs are pairs of $T$.
+$\mathrm{native}(T,w,k)$ is the equilibrium probability of all native structures of the prefix, and $\mathrm{trap}(T,w,k)$ is the probability of all others; the sum is 1 (\lean{native\_add\_trap}).
+
+\begin{theorem}[Nucleation lag; \LeanTag]\label{thm:lag}
+For every word $w$ and every compatible target $T$ with a pair, some $k\le n$ satisfies $\Pr(T|_k\mid w[0..k-1])<5\,\%$.
+Hence no word gives all prefix targets of such a target a probability of 5\,\% or more.
+\end{theorem}
+\noindent Lean: \lean{nucleation\_lag}, \lean{literal\_safety\_impossible}.
+At the moment when the first pair of the target can close, the hairpin costs at least 1.90\kcal{} (\lean{first\_pair\_energy}), so the open chain dominates.
+A demand of the form ``$T|_k$ for every $k$'' is therefore impossible; the open chain has to count as native.
+This motivates the following definition.
+
+\begin{definition}[Prefix safety]
+$w$ is \emph{prefix-safe for $T$ with levels $(p,q)$} if $\Pr(T\mid w)\ge p$ at full length and $\mathrm{native}(T,w,k)\ge q$ for every $k=0,\dots,n$ (Lean: \lean{PrefixSafe}).
+Then no wrong structure ever has a probability above $1-q$ (\lean{PrefixSafe.no\_trap}).
+\end{definition}
+
+The inside tables of the whole word are valid for all prefixes (\lean{inside\_take}), so one McCaskill certificate proves safety for all $k$ (\lean{prefixSafe\_of\_check}).
+A folding path adds or removes one pair per step, through any structures and with any length (\lean{FoldingPath}).
+Every wrong pair has to be broken on the way to the target (\lean{must\_break}).
+A dynamic program that counts the wrong pairs bounds the energy of every structure with exactly one of them from below; every path out of the trap crosses this bound (\lean{escape\_barrier}).
+
+\subsection{Traps}
+
+\begin{theorem}[Perfect at equilibrium, wrong during synthesis; \LeanTag]\label{thm:traps}
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item The word \seq{AGCCGCGGUGGCGGCACCCGGCA} has $\Pr(T\mid w)\ge99.02\,\%$ for the bulged stem \db{.((((.((((....)))))))).}.
+After $k=16$ letters, the hairpin \db{.(((((....))))).}, which has no pair of the target, has a probability of at least 99.70\,\%.
+Every path of single-pair steps out of it climbs at least 11.2\kcal{}, and some path climbs 12.9\kcal{}.
+With all 23 letters present, every path from the trap to the target still climbs at least 8.0\kcal{}.
+\item The word \seq{AGCGCCAGGGCCCUCGGGCCCAGCGGCGCAGGCCGCAGGCGCA} has $\Pr(T\mid w)\ge99.01\,\%$ for the 43-nt junction.
+After $k=30$ letters a wrong closing helix has a probability of at least 99.44\,\%, and the barrier lies between 9.9 and 12.5\kcal{}.
+\item The same two targets have prefix-safe words (\cref{tab:safe}).
+\end{enumerate}
+\end{theorem}
+\noindent Lean: \lean{bulge\_trap}, \lean{bulge\_trap\_disjoint}, \lean{bulge\_trap\_path}, \lean{bulge\_trap\_full\_length}, \lean{junction\_trap}, \lean{junction\_trap\_path}, \lean{bulge\_separation}, \lean{junction\_separation}.
+
+\Cref{fig:trap} shows the bulge example.
+The trap word folds its first 16 letters into a stable hairpin that pairs the 5$'$ part of the target with itself.
+The target needs these letters for its outer stem, which can close only when the last letters are present.
+The 43-nt design of \cref{tab:designs}, with $\Pr\ge99.08\,\%$, has a native probability of about $10^{-6}$ at $k=29..33$ (\CompTag).
+Equilibrium certificates alone therefore say little about folding during synthesis.
+
+\begin{figure}[!htbp]
+\centering
+\input{figures/fig-trap}
+\caption{A transcription trap for the 23-nt bulged stem. (a)~Probability of all native structures of the prefix after $k$ letters, for the trapped word of \cref{thm:traps}(a) and the safe word of \cref{tab:safe} (computed values; the marked levels are \LeanTag). Both words have $\Pr(T\mid w)\ge99\,\%$ at full length. (b)~The shortest path from the trap to the prefix target at $k=16$ (computed). The black line is the level that every path of single-pair steps must reach (\LeanTag); the trap lies 11.2\kcal{} below it.}
+\label{fig:trap}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\begin{tabular}{@{}l l r r@{}}
+\toprule
+Target & Word & $\Pr(T\mid w)\ge$ & native, every $k$, $\ge$ \\
+\midrule
+hairpin, 18\,nt & \seq{AGCGGCCGAAAGGCCGCA} & 99.69\,\% & 96.6\,\% \\
+bulged stem, 23\,nt & \seq{AGCUGAGUCCUAAUGGACCAGCA} & 99.48\,\% & 95.4\,\% \\
+$1\times1$ loop, 24\,nt & \seq{AGCCGGGAUCAAUAGAUCGCGGCA} & 99.18\,\% & 96.4\,\% \\
+$2\times2$ loop, 26\,nt & \seq{AGAUCUUGGCCUUAUGGCCUUGAUCA} & 99.43\,\% & 95.1\,\% \\
+junction, 43\,nt & \seq{ACACCCAGCCACGAAAGUGGCAGCACCGAAAGGUGCAGGGUGG} & 98.53\,\% & 91.1\,\% \\
+\bottomrule
+\end{tabular}
+\caption{Prefix-safe words (\LeanTag: \lean{hairpin18\_safe}, \lean{bulge23\_safe}, \lean{loop24\_safe}, \lean{loop26\_safe}, \lean{junction\_safe}). The targets are those of \cref{tab:triple}.}
+\label{tab:safe}
+\end{table}
+
+The junction misses 99\,\% at full length.
+A heuristic search (simulated annealing, two runs of 60\,s) found the following best native probabilities for given equilibrium levels: 93.7\,\% at $\Pr\ge98\,\%$, 91.4\,\% at 98.5\,\%, 88.0\,\% at 98.75\,\%, and only 24.6\,\% at 99\,\% (\CompTag).
+These are values found, not proved optima.
+
+\subsection{An unavoidable trap}
+
+\begin{theorem}[Unavoidable trap; \LeanTag]\label{thm:forced}
+The 14-nt target \db{(.(.(...).).).} is designable; \seq{GGGGGAUUCGCGCA} has it as its unique optimum with gap 0.30\kcal{}.
+Every design has the form $\G\G\G\G\G xyz\C\G\C\G\C u$.
+For every such word, after 12 letters the native structures have together at most 43\,\%, and the structures with a wrong pair at least 57\,\%.
+Hence no design of this target keeps a native majority during transcription.
+\end{theorem}
+\noindent Lean: \lean{forced\_designable}, \lean{forced\_letters}, \lean{forced\_trap}, \lean{forced\_never\_safe}.
+The exact best value over all designs is 34.6\,\% native at the worst prefix (\CompTag).
+This target is a weak design: no word gives it $\Pr\ge1/2$.
+\Cref{tab:scan} shows that it is the smallest example.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$n$ & 8 & 9 & 10 & 11 & 12 & 13 & 14 \\
+\midrule
+designable targets with a pair & 1 & 4 & 9 & 22 & 47 & 94 & 180 \\
+smallest value over the targets & 0.9995 & 0.988 & 0.998 & 0.723 & 0.723 & 0.652 & 0.346 \\
+targets with value $<1/2$ & 0 & 0 & 0 & 0 & 0 & 0 & 1 \\
+\bottomrule
+\end{tabular}
+\caption{For each designable target $T$ with a pair: the largest value of $\min_k\mathrm{native}(T,w,k)$ over all words with $T$ as unique optimum (\CompTag, all $4^n$ words). For $n=5..7$ no target with a pair is designable. Among the targets that have a word with $\Pr\ge1/2$, none is forced into a trap for $n\le14$.}
+\label{tab:scan}
+\end{table}
+
+% =====================================================================
+\section{Robustness against parameter errors}\label{sec:robust}
+
+The Turner parameters come from experiments, and their errors are of the order of tenths of a kcal/mol per parameter~\cite{zuber2017,zuber2019}.
+A design that depends on the third digit of a table entry is fragile.
+This section certifies designs for all tables in a range.
+
+\subsection{Tables near Turner 2004}
+
+A loop is described together with all its letters: stacks, bulges and interior loops by their two strands, hairpins by their letters, helices in multiloops and in the exterior loop with their neighbours, the closing pair of a multiloop, and an unpaired site of a multiloop (\lean{LoopKind}).
+A parameter vector $\theta$ gives each such loop an arbitrary integer energy, and \lean{Turner2004} is the vector of the full model (\lean{perturbed\_turner}).
+
+\begin{definition}[Tables within $\delta$]
+$\mathrm{Ball}(\delta)$ is the set of all $\theta$ with $|\theta(\ell)-\mathrm{Turner2004}(\ell)|\le\delta$ for every loop $\ell$ (Lean: \lean{TurnerBall}).
+Equal loops have equal energies in such a table.
+$\mathrm{Near}(\delta)$ allows an independent error for each loop of one molecule; it contains $\mathrm{Ball}(\delta)$.
+The \emph{radius} of a design is the largest $\delta$ for which $T$ stays the unique optimum for all errors in $\mathrm{Near}(\delta)$ (Lean: \lean{RadiusIs}).
+\end{definition}
+The definitions use dcal/mol, so $\mathrm{Ball}(14)$ means errors of at most 0.14\kcal{} per loop.
+
+\begin{theorem}[One worst case; \LeanTag]\label{thm:worst}
+Let the loops of $T$ cost $+\delta$ and all other loops $-\delta$.
+For every rival $S$ and every table in $\mathrm{Near}(\delta)$, the energy difference between $S$ and $T$ is at least the difference in this single table; unpaired sites of multiloops share one parameter and need both signs.
+Consequently, one Zuker certificate for the worst case proves that $T$ is the unique optimum for every table in $\mathrm{Ball}(\delta)$, and one McCaskill certificate bounds $\Pr_\theta(T\mid w)$ from below for every such table.
+For independent errors the criterion is exact.
+\end{theorem}
+\noindent Lean: \lean{robust\_diff}, \lean{robust\_zuker}, \lean{robust\_unique\_iff}, \lean{robust\_mccaskill}.
+
+\subsection{Fragile and robust designs}
+
+\begin{theorem}[Fragile against robust; \LeanTag]\label{thm:fragile}
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt]
+\item For the 23-nt bulged stem, \seq{CGUCGACUGCUGCGGUAGCGGCU} has a unique optimum with gap 200 and $\Pr\ge95.32\,\%$.
+A table in $\mathrm{Ball}(14)$, that is, within 0.14\kcal{} of Turner 2004, makes \db{........(((((....))))).} strictly better.
+The word \seq{AGCUGAGUCCUAAUGGACCAGCA} keeps the target as unique optimum for every table in $\mathrm{Ball}(112)$.
+\item For the 43-nt junction, \seq{AGGUGGAGUUGCAUGUGCAACAGGCGCGUCGGCGCCGCCACCC} has gap 240 and $\Pr\ge95.40\,\%$, and a table in $\mathrm{Ball}(8)$, within 0.08\kcal{}, destroys it.
+The word of \cref{tab:safe} survives every table in $\mathrm{Ball}(50)$.
+\end{enumerate}
+\end{theorem}
+\noindent Lean: \lean{bulge\_fragile}, \lean{bulge\_robust\_separation}, \lean{junction\_fragile}, \lean{junction\_robust\_separation}.
+The destroying tables give equal loops equal energies, and the change does not depend on the pair from which a loop is read (\lean{RespectsRotation}).
+The fragile words are not unusual at the nominal parameters: their gaps are 2.00 and 2.40\kcal{}, and their probabilities exceed 95\,\%.
+Their gaps are spread over many loops, so a small change in each loop adds up.
+
+\begin{theorem}[Radius ceiling; \LeanTag]\label{thm:radiusceiling}
+If an outermost pair of the target is stacked on an inner pair, no word keeps the target as its unique optimum for all independent errors of 137\dcal{} (1.37\kcal{}) per loop; the radius is at most 136.
+\end{theorem}
+\noindent Lean: \lean{radius\_le\_stacked}.
+Opening the outermost pair costs at most 410 (\cref{thm:ceiling}) and changes three loop terms, and $410<3\cdot137$.
+
+\begin{theorem}[Exact radius for all sizes; \LeanTag]\label{thm:hpradius}
+For every $p\ge3$ and every $\delta\le73$, the hairpin of \cref{thm:family} is the unique optimum of $\G^p\A^8\C^p\A$ for every table in $\mathrm{Ball}(\delta)$, with gap at least $370-5\delta$.
+For every $p\ge3$ some table in $\mathrm{Ball}(74)$ produces a tie.
+The exact radius is 0.73\kcal{} for all $p$ at the same time.
+\end{theorem}
+\noindent Lean: \lean{hp\_robust}, \lean{hp\_fails\_74}, \lean{hp\_radius}.
+
+\subsection{Triple-certified designs}
+
+\begin{definition}[Triple certificate]
+A word is \emph{triple-certified} for $T$ with levels $(p,q,\varepsilon,x,\delta)$ if $\Pr(T\mid w)\ge p$; the native probability is at least $q$ after every number of letters; $T$ is the unique optimum for every table in $\mathrm{Ball}(\delta)$, and $\delta$ is the exact radius for independent errors; and $\Pr_\theta(T\mid w)\ge x$ for every table in $\mathrm{Ball}(\varepsilon)$ (Lean: \lean{TripleCertified}).
+\end{definition}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l r r r r r l l@{}}
+\toprule
+Target & $\Delta G$ & Gap & $\Pr\ge$ & native $\ge$ & $\delta^*$ & $\Pr_\theta$ for all tables & Lean \\
+\midrule
+hairpin, 18\,nt & $-1400$ & 380 & 99.69\,\% & 96.6\,\% & 126 & $\ge90.59\,\%$ within 70 & \lean{hairpin18\_triple} \\
+bulged stem, 23\,nt & $-1300$ & 380 & 99.48\,\% & 95.4\,\% & 112 & $\ge90.06\,\%$ within 60 & \lean{bulge23\_triple} \\
+$1\times1$ loop, 24\,nt & $-1460$ & 350 & 99.18\,\% & 96.4\,\% & 108 & $\ge90.40\,\%$ within 50 & \lean{loop24\_triple} \\
+$2\times2$ loop, 26\,nt & $-1430$ & 370 & 99.43\,\% & 95.1\,\% & 104 & $\ge92.51\,\%$ within 50 & \lean{loop26\_triple} \\
+junction, 43\,nt & $-2580$ & 340 & 98.53\,\% & 91.1\,\% & 50 & $\ge94.49\,\%$ within 20 & \lean{junction\_triple} \\
+\bottomrule
+\end{tabular}
+\caption{Five triple-certified designs (\LeanTag). The words are those of \cref{tab:safe}. $\Delta G$, gap and $\delta^*$ in dcal/mol; $\Delta G$ and gap are exact (\lean{hairpin18\_nominal} and four more). $\delta^*$ is exact for independent errors (\lean{RadiusIs}); for tables in $\mathrm{Ball}$ it is a certified lower bound.}
+\label{tab:triple}
+\end{table}
+
+\Cref{tab:triple} and \cref{fig:triple} list five designs with all three guarantees.
+The radius for the unique optimum is larger than the radius for a high probability.
+Both are stated, because at $\delta^*$ itself the target is still optimal but its worst-case probability is low.
+The hairpin comes close to the ceiling of \cref{thm:radiusceiling}: its gap of 380 is spread over three loop terms, and $380/3=126.7$.
+
+\begin{figure}[!htbp]
+\centering
+\input{figures/fig-triple}
+\caption{Five triple-certified designs (\LeanTag). For each target (arc diagram, 5$'$ end left): (1)~the certified equilibrium probability at full length; (2)~the certified probability of the native structures at the worst moment of transcription; (3)~the exact radius for the unique optimum (blue, upper bar) and the radius within which $\Pr_\theta(T\mid w)\ge90\,\%$ holds for every table (aqua, lower bar). The black line is the ceiling of \cref{thm:radiusceiling}. Axes (1) and (2) start at 90\,\%.}
+\label{fig:triple}
+\end{figure}
+
+% =====================================================================
+\section{Scope and limitations}\label{sec:scope}
+
+The theorems are exact statements about a fixed model.
+Their limits are the limits of this model and of the definitions above.
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+\item \textbf{One model.}
+The results concern the ViennaRNA model with Turner 2004 parameters, dangles \dtwo{}, 37\,\textdegree C, minimum hairpin size 3 and no pseudoknots.
+Other dangle conventions, coaxial stacking, salt corrections and other temperatures are outside the scope.
+No statement is tested against experiments.
+\item \textbf{Differences from \code{RNAfold}.}
+The model allows interior loops of every size, and \code{RNAfold} limits them to 30 unpaired sites.
+The two can differ only for words with at least 38 sites; the verified program covers both rules (\lean{zukerB\_exact}).
+For the comparison of probabilities, \code{RNAfold -p} uses two details that are not part of its own MFE energies: an untruncated logarithm for hairpins beyond 30 sites, and smoothing of dangling ends with energy 0.
+Without them the third digit of a probability can differ.
+\item \textbf{The core model} omits mismatches, dangling ends, special loops and the tables for small interior loops.
+It serves as a test bed and as a contrast; its designs need not be designs of the full model (\cref{sec:corefull}).
+\item \textbf{Errors per loop.}
+In \cref{sec:robust}, $\delta$ bounds the error of each loop term.
+A loop energy of the parameter file is often a sum of several entries, such as initiation, asymmetry and two mismatches; errors per entry add up within a loop.
+The pairing rules, the temperature and $RT$ are fixed.
+\item \textbf{Transcription.}
+\Cref{sec:kinetics} describes the equilibrium of each prefix and the barriers between structures.
+Transcription speed, pausing and folding rates are not modelled.
+A trap matters in a cell if the polymerase is slow enough for the prefix to equilibrate and fast enough for the escape to be too slow.
+The barrier bounds hold for all paths of single-pair steps.
+\item \textbf{Lean and C++.}
+\Cref{tab:boundary} separates proved from computed statements.
+The search for words is heuristic: the stated values are certified, and their optimality is proved only where a theorem says so.
+\item \textbf{Running time.}
+The cubic bounds count steps on a random-access machine; integer sizes and logarithms are not charged.
+\item \textbf{Complexity.}
+Designability in the full model is in NP (\cref{thm:np}).
+NP-hardness is not proved.
+The known reduction for the maximum-pair model~\cite{pomirleanu2026complexity} does not transfer: its targets have no stacked pairs, and they have positive energy for every word in this model, so none of them is designable.
+This is proved in Lean in the companion development~\cite{pomirleanu2026tier1} (declaration \lean{reduce\_collapse}); it is not part of the present package.
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Proved in Lean & Computed in C++ only \\
+\midrule
+model, parameter tables, energies of the cross-check structures & agreement with \code{RNAfold} reference output \\
+exactness and cubic bounds of the folding programs & measured step counts and run times \\
+all designs, gaps, probabilities and radii stated as theorems & probabilities without a theorem (marked \CompTag) \\
+undesignability of the targets in \cref{thm:frustrated,thm:counting} & minimality of 13, 17 and 21; the exhaustive tables \\
+all ceilings and the decay theorems & the 8{,}600-pair design; the loss rate per pair \\
+traps, barrier bounds and the unavoidable trap & shortest paths, trajectories of native probability, the scan of \cref{tab:scan}, the search on the junction \\
+\bottomrule
+\end{tabularx}
+\caption{The boundary between proved and computed statements.}
+\label{tab:boundary}
+\end{table}
+
+% =====================================================================
+\section{Formal development and verification}\label{sec:formal}
+
+\subsection{Layout}
+
+The package has two Lean projects (\cref{tab:modules}).
+\code{formal/} contains the core model (\code{Turner.*}, Lean core library only) and the full model with all results of \cref{sec:designs,sec:kinetics,sec:robust} (\code{FullTurner.*}, Mathlib).
+\code{verified-folding/formal/} contains the verified programs and the decay theorems (\code{Tier1.*}); these 20 modules are taken unchanged from the companion development~\cite{pomirleanu2026tier1}, apart from one reference in a comment.
+It compiles the modules of \code{formal/} that it needs from their source folder into its own build folder, and it shares the Mathlib copy of \code{formal/}.
+The generated modules (parameter tables, certificates, decision trees, cross-check data) are written by Python scripts in \code{tools/} from the outputs of the C++ programs; the kernel checks them, so the scripts are not trusted.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}l r r >{\raggedright\arraybackslash}X@{}}
+\toprule
+Project & Modules & Headline theorems & Content \\
+\midrule
+\code{formal/} & \nModA & \nThmA & core model, full model, designs, ceilings, transcription, robustness \\
+\code{verified-folding/formal/} & \nModB & \nThmB & verified Zuker and McCaskill, NP membership, decay \\
+\quad of these, new modules & \nOwnB & & \code{Tier1.*} \\
+\quad compiled from \code{formal/} & \nReuseB & & \code{Turner.*}, \code{FullTurner.*} that \code{Tier1.*} imports \\
+\midrule
+together (distinct) & \nModAll & \nThmAll & \\
+\bottomrule
+\end{tabularx}
+\caption{The Lean projects. Lean 4.34.0-rc1, Mathlib v4.34.0-rc1.}
+\label{tab:modules}
+\end{table}
+
+\subsection{Verification pipeline}
+
+Each project has a script \code{verify\_all.sh} with the same steps:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+\item build all modules in dependency order, one at a time, with \code{LEAN\_NUM\_THREADS=1} and a memory limit of 10\,GB for each Mathlib module;
+\item replay every module with \code{leanchecker}, which rechecks all declarations in the kernel;
+\item print the axioms of every headline theorem and fail unless they are among \code{propext}, \code{Classical.choice} and \code{Quot.sound};
+\item scan the sources for \code{sorry}, \code{admit}, \code{native\_decide}, \code{axiom}, \code{implemented\_by}, \code{extern}, \code{bv\_decide}, \code{ofReduceBool}, \code{unsafe} and \code{opaque};
+\item compare the Lean parameter tables with \code{rna\_turner2004.par} and with the NNDB transcription.
+\end{enumerate}
+The second script also compiles the verified programs and runs the comparisons of \cref{tab:crosscheck}.
+Large computations in proofs use \code{decide +kernel}: the kernel evaluates them, and no compiled code is trusted.
+For \code{formal/} the complete run takes 29 minutes on one core.
+The logs are \code{formal/verify\_all.log} and \code{verified-folding/formal/verify\_all.log}.
+
+\subsection{Trusted base}
+
+A reader must trust the Lean kernel, the three standard axioms, and the definitions.
+The definitions of the model, of \lean{UniqueMFE}, of $\Pr$, of \lean{PrefixSafe} and of \lean{TurnerBall} are short and are given in the files \code{FullTurner/Model.lean}, \code{FullTurner/Boltzmann.lean}, \code{FullTurner/Kinetics.lean} and \code{FullTurner/Robust.lean}.
+The parameter values are not trusted blindly: they are compared with the official file entry by entry, and the energies agree with an independent C++ evaluator and with \code{RNAfold} reference output.
+\Cref{app:statements} shows some statements as Lean states them.
+
+% =====================================================================
+\section{Conclusion}\label{sec:conclusion}
+
+The nearest-neighbour model of ViennaRNA can be stated and checked completely in a theorem prover.
+Its two central algorithms are exact, and the proof gives exact counts and rigorous bounds as by-products.
+The certified statements show that the usual design criteria are weaker than they appear.
+A unique MFE does not guarantee a probability above one half.
+A high probability at equilibrium does not prevent a trap during synthesis.
+A design with a probability above 95\,\% can fail for parameter errors of 0.08\kcal{}.
+On the other side there are hard limits for every word: the gap of a target with a stacked outermost pair is at most 4.10\kcal{}, its radius of robustness is at most 1.36\kcal{}, and the probability decays exponentially in the number of pairs.
+Designs that pass all three tests exist for common motifs, and their certificates can be checked again by anyone with the Lean toolchain.
+Two questions stay open: whether designability in this model is NP-hard, and how far the constant 4{,}800{,}000 can be lowered.
+
+\section*{Data and code availability}
+
+The folder \code{turner-designability} of \url{https://github.com/sparklesviii23/bio-works} contains the manuscript source, the Lean projects, the generators of the certificates, the C++ programs, the parameter file of ViennaRNA with its checksum, and all logs.
+The commands \code{bash formal/verify\_all.sh} and \code{bash verified-folding/formal/verify\_all.sh} replay all proofs; \code{sh tools/reproduce\_full.sh} and \code{sh tools/reproduce\_kinetics.sh} regenerate the data and certificates.
+Code and data are released under the MIT License, the manuscript and its figures under CC~BY~4.0.
+The file \code{rna\_turner2004.par} is part of the ViennaRNA Package~\cite{lorenz2011} and keeps its own license.
+
+\section*{Acknowledgements}
+
+This work depends on the parameter measurements of the Turner laboratory and the Nearest Neighbor Database, on the ViennaRNA Package and its test suite, and on the Lean and Mathlib communities.
+
+{\small\setlength{\bibsep}{3pt plus 1pt}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+}
+
+\clearpage
+\appendix
+\section{Selected statements in Lean}\label{app:statements}
+
+The following statements are copied from the sources, without proofs.
+\code{P T w} is $\Pr(T\mid w)$, \code{rna!} and \code{ss!} read a word and a dot-bracket string, and \code{boltz e} is $e^{-e/RT}$.
+
+\paragraph{Verified folding} (\code{verified-folding/formal/Tier1}).
+\begin{Verbatim}
+theorem zuker_mfe_exact (w : List Base) :
+    IsLeast \{e | ∃ S, Compat w S ∧ energy w S = e\} (zukerMFE w)
+theorem zukerFold_steps (w : List Base) :
+    (zukerFoldB w.length w).steps ≤ 1130 * (w.length + 1) ^ 3
+theorem mccaskill_Z_exact (w : List Base) :
+    mccaskillZ w = ∑ S ∈ (full w).ensemble w.length, Real.exp (-(energy w S : ℝ) / RT)
+theorem turner_in_NP (t : List Char) :
+    (TurnerYes t ↔ ∃ w : List Base, w.length = t.length ∧ (verifyT w t).val = true) ∧
+    ∀ w : List Base, w.length = t.length → (verifyT w t).steps ≤ 600 * (t.length + 1) ^ 3
+theorem universal_exp (w : List Base) \{T : SS\} (hT : Compat w T) :
+    P T w ≤ Real.exp (-(T.pairs : ℝ) / 4800000)
+\end{Verbatim}
+
+\paragraph{Ceilings and the outvoted optimum} (\code{formal/FullTurner}).
+\begin{Verbatim}
+theorem gap_le_stacked (A B x : SS) \{g : Int\}
+    (h : UniqueMFE w (A.append ((stem 2 x).append B)) g) : g ≤ 410
+theorem crowd43_separation :
+    (UniqueMFE crowd43_word junction43 250 ∧ P junction43 crowd43_word < 1 / 2) ∧
+    (UniqueMFE junction43_word junction43 380 ∧ 99 / 100 ≤ P junction43 junction43_word)
+\end{Verbatim}
+
+\paragraph{Transcription and parameter errors} (\code{formal/FullTurner}).
+\begin{Verbatim}
+theorem nucleation_lag \{w : List Base\} \{T : SS\} (hT : Compat w T) (hne : T ≠ dots T.size) :
+    ∃ k, k ≤ w.length ∧ prefixP T w k < 1 / 20
+theorem forced_trap : Designable forced14 ∧ ∀ w g, UniqueMFE w forced14 g →
+    nativeP forced14 w 12 ≤ 43 / 100 ∧ 57 / 100 ≤ trapP forced14 w 12
+theorem radius_le_stacked \{w : List Base\} (P Q x : SS) \{δ g : Int\} (h0 : 0 ≤ δ)
+    (h : RobustUnique δ w.length (full w) (P.append ((stem 2 x).append Q)) g) : δ ≤ 136
+theorem hp_radius (hp3 : 3 ≤ p) (h0 : 0 ≤ δ) :
+    (∀ θ ∈ TurnerBall δ, ∃ g, PerturbedMFE θ (hpWord p) (hp p) g) ↔ δ ≤ 73
+\end{Verbatim}
+
+\paragraph{Definitions} (\code{formal/FullTurner}).
+\begin{Verbatim}
+def TurnerBall (δ : Int) : Set ParamVector := \{θ | ∀ c, |θ c - Turner2004 c| ≤ δ\}
+structure PrefixSafe (w : List Base) (T : SS) (pfull ppref : ℝ) : Prop where
+  full_length : pfull ≤ P T w
+  prefixes : ∀ k, k ≤ w.length → ppref ≤ nativeP T w k
+\end{Verbatim}
+
+\end{document}

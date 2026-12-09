@@ -1,0 +1,33 @@
+\begin{tikzpicture}
+\begin{axis}[paperaxis,name=A,width=7.9cm,height=5.8cm,xmin=0,xmax=10,ymin=0,ymax=1.2,ymajorgrids,
+  xlabel={energy above the target (kcal/mol)},ylabel={weight of all rivals / weight of target},
+  title={\textbf{(a)} Cumulative weight of the rivals},xtick={0,2,4,6,8,10},ytick={0,0.25,0.5,0.75,1}]
+\draw[cSub,dashed,line width=0.5pt] (axis cs:0,1)--(axis cs:10,1);
+\node[font=\scriptsize,text=cSub,anchor=south west] at (axis cs:0.05,1.005) {above this line: $P<1/2$};
+\addplot[cOrange,line width=1.1pt] table[x=x,y=y] {figures/dos_crowded.dat};
+\addplot[cBlue,line width=1.1pt] table[x=x,y=y] {figures/dos_repaired.dat};
+\node[font=\scriptsize,text=cInk,anchor=west,align=left] at (axis cs:4.1,0.62) {outvoted word\\gap 2.50, $P=0.480$};
+\draw[cOrange,line width=0.5pt] (axis cs:4.05,0.66)--(axis cs:3.2,0.72);
+\node[font=\scriptsize,text=cInk,anchor=south west,align=left] at (axis cs:4.1,0.03) {repaired word\\gap 3.80, $P=0.991$};
+\end{axis}
+\begin{axis}[paperaxis,at={($(A.south east)+(1.75cm,0)$)},anchor=south west,width=7.3cm,height=5.8cm,xmin=0,xmax=4.5,ymin=0.3,ymax=1.02,ymajorgrids,
+  xlabel={gap to the second-best structure (kcal/mol)},ylabel={probability $P(T\mid w)$},
+  title={\textbf{(b)} The gap does not order the probabilities},xtick={0,1,2,3,4},ytick={0.3,0.4,0.5,0.6,0.7,0.8,0.9,1},
+  legend style={font=\scriptsize,draw=none,fill=white,fill opacity=0.9,text opacity=1,at={(0.5,-0.3)},anchor=north,inner sep=1pt,row sep=-1pt},
+  legend cell align=left]
+\draw[cSub,dashed,line width=0.5pt] (axis cs:0,0.5)--(axis cs:4.5,0.5);
+\draw[cSub,line width=0.5pt] (axis cs:4.1,0.3)--(axis cs:4.1,1.0);
+\node[font=\scriptsize,text=cSub,rotate=90,anchor=north] at (axis cs:4.12,0.75) {ceiling 4.10};
+\addplot[only marks,mark=*,mark size=1.7pt,cBlue,fill opacity=0.75,draw opacity=1] coordinates {(3.8,0.9961)(3.8,0.9970)(3.8,0.9969)(3.8,0.9969)(3.8,0.9953)(3.8,0.9974)(3.8,0.9908)(2.3,0.9761)(4.1,0.9942)(2.4,0.9522)(2.3,0.9742)(2.3,0.9672)(2.3,0.9716)(2.3,0.9418)(3.8,0.9969)(3.8,0.9949)(3.5,0.9919)(3.7,0.9943)(3.4,0.9854)(2.0,0.9533)(2.4,0.9541)(3.5,0.9903)};
+\addlegendentry{designs of \cref{sec:designs,sec:kinetics,sec:robust}}
+\addplot[only marks,mark=square*,mark size=2pt,cOrange] coordinates {(2.5,0.4801)(1.4,0.4774)(3.1,0.4769)};
+\addlegendentry{outvoted optima (\LeanTag{} $P<1/2$)}
+\addplot[only marks,mark=triangle*,mark size=2.2pt,cAqua] coordinates {(1.0,0.6104)(0.2,0.5459)(2.1,0.9073)(0.8,0.7567)(0.6,0.6984)(1.2,0.8401)(1.7,0.9087)(2.0,0.9365)(1.2,0.8448)};
+\addlegendentry{other unique optima}
+\node[font=\scriptsize,text=cInk,anchor=north,align=center] at (axis cs:1.4,0.462) {hairpin\\18};
+\node[font=\scriptsize,text=cInk,anchor=north,align=center] at (axis cs:2.5,0.462) {junction\\43};
+\node[font=\scriptsize,text=cInk,anchor=north,align=center] at (axis cs:3.25,0.462) {open\\chain 27};
+\node[font=\scriptsize,text=cInk,anchor=west] at (axis cs:1.08,0.612) {five hairpins, 55};
+\node[font=\scriptsize,text=cInk,anchor=west] at (axis cs:0.28,0.556) {$\mathtt{G}^4\mathtt{AAAC}^4$};
+\end{axis}
+\end{tikzpicture}

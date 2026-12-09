@@ -1,0 +1,19 @@
+name = "turner_designability"
+version = "0.2.0"
+keywords = ["RNA", "inverse folding", "nearest-neighbor model", "partition function", "formal verification"]
+defaultTargets = ["Turner", "FullTurner"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.34.0-rc1"
+
+[[lean_lib]]
+name = "Turner"
+globs = ["Turner.+"]
+
+[[lean_lib]]
+name = "FullTurner"
+globs = ["FullTurner.+"]
+# Lean stops with an error instead of exhausting the memory of the machine (limit in MB).
+moreLeanArgs = ["-M", "10000"]
