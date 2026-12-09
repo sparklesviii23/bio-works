@@ -1,0 +1,273 @@
+== engine against ViennaRNA
+mismatches: 0
+mismatches: 0
+== fast folders against the reference engine and against enumeration
+2136 words, 0 mismatches; n=300: fast fold 9.03 ms, fast pf 4.60 ms, reference fold 37.1 ms
+cold partition function: 20 words down to -595.2 kcal/mol, 0 mismatches; without shift 20 overflow
+3000 random motifs (2571 with at least two structures), 0 mismatches
+== energy-shifted partition function against ViennaRNA on long words
+27 words of 316 to 400 nt, MFE down to -237.4 kcal/mol: 0 mismatches; largest difference of the ensemble energy 1.4e-03 kcal/mol, with a hairpin loop of more than 30 sites (1 words) 6.9e-03
+== triage of the sample solutions (2.8.0 library)
+engine/RNAfold mismatches: 0
+V1 unique MFE by some sample: 71  only tie: [16, 29, 30, 31, 63, 68, 69, 72, 74, 82]  neither: [50, 52, 57, 60, 61, 67, 78, 80, 81, 86, 87, 88, 90, 91, 92, 96, 97, 99, 100]
+V2 unique MFE by some sample: 86  only tie: [16, 27, 31, 50, 63, 64, 68, 72, 78, 82, 87, 90, 99]  neither: [100]
+== designs, 2.8.0 library
+   3 UNIQUE MFE CONFIRMED
+   4 UNIQUE MFE CONFIRMED
+   3 UNIQUE MFE CONFIRMED
+   2 UNIQUE MFE CONFIRMED
+   1 UNIQUE MFE CONFIRMED
+== designs and sampled tree leaves, standalone RNAfold and RNAsubopt 2.6.4, eterna-validator
+stock: RNAfold 2.6.4, RNAsubopt 2.6.4  (third_party/vienna-2.6.4/bin)
+MAXLOOP 400: RNAfold 2.6.4, RNAsubopt 2.6.4  (third_party/vienna-2.6.4-maxloop400/bin)
+68 design 1            n=282 unique MFE  -153.60 next  -153.40 gap 0.20 optima   1 RNAfold prints target: True  within 1.0:       46 G_ens  -158.23 P(MFE) 0.00055 P(target) 0.000546 NED 0.1784 | no cap: unique gap 0.20 | as expected
+68 design 2            n=282 unique MFE  -152.40 next  -152.20 gap 0.20 optima   1 RNAfold prints target: True  within 1.0:       45 G_ens  -156.73 P(MFE) 0.000892 P(target) 0.000889 NED 0.1304 | no cap: unique gap 0.20 | as expected
+68 design 3            n=282 unique MFE  -132.20 next  -132.00 gap 0.20 optima   1 RNAfold prints target: True  within 1.0:       44 G_ens  -136.43 P(MFE) 0.00105 P(target) 0.00105 NED 0.1262 | no cap: unique gap 0.20 | as expected
+68 dataset sample V1   n=282 tie    MFE  -158.70 next  -158.50 gap 0.00 optima  12 RNAfold prints target: True  within 1.0:      314 G_ens  -163.72 P(MFE) 0.000292 P(target) 0.00029 NED 0.1672 | no cap: tie gap 0.00 | as expected
+68 dataset sample V2   n=282 tie    MFE  -159.20 next  -159.10 gap 0.00 optima  16 RNAfold prints target: True  within 1.0:      700 G_ens  -164.43 P(MFE) 0.000206 P(target) 0.000206 NED 0.1258 | no cap: tie gap 0.00 | as expected
+100-V2 design 1        n=381 unique MFE   -15.00 next   -14.90 gap 0.10 optima   1 RNAfold prints target: True  within 1.0:      109 G_ens   -22.51 P(MFE) 5.13e-06 P(target) 5.11e-06 NED 0.1703 | no cap: unique gap 0.10 | as expected
+100-V2 design 2        n=381 unique MFE   -16.00 next   -15.90 gap 0.10 optima   1 RNAfold prints target: True  within 1.0:      150 G_ens   -22.90 P(MFE) 1.37e-05 P(target) 1.37e-05 NED 0.1603 | no cap: no | as expected
+90-V2 design 1         n=400 unique MFE  -142.00 next  -141.90 gap 0.10 optima   1 RNAfold prints target: True  within 1.0:     7929 G_ens  -153.42 P(MFE) 9e-09 P(target) 8.97e-09 NED 0.1594 | no cap: unique gap 0.10 | as expected
+90-V2 design 2         n=400 unique MFE  -158.00 next  -157.90 gap 0.10 optima   1 RNAfold prints target: True  within 1.0:     6546 G_ens  -168.50 P(MFE) 4.01e-08 P(target) 3.99e-08 NED 0.1493 | no cap: unique gap 0.10 | as expected
+90-V2 design 3         n=400 unique MFE  -147.90 next  -147.80 gap 0.10 optima   1 RNAfold prints target: True  within 1.0:     5323 G_ens  -158.39 P(MFE) 4.07e-08 P(target) 4.06e-08 NED 0.1696 | no cap: unique gap 0.10 | as expected
+90-V2 design 4         n=400 unique MFE  -145.90 next  -145.80 gap 0.10 optima   1 RNAfold prints target: True  within 1.0:    18761 G_ens  -157.68 P(MFE) 4.98e-09 P(target) 5e-09 NED 0.2751 | no cap: unique gap 0.10 | as expected
+90-V2 dataset sample   n=400 tie    MFE  -169.00 next  -168.90 gap 0.00 optima 256 RNAfold prints target: True  within 1.0:   189776 G_ens  -181.06 P(MFE) 3.15e-09 P(target) 3.18e-09 NED 0.1600 | no cap: tie gap 0.00 | as expected
+99-V2 design 1         n=370 unique MFE  -120.10 next  -120.00 gap 0.10 optima   1 RNAfold prints target: True  within 1.0:     1195 G_ens  -131.16 P(MFE) 1.6e-08 P(target) 1.61e-08 NED 0.3217 | no cap: unique gap 0.10 | as expected
+99-V2 design 2         n=370 unique MFE  -114.30 next  -114.20 gap 0.10 optima   1 RNAfold prints target: True  within 1.0:      670 G_ens  -125.61 P(MFE) 1.07e-08 P(target) 1.07e-08 NED 0.4134 | no cap: unique gap 0.10 | as expected
+99-V2 design 3         n=370 unique MFE  -113.90 next  -113.80 gap 0.10 optima   1 RNAfold prints target: True  within 1.0:     1765 G_ens  -125.69 P(MFE) 4.89e-09 P(target) 4.92e-09 NED 0.4173 | no cap: unique gap 0.10 | as expected
+99-V2 dataset sample   n=370 tie    MFE  -115.70 next  -115.50 gap 0.00 optima   2 RNAfold prints target: True  within 1.0:      606 G_ens  -126.34 P(MFE) 3.2e-08 P(target) 3.18e-08 NED 0.2749 | no cap: tie gap 0.00 | as expected
+100-V1 tied word       n=382 tie    MFE   -11.50 next   -11.40 gap 0.00 optima   2 RNAfold prints target: False within 1.0:     1580 G_ens   -22.59 P(MFE) 1.52e-08 P(target) 1.53e-08 NED 0.2170 | no cap: no | as expected
+97-V2 dataset sample   n=400 unique MFE  -152.10 next  -151.60 gap 0.50 optima   1 RNAfold prints target: True  within 1.0:        6 G_ens  -154.73 P(MFE) 0.0141 P(target) 0.014 NED 0.0565 | no cap: unique gap 0.50 | as expected
+91-V2 dataset sample   n=398 unique MFE  -109.40 next  -109.30 gap 0.10 optima   1 RNAfold prints target: True  within 1.0:       42 G_ens  -113.01 P(MFE) 0.00284 P(target) 0.00286 NED 0.0597 | no cap: unique gap 0.10 | as expected
+refutation tree of 97-V1: 6 leaves sampled; E(rival) <= E(target) and MFE <= E(rival) by RNAeval/RNAfold in 6; smallest E(target) - E(rival): 1.80 kcal/mol
+refutation tree of 100-V1: 20 leaves sampled; E(rival) <= E(target) and MFE <= E(rival) by RNAeval/RNAfold in 20; smallest E(target) - E(rival): 0.04 kcal/mol
+ALL AS EXPECTED
+== eterna-validator (commit e8bf143c54b6)
+check_design.py --target-only
+17/18 designs pass; 5/6 puzzles solved
+   68V1 design PASS 
+   68V1 design PASS 
+   68V1 design PASS 
+   68V1 dataset sample V1 PASS 
+   68V1 dataset sample V2 PASS 
+   90V2 design PASS 
+   90V2 design PASS 
+   90V2 design PASS 
+   90V2 design PASS 
+   90V2 dataset sample PASS 
+   99V2 design PASS 
+   99V2 design PASS 
+   99V2 design PASS 
+   99V2 dataset sample PASS 
+   100V2 design PASS 
+   100V2 design PASS 
+   97V2 dataset sample PASS 
+   100V1 tied word FAIL SHAPE: MFE != target
+check_design.py --target-only --unique-mfe
+13/18 designs pass; 5/6 puzzles solved
+   68V1 design PASS 
+   68V1 design PASS 
+   68V1 design PASS 
+   68V1 dataset sample V1 FAIL UNIQUE_MFE: 12 structures tie at the MFE
+   68V1 dataset sample V2 FAIL UNIQUE_MFE: 16 structures tie at the MFE
+   90V2 design PASS 
+   90V2 design PASS 
+   90V2 design PASS 
+   90V2 design PASS 
+   90V2 dataset sample FAIL UNIQUE_MFE: 256 structures tie at the MFE
+   99V2 design PASS 
+   99V2 design PASS 
+   99V2 design PASS 
+   99V2 dataset sample FAIL UNIQUE_MFE: 2 structures tie at the MFE
+   100V2 design PASS 
+   100V2 design PASS 
+   97V2 dataset sample PASS 
+   100V1 tied word FAIL SHAPE: MFE != target
+== classification of all 200 targets, RNAfold and RNAsubopt 2.6.4
+V1 {'designable': 80, 'impossible': 20} | impossible: [50, 52, 57, 60, 61, 67, 72, 78, 80, 81, 86, 87, 88, 90, 91, 92, 96, 97, 99, 100] | open: [] | sources: {'dataset': 75, 'our': 5, 'impossible': 20}
+V2 {'designable': 98, 'impossible': 2} | impossible: [72, 87] | open: [] | sources: {'dataset': 88, 'our': 10, 'impossible': 2}
+designs exported: 80 for V1, 98 for V2; counts and ablation table written
+== earlier public words for the targets that have no sample with a unique MFE
+#16-V1: 31 earlier words, target optimal for 14, unique for 12  (results.tsv, desirna; results.tsv, eternabrain; results.tsv, learna; results.tsv, nemo; results.tsv, sentrna; sample, 2025-02)
+#31-V1: 31 earlier words, target optimal for 30, unique for 20  (results.tsv, desirna; results.tsv, eternabrain; results.tsv, learna; results.tsv, nemo; results.tsv, sentrna; sample, 2025-02)
+#63-V1: 31 earlier words, target optimal for 21, unique for 19  (results.tsv, desirna; results.tsv, eternabrain; results.tsv, learna; results.tsv, nemo; results.tsv, sentrna; sample, 2025-02)
+#68-V1: 26 earlier words, target optimal for 2, unique for 0
+#82-V1: 34 earlier words, target optimal for 11, unique for 8  (results.tsv, desirna; results.tsv, learna; results.tsv, nemo; results.tsv, sentrna; sample, 2025-02)
+#16-V2: 31 earlier words, target optimal for 14, unique for 12  (results.tsv, desirna; results.tsv, eternabrain; results.tsv, learna; results.tsv, nemo; results.tsv, sentrna; sample, 2025-02)
+#31-V2: 31 earlier words, target optimal for 30, unique for 20  (results.tsv, desirna; results.tsv, eternabrain; results.tsv, learna; results.tsv, nemo; results.tsv, sentrna; sample, 2025-02)
+#50-V2: 29 earlier words, target optimal for 4, unique for 3  (results.tsv, desirna; results.tsv, sentrna; sample, 2025-02)
+#63-V2: 31 earlier words, target optimal for 21, unique for 19  (results.tsv, desirna; results.tsv, eternabrain; results.tsv, learna; results.tsv, nemo; results.tsv, sentrna; sample, 2025-02)
+#68-V2: 26 earlier words, target optimal for 2, unique for 0
+#72-V2: 29 earlier words, target optimal for 7, unique for 0
+#78-V2: 28 earlier words, target optimal for 3, unique for 2  (results.tsv, desirna; sample, 2025-02)
+#82-V2: 34 earlier words, target optimal for 11, unique for 8  (results.tsv, desirna; results.tsv, learna; results.tsv, nemo; results.tsv, sentrna; sample, 2025-02)
+#87-V2: 29 earlier words, target optimal for 2, unique for 0
+#90-V2: 27 earlier words, target optimal for 2, unique for 0
+#99-V2: 26 earlier words, target optimal for 1, unique for 0
+#100-V2: 22 earlier words, target optimal for 0, unique for 0
+no earlier word with a unique MFE: #68-V1, #68-V2, #72-V2, #87-V2, #90-V2, #99-V2, #100-V2
+== certificates of Eterna100
+V1
+certificates: 29 checked, 29 valid, 17 of them strict (never an MFE structure, not even tied)
+refuted targets: 20 checked, 20 valid; 112 energy differences of full-length structures equal the local terms
+negative controls: 500 of 500 forged certificates for designable motifs rejected ({'leaf not closed': 500}); 9 of 9 truncated certificates rejected
+ALL VALID
+V2
+certificates: 1 checked, 1 valid, 0 of them strict (never an MFE structure, not even tied)
+refuted targets: 1 checked, 1 valid; 3 energy differences of full-length structures equal the local terms
+negative controls: 500 of 500 forged certificates for designable motifs rejected ({'leaf not closed': 500}); 0 of 0 truncated certificates rejected
+ALL VALID
+87 V2
+certificates: 1 checked, 1 valid, 0 of them strict (never an MFE structure, not even tied)
+refuted targets: 1 checked, 1 valid; 16 energy differences of full-length structures equal the local terms
+negative controls: 110 of 110 forged certificates for designable motifs rejected ({'leaf not closed': 93, 'interior loop above 30': 17}); 1 of 1 truncated certificates rejected
+ALL VALID
+words of the motif checked: 5308416 (certificate says 5308416); largest value of min E(rival)-E(target): -240 dcal/mol; locality failures in 3000 random fillings: 0
+VERIFIED
+words of the motif checked: 884736 (certificate says 884736); largest value of min E(rival)-E(target): -80 dcal/mol; locality failures in 3000 random fillings: 0
+VERIFIED
+../data/p78_V1.ss: ViennaRNA 2.8.0; length 284; motif R(..([][]..)..) at sites 0..283
+tree nodes 1, leaves 1, rivals 1; largest exact value of E(rival) - E(target) over all leaves and words: -240 dcal/mol
+term sums equal to ViennaRNA's full-length differences: 4000 of 4000
+VERIFIED: some rival is strictly better for every word (target is never an MFE structure)
+../data/p91_V1.ss: ViennaRNA 2.8.0; length 392; motif ((....)[]..) at sites 293..334
+tree nodes 7, leaves 6, rivals 1; largest exact value of E(rival) - E(target) over all leaves and words: -40 dcal/mol
+term sums equal to ViennaRNA's full-length differences: 4000 of 4000
+VERIFIED: some rival is strictly better for every word (target is never an MFE structure)
+../data/p97_V1.ss: ViennaRNA 2.8.0; length 400; motif R..(.((..[][][].[]...))..)...[] at sites 0..399
+tree nodes 7, leaves 6, rivals 2; largest exact value of E(rival) - E(target) over all leaves and words: -30 dcal/mol
+term sums equal to ViennaRNA's full-length differences: 8000 of 8000
+VERIFIED: some rival is strictly better for every word (target is never an MFE structure)
+../data/p100_V1.ss: ViennaRNA 2.8.0; length 382; motif (.[].[].[].[].[].((.......((............((...............)).)).......)).) at sites 16..365
+tree nodes 381, leaves 298, rivals 38; largest exact value of E(rival) - E(target) over all leaves and words: 0 dcal/mol
+term sums equal to ViennaRNA's full-length differences: 26090 of 26090
+VERIFIED: target is never the unique MFE structure
+../data/p87_V2.ss: ViennaRNA 2.8.0; length 100; motif (....((..(...................)..(((...[]...[]........))).......))) at sites 11..88
+tree nodes 413, leaves 321, rivals 29; largest exact value of E(rival) - E(target) over all leaves and words: 0 dcal/mol
+term sums equal to ViennaRNA's full-length differences: 25669 of 25669
+VERIFIED: target is never the unique MFE structure
+../data/nat_tRNA.ss: ViennaRNA 2.8.0; length 67; motif R(.((.............[]........(...........).....)).)... at sites 0..66
+tree nodes 1, leaves 1, rivals 1; largest exact value of E(rival) - E(target) over all leaves and words: -20 dcal/mol
+term sums equal to ViennaRNA's full-length differences: 4000 of 4000
+VERIFIED: some rival is strictly better for every word (target is never an MFE structure)
+../data/nat_5S.ss: ViennaRNA 2.8.0; length 116; motif (.....(.[]..).((.[].).)...) at sites 7..107
+tree nodes 103, leaves 80, rivals 12; largest exact value of E(rival) - E(target) over all leaves and words: 0 dcal/mol
+term sums equal to ViennaRNA's full-length differences: 25331 of 25331
+VERIFIED: target is never the unique MFE structure
+../data/nat_SRP.ss: ViennaRNA 2.8.0; length 234; motif R.......[].............................((..((.[]...)))) at sites 0..233
+tree nodes 49, leaves 40, rivals 5; largest exact value of E(rival) - E(target) over all leaves and words: 0 dcal/mol
+term sums equal to ViennaRNA's full-length differences: 13456 of 13456
+VERIFIED: target is never the unique MFE structure
+== certificates of ArchiveII
+total {'seqs': 3857, 'uniq': 3342, 'pk': 1036, 'st': 2391, 'ok': 2183, 'short_hairpin': 135, 'open': 2, 'big_loop': 71}
+tRNA: certificates: 2 checked, 2 valid, 2 of them strict (never an MFE structure, not even tied) refuted targets: 2 checked, 2 valid; 6 energy differences of full-length structures equal the local terms negative controls: 500 of 500 forged certificates for designable motifs rejected ({'leaf not closed': 499, 'interior loop above 30': 1}); 0 of 0 truncated certificates rejected ALL VALID 
+5s: certificates: 19 checked, 19 valid, 16 of them strict (never an MFE structure, not even tied) refuted targets: 25 checked, 25 valid; 92 energy differences of full-length structures equal the local terms negative controls: 500 of 500 forged certificates for designable motifs rejected ({'leaf not closed': 460, 'interior loop above 30': 40}); 7 of 7 truncated certificates rejected ALL VALID 
+srp: certificates: 125 checked, 125 valid, 113 of them strict (never an MFE structure, not even tied) refuted targets: 262 checked, 262 valid; 817 energy differences of full-length structures equal the local terms negative controls: 500 of 500 forged certificates for designable motifs rejected ({'leaf not closed': 499, 'interior loop above 30': 1}); 28 of 28 truncated certificates rejected ALL VALID 
+RNaseP: certificates: 64 checked, 64 valid, 60 of them strict (never an MFE structure, not even tied) refuted targets: 105 checked, 105 valid; 327 energy differences of full-length structures equal the local terms negative controls: 500 of 500 forged certificates for designable motifs rejected ({'leaf not closed': 492, 'interior loop above 30': 8}); 5 of 5 truncated certificates rejected ALL VALID 
+tmRNA: certificates: 35 checked, 35 valid, 28 of them strict (never an MFE structure, not even tied) refuted targets: 49 checked, 49 valid; 187 energy differences of full-length structures equal the local terms negative controls: 500 of 500 forged certificates for designable motifs rejected ({'leaf not closed': 500}); 19 of 19 truncated certificates rejected ALL VALID 
+grp1: certificates: 46 checked, 46 valid, 27 of them strict (never an MFE structure, not even tied) refuted targets: 43 checked, 43 valid; 129 energy differences of full-length structures equal the local terms negative controls: 500 of 500 forged certificates for designable motifs rejected ({'leaf not closed': 498, 'interior loop above 30': 2}); 0 of 0 truncated certificates rejected ALL VALID 
+grp2: certificates: 0 checked, 0 valid, 0 of them strict (never an MFE structure, not even tied) refuted targets: 0 checked, 0 valid; 0 energy differences of full-length structures equal the local terms negative controls: 500 of 500 forged certificates for designable motifs rejected ({'leaf not closed': 494, 'interior loop above 30': 6}); 0 of 0 truncated certificates rejected ALL VALID 
+telomerase: certificates: 1 checked, 1 valid, 0 of them strict (never an MFE structure, not even tied) refuted targets: 1 checked, 1 valid; 3 energy differences of full-length structures equal the local terms negative controls: 429 of 429 forged certificates for designable motifs rejected ({'leaf not closed': 425, 'interior loop above 30': 4}); 1 of 1 truncated certificates rejected ALL VALID 
+16s: certificates: 27 checked, 27 valid, 27 of them strict (never an MFE structure, not even tied) refuted targets: 19 checked, 19 valid; 57 energy differences of full-length structures equal the local terms negative controls: 500 of 500 forged certificates for designable motifs rejected ({'leaf not closed': 500}); 8 of 8 truncated certificates rejected ALL VALID 
+23s: certificates: 13 checked, 13 valid, 12 of them strict (never an MFE structure, not even tied) refuted targets: 1 checked, 1 valid; 3 energy differences of full-length structures equal the local terms negative controls: 500 of 500 forged certificates for designable motifs rejected ({'leaf not closed': 497, 'interior loop above 30': 3}); 2 of 2 truncated certificates rejected ALL VALID 
+| total | 2391 | 208 | 2183 | 494 | 13 | 0 | **507** | 332 (317) | 1 / 731 | 1 / 12 | 115 / 924 | yes | 507 |
+== comparison with FastMotif (Table 3 and public motif libraries)
+public motif library: 2158 motifs up to rotation, loops 2: 1446, 3: 711, 5: 1
+minimal motifs refuted here: 317 up to rotation; in the library: 262; by loops (not in the library, in the library): 2: (40, 179), 3: (4, 83), 4: (8, 0), 5: (3, 0)
+motifs of stage 2 (4 or 5 loops): 11, of these in the library: 0
+structures: published 507; refuted here 507; with a library motif 379: 339 also refuted here, 37 outside the model, 3 inside the model and not refuted here
+   tmRNA178: library motif with 2 loops and 203 sites; here not tested (more than 150 sites)
+   tmRNA292: library motif with 2 loops and 33 sites; here undecided at the time limit
+   grp185: library motif with 3 loops and 162 sites; here not tested (more than 150 sites)
+input file of the FastMotif authors for Eterna100: 21 structures, of these V1 structures: 21; puzzles 50, 52, 57, 60, 61, 67, 68, 72, 78, 80, 81, 86, 87, 88, 90, 91, 92, 96, 97, 99, 100
+== negative controls: wrong trees must be rejected
+rejected
+rejected
+rejected
+rejected
+== Lean
+== 2026-12-08 22:14  toolchain: leanprover/lean4:v4.34.0-rc1; Lean (version 4.34.0-rc1, arm64-apple-darwin24.6.0, commit 3447a668783dbce1a8fdb97101dd067687b2b418, Release)
+== 1. lake clean; build: 17 modules, one at a time, LEAN_NUM_THREADS=1
+   built Turner.Energy (1.8 s, peak 0.47 GB)
+   built Turner.ZukerSound (1.1 s, peak 0.52 GB)
+   built Turner.Refute (0.7 s, peak 0.49 GB)
+   built FullTurner.Params (0.3 s, peak 0.44 GB)
+   built FullTurner.Model (0.3 s, peak 0.45 GB)
+   built FullTurner.ZukerSound (0.9 s, peak 0.52 GB)
+   built FullTurner.Refute (32.6 s, peak 0.51 GB)
+   built Motif.Decomposition (1.3 s, peak 0.59 GB)
+   built Motif.MotifSoundness (0.7 s, peak 0.51 GB)
+   built Motif.P78V1 (15.2 s, peak 3.57 GB)
+   built Motif.P91V1 (11.8 s, peak 1.13 GB)
+   built Motif.P97V1 (4.6 s, peak 1.44 GB)
+   built Motif.P100V1 (373.6 s, peak 3.94 GB)
+   built Motif.P87V2 (21.1 s, peak 1.67 GB)
+   built Motif.NatTRNA (1.2 s, peak 0.70 GB)
+   built Motif.Nat5S (5.9 s, peak 1.81 GB)
+   built Motif.NatSRP (85.8 s, peak 6.92 GB)
+Build completed successfully (21 jobs).
+== 2. leanchecker, one module at a time
+   replayed Turner.Energy (0.7 s, peak 0.37 GB)
+   replayed Turner.ZukerSound (0.9 s, peak 0.38 GB)
+   replayed Turner.Refute (0.5 s, peak 0.37 GB)
+   replayed FullTurner.Params (0.4 s, peak 0.37 GB)
+   replayed FullTurner.Model (0.4 s, peak 0.37 GB)
+   replayed FullTurner.ZukerSound (0.8 s, peak 0.38 GB)
+   replayed FullTurner.Refute (32.8 s, peak 0.41 GB)
+   replayed Motif.Decomposition (1.0 s, peak 0.40 GB)
+   replayed Motif.MotifSoundness (0.6 s, peak 0.39 GB)
+   replayed Motif.P78V1 (14.5 s, peak 3.55 GB)
+   replayed Motif.P91V1 (11.8 s, peak 1.09 GB)
+   replayed Motif.P97V1 (4.6 s, peak 1.37 GB)
+   replayed Motif.P100V1 (367.3 s, peak 3.87 GB)
+   replayed Motif.P87V2 (21.9 s, peak 1.56 GB)
+   replayed Motif.NatTRNA (1.3 s, peak 0.64 GB)
+   replayed Motif.Nat5S (5.9 s, peak 1.75 GB)
+   replayed Motif.NatSRP (96.0 s, peak 6.79 GB)
+== 3. axiom audit
+   place_energy: ['Classical.choice', 'Quot.sound', 'propext']
+   exists_rival: ['Classical.choice', 'Quot.sound', 'propext']
+   never_mfe: ['Classical.choice', 'Quot.sound', 'propext']
+   never_unique: ['Classical.choice', 'Quot.sound', 'propext']
+   P78V1.motif_never_mfe: ['Classical.choice', 'Quot.sound', 'propext']
+   P78V1.target_never_mfe: ['Classical.choice', 'Quot.sound', 'propext']
+   P91V1.motif_never_mfe: ['Classical.choice', 'Quot.sound', 'propext']
+   P91V1.target_never_mfe: ['Classical.choice', 'Quot.sound', 'propext']
+   P97V1.motif_never_mfe: ['Classical.choice', 'Quot.sound', 'propext']
+   P97V1.target_never_mfe: ['Classical.choice', 'Quot.sound', 'propext']
+   P100V1.motif_never_unique: ['Classical.choice', 'Quot.sound', 'propext']
+   P100V1.target_never_unique: ['Classical.choice', 'Quot.sound', 'propext']
+   P78V1.target_undesignable: ['Classical.choice', 'Quot.sound', 'propext']
+   P91V1.target_undesignable: ['Classical.choice', 'Quot.sound', 'propext']
+   P97V1.target_undesignable: ['Classical.choice', 'Quot.sound', 'propext']
+   P100V1.target_undesignable: ['Classical.choice', 'Quot.sound', 'propext']
+   P87V2.motif_never_unique: ['Classical.choice', 'Quot.sound', 'propext']
+   P87V2.target_never_unique: ['Classical.choice', 'Quot.sound', 'propext']
+   P87V2.target_undesignable: ['Classical.choice', 'Quot.sound', 'propext']
+   NatTRNA.motif_never_mfe: ['Classical.choice', 'Quot.sound', 'propext']
+   NatTRNA.target_never_mfe: ['Classical.choice', 'Quot.sound', 'propext']
+   Nat5S.motif_never_unique: ['Classical.choice', 'Quot.sound', 'propext']
+   Nat5S.target_never_unique: ['Classical.choice', 'Quot.sound', 'propext']
+   NatSRP.motif_never_unique: ['Classical.choice', 'Quot.sound', 'propext']
+   NatSRP.target_never_unique: ['Classical.choice', 'Quot.sound', 'propext']
+   25 theorems, only propext, Classical.choice, Quot.sound
+== 4. source scan
+   none of sorry, admit, axiom, native_decide, unsafe, implemented_by, extern, bv_decide, ofReduceBool, opaque
+== 5. certificates from the saved trees
+   P78V1 leaves 1, rivals 1, records 1, letter combinations to evaluate 9727
+   P91V1 leaves 6, rivals 1, records 2, letter combinations to evaluate 5161
+   P97V1 leaves 6, rivals 2, records 2, letter combinations to evaluate 3121
+   P100V1 leaves 298, rivals 38, records 42, letter combinations to evaluate 38350
+   P87V2 leaves 321, rivals 29, records 38, letter combinations to evaluate 6557
+   NatTRNA leaves 1, rivals 1, records 1, letter combinations to evaluate 1021
+   Nat5S leaves 80, rivals 12, records 15, letter combinations to evaluate 3860
+   NatSRP leaves 40, rivals 5, records 8, letter combinations to evaluate 20777
+   8 Lean certificate files reproduced byte for byte
+   5 trees reproduced byte for byte by motif_refute
+   3 trees of natural RNAs equal the certificates of the ArchiveII benchmark
+== 6. energy model and parameters
+   10 files of the energy model equal their recorded checksums
+   full model: 12849 table entries, 22 special loops and all scalars agree with rna_turner2004.par; logarithm checked for l = 31..1000
+== all checks passed
+== replay finished
+exit 0

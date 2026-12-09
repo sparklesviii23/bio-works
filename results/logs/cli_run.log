@@ -1,0 +1,38 @@
+stock: RNAfold 2.6.4, RNAsubopt 2.6.4  (third_party/vienna-2.6.4/bin)
+MAXLOOP 400: RNAfold 2.6.4, RNAsubopt 2.6.4  (third_party/vienna-2.6.4-maxloop400/bin)
+68 design 1            n=282 unique MFE  -153.60 next  -153.40 gap 0.20 optima   1 RNAfold prints target: True  within 1.0:       46 G_ens  -158.23 P(MFE) 0.00055 P(target) 0.000546 NED 0.1784 | no cap: unique gap 0.20 | as expected
+68 design 2            n=282 unique MFE  -152.40 next  -152.20 gap 0.20 optima   1 RNAfold prints target: True  within 1.0:       45 G_ens  -156.73 P(MFE) 0.000892 P(target) 0.000889 NED 0.1304 | no cap: unique gap 0.20 | as expected
+68 design 3            n=282 unique MFE  -132.20 next  -132.00 gap 0.20 optima   1 RNAfold prints target: True  within 1.0:       44 G_ens  -136.43 P(MFE) 0.00105 P(target) 0.00105 NED 0.1262 | no cap: unique gap 0.20 | as expected
+68 dataset sample V1   n=282 tie    MFE  -158.70 next  -158.50 gap 0.00 optima  12 RNAfold prints target: True  within 1.0:      314 G_ens  -163.72 P(MFE) 0.000292 P(target) 0.00029 NED 0.1672 | no cap: tie gap 0.00 | as expected
+68 dataset sample V2   n=282 tie    MFE  -159.20 next  -159.10 gap 0.00 optima  16 RNAfold prints target: True  within 1.0:      700 G_ens  -164.43 P(MFE) 0.000206 P(target) 0.000206 NED 0.1258 | no cap: tie gap 0.00 | as expected
+100-V2 design 1        n=381 unique MFE   -15.00 next   -14.90 gap 0.10 optima   1 RNAfold prints target: True  within 1.0:      109 G_ens   -22.51 P(MFE) 5.13e-06 P(target) 5.11e-06 NED 0.1703 | no cap: unique gap 0.10 | as expected
+100-V2 design 2        n=381 unique MFE   -16.00 next   -15.90 gap 0.10 optima   1 RNAfold prints target: True  within 1.0:      150 G_ens   -22.90 P(MFE) 1.37e-05 P(target) 1.37e-05 NED 0.1603 | no cap: no | as expected
+100-V1 tied word       n=382 tie    MFE   -11.50 next   -11.40 gap 0.00 optima   2 RNAfold prints target: False within 1.0:     1580 G_ens   -22.59 P(MFE) 1.52e-08 P(target) 1.53e-08 NED 0.2170 | no cap: no | as expected
+97-V2 dataset sample   n=400 unique MFE  -152.10 next  -151.60 gap 0.50 optima   1 RNAfold prints target: True  within 1.0:        6 G_ens  -154.73 P(MFE) 0.0141 P(target) 0.014 NED 0.0565 | no cap: unique gap 0.50 | as expected
+91-V2 dataset sample   n=398 unique MFE  -109.40 next  -109.30 gap 0.10 optima   1 RNAfold prints target: True  within 1.0:       42 G_ens  -113.01 P(MFE) 0.00284 P(target) 0.00286 NED 0.0597 | no cap: unique gap 0.10 | as expected
+refutation tree of 97-V1: 6 leaves sampled; E(rival) <= E(target) and MFE <= E(rival) by RNAeval/RNAfold in 6; smallest E(target) - E(rival): 1.80 kcal/mol
+refutation tree of 100-V1: 20 leaves sampled; E(rival) <= E(target) and MFE <= E(rival) by RNAeval/RNAfold in 20; smallest E(target) - E(rival): 0.04 kcal/mol
+ALL AS EXPECTED
+== eterna-validator (commit e8bf143c54b6)
+check_design.py --target-only
+8/9 designs pass; 3/4 puzzles solved
+   68V1 design PASS 
+   68V1 design PASS 
+   68V1 design PASS 
+   68V1 dataset sample V1 PASS 
+   68V1 dataset sample V2 PASS 
+   100V2 design PASS 
+   100V2 design PASS 
+   97V2 dataset sample PASS 
+   100V1 tied word FAIL SHAPE: MFE != target
+check_design.py --target-only --unique-mfe
+6/9 designs pass; 3/4 puzzles solved
+   68V1 design PASS 
+   68V1 design PASS 
+   68V1 design PASS 
+   68V1 dataset sample V1 FAIL UNIQUE_MFE: 12 structures tie at the MFE
+   68V1 dataset sample V2 FAIL UNIQUE_MFE: 16 structures tie at the MFE
+   100V2 design PASS 
+   100V2 design PASS 
+   97V2 dataset sample PASS 
+   100V1 tied word FAIL SHAPE: MFE != target

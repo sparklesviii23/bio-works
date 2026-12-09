@@ -1,0 +1,21 @@
+# Result files
+
+| File or folder | Content | Made by (`tools/`) |
+|---|---|---|
+| `classification.tsv` | all 200 targets: status, gap, word or certificate | `classify.py table` |
+| `eterna100_summary.tsv` | counts by version | `export_tables.py` |
+| `prior_words.tsv` | earlier public words for targets without a unique-MFE sample | `prior_words.py` |
+| `eterna100/V1`, `eterna100/V2`, `eterna100/extra` | refuter output: motifs, structures, certificates (`certs/*.tree`); `*.check`: independent check | `methods/joint_motif_refuter` |
+| `p*.tree`, `p*.cert`, `nat_*.tree`, `*check.txt` | certificates of the targets that are certified in Lean, and their independent checks | `motif_refute`, `motif_exhaust`, `check_tree.py`, `check_cert.py` |
+| `cli/` | designs checked with RNAfold and RNAsubopt 2.6.4 and with eterna-validator | `validate_cli.sh` |
+| `ablation.tsv`, `ablation_summary.tsv` | ablation of the design methods: all runs, and one labelled row for each method, including the first version of the seeding that failed | `ablation.py`, `ablation_long.py`, `export_tables.py` |
+| `joint_ablation.*`, `refuted_motifs.txt` | value of the joint bounds in the refuter | `joint_ablation.cpp` |
+| `archiveII/summary.tsv`, `summary.md` | ArchiveII: ten families and total | `archive_run.sh`, `archive_summary.py` |
+| `archiveII/new_motifs.tsv` | minimal motifs with 4 or 5 loops | `archive_summary.py` |
+| `archiveII/fastmotif_comparison.*` | comparison with the FastMotif table and motif libraries | `compare_fastmotif.py` |
+| `archiveII/<family>/` | motifs, structures and certificates for each family | `methods/joint_motif_refuter` |
+| `p100_V1_tie_walk.txt` | tied words for #100-V1 | `p100_tie_walk.py` |
+| `p90_p99/` | logs of the searches for #90-V2 and #99-V2 | `p90_p99.sh` |
+| `triage.*` | dataset samples in this model | `triage.py` |
+| `search/`, `logs/`, `p68_*.txt` | intermediate files and logs of the searches | several |
+| `replay.log` | output of the last complete run of `tools/replay.sh lean` | `replay.sh` |

@@ -1,0 +1,20 @@
+name = "eterna_open"
+version = "1.0.0"
+keywords = ["RNA", "inverse folding", "nearest-neighbor model", "formal verification"]
+defaultTargets = ["Turner", "FullTurner", "Motif"]
+
+# Turner and FullTurner: the energy model (see VENDORED.md).
+[[lean_lib]]
+name = "Turner"
+globs = ["Turner.+"]
+
+[[lean_lib]]
+name = "FullTurner"
+globs = ["FullTurner.+"]
+moreLeanArgs = ["-M", "10000"]
+
+# Lean stops with an error instead of exhausting the memory of the machine (limit in MB).
+[[lean_lib]]
+name = "Motif"
+globs = ["Motif.+"]
+moreLeanArgs = ["-M", "10000"]
