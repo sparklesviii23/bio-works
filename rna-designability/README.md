@@ -2,6 +2,8 @@
 
 **Pomirleanu Vlad-Andrei** · December 2026
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25073620.svg)](https://doi.org/10.5281/zenodo.25073620)
+
 This folder contains a manuscript, its Lean 4 proofs, the certificate files for its large computations, and an interactive browser companion.
 The subject is combinatorial RNA design: a word over A, C, G, U *designs* a secondary structure when that structure is the unique maximum-score structure compatible with the word.
 
@@ -68,7 +70,7 @@ It is published at <https://sparklesviii23.github.io/bio-works/rna-designability
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff).
+Pomirleanu Vlad-Andrei, *Combinatorial RNA Designability Beyond the Strict Watson-Crick Model: Isolated Pairs, Minimum Hairpin Length, Wobble Pairs and Balanced Composition*, version 1.0.0, Zenodo, 2026, [doi:10.5281/zenodo.25073620](https://doi.org/10.5281/zenodo.25073620); the wobble-pair witness archives are in this repository only. See also [`CITATION.cff`](CITATION.cff).
 
 ## License
 

@@ -2,6 +2,8 @@
 
 Pomirleanu Vlad-Andrei
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25073561.svg)](https://doi.org/10.5281/zenodo.25073561)
+
 [Manuscript (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Companion frontier package](../rna-grand-frontiers)
 
 The proof package covers two-state and masked switches, pair-count classifications with crossings, and design in an exterior H-type pseudoknot energy model. The companion package adds neutral networks, folding funnels, temperature intervals, homodimers, and synonymous-code design.
@@ -37,4 +39,4 @@ To compile the manuscript from this directory, run `tectonic paper/main.tex`.
 
 ## Archive and reuse
 
-Cite the release using [CITATION.cff](CITATION.cff). The [Zenodo metadata](.zenodo.json) describes the software and manuscript. The two projects together form the archive, including the bundled shared library. Code is under MIT, and original manuscript and figures are under CC BY 4.0. See [LICENSE](LICENSE) and the [ViennaRNA copyright notice](library/VIENNARNA-COPYING) for the scope of each licence.
+Cite the release as Pomirleanu Vlad-Andrei, *Certified Multi-State, Pseudoknotted, and Biophysical RNA Design Under Nearest-Neighbour Thermodynamics*, version 1.0.0, Zenodo, 2026, [doi:10.5281/zenodo.25073561](https://doi.org/10.5281/zenodo.25073561). See also [CITATION.cff](CITATION.cff). The [Zenodo metadata](.zenodo.json) describes the software and manuscript. The two projects together form the archive, including the bundled shared library. Code is under MIT, and original manuscript and figures are under CC BY 4.0. See [LICENSE](LICENSE) and the [ViennaRNA copyright notice](library/VIENNARNA-COPYING) for the scope of each licence.

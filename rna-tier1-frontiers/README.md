@@ -2,6 +2,8 @@
 
 **Pomirleanu Vlad-Andrei** · December 2026 · version 1.0.0
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25073598.svg)](https://doi.org/10.5281/zenodo.25073598)
+
 This folder contains a Lean 4 development and C++ evidence for three problems on RNA design and folding.
 "Lean" marks a statement proved in Lean 4 (`v4.34.0-rc1`). "Computed" marks a result of C++ programs only.
 Energies are in dcal/mol (100 dcal/mol = 1 kcal/mol). The thermodynamic model is the full Turner 2004 model with dangles `-d2` at 37 °C.
@@ -66,5 +68,5 @@ The script compiles the programs and writes the logs in `data/` again (about 7 m
 
 ## Citation and license
 
-Cite this work with [`CITATION.cff`](CITATION.cff).
+Pomirleanu Vlad-Andrei, *Canonical Designability, Occupancy Ceilings and Verified RNA Folding in Lean 4*, version 1.0.0, Zenodo, 2026, [doi:10.5281/zenodo.25073598](https://doi.org/10.5281/zenodo.25073598). See also [`CITATION.cff`](CITATION.cff).
 Code, proofs and data: MIT. Text of the Markdown documents: CC BY 4.0. See [`LICENSE`](LICENSE).

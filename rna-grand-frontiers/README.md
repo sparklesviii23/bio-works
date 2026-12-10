@@ -2,6 +2,8 @@
 
 Pomirleanu Vlad-Andrei
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25073561.svg)](https://doi.org/10.5281/zenodo.25073561)
+
 This project supplies the biophysical results for [Certified Multi-State, Pseudoknotted, and Biophysical RNA Design Under Nearest-Neighbour Thermodynamics](../rna-switches-and-knots/paper/main.pdf).
 
 | Result | Main certificate |
@@ -28,4 +30,4 @@ The verifier uses the pinned Lean and Mathlib versions and writes a new [verific
 
 ## Archive and reuse
 
-Use [CITATION.cff](CITATION.cff) for the companion software and cite the [main manuscript](../rna-switches-and-knots/paper/main.pdf) for the combined results. The [Zenodo metadata](.zenodo.json) describes this companion component of the archive. Original code is under MIT. Original prose and figures are under CC BY 4.0. See [LICENSE](LICENSE).
+Use [CITATION.cff](CITATION.cff) for the companion software and cite the [main manuscript](../rna-switches-and-knots/paper/main.pdf) for the combined results. The [Zenodo metadata](.zenodo.json) describes this companion component of the archive, which is published together with the main manuscript as [doi:10.5281/zenodo.25073561](https://doi.org/10.5281/zenodo.25073561). Original code is under MIT. Original prose and figures are under CC BY 4.0. See [LICENSE](LICENSE).
