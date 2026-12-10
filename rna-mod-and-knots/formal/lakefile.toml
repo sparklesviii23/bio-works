@@ -1,0 +1,41 @@
+name = "rna_mod_and_knots"
+version = "0.1.0"
+keywords = ["RNA", "modified nucleotides", "pseudoknots", "non-canonical base pairs", "nearest-neighbor model", "formal verification"]
+defaultTargets = ["Modified", "ComplexKnots", "NonCanonical"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.34.0-rc1"
+
+# The libraries of ../turner-designability and ../rna-switches-and-knots are read from their source folders and
+# compiled into this package; nothing is written there.
+[[lean_lib]]
+name = "Turner"
+srcDir = "../../turner-designability/formal"
+
+[[lean_lib]]
+name = "FullTurner"
+srcDir = "../../turner-designability/formal"
+moreLeanArgs = ["-M", "10000"]
+
+[[lean_lib]]
+name = "Pseudoknots"
+srcDir = "../../rna-switches-and-knots/formal"
+moreLeanArgs = ["-M", "10000"]
+
+# Lean stops with an error instead of exhausting the memory of the machine (limit in MB).
+[[lean_lib]]
+name = "Modified"
+globs = ["Modified.+"]
+moreLeanArgs = ["-M", "10000"]
+
+[[lean_lib]]
+name = "ComplexKnots"
+globs = ["ComplexKnots.+"]
+moreLeanArgs = ["-M", "10000"]
+
+[[lean_lib]]
+name = "NonCanonical"
+globs = ["NonCanonical.+"]
+moreLeanArgs = ["-M", "10000"]

@@ -1,0 +1,776 @@
+== 1. compile
+== 2. gates
+crosscheck: 2400 words, n = 8..16, 215085 structures enumerated, 0 mismatches, largest deviation of Z and P 4.43e-15
+crosscheck: 1500 words, n = 8..16, 890182 structures enumerated (731506 with pseudoknots, 167371 with kissing hairpins, 250452 with a pseudoknot inside a helix), 0 duplicate pair sets, 0 mismatches, largest deviation of Z 5.01e-14
+crosscheck: 1000 words x 2 models, n = 8..15, 104364 structures enumerated, 0 mismatches, largest deviation of Z and P 3.6e-15
+turnercheck: 300 MFE structures of random words, 0 differences from ft::Model
+== 3. Python model
+python vs C++: 400 MFE structures of random modified words, 0 differences
+regression CACCAGCGCMGG ..(((....))): C++ -128, Python -128 (expected -128)
+gate 2A (Python): 2160 words (360 per alphabet: m1Psi, Psi, m6A, I, all8, site), n = 8..16, 193626 structures enumerated; energy mismatches Python vs C++ 0; MFE mismatches 0
+diagnostic, ViennaRNA 2.8.0 literal stack lookup (doubly modified stacks): differs on 3754 structures of 260 words (m1Psi 160, Psi 0, m6A 13, I 12, all8 75, site 0); MFE energy or degeneracy differs on 13 words
+== 4. M3
+data/m3_motifs.tsv reproduced
+ACCCCCCGAAAAACAAGMCCAAAAAGGAMGAAAAAAAAGMAACAAAAMCAAACCAAAAAAA ......(.........((((.....)))).........)...................... E -416 second ................((((.....))))................................ -411 gap 5 P 0.416598
+SAAAACGGAAASAAASGGUCGSAAAGACUGAAAAAAAACSAAASAAAASASCACSAAAAAA ......(.........((((.....)))).........)...................... E -407 second ................((((.....))))................................ -402 gap 5 P 0.490649
+AAAAAGIGAAAAAAAAICCCGAAAAIGIUGAAAAAGAAUAGAAGAGAGAGAGAGAGAAGGA ......(.........((((.....)))).........)...................... E -762 second ................((((.....))))................................ -586 gap 176 P 0.941309
+ACCAACIACCASAACSIICCSCSMCGICPGCCCCAACAMACCACACCCCCCCCCCCCCCAC ......(.........((((.....)))).........)...................... E -880 second ................((((.....))))................................ -682 gap 198 P 0.953760
+== 5. pseudoknot benchmark (OpenKnot57, PseudoBase++-339; data/PROVENANCE.md)
+openknot57.csv: OK
+pseudobase339.csv: OK
+manifest.json: OK
+KnitNet_LICENSE: OK
+OpenKnot57: 57 targets, 57 pseudoknotted (11 H, 46 K by stem crossings); in the class: 18 (18 pseudoknotted: 11 H, 7 K); native folds (n <= 100): 15, target = unique MFE 4
+PseudoBase++-339: 339 targets, 339 pseudoknotted (179 H, 160 K by stem crossings); in the class: 183 (183 pseudoknotted: 179 H, 4 K); native folds (n <= 100): 178, target = unique MFE 12
+data/benchmark/knot_benchmark.tsv reproduced
+== 6. Lean
+== 2026-12-10 07:52  toolchain: leanprover/lean4:v4.34.0-rc1; Lean (version 4.34.0-rc1, arm64-apple-darwin24.6.0, commit 3447a668783dbce1a8fdb97101dd067687b2b418, Release)
+== 1. lake clean; build 44 modules (30 of this project, the rest read from ../turner-designability and ../rna-switches-and-knots), in parallel
+   built Turner.Energy (2.2 s, peak 0.70 GB)
+   built FullTurner.Params (2.0 s, peak 0.70 GB)
+   built FullTurner.Model (2.0 s, peak 0.70 GB)
+   built Turner.ZukerSound (2.0 s, peak 0.70 GB)
+   built FullTurner.ZukerSound (2.0 s, peak 0.70 GB)
+   built Turner.Refute (2.0 s, peak 0.70 GB)
+   built ComplexKnots.Structures (2.0 s, peak 0.70 GB)
+   built Turner.InfiniteFamily (4.0 s, peak 0.70 GB)
+   built Turner.Inflate (4.1 s, peak 0.70 GB)
+   built FullTurner.Local (2.0 s, peak 0.70 GB)
+   built ComplexKnots.Energy (2.0 s, peak 0.70 GB)
+   built ComplexKnots.Sound (2.0 s, peak 0.70 GB)
+warning: ComplexKnots/Sound.lean:139:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Sound.lean:140:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Sound.lean:151:79: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Sound.lean:158:99: `if_neg` has been deprecated: Use `ite_eq_right` instead
+   built ComplexKnots.Check (4.1 s, peak 0.71 GB)
+warning: ComplexKnots/Sound.lean:139:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Sound.lean:140:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Sound.lean:151:79: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Sound.lean:158:99: `if_neg` has been deprecated: Use `ite_eq_right` instead
+   built ComplexKnots.Unique (4.1 s, peak 0.72 GB)
+warning: ComplexKnots/Sound.lean:139:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Sound.lean:140:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Sound.lean:151:79: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Sound.lean:158:99: `if_neg` has been deprecated: Use `ite_eq_right` instead
+   built FullTurner.Boltzmann (14.3 s, peak 1.94 GB)
+   built FullTurner.McCaskillSound (4.1 s, peak 1.96 GB)
+   built FullTurner.Weights (2.0 s, peak 0.70 GB)
+   built FullTurner.McCaskillCheck (4.1 s, peak 1.97 GB)
+   built ComplexKnots.Boltzmann (6.1 s, peak 2.06 GB)
+warning: ComplexKnots/Sound.lean:139:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Sound.lean:140:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Sound.lean:151:79: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Sound.lean:158:99: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:71:46: Variable name `h` is not explicitly referenced.
+warning: ComplexKnots/Boltzmann.lean:73:46: Variable name `h` is not explicitly referenced.
+warning: ComplexKnots/Boltzmann.lean:105:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:107:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:109:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:111:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:129:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:131:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:134:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:136:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:138:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:140:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:171:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:184:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:386:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:386:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:399:10: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:399:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:403:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:403:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:415:10: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:415:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:500:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:500:25: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:508:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:515:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:521:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:581:12: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:581:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:602:12: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:656:35: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:656:47: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:661:38: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:661:57: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:668:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:668:49: `if_neg` has been deprecated: Use `ite_eq_right` instead
+   built ComplexKnots.McCaskill (6.1 s, peak 2.14 GB)
+warning: ComplexKnots/Sound.lean:139:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Sound.lean:140:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Sound.lean:151:79: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Sound.lean:158:99: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:71:46: Variable name `h` is not explicitly referenced.
+warning: ComplexKnots/Boltzmann.lean:73:46: Variable name `h` is not explicitly referenced.
+warning: ComplexKnots/Boltzmann.lean:105:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:107:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:109:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:111:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:129:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:131:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:134:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:136:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:138:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:140:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:171:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:184:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:386:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:386:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:399:10: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:399:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:403:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:403:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:415:10: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:415:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:500:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:500:25: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:508:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:515:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:521:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:581:12: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:581:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:602:12: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:656:35: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:656:47: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:661:38: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:661:57: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:668:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:668:49: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:113:98: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:114:68: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:210:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:210:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:214:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:214:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:218:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:218:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:222:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:222:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:272:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:275:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:276:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:278:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:279:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:280:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:293:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:293:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:297:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:297:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:303:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:303:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:307:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:307:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:311:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:311:28: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:315:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:315:30: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:389:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:392:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:393:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:395:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:396:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:398:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:399:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:400:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:401:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+   built ComplexKnots.CertGaphp39 (846.4 s, peak 3.70 GB)
+warning: ComplexKnots/Sound.lean:139:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Sound.lean:140:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Sound.lean:151:79: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Sound.lean:158:99: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:71:46: Variable name `h` is not explicitly referenced.
+warning: ComplexKnots/Boltzmann.lean:73:46: Variable name `h` is not explicitly referenced.
+warning: ComplexKnots/Boltzmann.lean:105:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:107:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:109:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:111:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:129:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:131:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:134:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:136:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:138:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:140:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:171:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:184:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:386:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:386:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:399:10: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:399:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:403:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:403:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:415:10: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:415:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:500:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:500:25: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:508:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:515:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:521:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:581:12: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:581:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:602:12: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:656:35: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:656:47: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:661:38: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:661:57: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:668:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:668:49: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:113:98: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:114:68: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:210:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:210:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:214:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:214:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:218:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:218:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:222:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:222:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:272:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:275:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:276:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:278:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:279:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:280:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:293:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:293:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:297:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:297:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:303:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:303:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:307:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:307:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:311:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:311:28: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:315:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:315:30: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:389:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:392:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:393:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:395:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:396:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:398:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:399:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:400:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:401:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+   built ComplexKnots.CertKiss22 (16.3 s, peak 2.39 GB)
+warning: ComplexKnots/Sound.lean:139:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Sound.lean:140:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Sound.lean:151:79: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Sound.lean:158:99: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:71:46: Variable name `h` is not explicitly referenced.
+warning: ComplexKnots/Boltzmann.lean:73:46: Variable name `h` is not explicitly referenced.
+warning: ComplexKnots/Boltzmann.lean:105:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:107:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:109:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:111:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:129:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:131:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:134:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:136:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:138:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:140:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:171:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:184:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:386:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:386:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:399:10: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:399:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:403:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:403:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:415:10: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:415:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:500:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:500:25: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:508:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:515:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:521:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:581:12: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:581:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:602:12: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:656:35: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:656:47: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:661:38: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:661:57: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:668:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:668:49: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:113:98: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:114:68: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:210:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:210:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:214:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:214:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:218:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:218:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:222:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:222:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:272:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:275:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:276:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:278:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:279:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:280:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:293:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:293:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:297:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:297:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:303:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:303:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:307:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:307:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:311:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:311:28: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:315:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:315:30: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:389:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:392:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:393:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:395:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:396:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:398:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:399:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:400:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:401:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+   built ComplexKnots.CertNested41 (895.6 s, peak 3.70 GB)
+warning: ComplexKnots/Sound.lean:139:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Sound.lean:140:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Sound.lean:151:79: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Sound.lean:158:99: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:71:46: Variable name `h` is not explicitly referenced.
+warning: ComplexKnots/Boltzmann.lean:73:46: Variable name `h` is not explicitly referenced.
+warning: ComplexKnots/Boltzmann.lean:105:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:107:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:109:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:111:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:129:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:131:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:134:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:136:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:138:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:140:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:171:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:184:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:386:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:386:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:399:10: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:399:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:403:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:403:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:415:10: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:415:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:500:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:500:25: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:508:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:515:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:521:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:581:12: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:581:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:602:12: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:656:35: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:656:47: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:661:38: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:661:57: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:668:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:668:49: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:113:98: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:114:68: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:210:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:210:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:214:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:214:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:218:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:218:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:222:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:222:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:272:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:275:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:276:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:278:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:279:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:280:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:293:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:293:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:297:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:297:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:303:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:303:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:307:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:307:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:311:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:311:28: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:315:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:315:30: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:389:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:392:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:393:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:395:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:396:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:398:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:399:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:400:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:401:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+   built ComplexKnots.Designs (6.1 s, peak 1.92 GB)
+warning: ComplexKnots/Sound.lean:139:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Sound.lean:140:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Sound.lean:151:79: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Sound.lean:158:99: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:71:46: Variable name `h` is not explicitly referenced.
+warning: ComplexKnots/Boltzmann.lean:73:46: Variable name `h` is not explicitly referenced.
+warning: ComplexKnots/Boltzmann.lean:105:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:107:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:109:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:111:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:129:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:131:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:134:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:136:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:138:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:140:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:171:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:184:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:386:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:386:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:399:10: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:399:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:403:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:403:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:415:10: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:415:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:500:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:500:25: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:508:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:515:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:521:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:581:12: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:581:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:602:12: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:656:35: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:656:47: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:661:38: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:661:57: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:668:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:668:49: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:113:98: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:114:68: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:210:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:210:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:214:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:214:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:218:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:218:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:222:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:222:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:272:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:275:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:276:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:278:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:279:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:280:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:293:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:293:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:297:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:297:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:303:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:303:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:307:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:307:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:311:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:311:28: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:315:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:315:30: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:389:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:392:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:393:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:395:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:396:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:398:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:399:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:400:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:401:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+   built ComplexKnots.Impossibility (2.0 s, peak 0.70 GB)
+warning: ComplexKnots/Sound.lean:139:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Sound.lean:140:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Sound.lean:151:79: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Sound.lean:158:99: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Impossibility.lean:54:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+   built Modified.Alphabet (2.0 s, peak 0.70 GB)
+   built Modified.Params (2.0 s, peak 0.70 GB)
+   built Modified.Energy (6.1 s, peak 2.39 GB)
+   built Modified.FineWeights (4.1 s, peak 1.93 GB)
+   built Modified.Sound (4.1 s, peak 1.89 GB)
+   built Modified.CertsDesigns (4.1 s, peak 1.90 GB)
+   built Modified.CertsM3 (6.1 s, peak 1.87 GB)
+   built Modified.CertsM4 (2.0 s, peak 0.70 GB)
+   built Modified.Impossibility (20.5 s, peak 4.94 GB)
+warning: Modified/Impossibility.lean:148:69: Variable name `hb` is not explicitly referenced.
+   built FullTurner.InfiniteFamily (6.1 s, peak 0.78 GB)
+   built Modified.InfiniteFamily (10.2 s, peak 2.33 GB)
+warning: Modified/InfiniteFamily.lean:404:88: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Modified/InfiniteFamily.lean:406:25: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:406:44: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Modified/InfiniteFamily.lean:408:25: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:408:44: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:408:63: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Modified/InfiniteFamily.lean:410:25: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:410:44: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:410:63: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:470:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:470:46: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:500:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Modified/InfiniteFamily.lean:502:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Modified/InfiniteFamily.lean:505:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:508:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:510:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Modified/InfiniteFamily.lean:511:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:576:90: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Modified/InfiniteFamily.lean:578:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:578:45: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Modified/InfiniteFamily.lean:580:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:580:45: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:580:64: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Modified/InfiniteFamily.lean:582:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:582:45: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:582:64: `if_neg` has been deprecated: Use `ite_eq_right` instead
+   built Modified.Rescue (211.8 s, peak 8.24 GB)
+   built Modified.Separations (61.4 s, peak 2.97 GB)
+   built NonCanonical.Energy (4.1 s, peak 1.90 GB)
+   built NonCanonical.Sound (4.1 s, peak 1.88 GB)
+   built NonCanonical.CertsNC (4.1 s, peak 1.90 GB)
+   built NonCanonical.Designs (10.2 s, peak 2.33 GB)
+   built NonCanonical.Impossibility (8.2 s, peak 2.38 GB)
+warning: NonCanonical/Impossibility.lean:135:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: NonCanonical/Impossibility.lean:141:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+   built NonCanonical.Separations (14.3 s, peak 2.31 GB)
+warning: Modified/Impossibility.lean:124:20: This simp argument is unused:
+warning: Modified/Impossibility.lean:124:24: This simp argument is unused:
+warning: Modified/Impossibility.lean:124:28: This simp argument is unused:
+warning: Modified/Impossibility.lean:124:32: This simp argument is unused:
+warning: Modified/Impossibility.lean:124:36: This simp argument is unused:
+warning: Modified/Impossibility.lean:124:40: This simp argument is unused:
+warning: Modified/Impossibility.lean:124:44: This simp argument is unused:
+warning: Modified/Impossibility.lean:124:48: This simp argument is unused:
+warning: Modified/Impossibility.lean:138:4: This simp argument is unused:
+warning: Modified/Impossibility.lean:138:8: This simp argument is unused:
+warning: Modified/Impossibility.lean:138:12: This simp argument is unused:
+warning: Modified/Impossibility.lean:138:16: This simp argument is unused:
+warning: Modified/Impossibility.lean:138:36: This simp argument is unused:
+warning: Modified/Impossibility.lean:138:40: This simp argument is unused:
+warning: Modified/Impossibility.lean:138:44: This simp argument is unused:
+warning: Modified/Impossibility.lean:138:48: This simp argument is unused:
+warning: Modified/Impossibility.lean:138:83: This simp argument is unused:
+warning: Modified/Impossibility.lean:138:113: This simp argument is unused:
+warning: Modified/Impossibility.lean:148:69: Variable name `hb` is not explicitly referenced.
+warning: Modified/Impossibility.lean:199:31: This simp argument is unused:
+warning: Modified/Impossibility.lean:199:35: This simp argument is unused:
+warning: Modified/InfiniteFamily.lean:393:99: This simp argument is unused:
+warning: Modified/InfiniteFamily.lean:404:88: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Modified/InfiniteFamily.lean:406:25: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:406:44: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Modified/InfiniteFamily.lean:408:25: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:408:44: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:408:63: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Modified/InfiniteFamily.lean:410:25: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:410:44: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:410:63: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:470:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:470:46: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:500:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Modified/InfiniteFamily.lean:502:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Modified/InfiniteFamily.lean:505:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:508:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:510:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Modified/InfiniteFamily.lean:511:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:576:90: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Modified/InfiniteFamily.lean:578:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:578:45: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Modified/InfiniteFamily.lean:580:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:580:45: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:580:64: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Modified/InfiniteFamily.lean:582:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:582:45: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Modified/InfiniteFamily.lean:582:64: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Sound.lean:139:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Sound.lean:140:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Sound.lean:151:79: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Sound.lean:158:99: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Unique.lean:320:82: This simp argument is unused:
+warning: ComplexKnots/Impossibility.lean:54:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Impossibility.lean:180:57: This simp argument is unused:
+warning: ComplexKnots/Impossibility.lean:180:87: This simp argument is unused:
+warning: ComplexKnots/Impossibility.lean:181:20: This simp argument is unused:
+warning: ComplexKnots/Impossibility.lean:185:72: This simp argument is unused:
+warning: ComplexKnots/Impossibility.lean:186:32: This simp argument is unused:
+warning: ComplexKnots/Impossibility.lean:199:22: This simp argument is unused:
+warning: ComplexKnots/Impossibility.lean:199:30: This simp argument is unused:
+warning: ComplexKnots/Impossibility.lean:201:17: This simp argument is unused:
+warning: ComplexKnots/Impossibility.lean:201:21: This simp argument is unused:
+warning: ComplexKnots/Impossibility.lean:201:25: This simp argument is unused:
+warning: ComplexKnots/Boltzmann.lean:71:46: Variable name `h` is not explicitly referenced.
+warning: ComplexKnots/Boltzmann.lean:73:46: Variable name `h` is not explicitly referenced.
+warning: ComplexKnots/Boltzmann.lean:105:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:107:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:109:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:111:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:129:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:131:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:134:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:136:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:138:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:140:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:171:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:184:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:386:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:386:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:399:10: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:399:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:403:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:403:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:415:10: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:415:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:500:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:500:25: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:508:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:515:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:521:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:581:12: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:581:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:602:12: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:656:35: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:656:47: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:661:38: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:661:57: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/Boltzmann.lean:668:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/Boltzmann.lean:668:49: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:113:98: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:114:68: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:210:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:210:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:214:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:214:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:218:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:218:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:222:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:222:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:272:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:275:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:276:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:278:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:279:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:280:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:293:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:293:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:297:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:297:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:303:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:303:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:307:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:307:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:311:16: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:311:28: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:315:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:315:30: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: ComplexKnots/McCaskill.lean:389:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:392:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:393:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:395:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:396:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:398:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:399:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:400:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: ComplexKnots/McCaskill.lean:401:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: NonCanonical/Impossibility.lean:135:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: NonCanonical/Impossibility.lean:141:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+Build completed successfully (1583 jobs).
+== 2. leanchecker, 1 modules at a time
+   replayed Turner.Energy (2.5 s, peak 0.70 GB)
+   replayed FullTurner.Params (2.6 s, peak 0.70 GB)
+   replayed FullTurner.Model (2.5 s, peak 0.70 GB)
+   replayed Turner.ZukerSound (3.1 s, peak 0.70 GB)
+   replayed FullTurner.ZukerSound (3.2 s, peak 0.70 GB)
+   replayed Turner.Refute (2.6 s, peak 0.70 GB)
+   replayed ComplexKnots.Structures (2.6 s, peak 0.70 GB)
+   replayed Turner.InfiniteFamily (3.5 s, peak 0.70 GB)
+   replayed Turner.Inflate (3.7 s, peak 0.70 GB)
+   replayed FullTurner.Local (3.5 s, peak 0.70 GB)
+   replayed ComplexKnots.Energy (2.6 s, peak 0.70 GB)
+   replayed ComplexKnots.Sound (2.7 s, peak 0.70 GB)
+   replayed ComplexKnots.Check (4.8 s, peak 0.70 GB)
+   replayed ComplexKnots.Unique (4.9 s, peak 0.70 GB)
+   replayed FullTurner.Boltzmann (3.3 s, peak 1.54 GB)
+   replayed FullTurner.McCaskillSound (3.5 s, peak 1.54 GB)
+   replayed FullTurner.Weights (2.5 s, peak 0.70 GB)
+   replayed FullTurner.McCaskillCheck (3.4 s, peak 1.56 GB)
+   replayed ComplexKnots.Boltzmann (4.8 s, peak 1.61 GB)
+   replayed ComplexKnots.McCaskill (4.4 s, peak 1.60 GB)
+   replayed ComplexKnots.CertGaphp39 (764.2 s, peak 3.70 GB)
+   replayed ComplexKnots.CertKiss22 (16.7 s, peak 1.77 GB)
+   replayed ComplexKnots.CertNested41 (752.4 s, peak 3.85 GB)
+   replayed ComplexKnots.Designs (3.6 s, peak 1.57 GB)
+   replayed ComplexKnots.Impossibility (2.6 s, peak 0.70 GB)
+   replayed Modified.Alphabet (2.3 s, peak 0.70 GB)
+   replayed Modified.Params (2.3 s, peak 0.70 GB)
+   replayed Modified.Energy (5.6 s, peak 2.06 GB)
+   replayed Modified.FineWeights (3.5 s, peak 1.54 GB)
+   replayed Modified.Sound (3.0 s, peak 1.54 GB)
+   replayed Modified.CertsDesigns (2.9 s, peak 1.54 GB)
+   replayed Modified.CertsM3 (3.0 s, peak 1.54 GB)
+   replayed Modified.CertsM4 (2.3 s, peak 0.70 GB)
+   replayed Modified.Impossibility (19.7 s, peak 4.71 GB)
+   replayed FullTurner.InfiniteFamily (3.8 s, peak 0.70 GB)
+   replayed Modified.InfiniteFamily (5.6 s, peak 1.57 GB)
+   replayed Modified.Rescue (187.2 s, peak 8.41 GB)
+   replayed Modified.Separations (60.3 s, peak 2.61 GB)
+   replayed NonCanonical.Energy (3.6 s, peak 1.53 GB)
+   replayed NonCanonical.Sound (3.1 s, peak 1.53 GB)
+   replayed NonCanonical.CertsNC (3.1 s, peak 1.53 GB)
+   replayed NonCanonical.Designs (10.8 s, peak 2.01 GB)
+   replayed NonCanonical.Impossibility (7.9 s, peak 2.00 GB)
+   replayed NonCanonical.Separations (13.9 s, peak 1.97 GB)
+== 3. axiom audit
+   Modified.m1_global_m1Psi: ['Classical.choice', 'Quot.sound', 'propext']
+   Modified.m1a_turner: ['Classical.choice', 'Quot.sound', 'propext']
+   Modified.m1b_turner: ['Classical.choice', 'Quot.sound', 'propext']
+   Modified.m2_inosine_switch: ['Classical.choice', 'Quot.sound', 'propext']
+   Modified.m2_m6A_switch: ['Classical.choice', 'Quot.sound', 'propext']
+   Modified.m3_rescue_p67: ['Classical.choice', 'Quot.sound', 'propext']
+   Modified.p67_m1Psi: ['Classical.choice', 'Quot.sound', 'propext']
+   Modified.p67_m6A: ['Classical.choice', 'Quot.sound', 'propext']
+   Modified.p67_inosine: ['Classical.choice', 'Quot.sound', 'propext']
+   Modified.p67_all: ['Classical.choice', 'Quot.sound', 'propext']
+   Modified.m4_undesignable: ['Classical.choice', 'Quot.sound', 'propext']
+   Modified.m4_example: ['Classical.choice', 'Quot.sound', 'propext']
+   Modified.m5_U: ['Classical.choice', 'Quot.sound', 'propext']
+   Modified.m5_m1Psi: ['Classical.choice', 'Quot.sound', 'propext']
+   Modified.m5_ddG: ['Classical.choice', 'Quot.sound', 'propext']
+   ComplexKnots.k1_kissing: ['Classical.choice', 'Quot.sound', 'propext']
+   ComplexKnots.k2_enclosed: ['Classical.choice', 'Quot.sound', 'propext']
+   ComplexKnots.k2_inner_hairpin: ['Classical.choice', 'Quot.sound', 'propext']
+   ComplexKnots.k2_designable: ['Classical.choice', 'Quot.sound', 'propext']
+   ComplexKnots.kiss_short_stems: ['Quot.sound', 'propext']
+   ComplexKnots.kiss26_negative: ['propext']
+   ComplexKnots.kiss26_undesignable: ['Quot.sound', 'propext']
+   NonCanonical.nc1_two_way: ['Classical.choice', 'Quot.sound', 'propext']
+   NonCanonical.nc2_modules: ['propext']
+   NonCanonical.nc2_tandemGA: ['Classical.choice', 'Quot.sound', 'propext']
+   NonCanonical.nc2_kinkTurn: ['Classical.choice', 'Quot.sound', 'propext']
+   NonCanonical.nc3_typed: ['Classical.choice', 'Quot.sound', 'propext']
+   NonCanonical.nc3_floppy: ['Classical.choice', 'Quot.sound', 'propext']
+   NonCanonical.nc3_sharp: ['Classical.choice', 'Quot.sound', 'propext']
+   29 theorems, only propext, Classical.choice, Quot.sound
+== 4. source scan
+   no sorry, admit, axiom, native_decide, unsafe, implemented_by, extern, bv_decide, ofReduceBool, opaque
+   no AI mentions in the project; every Lean file names its author, Pomirleanu Vlad-Andrei
+   31 Lean files of this project, 2781 theorems
+== 5. parameters
+   8 ViennaRNA parameter files equal their recorded checksums
+   rna_turner2004.par is byte-identical to the file of ../turner-designability
+   modified-base parameters: 216 entries of 4 JSON files agree with Modified/Params.lean
+   hpNN = [-80, -50, 20, 0, -10, 0]; mismatch_hairpin (N, N) = [-80, -50, 20, 0, -10, 0]: agree
+   ilNN = [0, 0, 70, 70, 70, 70]; mismatch_internal (N, N) = [0, 0, 70, 70, 70, 70]: agree
+== 6. certificates reproduced by their generators
+   8 generated files reproduced byte for byte
+== 7. sibling projects
+   no file of ../turner-designability, ../rna-switches-and-knots, ../eterna-open was written during the run
+== summary: 44 modules built and replayed, 2781 theorems in this project, peak memory of one process 8.41 GB, 70 min
+== all checks passed
+exit 0

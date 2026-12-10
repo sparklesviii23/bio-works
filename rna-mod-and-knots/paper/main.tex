@@ -1,0 +1,379 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,letterpaper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{array,booktabs,longtable,tabularx}
+\usepackage{placeins,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Modified Nucleotides, Complex Pseudoknots and Non-Canonical Pairs in Certified Nearest-Neighbour RNA Design},
+  pdfauthor={Pomirleanu Vlad-Andrei},
+  pdfkeywords={RNA inverse folding, modified nucleotides, pseudoknots, non-canonical base pairs, formal verification, Lean 4}
+}
+\definecolor{bluefold}{HTML}{15617A}
+\definecolor{redfold}{HTML}{A14832}
+\definecolor{greenfold}{HTML}{406948}
+\definecolor{guide}{HTML}{CED9DC}
+\definecolor{ink}{HTML}{18282E}
+\color{ink}
+\newcommand{\leanname}[1]{\textup{\texttt{\detokenize{#1}}}}
+\newcommand{\rna}[1]{\textup{\texttt{\detokenize{#1}}}}
+\newcommand{\kcal}{\ensuremath{\mathrm{kcal\,mol^{-1}}}}
+\newcommand{\degC}{\ensuremath{\,{}^{\circ}\mathrm C}}
+\newcommand{\mPsi}{m\textsuperscript{1}\(\Psi\)}
+\newcommand{\mA}{m\textsuperscript{6}A}
+\newcommand{\GA}{G\(\cdot\)A}
+\setlength{\LTcapwidth}{\textwidth}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\emergencystretch}{2em}
+
+\title{\bfseries Modified Nucleotides, Complex Pseudoknots and Non-Canonical Pairs in Certified Nearest-Neighbour RNA Design}
+\author{Pomirleanu Vlad-Andrei}
+\date{\small December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Certified RNA inverse folding proves that a sequence has a prescribed structure as its unique minimum-free-energy fold. This study extends such certificates in three directions. The first direction adds the modified nucleotides pseudouridine (\(\Psi\)), N1-methylpseudouridine (\mPsi), N6-methyladenosine (\mA) and inosine (I), with the published nearest-neighbour corrections of ViennaRNA 2.8.0. A global U \(\mapsto\) \mPsi{} substitution changes the unique optimum of two words, with probability at least \(95\%\) on both sides. One A \(\mapsto\) I substitution switches between two hairpins. Target \#67 of Eterna100-V1 has no design over A, C, G, U, but it has a design over four alphabets with modified letters. The second direction adds H-type pseudoknots and kissing hairpins with the Dirks--Pierce constants. Certified designs exist for a kissing hairpin and for two nested H-types. Kissing hairpins with stems of at most two pairs have no design. The third direction compares Full Turner 2004 with a model whose loop terms ignore the sequence. Tandem sheared \GA{} and kink-turn-like loops separate the two models in both directions. Lean~4 checks 29 headline declarations in 44 modules. The axiom audit reports only the standard axioms. All conclusions refer to the stated models.
+\end{abstract}
+
+\section{Introduction and theorem map}\label{sec:intro}
+
+Inverse folding asks for a sequence whose minimum-free-energy (MFE) structure is a given target. A certified design must exclude every other compatible structure, not only the competitors that a search program examines. Earlier projects in the same repository proved such statements for Full Turner 2004 in Lean~4 \cite{lean4,td,rsk,eo}. Those results use the four standard letters, noncrossing structures or a restricted class of exterior H-type pseudoknots, and canonical pairs only.
+
+Many RNAs fall outside these limits. Messenger RNA vaccines replace uridine with \mPsi{} \cite{mauger}. Inosine and \mA{} occur at specific sites of natural RNAs. Functional RNAs often contain pseudoknots or kissing loops. Their internal loops often hold non-canonical pairs, such as the sheared \GA{} pair \cite{leontis,klein}. This study asks which certified statements remain possible when the model includes these features.
+
+The study uses the exact integer energies of Full Turner 2004 \cite{mathews,turner} with the ViennaRNA \rna{-d2} dangle convention \cite{lorenz}. Subsystem~A adds the published modified-base corrections of ViennaRNA 2.8.0. Subsystem~B adds H-type pseudoknots and kissing hairpins with the constants of Dirks and Pierce \cite{dirks03}. Subsystem~C compares Full Turner 2004 with a control model whose loop terms ignore the letters. Table~\ref{tab:master} lists the result groups.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Theorem map. The counts refer to the 29 declarations of the axiom audit. Appendix~\ref{sec:index} lists every declaration.}
+\label{tab:master}
+\begin{tabularx}{\linewidth}{@{}lXlr@{}}
+\toprule
+Group & Statement & Section & Declarations\\
+\midrule
+M1--M2 & Global \mPsi{} and single-site I or \mA{} change the unique optimum & \ref{sec:switches} & 5\\
+M3 & Eterna100-V1 \#67 becomes designable with modified letters & \ref{sec:rescue} & 5\\
+M4 & A bulge target stays undesignable over all eight letters & \ref{sec:m4m5} & 2\\
+M5 & Hairpin families of every size with U and with \mPsi{} & \ref{sec:m4m5} & 3\\
+K1--K2 & Kissing hairpin and nested H-type designs & \ref{sec:knotdesigns} & 4\\
+K3 & Kissing hairpins with short stems have no design & \ref{sec:k3} & 3\\
+NC1--NC3 & Typed and floppy loop models: separations, modules, thresholds & \ref{sec:noncanon} & 7\\
+\midrule
+Total & & & 29\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\FloatBarrier
+
+\section{Models and certificates}\label{sec:methods}
+
+A structure \(S\) on a word \(w\) is a set of base pairs. A pair must be legal and must span at least four sites. The noncrossing case forbids interleaved pairs. Subsystem~B admits the crossings of Section~\ref{sec:knots}. The free energy \(E_w(S)\) is an exact integer in units of \(0.01~\kcal\) at \(37\degC\). This article states energies in \(\kcal\).
+
+A target \(T\) is the unique optimum of \(w\) with gap \(g>0\) if \(E_w(S)-E_w(T)\ge g\) for every compatible \(S\ne T\). The gap in the tables is the exact difference to the best other structure. A target is designable over an alphabet if some word over that alphabet has the target as its unique optimum. The probability of \(T\) is
+\[
+P_w(T)=\frac{\exp[-E_w(T)/(RT_0)]}{\sum_S \exp[-E_w(S)/(RT_0)]},\qquad T_0=310.15~\mathrm{K},
+\]
+where the sum runs over all compatible structures of the model. For Subsystem~B the sum includes every structure of the pseudoknot class.
+
+A certificate is finite data that the Lean kernel checks with \leanname{decide +kernel}. A soundness theorem connects the check to the statement. Zuker-type tables certify the minimum and the gap \cite{zuker}. McCaskill-type tables with checked bounds on the Boltzmann weights certify a lower bound on \(P_w(T)\) \cite{mccaskill}. A non-uniqueness proof gives a rival structure whose energy is not larger. The statements for all sizes or all words use structural arguments instead of finite tables. No proof uses floating-point arithmetic.
+
+\section{Parameter provenance}\label{sec:params}
+
+Every parameter comes from a primary publication or an official ViennaRNA 2.8.0 parameter file. The file \nolinkurl{PARAMETERS.md} records each source, checksum and convention.
+
+\paragraph{Full Turner 2004.} The base model reads \nolinkurl{rna_turner2004.par} of ViennaRNA 2.8.0 \cite{mathews,turner,lorenz}. The file is byte-identical to the copy in the sibling project \nolinkurl{turner-designability} \cite{td}. That project audits its 12,849 table entries against the Lean tables. This project uses those tables and their soundness theorems without change.
+
+\paragraph{Modified nucleotides.} Table~\ref{tab:modsources} lists the four parameter files. They hold 216 entries in total. The conversion from \(\kcal\) to integer units uses exact decimal arithmetic. ViennaRNA itself truncates a binary product, so 8 entries of the \mPsi{} set differ by \(0.01~\kcal\) from its internal values. The \mPsi{} set is a preprint \cite{kierzek26}. The results that depend on it inherit this status.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Modified-base parameter files of ViennaRNA 2.8.0. The last column counts the entries per context.}
+\label{tab:modsources}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+Letter & Primary source & Entries used\\
+\midrule
+\(\Psi\) & Hudson et al.\ 2013 \cite{hudson} & stacks 8, terminal 2\\
+\mPsi & Kierzek et al.\ 2026 \cite{kierzek26} & stacks 34, mismatches 89, 5\('\) dangles 16, 3\('\) dangles 16\\
+\mA & Kierzek et al.\ 2022 \cite{kierzek22} & stacks 15, terminal 2, mismatches 7, 5\('\) dangles 1, 3\('\) dangles 3\\
+I & Wright et al.\ 2007, 2018 \cite{wright07,wright18} & stacks 19, terminal 4\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The energy rule follows the soft-constraint code of ViennaRNA. The model first evaluates the fallback word, in which \(\Psi\) and \mPsi{} become U, \mA{} becomes A and I becomes G. For each context with a published value, the published value then replaces the Turner 2004 value of the fallback letters. A modified letter pairs only with the partners of its fallback letter. Without modified letters the model equals Full Turner 2004 (\leanname{Modified.modLoops_unmodified}).
+
+\paragraph{Stack orientation.} A stack with outer pair \((i,j)\) and inner pair \((k,l)\) is the doublet \(5'\text{-}ik\text{-}3'/3'\text{-}jl\text{-}5'\). Read from the other strand, it is \(5'\text{-}lj\text{-}3'/3'\text{-}ki\text{-}5'\). The files list each doublet in one orientation only. The model therefore looks up the direct key and, if that key is absent, the reversed key. The C++ engine, the Python evaluator and the Lean definition use the same rule. The regression word \rna{CACCAGCGCMGG} with \rna{..(((....)))} has energy \(-1.28~\kcal\) under this rule and \(-0.80~\kcal\) without the reversed lookup.
+
+\paragraph{Three deliberate differences.} The model differs from the ViennaRNA 2.8.0 code in three conventions. (1)~It uses the exact decimal values. (2)~For a mismatch or dangle at a modified closing pair, it takes the Turner reference value in the orientation of the call, as for canonical pairs. (3)~When both pairs of a stack hold the same modification, ViennaRNA reads only the outer pair and misses a doublet that the file lists in the other orientation. Eight stacks are affected. The model applies the reversed-key rule to them as well. A comparison with the ViennaRNA Python binding forced every compatible structure of 2,160 random words. The energies differ for 36,131 of 193,626 structures. The three conventions explain every difference.
+
+\paragraph{Pseudoknots.} Subsystem~B uses the constants of Dirks and Pierce \cite{dirks03}: \(\beta_1=9.6~\kcal\) for a pseudoknot in the exterior loop, \(\beta_{1m}=15.0~\kcal\) for a pseudoknot in a multiloop, and \(\beta_2=\beta_3=0.1~\kcal\) per stem and per unpaired gap site. Andronescu et al.\ list the same values \cite{andronescu}. Stems and gap contents use Full Turner 2004. Kissing hairpins lie outside the algorithmic class of Dirks and Pierce. The same energy function applies to them, as in HotKnots \cite{ren}.
+
+\paragraph{Non-canonical pairs.} The typed model is Full Turner 2004. Its tables for \(1\times1\), \(1\times2\) and \(2\times2\) internal loops, its first-mismatch terms and its special hairpins contain the measured contributions of non-canonical pairs. The floppy control model replaces every hairpin mismatch and every internal-loop closure term with the (N,\,N) entry of the same Turner table. It also removes the special hairpins. All other terms stay the same.
+
+\section{Subsystem A: modified nucleotides}\label{sec:modified}
+
+\subsection{Switches by global and single-site substitution}\label{sec:switches}
+
+Theorem M1 (\leanname{m1_global_m1Psi}) concerns two words. In each word, the global substitution U \(\mapsto\) \mPsi{} changes the unique optimum. Each optimum has probability at least \(95\%\) in its model. Table~\ref{tab:m1m2} gives the certified numbers. In each direction, the optimum of the other word is a rival that excludes the old target. The theorem therefore combines two certificates with two non-uniqueness proofs.
+
+Theorem M2 replaces one A. In \rna{GAAUGCCGGGGGGCGCUCUGGC}, the substitution A \(\mapsto\) I at site~2 (counted from 0) moves the hairpin from the 3\('\) side to the 5\('\) side. Both optima have probability above \(96\%\). In \rna{CCUCGCAUUCGCGGGGGUGAGUGC}, the substitution A \(\mapsto\) \mA{} at site~6 changes the optimum from a long 3\('\) hairpin to a short 5\('\) hairpin. Here the certified probabilities are \(81.71\%\) and \(79.37\%\). Figure~\ref{fig:switches} shows both switches.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Certified switches. Energies and gaps in \(\kcal\). Each probability is a certified lower bound. M1(a) word: \rna{CGUGUCAGUAGAUAUGGUGCUAAG}. M1(b) word: \rna{UGGUGUGUUUUUGUGUCU}.}
+\label{tab:m1m2}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Design & Model and optimum & \(E(T)\) & Gap & \(P(T)\) at least\\
+\midrule
+M1(a), 24 nt & U: \rna{((((((....))))))........} & \(-4.80\) & \(2.40\) & \(95.83\%\)\\
+ & \mPsi: \rna{.((((((.......))))))....} & \(-7.05\) & \(2.45\) & \(96.28\%\)\\
+M1(b), 18 nt & U: open chain & \(0.00\) & \(3.40\) & \(95.85\%\)\\
+ & \mPsi: \rna{.((((((....)))))).} & \(-4.51\) & \(3.03\) & \(97.81\%\)\\
+M2, A \(\mapsto\) I & before: \rna{....(((((((....)))))))} & \(-10.40\) & \(2.30\) & \(96.53\%\)\\
+ & after: \rna{(((((((....)))))))....} & \(-12.57\) & \(2.17\) & \(96.29\%\)\\
+M2, A \(\mapsto\) \mA & before: \rna{....((((((((....))))))))} & \(-10.90\) & \(1.00\) & \(81.71\%\)\\
+ & after: \rna{((((((....))))))........} & \(-10.25\) & \(0.92\) & \(79.37\%\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\input{figures/switches.tex}
+\end{tikzpicture}
+\caption{Single-site switches of Theorem M2. Arcs show the base pairs of the unique optimum. Blue marks the word before the substitution and red the word after it. The shaded site is the substituted A. The numbers give the energy and the gap in \(\kcal\) and the certified probability bound.}
+\label{fig:switches}
+\end{figure}
+
+A search for a stronger \mA{} switch ran 2.5 million iterations over five pairs of targets and sites. The best minimum of the two probabilities was \(79.4\%\), attained by the design in Table~\ref{tab:m1m2}. This result covers the searched targets only. A necessary condition for \(95\%\) on both sides follows from the Boltzmann weights of the two targets: their energy difference must shift by at least \(2RT_0\ln 19\approx3.63~\kcal\). This condition is not an upper bound on the shift that one \mA{} can produce.
+
+\subsection{Rescue of Eterna100-V1 \#67}\label{sec:rescue}
+
+The sibling project \nolinkurl{eterna-open} proves that 22 targets of Eterna100 \cite{eterna100,eterna100v2} have no design over A, C, G, U \cite{eo}. Each proof gives a motif and a rival structure, or a tree of several rivals. For the 14 targets that one rival refutes, the exact maximum of \(E(\text{rival})-E(\text{motif})\) over all words of an extended alphabet decides whether that rival still refutes the target. Bucket elimination computes this maximum. Table~\ref{tab:m3} gives the counts.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Eterna100 targets refuted by a single rival. Targets \#61 and \#92 share one motif. A rival that no longer refutes does not by itself make a target designable.}
+\label{tab:m3}
+\begin{tabularx}{\linewidth}{@{}lrX@{}}
+\toprule
+Alphabet & Rival still refutes & Targets that the rival no longer refutes\\
+\midrule
+A C G U & 14 & none\\
+A C G \mPsi{} (global U \(\mapsto\) \mPsi) & 6 & \#52, 61, 67, 72 (V1 and V2), 91, 92, 96\\
+A C G U \mA & 7 & \#52, 61, 67, 72 (V1 and V2), 80, 92\\
+A C G U I & 3 & 11 targets; \#57, 87 and 90 stay refuted\\
+all eight letters & 1 & 13 targets; only \#57 stays refuted\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Target \#67 of V1 has 61 sites. The target holds one long-range pair around a hairpin of four pairs. The rival keeps only the hairpin. Design searches found words over four extended alphabets whose unique optimum is the target. Theorem M3 (\leanname{m3_rescue_p67}) certifies these designs. Figure~\ref{fig:p67} shows the target, the rival and the certified bounds. For the first three alphabets the gap found equals the exact maximum of \(E(\text{rival})-E(\text{motif})\). These gaps are therefore the largest possible against this rival.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[anchor=west,font=\small\bfseries] at (-1.3,3.05) {(a) Target and rival, 61 nt};
+\input{figures/p67_arcs.tex}
+\begin{scope}[shift={(0,-4.1)}]
+\node[anchor=west,font=\small\bfseries] at (-1.3,3.35) {(b) Certified designs of \#67};
+\foreach \x/\t in {0/0,2.125/25,4.25/50,6.375/75,8.5/100}{
+  \draw[guide,densely dotted] ({2.6+\x},0) -- ({2.6+\x},2.85);
+  \node[font=\scriptsize,below] at ({2.6+\x},0) {\t\%};
+}
+\draw[redfold,densely dashed] ({2.6+8.075},0) -- ({2.6+8.075},2.85);
+\node[font=\scriptsize,text=redfold,above] at ({2.6+8.075},2.85) {95\%};
+\foreach \y/\lab/\p/\e/\g in {2.4/{A C G \mPsi}/41.65/-4.16/0.05, 1.75/{A C G U \mA}/49.06/-4.07/0.05, 1.1/{A C G U I}/94.13/-7.62/1.76, 0.45/{all eight}/95.37/-8.80/1.98}{
+  \node[anchor=east,font=\footnotesize] at (2.45,\y) {\lab};
+  \fill[bluefold] (2.6,\y-0.2) rectangle ({2.6+\p*0.085},\y+0.2);
+  \node[anchor=west,font=\scriptsize,fill=white,inner sep=1pt] at ({2.7+\p*0.085},\y) {\(\ge\p\%\); \(E=\e\), gap \(\g\)};
+}
+\end{scope}
+\end{tikzpicture}
+\caption{Theorem M3. (a) The target of Eterna100-V1 \#67 (blue) and the rival that refutes it over A, C, G, U (red). (b) Certified probability lower bounds of the four designs, with their energies and gaps in \(\kcal\).}
+\label{fig:p67}
+\end{figure}
+
+\subsection{An obstruction and two infinite families}\label{sec:m4m5}
+
+Theorem M4 (\leanname{m4_undesignable}) concerns the target \((( \cdot^b (x) ))\). A stem of two pairs closes the whole word. A bulge of \(b\) sites follows on the 5\('\) side, and \(x\) is any inner structure. For \(b\ge4\), no word over the eight letters A, C, G, U, \(\Psi\), \mPsi, \mA, I has this target as its unique optimum. The rival opens both outer pairs. The energy difference depends on only seven letters. A generated table gives its minimum over all letters as \(-3.54~\kcal\). The kernel checks the weaker bound \(-3.60~\kcal\), and the bulge initiation of at least \(3.60~\kcal\) offsets it. For four letters, three bulge sites already suffice \cite{td}. With modified letters, three sites do not suffice for this rival. The target then gains up to \(0.21~\kcal\) with inosine and up to \(0.34~\kcal\) with all eight letters.
+
+Theorem M5 gives hairpin families of every size. The words are \(\mathrm U^p\mathrm C^8\mathrm A^p\mathrm C\) and \((\mathrm{m^1\Psi})^p\mathrm C^8\mathrm A^p\mathrm C\). The target has \(p\) stacked pairs around a loop of eight C and one unpaired 3\('\) site. With U the target is the unique optimum for every \(p\ge8\), with energy \(6.30-0.90p\) and gap exactly \(0.40~\kcal\) (\leanname{m5_U}). With \mPsi{} it is the unique optimum for every \(p\ge6\), with energy \(6.33-1.23p\) and gap exactly \(0.73~\kcal\) (\leanname{m5_m1Psi}). The difference \(\Delta G(\mathrm{m^1\Psi})-\Delta G(\mathrm U)=0.03-0.33p\) holds for every \(p\ge1\) (\leanname{m5_ddG}). Each \mPsi\(\cdot\)A stack is \(0.33~\kcal\) more stable than the U\(\cdot\)A stack.
+
+\section{Subsystem B: complex pseudoknots}\label{sec:knots}
+
+The structure class contains noncrossing structures, H-type pseudoknots and kissing hairpins. A kissing hairpin has three stems: two hairpins and a stem that pairs their loops. A pseudoknot may occur in the exterior loop or in a multiloop, so an outer stem can enclose a pseudoknot. The gaps of a pseudoknot may contain noncrossing structures. Stems have no bulges. The modules \leanname{Sound}, \leanname{Check}, \leanname{Unique}, \leanname{Boltzmann} and \leanname{McCaskill} prove that the minimum and partition-function certificates are sound for the whole class.
+
+\subsection{Certified designs}\label{sec:knotdesigns}
+
+Table~\ref{tab:knots} lists the three designs, and Figure~\ref{fig:knots} draws their targets. Theorem K1 certifies a kissing hairpin with three stems of three pairs. Theorem K2 certifies an H-type enclosed in an outer stem and an H-type whose first gap holds a hairpin. Each target is the unique optimum of the whole class. Each probability exceeds \(95\%\).
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Certified pseudoknot designs. Energies and gaps in \(\kcal\).}
+\label{tab:knots}
+\begin{tabularx}{\linewidth}{@{}lXrrr@{}}
+\toprule
+Design & Word and target & \(E(T)\) & Gap & \(P(T)\) at least\\
+\midrule
+K1 & \rna{GGCAGCCAGCCCCGAGGCACGG}\newline\rna{(((.[[[.)))(((.]]].)))} & \(-8.80\) & \(2.60\) & \(96.56\%\)\\
+K2(a) & \rna{GGCCGCAGGGCGGACCCCGGACCGCCCACCGGGGAGCGGCC}\newline\rna{((((((.((((((.[[[[[[.)))))).]]]]]].))))))} & \(-26.50\) & \(2.30\) & \(95.85\%\)\\
+K2(b) & \rna{CCAGGGCUGCCCAAAGGGCUGCCGGUGCCCUGGCCCGGC}\newline\rna{(((((((.((((...)))).[[[[[.))))))).]]]]]} & \(-24.20\) & \(2.60\) & \(96.81\%\)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\input{figures/knots.tex}
+\end{tikzpicture}
+\caption{Targets of Theorems K1 and K2. Blue arcs above the backbone are the pairs in round brackets. Red arcs below the backbone are the pairs in square brackets, which cross the blue pairs.}
+\label{fig:knots}
+\end{figure}
+
+\subsection{Obstructions}\label{sec:k3}
+
+Theorem K3 (\leanname{kiss_short_stems}) concerns a kissing hairpin that spans the word. Each of its three stems has at most two pairs, and its gaps hold at least three elements in total. No word has this structure as its unique optimum. The three stems gain at most \(10.2~\kcal\). The kissing hairpin pays \(\beta_1+3\beta_2=9.9~\kcal\) plus \(0.1~\kcal\) per gap element, so at least \(10.2~\kcal\). A structure without the knot is therefore at least as good.
+
+The instance \rna{kiss26} has stems of two pairs and a hairpin of three pairs in its middle gap. The word \rna{GGAGGACCGGGGAAACCCGGACCACC} gives it the energy \(-3.00~\kcal\) (\leanname{kiss26_negative}). The target still has no design (\leanname{kiss26_undesignable}). A negative energy is therefore not sufficient for designability in this class.
+
+\subsection{A kissing family: computed sizes}\label{sec:k4}
+
+The word of K1 extends to a family with \(p\) pairs in each stem:
+\[
+w(p)=\mathrm G^{p-1}\,\mathrm{CAG}\,\mathrm C^{p-1}\,\mathrm{AG}\,\mathrm C^{2p-2}\,\mathrm{GA}\,\mathrm G^{p-1}\,\mathrm{CAC}\,\mathrm G^{p-1},
+\]
+with \(6p+4\) sites. The exact dynamic program over the whole class computed every \(p\) from 3 to 24. In each case the target is the unique MFE, with energy \(20.90-9.90p\) and gap \(2.60~\kcal\). The probability is \(96.56\%\) at \(p=3\) and \(96.83\%\) from \(p=5\) onward. These numbers are computed results. No Lean theorem covers the family for all \(p\).
+
+The induction of M5 does not transfer to this family. Its key lemma limits the compatible structures to one top-level helix. Its interior bound uses the two homogeneous blocks of the hairpin word. The kissing word has three interleaved stems. A rival can enclose a knot in an outer arc, and each H-type or kissing component can carry independent gap structures. A proof must bound rivals that redistribute stacks among these components or save a knot or loop penalty. A count of G--C pairs does not fix the number of adjacent stacks or the loop penalties. A new global bound is therefore necessary.
+
+\subsection{Benchmarks}\label{sec:benchmark}
+
+Two public target sets test the coverage of the class: OpenKnot57 and PseudoBase++-339 \cite{taufer,batenburg}. The PseudoBase servers did not answer. Both sets therefore come from the evaluation data of a public repository, and the checksums of the files match its manifest \cite{knitnet}. Table~\ref{tab:bench} gives the results. All H-type targets lie in the class. Most targets with three or more mutually crossing stems do not. Native sequences of at most 100 nt rarely fold to their target in this model (16 of 193). The model is thus a weak predictor of natural pseudoknots. The certified designs above nevertheless fold to their targets with high probability.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Coverage of the pseudoknot class. The last two columns use native sequences of at most 100 nt with canonical pairs.}
+\label{tab:bench}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Set & Targets (H / K) & In the class (H / K) & Native folded & Target is unique MFE\\
+\midrule
+OpenKnot57 & 57 (11 / 46) & 18 (11 / 7) & 15 & 4\\
+PseudoBase++-339 & 339 (179 / 160) & 183 (179 / 4) & 178 & 12\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Subsystem C: non-canonical pairs in loops}\label{sec:noncanon}
+
+The typed and floppy models of Section~\ref{sec:params} differ only in hairpin and internal loops. A \GA{} first mismatch in an internal loop is a sheared pair in the Leontis--Westhof classification \cite{leontis}. A tandem sheared \GA{} is a \(2\times2\) loop with both strands \(5'\)-GA-\(3'\). A kink-turn is a three-site bulge followed by a tandem sheared \GA{} \cite{klein,petrov}. In secondary-structure terms it is a \((b+2)\times2\) internal loop. Neither model gives these modules an energy of their own. Their stability comes only from the Turner loop terms of their letters.
+
+Theorem NC1 (\leanname{nc1_two_way}) separates the two models in both directions. The word \rna{CGAUUGACUCCUCCGGGAGGAGAUCA} has a target with a tandem sheared \GA{} loop. The target is the unique optimum in the typed model, with gap \(3.10~\kcal\) and probability at least \(98.13\%\). In the floppy model it is not the unique optimum. The word \rna{AGCGUACUCGGGUACGCGAGGUCGU} shows the reverse. Its floppy optimum has gap \(2.50~\kcal\) and probability at least \(95.24\%\). In the typed model a rival with a U\(\cdot\)U and sheared \GA{} loop is better.
+
+Theorem NC2 certifies two typed designs (Figure~\ref{fig:noncanon}a). The first has a tandem sheared \GA{} loop, with energy \(-19.80~\kcal\), gap \(3.80~\kcal\) and probability at least \(99.74\%\). The second has a kink-turn-like loop, with energy \(-15.90~\kcal\), gap \(3.80~\kcal\) and probability at least \(99.57\%\). The declaration \leanname{nc2_modules} checks that the two loops have the letters of these modules.
+
+Theorem NC3 concerns the target \((( \cdot^a (x) \cdot\cdot ))\) with the letters of the kink-turn. In the typed model, no word has this target for \(a\ge6\), for every inner structure \(x\) (\leanname{nc3_typed}). In the floppy model, no word at all has it for \(a\ge5\) (\leanname{nc3_floppy}). At \(a=5\) the typed model has a design:
+\[\rna{GCGAAGAGCCCGCCUCGGCGGGUGAGC},\quad \rna{((.....((((((....))))))..))}.\]
+Its energy is \(-13.20~\kcal\), its gap is \(0.80~\kcal\) and its probability is at least \(72.30\%\). The floppy model excludes this design (\leanname{nc3_sharp}). Figure~\ref{fig:noncanon}b summarizes the thresholds.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[anchor=west,font=\small\bfseries] at (-2.6,3.35) {(a) Typed designs with non-canonical loops};
+\input{figures/noncanon.tex}
+\begin{scope}[shift={(0,-3.2)}]
+\node[anchor=west,font=\small\bfseries] at (-2.6,2.1) {(b) Thresholds of NC3 for the target \((( \cdot^a (x) \cdot\cdot ))\)};
+\foreach \a [count=\k] in {3,4,5,6,7,8}{
+  \node[font=\footnotesize] at ({1.4*\k},1.45) {\(a=\a\)};
+}
+\node[anchor=east,font=\footnotesize] at (0.6,0.9) {typed};
+\node[anchor=east,font=\footnotesize] at (0.6,0.3) {floppy};
+\foreach \k/\c/\t in {1/white/{open},2/white/{open},3/greenfold!35/{design},4/redfold!30/{none},5/redfold!30/{none},6/redfold!30/{none}}{
+  \draw[guide,fill=\c] ({1.4*\k-0.62},0.68) rectangle ({1.4*\k+0.62},1.12);
+  \node[font=\scriptsize] at ({1.4*\k},0.9) {\t};
+}
+\foreach \k/\c/\t in {1/white/{open},2/white/{open},3/redfold!30/{none},4/redfold!30/{none},5/redfold!30/{none},6/redfold!30/{none}}{
+  \draw[guide,fill=\c] ({1.4*\k-0.62},0.08) rectangle ({1.4*\k+0.62},0.52);
+  \node[font=\scriptsize] at ({1.4*\k},0.3) {\t};
+}
+\node[font=\footnotesize] at (9.3,0.6) {\(\cdots\)};
+\end{scope}
+\end{tikzpicture}
+\caption{Subsystem C. (a) Targets of NC1 (first word) and of the kink-turn design of NC2. Green marks the tandem sheared \GA{} sites. (b) Thresholds of Theorem NC3. ``None'' means that no word has the target as its unique optimum; in the typed model this holds for the kink-turn letters and every inner structure. ``Design'' marks the certified word of \leanname{nc3_sharp}. ``Open'' means that the study states no result.}
+\label{fig:noncanon}
+\end{figure}
+
+\section{Verification}\label{sec:verification}
+
+Numerical gates compare the C++ engines with brute-force enumeration before any certificate is generated. Table~\ref{tab:gates} lists them. A separate Python evaluator checks the modified-base energies against the C++ engine.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Numerical gates. ``Deviation'' is the largest difference in the partition function and the probabilities between the dynamic program and enumeration.}
+\label{tab:gates}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Gate & Result\\
+\midrule
+1, parameters & 216 modified-base entries equal the JSON files; the floppy tables equal the (N,\,N) Turner entries; the Turner file equals the sibling copy\\
+2A, modified bases & C++: 2,400 words of length 8--16 over six alphabets, 215,085 structures, 0 mismatches, deviation \(4.4\times10^{-15}\). Python: 2,160 words, 193,626 structures, 0 energy or MFE mismatches. Both give \(-1.28~\kcal\) for the regression word\\
+3A, pseudoknots & 1,500 words of length 8--16, 890,182 structures (731,506 knotted, 167,371 kissing, 250,452 with a knot inside a helix), 0 duplicate pair sets, 0 mismatches, deviation \(5.0\times10^{-14}\)\\
+4A, non-canonical & 1,000 words \(\times\) 2 models, length 8--15, 104,364 structures, 0 mismatches, deviation \(3.6\times10^{-15}\)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The clean verification ran on a macOS arm64 machine. The script \nolinkurl{tools/reproduce.sh} rebuilt the C++ tools and repeated the gates. It reproduced the M3 table and the benchmark table byte for byte and checked the four energies of \#67. It then called \nolinkurl{formal/verify_all.sh}. This script uses Lean and Mathlib v4.34.0-rc1. It cleans the project build, builds one module at a time and replays each module with \leanname{leanchecker}.
+
+The run built and replayed 44 modules, including the sibling modules that this project imports. The 31 Lean files of the project hold 2,781 theorems. The 29 headline declarations depend only on \leanname{propext}, \leanname{Classical.choice} and \leanname{Quot.sound}. The source scan found no \leanname{sorry}, \leanname{admit}, \leanname{axiom}, \leanname{native_decide}, \leanname{implemented_by} or \leanname{extern}. The generators reproduced the eight certificate files byte for byte. No file of a sibling project changed. The largest process used 8.41~GB of memory. The run took 70 minutes.
+
+\section{Scope and limitations}\label{sec:scope}
+
+Table~\ref{tab:scope} separates the statements that Lean proves from the results that only computation supports. A computed result holds for the stated inputs. It depends on the correctness of the tested C++ and Python programs.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Status of each result.}
+\label{tab:scope}
+\begin{tabularx}{\linewidth}{@{}XX@{}}
+\toprule
+Proved in Lean (kernel-checked) & Computed only\\
+\midrule
+M1--M5, including the families of M5 for all sizes & The counts of Table~\ref{tab:m3} (bucket elimination)\\
+K1--K3, including K3 for every word & The kissing family for \(p=3,\dots,24\)\\
+NC1--NC3, including NC3 for every inner structure & The \mA{} search and its best value of \(79.4\%\)\\
+Soundness of the minimum and probability certificates of the three models & The benchmark coverage of Table~\ref{tab:bench}\\
+ & The comparison with the ViennaRNA Python binding\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The models restrict every result. The modified bases use the correction scheme of ViennaRNA with its published tables. A context without a published value keeps the value of the fallback letter. The \mPsi{} parameters come from a preprint. The temperature is \(37\degC\) only. The pseudoknot class has H-types and kissing hairpins only, with the Dirks--Pierce constants. Structures with three or more mutually crossing stems lie outside it. The non-canonical study models these pairs only through the Turner 2004 loop tables and has no explicit non-canonical stems.
+
+Several questions remain open. M3 rescues one target. For the other 12 targets whose single rival no longer refutes them, designability over the extended alphabets is unknown. The eight targets with tree certificates were not examined again. The \mA{} switch does not reach \(95\%\) on both sides. The kissing family has no proof for all sizes, for the reasons in Section~\ref{sec:k4}.
+
+\section*{Data and code availability}
+\begingroup\raggedright
+The repository is \url{https://github.com/sparklesviii23/bio-works}. This project is the directory \href{https://github.com/sparklesviii23/bio-works/tree/main/rna-mod-and-knots}{\nolinkurl{rna-mod-and-knots/}}.
+It imports the Lean libraries of the sibling directories \nolinkurl{turner-designability/} and \nolinkurl{rna-switches-and-knots/} and reads the Eterna100 certificates of \nolinkurl{eterna-open/}, without changes.
+The script \nolinkurl{formal/verify_all.sh} runs the Lean verification. The script \nolinkurl{tools/reproduce.sh} repeats the numerical gates and then the verification.
+The files \nolinkurl{MODIFIED_KNOTS_NONCANON_RESULTS.md} and \nolinkurl{PARAMETERS.md} give every theorem name, word, structure, parameter source and checksum.
+The parameter data come from ViennaRNA 2.8.0, with credit to the ViennaRNA developers and the Institute for Theoretical Chemistry, University of Vienna.
+\par\endgroup
+
+\FloatBarrier
+\appendix
+\section{Index of headline declarations}\label{sec:index}
+The audit file \nolinkurl{formal/audit/Headline.lean} prints the axioms of each declaration below. The full Lean name is the namespace followed by the listed name.
+\input{theorem-index.tex}
+
+\input{references.tex}
+\end{document}
