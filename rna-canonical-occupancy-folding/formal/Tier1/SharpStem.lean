@@ -3,7 +3,7 @@ A sharp ceiling for stems: all sets of pairwise non-neighbouring openings.
 
 * `stem_sharp`: a stem with `p + 1` pairs and arbitrary stacks, bulges and internal loops has `P ≤ (1 + δ - δ²)^(-p)` for every word.
 * `stem_half`, `stem_ninety`: `P ≥ 1/2` implies at most 82,140 pairs, `P ≥ 9/10` at most 12,486 pairs.
-The C++ program finds a word with 8,600 pairs and `P = 0.901` (see `TIER1_RESULTS.md`), so the second number is sharp up to a factor
+The C++ program finds a word with 8,600 pairs and `P = 0.901` (see `CANONICAL_OCCUPANCY_FOLDING_RESULTS.md`), so the second number is sharp up to a factor
 of 1.5.
 Author: Pomirleanu Vlad-Andrei
 -/

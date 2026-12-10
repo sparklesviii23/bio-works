@@ -48,7 +48,7 @@ bash verified-folding/formal/verify_all.sh     # 39 modules, 66 headline theorem
 
 Each script builds the modules one at a time with `LEAN_NUM_THREADS=1` (the Lake of Lean 4.34.0-rc1 has no job limit), replays every module with `leanchecker`, audits the axioms of the headline theorems, scans the sources for `sorry`, `native_decide`, added axioms and similar tokens, and compares the Lean parameter tables with `data/vienna/rna_turner2004.par`.
 The logs of the last runs are [`formal/verify_all.log`](formal/verify_all.log) and [`verified-folding/formal/verify_all.log`](verified-folding/formal/verify_all.log).
-The modules of `verified-folding/formal/Tier1` are also part of [`../rna-tier1-frontiers`](../rna-tier1-frontiers/); here they are compiled against `formal/` directly.
+The modules of `verified-folding/formal/Tier1` are also part of [`../rna-canonical-occupancy-folding`](../rna-canonical-occupancy-folding/); here they are compiled against `formal/` directly.
 
 ## Reproduction of the data
 

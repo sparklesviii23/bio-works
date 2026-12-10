@@ -33,4 +33,4 @@
 
 ## Literature
 
-* Section 8 of `TIER1_RESULTS.md`. The important finds are the preprint by Foote (same theorem as `isolated_NPComplete`) and the WABI 2026 paper on stack maximization (closest model).
+* Section 8 of `CANONICAL_OCCUPANCY_FOLDING_RESULTS.md`. The important finds are the preprint by Foote (same theorem as `isolated_NPComplete`) and the WABI 2026 paper on stack maximization (closest model).

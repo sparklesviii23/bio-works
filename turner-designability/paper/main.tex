@@ -908,7 +908,7 @@ The cubic bounds count steps on a random-access machine; integer sizes and logar
 Designability in the full model is in NP (\cref{thm:np}).
 NP-hardness is not proved.
 The known reduction for the maximum-pair model~\cite{pomirleanu2026complexity} does not transfer: its targets have no stacked pairs, and they have positive energy for every word in this model, so none of them is designable.
-This is proved in Lean in the companion development~\cite{pomirleanu2026tier1} (declaration \lean{reduce\_collapse}); it is not part of the present package.
+This is proved in Lean in the companion development~\cite{pomirleanu2026canonical} (declaration \lean{reduce\_collapse}); it is not part of the present package.
 \end{enumerate}
 
 \begin{table}[!htbp]
@@ -936,7 +936,7 @@ traps, barrier bounds and the unavoidable trap & shortest paths, trajectories of
 
 The package has two Lean projects (\cref{tab:modules}).
 \code{formal/} contains the core model (\code{Turner.*}, Lean core library only) and the full model with all results of \cref{sec:designs,sec:kinetics,sec:robust} (\code{FullTurner.*}, Mathlib).
-\code{verified-folding/formal/} contains the verified programs and the decay theorems (\code{Tier1.*}); these 20 modules are taken unchanged from the companion development~\cite{pomirleanu2026tier1}, apart from one reference in a comment.
+\code{verified-folding/formal/} contains the verified programs and the decay theorems (\code{Tier1.*}); these 20 modules are taken unchanged from the companion development~\cite{pomirleanu2026canonical}, apart from one reference in a comment.
 It compiles the modules of \code{formal/} that it needs from their source folder into its own build folder, and it shares the Mathlib copy of \code{formal/}.
 The generated modules (parameter tables, certificates, decision trees, cross-check data) are written by Python scripts in \code{tools/} from the outputs of the C++ programs; the kernel checks them, so the scripts are not trusted.
 

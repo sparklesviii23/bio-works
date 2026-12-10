@@ -41,7 +41,7 @@ The target decides which bridges see each other, and this gives not-all-equal 3-
 **Prior announcement.** J. Foote announced the case of model 1 earlier and independently, with a different proof: *RNA inverse folding without prescribed bases is NP-complete in the Watson–Crick maximum-pair model*, preprint, Zenodo, 30 November 2026, [doi:10.5281/zenodo.24676172](https://doi.org/10.5281/zenodo.24676172).
 The present work covers all four models with one construction and checks the reduction end to end in Lean 4.
 
-**The other side.** The paper also summarizes results of the sibling folder [`../rna-tier1-frontiers/`](../rna-tier1-frontiers/) and cites them without change.
+**The other side.** The paper also summarizes results of the sibling folder [`../rna-canonical-occupancy-folding/`](../rna-canonical-occupancy-folding/) and cites them without change.
 If the target and all rivals must be canonical (every pair stacked), every target with at most four helices per loop is designable (`canonical_collapse`, `canonical_zero`), and with `θ ≥ 1` the same holds for five helices with one excluded shape (`canonical_five`).
 The stacked versions of the targets of models 1–3 are designable for every formula (`stacked_zero`, `stacked_theta`).
 Loops with more than 504 inner helices are never designable (`canonical_degree`).

@@ -10,7 +10,7 @@ Energies are in dcal/mol (100 dcal/mol = 1 kcal/mol). The thermodynamic model is
 
 | | |
 |---|---|
-| Results, with all numbers and declarations | [`TIER1_RESULTS.md`](TIER1_RESULTS.md) |
+| Results, with all numbers and declarations | [`CANONICAL_OCCUPANCY_FOLDING_RESULTS.md`](CANONICAL_OCCUPANCY_FOLDING_RESULTS.md) |
 | Specification of the verified dynamic programs | [`VERIFIED_DP_SPEC.md`](VERIFIED_DP_SPEC.md) |
 | Research record, with failed attempts | [`research.md`](research.md) |
 | Lean 4 proofs | [`formal/`](formal/), run `bash formal/verify_all.sh` |
@@ -27,7 +27,7 @@ The canonical and Turner results are summarized and cited in the manuscript of [
 | **Occupancy ceiling** | For every word and every structure with `p` pairs, the Boltzmann probability satisfies `P³⁸ ≤ (1 + δ)^(-p)` with `δ = e^(-720/RT)`, so `P → 0` as `p → ∞` (Lean). A probability of at least 0.9 allows at most 12,486 pairs in a stem (Lean); the best computed design has 8,600 pairs. | `universal_ceiling`, `occupancy_vanishes`, `stem_ninety` |
 | **Verified folding algorithms** | Zuker minimum free energy with traceback and McCaskill partition function, exact for interior loops of every size, at most `240 (n+1)³` steps (`1130 (n+1)³` with traceback) (Lean). | `zuker_mfe_exact`, `zuker_fold_exact`, `mccaskill_Z_exact`, `total_steps` |
 
-The declarations are in the namespace `Tier1` (canonical results in `Tier1.Canonical`); `TIER1_RESULTS.md` lists all of them, with the conditions of each theorem.
+The declarations are in the namespace `Tier1` (canonical results in `Tier1.Canonical`); `CANONICAL_OCCUPANCY_FOLDING_RESULTS.md` lists all of them, with the conditions of each theorem.
 
 ## Verification
 
