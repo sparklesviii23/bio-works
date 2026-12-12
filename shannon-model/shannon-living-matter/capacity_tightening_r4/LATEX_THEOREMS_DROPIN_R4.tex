@@ -1,0 +1,233 @@
+% Append immediately after the Round 3 insert. Uses its notation and labels.
+\paragraph{Disjoint checks inside a loop and all exclusions through span 19.}
+Continue with the integer single-stem model and notation of
+Theorem~\ref{x:capacity-r3}. All terminating decimals in the
+inequalities below denote rationals.
+
+\begin{xresult}[{[EXACT BOUND]}]\label{x:capacity-r4}
+The single-stem capacity in bits/nt satisfies
+\[
+ 1.76134910 < \log_2(3.39015) \le \Cz
+ \le \log_2(3.857708) < 1.94774395 .
+\]
+\end{xresult}
+\begin{proof}
+\emph{Lower bound.}
+Use the same eleven-letter graph, $h,L,B_d,\eta_d$ and retained
+templates as in the preceding proof. Replace $r$ by the new
+certificate column and set $b=3.39015$. On a first failed extension
+choose a negative stem of minimum span. It ends at the new letter,
+since the preceding word was good. If necessary break ties by
+minimum arm length. Every negative proper sub-arm with its forced
+opposite would have smaller span or smaller arm length, so the
+selected template was retained.
+
+For a retained left arm $u$ of length $k$, write $z_0=A_{\mathrm{rc}(u)}r$.
+Sweep left from the right arm, considering $j=1,\ldots,20$
+loop letters, stopping at $\ell$ if earlier. Initially put $p=0$.
+For each $3\le a\le\min(5,k,j-p)$ form the set $S_{j,a}$ of
+distinct length-$a$ segments $w$ of $u$ such that, for some
+occurrence with $i$ letters of $u$ following it,
+\[
+ g=j-a+i\ge3,\qquad e(w)+\mathrm{hp}(g)<0 .
+\]
+If any set is nonempty choose the least such $a$ and set $p=j$.
+At this step exclude exactly these words from the first $a$
+positions of the current $j$-letter loop suffix. Indeed,
+$\mathrm{rc}(w)$ starts $i$ places into $\mathrm{rc}(u)$.
+A match would therefore give a negative stem beginning in the
+loop and ending no later than the selected stem, a contradiction.
+
+All previous tests lie inside the last $j-a$ letters by the
+restriction $a\le j-p$. The words at the current test are mutually
+exclusive. Thus for the discounted column with these tests the
+exact update is
+\[
+ z_j=b^{-1}Az_{j-1}-b^{-a}\sum_{w\in S_{j,a}} A_w z_{j-a},
+\]
+omitting the subtraction at steps without a test. Keep lower and
+upper columns with directed integer rounding, using respectively
+the floor and ceiling of $2^{32}/b$ divided by $2^{32}$,
+and rounding products outwards. In a subtraction use the opposite
+enclosure for the subtrahend. Lower bounds may be clipped at zero.
+
+Take $Y_{u,\ell}=z_\ell$ for $\ell\le20$. Otherwise choose
+$c_u$ with $z_{20}\le c_u h$ and take
+$Y_{u,\ell}=c_u\eta_d(L/b)^d h$ with $d=\ell-20$.
+The earlier $d$ loop letters still obey the internal test defining
+$B_d$. The checker verifies \eqref{eq:r3-charge} for these upper
+charges in all 14978 rows. Every first failure has at least one
+selected witness counted by the charges. The divergent-series
+argument therefore still applies. Both GC exception checks of
+the preceding proof pass with the new $b$, so the global inclusive
+GC interval is preserved.
+
+\emph{Upper bound.}
+Use all negative stems through span 19 and every four-run, removing
+duplicates and words with a forbidden proper factor. This gives
+297031500 minimal exclusions. Dropping the GC and quadruplex tests
+here gives a superset. The two initial inequalities at $3.7$
+in the preceding proof hold for the new counts. Applying
+\eqref{eq:r3-root} and \eqref{eq:r3-overlap} for 14 alternating
+passes gives the growth factor enclosure
+\[
+ 3.857450\le\alpha_{19}\le3.857708.
+\]
+Use grid $1/65535$ for the columns, $1/(512\cdot65535)$ for losses,
+and $10^{-6}$ for the root. Reciprocal powers are computed recursively
+on the grid $2^{-32}$ with outward rounding. Overlaps through
+length 12 are summed by suffix, propagating each sum to shorter
+suffixes with a further reciprocal per letter. Prefix sums then
+accumulate the matching losses for each destination. Longer
+overlaps give 544279123 nonempty intervals of lexicographically
+consecutive destinations. A proper suffix of a minimal exclusion
+cannot have a forbidden prefix, so padding shorter destinations
+with zeros introduces no spurious interval match.
+
+For clarity, let $S=512\cdot65535$. The long-overlap difference
+array uses arithmetic modulo $2^{32}$. At any destination and
+fixed shift $d=|g|-t$, there are at most $7-d$ possible lengths
+$t\ge13$, with at most $4^d$ sources each. Reciprocal rounding
+has error less than $2\cdot2^{-32}$ by geometric summation.
+Thus each reconstructed nonnegative loss in integer units is at most
+\[
+ \sum_{d=1}^{6}(7-d)4^d(S/3.7^d+3)<2^{32}.
+\]
+Consequently the residues recover the true integer sums exactly.
+The logarithm comparisons use rational series bounds.
+\end{proof}
+
+\paragraph{A uniform bound on the number of long continuations.}
+For a history $y$ satisfying the run and single-stem tests, let
+$D_k(y)$ count distinct length-$k$ words which, appended to $y$,
+are the entire right arm of a negative stem ending at the new end.
+No independence or stationarity of $y$ is assumed.
+
+\begin{xresult}[{[EXACT BOUND]}]\label{x:arm-tail}
+For $k\ge12$ and every such $y$,
+\[
+ D_k(y)\le 28+2\rho^k,\qquad \rho=3.127.
+\]
+\end{xresult}
+\begin{proof}
+A fixed loop length determines at most one left arm in $y$, hence
+one continuation. Loops from 3 to 30 contribute at most 28.
+For the other continuations, choose one witnessing length each.
+The lengths are distinct, as are the left arms. Write $s(u)$ for
+the sum of the magnitudes of stacks in $u$ and put $t=1.00668$.
+For $\ell>30$, strict negativity and the integer loop formula imply
+\[
+ (2606/25)\log_2(\ell/30)<s(u)-630,\qquad
+ \ell<30t^{s(u)-630},
+\]
+since the omitted terminal penalty is nonnegative, the threshold
+on the right is an integer and $t^{2606}\ge2^{25}$.
+If $D$ continuations remain, summing squares gives
+\[
+ D^3/3\le \sum_{i=1}^{D}i^2
+ \le 900 t^{-1260}\sum_{u}t^{2s(u)} .
+\]
+Here the last sum may include all length-$k$ words obeying the run
+test and avoiding negative stems through span 13.
+
+Let $M_{ab}=\lceil 10^6 t^{-2\mathrm{st}(a,b)}\rceil/10^6$.
+On the 14470730 internally legal twelve-letter contexts for these
+tests, let $H$ append a letter $b$ with weight $M_{ab}$, where
+$a$ is the previous letter, rejecting forbidden endings through
+span 13. Start with $x_0=10^6\iota$ and set
+$x_{j+1}=\iota+\lfloor Hx_j/30\rfloor$ componentwise. The verifier
+checks $Hx_{60}\le30.55x_{60}$ and
+$\max x_{60}\le20\min x_{60}$. Put $V=\iota^\top M^{11}\iota$,
+where here the columns have size four. Ignoring restrictions in
+the first twelve letters only increases the starting weight. Hence
+\[
+ \sum_u t^{2s(u)}
+ \le 20V(30.55)^{k-12},\qquad
+ 30.55<\rho^3,\quad 2700\cdot20V<8t^{1260}\rho^{36}.
+\]
+Combining the inequalities proves $D<2\rho^k$.
+\end{proof}
+
+\paragraph{A sufficient test for the capacity tail.}
+Let a finite deterministic labelled graph from a fixed start obey
+the run and quadruplex tests and forbid all negative stems with
+at most $K$ pairs, $K\ge11$, for every loop length. For fixed $K$
+there are finitely many relevant loops because the loop cost tends
+to infinity. Suppose $Ar\ge\lambda r$, $r>0$, and put
+$R=\max r/\min r$. For $\beta>\rho$ define
+\[
+ T_K(\beta)=\beta\left(
+  \frac{28\beta^{-K-1}}{1-\beta^{-1}}+
+  \frac{2(\rho/\beta)^{K+1}}{1-\rho/\beta}\right).
+\]
+If $\lambda-\beta\ge R T_K(\beta)$ and the number of paths
+violating the global GC test is $O(\theta^n)$ for some
+$\theta<\beta$, then $\Cz\ge\log_2\beta$.
+
+Indeed, let $W_n$ be the sum of endpoint weights of length-$n$
+paths that also pass the remaining stem tests. On a first failure
+delete the entire offending right arm. This leaves an already
+good prefix. Determinism and Theorem~\ref{x:arm-tail} give
+\[
+ W_n\ge\lambda W_{n-1}-
+ R\sum_{k=K+1}^n (28+2\rho^k) W_{n-k}.
+\]
+Induction yields $W_n\ge\beta W_{n-1}$, since the total charge
+relative to $W_{n-1}$ is at most $R T_K(\beta)$. Dividing by the
+maximum weight and removing the GC exceptions gives the claim.
+
+For example, $T_{100}(3.8)<1.21\cdot10^{-7}$. This is a discounted
+continuation count. The concentration factor $R$ and the GC
+hypothesis are still required. If a sequence of such graphs has
+$\lambda_K\to\lambda_*>\rho$ with $\log_2\lambda_*$ also an upper
+bound, $\limsup R_K^{1/K}<\lambda_*/\rho$, and GC exception
+growth uniformly below $\lambda_*$, the test proves equality
+by taking fixed $\beta$ arbitrarily close to $\lambda_*$ from
+below and then $K$ large. These hypotheses remain open for
+the present model.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\multicolumn{3}{c}{\textsf{[EXACT BOUND]}\quad Single-stem $\Cz$ in bits/nt}\\
+Refinement & Lower, rounded down & Upper, rounded up\\
+\midrule
+Round 2 & 1.75475925 & 1.94997636\\
+Round 3 & 1.76109800 & 1.94884041\\
+Round 4 & 1.76134910 & 1.94774395\\
+\bottomrule
+\end{tabular}
+\end{center}
+The new checks are implemented in
+\texttt{verify\_all\_certificates\_r4.py} independently of Lean.
+
+\paragraph{Conversion to a span cutoff.}
+\textsf{[EXACT BOUND]} Set $S_K=2K+\lceil30t^{224(K-1)-630}\rceil$
+for $K\ge11$, with $t=1.00668$. A full span test through $S_K$
+covers all stems with at most $K$ pairs that can be negative,
+because each stack magnitude is at most 224 and the loop bound
+above applies beyond 30. Given $S\ge S_{11}$ choose the largest
+$K$ with $S_K\le S$. Then $S<S_{K+1}\le33t^{224K}$, since
+$t^{224}>2$ and $2K+3\le3\cdot2^K$. We have
+\[
+ T_K(\beta)\le
+ \left(\frac{28}{1-1/\beta}+\frac{2\rho}{1-\rho/\beta}\right)
+ (\rho/\beta)^K.
+\]
+At $(b,p,c)=(3.39,19,121)$ and $(3.8,8,74)$ the parenthesis at
+$b$ is less than $c$, and $t^{224}(\rho/b)^p<1$.
+Consequently $T_K(\beta)<c(33/S)^{1/p}$ for $\beta\ge b$.
+These rational comparisons are checked by \texttt{verify\_span.py}.
+
+For instance, take the graphs of the full span-$S$ tests, runs
+and quadruplexes, with the global GC filter deferred. Their growth
+factors decrease to some $\lambda_*\ge3.39015$. In each graph
+choose an irreducible component attaining the growth factor and
+its positive right Perron column. If its ratio $R_S=o(S^{1/19})$
+and the limsup over $S$ of the exponential growth factors of
+GC exceptions there is below $\lambda_*$, then
+$\Cz=\log_2\lambda_*$. Indeed, apply the sufficient test with
+any fixed $\beta$ sufficiently close to $\lambda_*$ from below.
+The upper bound follows from containment. Neither the ratio condition
+nor this control of GC exceptions is assumed in the numerical interval.

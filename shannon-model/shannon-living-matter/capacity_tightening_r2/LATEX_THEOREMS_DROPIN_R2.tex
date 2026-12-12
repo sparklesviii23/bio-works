@@ -1,0 +1,212 @@
+% Uses the paper's xresult environment, \Cz, amsmath, amsthm and booktabs.
+% Can follow the first refinement or stand immediately after Phase 6.
+\paragraph{Ten-letter windows and a span-18 upper relaxation.}
+We retain the single-stem model at threshold zero, including the integer
+loop function at every missing table entry. The global GC interval is
+inclusive.
+
+\begin{xresult}[{[EXACT BOUND]}]\label{x:capacity-r2}
+With $b=33747/10000$ and $u=1931841/500000$,
+\[
+ 1.75475925 < \log_2 b \le \Cz \le \log_2 u < 1.94997636
+ \qquad\text{bits/nt}.
+\]
+\end{xresult}
+\begin{proof}
+\emph{The restricted language.}
+The certificate lists 376808 allowed ten-letter windows as a bit set.
+Use the nine-letter context graph with one transition per allowed
+window, labelled by the appended letter. Every window avoids four-runs
+and three consecutive G's, and its reverse complement is absent.
+Consequently any emitted word of length at least ten meets the run and
+quadruplex constraints, and no stem has ten or more pairs.
+
+Complete the graph with a rejecting sink. Starting with one class of
+ordinary contexts and one sink class, refine by the ordered tuple of
+four successor classes to stability. Equality after $d$ refinements
+means agreement on survival of all continuations up to length $d$,
+by induction. The quotient preserves the labelled paths from each
+initial class. Discard the sink and write $A_c$ for the transition
+matrix of letter $c$ on the resulting 8221 classes. Write
+$A=\sum_c A_c$ and $A_w$ for the matrix product in reading order.
+
+\emph{Charging defective extensions.}
+For a left arm $w$ of length $k$, let $e(w)$ be its stack sum plus
+the outer-left penalty. One or two pairs are harmless. For
+$3\le k\le9$, consider each $w$ for which $A_w$ and
+$A_{\mathrm{rc}(w)}$ are both nonzero. The checker verifies
+$e(w)+\mathrm{hp}(316)\ge0$ for every such arm. Monotonicity from
+30 onwards settles the rest of the infinite tail on this graph.
+
+Keep $(w,\ell)$ when $3\le\ell\le315$ and
+$e(w)+\mathrm{hp}(\ell)<0$, except when a proper contiguous sub-arm
+$w_i\cdots w_j$ of length at least three has negative energy with
+loop $\ell+2(k-j)$. Its opposite segment is already forced.
+Iteration of this deletion preserves avoidance by strict descent in
+arm length. Define
+\[
+ F_m=\sum_{2|w|+\ell=m} A_w A^\ell A_{\mathrm{rc}(w)}
+\]
+over the retained templates. The 1002085 templates, indexed by arm and
+loop length, need no enumeration of the intervening words.
+A positive integer column $r$ satisfies
+\begin{equation}\label{eq:r2-weight}
+ Ar\ge br+\sum_m b^{1-m}F_mr .
+\end{equation}
+For an explicit rounding rule put $D(x)=\lceil cx/2^{32}\rceil$
+entrywise, with $c=\lceil 2^{32}/b\rceil$. For each arm start at
+$z_0=A_{\mathrm{rc}(w)}r$ and iterate $z_{j+1}=D(Az_j)$.
+Then $z_j\ge b^{-j}A^jz_0$. Apply $A_w$ to the sum of $z_\ell$
+over the retained lengths and apply $D$ another $2k-1$ times.
+This upper-bounds the entire charge for that arm. The checker verifies
+\eqref{eq:r2-weight} with these larger integer charges.
+
+Fix a starting class $s$. Let $p_n$ count defect-free emitted paths by
+endpoint, as a row, with $p_0$ the unit row at $s$ and $p_n=0$ for
+negative $n$. Every failed extension ends with a defect preceded by a
+good prefix. Thus $p_n\ge p_{n-1}A-\sum_m p_{n-m}F_m$ for $n\ge1$.
+If $P=\sum_{n\ge0}b^{-n}p_n$ were finite, summation would give
+\[
+ Pr\ge r_s+b^{-1}P\left(Ar-\sum_m b^{1-m}F_m\right)
+       \ge r_s+Pr,
+\]
+which contradicts $r_s>0$.
+
+\emph{Removing the GC exceptions.}
+For a labelled matrix $T$ put
+$T(t)=T_A+T_T+t(T_C+T_G)$. For the high tail use $T=A$.
+For the low tail use the graph of thirteen-letter contexts whose
+ten-letter windows are allowed and which have no negative stem.
+Keep an extension only if its new ten-letter window is allowed and
+no negative stem ends at its last letter within span 14. This is a
+necessary condition for the defect-free words counted above. Its
+15104939 contexts give a sharper estimate of the low-GC exception.
+The first thirteen letters contribute only a constant factor.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Tail & $t$ & $d$ & $\lambda$ & $a$ & $j$\\
+\midrule
+Low  & $73/100$ & 2 & $2.975$ & 298 & 55\\
+High & $8/5$ & 3 & $4.460$ & 445 & 60\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $\iota$ be the all-ones column. From $q_0=2^{42}\iota$ iterate
+$q_{i+1}=\lceil100 T(t)q_i/a\rceil$. The integer checks give
+$T(t)q_j\le\lambda q_j$ and $\lambda^5<b^5t^d$ in each row of
+the table. The support of $q_j$ equals that of $T(t)^j\iota$.
+Hence $T(t)^j\iota\le K q_j$ for some finite $K$, even with dead
+contexts. Iteration bounds the weighted count by $O(\lambda^n)$.
+Every exceptional word has weight at least $t^{dn/5}$ in its
+respective test. Both discounted exception sums converge.
+Discarding them and finitely many short words leaves a divergent
+sum. The graph is deterministic from $s$, so distinct paths give
+distinct words. The root test proves the lower bound.
+
+\emph{Upper bound.}
+Use four-runs and negative stems of span at most 17, together with
+span-18 negative stems having at least five pairs or having four
+pairs with left-arm base-four index below 80. The digits of A, C,
+G and T are $0,1,2,3$ in reading order, most significant first.
+Omit templates with an internal four-run or a shorter negative stem.
+All retained exclusions are actual violations, so ignoring longer
+stems, GC and the quadruplex condition is safe for this bound.
+
+Build the trie of proper prefixes of excluded words and mark
+completions as rejected. Track the longest suffix that is a trie
+prefix. Every shorter candidate is a suffix of that prefix.
+Thus following proper suffix links resolves missing transitions
+and detects shorter completions even on an existing edge.
+The resulting matrix $M$ counts letters with multiplicity on
+217501951 reachable states, including the empty prefix $o$.
+Set $v_0=2^{31}\iota$ and
+$v_{i+1}=\max(\iota,\lfloor Mv_i/4\rfloor)$ entrywise.
+The certificate verifies
+$500000 Mv_{46}\le1931841 v_{46}$.
+Hence $(M^n\iota)_o\le u^n(v_{46})_o$, proving the upper bound.
+The decimal inequalities use rational series enclosures.
+\end{proof}
+
+\paragraph{Why symbolwise complementation does not give a quotient.}
+At loop length three, the stack sums of GCT and its symbolwise
+complement CGA are $-352$ and $-347$. The outer penalties vanish
+and the loop charge is 350. The two energies have opposite signs.
+Taking the loop ATA gives a nine-letter example with four GC sites
+and no run or quadruplex obstruction. There is only one possible
+negative stem position and length. The complemented word is admissible
+and the original word is not.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\multicolumn{3}{c}{\textsf{[EXACT BOUND]}\quad Single-stem $\Cz$ in bits/nt}\\
+Certificate & Lower, rounded down & Upper, rounded up\\
+\midrule
+Lean, Phases 6 and 3 & 1.645214 & 1.962475\\
+First integer refinement & 1.68606390 & 1.95079313\\
+Second integer refinement & 1.75475925 & 1.94997636\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{An exact limit with the GC constraint.}
+Let $a_n$ denote the admissible count. For $1\le J\le N$ let
+$z_{J,N}$ solve $\sum_{n=J}^N a_n z^n=1$ on the positive real axis,
+using $+\infty$ when all coefficients vanish. Each polynomial can
+be formed with the span-$N$ automaton including runs and quadruplexes,
+marking GC by a variable and retaining precisely the allowed
+coefficients separately at each length. Then
+\[
+ 2^{-\Cz}=\lim_{J\to\infty}\lim_{N\to\infty} z_{J,N}.
+\]
+Indeed the inner roots decrease with $N$ and the inner limits
+increase with $J$. Below the radius of convergence the tails tend
+to zero, and above it every tail diverges. The root test gives
+the stated identity without a boundary assumption.
+
+There is also a pressure formula without GC filtering.
+For real $t$ let $Z_{s,n}(t)$ sum $2^{t g}$ over words of length $n$
+with $g$ GC sites, subject to runs, quadruplexes and stems through
+span $s$. Define $P_s(t)=\inf_n n^{-1}\log_2 Z_{s,n}(t)$.
+Splitting a word gives submultiplicativity. Since the coefficients
+stabilise for $s\ge n$, interchanging the two infima yields
+$P_\infty(t)=\inf_s P_s(t)$ for all stems. Consequently
+\[
+ \Cz\le\inf_t\left[P_\infty(t)-
+          \min\{2t/5,3t/5\}\right].
+\]
+For instance, equality at $t=0$ follows if $P_\infty$ is differentiable
+there with derivative strictly between $2/5$ and $3/5$. Small tilts
+of either sign then make both exception exponents strictly smaller
+than $P_\infty(0)$. This hypothesis is not assumed in the bounds.
+
+\paragraph{A summable loop tail.}
+\textsf{[EXACT BOUND]} Let $a_n^{(J)}$ keep the same global filters
+but test only loops shorter than $30\cdot2^J$, for $J\ge0$.
+With $t=403/400$,
+\[
+ 0\le \frac{a_n^{(J)}-a_n}{4^n}
+ \le n\,\frac{30\cdot13}{4(1-0.93)}\,t^{-630}
+             (12/13)^J .
+\]
+Indeed, for independent uniform letters at a fixed left endpoint
+and loop length $\ell$, a specified arm and its opposite have
+probability $16^{-k}$. The indicator of negativity is bounded
+by $t^{-\mathrm{hp}(\ell)}$ times the product of $t^{-\mathrm{st}}$
+over the stacks, since the terminal penalty is nonnegative.
+All row sums of $(t^{-\mathrm{st}(a,b)}/16)_{a,b}$ are below
+$0.93$. Summing first over arms and then over $k\ge1$ therefore
+costs at most $t^{-\mathrm{hp}(\ell)}/[4(1-0.93)]$.
+On $30\cdot2^j\le\ell<30\cdot2^{j+1}$ the integer extension gives
+$\mathrm{hp}(\ell)\ge630+104j$. Since $t^{104}>13/6$,
+summing the dyadic blocks and the possible starts proves the claim.
+For a span cut $s\ge30\cdot2^J+2K$, one may add
+$n(30\cdot2^J)4^{-K}/3$ to the right-hand side. Indeed, any missed
+shorter loop has more than $K$ pairs, and the sum over such arm
+lengths at a fixed start and loop is
+$\sum_{k>K}4^{-k}=4^{-K}/3$ before any energy test.
+The denominator is the full alphabet count. This estimate gives no
+uniform error in bits/nt for the GC-filtered entropy.

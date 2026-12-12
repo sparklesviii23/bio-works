@@ -1,0 +1,254 @@
+% Uses the manuscript's \Cz, xresult, amsmath, amsthm and booktabs.
+% The following paragraphs can follow Round 2 or stand alone.
+\paragraph{Eleven-letter windows and forbidden-word overlaps.}
+All statements use the single-stem model at threshold zero. In
+particular, the integer extension applies at every missing table entry
+and only the outer left base incurs the terminal penalty.
+
+\begin{xresult}[{[EXACT BOUND]}]\label{x:capacity-r3}
+For $b=3.38956$ and $u=3.860641$, interpreted as exact rationals,
+\[
+  1.76109800 < \log_2 b\le \Cz\le \log_2 u < 1.94884041
+  \qquad\text{bits/nt}.
+\]
+\end{xresult}
+
+\begin{proof}
+\emph{The lower graph.}
+Take the 1341463 eleven-letter windows in the certificate. Each
+is an edge from the ten-letter prefix to the ten-letter suffix,
+labelled by the appended letter. No window contains a four-run
+or three consecutive G's, and no window has its reverse complement
+in the list. Thus emitted words of length at least eleven meet
+the run and quadruplex constraints, and no stem has eleven or more
+pairs. The GC interval will be imposed on the entire emitted word.
+
+Complete missing transitions by a rejecting sink. Starting with
+the sink separate, refine classes by their four ordered successor
+classes until stable. Induction on continuation length gives equal
+survival of every labelled continuation from equivalent contexts.
+After discarding the sink there are 14978 classes. Write $A_c$
+for the matrix of transitions labelled $c$, $A=\sum_c A_c$, and
+$A_w$ for the product in reading order. Count paths from one
+fixed live class $s$. The emitted letters determine the path.
+
+\emph{The defects.}
+Let $e(w)$ be the sum of the stacks in $w$ plus the outer left
+penalty. Arms of one or two letters cannot be negative. For
+$3\le k\le10$ consider each $k$-letter arm $w$ for which $A_w$
+and $A_{\mathrm{rc}(w)}$ are both nonzero. The checker verifies
+$e(w)+\mathrm{hp}(391)\ge0$ for every such arm. Monotonicity
+beyond 30 settles all larger loops. For $3\le\ell\le390$ keep
+the pairs $(w,\ell)$ with $e(w)+\mathrm{hp}(\ell)<0$.
+Omit a pair if a proper contiguous sub-arm $w_i\cdots w_j$ of
+length at least three has negative energy with loop
+$\ell+2(k-j)$. Its opposite segment is already forced.
+Strict descent in arm length preserves avoidance.
+There remain 2736488 templates on 37367 left arms.
+
+\emph{A bound on the interior of a long loop.}
+For each $d$, let $B_d$ count length-$d$ paths whose $d$ emitted
+letters contain no negative stem of span at most 13, with no test
+across the boundary of this segment. Put $B_0=I$. Two supplied
+positive integer columns are denoted by $h$ and $r$. With
+$L=3.443260$ the checker establishes
+\[
+ 3.443258 h\le Ah\le Lh,\qquad
+ B_d h\le \eta_d L^d h\quad(0\le d\le370).
+\]
+Start with $\eta_0=1$. At multiples of five from 15 onwards the
+checker computes an upper bound on the largest component ratio
+$(B_dh)_i/(L^d h_i)$, rounded up to a multiple of $10^{-5}$.
+Take the smaller of this and the previous bound. Between checks,
+inherit the previous bound, since $B_{d+1}\le B_d A$.
+For example $\eta_{350}=0.13520$.
+
+Here is the finite computation of a ratio. Keep raw ten-letter
+contexts, lifting $h$ by the class map. Enumerate the legal
+twelve-letter strings with no negative stem, and on them form
+the transfer matrix for extensions tested through span 13.
+There are 4578698 such contexts. Start with the lifted weight
+of each final ten-letter suffix, take $d-12$ steps, and sum over
+the two-letter extensions of each initial ten-letter word.
+Prepend ten unrestricted graph steps. After those steps the raw
+context is precisely the first ten emitted letters, so this
+counts exactly the required internal test. Divide by $L$ per
+step, including the two aggregated steps, rounding upwards.
+
+\emph{The extension inequality.}
+Set $z=A_{\mathrm{rc}(w)}r$ and choose $c_w$ so that
+$b^{-20}A^{20}z\le c_wh$. Define
+\[
+ Y_{w,\ell}=
+ \begin{cases}
+ b^{-\ell}A^\ell z,&\ell\le20,\\
+ c_w\eta_d(L/b)^d h,&\ell>20,\quad d=\ell-20 .
+ \end{cases}
+\]
+For a first failed extension, the first $d$ letters of the loop
+already belong to a good prefix. The corresponding discounted
+column is bounded by
+$b^{-d}B_d(b^{-20}A^{20}z)\le Y_{w,\ell}$.
+The integer certificate checks
+\begin{equation}\label{eq:r3-charge}
+ Ar\ge br+\sum_{(w,\ell)} b^{1-2|w|} A_w Y_{w,\ell}.
+\end{equation}
+All charges are rounded upwards. In particular division by $b$ uses
+$\lceil x\lceil2^{32}/b\rceil/2^{32}\rceil$, and the ratios $c_w$
+and powers of $L/b$ use an upper grid of mesh $2^{-36}$.
+
+Let $p_n$ be the row of good path counts by endpoint, with $p_0$
+the unit row at $s$. If $P=\sum_{n\ge0}b^{-n}p_n$ were finite,
+charging a failed extension to its good prefix before the terminal
+defect and summing would give
+\[
+ Pr\ge r_s+b^{-1}P\left(Ar-
+        \sum_{(w,\ell)} b^{1-2|w|} A_wY_{w,\ell}\right)
+       \ge r_s+Pr,
+\]
+which contradicts $r_s>0$. Multiple witnesses only increase
+the subtracted sum.
+
+\emph{GC exceptions.}
+For a labelled matrix $T$, put $T(t)=T_A+T_T+t(T_C+T_G)$.
+Use the base graph for the high tail. For the low tail, use the
+53786079 fourteen-letter contexts whose eleven-letter windows are
+allowed and which contain no negative stem. Keep extensions with
+allowed final window and no negative stem ending within span 15.
+Every sufficiently long good path passes this necessary test.
+The initial fourteen letters change the weighted count by at most
+a constant factor. The following table specifies three checks.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Graph and test & $t$ & $\lambda$ & $a$ & $j$ & $e$\\
+\midrule
+Base, high GC & 1.55 & 4.3700 & 431 & 60 & 3\\
+Span 15, low GC & 0.73 & 2.9886 & 299 & 65 & 2\\
+Span 15, all paths & 1 & 3.4195 & 342 & 58 & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+From $q_0=2^{42}\iota$, where $\iota$ is the all-ones
+column, iterate $q_{i+1}=\lceil100 T(t)q_i/a\rceil$.
+The checker verifies $T(t)q_j\le\lambda q_j$.
+Ceiling preserves support, so $T(t)^j\iota\le K q_j$ for
+some finite $K$, even with dead contexts. Thus the weighted count
+is $O(\lambda^n)$. In each tail row $\lambda^5<b^5t^e$.
+The exceptional words have weights at least $t^{en/5}$, so their
+discounted sums converge. Removing these and finitely many short
+lengths leaves a divergent series of admissible counts.
+The root test proves the lower bound.
+
+\emph{An upper relaxation.}
+Forbid four-runs and all negative stems through span 18. At span
+19 also forbid negative stems with at least six pairs or five pairs
+and left-arm index below 512. Indices use A, C, G, T as digits
+$0,1,2,3$ in reading order, most significant first. Remove
+duplicates and every word containing a shorter exclusion.
+The resulting set $F$ of 124415856 words is an antichain for factor
+containment. Every exclusion witnesses an actual violation.
+Let $\alpha$ be the growth factor of the words avoiding $F$.
+Then $\Cz\le\log_2\alpha$.
+
+Let $N_m$ be the number of exclusions of length $m$. At $a=3.7$
+the checker establishes
+\[
+ 4-\sum_m N_m a^{1-m}\ge a,
+ \qquad \sum_m (m-1)N_m a^{-m}<1 .
+\]
+If $w_n$ counts avoiding words, the terminal-defect inequality
+$w_n\ge4w_{n-1}-\sum_{m\le n}N_mw_{n-m}$ gives
+$w_n\ge a w_{n-1}$ by induction. Hence $a\le\alpha\le4$.
+
+\emph{Overlap equations.}
+Use the graph of internally legal eighteen-letter contexts
+with transitions avoiding $F$. Its spectral radius equals
+$\alpha$ by the path count. Let $p$ be a nonnegative left
+Perron row normalized to sum one. For $f\in F$ let $f^-$
+omit its last letter and let $p_f$ be the mass of contexts
+ending in $f^-$. Distinct forbidden endings cannot coincide
+by the antichain property. Set $c_f=\alpha^{|f|-1}p_f$.
+Then
+\begin{align}
+ 4-\alpha&=\sum_f c_f\alpha^{1-|f|},\label{eq:r3-root}\\
+ c_f&=1-\sum_{g,t} c_g\alpha^{t-|g|}.
+ \label{eq:r3-overlap}
+\end{align}
+The second sum is over $1\le t<\min(|f|,|g|)$ with the length-$t$
+suffix of $g$ equal to the length-$t$ prefix of $f$.
+Indeed, read $f^-$ from $p$. Its survival mass is
+$\alpha^{|f|-1}p_f$ since all paths ending with this suffix
+must have read exactly these labels. A first failure at step $t$
+must involve a word $g$ starting before the newly read letters.
+After $t-1$ surviving steps the mass ending in $g^-$ is
+$\alpha^{t-1}p_g$ when the overlap matches, by the same forced-label
+argument. These failures are disjoint, proving the equations and
+$0\le c_f\le1$.
+
+Start with the all-ones upper enclosure for $c$. Alternately
+obtain lower and upper enclosures from \eqref{eq:r3-overlap}.
+For a lower enclosure use the previous upper column and a lower
+bound on $\alpha$ in the subtracted terms, rounding the loss up
+and clipping the result at zero. Reverse the directions for an
+upper enclosure. For either enclosing column $v$ the function
+$x+\sum_f v_f x^{1-|f|}$ is strictly increasing on $[3.7,4]$
+by the derivative check. Thus \eqref{eq:r3-root} gives an upper
+bound on $\alpha$ from a lower column and conversely.
+After 18 passes, with column mesh $2^{-30}$ and root mesh
+$10^{-6}$, the verified enclosure is
+\[
+ 3.860627\le\alpha\le3.860641 .
+\]
+The checker encloses the base-two logarithms by rational series.
+\end{proof}
+
+\paragraph{What these representations can prove.}
+\textsf{[EXACT BOUND]} The unfiltered Round~2 graph has entropy
+between 1.7770600249 and 1.7770600250. Indeed, on its raw
+nine-letter contexts put $x=A_2^{65}\iota$ for its adjacency
+matrix $A_2$. The integer checks give $x\ne0$ and
+\[
+ 3.427270411449x\le A_2x\le3.427270411478x.
+\]
+Iteration and maximum row sums prove the claim even when some
+entries vanish. The loss from this entropy to the Round~2
+certificate is between 0.0223007679 and 0.0223007682 bits/nt.
+This includes the cost of the constraints themselves.
+
+The new graph has unfiltered entropy in
+$(1.78377428,1.78377513)$ by the inequalities for $h$.
+The unweighted span-15 check above bounds the rate of every
+admissible sublanguage of this graph by
+$\log_2(3.4195)<1.77378539$. At the other endpoint, exact counting
+of the selected upper relaxation cannot lower its rate past
+$\log_2(3.860627)>1.94883517$. Both obstructions concern fixed
+languages.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\multicolumn{3}{c}{\textsf{[EXACT BOUND]}\quad Single-stem $\Cz$ in bits/nt}\\
+Evidence & Lower, rounded down & Upper, rounded up\\
+\midrule
+Lean, Phases 6 and 3 & 1.645214 & 1.962475\\
+First integer refinement & 1.68606390 & 1.95079313\\
+Second integer refinement & 1.75475925 & 1.94997636\\
+Third integer refinement & 1.76109800 & 1.94884041\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Memory for full spans.}
+For a full span cutoff, let $f_1,\ldots,f_N$ be the minimal
+exclusions in lexicographic order and $d_i$ the common prefix
+length of $f_{i-1}$ and $f_i$, with $d_1=0$. The exact proper-prefix
+trie size is $1+\sum_i(|f_i|-1-d_i)$ since precisely the common
+prefix with the predecessor is already present. The counts at full
+spans 17, 18 and 19 are 98975272, 344853759 and 1229129587.
+At span 19, four 32-bit entries per row alone take 19666073392
+bytes. This excludes the dense trie under 14 GB. The overlap
+calculation avoids this allocation. The independent verifier is
+\texttt{verify\_all\_certificates\_r3.py}. The new results have
+not been formalised in Lean.

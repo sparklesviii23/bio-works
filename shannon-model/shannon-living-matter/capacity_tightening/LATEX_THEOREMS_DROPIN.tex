@@ -1,0 +1,164 @@
+% Uses the manuscript's xresult environment, \Cz, amsmath, amsthm and booktabs.
+% Insert after x:p6, replacing the old Barriers paragraph. Keep historical
+% phase results. Update the abstract, headline table and open question separately.
+\paragraph{An exact-integer refinement.}
+All bounds here use the same single-stem model and the integer definition of
+$\mathrm{hp}$, including the gaps in the table. The two endpoints come from
+independent counting arguments.
+
+\begin{xresult}[{[EXACT BOUND]}]\label{x:capacity-refinement}
+Set $b=3.21777602$ and $u=3.86587$, both exact rationals. Then
+\[
+  1.68606390 < \log_2 b \le \Cz \le \log_2 u < 1.95079313
+  \qquad\text{bits/nt}.
+\]
+\end{xresult}
+
+\begin{proof}
+\emph{Lower bound.}
+Use the same 1757 six-letter windows as in Phase~6. Each window is an edge
+from its five-letter prefix to its five-letter suffix, labelled by the last
+letter. There are 592 incident states. Write $A_c$ for the matrix of edges
+labelled $c$, $A=\sum_c A_c$, and $A_w$ for the product in reading order.
+We count only emitted letters, from a fixed initial state. Every six-letter
+factor is an edge. No edge contains a four-run or three consecutive G's,
+and the reverse complement of each edge is absent. Thus for lengths at least
+six, runs and the quadruplex condition are settled and any stem has fewer
+than six pairs. One or two pairs cannot give negative energy.
+
+For $3\le k\le5$ and $|w|=k$, put
+$e(w)=\mathrm{atPen}(w_1)+\sum_{i=1}^{k-1}\mathrm{st}(w_i,w_{i+1})$.
+A defect $(w,\ell)$ has $\ell\ge3$ and
+$e(w)+\mathrm{hp}(\ell)<0$. Testing through $160$ suffices since the
+value at $161$ is safe for every such $w$ and the extension is nondecreasing
+thereafter. Delete a defect from the list if some proper contiguous
+sub-arm $w_i\cdots w_j$ of length at least three has
+\[
+ e(w_i\cdots w_j)+\mathrm{hp}\bigl(\ell+2(k-j)\bigr)<0.
+\]
+The matching segment on the opposite side is present automatically.
+Each deletion therefore leaves a shorter witness, and iteration preserves
+the avoidance language. For the remaining defects put
+\[
+ F_m=\sum_{2|w|+\ell=m} A_w A^\ell A_{\mathrm{rc}(w)} .
+\]
+The certificate gives a nonzero column $r\ge0$ satisfying, componentwise,
+\begin{equation}\label{eq:capacity-charge}
+ Ar\ \ge\ b r+\sum_m b^{1-m} F_m r .
+\end{equation}
+Of the 2081 original patterns with nonzero contribution to the column,
+1476 remain, of span at most 42. The checker enumerates all candidates
+before ignoring zero contributions.
+
+Choose a state $s$ with $r_s>0$. Let $p_n$ be the row counting
+defect-free paths of length $n$ from $s$ by endpoint, with $p_0$ the unit
+row at $s$ and $p_n=0$ for $n<0$. A failed extension ends with a defect
+and the preceding prefix is good. Hence
+\[
+ p_n\ge p_{n-1}A-\sum_m p_{n-m}F_m \qquad(n\ge1).
+\]
+Let $\iota$ denote the all-ones column. If $\sum_{n\ge0} b^{-n} p_n\iota$ were finite, the row
+$P=\sum_{n\ge0} b^{-n}p_n$ would satisfy
+\[
+ Pr\ge r_s+b^{-1}P\left(Ar-\sum_m b^{1-m}F_mr\right)
+       \ge r_s+Pr,
+\]
+a contradiction. This argument combines the charges at each state
+before comparing them to the extension count.
+
+For the two GC tails let $A(t)=A_A+A_T+t(A_C+A_G)$.
+The supplied positive columns $q$ satisfy $A(t)q\le\lambda q$ and
+$\lambda^5<b^5 t^d$ for the respective rows below.
+\[
+\begin{array}{ccl}
+ d&t&\lambda\\ \hline
+ 2&16/25&1328908796803/500000000000\\
+ 3&97/50&926466452203/200000000000
+\end{array}
+\]
+Paths with GC count below $2n/5$ in the first case or above $3n/5$
+in the second have total count at most
+$(q_s/\min_i q_i)(\lambda t^{-d/5})^n$ in each case.
+Their discounted sums converge. Thus the series still diverges after
+discarding both tails and lengths below six. The graph is deterministic
+from $s$, so distinct paths give distinct words. The root test proves
+the asserted limsup lower bound.
+
+\emph{Upper bound.}
+Forbid four-runs and negative stems of total span at most 17.
+Omit templates with an already negative shorter suffix arm at the same
+loop length, and omit words containing four-runs from the stem list.
+All retained exclusions are witnessed violations. Ignoring global GC,
+the quadruplex condition and longer stems only enlarges the language.
+
+Build the trie of proper prefixes of excluded words, marking completions
+as rejected transitions. At each step retain the longest suffix that is
+a trie prefix. Missing edges follow the longest proper suffix link.
+A completion along that link also rejects, even when a direct child
+exists. Induction on prefix length gives the stated suffix invariant,
+since every shorter candidate is a suffix of the longest one.
+The reachable transition matrix $T$ counts letters with multiplicity
+on 118852716 states, including the empty prefix $o$.
+
+Starting from $v_0=2^{31}\iota$, regenerate the integer column by
+\[
+ v_{i+1}=\max\{\iota,\lfloor Tv_i/4\rfloor\}
+ \quad(0\le i<40).
+\]
+The final check is $100000\,Tv_{40}\le386587\,v_{40}$ in every row.
+Consequently the number of admissible words of length $n$ is at most
+$(T^n\iota)_o\le u^n(v_{40})_o$. This proves the upper bound.
+Both logarithms are enclosed by rational series with a geometric tail.
+\end{proof}
+
+\paragraph{Correction to the first-moment estimate.}
+The Phase~6 quantity $h-\mu/\ln 2$ is not an upper bound for the
+avoiding language. In fact, for these same windows,
+\[
+ \text{[EXACT BOUND]}\qquad h-\mu/\ln 2<1.68574<\log_2 b.
+\]
+Here $h=\log_2\rho(A)$ and $\mu$ is the sum of the Parry probabilities
+of the \emph{original} defects, counting overlaps with multiplicity.
+
+\begin{proof}
+Write $D_m$ for the matrices before deleting redundant defects.
+Take $K=A^{36}$, $a=K\iota$, $c=K^{\mathsf T}\iota$,
+$S=\iota^{\mathsf T}a$, $L=3.235432$ and $\delta=10^{-4}$.
+The exact checks give $3a\le Aa\le La$, $c^{\mathsf T}a>0$, and
+\[
+ (1-\delta)ac^{\mathsf T}\le SK\le(1+\delta)ac^{\mathsf T}.
+\]
+In particular $3\le\rho=\rho(A)\le L$ by iterating on
+$a=A^{36}\iota$ and taking maximum row sums.
+For nonnegative right and left Perron columns $x,y$ of $A,A^{\mathsf T}$,
+multiply the enclosure by $x$ on the right and by $y^{\mathsf T}$ on the
+left separately. Up to positive scalings, $x$ and $y$ lie between
+$1\pm\delta$ times $a$ and $c$, respectively. The scalings are positive
+since $Kx=\rho^{36}x$ and $y^{\mathsf T}K=\rho^{36}y^{\mathsf T}$ are
+nonzero. Thus
+\[
+ \mu=\sum_m\frac{y^{\mathsf T}D_m x}{\rho^m y^{\mathsf T}x}
+ \ge \left(\frac{1-\delta}{1+\delta}\right)^2
+ \sum_m\frac{c^{\mathsf T}D_m a}{L^m c^{\mathsf T}a}>0.0057.
+\]
+The last comparison is checked in integers, and $\log_2 L<1.693959$.
+This also gives a valid entropy ceiling for these fixed windows.
+It does not bound the best possible choice of windows.
+\end{proof}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\multicolumn{3}{c}{\textsf{[EXACT BOUND]}\quad Single-stem $\Cz$ in bits/nt}\\
+Evidence & Lower, rounded down & Upper, rounded up\\
+\midrule
+Lean, Phases 6 and 3 & 1.645214 & 1.962475\\
+Phase 6 integer and Phase 3 Lean & 1.678831 & 1.962475\\
+New integer certificates & 1.68606390 & 1.95079313\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The independent checker is \texttt{verify\_all\_certificates.py}.
+The new inequalities have not been formalised in Lean.

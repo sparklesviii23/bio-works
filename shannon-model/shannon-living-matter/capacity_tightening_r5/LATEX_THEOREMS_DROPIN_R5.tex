@@ -1,0 +1,252 @@
+% Append to the Round 3 and Round 4 inserts. Requires their notation.
+\paragraph{Testing both ends of a loop.}
+We retain the same integer single-stem model. All decimals below
+denote exact rationals.
+
+\begin{xresult}[{[EXACT BOUND]}]\label{x:capacity-r5}
+With $b=3.39320$ we have
+\[
+  1.76264646<\log_2 b\le\Cz\le\log_2(3.857708)<1.94774395
+  \qquad\text{bits/nt}.
+\]
+Moreover, if $N_n$ counts all admissible words of length $n$, then
+\[
+ N_n\ge \tfrac12(3.39320)^n\qquad(n\ge10000).
+\]
+\end{xresult}
+\begin{proof}
+The upper bound is Theorem~\ref{x:capacity-r4}. For the lower bound,
+use the new list of 1385609 eleven-letter windows. The checks for
+four-runs, GGG and opposing windows, and the labelled refinement
+of Theorem~\ref{x:capacity-r3}, give a deterministic graph with
+14828 live classes. Every emitted word of length at least eleven
+satisfies the run and quadruplex tests and admits no stem with
+eleven or more pairs. The two positive columns are now the supplied
+$r,h$. We have
+\[
+   3.450245h\le Ah\le Lh,\qquad L=3.450247 .
+\]
+As before, all possible opposing arms of length at most ten are
+tested at loop 391, and the monotone extension settles larger loops.
+The proper sub-arm test leaves 2828877 templates on 38371 arms,
+with largest loop 344. On a first failed extension choose a shortest
+negative witness and break ties by least arm length. This choice
+is retained, and any negative stem strictly inside it, even one
+ending at the same letter, contradicts the choice.
+
+\emph{Two restricted parts of the loop.}
+Fix a retained arm $u$ of length $k$, and initialize
+$z_0=A_{\mathrm{rc}(u)}r$. For $\ell<12$ use the entire loop
+as the right part. Otherwise reserve its first nine letters as
+the left part and use $t=\min(14,\ell-9)$ letters as the right
+part. This leaves $d=\max(0,\ell-23)$ letters between the two
+parts. Both parts are processed from right to left.
+
+At step $j$ in a part, a proposed test is a specified word of
+length $a$ beginning $j$ letters before the end boundary of that
+part. Scan $a=3,\ldots,\min(5,k,j)$ and then $i=0,\ldots,k-a$.
+Let $w$ be the length-$a$ segment of $u$ with $i$ trailing
+letters. Use the following proposed match and gap.
+\[
+\begin{array}{c|cc}
+  & \text{match} & \text{gap }g\\ \hline
+ \text{right part} & w & j-a+i\\
+ \text{left part} & \mathrm{rc}(w) & 9-j+i
+\end{array}
+\]
+Consider it only if $g\ge3$ and $e(w)+\mathrm{hp}(g)<0$.
+On the right the opposite segment begins $i$ places into
+$\mathrm{rc}(u)$. On the left the segment in $u$ ends $i$
+letters before the loop. Either match forces a shorter violation.
+
+Within each part retain a proposed test exactly when, for every
+earlier retained test sharing positions with it, the two strings
+disagree somewhere in their intersection. This includes earlier
+tests at the same start. Thus all intersecting retained matches
+are mutually exclusive. If $\mathcal D_j$ is the set retained at
+step $j$, the discounted transfer of a terminal column $v_0$ is
+\[
+ v_j=b^{-1}Av_{j-1}
+       -\sum_{w'\in\mathcal D_j}b^{-|w'|}A_{w'}v_{j-|w'|}.
+\]
+Indeed, a current match automatically passes all intersecting
+earlier tests. The disjoint earlier tests are precisely those in
+the remaining suffix. The summands at a common start are disjoint.
+Use this recurrence on the right to obtain $z_j$ from $z_0$.
+Denote the nine-step left operator by $D_u$. Both transfers have
+nonnegative matrix entries because they count allowed paths.
+
+\emph{The middle part.}
+Write $B_d$ for the matrix of graph paths passing the internal
+negative-stem tests through span 17 in the $d$ emitted letters.
+The verifier bounds $B_d h\le\eta_d L^d h$. Choose $c_u$ with
+$z_{14}\le c_u h$ when the middle part is needed. A valid
+aggregate replacement for $\sum_\ell Y_{u,\ell}$ in
+\eqref{eq:r3-charge} is
+\[
+ \sum_{\ell<12}z_\ell+
+ D_u\left(\sum_{12\le\ell\le23}z_{\ell-9}
+ +\sum_{\ell>23}c_u\eta_{\ell-23}(L/b)^{\ell-23}h\right),
+\]
+where the sums range only over retained lengths for $u$.
+The middle segment already belongs to a successful prefix, so
+$b^{-d}B_dz_{14}$ is bounded as indicated. Linearity allows
+one application of $D_u$ to the sum. The integer checker encloses
+subtractions in opposite directions as in the preceding proof.
+For the left operator the rounded upper input is treated as an
+exact column on both sides of the subsequent interval computation.
+Positivity justifies this replacement.
+
+\emph{Finite verification of the middle bound.}
+Start with the 56013887 legal fourteen-letter contexts whose
+eleven-letter windows belong to the list and which contain no
+negative stem. Initially allow each graph extension passing
+the span-15 test. Preserve a fifteen-letter suffix when it can
+still complete a span-16 or span-17 violation starting at its
+first letter. The one or two missing letters are forced to be
+the reverse complement of the corresponding initial segment.
+Preserve a sixteen-letter suffix if it is still awaiting the
+last letter of a span-17 violation. There are 5064680 and
+2641352 added contexts respectively. For each extended state
+inherit the transitions of the state representing its proper
+suffix, deleting newly forbidden completions and redirecting
+transitions that require additional memory. A forgotten prefix
+cannot complete either longer violation. Induction on the next
+emitted letter therefore gives exactly the desired local test.
+
+Call this transfer matrix $T$. Lift $h$ to the final ten letters
+of each state, with zero at the sink, obtaining $x_{14}$. Compute
+$x_{j+1}=\lceil Tx_j/L\rceil$ through $j+1=75$.
+At multiples of five from 15 onwards, sum over all legal
+four-letter completions of the initial ten emitted letters,
+using only the fourteen-letter starting states. Normalize by
+$L^4$ and prepend ten graph steps normalized by $L$ per step,
+rounding upwards. This gives an upper column for $B_jh/L^j$
+by the same initial-context argument as in
+Theorem~\ref{x:capacity-r3}. Round the largest ratio to $h$
+up to mesh $10^{-5}$. Start at $\eta_0=1$, carrying the previous
+bound forward and taking minima through length 74, since
+$B_{j+1}\le B_j A$. At 75 take the newly computed ratio alone.
+The additional check
+\[
+ T x_{75}\le 3.4242 x_{75}
+\]
+then allows propagation by $3.4242/L$ per further letter, rounded
+up on the same grid. In particular $\eta_{350}=0.07641$.
+
+The checker verifies \eqref{eq:r3-charge} with these aggregate
+columns in every live row. The generating-series argument
+proves divergence at $b^{-1}$. The high GC check uses the base graph
+with $(t,\lambda,a,j)=(1.55,4.3700,431,60)$ and the low GC check
+uses $T$ with $(0.73,2.9913,299,55)$ in the notation of
+Theorem~\ref{x:capacity-r3}. Both satisfy
+$\lambda^5<b^5t^e$ with $e=3,2$ respectively. Removing the
+exceptional tails retains divergence, as required.
+
+\emph{Uniformity in the word length.}
+Let $a_n$ count distinct words emitted from any live class along
+live paths of length $n$ and satisfying the full stem test, with
+GC deferred. This language is factorial, so $a_{m+n}\le a_ma_n$.
+The divergent series proved above counts paths from a fixed
+class, whose labels determine them. Their endpoint weights are
+bounded. Thus $\sum_n a_nb^{-n}$ diverges. If $a_m<b^m$ for
+even one $m$, splitting lengths into residue classes modulo $m$
+would give a convergent geometric majorant. Hence $a_n\ge b^n$
+for every $n$.
+
+For either tilted transfer $U$ the checked column $q_j$ satisfies
+\[
+ U^N\iota\le 2^{-42}(a/100)^j\lambda^{N-j}q_j,\qquad N\ge j .
+\]
+This follows by rounding up during the first $j$ steps and using
+$Uq_j\le\lambda q_j$ thereafter. On the high side sum over
+all 14828 initial classes. As each entry is below $2^{64}$,
+the weighted count is bounded by $2^{36}(4.3700)^n$.
+On the low side let $p_i$ be $0.73$ raised to the GC count of
+the starting fourteen-letter word $i$, and zero on longer states.
+With $j=55$, the additional integer comparison is
+\[
+ \sum_i 100^{14}p_i\left\lceil(q_j)_i/2^{39}\right\rceil
+ \le 24\cdot299^{14}.
+\]
+Applying the preceding inequality for $N=n-14$ gives a weighted
+count at most $3(2.9913)^n$, since
+$3(2.99/2.9913)^{14+55}\le3$.
+For $n\ge10000$ the fraction of $b^n$ needed to cover both tails
+is therefore at most
+\[
+ 2^{36}\left(\frac{(4.3700/b)^5}{1.55^3}\right)^{n/5}
+ +3\left(\frac{(2.9913/b)^5}{0.73^2}\right)^{n/5}
+ <\frac12 .
+\]
+Both bases are below one, and the final check uses integer powers
+at $n=10000$. This proves the claimed finite-length guarantee.
+\end{proof}
+
+\paragraph{A different sufficient criterion for equality.}
+The next argument separates short continuation probabilities
+from the rate of complete words. It uses no global upper bound on
+the ratio of Perron weights. Write $\rho=3.127$ as in
+Theorem~\ref{x:arm-tail}.
+
+\begin{xresult}[Conditional block criterion]\label{x:local-criterion}
+Fix $K\ge11$. A probability source emits words passing the run
+and quadruplex tests and all negative-stem tests with at most
+$K$ pairs, including every relevant loop length. Suppose that
+at an unbounded sequence of lengths all its outputs meet the
+global GC interval, and that at those lengths each word has
+probability at most $C\lambda^{-n}$ for a fixed finite $C$.
+For every history of positive probability suppose every particular
+continuation of length $m\ge1$ has conditional probability at most
+$\gamma^{-m}$, with $\gamma>\rho$. If $\rho/\gamma<z<1$ and
+\[
+ z\gamma^{m-1}\left(
+   \frac{28(\gamma z)^{-K-1}}{1-1/(\gamma z)}
+   +\frac{2(\rho/(\gamma z))^{K+1}}{1-\rho/(\gamma z)}
+ \right)\le 1-z,
+\]
+then $\Cz\ge\log_2(\lambda z)$.
+\end{xresult}
+\begin{proof}
+The chain rule bounds the conditional probability of a specified
+$k$-letter continuation by $\gamma^{-m\lfloor k/m\rfloor}
+\le\gamma^{m-1-k}$. Let $P_n$ be the probability of passing all
+stem tests through $n$, with $P_0=1$. At a first failure remove
+the whole right arm. The prefix left behind passed every stem
+test, so Theorem~\ref{x:arm-tail} gives
+\[
+ P_n\ge P_{n-1}-\sum_{k=K+1}^n
+ (28+2\rho^k)\gamma^{m-1-k}P_{n-k}.
+\]
+The displayed hypothesis proves $P_n\ge zP_{n-1}$ by induction.
+Hence at the specified GC lengths the admissible count is at least
+$(\lambda z)^n/C$. Taking the limsup proves the claim.
+\end{proof}
+
+In particular suppose such sources exist for $K\to\infty$ with
+$\lambda_K\to\lambda_*$, $\log_2\lambda_*$ an upper bound,
+a common $\gamma>\rho$ and $m_K=o(K)$. Then
+$\Cz=\log_2\lambda_*$, since for each fixed $z$ sufficiently
+close to one the charge tends to zero. The constants $C_K$ may
+grow arbitrarily fast with $K$. For a deterministic irreducible
+graph with positive right Perron column $r$, giving each labelled
+edge $i\to j$ probability $r_j/(\lambda r_i)$ makes the full-path
+probabilities telescope. The local test then only compares states
+joined by exactly $m$ steps. The existence of a suitable family
+approaching the upper rate remains open.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\multicolumn{3}{c}{\textsf{[EXACT BOUND]}\quad Single-stem $\Cz$ in bits/nt}\\
+Refinement & Lower, rounded down & Upper, rounded up\\
+\midrule
+Round 4 & 1.76134910 & 1.94774395\\
+Round 5 & 1.76264646 & 1.94774395\\
+\bottomrule
+\end{tabular}
+\end{center}
+The new integer checks are supplied in
+\texttt{verify\_all\_certificates\_r5.py}. The upper endpoint
+retains its Round 4 certificate.

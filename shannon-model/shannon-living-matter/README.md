@@ -1,0 +1,168 @@
+# The Shannon Capacity of Living Matter
+
+**Formally verified information-theoretic limits of thermodynamically constrained DNA storage and dual-coding genomes**
+
+Pomirleanu Vlad-Andrei · December 2026
+
+This publication includes the unified manuscript, its bibliography, the theorem index, phase reports and five rounds of independent integer certificates. The six original Lean developments, large data sets and historical build environments are separate. The proof checks below run directly from this folder.
+
+* Manuscript: [`paper/main.pdf`](paper/main.pdf) (source `paper/main.tex`, bibliography `paper/refs.bib`)
+* Every headline Lean declaration of the six phases: [`THEOREM_INDEX.md`](THEOREM_INDEX.md)
+* Citation metadata: [`CITATION.cff`](CITATION.cff), [`.zenodo.json`](.zenodo.json); licences: [`LICENSE`](LICENSE)
+
+## Single-stem DNA update
+
+**[EXACT BOUND]** At threshold zero, **1.76264646 < C(0) < 1.94774395 bits/nt**.
+For every length `n ≥ 10,000`, at least `3.39320^n / 2` words meet all the constraints.
+The interval has width 0.18509749 bits/nt. The exact value remains open.
+These certificates are separate from the six Lean developments.
+
+| Round | Lower | Upper | Proof and scope |
+|---|---:|---:|---|
+| 1 | 1.68606390 | 1.95079313 | [First-moment correction and fixed-graph ceiling](capacity_tightening/CERTIFIED_BOUNDS_SUMMARY.md) |
+| 2 | 1.75475925 | 1.94997636 | [Ten-letter windows and empirical study](capacity_tightening_r2/CERTIFIED_BOUNDS_R2.md) |
+| 3 | 1.76109800 | 1.94884041 | [Eleven-letter windows and overlap equations](capacity_tightening_r3/CERTIFIED_BOUNDS_R3.md) |
+| 4 | 1.76134910 | 1.94774395 | [All exclusions through span 19 and a long-arm estimate](capacity_tightening_r4/CERTIFIED_BOUNDS_R4.md) |
+| 5 | 1.76264646 | 1.94774395 | [Two-sided counting and a guarantee at every large length](capacity_tightening_r5/CERTIFIED_BOUNDS_R5.md) |
+
+To replay the current interval from this directory, use Python 3.9+ and a C++17 compiler named `c++`
+with unsigned 128-bit support. Run the scripts sequentially. They require no third-party packages or network access.
+
+```sh
+python3 -I -B capacity_tightening_r5/verify_all_certificates_r5.py
+python3 -I -B capacity_tightening_r4/verify_all_certificates_r4.py
+```
+
+The R5 checker proves the lower and finite-length bounds. R4 supplies the upper bound and the uniform
+continuation estimate. Appendix B of the manuscript gives the proofs. Appendix C states a conditional
+criterion for equality. Its source hypotheses remain unproved for the full channel.
+The [baseline lock](capacity_tightening/BASELINE_LOCK.md) records the pre-refinement manuscript
+at commit `78ed70b`. Its historical manuscript hash refers to that revision.
+
+## Models
+
+* DNA, single-stem model: SantaLucia 2004 nearest-neighbour stacks and loop table, terminal A·T penalty, run ≤ 3,
+  GC 40–60 %, no G-quadruplex motif, no single-stem hairpin below −τ (`PARAMETERS.md`).
+* DNA, nested multi-stem model: full loop decomposition with every constant from the ViennaRNA 2.8.0 DNA file
+  `dna_mathews2004.par`. The multiloop and loop-asymmetry constants come from this file, because the SantaLucia–Hicks
+  values could not be obtained in machine-readable form (`../shannon-living-matter-v2/PARAMETERS_V2.md` §2).
+* RNA: Full Turner 2004 with dangles `-d2` (ViennaRNA 2.8.0 `rna_turner2004.par`), enthalpy tables for finite
+  temperature, modified-base parameters for m1Ψ and m6A, H-type and kissing pseudoknots with Dirks–Pierce constants.
+
+Energies are exact integers in dcal/mol; rates are in bits per nucleotide.
+
+## Original phase layout
+
+The table describes the full research workspace. This package includes the unified paper, the five refinements and selected historical reports.
+
+| Phase | Folder | Results | Main contributions |
+|---|---|---|---|
+| 1 | `shannon-living-matter/` (this folder) | `SHANNON_LIVING_MATTER_RESULTS.md` | first DNA capacity interval, strict drop below run ≤ 3, 2,323-word codebook, `C_dual(PWGG)` exact, obstruction, Pareto failure of the standard code, frame +1 forced stops |
+| 2 | `../shannon-living-matter-v2/` | `SHANNON_V2_RESULTS.md` | dual-coding rate 1/7 for all L ≥ 28 (→ 1/6), DNA interval [1.571723, 1.974162], n = 12 codebooks, noisy converses, viral overlap audit, m1Ψ two-way separation |
+| 3 | `../shannon-living-matter-v3/` | `SHANNON_V3_RESULTS.md` | `C(0) ≤ 1.962475`, full multi-stem model and `C_full(0) ≤ 1.967390`, asymptotic codebooks (rate ≥ 0.130322), frame +2 stop-avoidance law |
+| 4 | `../shannon-living-matter-v4/` | `SHANNON_V4_RESULTS.md` | `C(0) ≥ 1.598588`, stack-free barrier 1.167987, Boltzmann channel theory, thermal gain, CAI collapse, pools, concentration safety, block-class forced stops, three-axis domination of the standard code, bacterial and eukaryotic overlaps |
+| 5 | `../shannon-living-matter-v5/` | `SHANNON_V5_RESULTS.md` | `C(0) ≥ 1.599761` (Lean), ≥ 1.647493 (exact integers), `C_full(0) ≥ 1.368763`, codebooks of rate ≥ 0.552074, Fano bound, pseudoknots 2 → 5, triple coding, class ceilings |
+| 6 | `../shannon-living-matter-v6/` | `SURVIVED_AUDIT_V6.md`, `DISPROVED_LOG_V6.md`, `data/w*/REPORT.txt` | exact danger radii 8 / 37 / 160 / 710, `C(0) ≥ 1.645214` (Lean), > 1.678831 (exact integers), barriers for upper-bound methods |
+
+Every phase folder also contains `PARAMETERS*.md`, `DISPROVED_LOG*.md` (refuted claims and caught defects),
+`SURVIVED_AUDIT*.md` (attacks that were survived) and, from Phase 2 on, `data/PROVENANCE*.md`.
+
+## Master scorecard
+
+Status: **Lean** = checked by the Lean 4 kernel, axioms ⊆ {`propext`, `Classical.choice`, `Quot.sound`};
+**exact integer** = computer proof in exact arithmetic, re-derived independently, not formalised;
+**computed** = engine output attacked by the falsifier.
+
+| Problem | Best result | Status |
+|---|---|---|
+| Hairpin-free DNA capacity `C(0)` | `1.645214 ≤ C(0) ≤ 1.962475` | Lean |
+| | `1.76264646 < C(0) < 1.94774395` | exact integer |
+| | `C(0) ≤ 1.978159 < 1.982354` (run ≤ 3 alone); not of finite type (710-site loop) | Lean; exact integer |
+| Full multi-stem DNA capacity `C_full(0)` | `1.368763 ≤ C_full(0) ≤ 1.967390`; stack-free languages ≤ 1.167987 | Lean |
+| Codebooks | n = 10: 2,323 words (1 deletion); n = 12: 988 words (2 deletions), 750 words (Hamming 5) | Lean |
+| | every n ≥ 30: rate ≥ 0.552074, Hamming distance `5⌊n/30⌋` | Lean |
+| | every n ≥ 16 and every concentration: monomer-safe codebooks of rate ≥ 0.130322 | Lean |
+| | unordered pool of M strands: exact overhead `log₂ M!` | Lean |
+| Dual coding | `#T(PWGG) = 10`, `#T(RRRRR) ≥ 53`; `C_dual = 0` on {Lys, Glu}^L and Phe^L | Lean |
+| | `C_dual ≥ 1/7` for L ≥ 28, family rate → 1/6 (`Gly^m·Lys·Pro^m`) | Lean |
+| | ceilings: 0.8617 (all), 2/3 (no Leu, Ser, Arg), human composition in (0.56015, 0.56016) | Lean |
+| | 0.5107 at L = 11 (`Ser^m·Lys·Arg^m`) | computed |
+| Biological layers | CAI collapse of YMMWW at 0.955496; CAI ≥ 0.85 family ≥ 1/20; WWPWPMP 2 → 5 with pseudoknots; 111 triple-coding structures (0.2954); m1Ψ separation CMMM / HMWW; co-transcriptional separation WMECHFW | Lean |
+| Boltzmann channel, 37 °C | Fano bound; GPEAGM `C₃₇ ≥ 3.4541` bits; strict loss (YMMWW); thermal gain `C₀ = 0 < C₃₇` (MWCK) | Lean |
+| | LSRG sweep 20–60 °C: 0.2617 → 0.0643 bits/nt | computed |
+| Genetic code | forced stops 5 / 0 in every block-class code, minimum 0 / 0 over all codes; GRHQVLNYCPMWAKSTIFED beats the standard code on error, survivability and E\|T\| | Lean (E\|T\| on the computed Phase 2 census) |
+| Overlapping genes | frame +1: 0 of 89,219 viral and 0 of 7,725 bacterial positions; viral frame +2 OR 2.058, explained by stop avoidance ×1.0546–1.0843 (Lean), Met enrichment 1.59× and a doubly-coding Markov model ×1.70–2.96 | empirical |
+
+## Verification status
+
+| Phase | `formal/verify_all.log` |
+|---|---|
+| 1 | passed (29 modules, 38 headline declarations, 10,962 s) |
+| 2 | passed (83 modules, 16 headline declarations, 3,306 s) |
+| 3 | passed (199 modules, 16 headline declarations, 12,198 s) |
+| 4 | passed (83 modules built, 83 of 83 replayed, 38 headline declarations, 25 generated files identical, 1,518 s; run of 2026-12-12 02:16) |
+| 5 | passed (102 modules built, 102 of 102 replayed, 38 headline declarations, 37 generated files identical, 1,898 s; run of 2026-12-12 02:42) |
+| 6 | passed (46 modules built, 46 of 46 replayed, 19 headline declarations, 34 generated files identical, 862 s; run of 2026-12-12 03:14) |
+
+All six phases pass every step, with headline axioms limited to `propext`, `Classical.choice` and `Quot.sound`.
+Phases 4, 5 and 6 were re-verified on 2026-12-12 in that order, so that the sibling check of each run covers the
+final state of the folders it reads. The Phase 4 aggregate temperature sweep (`data/m5/capacities.tsv`,
+`summary.txt`) was not regenerated; the manuscript reports the LSRG example at 20–60 °C and the 480-channel gate
+statistics recorded in `SHANNON_V4_RESULTS.md`.
+
+## Historical six-phase builds
+
+The following commands require the original six-phase workspace. To verify the current interval from this publication, use the [two standalone checks](#single-stem-dna-update) above.
+
+Run every command from the phase folder. Each `tools/reproduce.sh` regenerates the computed numbers, tables,
+certificates and generated Lean files and runs the falsifier gates (log: `data/reproduce_log.txt`). Each
+`formal/verify_all.sh` runs the six verification steps: clean build, `leanchecker` replay, axiom audit, source and
+authorship scans, byte-for-byte regeneration of generated Lean files, and a check that sibling folders did not change.
+
+```bash
+cd shannon-living-matter && bash tools/reproduce.sh && bash formal/verify_all.sh
+```
+
+```bash
+cd shannon-living-matter-v2 && bash tools/reproduce.sh && bash formal/verify_all.sh
+```
+
+```bash
+cd shannon-living-matter-v3 && bash tools/reproduce.sh && bash formal/verify_all.sh
+```
+
+```bash
+cd shannon-living-matter-v4 && bash tools/reproduce.sh && bash formal/verify_all.sh
+```
+
+```bash
+cd shannon-living-matter-v5 && bash tools/reproduce.sh && bash formal/verify_all.sh
+```
+
+```bash
+cd shannon-living-matter-v6 && bash tools/reproduce.sh && bash formal/verify_all.sh
+```
+
+Notes:
+
+* Toolchain: Lean 4 `v4.34.0-rc1` (`formal/lean-toolchain`), Mathlib as pinned in `formal/lake-manifest.json`; C++17;
+  Python 3.
+* Memory: the scripts keep Lean below about 15 GB in total (`tools/hw.sh` from Phase 4 on; at most three Lean
+  processes at `-M 4500` or two at `-M 6000`). Phase 3 also accepts `PAR` / `PARCHECK` for larger machines.
+* Phase 4: `SEARCH=1` repeats the M1 annealing search; `FETCH=1` downloads missing GenBank files.
+* Phase 6: `tools/reproduce.sh` calls `reproduce_w1.sh` to `reproduce_w3.sh`; the 12-window tracker run needs
+  `W3_HEAVY=1`.
+* Long searches skipped by default are listed in the headers of the `tools/reproduce*.sh` scripts.
+
+## Building the manuscript
+
+```bash
+cd paper && tectonic main.tex
+```
+
+The proof appendices and the TikZ/pgfplots figures are included in `main.tex`; no external image is needed.
+
+## Licence
+
+Code (Lean sources, C++ engines, Python tools, scripts): MIT. Manuscript, figures and derived data: CC BY 4.0.
+See [`LICENSE`](LICENSE) for the third-party parameter files and data.

@@ -1,0 +1,1281 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,letterpaper]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array,booktabs,longtable,tabularx,multirow}
+\usepackage{placeins,xcolor}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{patterns,arrows.meta,decorations.pathreplacing}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{tt}
+\hypersetup{
+  pdftitle={The Shannon Capacity of Living Matter: Formally Verified Information-Theoretic Limits of Thermodynamically Constrained DNA Storage and Dual-Coding Genomes},
+  pdfauthor={Pomirleanu Vlad-Andrei},
+  pdfkeywords={channel capacity, DNA data storage, nearest-neighbour thermodynamics, dual coding, genetic code, overlapping genes, formal verification, Lean 4}
+}
+\definecolor{bluefold}{HTML}{15617A}
+\definecolor{redfold}{HTML}{A14832}
+\definecolor{greenfold}{HTML}{406948}
+\definecolor{goldfold}{HTML}{9A7B1C}
+\definecolor{guide}{HTML}{CED9DC}
+\definecolor{ink}{HTML}{18282E}
+\color{ink}
+\newcommand{\leanname}[1]{\ifmmode\text{\upshape\nolinkurl{#1}}\else\textup{\nolinkurl{#1}}\fi}
+\newcommand{\seq}[1]{\ifmmode\text{\upshape\nolinkurl{#1}}\else\textup{\nolinkurl{#1}}\fi}
+\newcommand{\cmd}[1]{\textup{\texttt{\detokenize{#1}}}}
+\newcommand{\degC}{\ensuremath{\,{}^{\circ}\mathrm C}}
+\newcommand{\mPsi}{m\textsuperscript{1}\(\Psi\)}
+\newcommand{\leanline}[1]{\par\smallskip\noindent{\small\upshape\textit{Lean:} #1}}
+\newcommand{\Cz}{C(0)}
+\newcommand{\Cf}{C_{\mathrm{full}}(0)}
+\newcommand{\Cd}{C_{\mathrm{dual}}}
+\newcommand{\bnt}{bits/nt}
+\newcommand{\tagL}{\textsf{[Lean]}}
+\newcommand{\tagX}{\textsf{[exact integer]}}
+\newcommand{\tagC}{\textsf{[computed]}}
+\newcommand{\tagD}{\textsf{[disproved]}}
+\newcommand{\tagO}{\textsf{[open]}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{xresult}{Exact-integer result}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{cresult}{Computed result}
+\setlength{\LTcapwidth}{\textwidth}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+
+\title{\bfseries The Shannon Capacity of Living Matter: Formally Verified Information-Theoretic Limits of Thermodynamically Constrained DNA Storage and Dual-Coding Genomes}
+\author{Pomirleanu Vlad-Andrei}
+\date{\small December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Information stored in nucleic acids must obey two sets of rules at once: the combinatorics of a code and the thermodynamics of folding. This study measures how much information survives both. It treats synthetic DNA storage under the SantaLucia~2004 nearest-neighbour model and protein-coding messenger RNA under Full Turner~2004 with \seq{-d2} dangles, and it states every limit as a capacity in bits per nucleotide. The six phases include 165 headline Lean~4 declarations with kernel replays and axiom audits. For hairpin-free DNA, Lean gives \(1.645214\le\Cz\le1.962475\). Subsequent exact-integer certificates narrow the interval to \(1.76264646<\Cz<1.94774395\) bits per nucleotide. The lower certificate guarantees at least \(3.39320^n/2\) admissible words at every length \(n\ge10{,}000\). The capacity lies strictly below the value \(1.982354\) of the run-length constraint alone, and the constraint is not of finite type. Under full multi-stem folding, \(\Cf\in[1.368763,\,1.967390]\). Codebooks of rate at least \(0.552074\) with relative Hamming distance tending to \(1/6\) exist for every length \(n\ge 30\). Their words have no negative hairpin, no negative nested structure and no dimer below any chosen threshold. For dual coding, a peptide family reaches rate \(1/6\) for every length, while the homopolymer families \(\{\mathrm{Lys},\mathrm{Glu}\}^L\) and \(\mathrm{Phe}^L\) have capacity exactly zero. A peptide with the human amino-acid composition has capacity below \(0.56016\). Pseudoknots, modified bases, codon adaptation and co-transcriptional folding each change the designable set, and each change has a Lean witness. At \(37\degC\) the Boltzmann channel of a peptide can carry more information than its zero-temperature limit. The standard genetic code is dominated on three axes at once by a code of its own block class. In 2,028 viral genomes the forced frame-\(+1\) stops are absent from all 89,219 overlap positions. The paper separates kernel-checked theorems, exact-integer proofs, computed values, refuted claims and open problems throughout.
+\end{abstract}
+
+\tableofcontents
+\bigskip
+
+%======================================================================
+\section{Introduction and master summary}\label{sec:intro}
+
+Shannon defined the capacity of a channel as the largest rate at which information passes through it with vanishing error \cite{shannon1948,cover2006}. For a constrained system the capacity is the growth exponent of the set of admissible words. Nucleic acids impose constraints that come from chemistry, not from a designer's choice. A DNA strand that folds onto itself, or binds a neighbour, is not readable. A messenger RNA must encode its protein and also fold in a way that the cell can use. These requirements turn familiar questions of molecular biology into questions about capacity.
+
+DNA data storage now works at scale \cite{church2012,goldman2013,erlich2017}. Its practical encoders avoid long runs, extreme GC content and secondary structure, but they use heuristics. No earlier work gives a certified number for the information that a hairpin-free DNA strand can carry under a published free-energy model. The same gap exists for coding RNA. The genetic code has 61 sense codons for 20 amino acids, so synonymous choices leave room for a second message \cite{itzkovitz2007}. How much of that room survives the requirement that the RNA fold into a unique minimum-free-energy (MFE) structure was not known.
+
+This study answers these questions inside explicit energy models. DNA uses the nearest-neighbour stacks and the 2004 loop table of SantaLucia and Hicks \cite{santalucia2004,santalucia1998}. RNA uses Full Turner~2004 \cite{mathews2004,turner2010} with the ViennaRNA \seq{-d2} dangle convention \cite{lorenz2011}. Each claim is checked in one of three ways: by the Lean~4 kernel \cite{lean4,mathlib2020}, by an exact-integer computation with an independent re-check, or by computation only. The six phases used independent Python falsifiers. The later single-stem bounds use standalone integer verifiers. The paper reports which claims failed and why.
+
+Table~\ref{tab:master} summarizes the six phases and five subsequent rounds of integer certification for the single-stem channel. The status labels are used throughout the paper:
+\tagL{} means a theorem checked by the Lean kernel with at most the axioms \leanname{propext}, \leanname{Classical.choice} and \leanname{Quot.sound};
+\tagX{} means a computer proof in exact integer or rational arithmetic, re-derived by an independent program, but not formalised;
+\tagC{} means a value from a floating-point or search program, attacked by the falsifier;
+\tagD{} and \tagO{} mark refuted claims and unsolved problems.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Best results in bits per nucleotide. Numbers denote the original phases. R4 and R5 denote later rounds of exact certification.}
+\label{tab:master}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.6cm}l@{}}
+\toprule
+Problem & Best result & Status & Source\\
+\midrule
+Hairpin-free DNA, \(\Cz\) & \(1.645214\le \Cz\le 1.962475\) & \tagL{} & 6, 3\\
+ & \(1.76264646<\Cz<1.94774395\) & \tagX{} & R5, R4\\
+ & \(\Cz<1.978160<1.982354\) (strict drop below run \(\le 3\)); not of finite type & \tagL{}; \tagX{} & 1\\
+Full multi-stem DNA, \(\Cf\) & \(1.368763\le \Cf\le 1.967390\) & \tagL{} & 5, 3\\
+ & stack-free languages \(\le 1.167987\) & \tagL{}, \tagC{} & 4\\
+Storage codebooks & \(n=10\): 2,323 words, 1 deletion; \(n=12\): 988 words, 2 deletions; 750 words, Hamming 5 & \tagL{} & 1, 2\\
+ & \(\forall n\ge 30\): rate \(\ge 0.552074\), distance \(5\lfloor n/30\rfloor\) & \tagL{} & 5\\
+ & \(\forall n\ge 16\), every concentration: monomer-safe codebooks of rate \(\ge 0.130322\) & \tagL{} & 4\\
+ & unordered pool of \(M\) strands loses exactly \(\log_2 M!\) bits & \tagL{} & 4\\
+Dual coding, finite & \(\#T(\seq{PWGG})=10\); \(\#T(\seq{RRRRR})\ge 53\) & \tagL{} & 1\\
+Dual coding, all \(L\) & \(\Cd=0\) on \(\{\mathrm{K},\mathrm{E}\}^L\), \(\mathrm{F}^L\); \(\Cd\ge 1/7\) for \(L\ge 28\), \(\to 1/6\) & \tagL{} & 1, 2\\
+Dual-coding ceilings & \(\le\log_2 6/3=0.8617\); \(\le 2/3\) without Leu, Ser, Arg; human composition \(<0.56016\) & \tagL{} & 1, 5\\
+ & \(0.5107\) at \(L=11\) (\(\mathrm{Ser}^m\mathrm{Lys}\,\mathrm{Arg}^m\)) & \tagC{} & 3\\
+Biological layers & CAI collapse, CAI \(\ge 0.85\) family \(\ge 1/20\); pseudoknots \(2\to 5\); triple coding 111 structures; \mPsi{} separation; co-transcriptional separation & \tagL{} & 2, 4, 5\\
+Boltzmann channel, \(37\degC\) & Fano bound; \seq{GPEAGM} \(C_{37}\ge 3.4541\) bits; strict loss (\seq{YMMWW}); thermal gain (\seq{MWCK}) & \tagL{} & 4, 5\\
+Genetic code & forced stops \(5/0\) in every block-class code, \(0/0\) minimum; SGC dominated on three axes & \tagL{} & 1, 4\\
+Overlapping genes & frame \(+1\): 0 of 89,219 viral, 0 of 7,725 bacterial positions; frame \(+2\) viral enrichment 2.058 & empirical & 2, 3, 4\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The paper has four parts. Part~I (Section~\ref{sec:dna}) treats DNA storage channels. Part~II (Section~\ref{sec:dual}) treats dual and multi-layer coding in messenger RNA. Part~III (Section~\ref{sec:boltz}) treats the finite-temperature Boltzmann channel. Part~IV (Section~\ref{sec:code}) treats genetic-code optimality and overlapping reading frames. Section~\ref{sec:open} lists the open problems and the scope limits. Appendix~\ref{app:repro} explains the verification scripts. Appendix~\ref{app:capacity} proves the refined single-stem bounds.
+
+%======================================================================
+\section{Models, falsification and verification}\label{sec:methods}
+
+\subsection{Energy models}\label{sec:models}
+
+All free energies are exact integers in dcal/mol (100~dcal/mol \(=1\) kcal/mol) at \(37\degC\) and 1~M NaCl. Nothing is fitted.
+
+\paragraph{Single-stem DNA model.} The Watson--Crick stacks are those of SantaLucia~2004, Table~1 \cite{santalucia2004}, identical to SantaLucia~1998 \cite{santalucia1998}. Examples are GC/CG \(-224\), CG/GC \(-217\), GG/CC \(-184\) and TA/AT \(-58\). For a loop of length \(l\ge3\), let \(x\) be the largest tabulated length at most \(l\). Use the tabulated value at \(x\) and, for every missing entry, including gaps below 30, set
+\[
+ \mathrm{hp}(l)=\mathrm{hp}(x)+
+ \left\lfloor\frac{\left\lfloor\log_2(l^{2606}/x^{2606})\right\rfloor}{25}\right\rfloor
+ =\mathrm{hp}(x)+\left\lfloor\tfrac{2606}{25}\log_2(l/x)\right\rfloor .
+\]
+The corresponding natural-log coefficient \(2606/(25\ln 2)\) is approximately \(150.39\)~dcal/mol. The integer expression determines the threshold. A stem \((i,j,k)\) pairs \(w[i+t]\) with \(w[j-t]\) for \(t<k\) and leaves a loop of at least three sites. Its energy is the sum of its stacks, the loop term and a single penalty of \(+5\) if the outer left base \(w[i]\) is A or T. A word is \emph{admissible at threshold} \(\tau\) if it has no run of four equal letters, a whole-word GC fraction in the inclusive range 40 to 60\,\%, no motif \(\seq{GGG}N_{1\text{--}7}\seq{GGG}N_{1\text{--}7}\seq{GGG}N_{1\text{--}7}\seq{GGG}\), and no stem of energy below \(-\tau\). The capacity is
+\[
+\Cz=\limsup_{n\to\infty}\tfrac1n\log_2\#\{\text{admissible words of length }n\text{ at }\tau=0\}.
+\]
+Duplexes use initiation \(+196\), the terminal A\(\cdot\)T penalty and the symmetry term \(+43\). Terminal mismatches, dangles, special loops and interrupted stems are outside this model. The primer3 copies of the primary tables reproduce the stacks to within 1.5~dcal/mol and the loop values to within 1~dcal/mol.
+
+\paragraph{Nested multi-stem DNA model.} The full loop decomposition (hairpins with terminal mismatches, stacks, bulges, the \(1\times1\), \(1\times2\) and \(2\times2\) tables, generic internal loops, linear multiloops and an exterior loop with dangles) uses the ViennaRNA~2.8.0 DNA file \seq{dna_mathews2004.par} (SHA-256 \seq{9031bd67...ad92103}). \emph{Scope note.} The SantaLucia--Hicks multiloop and loop-asymmetry constants could not be obtained in machine-readable form. The multiloop constants (closing 300, per branch 20, per unpaired site 20), the asymmetry penalty (40 per unit, at most 300) and the terminal A\(\cdot\)T penalty (0) therefore come from this ViennaRNA file. Its stacks equal SantaLucia~2004 Table~1 rounded to 0.1~kcal/mol. The Lean definition \leanname{DNAV3.dna} reads every constant from a parameter record. With the RNA record the same definition is the official Full Turner~2004 model by definitional equality (\leanname{loopsWith_rna}). \(\Cf\) is defined as \(\Cz\) with ``no stem below \(-\tau\)'' replaced by ``no secondary structure below \(-\tau\)''.
+
+\paragraph{RNA model.} Full Turner~2004 \cite{mathews2004,turner2010} with dangles \seq{-d2}, read from the ViennaRNA~2.8.0 file \seq{rna_turner2004.par} \cite{lorenz2011} (SHA-256 \seq{2a43345a...21732ad}). Phase~4 adds the enthalpy tables of the same file with the affine law \(E_T=\Delta H-(T/310.15\,\mathrm K)(\Delta H-\Delta G_{37})\) and \(R=0.198717\)~dcal/(mol\,K). Modified bases use the ViennaRNA~2.8.0 parameter files for \mPsi{} \cite{kierzek2026} and \(\mathrm{m}^6\mathrm{A}\) \cite{kierzek2022}, with one correction described in Section~\ref{sec:falsify}. The pseudoknot class contains H-type pseudoknots and kissing hairpins with the Dirks--Pierce constants \(\beta_1=960\), \(\beta_{1m}=1500\), \(\beta_2=\beta_3=10\) \cite{dirks2003}.
+
+\paragraph{Dual coding.} For a peptide \(p\), \(\mathrm{Syn}(p)\) is the set of RNA words that translate into \(p\) under the standard genetic code. A structure \(T\) is \emph{dual-designable} for \(p\) if some word of \(\mathrm{Syn}(p)\) has \(T\) as its unique MFE structure with gap at least 1~dcal/mol. With \(\#T(p)\) the number of such structures,
+\[
+\Cd(p)=\frac{\log_2\#T(p)}{3|p|}.
+\]
+
+\paragraph{Genetic codes and data.} The standard code is NCBI table~1. The error measure is the sum of squared polar-requirement differences \cite{woese1966csh} over the 526 ordered sense-to-sense single-base substitutions, as used by Haig and Hurst \cite{haig1991}. The block class of Freeland and Hurst keeps the synonymous blocks and stop codons fixed and permutes the 20 amino acids over the blocks \cite{freeland1998}. Codon adaptation follows Sharp and Li \cite{sharp1987} with the Kazusa human table \cite{nakamura2000}. Genome data are RefSeq records \cite{oleary2016} with versions, URLs and SHA-256 sums in \seq{data/PROVENANCE*.md}.
+
+\subsection{Adversarial falsification protocol}\label{sec:falsify}
+
+Each phase used the same Alp\"oge-style protocol. A claim was first produced by a C++ engine or a search. A separate Python program then attacked it. The falsifiers (\seq{skeptic_checker.py}, \seq{skeptic_v2.py} to \seq{skeptic_v6.py}) share no code with the engines. They type every table again from the primary sources and compute by brute force from the definitions: all stems, all duplex segments, all secondary structures, all words. Only claims that survived went into Lean. Claims that failed were recorded with their counterexample in \seq{DISPROVED_LOG*.md}; the attacks that were survived are in \seq{SURVIVED_AUDIT*.md}.
+
+The falsifiers found real errors, both in mathematical claims and in programs. Table~\ref{tab:disproved} lists the most important ones. Three of them shaped the work.
+
+\emph{The non-finite-type loop.} The stem \seq{GCGCGC} has stacks of \(-1106\)~dcal/mol. With a loop of \(l\) sites its energy is \(-5,-3,-1,+1\) for \(l=690,700,710,720\). A word that contains this stem with a 710-site loop violates \(\tau=0\), but every window of at most 721 letters is free of violations. Longer stems push the distance further. The hairpin constraint is therefore not of finite type, \(\Cz\) is not the spectral radius of a finite matrix, and every result on \(\Cz\) is a certified interval.
+
+\emph{The failure of the local lemma.} A uniformly random sequence carries 0.1017 negative single-stem hairpins per position with loops below 3000, and the tail decays only like \(l^{-0.43}\). The Wanless--Wood form of local counting \cite{wanless2022} fails at every rate \(2^r\), \(r\in\{1,1.2,\ldots,1.9\}\), and the asymmetric local lemma fails for every tested \(\gamma\). Phase~4 repeated the test for tilted product measures \(p=(q,q,\tfrac12-q,\tfrac12-q)\): the criterion fails for every \(q\in[0.25,0.48]\) when runs of four are bad events (minimum ratio 3.82 at \(q=0.44\)). Long events are the cause: a stem of \(k\) pairs touches \(2k\) positions.
+
+\emph{The stack-orientation bug.} The falsifier found 124 count mismatches in the modified-base census. The sibling model read a published stack key only in the orientation of the outer pair. ViennaRNA~2.8.0 stores each key under the pair that holds the modified base and looks up the inner pair when the outer pair holds none. For \seq{CACCAGCGCMGG} with structure \seq{..(((....)))} the sibling model gave \(-80\) instead of \(-128\). The corrected model reads the reversed key when the direct key is absent. A first \mPsi{} census (mean 2.6443, maximum 20) was replaced by the corrected census (mean 2.7976, maximum 21).
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{7.6cm}@{}}
+\caption{Selected refuted claims and caught defects. Full lists: \seq{DISPROVED_LOG*.md}.}\label{tab:disproved}\\
+\toprule
+Entry & Claim or defect & Refutation\\
+\midrule
+\endfirsthead
+\toprule
+Entry & Claim or defect & Refutation\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+D1 & \(\Cz\) is a finite spectral radius & \seq{GCGCGC}, 710-site loop, energy \(-1\); no window below 722 letters sees it\\
+D3 & 5-window majority alone gives hairpin-free words & \seq{CGCGAACCGCGCAA} has a hairpin of \(-308\); floor without factors exactly \(-335\)\\
+D7, D12 & engine errors & inverted floor test in \seq{refine}; wrong frame shift in \seq{overlap_rates.py} (contradicted Lean \leanname{forced_plus1})\\
+V2-D1 & insulated hairpin blocks fold independently & tandem blocks form cross-block helices (e.g.\ \(-1360\) vs \(-1270\))\\
+V2-D5 & sibling modified-base stacks & 124 count mismatches; reversed-key rule of ViennaRNA restored\\
+V2-D8 & window-majority lower bound \(\ge 1.68\) & block rate saturates: 1.527740, 1.561923, 1.571724, 1.575828, 1.579071 for \(B=10,20,30,40,60\)\\
+V3-D1 & uniform local lemma gives \(\Cz\ge 1.85\) & 0.1017 negative stems per position; fails for every rate in \([1,1.9]\)\\
+V3-D2 & windows \(m\le 16\) reach \(\le 1.95\) & \(m=16\) gives 1.952666\\
+V3-D8 & \(\Cd>1/6\) for all \(L\) & register shifts and slipped helices; no potential certificate\\
+V3-D10, D11 & viral \(+2\) enrichment from junctions or stop avoidance & trimmed OR 1.89--2.13; stop avoidance only \(\times1.0546\)--\(1.0843\)\\
+V4-D1 & tilted local lemma & fails for every \(q\in[0.25,0.48]\)\\
+V4-D4 & \(\Cf>1.20\) with stack-free four-letter words & stack-free sets \(\le 1.167987\)\\
+V4-D7 & thermal noise always lowers capacity & \seq{MWCK}: \(C_0=0<C_{37}\) (Lean)\\
+V4-D9 & forced-stop dipeptides unavoidable & AUC reassigned to Met: 0 and 0\\
+V4-D10 & concentration collapse of codebooks & monomer-safe at every \(c>0\) (Lean)\\
+V4-D11 & viral \(+2\) enrichment replicates in bacteria & OR 1.628, but Mantel--Haenszel 1.434, \(p=0.094\)\\
+V4-B1--B6 & six program defects & log-domain Blahut--Arimoto, bracket normalisation, table layout, indexing\\
+V5-D2 & windows or block unions below 1.962475 & certificates of 117~MB to 1.9~GB; union needs \(\approx10^{10}\) event pairs\\
+V5-D4 & register-locked helices give \(\Cd>1/6\) & all 4023 patterns pass for \(m\le 13\), failures at \(m=20,33,40\)\\
+V5-D5 & uniform ceiling below \(0.8617\) & compatible structures grow at least as \(7.03^L>6^L\)\\
+V6-D1 & 4-pair stems are harmless beyond loop 25 & eight arms exceed 25; \seq{GCGC} reaches 37\\
+V6-D2 & rate \(\ge1.72\) on the 1757-window graph & graph entropy \(<1.693959\). The proposed first-moment ceiling fails (Section~\ref{sec:single})\\
+V6-D3, D4, D5 & sparse tail, block union, convex duality below 1.962475 & alteration 10.3--15.9\(\times\) worse than counting; union break-even needs \(Bp\ge 0.693\), available \(\le 0.138\); duality gain exactly 0\\
+\end{longtable}
+
+\subsection{Verification status of each phase}\label{sec:verify}
+
+Each phase has a script \seq{formal/verify_all.sh} with six steps: clean build, \seq{leanchecker} replay, axiom audit of the headline declarations, a source scan for \seq{sorry}, \seq{admit}, \seq{axiom}, \seq{native_decide} and similar tokens, byte-for-byte regeneration of every generated Lean file, and a check that the sibling folders did not change during the run. Table~\ref{tab:verify} reports the final logs. Every phase passes all six steps.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Verification logs (\seq{formal/verify_all.log}). All phases use Lean 4.34.0-rc1.}
+\label{tab:verify}
+\begin{tabularx}{\linewidth}{@{}lrrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+Phase & Modules & Replayed & Headline & Result\\
+\midrule
+1 & 29 & 29 & 38 & passed in 10,962 s; 25 Lean files, no forbidden token\\
+2 & 83 & 83 & 16 & passed in 3,306 s; 56 Lean files, 400 theorems; 19 certificate files identical\\
+3 & 199 & 199 & 16 & passed in 12,198 s; 173 Lean files, 1,356 theorems; 162 certificate files identical\\
+4 & 83 & 83 & 38 & passed in 1,518 s; 39 Lean files, 233 theorems; 25 generated files identical\\
+5 & 102 & 102 & 38 & passed in 1,898 s; 48 Lean files, 1,415 theorems; 37 generated files identical\\
+6 & 46 & 46 & 19 & passed in 862 s; 42 Lean files, 155 theorems; 34 generated files identical; falsifier \seq{gate_words}: 600 words, 0 mismatches\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Phases~4, 5 and~6 were verified on 12~December~2026, in that order, so that the sibling check of each run covers the final state of the folders it reads. Each axiom audit lists only \leanname{propext}, \leanname{Classical.choice} and \leanname{Quot.sound}; for Phase~6 this holds for all 19 headline declarations, including \leanname{DNAV6.capacity_lower_w1}.
+
+\FloatBarrier
+%======================================================================
+\section{Part I: Thermodynamically constrained DNA storage channels}\label{sec:dna}
+
+\subsection{Single-stem hairpin-free capacity}\label{sec:single}
+
+The run-length constraint alone (no four equal letters in a row) has capacity \(\log_2 3.951373\ldots\approx1.982354\). The first question is whether the hairpin constraint lowers this value at all.
+
+\begin{theorem}[Phase~1]\label{thm:p1}
+In the single-stem model:
+\begin{enumerate}
+\item for every \(N\) at least \(0.979\cdot 39714^N\) distinct admissible words of length \(10N\) exist at \(\tau=0\), so \(\Cz\ge\log_2(39714)/10>1.527736\);
+\item \(C(400)\ge 1.618416\); without forbidden factors the floor of stems with at most four pairs is exactly \(-335\) (\leanname{floor_sharp});
+\item every list of distinct admissible words of length \(n+8\) has at most \(65536\cdot 34472882\cdot 3.9399^n\) elements, so \(\Cz\le\log_2 3.9399<1.978160<1.982354\).
+\end{enumerate}
+\leanline{\leanname{DNA.capacity_lower_0}, \leanname{DNA.capacity_lower_400}, \leanname{DNA.capacity_upper_0}}
+\end{theorem}
+
+Part~3 shows a strict drop: the hairpin constraint costs a positive amount of capacity. The certificate is the 9-window relaxation with 65,536 states, in which 20,066 edges are removed, each with a witness. The lower bound uses words in which every 5-letter window has at least three letters A or C. Reverse complementation exchanges \(\{A,C\}\) with \(\{G,T\}\), so every stem has at most four pairs (\leanname{stem_le_four}).
+
+\begin{theorem}[Phase~2]\label{thm:p2}
+For every \(N\) at least \((\mathrm{start}/\mathrm{max})\cdot 156342000000000^N\) admissible words of length \(30N\) exist, so \(\Cz\ge 1.571723\). Every set of distinct words of length \(n+9\) with run \(\le 3\) and no negative hairpin has at most \(262144\cdot 36719973\cdot 3.929^n\) elements, so \(\Cz\le\log_2 3.929<1.974163\).
+\leanline{\leanname{DNAV2.capacity_lower_block30}, \leanname{DNAV2.capacity_upper10}}
+\end{theorem}
+
+\begin{theorem}[Phase~3]\label{thm:p3}
+Every list of distinct admissible words of length \(n+11\) has at most \(4^{11}\cdot 216055299\cdot 3.8973^n\) elements. Hence \(\Cz\le\log_2 3.8973<1.962475\), and \(1.571723\le\Cz\le 1.962475\).
+\leanline{\leanname{DNAV3.capacity_upperW}, \leanname{DNAV3.capacity_interval}}
+\end{theorem}
+
+The 12-window certificate has 4,194,304 states. It is split into 1024 groups of 4096 states and checked in 128 modules by \cmd{decide +kernel}. A 13-window certificate (\(\log_2 3.8885\approx1.959214\)) was generated and passed the falsifier audit, but its kernel build did not fit the compute budget, so it is not claimed.
+
+\begin{theorem}[Phases~4--5]\label{thm:sft}
+A shift of finite type given by 379 allowed five-letter windows gives at least \((\mathrm{start}/\mathrm{vmax})\cdot 74711000000000000000000000000^N\) admissible words of length \(60N\), so \(\Cz>1.5985884\). A 6-window language with 1163 windows gives \(\Cz\ge 1.5997611\).
+\leanline{\leanname{DNAV4.capacity_lower_v4}, \leanname{HardGapsV5.capacity_lower_v5}}
+\end{theorem}
+
+The 379 windows were found by simulated annealing subject to three kernel-checked conditions. Arms of 3--5 letters may face their reverse complement only if \(\text{stacks}+\text{atPen}+330\ge 0\), so that no loop can make the stem negative, and no two allowed 6-letter arms are complementary. Phase~5 also found a stronger bound with exact integers.
+
+\begin{xresult}[Phase~5]\label{x:p5}
+A 7-window language without complementary 7-mers, together with an exact count of the 1211 negative-stem patterns, gives \(\Cz\ge\log_2\beta>1.647493\). The tilted GC exponents 1.646283 and 1.571736 lie below it. \seq{tools/h1_check.py} re-derives the bound. It is not in Lean (about \(7\times10^7\) big-integer kernel operations).
+\end{xresult}
+
+\paragraph{Distance-tiered banning.} Phase~6 replaced blanket bans by bans that depend on the loop length. The key quantity is the danger radius of an arm.
+
+\begin{theorem}[Phase~6]\label{thm:radii}
+For every arm \(u\) of \(k\) letters, \(\mathrm{arm}(u)+\mathrm{hp}(l)\ge 0\) for every loop \(l>R_k\), with \(R_3=8\), \(R_4=37\), \(R_5=160\), \(R_6=710\). Each radius is attained, by \seq{CGC}, \seq{GCGC}, \seq{CGCGC} and \seq{GCGCGC}. The loop function \(\mathrm{hp}\) is non-decreasing from \(l=30\) on.
+\leanline{\leanname{DNAV6.radius_k3}--\leanname{radius_k6}, \leanname{sharp_k3}--\leanname{sharp_k6}, \leanname{hp_mono}}
+\end{theorem}
+
+The loop table is not monotone below 30: \(\mathrm{hp}(4)>\mathrm{hp}(5)\), \(\mathrm{hp}(13)=512>\mathrm{hp}(14)=510\) and \(\mathrm{hp}(29)=632>\mathrm{hp}(30)=630\). Every radius claim is therefore checked loop by loop up to 30. The theorem refutes the planning premise that 4-pair stems are harmless beyond loop 25 (V6-D1). A tiered language bans one arm of each complementary pair only when it must; for shorter arms it avoids the stem \(u\,x\,\mathrm{rc}(u)\) exactly at its negative loop lengths. A bad-extension inequality of Rosenfeld type counts the surviving words.
+
+\begin{theorem}[Phase~6]\label{thm:w1}
+For the tiered language on 472 five-letter windows and every \(N\), there is a duplicate-free list \(W_s\) of admissible words of length \(5N\) with \(\mathrm{BN}^{5N} r_0\le\mathrm{BD}^{5N}\,2^{64}\,(\#W_s+L+H)\), where \(L\) and \(H\) are the tilted counts of low- and high-GC words. Both GC exceptions grow strictly slower than \(\beta^{5N}\), and \(2^{16452}\,\mathrm{BD}^{10000}<\mathrm{BN}^{10000}\). Hence \(\Cz\ge\log_2\beta>1.645214\).
+\leanline{\leanname{DNAV6.capacity_lower_w1}, \leanname{w1_rate}, \leanname{w1_exponents}, \leanname{tiered_lower}}
+\end{theorem}
+
+The kernel check is split by 10 groups of arms and 3 ranges of defect lengths, because the kernel memory grows by about 32~MB per vector step.
+
+\begin{xresult}[Phase~6]\label{x:p6}
+The same construction on 1757 six-letter windows, with 2081 defect patterns of length at most 42, gives \(\Cz\ge\log_2(64033713646312613/20000000000000000)>1.678831\) in exact integers (\seq{data/w1/cert.txt}, re-checked by \cmd{w1_check.py check_cert}). The GC exponents are 1.667785 (\(\theta=16/25\)) and 1.638105 (\(\theta=97/50\)).
+\end{xresult}
+
+\paragraph{Which ceiling survives?}
+On the Phase~6 graph the entropy $h$ before defect removal is below
+$1.693959$. This limits every sublanguage of those 1757 windows.
+The stronger proposed ceiling $h-\mu/\ln 2$, where $\mu$ sums
+the stationary probabilities of the original defect occurrences,
+counts overlapping and nested occurrences with multiplicity.
+The first integer refinement certifies $h-\mu/\ln 2<1.68574$
+and a rate above $1.68606390$ on the same graph.
+Thus the first-moment expression fails as an upper bound.
+The subsequent constructions change the window set.
+
+\begin{xresult}[{[EXACT BOUND]}]\label{x:capacity}
+Let $N_n$ count all admissible single-stem words at threshold zero.
+Then
+\[
+ 1.76264646<\log_2(3.39320)
+ \le\liminf_{n\to\infty}\frac{\log_2 N_n}{n}
+ \le\Cz\le\log_2(3.857708)<1.94774395 .
+\]
+For every $n\ge10{,}000$, $N_n\ge 3.39320^n/2$.
+\end{xresult}
+
+The lower proof tests both ends of a loop before charging a failed
+extension. An internal count through span 17 then bounds the middle.
+The upper proof accounts for overlaps of all minimal exclusions
+through span 19. Appendix~\ref{app:capacity} gives both arguments.
+The certified width is now $0.18509749$ bits per nucleotide.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Integer refinement & Lower, rounded down & Upper, rounded up & Width\\
+\midrule
+R1 & 1.68606390 & 1.95079313 & 0.26472923\\
+R2 & 1.75475925 & 1.94997636 & 0.19521711\\
+R3 & 1.76109800 & 1.94884041 & 0.18774241\\
+R4 & 1.76134910 & 1.94774395 & 0.18639485\\
+R5 & 1.76264646 & 1.94774395 & 0.18509749\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.62\linewidth, height=6.4cm,
+  xlabel={Phase (P) or integer refinement (R)}, ylabel={bits per nucleotide},
+  xmin=0.6, xmax=11.4, ymin=1.50, ymax=2.00,
+  xtick={1,...,11},xticklabels={P1,P2,P3,P4,P5,P6,R1,R2,R3,R4,R5},
+  xticklabel style={font=\scriptsize},
+  ytick={1.5,1.6,1.7,1.8,1.9,2.0},
+  yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2},
+  title={\small (a) single-stem model, $\Cz$}]
+\addplot[name path=up, color=redfold, thick, mark=square*, mark size=1.5pt] coordinates {(1,1.978160)(2,1.974163)(3,1.962475)(4,1.962475)(5,1.962475)(6,1.962475)(7,1.95079313)(8,1.94997636)(9,1.94884041)(10,1.94774395)(11,1.94774395)};
+\addplot[name path=lo, color=bluefold, thick, mark=*, mark size=1.5pt] coordinates {(1,1.527736)(2,1.571723)(3,1.571723)(4,1.598588)(5,1.599761)(6,1.645214)(7,1.68606390)(8,1.75475925)(9,1.76109800)(10,1.76134910)(11,1.76264646)};
+\addplot[guide!70, forget plot] fill between[of=up and lo];
+\addplot[only marks, mark=diamond*, mark size=2.6pt, color=greenfold] coordinates {(5,1.647493)(6,1.678831)};
+\addplot[dashed, color=ink, domain=0.6:11.4] {1.982354};
+\draw[ink!60,densely dotted] (axis cs:6.5,1.5) -- (axis cs:6.5,2);
+\node[font=\scriptsize,anchor=east,text=redfold] at (axis cs:11.3,1.914) {Upper 1.94774395};
+\node[font=\scriptsize,anchor=east,text=bluefold] at (axis cs:11.3,1.802) {Lower 1.76264646};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.40\linewidth, height=6.4cm,
+  xlabel={Phase}, xmin=2.5, xmax=5.5, ymin=0.6, ymax=2.0,
+  xtick={3,4,5},
+  ytick={0.6,0.8,1.0,1.2,1.4,1.6,1.8,2.0},
+  yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=1},
+  title={\small (b) multi-stem model, $\Cf$}]
+\addplot[name path=up2, color=redfold, thick, mark=square*, mark size=1.6pt] coordinates {(3,1.967390)(4,1.967390)(5,1.967390)};
+\addplot[name path=lo2, color=bluefold, thick, mark=*, mark size=1.6pt] coordinates {(3,0.673886)(4,0.673886)(5,1.368763)};
+\addplot[guide!70, forget plot] fill between[of=up2 and lo2];
+\addplot[dotted, thick, color=goldfold, domain=2.5:5.5] {1.167987};
+\node[font=\scriptsize, color=goldfold, anchor=south west] at (axis cs:2.55,1.17) {stack-free $\le 1.167987$};
+\end{axis}
+\end{tikzpicture}
+\caption{Red squares and blue circles show upper and lower bounds.
+(a) P1--P6 show Lean bounds, with green diamonds for separate integer lower bounds.
+R1--R5 show the subsequent integer certificates. The dashed line marks the run-length capacity.
+(b) Multi-stem bounds and the Phase~4 stack-free barrier.}
+\label{fig:conv}
+\end{figure}
+
+\subsection{Full multi-stem DNA capacity}\label{sec:multi}
+
+In the nested model a word must have no secondary structure of negative energy, not only no negative single stem. The constraint is stronger, so the capacity can only fall.
+
+\begin{theorem}[Phase~3]\label{thm:full3}
+If a factor \(f\) folds into a hairpin of negative loop energy, every word \(x\,f\,y\) has a structure of negative energy. A 10-window automaton of the nested model, with 27,440 edges removed by hairpin-factor witnesses, gives \(\Cf\le\log_2 3.9106=1.967390<1.982354\). The 1761 blocks of length 16 over \(\{A,C\}\) concatenate freely and admit no base pair, so \(\Cf\ge\log_2(1761)/16=0.673886\).
+\leanline{\leanname{DNAV3.capacity_upper_full}, \leanname{capacity_lower_full}, \leanname{factor_bad}, \leanname{mfe_AC}}
+\end{theorem}
+
+\begin{theorem}[Phase~5]\label{thm:act}
+Let \(\mathsf{act}\) be the language over \(\{A,C,T\}\) without \seq{ATT}, \seq{TAT}, \seq{TTA}, \seq{TTT} and without runs of four. In every word of \(\mathsf{act}\) stacked pairs are never adjacent, and every nested structure has energy at least 100 per exterior branch. A block-30 certificate gives \(\Cf\ge 1.368763\).
+\leanline{\leanname{HardGapsV5.H2.capacity_lower_h2}, \leanname{energy_ge}, \leanname{mfe_lang}}
+\end{theorem}
+
+\begin{theorem}[Phase~4]\label{thm:stackfree}
+Words whose consecutive letters lie in \(\{\seq{AA},\seq{AC},\seq{AG},\seq{CA},\seq{CC},\seq{GA}\}\) admit no stacked pair at any sites. This language grows like \(\lambda\in(2.2469,2.2470)\), that is 1.16799 \bnt.
+\leanline{\leanname{DNAV4.MS4.no_stack}, \leanname{DNAV4.MS4.D_rate}}
+\end{theorem}
+
+The falsifier enumerated all \(2^{16}\) dinucleotide sets. No stack-free set has a larger rate than 1.167987. Every four-letter language in which no stack can form therefore stays below 1.168, and the Phase~5 language \(\mathsf{act}\) beats this barrier only because it allows isolated stacks. Stems of three pairs fail: the 86-nt witness \(\seq{C(TTTC)}^{10}\seq{CCAC(TAAA)}^{10}\seq{C}\) has MFE \(-120\) (V5-D3). The certified multi-stem interval is \([1.368763,\,1.967390]\).
+
+\subsection{Certified codebooks}\label{sec:codebooks}
+
+A storage codebook needs more than admissible words. No codeword may bind itself or another codeword, and the code must correct the errors of synthesis and sequencing.
+
+\begin{theorem}[Phase~1]\label{thm:cb10}
+There is a list of 2323 distinct admissible words of length 10 that corrects one deletion and has no self-dimer or cross-dimer below \(-1.29\) kcal/mol. Its rate is 1.1182 \bnt. The cross-dimer floor holds for every pair because every duplex of majority words has at most four pairs; the floor \(-129\) is sharp (\seq{GAAA}/\seq{TTTC}).
+\leanline{\leanname{DNA.codebook_del10}, \leanname{dup_floor}}
+\end{theorem}
+
+\begin{theorem}[Phase~2]\label{thm:cb12}
+There are 988 distinct admissible words of length 12 that correct two deletions (rate 0.8285), and 750 such words with pairwise Hamming distance at least 5 (rate 0.7958). Both lists have no self-dimer or cross-dimer below \(-1.29\) kcal/mol.
+\leanline{\leanname{DNAV2.codebook_del2_n12}, \leanname{codebook_ham5_n12}}
+\end{theorem}
+
+\begin{theorem}[Phase~2]\label{thm:converse}
+A code of admissible words of length \(n+9+t\) that corrects \(t\) deletions, or has Hamming distance at least \(t+1\), has at most \(262144\cdot 36719973\cdot 3.929^n\) codewords. Under proportional noise \(t=\delta\ell\), the rate is at most \((1-\delta)\cdot 1.97417\).
+\leanline{\leanname{DNAV2.deletion_converse}, \leanname{substitution_converse}}
+\end{theorem}
+
+Greedy constructions give larger codebooks for \(n=13\) to \(16\) (for example 29,356 words correcting two deletions at \(n=16\), against an LP upper bound of 109,226), but these are computed only.
+
+\begin{theorem}[Phase~3]\label{thm:cb16}
+For every \(n\ge 16\), \(N=\lfloor n/16\rfloor\), every \(\tau\ge 0\) and every \(\tau_{\mathrm{inter}}\), there is a codebook of words of length \(n\) that are admissible in both models, have no duplex segment at all, have pairwise Hamming distance at least \(2N\), and satisfy \(|C|\cdot 8^{16N}\ge 7\cdot(1761\cdot 7^{14})^N\). The rate is at least 0.130322 and the relative distance tends to \(1/8\).
+\leanline{\leanname{DNAV3.asymptotic_codebook}}
+\end{theorem}
+
+\begin{theorem}[Phase~5]\label{thm:cb30}
+For every \(n\ge 30\) and all \(\tau,\tau_I\ge 0\) there is a duplicate-free codebook \(C\) of words of length \(n\) with: every word admissible at \(\tau\) in the single-stem and in the full multi-stem model; no self-dimer and no cross-dimer below \(-\tau_I\); pairwise Hamming distance at least \(5\lfloor n/30\rfloor\); and
+\(\mathrm{start}\cdot(2297000000000\cdot 10^{30})^{\lfloor n/30\rfloor}\le\mathrm{vmax}\cdot|C|\cdot(10^5\cdot 12^{30})^{\lfloor n/30\rfloor}\).
+The rate is at least 0.552074 and the relative distance tends to \(1/6\).
+\leanline{\leanname{HardGapsV5.H2.asymptotic_codebook4}, \leanname{rate_codebook4}}
+\end{theorem}
+
+\paragraph{Concentration.} Strand concentration \(c\) (mol/l) enters through \(\Delta G_{\mathrm{eff}}=\Delta G_{37}+RT\ln(1/c)\). A codebook is monomer-safe at \(c\) if \(\Delta G_{\mathrm{eff}}\ge 0\) for every self- and cross-duplex segment.
+
+\begin{theorem}[Phase~4]\label{thm:conc}
+For every concentration \(c>0\) and every \(n\ge 16\) there is a codebook as in Theorem~\ref{thm:cb16} that is monomer-safe at \(c\), in particular at 1~nM, 100~nM, 1~\(\mu\)M and 10~\(\mu\)M. A codebook with a duplex segment of energy \(E<0\) loses monomer safety exactly above \(c^*=e^{E/RT}\).
+\leanline{\leanname{ShannonV4.Conc.monomer_safe_all}, \leanname{unsafe_above}}
+\end{theorem}
+
+\emph{Scope note.} Theorem~\ref{thm:conc} is proved for the rate-0.130322 codebooks of Theorem~\ref{thm:cb16}. The rate-0.552074 codebooks of Theorem~\ref{thm:cb30} satisfy the cross-dimer condition for every threshold \(\tau_I\ge 0\), which is the hypothesis that the concentration argument consumes. The composition of the two statements for the four-letter codebooks is immediate from the proof of \leanname{monomer_safe_all}, but it is not itself a Lean theorem in the present package.
+
+\paragraph{Pools and multi-copy decoding.} Real storage systems keep strands in an unordered pool and read random copies.
+
+\begin{theorem}[Phase~4]\label{thm:pool}
+\(\binom{N}{M}\cdot M!=N(N-1)\cdots(N-M+1)\), so an unordered pool of \(M\) strands loses exactly \(\log_2 M!\) bits against an ordered list. Since \(M!\le M^M\le 3^M M!\), the loss per strand lies between \(\log_2 M-\log_2 3\) and \(\log_2 M\) bits. At most \(M(M-1)^K\) of the \(M^K\) sequences of \(K\) draws miss a given strand.
+\leanline{\leanname{ShannonV4.Pool.pool_overhead}, \leanname{overhead_le}, \leanname{overhead_ge}, \leanname{coverage}}
+\end{theorem}
+
+\begin{cresult}[Phase~4, decoding benchmark]
+A 400-word codebook of length 20 from the Phase~4 language (rate 0.432, Levenshtein distance at least 4) was decoded by minimum total edit distance. With \(K\ge 2\) copies, no error occurred in 4,000 trials for every error profile. With one copy, the error rate was 0.175\,\% for 10\,\% deletions and 0.625\,\% for the nanopore profile. The genie converse \(C_{\mathrm{del}}(d)\le\min(1.962475,\,2(1-d))\) is computed only.
+\end{cresult}
+
+\FloatBarrier
+%======================================================================
+\section{Part II: Dual and multi-layer coding in messenger RNA}\label{sec:dual}
+
+\subsection{Ceilings and obstructions}
+
+\begin{theorem}[Phases~1, 4]\label{thm:ceil}
+For every peptide \(p\), \(\#T(p)\le|\mathrm{Syn}(p)|\le 6^{|p|}\). Hence \(\Cd(p)\le\log_2 6/3=0.8617\).
+\leanline{\leanname{DualCoding.card_le_syn}, \leanname{DualCodingV4.dual_ceiling}}
+\end{theorem}
+
+\begin{theorem}[Phase~1]\label{thm:obst}
+If every residue of \(p\) is Lys or Glu, or every residue is Phe, the open chain is the only dual-designable structure, for every length. Hence \(\Cd(p)=0\) exactly, although up to \(2^L\) synonymous words exist.
+\leanline{\leanname{DualCoding.obstruction}}
+\end{theorem}
+
+All synonymous words of such peptides lie in \(\{A,G\}^*\) or in \(\{C,U\}^*\), so no base pair is possible. Four peptides of length~4 (\seq{MHWP}, \seq{MQWP}, \seq{WPMH}, \seq{WPMQ}) have no dual-designable structure at all, because every synonymous word has a tie for the optimum.
+
+\begin{theorem}[Phase~1]\label{thm:pwgg}
+Pro-Trp-Gly-Gly has exactly 10 dual-designable structures (64 synonymous words: 62 unique-optimum certificates and 2 tie certificates), so \(\Cd(\seq{PWGG})=\log_2 10/12=0.27683\). \(\mathrm{Arg}_5\) has at least 53, so \(\Cd(\seq{RRRRR})\ge 0.38186\).
+\leanline{\leanname{DualCoding.pwgg_exact}, \leanname{DualCoding.r5_lower}}
+\end{theorem}
+
+The census of all 160,000 peptides of length~4 gives mean \(\#T=2.0993\) and maximum 19 (\seq{PRGG}) \tagC.
+
+\subsection{A positive rate for every length}
+
+\begin{theorem}[Phase~2]\label{thm:chain}
+Let \(P=\mathrm{Gly}^m\cdot\mathrm{Lys}\cdot\mathrm{Pro}^m\cdot\mathrm{Lys}^s\), \(s\in\{0,1\}\), \(L=2m+1+s\). For every bit pattern \(b_0\ldots b_{m-2}\) the synonymous word that encodes the pattern has its target as unique MFE in Full Turner~2004 \seq{-d2}, with gap at least 35~dcal/mol. The family has at least \(2^{m-1}\) distinct dual-designable structures. For every \(L\ge 5\) some peptide of length \(L\) has at least \(2^{\lfloor(L-3)/2\rfloor}\) structures, and \(2^{3L}\le\#T^7\), that is \(\Cd\ge 1/7\), for \(L\ge 28\). The rate of the family tends to \(1/6\).
+\leanline{\leanname{DualCodingV2.chain_unique_mfe}, \leanname{chain_count}, \leanname{infinite_rate}}
+\end{theorem}
+
+The proof is a general lemma, \leanname{chain_unique}: if every legal pair crosses one cut and a potential \(\Phi\) lies below every hairpin and drops by at most each loop energy along every step, then the target chain is the unique optimum. For this family \(\Phi(i,j)=615+\sum_{t\ge i}a_w+\sum_{t\le j}c_w\) with \(a_w(G)=-165\), \(a_w(A)=+165\), \(c_w(C)=-165\), \(c_w(A)=+255\). The local inequalities hold for all loop sizes.
+
+\begin{theorem}[Phases~4--5]\label{thm:switch}
+One binary switch per codon pair gives rate \((m-1)/(3L)<1/6\) for every length. For the separation-3 pattern count, \(2^{m+1}<\mathrm{sepCount}(m)\) for every \(m\ge 33\); a family that realised every such pattern would pass rate \(1/6\) only from \(L=67\).
+\leanline{\leanname{DualCodingV4.single_switch_below_sixth}, \leanname{HardGapsV5.DualBounds.sepCount_growth}}
+\end{theorem}
+
+The register-locked family of Phase~5 folds as designed for all 4023 patterns at \(m=13\) (rate 0.18382 in the limit), but random patterns fail at \(m=20\), 33 and 40 through one-codon helix slippage. Computed families reach higher rates at fixed length: \(\mathrm{Ser}^m\mathrm{Lys}\,\mathrm{Arg}^m\) has \(\#T=46\), 675, 9001 and 118481 for \(m=2\) to 5, that is 0.5107 \bnt{} at \(L=11\) \tagC. No all-length proof above \(1/6\) survived (V3-D8, V4-D5, V5-D4).
+
+\subsection{Class ceilings}
+
+\begin{theorem}[Phase~5]\label{thm:class}
+\(\#T(p)\) is at most the product of the codon degeneracies of the residues of \(p\). A peptide without Leu, Ser and Arg has \(\#T\le 4^{|p|}\), so \(\Cd\le 2/3\). A peptide with exactly the human amino-acid composition of the Kazusa table (40,526,951 sense codons) has \(\Cd\le(306\,H_A+485\,H_B)/(918\,H_N)<0.56016\), and this composition ceiling exceeds 0.56015. On \(\{\mathrm{Leu},\mathrm{Ser}\}^L\) and \(\mathrm{Arg}^L\), \(\#T\le 6^L-2^L+1<6^L\).
+\leanline{\leanname{HardGapsV5.DualBounds.class_ceiling}, \leanname{four_codon_ceiling}, \leanname{human_ceiling}, \leanname{human_sharp}, \leanname{ls_strict}, \leanname{r_strict}}
+\end{theorem}
+
+A uniform ceiling below 0.8617 was not obtained. For peptides over Leu, Ser and Arg, the structures compatible with the synonymous words grow at least like \(7.03^L>6^L\), so structure counting alone cannot beat the word count (V5-D5).
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=14.2cm,y=1cm]
+\draw[thick,->] (0,0) -- (0.9,0) node[right,font=\small]{$\Cd$ (\bnt)};
+\foreach \x in {0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8} \draw (\x,0.08) -- (\x,-0.08) node[below,font=\scriptsize]{\x};
+\fill[redfold!25] (0.8617,-0.25) rectangle (0.9,0.25);
+\fill[bluefold] (0,0) circle (2.3pt);
+\node[font=\scriptsize,align=center,anchor=south] at (0,0.35) {$0$\\ $\{\mathrm{K},\mathrm{E}\}^L,\mathrm{F}^L$\\ \tagL};
+\fill[bluefold] (0.142857,0) circle (2.3pt);
+\node[font=\scriptsize,align=center,anchor=north] at (0.142857,-0.45) {$1/7$\\ $\forall L\ge 28$\\ \tagL};
+\fill[bluefold] (0.166667,0) circle (2.3pt);
+\node[font=\scriptsize,align=center,anchor=south] at (0.17,0.35) {$1/6$\\ family limit\\ \tagL};
+\fill[bluefold] (0.27683,0) circle (2.3pt);
+\node[font=\scriptsize,align=center,anchor=north] at (0.27683,-0.45) {0.27683\\ \texttt{PWGG}\\ \tagL};
+\fill[bluefold] (0.38186,0) circle (2.3pt);
+\node[font=\scriptsize,align=center,anchor=south] at (0.38186,0.35) {$\ge$0.38186\\ \texttt{RRRRR}\\ \tagL};
+\fill[goldfold] (0.5107,0) circle (2.3pt);
+\node[font=\scriptsize,align=center,anchor=north] at (0.5107,-0.45) {0.5107\\ $L=11$\\ \tagC};
+\draw[redfold,very thick] (0.56015,-0.2) -- (0.56015,0.2);
+\node[font=\scriptsize,align=center,anchor=south] at (0.575,0.35) {$<$0.56016\\ human\\ composition \tagL};
+\draw[redfold,very thick] (0.666667,-0.2) -- (0.666667,0.2);
+\node[font=\scriptsize,align=center,anchor=north] at (0.666667,-0.45) {$\le 2/3$\\ no L, S, R\\ \tagL};
+\draw[redfold,very thick] (0.8617,-0.2) -- (0.8617,0.2);
+\node[font=\scriptsize,align=center,anchor=south] at (0.8617,0.35) {$\le$0.8617\\ all peptides\\ \tagL};
+\end{tikzpicture}
+\caption{The dual-coding rate spectrum. Blue points are certified rates (exact values or lower bounds), red bars are certified ceilings, and the gold point is a computed rate at a fixed length. The gap between \(1/6\) and the ceilings is open for all lengths.}
+\label{fig:spectrum}
+\end{figure}
+
+\subsection{Biological layers}
+
+\paragraph{Codon adaptation.}
+
+\begin{theorem}[Phase~4]\label{thm:cai}
+With human codon usage, the dual-designable structures of \seq{YMMWW} under \(\mathrm{CAI}\ge\alpha\) are both of its structures when \(\alpha^5\le 165233/207469\) and only \seq{..(((......))).} when \(165233/207469<\alpha^5\le 1\). The capacity falls from \(1/15\) to 0 exactly at \(\alpha=0.955496\). For every \(m\ge 65\) the chain family of Theorem~\ref{thm:chain} has at least \(8^{\lfloor(m-1)/8\rfloor}\) dual-designable structures realised by words with CAI at least 0.85. Hence \(\Cd(P_L;\mathrm{CAI}\ge 0.85)\ge 1/20\) for all \(L\ge 131\), tending to \(1/16\).
+\leanline{\leanname{ShannonV4.CAI.ymmww_cai_collapse}, \leanname{high_cai_family}, \leanname{high_cai_rate}}
+\end{theorem}
+
+With \emph{E.~coli} codon usage the same family has CAI \(\approx 0.29\): the construction suits human expression but not \emph{E.~coli} expression.
+
+\paragraph{Pseudoknots.}
+
+\begin{theorem}[Phase~5]\label{thm:pk}
+Every one of the 64 synonymous words (21~nt) of \seq{WWPWPMP} has a unique noncrossing optimum, and exactly 2 structures occur. In the pseudoknot class, 5 distinct structures are unique optima of synonymous words: the 2 noncrossing ones and the kissing hairpins \seq{((([[[)))((((]]].))))}, \seq{((([[[))).(((]]].))).} and \seq{.(([[[)).((((]]].))))}. Hence \(\Cd^{\mathrm{PK}}\ge\log_2 5/21=0.1106>\Cd^{\mathrm{nested}}=1/21=0.0476\).
+\leanline{\leanname{ShannonV5.PKDual.b2_nested_exact}, \leanname{b2_class_five}, \leanname{b2_strict}}
+\end{theorem}
+
+A random search found a strict increase for 151 of 900 and 193 of 6000 peptides \tagC. The class is that of H-type and kissing hairpins, not all pseudoknots.
+
+\paragraph{Triple coding.} A third message can be placed in an overlapping reading frame.
+
+\begin{theorem}[Phase~5]\label{thm:triple}
+For the frame-\(+2\) pair \seq{SGGGGGG}/\seq{RRRRRRR} (23~nt) there are 111 certified distinct structures, so \(C_{\mathrm{triple}}\ge\log_2 111/23=0.2954\). Synonymous changes that preserve both frames sit only at the first letters of Leu and Arg codons or at the last site, every such window contains a complementary letter pair, and every independent-switch family with a crossing cut has at most 16 words at every length.
+\leanline{\leanname{ShannonV5.Triple.triple_count}, \leanname{product_barrier}, \leanname{chain_route_cap}}
+\end{theorem}
+
+The second part closes the chain-potential route to an all-length triple-coding rate. Computed families grow by about \(\times2\) per codon (0.312 at \(L=15\) in frame \(+1\), 0.318 at \(L=13\) in frame \(+2\)), but no all-length proof exists.
+
+\paragraph{Modified bases.}
+
+\begin{theorem}[Phase~2]\label{thm:mod}
+\seq{CMMM} has exactly 1 dual-designable structure with U and exactly 2 with \mPsi{} (\(\Cd\) from 0 to \(1/12\)). \seq{HMWW} has exactly 2 with U and exactly 1 with \mPsi{} (\(1/12\) to 0). The tie peptides \seq{MHWP}, \seq{MQWP}, \seq{WPMH}, \seq{WPMQ} have no structure with U and exactly one (\seq{..((....))..}) with \mPsi.
+\leanline{\leanname{DualCodingV2.two_way_separation}, \leanname{tie_rescue}}
+\end{theorem}
+
+\mPsi{} therefore separates in both directions. It rescues the tie peptides to designability but never to positive capacity. In the length-4 census, global \mPsi{} raises the mean \(\#T\) from 2.0993 to 2.7976 and the maximum from 19 to 21 (\seq{RGSL}); 70,887 peptides expand and 1,988 shrink \tagC.
+
+\paragraph{Co-transcriptional folding.}
+
+\begin{theorem}[Phases~4--5]\label{thm:cotx}
+For \seq{WMECHFW} (16 words, 21~nt) with thresholds \(1/2\), the structures \seq{.....(((((...)))))...} and \seq{.((((((....))))))....} are equilibrium-designable, but the first is not co-transcriptionally designable; hence \(\Cd^{\mathrm{cotx}}<\Cd^{\mathrm{eq}}\). For every word of the chain family, \(P(T\mid w)\le 118449/(118449+2(m-1))\), so \(P\to 0\), and \(P<1/2\) for \(m\ge 59226\).
+\leanline{\leanname{ShannonV4.Kin.cotx_strict}, \leanname{ShannonV5.Cotx.chain_prob_le}, \leanname{chain_no_eq_family}, \leanname{chain_half}}
+\end{theorem}
+
+The second part is an obstruction: the chain family cannot be both equilibrium-safe and prefix-safe for all lengths. Prefix safety at \(\eta=0.1\) already fails for every chain word with \(m\le 15\) \tagC. Co-transcriptional safety here is the equilibrium prefix criterion; no kinetic rates enter.
+
+\FloatBarrier
+%======================================================================
+\section{Part III: The Boltzmann channel at finite temperature}\label{sec:boltz}
+
+At temperature \(T\) a word \(w\) does not fold into one structure. It samples structure \(S\) with probability \(W_T(S\mid w)=e^{-E_T(w,S)/RT}/Z_T(w)\). The synonymous words of a peptide are the inputs of a discrete memoryless channel, and its capacity \(C_T\) measures how much structural information the peptide can transmit at \(T\).
+
+\begin{theorem}[Phase~4]\label{thm:channel}
+For every finite channel: Gibbs' inequality holds strictly; \(I(p)\le\max_x D(W_x\Vert q)\) for every admissible reference \(q\); \(C\le\log|S|-\min_w H(S\mid w)\); \(C<\log|X|\) if every row overlaps another; \(C>0\) if two rows differ; \(C=\log|X|\) for injective noiseless channels; \(C=0\) for constant channels.
+\leanline{\leanname{ShannonV4.Channel.gibbs_strict}, \leanname{mi_le_of_kl_le}, \leanname{capacity_le_log_sub_minH}, \leanname{capacity_lt_log_card}, \leanname{capacity_pos}, \leanname{capacity_det}, \leanname{capacity_const}}
+\end{theorem}
+
+\begin{theorem}[Phase~5]\label{thm:fano}
+If \(M\) inputs put probability at least \(1-\varepsilon\) (\(0\le\varepsilon\le 1/2\)) on pairwise disjoint output sets, then \(C\ge(1-\varepsilon)\log M-h(\varepsilon)\). The capacity of a sub-channel with fewer inputs is at most that of the channel.
+\leanline{\leanname{ShannonV5.Fano.capacity_fano}, \leanname{capacity_fano_bits}, \leanname{capacity_restrict_le}}
+\end{theorem}
+
+The proof coarse-grains each row to two blocks with the log-sum inequality and then applies Gibbs' inequality.
+
+\begin{theorem}[Phase~5]\label{thm:gpeagm}
+In the \(37\degC\) Boltzmann channel of \seq{GPEAGM} (all 512 synonymous words, 18 sites), 22 words have distinct targets with certified probability at least 0.888. Hence \(C_{37}\ge(1-14/125)\log 22-h(14/125)=3.4541\) bits (0.1919 \bnt), and in particular \(C_{37}\ge 2.5\) bits.
+\leanline{\leanname{ShannonV5.BoltzmannV5.b1_fano_instance}, \leanname{b1_bits}}
+\end{theorem}
+
+The exact mutual information of the uniform law on the 22 words is 4.354 bits \tagC.
+
+\begin{theorem}[Phase~4]\label{thm:loss}
+\seq{YMMWW} has 2 synonymous words (15~nt) with different unique MFE structures (gaps 180 and 80). Its channel satisfies \(0<C_{37}<C_0=\log 2\).
+\leanline{\leanname{ShannonV4.Boltz.ymmww_strict_loss}}
+\end{theorem}
+
+\begin{theorem}[Phase~4]\label{thm:gain}
+All 4 synonymous words of \seq{MWCK} (12~nt) have the open chain as unique MFE (gaps 360, 360, 100, 100), so the zero-temperature channel is constant and \(C_0=0\). Yet \(C_{37}>0\), and the constant-energy high-temperature limit \(C_\infty\) is also positive.
+\leanline{\leanname{ShannonV4.Boltz.mwck_thermal_gain}}
+\end{theorem}
+
+Thermal noise can therefore \emph{raise} the capacity (V4-D7). The mechanism is simple. At zero temperature all words output the same structure. At \(37\degC\) their Boltzmann distributions differ, and the differences carry information. Computed: \(C_{37}(\seq{MWCK})=0.12294\) bits.
+
+\begin{cresult}[Phase~4, temperature sweep]
+For \seq{LSRG} (864 words, 274 structures), Blahut--Arimoto \cite{blahut1972,arimoto1972} with an active-set Newton step gives 0.2617, 0.2452, 0.2245, 0.1897, 0.1613, 0.1139 and 0.0643 \bnt{} at 20, 25, 30, 37, 42, 50 and \(60\degC\). The zero-temperature MFE channel gives \(\log_2 9/12=0.2642\). Constant energies at \(10^9\degC\) give 0.1347, and the constant-\(\Delta H,\Delta S\) limit (weights \(e^{\Delta S/R}\)) gives 0.3806. Every value carries a certified bracket \(I(p)\le C\le\max_x D(W_x\Vert q_p)\).
+\end{cresult}
+
+\emph{Scope note.} The aggregate sweep over all length-4 peptides (\seq{data/m5/summary.txt}) was not regenerated for this paper; the long M5 sweep of \seq{tools/reproduce.sh} was not repeated. The values above are the \seq{LSRG} example recorded in \seq{SHANNON_V4_RESULTS.md}, and the gate statistics: channel entries agree with the falsifier to \(2.7\times10^{-15}\) on 480 channels; capacities agree to below \(10^{-10}\) on 300 channels; 58 low-capacity channels keep wider but valid brackets (at most \(5.3\times10^{-6}\) bits).
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\linewidth, height=6.2cm,
+  xlabel={temperature ($^\circ$C)}, ylabel={$C_T$ (\bnt)},
+  xmin=17, xmax=63, ymin=0, ymax=0.42,
+  xtick={20,25,30,37,42,50,60},
+  yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2},
+  legend style={font=\scriptsize, at={(0.5,-0.22)}, anchor=north, draw=guide, legend columns=2},
+  grid=major, grid style={guide!60}]
+\addplot[color=bluefold, very thick, mark=*, mark size=1.8pt] coordinates {(20,0.2617)(25,0.2452)(30,0.2245)(37,0.1897)(42,0.1613)(50,0.1139)(60,0.0643)};
+\addlegendentry{\texttt{LSRG}, Boltzmann channel}
+\addplot[dashed, color=redfold, thick, domain=17:63] {0.2642};
+\addlegendentry{zero-temperature MFE channel, 0.2642}
+\addplot[dotted, color=greenfold, thick, domain=17:63] {0.1347};
+\addlegendentry{constant energies, $10^9\degC$, 0.1347}
+\addplot[dashdotted, color=goldfold, thick, domain=17:63] {0.3806};
+\addlegendentry{constant $\Delta H,\Delta S$, $T\rightarrow\infty$, 0.3806}
+\end{axis}
+\end{tikzpicture}
+\caption{Boltzmann-channel capacity of \seq{LSRG} from \(20\) to \(60\degC\) \tagC, with the zero-temperature and the two high-temperature reference channels.}
+\label{fig:lsrg}
+\end{figure}
+
+\FloatBarrier
+%======================================================================
+\section{Part IV: Genetic-code optimality and overlapping reading frames}\label{sec:code}
+
+\subsection{Invariance and domination}
+
+\begin{theorem}[Phase~1]\label{thm:inv}
+For a code of the block class, the dual-designable structures of \(p\) are those of \(\pi^{-1}(p)\) under the standard code; every capacity that treats peptides alike is the same for all \(20!\) codes. Exchanging the Arg and Tyr blocks gives error sum \(242250<273182\) (mean 4.6055 against 5.1936) at equal capacity, so the standard code is not Pareto-optimal in the class. An annealed assignment reaches error sum 183498.
+\leanline{\leanname{DualCoding.invariance}, \leanname{earth_dominated}, \leanname{ms_best}}
+\end{theorem}
+
+The standard-code value 5.1936 reproduces the 5.19 of Haig and Hurst \cite{haig1991}. Among \(10^6\) random block codes, 116 beat the standard code on error sum \tagC.
+
+\begin{theorem}[Phase~4]\label{thm:forced}
+The standard code has exactly 5 forced-stop dipeptides in frame \(+1\) (Met followed by Ile, Met, Thr, Asn or Lys) and 0 in frame \(+2\). The minimum over all surjective 64-codon codes is 0 in both frames, attained by reassigning AUC from Ile to Met. Every code of the Freeland--Hurst block class has exactly 5 and 0, for all \(20!\) permutations.
+\leanline{\leanname{ShannonV4.Codes.sgc_forced}, \leanname{free_min}, \leanname{block_invariant}}
+\end{theorem}
+
+\begin{theorem}[Phase~4]\label{thm:frontier}
+The block-class code \seq{GRHQVLNYCPMWAKSTIFED} beats the standard code simultaneously on the Haig--Hurst error measure (\(271{,}366<273{,}182\)), on overlap survivability, and on the Swiss-Prot-weighted expected number of dual-designable structures at \(L=4\) (\(28{,}975{,}133{,}923{,}669{,}345>26{,}695{,}262{,}521{,}088{,}713\) in units of \(10^{-16}\)).
+\leanline{\leanname{ShannonV4.Frontier.frontier_dominates}}
+\end{theorem}
+
+\emph{Scope note on the third axis.} The \(E|T|\) axis is a weighted sum over the length-4 census of Phase~2 (\seq{census4_std.txt}, SHA-256 \seq{2a595681...49ad}). That census was produced by the C++ engine and checked by the falsifier; it is a computed input. The Lean kernel checks the weighted arithmetic exactly over all 159,996 nonzero entries. Theorem~\ref{thm:frontier} is therefore a theorem about this census, not a kernel proof of every census entry.
+
+\begin{cresult}[Phases~1--2, natural composition]
+Weighting length-4 peptides by Swiss-Prot amino-acid frequencies breaks the invariance of Theorem~\ref{thm:inv}. The standard code has \(E|T|=2.6813\), the R\(\leftrightarrow\)Y exchange 2.4539 and the annealed optimum 2.6476. The code \seq{GPDECANFQIWHSKLVTRYM} has error sum \(267886<273182\) and \(E|T|=3.1934\): the standard code is dominated on this plane. Under global \mPsi{} the standard code has 3.6087 and the same code 4.0867, so the domination persists.
+\end{cresult}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\linewidth, height=6.8cm,
+  xlabel={error sum (squared polar-requirement change)}, ylabel={Swiss-Prot-weighted $E|T|$, $L=4$},
+  xmin=175000, xmax=285000, ymin=2.3, ymax=4.3,
+  scaled x ticks=false,
+  xticklabel style={/pgf/number format/fixed, /pgf/number format/1000 sep={,}, font=\small},
+  xtick={180000,200000,220000,240000,260000,280000},
+  legend style={font=\scriptsize, at={(0.5,-0.2)}, anchor=north, draw=guide, legend columns=2},
+  grid=major, grid style={guide!60}]
+\fill[guide!45] (axis cs:175000,2.6813) rectangle (axis cs:273182,4.3);
+\addplot[only marks, mark=square*, mark size=3pt, color=redfold] coordinates {(273182,2.6813)};
+\addlegendentry{standard code, U}
+\addplot[only marks, mark=*, mark size=2.6pt, color=bluefold] coordinates {(242250,2.4539)(183498,2.6476)(267886,3.1934)};
+\addlegendentry{block-class codes, U}
+\addplot[only marks, mark=square, mark size=3pt, thick, color=redfold] coordinates {(273182,3.6087)};
+\addlegendentry{standard code, \mPsi}
+\addplot[only marks, mark=o, mark size=2.6pt, thick, color=bluefold] coordinates {(267886,4.0867)};
+\addlegendentry{\texttt{GPDECANFQIWHSKLVTRYM}, \mPsi}
+\node[font=\scriptsize, anchor=north] at (axis cs:242250,2.43) {R$\leftrightarrow$Y};
+\node[font=\scriptsize, anchor=south] at (axis cs:183498,2.67) {annealed};
+\node[font=\scriptsize, anchor=east] at (axis cs:266000,3.1934) {\texttt{GPDECANFQIWHSKLVTRYM}};
+\draw[->, thick, color=bluefold] (axis cs:267886,3.25) -- (axis cs:267886,4.02);
+\node[font=\scriptsize, align=center] at (axis cs:212000,3.75) {region that dominates the\\ standard code (lower error,\\ higher $E|T|$)};
+\end{axis}
+\end{tikzpicture}
+\caption{Two-axis projection of the genetic-code comparison \tagC. Shading marks the region that dominates the standard code under uridine. Theorem~\ref{thm:frontier} adds the third axis (overlap survivability) for the code \seq{GRHQVLNYCPMWAKSTIFED}.}
+\label{fig:pareto}
+\end{figure}
+
+\subsection{Overlapping reading frames}
+
+\begin{theorem}[Phase~1]\label{thm:plus1}
+Exactly five frame-0 dipeptides force a stop codon into frame \(+1\): MI, MK, MM, MN and MT. A peptide that contains one of them has no stop-free frame \(+1\) over that position, for every length and every codon choice. No dipeptide forces a stop in frame \(+2\), and every peptide of every length has a word whose frame \(+2\) is stop-free.
+\leanline{\leanname{DualCoding.forced_plus1}, \leanname{overlap_obstruction}, \leanname{no_forced_plus2}, \leanname{frame2_feasible}}
+\end{theorem}
+
+The reason is short: Met is AUG, and when the next codon begins with A, frame \(+1\) reads UGA.
+
+\begin{theorem}[Phase~3]\label{thm:bias}
+Exactly 192 of the 3721 sense codon pairs put a stop into frame \(+2\), and none involves a target dipeptide. For any codon weights, the target share among stop-free pairs is at least the unconditioned share. The odds factor is exactly \(3709/3517=1.0546\) for uniform codons and lies in \((1.084,\,1.085)\) for the control codon usage of the viral data.
+\leanline{\leanname{DualCodingV3.forbidden2_iff}, \leanname{share_increases}, \leanname{uniform_odds}, \leanname{ctrl_odds}}
+\end{theorem}
+
+\paragraph{Empirical tests.} In 2,028 RefSeq viral genomes (3,992 overlapping pairs), 0 of 89,219 frame-\(+1\) dipeptide positions are MI, MK, MM, MN or MT. The expectation is 390.8 at the control rate and 117.9 from the overlap composition (Fisher \(p=3.3\times10^{-156}\)). In 14 bacterial chromosomes the count is 0 of 7,725 against 3,103 of 589,016 in controls (\(p=4.4\times10^{-18}\)). These zeros are forced by Theorem~\ref{thm:plus1} whenever the annotation is correct, so they test the annotation as much as biology.
+
+Frame \(+2\) was expected to be neutral. Instead, viral \(+2\) overlaps are enriched for the targets: 177 of 19,635 against 1,940 of 440,926, odds ratio 2.058 (\(p=9.6\times10^{-17}\)). The enrichment survives trimming of segment ends (OR 1.89--2.13), Mantel--Haenszel adjustment over 613 genomes (OR\(_{\mathrm{MH}}=2.19\), \(p=3.5\times10^{-14}\)) and GC tertiles (2.13). Theorem~\ref{thm:bias} shows that stop avoidance explains only a factor 1.0546--1.0843. Composition explains most of the rest: Met is 1.59\(\times\) more frequent in \(+2\) overlap regions than in the control regions of the same genes, and each gene's own overlap composition predicts 168.1 of the 177 targets. A doubly-coding Markov model, in which both frames are codon sequences, predicts ratios of 2.20 (partner usage) and 2.67 / 2.77 (control usages) for up\_plus2 and 1.70 / 2.95--2.96 for down\_plus2\_rev, against observed 2.05 and 1.37.
+
+In bacteria the enrichment is weaker and not significant after adjustment: OR 1.628 (Fisher \(p=0.021\)), Mantel--Haenszel 1.434 (\(p=0.094\)), permutation \(p=0.062\), on 25 targets. The reverse-partner category replicates (OR 2.180, \(p=1.5\times10^{-9}\)). Eukaryotic overlaps (\emph{S.~cerevisiae}, \emph{S.~pombe}) are too few: 0 of 689 in frame \(+1\), 0 of 122 in frame \(+2\), 9 of 675 for the reverse partner (OR 2.45, \(p=0.036\)). Viral genomes are not independent samples, and the \(p\)-values are uncorrected.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=7pt,
+  width=0.52\linewidth, height=6.2cm,
+  ylabel={odds ratio, overlap vs control},
+  point meta=explicit symbolic,
+  symbolic x coords={frame +1, frame +2, reverse +2},
+  xtick=data, ymin=0, ymax=3.0,
+  enlarge x limits=0.25,
+  legend style={font=\scriptsize, at={(0.02,0.98)}, anchor=north west, draw=guide},
+  nodes near coords, nodes near coords style={font=\tiny, rotate=90, anchor=west},
+  title={\small (a) observed}]
+\addplot[fill=bluefold, draw=bluefold] coordinates {(frame +1,0) [0] (frame +2,2.058) [2.058] (reverse +2,1.37) [1.37]};
+\addlegendentry{viral}
+\addplot[fill=greenfold, draw=greenfold] coordinates {(frame +1,0) [0] (frame +2,1.628) [1.628] (reverse +2,2.180) [2.180]};
+\addlegendentry{bacterial}
+\addplot[fill=goldfold, draw=goldfold] coordinates {(frame +1,0) [0] (frame +2,0) [0] (reverse +2,2.4516) [2.4516]};
+\addlegendentry{eukaryotic}
+\draw[dashed] (rel axis cs:0,0.3333) -- (rel axis cs:1,0.3333);
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[
+  xbar, bar width=7pt,
+  width=0.36\linewidth, height=6.2cm,
+  xlabel={factor}, xmin=0, xmax=3.1,
+  symbolic y coords={stop avoidance, Met composition, Markov model, observed},
+  ytick=data, yticklabel style={font=\scriptsize},
+  title={\small (b) viral frame $+2$}]
+\addplot[fill=bluefold!70, draw=bluefold, error bars/.cd, x dir=plus, x explicit] coordinates {(1.0546,stop avoidance) +- (0.0297,0) (1.59,Met composition) (2.20,Markov model) +- (0.57,0) (2.058,observed)};
+\draw[dashed] (axis cs:1,stop avoidance) -- (axis cs:1,observed);
+\end{axis}
+\end{tikzpicture}
+\caption{(a) Odds ratios of the five target dipeptides in overlap versus control positions. A frame-\(+1\) value of 0 is forced by Theorem~\ref{thm:plus1}; the eukaryotic frame-\(+2\) value is 0 of 122. The dashed line marks 1. (b) Contributions to the viral frame-\(+2\) enrichment: stop avoidance 1.0546--1.0843 (Lean), Met enrichment 1.59 (empirical), doubly-coding Markov predictions 2.20--2.77 (computed), observed 2.058.}
+\label{fig:overlap}
+\end{figure}
+
+\FloatBarrier
+%======================================================================
+\section{Open problems and scope limits}\label{sec:open}
+
+\paragraph{Open problems.}
+\begin{enumerate}
+\item \emph{The exact value of \(\Cz\).} The integer certificates give \(1.76264646<\Cz<1.94774395\). The fixed lower graph has an admissible rate below \(1.77576697\), whereas the span-19 relaxation has entropy above \(1.94764745\). Even perfect counts for these two languages leave more than \(0.17188048\) bits per nucleotide between them. Appendix~\ref{app:tail} gives a sufficient convergence criterion. Constructing sources that meet it near the upper rate remains open.
+\item \emph{All-length dual coding above \(1/6\).} Computed families reach 0.5107 at \(L=11\), but every all-length construction attempted failed through register slippage. A matching uniform ceiling below 0.8617 is also open; only class ceilings are proved.
+\item \emph{Triple coding and the \(37\degC\) channel for all lengths.} The chain-potential route to an all-length triple-coding rate is closed by Theorem~\ref{thm:triple}. For the Boltzmann channel, the bound \(\liminf_L C_{37}(P_L)/(3L)>0\) has not been established. Exact-match occupancies decay for long helices, and a uniform coarse-grained occupancy bound for exponentially many words is not available. Block families with an inert \(\mathrm{Lys}^k\) tail keep their total capacity constant in \(L\), so their rate per nucleotide tends to 0.
+\item \emph{Probabilistic deletion channels.} Only combinatorial pool statements are formal. The capacity of the i.i.d.\ deletion channel with the admissibility constraint, and the convergence \(C_T\to C_\infty\), are not formalised.
+\item \emph{Larger alphabets and kinetics.} No checked nearest-neighbour table for an unnatural base pair was available, so six-letter targets were not attempted. An all-length co-transcriptionally safe family is not known.
+\end{enumerate}
+
+\paragraph{Scope limits.}
+\begin{itemize}
+\item Every theorem concerns its stated model. The single-stem DNA model has no terminal mismatches, dangles, special loops or interrupted stems. The nested DNA model takes its multiloop and asymmetry constants from the ViennaRNA~2.8.0 DNA file, not from SantaLucia and Hicks.
+\item The \(E|T|\) axis of Theorem~\ref{thm:frontier} sums over the computed Phase~2 census; Lean checks the arithmetic, not the census entries.
+\item The \mPsi{} parameters are a 2026 preprint set \cite{kierzek2026}, and the modified-base model contains the orientation correction of Section~\ref{sec:falsify}.
+\item The Phase~4 aggregate temperature sweep over all length-4 peptides was not regenerated; Part~III reports the \seq{LSRG} example and the gate statistics.
+\item Empirical tests use RefSeq annotations. Viral genomes are not independent, and the reported \(p\)-values are not corrected for multiple testing.
+\end{itemize}
+
+%======================================================================
+\appendix
+\section{Reproduction and theorem map}\label{app:repro}
+
+Each phase folder contains \seq{tools/reproduce.sh}, which runs the phase computations and falsifier gates, and \seq{formal/verify_all.sh}, which performs the six verification steps of Section~\ref{sec:verify}. The scripts run from the phase folder:
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Phase folder & Commands\\
+\midrule
+\cmd{shannon-living-matter/} & \cmd{bash tools/reproduce.sh}; \cmd{bash formal/verify_all.sh}\\
+\cmd{shannon-living-matter-v2/} to \cmd{-v6/} & \cmd{bash tools/reproduce.sh}; \cmd{bash formal/verify_all.sh}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Heavy Lean steps respect a 15~GB memory cap (at most three Lean processes at \cmd{-M 4500}, or two at \cmd{-M 6000}). The Phase~6 script \seq{reproduce.sh} calls \seq{reproduce_w1.sh} to \seq{reproduce_w3.sh}; the 12-window tracker run needs \seq{W3_HEAVY=1}.
+
+\paragraph{Integer certificates.}
+Use Python 3.9 or later and a C++17 compiler named \cmd{c++}
+with unsigned 128-bit support. From \seq{shannon-living-matter/} run
+\begin{flushleft}\small
+\cmd{python3 -I -B capacity_tightening_r5/verify_all_certificates_r5.py}\\
+\cmd{python3 -I -B capacity_tightening_r4/verify_all_certificates_r4.py}
+\end{flushleft}
+The first script verifies the lower and finite-length bounds.
+The second checks the upper bound and the continuation estimate.
+For the first-moment correction run the original verifier
+\seq{capacity_tightening/verify_all_certificates.py}.
+The R2 and R3 directories contain the intermediate proofs.
+These integer checks run separately from Lean. The final logarithm
+comparisons use rational bounds on the series for
+$2\operatorname{arctanh}((x-1)/(x+1))$.
+
+Table~\ref{tab:map} maps the Lean theorems to their principal declarations. \seq{THEOREM_INDEX.md} lists all 165 headline declarations with their modules and axioms.
+
+\begin{longtable}{@{}r>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{12.8cm}@{}}
+\caption{Theorem map. Phase~1 lives in \seq{shannon-living-matter}, Phase~\(k\ge 2\) in \seq{shannon-living-matter-v}\(k\).}\label{tab:map}\\
+\toprule
+Thm & Phase & Principal declarations\\
+\midrule
+\endfirsthead
+\toprule
+Thm & Phase & Principal declarations\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\ref{thm:p1} & 1 & \leanname{DNA.capacity_lower_0}, \leanname{DNA.capacity_lower_400}, \leanname{DNA.capacity_upper_0}, \leanname{DNA.floor_sharp}\\
+\ref{thm:p2} & 2 & \leanname{DNAV2.capacity_lower_block30}, \leanname{DNAV2.capacity_upper10}\\
+\ref{thm:p3} & 3 & \leanname{DNAV3.capacity_upperW}, \leanname{DNAV3.capacity_interval}\\
+\ref{thm:sft} & 4, 5 & \leanname{DNAV4.capacity_lower_v4}, \leanname{HardGapsV5.capacity_lower_v5}\\
+\ref{thm:radii} & 6 & \leanname{DNAV6.radius_k3}--\leanname{radius_k6}, \leanname{DNAV6.sharp_k3}--\leanname{sharp_k6}, \leanname{DNAV6.hp_mono}, \leanname{DNAV6.stem_safe_beyond}\\
+\ref{thm:w1} & 6 & \leanname{DNAV6.capacity_lower_w1}, \leanname{DNAV6.w1_rate}, \leanname{DNAV6.w1_exponents}, \leanname{DNAV6.tiered_lower}, \leanname{DNAV6.bad_extension}\\
+\ref{thm:full3} & 3 & \leanname{DNAV3.capacity_upper_full}, \leanname{DNAV3.capacity_lower_full}, \leanname{DNAV3.factor_bad}, \leanname{DNAV3.mfe_AC}, \leanname{DNAV3.loopsWith_rna}\\
+\ref{thm:act} & 5 & \leanname{HardGapsV5.H2.capacity_lower_h2}, \leanname{HardGapsV5.H2.energy_ge}, \leanname{HardGapsV5.H2.mfe_lang}\\
+\ref{thm:stackfree} & 4 & \leanname{DNAV4.MS4.no_stack}, \leanname{DNAV4.MS4.D_rate}\\
+\ref{thm:cb10} & 1 & \leanname{DNA.codebook_del10}, \leanname{DNA.dup_floor}, \leanname{DNA.dupFloor0_sharp}\\
+\ref{thm:cb12} & 2 & \leanname{DNAV2.codebook_del2_n12}, \leanname{DNAV2.codebook_ham5_n12}\\
+\ref{thm:converse} & 2 & \leanname{DNAV2.deletion_converse}, \leanname{DNAV2.substitution_converse}\\
+\ref{thm:cb16} & 3 & \leanname{DNAV3.asymptotic_codebook}\\
+\ref{thm:cb30} & 5 & \leanname{HardGapsV5.H2.asymptotic_codebook4}, \leanname{HardGapsV5.H2.rate_codebook4}\\
+\ref{thm:conc} & 4 & \leanname{ShannonV4.Conc.monomer_safe_all}, \leanname{ShannonV4.Conc.monomer_safe_listed}, \leanname{ShannonV4.Conc.unsafe_above}\\
+\ref{thm:pool} & 4 & \leanname{ShannonV4.Pool.pool_overhead}, \leanname{ShannonV4.Pool.overhead_le}, \leanname{ShannonV4.Pool.overhead_ge}, \leanname{ShannonV4.Pool.coverage}\\
+\ref{thm:ceil} & 1, 4 & \leanname{DualCoding.card_le_syn}, \leanname{DualCodingV4.dual_ceiling}\\
+\ref{thm:obst} & 1 & \leanname{DualCoding.obstruction}\\
+\ref{thm:pwgg} & 1 & \leanname{DualCoding.pwgg_exact}, \leanname{DualCoding.r5_lower}\\
+\ref{thm:chain} & 2 & \leanname{DualCodingV2.chain_unique}, \leanname{DualCodingV2.chain_unique_mfe}, \leanname{DualCodingV2.chain_count}, \leanname{DualCodingV2.infinite_rate}\\
+\ref{thm:switch} & 4, 5 & \leanname{DualCodingV4.single_switch_below_sixth}, \leanname{HardGapsV5.DualBounds.sepCount_growth}\\
+\ref{thm:class} & 5 & \leanname{HardGapsV5.DualBounds.class_ceiling}, \leanname{four_codon_ceiling}, \leanname{human_ceiling}, \leanname{human_sharp}, \leanname{ls_strict}, \leanname{r_strict}\\
+\ref{thm:cai} & 4 & \leanname{ShannonV4.CAI.ymmww_cai_collapse}, \leanname{ShannonV4.CAI.high_cai_family}, \leanname{ShannonV4.CAI.high_cai_rate}\\
+\ref{thm:pk} & 5 & \leanname{ShannonV5.PKDual.b2_nested_exact}, \leanname{ShannonV5.PKDual.b2_class_five}, \leanname{ShannonV5.PKDual.b2_strict}\\
+\ref{thm:triple} & 5 & \leanname{ShannonV5.Triple.triple_count}, \leanname{ShannonV5.Triple.product_barrier}, \leanname{ShannonV5.Triple.chain_route_cap}\\
+\ref{thm:mod} & 2 & \leanname{DualCodingV2.two_way_separation}, \leanname{DualCodingV2.tie_rescue}, \leanname{DualCodingV2.cmmm_m1psi_exact}, \leanname{DualCodingV2.hmww_std_exact}\\
+\ref{thm:cotx} & 4, 5 & \leanname{ShannonV4.Kin.cotx_strict}, \leanname{ShannonV5.Cotx.chain_prob_le}, \leanname{ShannonV5.Cotx.chain_no_eq_family}, \leanname{ShannonV5.Cotx.chain_half}\\
+\ref{thm:channel} & 4 & \leanname{ShannonV4.Channel.gibbs_strict}, \leanname{mi_le_of_kl_le}, \leanname{capacity_le_log_sub_minH}, \leanname{capacity_lt_log_card}, \leanname{capacity_pos}, \leanname{capacity_det}, \leanname{capacity_const}\\
+\ref{thm:fano} & 5 & \leanname{ShannonV5.Fano.capacity_fano}, \leanname{ShannonV5.Fano.capacity_fano_bits}, \leanname{ShannonV5.Fano.capacity_restrict_le}\\
+\ref{thm:gpeagm} & 5 & \leanname{ShannonV5.BoltzmannV5.b1_fano_instance}, \leanname{ShannonV5.BoltzmannV5.b1_bits}\\
+\ref{thm:loss} & 4 & \leanname{ShannonV4.Boltz.ymw_unique}, \leanname{ShannonV4.Boltz.ymmww_strict_loss}\\
+\ref{thm:gain} & 4 & \leanname{ShannonV4.Boltz.mwck_unique}, \leanname{ShannonV4.Boltz.mwck_thermal_gain}\\
+\ref{thm:inv} & 1 & \leanname{DualCoding.invariance}, \leanname{DualCoding.earth_dominated}, \leanname{DualCoding.ms_standard}, \leanname{DualCoding.ms_best}\\
+\ref{thm:forced} & 4 & \leanname{ShannonV4.Codes.sgc_forced}, \leanname{ShannonV4.Codes.free_min}, \leanname{ShannonV4.Codes.block_invariant}\\
+\ref{thm:frontier} & 4 & \leanname{ShannonV4.Frontier.frontier_dominates}, \leanname{ShannonV4.Frontier.piDom_perm}\\
+\ref{thm:plus1} & 1 & \leanname{DualCoding.forced_plus1}, \leanname{DualCoding.overlap_obstruction}, \leanname{DualCoding.no_forced_plus2}, \leanname{DualCoding.frame2_feasible}\\
+\ref{thm:bias} & 3 & \leanname{DualCodingV3.forbidden2_iff}, \leanname{DualCodingV3.share_increases}, \leanname{DualCodingV3.uniform_odds}, \leanname{DualCodingV3.ctrl_odds}\\
+\end{longtable}
+
+\clearpage
+\section{Exact certificates for the single-stem channel}\label{app:capacity}
+
+This appendix proves Exact-integer result~\ref{x:capacity}.
+The two certificates use the same test for a negative stem.
+The lower certificate restricts the allowed windows and then
+counts surviving words. The upper certificate enforces a finite
+set of necessary exclusions. All terminating decimals in the
+comparisons are exact rationals.
+
+\subsection{The lower language and its failed extensions}
+Use the R5 list of 1385609 eleven-letter windows. Each gives an edge
+from its ten-letter prefix to its ten-letter suffix, labelled by
+the appended letter. No window contains a four-run or three consecutive
+G's, and the list contains no window together with its reverse
+complement. Thus words of length at least eleven emitted along live
+paths pass the run and quadruplex tests. A stem of eleven or more
+pairs would force opposing windows, so no such stem occurs.
+
+Add a sink for missing transitions. Starting with the sink separate,
+refine states by the ordered classes of their four successors until
+stable. Equivalent states have the same surviving continuations by
+induction on length. Removing the sink leaves 14828 live classes.
+Let $A_c$ denote the corresponding matrix of transitions labelled
+$c$, $A=\sum_c A_c$ and $A_w$ the product in reading order. Count
+paths from one fixed live class $s$. A word determines its path.
+With $b=3.39320$ the R5 certificate supplies positive columns $r,h$
+satisfying
+\[
+ 3.450245 h\le Ah\le Lh,\qquad L=3.450247 .
+\]
+
+Let $e(u)$ be the sum of stacks in a left arm $u$ plus the outer
+left penalty. Arms of one or two letters cannot be negative.
+For $3\le k\le10$ consider every length-$k$ arm $u$ with
+$A_u,A_{\mathrm{rc}(u)}$ both nonzero. The checker verifies
+$e(u)+\mathrm{hp}(391)\ge0$. Monotonicity beyond 30 settles all
+longer loops. For $3\le\ell\le390$ keep $(u,\ell)$ whenever
+$e(u)+\mathrm{hp}(\ell)<0$. Remove a template if some proper segment
+$w$ of the arm with $i$ trailing letters has
+$e(w)+\mathrm{hp}(\ell+2i)<0$. Its opposite is already forced.
+This leaves 2828877 templates on 38371 arms, with largest loop 344.
+On a first failed extension choose a negative witness of minimum
+span, breaking ties by least arm length. It ends at the new letter
+and survives this removal rule.
+
+\emph{Two restricted parts of the loop.}
+Fix a retained arm $u$ of length $k$, and initialize
+$z_0=A_{\mathrm{rc}(u)}r$. For $\ell<12$ use the entire loop
+as the right part. Otherwise reserve its first nine letters as
+the left part and use $t=\min(14,\ell-9)$ letters as the right
+part. This leaves $d=\max(0,\ell-23)$ letters between the two
+parts. Both parts are processed from right to left.
+
+At step $j$ in a part, a proposed test is a specified word of
+length $a$ beginning $j$ letters before the end boundary of that
+part. Scan $a=3,\ldots,\min(5,k,j)$ and then $i=0,\ldots,k-a$.
+Let $w$ be the length-$a$ segment of $u$ with $i$ trailing
+letters. Use the following proposed match and gap.
+\[
+\begin{array}{c|cc}
+  & \text{match} & \text{gap }g\\ \hline
+ \text{right part} & w & j-a+i\\
+ \text{left part} & \mathrm{rc}(w) & 9-j+i
+\end{array}
+\]
+Consider it only if $g\ge3$ and $e(w)+\mathrm{hp}(g)<0$.
+On the right the opposite segment begins $i$ places into
+$\mathrm{rc}(u)$. On the left the segment in $u$ ends $i$
+letters before the loop. Either match forces a shorter violation.
+
+Within each part retain a proposed test exactly when, for every
+earlier retained test sharing positions with it, the two strings
+disagree somewhere in their intersection. This includes earlier
+tests at the same start. Thus all intersecting retained matches
+are mutually exclusive. If $\mathcal D_j$ is the set retained at
+step $j$, the discounted transfer of a terminal column $v_0$ is
+\[
+ v_j=b^{-1}Av_{j-1}
+       -\sum_{w'\in\mathcal D_j}b^{-|w'|}A_{w'}v_{j-|w'|}.
+\]
+Indeed, a current match automatically passes all intersecting
+earlier tests. The disjoint earlier tests are precisely those in
+the remaining suffix. The summands at a common start are disjoint.
+Use this recurrence on the right to obtain $z_j$ from $z_0$.
+Denote the nine-step left operator by $D_u$. Both transfers have
+nonnegative matrix entries because they count allowed paths.
+
+\emph{The middle part.}
+Write $B_d$ for the matrix of graph paths passing the internal
+negative-stem tests through span 17 in the $d$ emitted letters.
+The verifier bounds $B_d h\le\eta_d L^d h$. Choose $c_u$ with
+$z_{14}\le c_u h$ when the middle part is needed. Define the aggregate upper column for the discounted loops and right arm by
+\[
+ Y_u=\sum_{\ell<12}z_\ell+
+ D_u\left(\sum_{12\le\ell\le23}z_{\ell-9}
+ +\sum_{\ell>23}c_u\eta_{\ell-23}(L/b)^{\ell-23}h\right),
+\]
+where the sums range only over retained lengths for $u$.
+The middle segment already belongs to a successful prefix, so
+$b^{-d}B_dz_{14}$ is bounded as indicated. Linearity allows
+one application of $D_u$ to the sum. For a subtraction the checker uses the opposite enclosure for
+the subtrahend. Division by $b$ uses lower and upper dyadic
+approximations to $1/b$ on a mesh of $2^{-32}$, rounding products
+outwards. Lower estimates can be clipped at zero. Ratios and
+powers in the middle bound are rounded up on a mesh of $2^{-36}$.
+For the left operator the rounded upper input is treated as an
+exact column on both sides of the subsequent interval computation.
+Positivity justifies this replacement.
+
+\emph{Finite verification of the middle bound.}
+Start with the 56013887 legal fourteen-letter contexts whose
+eleven-letter windows belong to the list and which contain no
+negative stem. Initially allow each graph extension passing
+the span-15 test. Preserve a fifteen-letter suffix when it can
+still complete a span-16 or span-17 violation starting at its
+first letter. The one or two missing letters are forced to be
+the reverse complement of the corresponding initial segment.
+Preserve a sixteen-letter suffix if it is still awaiting the
+last letter of a span-17 violation. There are 5064680 and
+2641352 added contexts respectively. For each extended state
+inherit the transitions of the state representing its proper
+suffix, deleting newly forbidden completions and redirecting
+transitions that require additional memory. A forgotten prefix
+cannot complete either longer violation. Induction on the next
+emitted letter therefore gives exactly the desired local test.
+
+Call this transfer matrix $T$. Lift $h$ to the final ten letters
+of each state, with zero at the sink, obtaining $x_{14}$. Compute
+$x_{j+1}=\lceil Tx_j/L\rceil$ through $j+1=75$.
+At multiples of five from 15 onwards, sum over all legal
+four-letter completions of the initial ten emitted letters,
+using only the fourteen-letter starting states. Normalize by
+$L^4$ and prepend ten graph steps normalized by $L$ per step,
+rounding upwards. This gives an upper column for $B_jh/L^j$
+because after ten graph steps the raw context consists exactly
+of the first ten emitted letters. Round the largest ratio to $h$
+up to mesh $10^{-5}$. Start at $\eta_0=1$, carrying the previous
+bound forward and taking minima through length 74, since
+$B_{j+1}\le B_j A$. At 75 take the newly computed ratio alone.
+The additional check
+\[
+ T x_{75}\le 3.4242 x_{75}
+\]
+then allows propagation by $3.4242/L$ per further letter, rounded
+up on the same grid. In particular $\eta_{350}=0.07641$.
+
+The terminal weight of every live path is positive. Thus the same
+comparison, applied to all words of this graph satisfying the local
+tests, bounds their growth factor by $3.4242$. In particular the
+admissible rate on this fixed graph is below $1.77576697$.
+
+\paragraph{Summing the failed extensions.}
+In all 14828 rows the verifier checks
+\[
+  Ar\ge br+\sum_u b^{1-2|u|}A_u Y_u .
+\]
+Let $p_n$ be the row of path counts by endpoint after testing all
+stems, with $p_0$ the unit row at $s$. If $P=\sum_{n\ge0}b^{-n}p_n$
+were finite, charge each first failure to the good prefix preceding
+its selected terminal witness. The two arms cost $2|u|$ letters,
+the loop is already discounted in $Y_u$, and multiple charges only
+increase the loss bound. Summing gives
+\[
+ Pr\ge r_s+b^{-1}P\left(Ar-\sum_u b^{1-2|u|}A_uY_u\right)
+ \ge r_s+Pr,
+\]
+a contradiction.
+
+\subsection{The GC filter and a bound at every large length}
+
+For a labelled matrix $M$ put $U=M_A+M_T+t(M_C+M_G)$.
+From $q_0=2^{42}\iota$, with $\iota$ the all-ones column, iterate
+$q_{i+1}=\lceil100 U q_i/a\rceil$. Check $Uq_j\le\lambda q_j$
+at the following parameters.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Graph and test & $t$ & $\lambda$ & $a$ & $j$\\
+\midrule
+Base $A$, high GC & 1.55 & 4.3700 & 431 & 60\\
+Span-17 $T$, low GC & 0.73 & 2.9913 & 299 & 55\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $a_n$ count distinct words emitted from any live class along
+live paths of length $n$ and satisfying the full stem test, with
+GC deferred. This language is factorial, so $a_{m+n}\le a_ma_n$.
+The divergent series proved above counts paths from a fixed
+class, whose labels determine them. Their endpoint weights are
+bounded. Thus $\sum_n a_nb^{-n}$ diverges. If $a_m<b^m$ for
+even one $m$, splitting lengths into residue classes modulo $m$
+would give a convergent geometric majorant. Hence $a_n\ge b^n$
+for every $n$.
+
+For either tilted transfer $U$ the checked column $q_j$ satisfies
+\[
+ U^N\iota\le 2^{-42}(a/100)^j\lambda^{N-j}q_j,\qquad N\ge j .
+\]
+This follows by rounding up during the first $j$ steps and using
+$Uq_j\le\lambda q_j$ thereafter. On the high side sum over
+all 14828 initial classes. As each entry is below $2^{64}$,
+the weighted count is bounded by $2^{36}(4.3700)^n$.
+On the low side let $p_i$ be $0.73$ raised to the GC count of
+the starting fourteen-letter word $i$, and zero on longer states.
+With $j=55$, the additional integer comparison is
+\[
+ \sum_i 100^{14}p_i\left\lceil(q_j)_i/2^{39}\right\rceil
+ \le 24\cdot299^{14}.
+\]
+Applying the preceding inequality for $N=n-14$ gives a weighted
+count at most $3(2.9913)^n$, since
+$3(2.99/2.9913)^{14+55}\le3$.
+For $n\ge10000$ the fraction of $b^n$ needed to cover both tails
+is therefore at most
+\[
+ 2^{36}\left(\frac{(4.3700/b)^5}{1.55^3}\right)^{n/5}
+ +3\left(\frac{(2.9913/b)^5}{0.73^2}\right)^{n/5}
+ <\frac12 .
+\]
+A word below the GC range has weight at least $0.73^{2n/5}$ in
+the low test. A word above the range has weight at least
+$1.55^{3n/5}$ in the high test. Both bases in the displayed bound
+are below one, and the final check uses integer powers
+at $n=10000$. This proves the claimed finite-length guarantee.
+
+\subsection{All negative stems through span 19}
+For the upper certificate omit GC and the quadruplex test. Forbid
+every four-run and every negative stem through span 19. Removing
+duplicates and words with a forbidden proper factor leaves a set
+$F$ of 297031500 words. Its members form an antichain for factor
+containment. Let $\alpha$ be the growth factor of the words avoiding
+$F$. Then $\Cz\le\log_2\alpha$.
+
+Let $N_m$ be the number of exclusions of length $m$. At $a=3.7$
+the checker establishes
+\[
+ 4-\sum_m N_m a^{1-m}\ge a,
+ \qquad \sum_m (m-1)N_m a^{-m}<1 .
+\]
+If $w_n$ counts avoiding words, the terminal-defect inequality
+$w_n\ge4w_{n-1}-\sum_{m\le n}N_mw_{n-m}$ gives
+$w_n\ge a w_{n-1}$ by induction. Hence $a\le\alpha\le4$.
+
+\emph{Overlap equations.}
+Use the graph of internally legal eighteen-letter contexts
+with transitions avoiding $F$. Its spectral radius equals
+$\alpha$ by the path count. Let $p$ be a nonnegative left
+Perron row normalized to sum one. For $f\in F$ let $f^-$
+omit its last letter and let $p_f$ be the mass of contexts
+ending in $f^-$. Distinct forbidden endings cannot coincide
+by the antichain property. Set $c_f=\alpha^{|f|-1}p_f$.
+Then
+\begin{align}
+ 4-\alpha&=\sum_f c_f\alpha^{1-|f|},\label{eq:r3-root}\\
+ c_f&=1-\sum_{g,t} c_g\alpha^{t-|g|}.
+ \label{eq:r3-overlap}
+\end{align}
+The second sum is over $1\le t<\min(|f|,|g|)$ with the length-$t$
+suffix of $g$ equal to the length-$t$ prefix of $f$.
+Indeed, read $f^-$ from $p$. Its survival mass is
+$\alpha^{|f|-1}p_f$ since all paths ending with this suffix
+must have read exactly these labels. A first failure at step $t$
+must involve a word $g$ starting before the newly read letters.
+After $t-1$ surviving steps the mass ending in $g^-$ is
+$\alpha^{t-1}p_g$ when the overlap matches, by the same forced-label
+argument. These failures are disjoint, proving the equations and
+$0\le c_f\le1$.
+
+Start with the all-ones upper enclosure for $c$. Alternately
+obtain lower and upper enclosures from \eqref{eq:r3-overlap}.
+For a lower enclosure use the previous upper column and a lower
+bound on $\alpha$ in the subtracted terms, rounding the loss up
+and clipping the result at zero. Reverse the directions for an
+upper enclosure. For either enclosing column $v$ the function
+$x+\sum_f v_f x^{1-|f|}$ is strictly increasing on $[3.7,4]$
+by the derivative check. Thus \eqref{eq:r3-root} gives an upper
+bound on $\alpha$ from a lower column and conversely.
+After 14 passes the R4 verifier gives
+\[
+ 3.857450\le\alpha\le3.857708,\qquad
+ 1.94764745<\log_2\alpha<1.94774395 .
+\]
+Use grid $1/65535$ for the columns, $1/(512\cdot65535)$ for losses,
+and $10^{-6}$ for the root. Reciprocal powers are computed recursively
+on the grid $2^{-32}$ with outward rounding. Overlaps through
+length 12 are summed by suffix, propagating each sum to shorter
+suffixes with a further reciprocal per letter. Prefix sums then
+accumulate the matching losses for each destination. Longer
+overlaps give 544279123 nonempty intervals of lexicographically
+consecutive destinations. A proper suffix of a minimal exclusion
+cannot have a forbidden prefix, so padding shorter destinations
+with zeros introduces no spurious interval match.
+
+For clarity, let $S=512\cdot65535$. The long-overlap difference
+array uses arithmetic modulo $2^{32}$. At any destination and
+fixed shift $d=|g|-t$, there are at most $7-d$ possible lengths
+$t\ge13$, with at most $4^d$ sources each. Reciprocal rounding
+has error less than $2\cdot2^{-32}$ by geometric summation.
+Thus each reconstructed nonnegative loss in integer units is at most
+\[
+ \sum_{d=1}^{6}(7-d)4^d(S/3.7^d+3)<2^{32}.
+\]
+Consequently the residues recover the true integer sums exactly.
+The logarithm comparisons use rational series bounds.
+
+This completes the proof of Exact-integer result~\ref{x:capacity}.
+
+\section{Long stems and a sufficient condition for equality}\label{app:tail}
+For a history $y$ satisfying the run and single-stem tests, let
+$D_k(y)$ count distinct length-$k$ words which, appended to $y$,
+are the entire right arm of a negative stem ending at the new end.
+No independence or stationarity of $y$ is assumed.
+
+\begin{xresult}[{[EXACT BOUND]}]\label{x:arm-tail}
+For $k\ge12$ and every such $y$,
+\[
+ D_k(y)\le 28+2\rho^k,\qquad \rho=3.127.
+\]
+\end{xresult}
+\begin{proof}
+A fixed loop length determines at most one left arm in $y$, hence
+one continuation. Loops from 3 to 30 contribute at most 28.
+For the other continuations, choose one witnessing length each.
+The lengths are distinct, as are the left arms. Write $s(u)$ for
+the sum of the magnitudes of stacks in $u$ and put $t=1.00668$.
+For $\ell>30$, strict negativity and the integer loop formula imply
+\[
+ (2606/25)\log_2(\ell/30)<s(u)-630,\qquad
+ \ell<30t^{s(u)-630},
+\]
+since the omitted terminal penalty is nonnegative, the threshold
+on the right is an integer and $t^{2606}\ge2^{25}$.
+If $D$ continuations remain, summing squares gives
+\[
+ D^3/3\le \sum_{i=1}^{D}i^2
+ \le 900 t^{-1260}\sum_{u}t^{2s(u)} .
+\]
+Here the last sum may include all length-$k$ words obeying the run
+test and avoiding negative stems through span 13.
+
+Let $M_{ab}=\lceil 10^6 t^{-2\mathrm{st}(a,b)}\rceil/10^6$.
+On the 14470730 internally legal twelve-letter contexts for these
+tests, let $H$ append a letter $b$ with weight $M_{ab}$, where
+$a$ is the previous letter, rejecting forbidden endings through
+span 13. Start with $x_0=10^6\iota$ and set
+$x_{j+1}=\iota+\lfloor Hx_j/30\rfloor$ componentwise. The verifier
+checks $Hx_{60}\le30.55x_{60}$ and
+$\max x_{60}\le20\min x_{60}$. Put $V=\iota^\top M^{11}\iota$,
+where here the columns have size four. Ignoring restrictions in
+the first twelve letters only increases the starting weight. Hence
+\[
+ \sum_u t^{2s(u)}
+ \le 20V(30.55)^{k-12},\qquad
+ 30.55<\rho^3,\quad 2700\cdot20V<8t^{1260}\rho^{36}.
+\]
+Combining the inequalities proves $D<2\rho^k$.
+\end{proof}
+
+\subsection{A local probability criterion}
+The next argument separates short continuation probabilities
+from the rate of complete words. It uses no global upper bound on
+the ratio of Perron weights. Write $\rho=3.127$ as in
+Exact-integer result~\ref{x:arm-tail}.
+
+\begin{proposition}[Conditional block criterion]\label{x:local-criterion}
+Fix $K\ge11$. A probability source emits words passing the run
+and quadruplex tests and all negative-stem tests with at most
+$K$ pairs, including every relevant loop length. Suppose that
+at an unbounded sequence of lengths all its outputs meet the
+global GC interval, and that at those lengths each word has
+probability at most $C\lambda^{-n}$ for a fixed finite $C$.
+For every history of positive probability suppose every particular
+continuation of length $m\ge1$ has conditional probability at most
+$\gamma^{-m}$, with $\gamma>\rho$. If $\rho/\gamma<z<1$ and
+\[
+ z\gamma^{m-1}\left(
+   \frac{28(\gamma z)^{-K-1}}{1-1/(\gamma z)}
+   +\frac{2(\rho/(\gamma z))^{K+1}}{1-\rho/(\gamma z)}
+ \right)\le 1-z,
+\]
+then $\Cz\ge\log_2(\lambda z)$.
+\end{proposition}
+\begin{proof}
+The chain rule bounds the conditional probability of a specified
+$k$-letter continuation by $\gamma^{-m\lfloor k/m\rfloor}
+\le\gamma^{m-1-k}$. Let $P_n$ be the probability of passing all
+stem tests through $n$, with $P_0=1$. At a first failure remove
+the whole right arm. The prefix left behind passed every stem
+test, so Exact-integer result~\ref{x:arm-tail} gives
+\[
+ P_n\ge P_{n-1}-\sum_{k=K+1}^n
+ (28+2\rho^k)\gamma^{m-1-k}P_{n-k}.
+\]
+The displayed hypothesis proves $P_n\ge zP_{n-1}$ by induction.
+Hence at the specified GC lengths the admissible count is at least
+$(\lambda z)^n/C$. Taking the limsup proves the claim.
+\end{proof}
+
+In particular suppose such sources exist for $K\to\infty$ with
+$\lambda_K\to\lambda_*$, $\log_2\lambda_*$ an upper bound,
+a common $\gamma>\rho$ and $m_K=o(K)$. Then
+$\Cz=\log_2\lambda_*$, since for each fixed $z$ sufficiently
+close to one the charge tends to zero. The constants $C_K$ may
+grow arbitrarily fast with $K$. For a deterministic irreducible
+graph with positive right Perron column $r$, giving each labelled
+edge $i\to j$ probability $r_j/(\lambda r_i)$ makes the full-path
+probabilities telescope. The local test then only compares states
+joined by exactly $m$ steps. The existence of a suitable family
+approaching the upper rate remains open.
+
+
+\section*{Data and code availability}
+The Lean sources, C++ engines, falsifiers, certificates, data provenance files and this manuscript are in the six phase folders described in \seq{README.md}. The five integer refinements are archived alongside the manuscript under \seq{capacity_tightening} and \seq{capacity_tightening_r2} through \seq{capacity_tightening_r5}. Code is released under the MIT License; the manuscript and the derived data are released under CC~BY~4.0.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\end{document}

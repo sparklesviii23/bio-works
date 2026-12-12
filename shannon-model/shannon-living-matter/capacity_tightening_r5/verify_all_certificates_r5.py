@@ -1,0 +1,489 @@
+#!/usr/bin/env python3
+"""Replay Round 5 lower proof with Python 3.9+ and C++17 using unsigned 128-bit intermediates.
+No floating point. No project files or network required."""
+from pathlib import Path
+from fractions import Fraction as Q
+import hashlib
+import tempfile
+import subprocess
+
+ROOT=Path(__file__).resolve().parent
+DIGESTS={'charge.txt': 'a8b6f00612a11aff56e96c5280c4b7607bb73f0517e71589d13dbc11d25fa366', 'envelope.txt': '7a06d4524ddce3bc7fadfe4dcddfd7eed3a304a0c19799960178e595bdf19662', 'graph.bin': 'de39616250224e0043009fc1001629fe03b7770c0e0ec0724399d631297636b8'}
+TABLE={3:350,4:350,5:330,6:400,7:420,8:430,9:450,10:460,12:500,
+       14:510,16:530,18:550,20:570,25:610,30:630}
+
+def require(ok):
+    if not ok: raise ValueError('check failed')
+
+def hp(n):
+    k=max(x for x in TABLE if x<=n)
+    return TABLE[k]+((n**2606//k**2606).bit_length()-1)//25
+
+def logs(x):
+    z=(x-1)/(x+1)
+    y=sum(2*z**k/k for k in range(1,120,2))
+    return y,y+2*z**121/(121*(1-z*z))
+
+
+def arithmetic():
+    require([hp(n) for n in range(3,14)]==[350,350,330,400,420,430,450,460,474,500,512])
+    b=Q(339320,100000)
+    require(Q(29913,10000)**5 < b**5*Q(73,100)**2)
+    require(Q(43700,10000)**5 < b**5*Q(155,100)**3)
+    a,c=logs(Q(2))
+    for x,lower,upper in [(b,176264646,176264647),
+                          (Q(3450245,10**6),178669881,178669882),
+                          (Q(3450247,10**6),178669964,178669965),
+                          (Q(3424200,10**6),177576696,177576697)]:
+        lo,hi=logs(x)
+        require(10**8*lo>lower*c and 10**8*hi<upper*a)
+    require(b>Q(339015,100000))
+    # Global GC exception constants, including the first 14 low-tail letters.
+    high=14828*2**22*Q(431,437)**60
+    low=Q(29900,29913)**55/Q(29913,10000)**14
+    require(high<2**36 and 3*Q(299,100)**14*low <= 3)  # mass uses 100^14 units
+    hi=(Q(43700,10000)/b)**5/Q(155,100)**3
+    lo=(Q(29913,10000)/b)**5/Q(73,100)**2
+    require(2**36*hi**2000+3*lo**2000<Q(1,2))
+
+LOWER=r"""
+#include <cstdint>
+#include <cstdio>
+#include <vector>
+#include <array>
+#include <algorithm>
+#include <iostream>
+#include <map>
+#include <cstdlib>
+#include <utility>
+#include <limits>
+using namespace std;
+using U=uint32_t;
+using Z=uint64_t;
+const int st[4][4]={{-100,-144,-128,-88},{-145,-184,-217,-128},{-130,-224,-184,-144},{-58,-130,-145,-100}};
+int hp[420];
+bool bad(U x,int m){
+ for(int s=9;s<=m;s++){
+  int e=0;
+  for(int j=0;2*j+5<=s;j++){
+   int c=x>>(2*(s-j-1))&3;
+   if(c+(x>>(2*j)&3)!=3)break;
+   e+=j?st[(x>>(2*(s-j)))&3][c]:5*(c==0||c==3);
+   if(e+hp[s-2*j-2]<0)return true;
+  }
+ }
+ return false;
+}
+using Row=array<U,4>;
+vector<char> E(1<<22);
+vector<U> keys;
+vector<Row> mat(int m){
+ keys.clear();
+ for(U i=0;i<E.size();i++)if(E[i]&&!bad(i,11)&&!bad(i>>2,10)&&!bad(i>>4,9))keys.push_back(i);
+ for(int j=12;j<m;j++){
+  vector<U> next;
+  for(U x:keys)for(U y=4*x;y<4*x+4;y++)
+    if(E[y% E.size()]&&!bad(y,j))next.push_back(y);
+  keys.swap(next);
+ }
+ U n=keys.size(),M=(1u<<(2*(m-1)))-1;
+ vector<Row> g(n+1); U p[4]={};
+ for(U i=1;i<=n;i++)for(U c=0;c<4;c++){
+  U w=4*keys[i-1]+c;
+  if(!E[w%E.size()]||bad(w,m))continue;
+  U &t=p[w>>(2*m-2)];
+  while(t<n&&keys[t]<(w&M))t++;
+  if(t==n||keys[t]!=(w&M))abort();
+  g[i][c]=t+1;
+ }
+ return g;
+}
+
+// Forced completion of an n-letter stem whose first j letters are known.
+// Here n-j is at most 2. Only arm lengths >=3 can be negative.
+bool pending(Z w,int j,int n){
+    Z prefix=w;
+    for(int p=n-j-1;p>=0;p--)w=(w<<2)+(3-((prefix>>(2*(j-1-p)))&3));
+    int e=0;
+    for(int i=0;2*i+5<=n;i++){
+        int c=(w>>(2*(n-1-i)))&3;
+        if(c+int((w>>(2*i))&3)!=3)break;
+        e+=i?st[(w>>(2*(n-i)))&3][c]:5*(c==0||c==3);
+        if(e+hp[n-2*i-2]<0)return true;
+    }
+    return false;
+}
+struct Extra{U w,back;};
+vector<Row> compressed(){
+    auto t=mat(15);
+    U base=t.size();if(base!=56013888)abort();
+    vector<Extra> more;
+    t.reserve(82000000);
+    for(U i=1;i<base;i++)for(U c=0;c<4;c++)if(t[i][c]){
+        U w=4*keys[i-1]+c;
+        if(pending(w,15,16)||pending(w,15,17)){
+            more.push_back({w,t[i][c]});
+            t[i][c]=base+more.size()-1;
+        }
+    }
+    U n15=more.size();
+    t.resize(base+n15);
+    for(U i=0;i<n15;i++){
+        auto a=more[i];
+        Row row=t[a.back];
+        U c=3-(a.w>>28);
+        if(pending(a.w,15,16))row[c]=0;
+        if(pending(a.w,15,17)){
+            U b=3-((a.w>>26)&3);
+            if(row[b]){
+                more.push_back({4*a.w+b,row[b]});
+                row[b]=base+more.size()-1;
+            }
+        }
+        t[base+i]=row;
+    }
+    for(U i=n15;i<more.size();i++){
+        auto a=more[i];if(a.back>=base+n15)abort();
+        Row row=t[a.back];
+        if(!pending(a.w,16,17))abort();
+        row[3-(a.w>>30)]=0;
+        t.push_back(row);
+    }
+    if(n15!=5064680 || more.size()!=7706032)abort();
+    printf("Contexts %u + %u + %u = %zu.\n",base-1,n15,U(more.size())-n15,t.size()-1);
+    fflush(stdout);
+    keys.reserve(t.size());
+    for(auto a:more)keys.push_back(a.w);
+    return t;
+}
+
+using Big=__uint128_t;
+void check(bool b){ if(!b){fprintf(stderr,"failed certificate check\n"); exit(2);} }
+Z small(Big x){check(x<(Big(1)<<64));return Z(x);}
+int digit(U w,int j){return (w>>(2*j))&3;}
+int rc(int w,int k){
+    int r=0;
+    for(int j=0;j<k;j++)r=4*r+3-digit(w,j);
+    return r;
+}
+int arm(int w,int k){
+    int x=digit(w,k-1),e=5*(x==0||x==3);
+    for(int j=1;j<k;j++)e+=st[digit(w,j)][digit(w,j-1)];
+    return e;
+}
+// Class zero is the rejecting sink. Every other class consists of
+// ten-letter histories with the same four successor classes.
+vector<U> classes,edges;
+vector<Row> base(){
+    const U n=1<<20;
+    vector<Row> t(n+1);
+    U count=0;
+    for(U w=0;w<E.size();w++)if(E[w]){
+        count++;edges.push_back(w);
+        check(!E[rc(w,11)]);
+        for(int j=0;j<=8;j++)check(((w>>(2*j))&63)!=42);
+        for(int j=0;j<=7;j++)check(((w>>(2*j))&255)%85!=0);
+        t[1+w/4][w%4]=1+w%n;
+    }
+    check(count==1385609);
+    vector<U> cls(n+1,1);cls[0]=0;
+    for(int h=0;h<100;h++){
+        map<Row,U> names;
+        vector<Row> g;
+        vector<U> next(n+1);
+        for(U i=0;i<=n;i++){
+            Row r=t[i];for(U &x:r)x=cls[x];
+            auto z=names.emplace(r,U(g.size()));
+            if(z.second)g.push_back(r);
+            next[i]=z.first->second;
+        }
+        if(next==cls){classes=cls;return g;}
+        cls.swap(next);
+    }
+    abort();
+}
+// Deterministic tilted power iterations. Ceil preserves the support of
+// the true power, so zero entries have no paths of the indicated length.
+void tilt(const vector<Row>& g,int theta,int bound,int norm,int rounds){
+    size_t n=g.size();
+    vector<Z> v(n,1ULL<<42),z(n);v[0]=0;
+    for(int j=0;j<=rounds;j++){
+        for(U i=1;i<n;i++){
+            Row a=g[i];
+            Z y=small(100*(Big(v[a[0]])+v[a[3]])+theta*(Big(v[a[1]])+v[a[2]]));
+            if(j==rounds)check(Big(100)*y<=Big(bound)*v[i]);
+            else z[i]=y/norm+(y%norm!=0);
+        }
+        if(j==rounds && theta==73){
+            // Sum initial GC weights times q_j rounded up in units of 2^39.
+            Big coeff[15];
+            for(int gc=0;gc<=14;gc++){
+                coeff[gc]=1;
+                for(int p=0;p<14;p++)coeff[gc]*=(p<gc?73:100);
+            }
+            Big mass=0;
+            for(U i=1;i<=56013887;i++){
+                U w=keys[i-1];int gc=0;
+                for(int p=0;p<14;p++,w>>=2)gc+=((w&3)==1 || (w&3)==2);
+                Z q=(v[i]>>39)+bool(v[i]&((1ULL<<39)-1));
+                check(q<=1024); // 10^28 * 1024 fits below 2^104
+                Big term=coeff[gc]*q;
+                check(mass+term>=mass);mass+=term;
+            }
+            // Use an integral base for a conservative comparison.
+            // Compare instead to 24 * 299^14, a smaller integer.
+            Big limit=24;
+            for(int p=0;p<14;p++)limit*=299;
+            check(mass<=limit);
+            puts("Verified length-14 weighted initial mass.");fflush(stdout);
+        }
+        v.swap(z);
+    }
+    printf("Verified tilt %d/100 on %zu rows.\n",theta,n-1);fflush(stdout);
+}
+using Steps=vector<pair<U,U>>;
+// Cache five-letter forward maps. This is purely a speedup.
+
+vector<vector<U>> jump;
+Steps force(const vector<Row>& g,int a,int k){
+    Steps t;
+    for(U i=1;i<g.size();i++){
+        U x=i;int left=k;
+        if(k>=5){left=k-5;x=jump[a>>(2*left)][i];}
+        while(x&&left>0){--left;x=g[x][digit(a,left)];}
+        if(x)t.push_back({i,x});
+    }
+    return t;
+}
+constexpr Z P=339320,Q=100000;
+constexpr Z C=((Q<<32)+P-1)/P;
+Z discount(Z x){return Z((Big(x)*C+0xffffffffULL)>>32);}
+// Bound the count in an internal segment of d loop positions.
+// Normalize by L after every step. Each ceiling is an upper enclosure.
+constexpr Z L=3450247, LD=1000000, UNIT=1ULL<<36;
+Z up(Big x,Z d){return small((x+d-1)/d);}
+Z norm(Z x){return up(Big(x)*LD,L);}
+Z gain[391];
+void interior(const vector<Row>& g,const vector<Z>& h){
+    check(h.size()==g.size()&&h[0]==0);
+    for(U i=1;i<g.size();i++){
+        Big v=0;for(U x:g[i])v+=h[x];
+        check(h[i]>0 && v*LD<=L*Big(h[i]) && v*LD>=3450245*Big(h[i]));
+    }
+    const U n=1<<20;
+    auto t=compressed();
+    check(t.size()==63719920);
+    tilt(t,73,29913,299,55);
+
+    const U N=t.size();
+    vector<Z> x(N),y(N),z(n),p(n);
+    for(U i=1;i<N;i++)x[i]=h[classes[1+keys[i-1]%n]];
+    gain[0]=100000;
+    constexpr U cut=75;
+    for(U d=1;d<=cut;d++){
+        gain[d]=gain[d-1];
+        if(d<=14)continue;
+        for(U i=1;i<N;i++){
+            Row a=t[i];
+            Z v=small(Big(x[a[0]])+x[a[1]]+x[a[2]]+x[a[3]]);
+            y[i]=norm(v);
+        }
+        x.swap(y);
+        if(d%5 && d!=cut)continue;
+        fill(z.begin(),z.end(),0);
+        for(U i=1;i<=56013887;i++){
+            Z& w=z[keys[i-1]/256];w=small(Big(w)+x[i]);
+        }
+        for(Z& a:z)for(int j=0;j<4;j++)a=norm(a);
+        for(int s=0;s<10;s++){
+            fill(p.begin(),p.end(),0);
+            for(U w:edges){
+                Z &v=p[w/4];v=small(Big(v)+z[w%n]);
+            }
+            for(U i=0;i<n;i++)z[i]=norm(p[i]);
+        }
+        Z mx=0;
+        for(U i=0;i<n;i++){
+            U j=classes[i+1];
+            if(j)mx=max(mx,up(Big(z[i])*100000,h[j]));
+            else check(!z[i]);
+        }
+        gain[d]=min(mx,gain[d]);
+        if(d==cut)gain[d]=mx;
+    }
+    constexpr Z MU=3424200;
+    for(U i=1;i<N;i++){
+        Row a=t[i];
+        Big v=Big(x[a[0]])+x[a[1]]+x[a[2]]+x[a[3]];
+        check(v*LD<=Big(MU)*x[i]);
+    }
+    for(U d=cut+1;d<=390;d++)gain[d]=up(Big(gain[d-1])*MU,L);
+    printf("Internal gain at 350: %llu/100000 on %u contexts.\n",gain[350],N-1);
+    fflush(stdout);
+}
+Z discount_floor(Z x){return Z((Big(x)*((Q<<32)/P))>>32);}
+void lower(const vector<Row>& g,const vector<Z>& r,const vector<Z>& h){
+    U n=g.size();
+    check(n==14829 && r.size()==n && !r[0]);
+    jump.assign(1024,vector<U>(n));
+    for(U a=0;a<1024;a++)for(U s=1;s<n;s++){
+        U x=s;for(int j=4;j>=0;j--)x=g[x][digit(a,j)];
+        jump[a][s]=x;
+    }
+    vector<Z> z(n),y(n),cost(n);
+    vector<vector<Z>> below(6,vector<Z>(n)),above(6,vector<Z>(n));
+    vector<Z> low(n),next(n);
+    map<pair<int,int>,Steps> mem;
+    U patterns=0,arms=0,maxl=0;
+    Z growth[391]={UNIT};
+    for(int i=1;i<=390;i++)growth[i]=up(Big(growth[i-1])*L*Q,LD*P);
+    for(int k=3;k<=10;k++){
+      vector<char> seen(1u<<(2*k));
+      for(U w:edges)seen[w%seen.size()]=1;
+      for(int u=0;u<(1<<(2*k));u++){
+        if(!seen[u]||!seen[rc(u,k)])continue;
+        int e=arm(u,k);
+        if(e>=-330)continue;
+        auto right=force(g,rc(u,k),k);
+        if(right.empty())continue;
+        auto left=force(g,u,k);
+        if(left.empty())continue;
+        check(e+hp[391]>=0);
+        vector<int> ls;
+        for(int l=3;l<=390;l++)if(e+hp[l]<0){
+            bool minimal=true;
+            for(int j=3;j<k;j++)for(int a=0;a+j<=k;a++)
+                if(arm(u>>(2*a),j)+hp[l+2*a]<0)minimal=false;
+            if(minimal)ls.push_back(l);
+        }
+        if(ls.empty())continue;
+        arms++;patterns+=ls.size();maxl=max(maxl,U(ls.back()));
+        fill(z.begin(),z.end(),0);
+        for(auto ij:right)z[ij.first]=r[ij.second];
+        constexpr int T=14,B=9;
+        vector<Z> sums(left.size()),agg(n);
+        struct Test{int j,a,w;};
+        vector<Test> tests;
+        auto step=[&](int j,bool first){
+            below[(j-1)%6]=low;above[(j-1)%6]=z;
+            for(U i=1;i<n;i++){
+                Row a=g[i];
+                y[i]=discount(small(Big(z[a[0]])+z[a[1]]+z[a[2]]+z[a[3]]));
+                next[i]=discount_floor(small(Big(low[a[0]])+low[a[1]]+low[a[2]]+low[a[3]]));
+            }
+            // Only admit mutually incompatible overlapping matches.
+            for(int len=3;len<=min({5,k,j});len++)for(int i=0;i+len<=k;i++){
+                int gap=(first?B-j:j-len)+i;
+                int w=(u>>(2*i))&((1<<(2*len))-1);
+                if(gap<3 || arm(w,len)+hp[gap]>=0)continue;
+                if(first)w=rc(w,len);
+                bool accept=true;
+                for(auto q:tests){
+                    int d=j-q.j;
+                    if(d>=len)continue;
+                    int h=min(len-d,q.a);
+                    if(((w>>(2*(len-d-h)))&((1<<(2*h))-1))==
+                       ((q.w>>(2*(q.a-h)))&((1<<(2*h))-1))){
+                        accept=false;break;
+                    }
+                }
+                if(!accept)continue;
+                tests.push_back({j,len,w});
+                auto key=make_pair(len,w);
+                if(!mem.count(key))mem[key]=force(g,w,len);
+                for(auto ij:mem[key]){
+                    Z a=below[(j-len)%6][ij.second];
+                    Z b=above[(j-len)%6][ij.second];
+                    for(int t=0;t<len;t++){a=discount_floor(a);b=discount(b);}
+                    check(y[ij.first]>=a);
+                    y[ij.first]-=a;
+                    auto &v=next[ij.first];v=v>b?v-b:0;
+                }
+            }
+            z.swap(y);low.swap(next);
+        };
+        low=z;
+        for(int j=1;j<=min(T,ls.back());j++){
+            step(j,false);
+            if(j<B+3&&binary_search(ls.begin(),ls.end(),j))
+                for(U t=0;t<left.size();t++)sums[t]=small(Big(sums[t])+z[left[t].second]);
+            if(j>=3&&binary_search(ls.begin(),ls.end(),j+B))
+                for(U t=1;t<n;t++)agg[t]=small(Big(agg[t])+z[t]);
+        }
+        if(ls.back()>T+B){
+            Z ratio=0,tail=0;
+            for(U i=1;i<n;i++)ratio=max(ratio,up(Big(z[i])*UNIT,h[i]));
+            for(int l:ls)if(l>T+B){
+                int d=l-T-B;
+                tail=small(Big(tail)+up(Big(growth[d])*gain[d],100000));
+            }
+            Z weight=up(Big(ratio)*tail,UNIT);
+            for(U t=1;t<n;t++)agg[t]=small(Big(agg[t])+up(Big(h[t])*weight,UNIT));
+        }
+        if(ls.back()>=B+3){
+            // Treat the rounded upper column as exact input to this
+            // positive map, including in the lower side of every subtraction.
+            z.swap(agg);low=z;tests.clear();
+            for(int j=1;j<=B;j++)step(j,true);
+            for(U t=0;t<left.size();t++)sums[t]=small(Big(sums[t])+z[left[t].second]);
+        }
+        for(U j=0;j<left.size();j++){
+            Z x=sums[j];
+            for(int i=1;i<2*k;i++)x=discount(x);
+            U s=left[j].first;
+            cost[s]=small(Big(cost[s])+x);
+        }
+    }
+    }
+    printf("Arms %u, templates %u, last loop %u.\n",arms,patterns,maxl);
+    check(patterns==2828877 && maxl==344);
+    for(U i=1;i<n;i++){
+        Big v=0;for(U x:g[i])v+=r[x];
+        check(r[i]>0 && v*Q>=Big(P)*r[i]+Big(cost[i])*Q);
+    }
+    printf("Verified %u lower rows.\n",n-1);
+}
+int main(){
+    for(int &x:hp)check(bool(cin>>x));
+    for(U i=0;i<E.size();i+=8){
+        U b;check(bool(cin>>b)&&b<256);
+        for(int j=0;j<8;j++)E[i+j]=(b>>j)&1;
+    }
+    vector<Z> r(14829),h(14829);
+    for(auto &x:r)check(bool(cin>>x));
+    for(auto &x:h)check(bool(cin>>x));
+    auto g=base();
+    check(g.size()==r.size());
+    interior(g,h);
+    lower(g,r,h);fflush(stdout);
+    tilt(g,155,43700,431,60);
+
+}
+"""
+
+def replay():
+    paths=ROOT/'certificates'
+    require({p.name for p in paths.iterdir()}==set(DIGESTS))
+    for name,value in DIGESTS.items():
+        require(hashlib.sha256((paths/name).read_bytes()).hexdigest()==value)
+    arithmetic()
+    fields=[0]*3+[hp(n) for n in range(3,420)]
+    edges=(paths/'graph.bin').read_bytes()
+    require(len(edges)==2**19)
+    fields.extend(edges)
+    for name in ('charge.txt','envelope.txt'):
+        v=list(map(int,(paths/name).read_text().split()))
+        require(len(v)==14829 and min(v)==0 and max(v)<2**64)
+        fields.extend(v)
+    with tempfile.TemporaryDirectory() as d:
+
+        p=Path(d)/'lower.cpp'
+        exe=Path(d)/'lower'
+        p.write_text(LOWER)
+        subprocess.run(['c++','-std=c++17','-O3',str(p),'-o',str(exe)],check=True)
+        subprocess.run([exe],input=' '.join(map(str,fields)),text=True,check=True)
+    print('[EXACT BOUND] N(n) >= 3.39320^n / 2 for every n >= 10000')
+    print('[EXACT BOUND] 1.76264646 < log2(3.39320) <= C(0)')
+
+if __name__=='__main__':
+    replay()
