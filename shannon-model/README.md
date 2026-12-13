@@ -8,17 +8,19 @@ The paper studies information storage under DNA folding constraints, dual coding
 
 ## Single-stem DNA capacity
 
-**[EXACT BOUND]** At threshold zero, **1.76264646 < C(0) < 1.94774395 bits per nucleotide**. For every length $n \ge 10{,}000$, at least $3.39320^n/2$ words meet all the constraints. The exact capacity remains open.
+**[EXACT BOUND]** At threshold zero, **1.76277386 < C(0) < 1.94764223 bits per nucleotide**. For every length $n \ge 6{,}655$, at least $3.39349964^n/2$ words meet all the constraints. The exact capacity remains open.
 
-The [Round 5 proof](shannon-living-matter/capacity_tightening_r5/CERTIFIED_BOUNDS_R5.md) gives the lower and finite-length bounds. The [Round 4 proof](shannon-living-matter/capacity_tightening_r4/CERTIFIED_BOUNDS_R4.md) gives the upper bound. These independent integer certificates extend the results in the [Lean theorem index](shannon-living-matter/THEOREM_INDEX.md).
+The [Round 9 proof](shannon-living-matter/capacity_tightening_r9/CERTIFIED_BOUNDS_R9.md) gives the lower and finite-length bounds. The [Round 6 proof](shannon-living-matter/capacity_tightening_r6/CERTIFIED_BOUNDS_R6.md) gives the upper bound. These independent integer certificates extend the results in the [Lean theorem index](shannon-living-matter/THEOREM_INDEX.md).
+
+[Issue #1](https://github.com/sparklesviii23/bio-works/issues/1) tracks whether whole-word GC filtering changes the infinite-span capacity. The current bounds include results obtained after the manuscript.
 
 ## Verify the interval
 
 From this folder, run these two commands sequentially with Python 3.9+ and a C++17 compiler named `c++` supporting unsigned 128-bit integers.
 
 ```sh
-python3 -I -B shannon-living-matter/capacity_tightening_r5/verify_all_certificates_r5.py
-python3 -I -B shannon-living-matter/capacity_tightening_r4/verify_all_certificates_r4.py
+python3 -B shannon-living-matter/capacity_tightening_r9/verify_all_certificates_r9.py
+python3 -B shannon-living-matter/capacity_tightening_r6/verify_all_certificates_r6.py
 ```
 
 ## Rebuild the paper
@@ -28,6 +30,6 @@ cd shannon-living-matter/paper
 tectonic main.tex
 ```
 
-The [research overview](shannon-living-matter/README.md) lists all five refinements. The [Phase 6 reports](shannon-living-matter-v6/) record the earlier results and corrections. This publication includes the manuscript and integer checks. The full historical Lean workspaces and raw data are separate.
+The [research overview](shannon-living-matter/README.md) lists all nine refinements. The [Phase 6 reports](shannon-living-matter-v6/) record the earlier results and corrections. This publication includes the manuscript and integer checks. The full historical Lean workspaces and raw data are separate.
 
 [License](shannon-living-matter/LICENSE)

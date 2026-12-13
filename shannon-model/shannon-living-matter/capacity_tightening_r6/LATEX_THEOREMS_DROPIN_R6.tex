@@ -1,0 +1,130 @@
+% sparklesviii
+\paragraph{[EXACT BOUND] A selective span-20 upper bound.}
+At threshold zero the single-stem capacity satisfies
+\[
+  \begin{aligned}
+  1.76264646 < \log_2(3.39320)
+  &\le \liminf_{n\to\infty} n^{-1}\log_2 N_n
+  \\&\le C(0) \le \log_2(3.857436) < 1.94764223 .
+  \end{aligned}
+\]
+The lower bound is retained from Round 5.
+For the upper bound forbid all four-runs, all negative stems through
+span 19, and those of span 20 with at least six pairs. Remove
+duplicates and words containing a shorter exclusion. This leaves
+$316841320$ words in an antichain $F$.
+
+\emph{Proof.}
+Write $a$ for the growth factor of the avoidance language and
+$N'_j$ for the number of exclusions of length $j$. At $b=3.7$
+the replay checks
+\[
+ 4-\sum_j N'_j b^{1-j}\ge b,\qquad
+ \sum_j(j-1)N'_j b^{-j}<1.
+\]
+Subtracting possible terminal defects inductively gives growth
+by at least $b$ at every step. Take a normalized left Perron row
+on the legal length-19 contexts and let $p_f$ be its mass on
+contexts ending in $f$ with the last letter deleted. For
+$c_f=a^{|f|-1}p_f$ the first-failure identities are
+\[
+ 4-a=\sum_f c_f a^{1-|f|},\qquad
+ c_f=1-\sum_{g,t} c_g a^{t-|g|}.
+\]
+Here the suffix of $g$ of length $t$ equals the prefix of $f$
+of that length, with $0<t<\min(|g|,|f|)$. Indeed, reading the
+proper prefix of $f$ from the Perron distribution gives survival
+mass $c_f$. A first failure at step $t$ has mass
+$a^{t-1}p_g$ and must overlap the starting context. The first
+identity counts the missing one-letter transitions.
+
+Starting with $0\le c_f\le1$ and $b\le a\le4$, alternate lower
+and upper enclosures for $c_f$, clipping negative lower bounds
+to zero. For either enclosure $d$ the function
+$x+\sum_f d_f x^{1-|f|}-4$ is strictly increasing on $[b,4]$
+by the derivative test above. Thus lower coefficient bounds
+give upper root bounds and conversely. Directed integer rounding
+and 24 alternating steps give $a\le 3.857436$. Every admissible word
+avoids $F$, proving the claim.
+
+\paragraph{[EXACT BOUND] A weighted arm estimate.}
+Give each C or G weight $0.70$ and each other letter weight one.
+Write $w$ for the resulting product. For any run-safe, stem-safe
+history, the sum $D_k^w$ of the weights of distinct right arms
+completing a negative stem satisfies, for $k\ge12$,
+\[
+ D_k^w\le28+100(k+1)(2.476)^k .
+\]
+\emph{Proof.}
+Choose a witnessing loop for each arm. At most 28 have length
+at most 30. Put $t=1.00668$ and let $s(u)$ be the sum of absolute
+stack energies on the corresponding left arm. Since
+$t^{2606}\ge2^{25}$, strict negativity implies
+$\ell<30t^{s(u)-630}$ for every other witness.
+Within each fixed GC count the $D$ chosen loop lengths are
+distinct, so $D^3/3\le\sum\ell^2$. Multiplying by the common
+cubed weight and summing gives
+\[
+ (D_k^w-28)_+^3\le2700(k+1)^2t^{-1260}
+ \sum_u w(u)^3t^{2s(u)} .
+\]
+The sum can range over all run-safe arms passing span 13.
+On legal length-12 histories weight an append by the new
+letter's cubed weight times $t$ raised to twice the stack
+magnitude, rounding up to millionths. The verified positive
+column has ratio below 20 and maximum row quotient at most
+$15.167624<(2.476)^3$. With $V$ the unrestricted sum of
+$t^{2s(u)}$ at length 12, the sum is at most
+$20V(15.167624)^{k-12}$. The replay checks
+$2700\cdot20V<100^3 t^{1260}(2.476)^{36}$, as required.
+
+\paragraph{[EXACT BOUND] Failure of universal escape.}
+A counterexample is the following word.
+\[\texttt{ATGCCCTCCCACCCAAATAAGGG}\]
+It has 13 GC letters
+in 23 positions, passes all local tests and has no legal extension.
+Appending G creates a four-run. Appending A, C or T creates a
+four-pair stem with loop length $10,14,6$ and stack magnitude
+$498,592,512$, respectively. Even including the terminal penalty
+each is strictly negative. Thus a uniform positive continuation
+bound on every history fails already at span 22. This argument
+does not exclude a source supported on a proper recurrent component.
+
+\paragraph{[EXACT BOUND] Removing a support condition.}
+Put
+\[
+ E=\max\{3.413313/(3/4)^{2/5},\ 4.797503/(3/2)^{3/5}\}
+ <3.853244 .
+\]
+Among run-safe words passing span 13 the number of GC exceptions
+is $O(E^n)$. Indeed, weighting each GC letter by $3/4$ or $3/2$
+gives positive-column upper quotients $3.413313$ and $4.797503$
+on the length-12 context graph. Divide the weighted sums by the
+minimum weight on the corresponding exceptional side.
+
+Suppose a source passes runs, the quadruplex test and every stem
+test with at most $K\ge11$ pairs. Let every particular next
+$m$-letter word have conditional probability at most $\gamma^{-m}$
+at every supported history. Suppose also that on an unbounded
+sequence of lengths the largest word probability is at most
+$B\lambda^{-n}$ for fixed $B$. For $3.127/\gamma<z<1$, assume
+\[
+ \sum_{k>K}(28+2\cdot3.127^k)\gamma^{m-1-k}z^{1-k}
+ \le 1-z,\qquad \lambda z>E .
+\]
+Then $C(0)\ge\log_2(\lambda z)$ without requiring GC compliance
+throughout the support.
+
+\emph{Proof.}
+Write $P_n$ for survival of all stem tests through length $n$.
+At first failure remove the full right arm. By the Round 4
+uniform continuation bound and the chain rule on disjoint
+$m$-letter blocks,
+\[
+ P_n\ge P_{n-1}-\sum_{k=K+1}^n
+ (28+2\cdot3.127^k)\gamma^{m-1-k}P_{n-k}.
+\]
+Induction gives $P_n\ge zP_{n-1}\ge z^n$. All outputs pass
+span 13, so on the specified lengths the exceptional mass is
+$O((E/\lambda)^n)=o(z^n)$. Dividing the remaining mass by the
+word probability bound proves the assertion.

@@ -1,0 +1,195 @@
+% Pomirleanu Vlad-Andrei
+\paragraph{[EXACT BOUND] Frequency bounds and a finite-span obstruction.}
+Write $P(t)$ for the base-two pressure of the infinite model before
+the GC filter, using the weight $2^{tg}$ where $g$ counts GC letters.
+Every entropy-maximizing stationary law has GC mean $p$ satisfying
+\[
+ 0.247<p<0.695.
+\]
+Indeed, put $B=3.393449$. The Round 8 lower certificate gives
+$P(0)>\log_2 B$. A supporting line gives
+$P(\log_2 a)\ge P(0)+p\log_2 a$. Retaining only runs and
+stem tests through span 13 gives upper bounds $U$ on
+$2^{P(\log_2 a)}$. The following comparisons are exact.
+\[
+\begin{array}{c|c|c}
+ a&U&k\\\hline
+ 0.37&2.653945&247\\
+ 4&8.882216&695
+\end{array}
+\qquad (U/B)^{1000}<a^k .
+\]
+Combining the inequalities and using the sign of $\log_2 a$
+proves the bounds.
+
+For the span-13 model with the quadruplex exclusion, each of the
+two GC-exception languages has growth factor above $3.5$.
+For this lower comparison impose the stronger ban on GGG.
+Write $F(a)$ for the resulting growth factor with GC multiplier
+$a$. In each row the replay proves $F(a)\ge L$,
+$F(b)\le V$, $F(c)\le U$, with $b<a<c$.
+\[
+\begin{array}{ccc|ccc|cc}
+ b&a&c&V&L&U&i&j\\\hline
+ .59&.60&.61&3.085672&3.105035&3.124397&372&377\\
+ 2.10&2.35&2.50&5.734240&6.135971&6.376828&601&630
+\end{array}
+\]
+Words with $g\le in/1000$ have weighted growth at most
+$V(a/b)^{i/1000}$ at multiplier $a$. Those with $g\ge jn/1000$
+have weighted growth at most $U(a/c)^{j/1000}$. Both are
+strictly below $L$ by integer comparisons. The remaining band
+therefore has weighted growth at least $L$. Dividing by the
+largest possible per-letter weight in the band gives unweighted
+growth at least
+\[
+ L/\max\{a^{i/1000},a^{j/1000}\}>3.5 .
+\]
+The first band lies below the GC interval and the second above.
+Thus for any negative tilt the normalized span-13 pressure bound
+for the low side exceeds $\log_2(3.5)$, and for any positive
+tilt the same holds on the high side. This obstruction applies
+only to the finite relaxation.
+
+\paragraph{[EXACT BOUND] Updated count.}
+The bound from the integer replay is
+\[N_n\ge (3.39349964)^n/2\]
+for every
+$n\ge6655$, hence $C(0)>1.76277386$.
+Recompute the Round 8 failure bounds at $b_0=3.39344950$,
+keeping the original terminal column $r$. With this charge $D$,
+the verified column satisfies $0<f\le r$ and
+\[
+ 10^8(Af-D)\ge339349964 f.
+\]
+As $b=3.39349964\ge b_0$, every span-$j$ loss factor
+$b^{1-j}$ is at most $b_0^{1-j}$. Thus the same charge covers
+$f$ at $b$. The Round 7 divergence and factorial argument
+applies. At $n=6655$ the two upper bounds on the discarded
+fraction sum to less than $1/2$ by integer comparison,
+\[
+ 2^{36}\left(\frac{(4.3700/b)^5}{1.55^3}\right)^{1331}
+ +3\left(\frac{(2.9913/b)^5}{0.73^2}\right)^{1331}<1/2 .
+\]
+Both bases are below one, giving the conclusion at every
+greater length as well.
+
+\paragraph{[EXACT BOUND] A uniform obstruction through full span 20.}
+Let $F_{20}(a)$ denote the weighted growth factor with GC
+multiplier $a$, retaining runs, NoGQ and every negative stem
+through span 20. Then
+\[
+ \inf_{0<a<1}F_{20}(a)a^{-2/5}>3.65 .
+\]
+In particular even the full width-12 graph before stem
+subtraction, of growth at most $3.540551$, cannot supply a
+sufficient lower bound for this secant test at any cutoff through
+20.
+
+\emph{Proof.}
+Let $H_{ng}$ count the four-runs and all negative witnesses of
+span $n\le20$ with $g$ GC letters containing no shorter forbidden
+factor of these two types. Multiplicity by arm length is allowed.
+Write $A=2+2a$. For $r>0$ the condition
+\[
+ r+\sum_{n,g}H_{ng}a^g r^{1-n}
+ +\frac{a^{12}}{r^{11}}\left(\sum_{j=1}^7(A/r)^j\right)^3
+ \le A
+\]
+implies $F_{20}(a)\ge r$. Indeed extend every surviving word by
+one letter and subtract all possible terminal first failures.
+Deleting a witness of length $n$ leaves a prefix whose mass
+relative to the preceding length is at most $r^{1-n}$ by
+induction on length. The last term covers the four G triples
+with all three gaps unrestricted within their allowed lengths.
+
+Put $G(a)=F_{20}(a)a^{-2/5}$. For $a=i/100$, $35\le i\le90$,
+the replay uses the least multiple of $10^{-5}$ at least
+$p a^{2/5}$, where $p=3.79$ at $i=35$ and $p=3.70$ otherwise.
+The displayed condition holds in every case. Monotonicity of
+$F_{20}$ between grid points gives $G>3.65$ there.
+The span-13 upper comparison gives $G(.66)<3.824$.
+By convexity of $\log G$ in $\log a$, on the interval
+from $.35(.35/.66)^4$ to $.35$ the lower bound is
+$3.79^5/3.824^4>3.65$. Farther left the periodic repetition
+of AAAT gives $F_{20}\ge1$. Indeed five-letter factors have
+at most two T letters, preventing opposing five-letter arms,
+and shorter arms have insufficient energy.
+On $[.90,1]$ use $.90^7>.66^2$ to extrapolate by at most
+$2/5$ of the log-distance from $.66$ to $.90$.
+The resulting bound $(3.70^7/3.824^2)^{1/5}$ exceeds $3.65$.
+
+\paragraph{[EXACT BOUND] Secant threshold for the certified upper functions.}
+For each sampled multiplier $a$ let $V_a$ be the verified
+upper quotient of the finite prefix automaton.
+Interpolate the ordinates $\log_2 V_a$ linearly in $\log_2 a$,
+using slope zero on the left exterior ray and one on the right.
+Convexity and the frequency range $[0,1]$ justify these upper
+functions. Include a knot at zero tilt with upper growth four.
+Taking the best of the tested functions, the exact normalized
+infima are
+\[
+ \begin{aligned}
+ U_{\rm lo}&=\log_2(3.233115)-\tfrac25\log_2(.665),\\
+ U_{\rm hi}&=\log_2(5.770487)-\tfrac35\log_2(2.1).
+ \end{aligned}
+\]
+Indeed each normalized segment is affine and comparing fifth
+powers orders the knots exactly. With $L_0=\log_2(3.39349964)$,
+\[
+ 0.1655804658<\max(U_{\rm lo},U_{\rm hi})-L_0<0.1655804659 .
+\]
+These are minima of the specified upper functions. They do
+not determine the exact minimum of the underlying pressure
+or the difference between the true capacities.
+
+\paragraph{[EXACT BOUND] Error from optimizing only the upper functions.}
+For the selective span-20 automaton the true normalized spectral
+infima lie in
+\[
+ (\log_2(3.805),U_{\rm lo}]\quad\hbox{and}\quad
+ (\log_2(3.689),U_{\rm hi}] .
+\]
+Here the automaton enforces every span through 17, at least
+six pairs for spans 18 and 19, and at least seven pairs at span
+20. The quadruplex test is deferred in this comparison.
+Use multipliers $(.655,.665,.685)$ and $(1.95,2.1,2.3)$.
+For each triple both outer normalized lower quotients exceed
+the middle normalized upper quotient. Thus the convex normalized
+logarithm has its minimum within the triple. Either adjacent
+log-distance is at most twice the other. On each half extend the
+secant from the opposite outer point through the middle.
+If $l$ is the middle normalized lower quotient and $h$ the
+opposite outer normalized upper quotient, this gives a growth
+lower bound $l^3/h^2$. The stated comparisons follow by taking
+fifth powers.
+
+\paragraph{[EXACT BOUND] A two-sided charge at width twelve.}
+With the digits A,C,G,T encoded from zero through three, use the
+two boundary words
+\[
+ \mathtt{11220212100011001333},\qquad
+ \mathtt{01213211010201033212131122}.
+\]
+Their outer eleven-letter arms are reverse complements. For
+loop length 50000 the adjusted stack magnitude is 1753 and the
+loop penalty is 1745. All proper aligned subarms score at most
+1653. Both boundary words pass every internal stem check, so
+the first nine and last fourteen loop letters pass the two-sided
+tests. Let $M$ count width-12 graph transitions on twelve-letter
+contexts, imposing all stem tests through span 13.
+The last twelve digits of the left word and the first twelve
+digits of the right word have indices 4214911 and 1697042.
+The replay exhibits a nonnegative column satisfying
+\[
+ x\le M^{85}e_{1697042},\quad Mx\ge3.5072x,\quad
+ x_{4214911}=158352218858 .
+\]
+The middle has $50000-9-3=49988$ transitions. Consequently
+its contribution to this scalar subtraction at base $b\le3.49$
+is at least
+\[
+ 158352218858\,(3.5072)^{49903}/b^{50021}>10^{50}.
+\]
+This rules out that unit-weight
+subtraction. The counted paths pass necessary tests only.

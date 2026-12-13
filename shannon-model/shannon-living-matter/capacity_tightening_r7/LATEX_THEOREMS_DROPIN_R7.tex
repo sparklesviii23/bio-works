@@ -1,0 +1,91 @@
+% Pomirleanu Vlad-Andrei
+\paragraph{[EXACT BOUND] A lower bound from adjusted endpoint weights.}
+At threshold zero the single-stem count satisfies
+\[
+ N_n\ge\tfrac12(3.39332)^n\qquad(n\ge8280).
+\]
+In particular,
+\[
+ 1.76269748<\log_2(3.39332)
+ \le\liminf_{n\to\infty} n^{-1}\log_2 N_n\le C(0).
+\]
+
+\emph{Proof.}
+Use the Round 5 eleven-letter graph with adjacency $A$ and
+$b=3.39332$. For a first failure select a shortest terminal
+negative stem, breaking ties by least arm length. Write $F_j$
+for the nonnegative matrix counting graph paths of length $j$
+which pass the necessary tests for such a witness. The entry
+indices are the start and end classes of the path. With $r$ the
+original positive endpoint column, recompute at $b$ the two-sided
+loop bounds and the span-17 middle estimates. They give a column
+$d\ge\sum_j b^{1-j}F_jr$. Keep $d$ fixed and start with $f_0=r$.
+The componentwise iteration
+\[
+ f_{i+1}=\min\{r,\lfloor (Af_i-d)/b\rfloor\}
+\]
+stabilizes at $f_{36}$. The integer checks on all 14828 live
+classes give $0<f\le r$ and $Af\ge bf+d$ for $f=f_{36}$.
+Consequently
+\[
+ Af-\sum_j b^{1-j}F_j f\ge bf .
+\]
+This use of two columns requires only positivity of the actual
+path counts. No monotonicity of the rounded algorithm is needed.
+
+Let $p_n$ count surviving paths from one live class by endpoint,
+before GC filtering, with $p_0$ the initial unit row. Then
+$p_n\ge p_{n-1}A-\sum_{j\le n}p_{n-j}F_j$ entrywise.
+If $P=\sum_{n\ge0}b^{-n}p_n$ were finite, summation would give
+$Pf\ge p_0f+Pf$, a contradiction.
+The language emitted from all live starts is factorial after
+imposing the stem test. Its counts $a_n$ are submultiplicative
+and dominate the path counts from a fixed start by determinism.
+Thus $a_n\ge b^n$ at every length, since a single strict deficit
+would force convergence by splitting into residue classes.
+
+The two tilted comparisons of Round 5 bound the discarded fraction
+relative to $b^n$ by
+\[
+ 2^{36}\left(\frac{(4.3700/b)^5}{1.55^3}\right)^{n/5}
+ +3\left(\frac{(2.9913/b)^5}{0.73^2}\right)^{n/5}.
+\]
+Both bases are below one. At $n=8280$ the sum is below $1/2$
+by integer comparison, proving the assertion.
+
+\paragraph{[EXACT BOUND] Weighted conditional criterion.}
+For a word $x$ define its weight by $w(x)=\alpha^{g(x)}\delta^{h(x)}$ with $0<\alpha,\delta\le1$,
+where $g$ counts GC letters and $h$ counts adjacent pairs of GC
+letters. For a history $y$ put $w_y(u)=w(yu)/w(y)\le w(u)$.
+Assume a source respects runs and the quadruplex exclusion.
+For a specified next block $u$ assume
+\[
+ \Pr(u\mid y)\le R\gamma^{-|u|}w_y(u)
+\]
+uniformly at all supported histories and lengths.
+Let $D_k$ bound the sum of standalone weights of distinct
+right arms causing a first failure with $k$ pairs after any
+surviving history. In particular $D_k=0$ for tests already
+enforced. If $0<z<1$ and
+\[
+ Rz\sum_{k\ge 1}D_k(\gamma z)^{-k}\le1-z,
+\]
+then the probability $P_n$ of surviving all stem tests is at
+least $z^n$. Indeed, deletion of the whole offending right arm
+gives
+\[
+ P_n\ge P_{n-1}-R\sum_{k=1}^n D_k\gamma^{-k}P_{n-k}.
+\]
+Induction gives $P_n\ge zP_{n-1}$, since
+$P_{n-k}\le z^{1-k}P_{n-1}$.
+Thus the surviving weight is at least $(\gamma z)^n/R$.
+If both exceptional GC tails together have weight at most
+$(\gamma z)^n/(2R)$, then
+\[
+ N_n\ge (\gamma z\,\alpha^{-2/5})^n/(2R).
+\]
+Indeed every compliant word has weight at most $\alpha^{2n/5}$.
+For $(\alpha,\delta)=(0.70,0.90)$ the Round 6 estimate
+$D_k\le28+100(k+1)^2(2.402)^k$ for $k\ge12$
+makes the series tail exponentially small whenever
+$\gamma z>2.402$. The intermediate terms must still be bounded.

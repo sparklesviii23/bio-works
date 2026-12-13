@@ -12,9 +12,9 @@ This publication includes the unified manuscript, its bibliography, the theorem 
 
 ## Single-stem DNA update
 
-**[EXACT BOUND]** At threshold zero, **1.76264646 < C(0) < 1.94774395 bits/nt**.
-For every length `n ≥ 10,000`, at least `3.39320^n / 2` words meet all the constraints.
-The interval has width 0.18509749 bits/nt. The exact value remains open.
+**[EXACT BOUND]** At threshold zero, **1.76277386 < C(0) < 1.94764223 bits/nt**.
+For every length `n ≥ 6,655`, at least `3.39349964^n / 2` words meet all the constraints.
+The interval has width 0.18486837 bits/nt. The exact value remains open.
 These certificates are separate from the six Lean developments.
 
 | Round | Lower | Upper | Proof and scope |
@@ -24,18 +24,22 @@ These certificates are separate from the six Lean developments.
 | 3 | 1.76109800 | 1.94884041 | [Eleven-letter windows and overlap equations](capacity_tightening_r3/CERTIFIED_BOUNDS_R3.md) |
 | 4 | 1.76134910 | 1.94774395 | [All exclusions through span 19 and a long-arm estimate](capacity_tightening_r4/CERTIFIED_BOUNDS_R4.md) |
 | 5 | 1.76264646 | 1.94774395 | [Two-sided counting and a guarantee at every large length](capacity_tightening_r5/CERTIFIED_BOUNDS_R5.md) |
+| 6 | 1.76264646 | 1.94764223 | [Selective span 20](capacity_tightening_r6/CERTIFIED_BOUNDS_R6.md) |
+| 7 | 1.76269748 | 1.94764223 | [Endpoint weights](capacity_tightening_r7/CERTIFIED_BOUNDS_R7.md) |
+| 8 | 1.76275254 | 1.94764223 | [Limiting pressure and the GC criterion](capacity_tightening_r8/CERTIFIED_BOUNDS_R8.md) |
+| 9 | 1.76277386 | 1.94764223 | [GC frequency and the finite-span obstruction](capacity_tightening_r9/CERTIFIED_BOUNDS_R9.md) |
+
+[Issue #1](https://github.com/sparklesviii23/bio-works/issues/1) tracks whether whole-word GC filtering changes the infinite-span capacity. The current bounds include results obtained after the manuscript.
 
 To replay the current interval from this directory, use Python 3.9+ and a C++17 compiler named `c++`
 with unsigned 128-bit support. Run the scripts sequentially. They require no third-party packages or network access.
 
 ```sh
-python3 -I -B capacity_tightening_r5/verify_all_certificates_r5.py
-python3 -I -B capacity_tightening_r4/verify_all_certificates_r4.py
+python3 -B capacity_tightening_r9/verify_all_certificates_r9.py
+python3 -B capacity_tightening_r6/verify_all_certificates_r6.py
 ```
 
-The R5 checker proves the lower and finite-length bounds. R4 supplies the upper bound and the uniform
-continuation estimate. Appendix B of the manuscript gives the proofs. Appendix C states a conditional
-criterion for equality. Its source hypotheses remain unproved for the full channel.
+Round 9 verifies the lower and finite-length bounds. Round 6 verifies the upper bound. The manuscript covers the earlier results.
 The [baseline lock](capacity_tightening/BASELINE_LOCK.md) records the pre-refinement manuscript
 at commit `78ed70b`. Its historical manuscript hash refers to that revision.
 
@@ -53,7 +57,7 @@ Energies are exact integers in dcal/mol; rates are in bits per nucleotide.
 
 ## Original phase layout
 
-The table describes the full research workspace. This package includes the unified paper, the five refinements and selected historical reports.
+The table describes the full research workspace. This package includes the unified paper, the nine refinements and selected historical reports.
 
 | Phase | Folder | Results | Main contributions |
 |---|---|---|---|
@@ -76,7 +80,7 @@ Status: **Lean** = checked by the Lean 4 kernel, axioms ⊆ {`propext`, `Classic
 | Problem | Best result | Status |
 |---|---|---|
 | Hairpin-free DNA capacity `C(0)` | `1.645214 ≤ C(0) ≤ 1.962475` | Lean |
-| | `1.76264646 < C(0) < 1.94774395` | exact integer |
+| | `1.76277386 < C(0) < 1.94764223` | exact integer |
 | | `C(0) ≤ 1.978159 < 1.982354` (run ≤ 3 alone); not of finite type (710-site loop) | Lean; exact integer |
 | Full multi-stem DNA capacity `C_full(0)` | `1.368763 ≤ C_full(0) ≤ 1.967390`; stack-free languages ≤ 1.167987 | Lean |
 | Codebooks | n = 10: 2,323 words (1 deletion); n = 12: 988 words (2 deletions), 750 words (Hamming 5) | Lean |

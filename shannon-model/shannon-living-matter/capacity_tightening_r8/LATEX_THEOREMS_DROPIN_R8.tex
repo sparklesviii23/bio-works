@@ -1,0 +1,143 @@
+% Pomirleanu Vlad-Andrei
+\paragraph{[EXACT BOUND] Reduction to the GC frequency of a maximizing law.}
+Let $L_n$ impose all the tests except whole-word GC, and write $g$
+for the number of G or C letters. Define
+\[
+ P(t)=\inf_{n\ge1}\frac1n\log_2\sum_{u\in L_n}2^{t g(u)} .
+\]
+Let $P_S$ be the analogous pressure with only stems of span at
+most $S$ excluded, retaining the run and quadruplex tests.
+Then $P(t)=\inf_S P_S(t)$ and
+\[
+ C(0)\le \inf_{t\in\mathrm{R}}
+ \left(P(t)-\min\{2t/5,3t/5\}\right).
+\]
+If either one-sided derivative of $P$ at zero belongs to
+$[2/5,3/5]$, then
+\[
+ C(0)=P(0)=\lim_{S\to\infty}\log_2\lambda_S ,
+\]
+where $\lambda_S$ is the unweighted growth factor before GC
+filtering. No uniform conditional branching assumption is needed.
+
+\emph{Proof.}
+All the pre-GC languages are factorial. Splitting a word gives
+submultiplicativity of the weighted sums, hence the infima over
+length are limits by division into fixed-size blocks and a remainder.
+Interchange the two infima and use exact agreement at $S\ge n$.
+The upper bound follows by the least weight of a compliant word.
+
+For completeness let $h(\mu)=\inf_k H_\mu(X_1^k)/k$ be the entropy
+rate in bits of a stationary law supported on legal factors, and
+$p(\mu)$ its GC frequency in expectation. Then
+\[
+ P(t)=\max_\mu\{h(\mu)+tp(\mu)\}.
+\]
+The upper estimate on each law follows from the entropy inequality
+against normalized weights. For attainment, take the normalized
+length-$n$ weights and average the distributions of the sequence
+over its first $n$ shifts, padding beyond its end arbitrarily.
+A diagonal subsequence of all finite marginals converges to a
+stationary law with legal factors, since the boundary fraction for
+each fixed block tends to zero. For any fixed $k$, split the random
+word into disjoint $k$-blocks for each of the $k$ offsets. The two
+end pieces cost at most $4k$ bits per offset. Subadditivity and
+concavity of entropy give
+\[
+ H(X_1^n)/n\le H_{\rm av}(X_1^k)/k+4k/n .
+\]
+Pass to the limit and then take the infimum in $k$.
+
+Entropy rate is upper semicontinuous by its infimum formula and
+affine on finite mixtures, since revealing the mixture index costs
+at most its entropy. Among maximizing laws at zero, the minimum
+and maximum of $p$ are $P'_-(0)$ and $P'_+(0)$. Indeed each
+maximizer supplies a supporting line. Conversely, maximizers at
+$t\to0^+$ have frequencies at least the corresponding secant
+slopes, and every limit law maximizes at zero by upper
+semicontinuity. The negative side follows by reversing the
+inequality.
+
+Choose a maximizing law with an extremal frequency $p$ in the
+specified interval. Each restriction to an invariant event of
+positive probability still maximizes and has the same frequency,
+by affinity and extremality. We show that almost surely infinitely
+many prefixes comply. For the lower boundary let
+$D_i=5\mathbf1_{\{X_i\in\{G,C\}\}}-2$, and for the upper
+boundary use $D_i=3-5\mathbf1_{\{X_i\in\{G,C\}\}}$ instead.
+In either case set $M=\sup_{n\ge0}\sum_{i=1}^n D_i$.
+Finiteness of $M$ is shift invariant. On this event, if it has
+positive probability, condition the law there. With shift $T$,
+\[
+ M=\max(0,D_1+M\circ T),\qquad M-M\circ T\ge D_1 .
+\]
+The difference is bounded by $|D_1|$ and has expectation zero by
+truncating both copies at the same level and passing to the limit.
+Since the conditional mean of $D_1$ is nonnegative, equality holds
+almost surely. Strict negativity of every nonempty partial sum
+would give a strict inequality, as the sums are integral. Eventual
+strict negativity would yield such a shift after the last maximum
+of the partial sums. Thus it too has probability zero. If all
+sufficiently long prefixes failed GC, their frequencies could
+not jump across the interval in one step, so one of these two
+events would occur.
+
+Finally suppose $C(0)<s<h(\mu)$. Choose $m$ so large that
+$\sum_{j\ge m}N_j2^{-sj}\le1$. For any $\epsilon>0$ choose
+$L\ge m$ so the probability of no compliant prefix of length
+between $m$ and $L$ is below $\epsilon$. Parse a length-$n$ word
+greedily using such prefixes, taking the shortest available one,
+or emitting one literal if none exists. Treat the last fewer than
+$L$ letters as literals. By stationarity the expected literal
+count is at most $n\epsilon+L$, since each nonterminal literal
+starts at a bad position. Encode the literal positions by their
+indicator vector. Its entropy is at most $nH_2(\epsilon+L/n)$
+for $\epsilon+L/n<1/2$. Given the vector, the literals cost two
+bits each and the other pieces cost at most $s$ bits per letter
+in entropy. Indeed their weights $2^{-sj}$ sum to at most one
+over the dictionary, and the products over parses ending at
+length $n$ form a subprobability by successive branching.
+Hence $h(\mu)\le s+H_2(\epsilon)+2\epsilon$, a contradiction
+as $\epsilon\downarrow0$. This proves the claim.
+
+\paragraph{[EXACT BOUND] Tilted version.}
+At any real $t$, each of $p=P'_-(t),P'_+(t)$ that lies in
+$[2/5,3/5]$ gives $C(0)\ge P(t)-tp$. The same proof applies to
+the extremal maximizing law for $h+tp$, because its invariant
+restrictions remain maximizers with unchanged frequency.
+In particular the pressure upper bound is exact if its minimizing
+tilt is positive with an extremal frequency $2/5$, or negative
+with an extremal frequency $3/5$. A minimizer exists since the
+periodic words obtained by repeating AAC and ACC pass all local
+tests, forcing the objective to diverge at both ends. Thus
+differentiability at a minimizing tilt suffices. If both derivatives
+at zero are strictly below $2/5$ or both are strictly above $3/5$,
+a small tilt of the appropriate sign proves $C(0)<P(0)$.
+
+\paragraph{[EXACT BOUND] Numerical improvement independent of pressure regularity.}
+The integer certificate gives
+\[
+ N_n\ge (3.39344950)^n/2\quad(n\ge8280),\quad
+ C(0)\ge\log_2(3.39344950)>1.76275254 .
+\]
+Use the Round 7 graph and the same discount $b_0=3.39332$.
+For each retained loop of length $l>23$ reserve nine letters at
+the left. For each $10\le j\le\min(18,l-9)$ let $z_j$ be the
+discounted right column after $j$ letters. With $h$ the positive
+middle envelope, set $R_j=\max_i(z_j)_i/h_i$ over live states.
+For $d=l-9-j$, the column before the left part is bounded by
+\[
+ h\min_j\{R_j\eta_d(3.450247/b_0)^d\},
+\]
+where $d$ varies with $j$ inside the minimum. Indeed every actual
+shortest witness passes every one of these necessary tests.
+Taking the minimum before summing over lengths preserves the
+upper bound. All divisions for the upper estimate round upwards.
+
+Write $D$ for the resulting charge column at $b_0$ with endpoint
+column $r$. The integer checks give $0<f\le r$ and
+$Af\ge bf+D$ for $b=3.39344950$. Since $b\ge b_0$, every
+failure of span $s$ has $b^{1-s}\le b_0^{1-s}$. Thus $D$
+also bounds the required losses for $b$ and $f$. The divergence,
+submultiplicativity and two GC tail arguments of Round 7 apply,
+since the exceptional fraction can only decrease with $b$.
