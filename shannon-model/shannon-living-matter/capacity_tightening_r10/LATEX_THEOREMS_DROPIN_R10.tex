@@ -1,0 +1,285 @@
+% Pomirleanu Vlad-Andrei
+\paragraph{[EXACT BOUND] A comparison for infinite families of exclusions.}
+Use independent uniform symbols on a finite alphabet. For each
+length take a finite family of forbidden events, and join two
+events if their sets of inspected positions meet. Suppose
+$0\le x_E<1$ and
+\[
+ {\Pr}(E)\le x_E\prod_{F\sim E}(1-x_F).
+\]
+For any subfamily $J$ and any $E\notin J$,
+$\Pr(E\mid\bigcap_{F\in J}F^c)\le x_E$.
+Indeed, induct on $|J|$. Split $J$ into neighbors and
+non-neighbors. After conditioning on avoidance of the latter,
+the numerator for the conditional probability is at most
+$\Pr(E)$ by independence. The denominator for avoiding the
+neighbors is at least the product of their $1-x_F$ by the
+chain rule and induction. If there are no neighbors, independence
+suffices. The same induction guarantees positive denominators.
+This is the conditional form of the asymmetric Lov\'asz local lemma.
+
+Let $A_n$ count words avoiding everything and $B_n$ count words
+avoiding only a retained subfamily. If the omitted events have
+total charge at most $d<1$ at each leftmost position, then
+\[
+ (1-d)^n B_n\le A_n\le B_n .
+\]
+Indeed condition first on the retained exclusions, then expose
+the remaining exclusions one by one. Group the resulting product
+by leftmost position and use $\prod(1-x_i)\ge1-\sum x_i$.
+If both languages are factorial, their entropy limits exist
+by submultiplicativity. Thus the loss is at most
+$-\log_2(1-d)$. If a global filter deletes words with exponential
+growth strictly below the guaranteed lower growth of $A_n$,
+it preserves the limit. In particular these hypotheses give both
+a composition theorem and an effective approximation whenever the
+omitted charges have an effective tail.
+
+\paragraph{[EXACT BOUND] Application to the single-stem model.}
+Write $h_\tau$ for the entropy before whole-word GC filtering and
+$h_{\tau,K}$ for the same entropy imposing all stems of arm
+length at most $K$, with runs and the quadruplex exclusion retained.
+For every integer $\tau\ge400$, in the convention excluding energy
+strictly below $-\tau$, the filtered limit exists and
+\[
+ \begin{aligned}
+ C(\tau)&=h_\tau,\\
+ 0\le h_{\tau,K}-C(\tau)&\le-\log_2(1-d_K),\\
+ d_K&=\min\{0.0094,1.28\,(1.00668)^{-\tau}(0.756)^K\}.
+ \end{aligned}
+\]
+Here and below a real threshold may be replaced by its floor.
+Each finite arm cutoff is finite-state since loop cost tends to
+infinity and is nondecreasing from length 30 onwards.
+
+\emph{Proof.}
+Forbid a four-run at each start, and each placement of four G
+triples with gaps from one to seven. For an arm length $k$ and
+loop length $l$, forbid the event that the right arm is the
+reverse complement of the left, the left arm has no four-run,
+the stem is negative at the stated threshold, and deleting the
+outer pair does not leave a violating stem with the same loop.
+Only the two arms are inspected. In a run-safe word any violation
+reduces to a retained one by successive outer deletions.
+The reduction preserves both an upper arm cutoff and an upper
+span cutoff.
+
+Use the following charges, with $p_{kl}$ the probability of the
+retained arm event for a single placement.
+\[
+ \begin{gathered}
+ a=0.0245,\qquad g=0.0000005,\qquad q=1.045,\qquad c=1.8,\\
+ x_{kl}=c q^{2k}p_{kl},\qquad b=0.0094,\qquad f=0.172 .
+ \end{gathered}
+\]
+The run and quadruplex charges are $a$ and $g$. We verify below
+that $\sum x_{kl}\le b$ and $\sum 2k x_{kl}\le f$.
+
+For an interval of $m$ letters the product of complementary
+charges of all events touching it is at least
+\[
+ (1-a)^{m+3}(1-g)^{343(m+32)}
+ (1-f)(1-2b)^{m-1}.
+\]
+There are at most $m+3$ run starts and each of the 343 gap
+choices spans at most 33 letters. At the first position there
+are at most $2k$ translations of each stem type. Each additional
+position adds at most two new translations because each arm is
+an interval. For two disjoint arms multiply the interval bounds,
+which safely counts common neighbors twice. For a run omit the
+run itself, leaving at most six other runs. For a quadruplex use
+its entire bounding interval. The local lemma follows from
+\[
+ \begin{aligned}
+ q(1-a)(1-g)^{343}(1-2b)&\ge1,\\
+ 64a(1-a)^6(1-g)^{343\cdot36}(1-f)(1-2b)^3&\ge1,\\
+ c(1-a)^6(1-g)^{343\cdot64}(1-f)^2&\ge1,\\
+ 4^{12}g(1-a)^3(1-g)^{343\cdot32}(1-f)&\ge q^{33}.
+ \end{aligned}
+\]
+All four comparisons use rational arithmetic.
+
+\emph{Charge calculation.}
+Put $z=q^2/16$, $t=1.00668$, and let $s(u)$ be the total
+stack magnitude minus the outer penalty. Before the outer-deletion
+test let $H_k$ be $c z^k$ times the number of run-safe pairs
+$(u,l)$ with $|u|=k$ and $\mathrm{hp}(l)<s(u)-\tau$.
+Every such pair has at least three distinct outer extensions
+preserving the run condition and increasing $s$ by at least 53.
+They are all removed at length $k+1$, and their parents are
+unique. Therefore, writing $B=\sum H_k$, $D=\sum 2kH_k$,
+\[
+ \sum x_{kl}\le(1-3z)B,\qquad
+ \sum 2k x_{kl}\le(1-3z)D-6zB .
+\]
+For uniformity in $\tau$, the second expression is evaluated
+as a sum with coefficients $2k(1-3z)-6z>0$. Hence bounding
+the unpruned counts at 400 suffices despite the subtraction.
+
+Through length 45 the replay counts left arms by last letter,
+terminal run length and integer score. Lengths 3 through 29 of
+the loop are tested directly. For $s-\tau>630$ use the upper
+radius $30t^{s-\tau-630}$ for all loops, since $t^{2606}\ge2^{25}$
+and the energy inequality is strict. The radius is iterated with
+upward rounding to billionths. For the remaining arm lengths
+let $M_{ij}=t^{|\mathrm{st}(i,j)|}$. The positive column
+$v=(1023,1507,1533,1000)^\top$ satisfies $Mv\le11.07v$.
+Dropping the run test and terminal penalty therefore gives,
+for $k\ge46$,
+\[
+ H_k\le 30cz\frac{\sum_i v_i}{1000}
+ t^{-\tau-630}(11.07z)^{k-1}.
+\]
+Summing the two geometric moments gives upper bounds
+$0.009230$ and $0.164958$ after the deletion test, as needed.
+
+For any integer $s-\tau$ the number of eligible loops is at
+most $t^{s-\tau}/2$. Check scores through 630 directly and
+use $30t^{-630}\le1/2$ thereafter. Thus with $R=11.07z$,
+\[
+ \sum_{k>K,l} x_{kl}\le
+ \frac{cz\sum_i v_i}{2000(1-R)}t^{-\tau}R^K
+ \le 1.28t^{-\tau}(0.756)^K .
+\]
+Applying the comparison proves the asserted error before GC.
+
+\emph{Global composition.}
+The run and quadruplex graph has growth factor $\lambda$ with
+\[
+ 3.951362080211206\le\lambda\le3.951362080211207 .
+\]
+Track the last letter, its run length, the length of the most
+recent chain of G triples, and its age. Triple completions are
+at least four positions apart under the run rule. Consecutive
+completions at distance at most ten extend a chain. A gap above
+ten cannot be crossed by skipping a completion. After ten steps
+without a completion the chain can be forgotten. The replay
+constructs the 275 reachable states from a single A, including
+every possible one-letter starting state, and bounds the
+adjacency matrix by row quotients on its hundredth power applied
+to the all-ones column. The base language is factorial, hence
+its counts are at least $\lambda^n$. The comparison gives
+$A_n\ge[\lambda(1-b)]^n>3.914^n$ for $n\ge1$.
+
+Weight each GC letter by $y=2/3$ for the low tail, and exchange
+GC and AT for the high tail. Enforce only the absence of a run
+within disjoint blocks of four. Each tail has growth at most
+\[
+ E=((2+2y)^4-2-2y^4)^{1/4}y^{-2/5}<3.902.
+\]
+The at most three remaining letters cost a factor below four
+relative to $E^n$ on each side. Thus the sum of the tails is
+at most $8(3.902)^n$, proving equality of entropy limits and
+$N_n(\tau)\ge(3.914)^n/2$ for $n\ge1000$.
+
+\paragraph{[EXACT BOUND] Span error and the threshold curve.}
+Let $h_{\tau,S}^{\rm span}$ impose a span cutoff $S\ge60$,
+and put $u=1.0081$. For integers $\tau\ge400$ define
+\[
+ \begin{aligned}
+ e_S=\min\{b,\;&1.28t^{-\tau}(0.756)^{\lfloor S/4\rfloor}
+            +8.741u^{-\tau}(2/S)^{1/5}\},\\
+ w_\tau=\min\{b,\;&1.28t^{-\tau},8.741u^{-\tau}\}.
+ \end{aligned}
+\]
+Then
+\[
+ \begin{aligned}
+ 0&\le h_{\tau,S}^{\rm span}-C(\tau)\le-\log_2(1-e_S),\\
+ 0&<\log_2\lambda-C(\tau)\le-\log_2(1-w_\tau).
+ \end{aligned}
+\]
+We have $u^{2606}\ge2^{30}$. The stack matrix with base $u$
+satisfies
+\[ M(u)(1023,1650,1685,1000)^\top\le14.1(1023,1650,1685,1000)^\top. \]
+The geometric estimate now gives 8.741.
+For omitted spans with $k\le S/4$ one has $l>S/2\ge30$.
+If $J$ is the largest eligible such loop for an arm of score $s$,
+then
+\[
+ J^{6/5}\le30^{6/5}u^{s-\tau-630}\le u^{s-\tau}/2.
+\]
+Thus the number of these loops is at most
+$J\le(2/S)^{1/5}u^{s-\tau}/2$. For larger arms use the first
+geometric estimate. This proves the span error. Omitting all
+stems gives the upper estimate on the limiting deficit.
+
+To see strictness at every finite nonnegative threshold, put
+$k=2+\lfloor(\tau+350)/217\rfloor$ and $m=2k+19$.
+In a block of length $m$ put an alternating C,G arm of length
+$k$, three A letters, and the reverse complement of the arm.
+Separate this pattern from either end of the block by eight
+alternating A,T letters, choosing the outer letters to differ
+from any adjacent exterior letters. This creates no four-run or
+new G triple. A triple completed inside the exterior on one side
+cannot continue a chain across the block. The inserted stem has
+stack magnitude at least $217(k-1)>\tau+350$.
+
+Under the uniform law on base words, condition on every position
+outside this block. For each feasible exterior the indicated
+replacement is possible, with conditional probability at least
+$4^{-m}$. Apply the chain rule to disjoint blocks, checking only
+violations internal to each. Accordingly
+\[
+ \log_2\lambda-C(\tau)
+ \ge -m^{-1}\log_2(1-4^{-m})>0 .
+\]
+Thus the deficit is exponentially small for large thresholds
+and positive at every finite threshold. Integrality makes the
+real extension constant on $[j,j+1)$ for integers $j\ge0$.
+Monotonicity and strict separation imply infinitely many jumps,
+without implying a jump at every integer.
+
+\paragraph{[EXACT BOUND] Pressure slopes.}
+In fact every maximizing GC frequency $p$ in this threshold
+range satisfies $0.407<p<0.593$. At $t=\log_2(3/2)$ the
+two four-letter estimates above bound $P_\tau(-t)+0.4t$
+and $P_\tau(t)-0.6t$ by $\log_2(3.902)$.
+Use $P_\tau(0)>\log_2(3.914)$ and
+$(3.914/3.902)^{1000}>(3/2)^7$ in the supporting line
+inequalities. This also yields the exact dual formula
+\[
+ C(\tau)=\min_{s\in{\rm R}}
+ \{P_\tau(s)-\min(0.4s,0.6s)\}=P_\tau(0),
+\]
+with unique minimizing tilt zero.
+
+\paragraph{[EXACT BOUND] Nonregularity at every finite threshold.}
+Fix any finite $\tau\ge0$. Both the pre-GC finite-word language
+and the language after the whole-word filter are nonregular.
+For positive integers $m,r$ consider
+\[
+ (\mathtt{AC})^m (\mathtt{AG})^r\mathtt{A}(\mathtt{GT})^m .
+\]
+There are no equal neighbors, and the GC count is
+$2m+r$ out of $4m+2r+1$. The left block together with the
+middle has no T, so only C and G can pair. No two consecutive
+letters there both belong to that pair of letters.
+The middle together with the right block has no C and likewise
+has no consecutive letters both in A,T. Neither region can
+violate the stem rule. Any violating factor must therefore meet
+both outer blocks.
+
+For fixed $r$ the two outer blocks violate the rule for all
+sufficiently large $m$, since their adjusted score is $289m-150$
+and the loop length is $2r+1$. For fixed $m$ and sufficiently
+large $r$ there is no violation. Indeed the left arm of any
+candidate meeting both outer blocks starts in the left block,
+and the right arm ends in the right block. If the arm length
+were at least $2m+2$, the two letters at offsets $2m$ and
+$2m+1$ from the outer ends would both be in the middle on
+both sides, for $r>2m+2$. That alphabet has no complementary
+pair. Thus the arm length is bounded by $2m+1$ and the loop
+length tends uniformly to infinity. Its cost eventually exceeds
+every possible stack magnitude sum for those arms.
+
+In a finite deterministic automaton the state transformation
+of $\mathtt{AG}$ has eventually periodic powers with preperiod
+and period independent of $m$. Choose $r$ beyond the preperiod,
+then $m$ giving rejection. Increasing $r$ by enough multiples
+of the period gives acceptance in the same automaton state,
+a contradiction. The same examples with $2r+1$ exceeding any
+fixed span show that no bounded list of local exclusions
+defines the pre-GC language. Nonregularity alone makes no
+claim about numerical coincidence of an entropy with the
+logarithm of a finite matrix spectral radius.

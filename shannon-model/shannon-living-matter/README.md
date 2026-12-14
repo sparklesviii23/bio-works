@@ -4,7 +4,7 @@
 
 Pomirleanu Vlad-Andrei · December 2026
 
-This publication includes the unified manuscript, its bibliography, the theorem index, phase reports and five rounds of independent integer certificates. The six original Lean developments, large data sets and historical build environments are separate. The proof checks below run directly from this folder.
+This publication includes the unified manuscript, its bibliography, the theorem index, phase reports and fourteen rounds of capacity results with independent finite checks. The six original Lean developments, large data sets and historical build environments are separate. The proof checks below run directly from this folder.
 
 * Manuscript: [`paper/main.pdf`](paper/main.pdf) (source `paper/main.tex`, bibliography `paper/refs.bib`)
 * Every headline Lean declaration of the six phases: [`THEOREM_INDEX.md`](THEOREM_INDEX.md)
@@ -30,6 +30,32 @@ These certificates are separate from the six Lean developments.
 | 9 | 1.76277386 | 1.94764223 | [GC frequency and the finite-span obstruction](capacity_tightening_r9/CERTIFIED_BOUNDS_R9.md) |
 
 [Issue #1](https://github.com/sparklesviii23/bio-works/issues/1) tracks whether whole-word GC filtering changes the infinite-span capacity. The current bounds include results obtained after the manuscript.
+
+## Rounds 10–14
+
+**[EXACT THEOREM]** At threshold zero, every ergodic entropy maximizer gives equal conditional probability to all legal ways of refilling a fixed interval given its entire exterior. For a typical exterior the logarithm of the number of refills per site converges in mean to the full unfiltered entropy. A separate construction proves exact pressure and GC duality when both ends carry a prescribed 17-letter word.
+
+**[CONJECTURE]** An ergodic maximizer has GC mean in the closed 40–60% band. This and effective convergence for the unrestricted threshold-zero model remain open. The certified capacity interval above is unchanged.
+
+[Round 14 article, 60 pages](capacity_tightening_r14/article_r14.pdf) · [Results and bounds](capacity_tightening_r14/CERTIFIED_BOUNDS_R14.md) · [Proof map](capacity_tightening_r14/PROVED.md) · [Open problems](capacity_tightening_r14/OPEN_PROBLEMS.md) · [Verification](capacity_tightening_r14/VERIFICATION.md)
+
+| Round | Main result | Source |
+|---|---|---|
+| 10 | GC preservation and effective approximation for integer thresholds of 400 and above | [Report](capacity_tightening_r10/CERTIFIED_BOUNDS_R10.md) |
+| 11 | The sufficient threshold falls to 297 | [Report](capacity_tightening_r11/CERTIFIED_BOUNDS_R11.md) |
+| 12 | Threshold-zero mean bounds and a legal 37-letter word with no next letter | [Report](capacity_tightening_r12/CERTIFIED_BOUNDS_R12.md) |
+| 13 | Recurrent pressure, sparse erasures and a failure of monotonicity | [Article](capacity_tightening_r13/article_r13.pdf) |
+| 14 | Conditional entropy, prescribed ends, periodic approximation and limits of the general method | [Proofs](capacity_tightening_r14/LATEX_THEOREMS_DROPIN_R14.tex) |
+
+Run the Round 14 finite checks offline with Python 3.9 or later from this directory.
+
+~~~sh
+python3 -I -B capacity_tightening_r14/verify_all_certificates_r14.py
+~~~
+
+The analytic proofs require mathematical review. The [replay record](capacity_tightening_r14/REPLAY.txt) covers the exact finite checks. The manuscript, the locked Lean model and the earlier rounds retain their original scope.
+
+## Verify the interval
 
 To replay the current interval from this directory, use Python 3.9+ and a C++17 compiler named `c++`
 with unsigned 128-bit support. Run the scripts sequentially. They require no third-party packages or network access.

@@ -1,0 +1,176 @@
+% Pomirleanu Vlad-Andrei
+\paragraph{[EXACT BOUND] Pressure slopes in the full model.}
+At threshold zero let $P$ denote the pre-GC pressure in bits
+with weight $2^s$ per GC letter. Then
+\[
+ 0.2556<P'_-(0)\le P'_+(0)<0.6811 .
+\]
+Indeed the span-17 relaxation with runs, dropping the quadruplex
+test, gives upper growth factors $2.494585$ and $8.723385$ at
+multipliers $0.3$ and $4$. Combine the Round 9 lower growth
+$3.39349964$ with the two secants. The verifier checks the
+strict inequalities after raising to power $10000$. Each
+stationary entropy maximizer gives a supporting slope by
+the finite-word entropy inequality applied to its marginals.
+This does not locate either endpoint inside the GC interval.
+
+\paragraph{[EXACT BOUND] Uniform bound on long continuations.}
+Use the finite-state base $B$ with runs, NoGQ and every negative
+stem through span 15. Given any past passing $B$, write $D_k$
+for the number of distinct right arms of length $k$ that could
+complete a negative stem against that past. Then
+\[
+ D_k\le 28+1.415(3.114)^k .
+\]
+For a loop of given length the past determines the left arm,
+hence the right arm. At most 28 candidates use lengths from
+3 to 30. Choose one longer witnessing loop per remaining
+candidate. Their lengths are distinct, and the associated left
+arms are distinct words passing $B$. With $t=1.00668$ and
+$h(u)$ the sum of stack magnitudes, strict negativity implies
+$\ell<30t^{h(u)-630}$ by $t^{2606}>2^{25}$ and the integer
+extension rule. Thus the remaining number $d$ satisfies
+\[
+ d^3/3\le\sum_{j=1}^d j^2
+ \le 900t^{-1260}\sum_{u\in B_k}t^{2h(u)} .
+\]
+The transfer $H$ between noninitial live-prefix states uses
+edge weights $t^{2h(ij)}$ rounded up to millionths for
+consecutive letters $i,j$. Here states are nonrejecting
+prefixes, whether or not they admit infinite continuation.
+The run trie records the last letter. With $x_0=10^7\mathbf 1$
+on these states use $x_{j+1}=\mathbf1+\lfloor Hx_j/30\rfloor$.
+At $x=x_{54}$ the replay gives
+\[
+ Hx\le30.186793x,\quad \min x=1016858,\quad
+ \sum_{i} x_{\delta(\varnothing,i)}=141349355 .
+\]
+The weighted sum is at most
+$(141349355/1016858)(30.186793)^{k-1}$. Substitution gives
+the stated estimate. The past need not be sampled from a
+stationary distribution.
+
+\paragraph{[EXACT BOUND] Applying the finite-state base.}
+Let $B(K)$ add to $B$ every negative stem with at least $K$
+pairs, at every loop length. Denote its pre-GC pressure and
+filtered capacity by $P_K$ and $C_K$. For $K\ge40$,
+\[
+ C_K=P_K(0)\ge\log_2(3.82).
+\]
+For $K\ge44$ the lower bound improves to $\log_2(3.86)$.
+These are statements about relaxations of the full language.
+
+For the unweighted base adjacency $A$, a nonnegative column
+$r$ positive at the empty start satisfies $Ar\ge3.876056r$.
+On its positive support $\max r/\min r<6.52$.
+Zero entries have no positive successor. Restrict to positive
+states. Choosing edge probabilities $r_j/(Ar)_i$ gives each
+allowed edge probability at least $1/(4\cdot6.52)$.
+The probability of any given length-$m$ continuation is at
+most $6.52(3.876056)^{-m}$ by telescoping. This conditional
+statement concerns the base, before imposing the extra stems.
+
+Let $W_n$ be the sum of terminal weights $r$ on length-$n$
+paths from the start surviving the extra tests. Extending by
+one step, then removing the right arm on a first failure, gives
+\[
+ W_n\ge3.876056W_{n-1}-6.52\sum_{k=K}^{n}D_k^* W_{n-k},
+ \qquad D_k^*=28+1.415(3.114)^k .
+\]
+The deleted arm is determined by the continuation label and
+the graph is deterministic. The surviving prefix passes all
+previous tests. For $(K,b)=(40,3.82),(44,3.86)$ the check is
+\[
+ 6.52 b\left(\frac{28b^{-K}}{1-1/b}
+ +\frac{1.415(3.114/b)^K}{1-3.114/b}\right)<3.876056-b.
+\]
+Induction yields $W_n\ge bW_{n-1}$. Dividing by the maximum
+terminal weight gives a constant times $b^n$ words. Increasing
+$K$ only reduces the charge. The base tilted growth bounds
+at $0.66$ and $2$ are $3.230125$ and $5.632158$. Dividing by
+$0.66^{2/5}$ and $2^{3/5}$ respectively gives values strictly
+below $3.82$. Thus both exceptional counts are exponentially
+smaller than the pre-GC count. The latter has a limiting
+exponent by factoriality, proving the equality.
+
+\paragraph{[EXACT BOUND] Automaton checks.}
+Enumerate the run violations and every opposing pair with
+loop letters free up to the indicated span. Skip words with
+a shorter forbidden factor, including a negative inner arm
+at the same loop. Compile the resulting trie by suffix failure
+links. In $B$ take the reachable product with the current
+G run length and the chain of completed G triples. Consecutive
+completion times differ by 4 to 10 under the run rule. Retain
+the chain length and age through age 9, advancing the chain on
+a new completion before expiration and rejecting a fourth.
+This gives 8346919 slots including rejection. The span-17
+calculation without the product uses 98975273 slots.
+
+For GC multiplier $a$, let $U$ be the weighted adjacency.
+Start at $10^8$ on nonrejecting states, zero on rejection.
+Replace each positive product entry by
+$1+\lfloor (Ux)_i/(2+2a)\rfloor$, keeping zeros zero.
+Use 40 updates for $B$ and 42 for span 17. On positive entries
+round row quotients outward to millionths. A zero entry has
+no path of the iteration length, hence cannot contribute to
+asymptotic growth. The upper bound follows by applying the
+positive-column comparison after a fixed terminal segment.
+For the unweighted lower check on $B$ the minimum and maximum
+positive entries are $5488095$ and $35756289$, the latter
+also at the start.
+
+\paragraph{[EXACT BOUND] A failure of uniform extension.}
+Use digits $0,1,2,3$ for A,C,G,T. The word
+\[
+ w=\mathtt{2321333213032131321312302031013230210}
+\]
+passes every full-model test and has 18 GC letters. For
+each appended digit the following five-pair witness is
+negative. The score includes the terminal correction.
+\[
+\begin{array}{c|rrr|l}
+ c&\text{span}&\text{score}&\text{loop cost}&\text{bridge}\\\hline
+ 0&33&592&591&\mathtt{22122011301320232}\\
+ 1&38&641&627&\mathtt{22013223031230203}\\
+ 2&23&625&512&\mathtt{13123230320111203}\\
+ 3&28&580&550&\mathtt{23211100213313212}
+\end{array}
+\]
+For each row repeat $wc$ followed by its bridge periodically.
+Checking two periods suffices for runs, absence of GGG and
+all tests through span 22. Among cyclic seven-letter blocks
+no reverse-complement pair occurs, so all arms of length at
+least seven are harmless. Each period meets the GC interval.
+The four extensions therefore survive even on periodic paths
+of this stronger relaxation, while none survives the full
+model. This refutes a uniform positive extension bound over
+all finite legal histories. A proof on a smaller selected
+support is not excluded.
+
+\paragraph{[EXACT BOUND] A scalar loss obstruction.}
+Consider using the same scalar first-failure recurrence for
+all missing spans, charging the worst number of distinct
+right arms over all pre-GC legal histories separately at
+each length, with an endpoint ratio at least one.
+Take the prefix $\mathtt{1031231021131200133112011}$.
+The continuations
+\[
+ \mathtt{3120},\quad\mathtt{1202},\quad
+ \mathtt{0221},\quad\mathtt{2213}
+\]
+each give their first violation at the last letter. The
+only violations have four pairs at respective spans
+$18,19,21,22$. All pass $B$. Therefore the four-pair term
+alone costs at least $4/b^3$. To beat the displayed low-GC
+upper certificate one needs
+$b>3.230125/(0.66)^{2/5}>3.814$.
+The unweighted base upper bound forces $b\le3.876078$.
+But throughout this interval
+\[
+ 4/b^3\ge 4/(3.876078)^3>3.876078-3.814.
+\]
+Even with no further losses the scalar test fails. This
+comparison uses the specified GC upper bound and the worst
+count over unrestricted legal histories. It does not bound
+the true average failure rate or preclude state-dependent
+charges, pruning, or stronger tilted upper bounds.

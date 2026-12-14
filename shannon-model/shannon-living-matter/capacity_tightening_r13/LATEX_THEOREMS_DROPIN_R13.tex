@@ -1,0 +1,261 @@
+% Sole author: Pomirleanu Vlad-Andrei
+% Insert in an article using amsmath and amssymb.
+\section*{Recurrent languages, sparse violations and relative pressure}
+\noindent\textit{Sole author --- Pomirleanu Vlad-Andrei.}
+
+\paragraph{[EXACT THEOREM] Pressure on a recurrent support.}
+Let $A$ be a factorial language over $q$ letters with words of
+every length. For an additive letter score $g$ put
+$Z_n(t)=\sum_{w\in A_n}2^{tg(w)}$ and
+$P(t)=\inf_{n\ge1}n^{-1}\log_2 Z_n(t)$. Let $X$ consist of the
+two-sided sequences with every factor in $A$. For each tilt $t$
+there is a closed invariant subset $Y_t\subset X$ with an ergodic
+probability of full support such that
+\[
+ P(t)=\lim_{n\to\infty}\frac1n\log_2
+ \sum_{w\in {\cal L}_n(Y_t)}2^{tg(w)}
+ =\max_{\mu\ {\rm invariant\ on}\ X}\{h(\mu)+t\mu(g)\}.
+\]
+A single point contains every word of ${\cal L}(Y_t)$ infinitely
+often in both directions. The intermediate languages of
+right-extendible, bi-extendible and recurrent words all have
+the same pressure. Neither uniqueness nor a uniform extension
+probability is required.
+
+\emph{Proof.}
+Splitting a word gives submultiplicativity, so the infimum is a
+limit. Give a length-$n$ word its normalized weight, pad it on
+both sides, and average the distributions of its $n$ translates
+corresponding to origins inside the word. A weak limit is
+invariant and supported on $X$ since a fixed illegal block
+can only occur at the boundary. For fixed $m$ subdivide at
+each offset modulo $m$ into complete $m$-blocks and two end
+pieces. Entropy subadditivity and concavity give, with $\nu_n$
+the averaged law and $W$ the random word,
+\[
+ n^{-1}H(W)\le m^{-1}H_{\nu_n}(X_1^m)+2m n^{-1}\log_2 q .
+\]
+Each complete block start is used once across the offsets.
+Add $t\nu_n(g)$ on both sides, pass to the subsequence and
+infimize over $m$. This proves attainment since the reverse
+inequality follows from the finite entropy bound against the
+normalized weights for every invariant law.
+
+Entropy is upper semicontinuous by the block infimum and affine
+on finite mixtures since revealing the mixture index has bounded
+cost. The compact maximizing face has an extreme point. For
+example, successively maximize the probabilities of a countable
+enumeration of cylinders on nested faces. The intersection is a
+singleton. It is ergodic since splitting on a nontrivial invariant
+event would violate extremality. Take its support as $Y_t$.
+The entropy inequality on its own language gives the lower
+comparison and inclusion gives the upper one. Apply the ergodic
+theorem in both directions to all positive cylinders. This
+proves recurrence and the intervening growth equalities.
+
+In the locked model, factor closure follows by translating each
+forbidden witness with its coordinates. Periodic $\mathtt{AC}$
+provides words of every length. Here $g$ indicates G or C.
+For span $S$ the pressure $P_S$ retains runs and quadruplexes.
+Interchanging the two infima over length and cutoff is legitimate,
+since $A_n^{(S)}=A_n$ for $S\ge n$. Thus $P=\inf_S P_S$.
+Convergence is locally uniform by the common Lipschitz bound one
+and finite nets. There is no effective modulus in this argument.
+
+\paragraph{[EXACT THEOREM] Frequency and pruning.}
+The one-sided slopes are the smallest and largest means on
+the maximizing face. Supporting lines give one inclusion.
+For the other, pass to limits of maximizers at neighboring tilts,
+using upper semicontinuity and the corresponding secant inequality.
+Either extreme has an ergodic representative by the nested face
+argument after fixing the extreme. If an ergodic maximizing mean
+at zero lies strictly between $a$ and $b$, the filtered ordinary
+entropy limit is $P(0)$. Indeed the probability of compliant
+$n$-blocks tends to one by ergodicity and splitting block entropy
+on that event gives the lower bound. If a mean equals an endpoint,
+for rational $a<b$ and binary $g$ the same conclusion for the
+limsup follows as below for an ergodic representative.
+
+Multiply the signed displacement from the active endpoint by a
+common denominator to obtain integer increments $D$ of mean zero,
+positive on the compliant side. Write
+$M=\sup_{j\ge0}\sum_{i=0}^{j-1}D\circ T^i$. Finiteness is
+invariant. If finite almost surely,
+$M=\max(0,D+M\circ T)$ implies $M-M\circ T\ge D$, with absolute
+difference at most $|D|$. Truncating both copies at the same
+height and applying dominated convergence shows equality almost
+surely. Strict negativity of every nonempty partial sum would
+contradict equality by integrality. Eventual strict negativity
+would imply this event at the last global maximum and hence also
+has probability zero. If $M$ is infinite, nonnegative sums recur
+directly. The other endpoint is eventually respected by ergodicity.
+Thus compliant prefixes recur infinitely often almost surely.
+By the Shannon--McMillan--Breiman theorem, for every $\epsilon>0$
+the observed prefix probabilities are eventually at most
+$2^{-n(h-\epsilon)}$ almost surely. If the filtered limsup were
+less than $h-2\epsilon$, such compliant cylinders would have
+summable probabilities over $n$, a contradiction. This endpoint
+argument makes no assertion about every length.
+
+For a fixed tilt let $Y$ be the closure of the union of supports
+of all maximizers. For any fixed block size $m$ and $\delta>0$,
+words with at least $\delta n$ starts of $m$-blocks outside
+${\cal L}_m(Y)$ have a strict pressure gap. Otherwise normalize
+on just those words along a subsequence and repeat the block
+entropy argument. The resulting maximizing measure gives positive
+mass to those cylinders, which is impossible. A block which has
+no extension through a particular left and right depth $d$
+can occur only within $d$ sites of a boundary. This controls
+frequencies, not the pressure of words having one bad suffix.
+
+\paragraph{[EXACT BOUND] Arbitrary histories.}
+Let $D_k$ bound the number of different length-$k$ right arms
+that, when appended to a fixed past, complete a negative stem
+at threshold zero with the entire opposite arm in that past.
+No legality assumption is necessary. For $r=3.30$,
+\[
+ D_k\le 28+\tfrac12 r^k .
+\]
+This holds reading backwards too. Lengths 3 through 30 contribute
+at most 28 candidates. Choose one longer witnessing loop per
+remaining arm. The selected lengths are distinct and so are
+the opposing words. Put $t_0=1.00668$ and let $s(u)$ be the sum
+of stack magnitudes. The strict integer test gives
+$\ell<30t_0^{s(u)-630}$ since $t_0^{2606}>2^{25}$ and
+$s(u)-630$ must be positive for such loops. For $d$ selected arms
+\[
+ d^3/3\le\sum_{\rm selected}\ell^2
+ \le 900t_0^{-1260}\sum_{|u|=k}t_0^{2s(u)}.
+\]
+Stack sums are invariant under reverse complementation. The
+terminal charge was dropped only for this upper estimate.
+The matrix $M_{ij}=t_0^{2|{\rm st}(i,j)|}$ satisfies
+$Mv\le35.8v$ for $v=(1011,2317,2415,1000)^\top$.
+The sum is at most $(\sum_i v_i/1000)35.8^{k-1}$. The checker
+verifies $35.8<r^3$ and
+$2700t_0^{-1260}\sum_i v_i/(1000\cdot35.8)<1/8$.
+Allowing an arbitrary history is useful across an illegal join.
+
+\paragraph{[EXACT THEOREM] Coverage by marked intervals.}
+Fix a factorial language $B$ and a tilt. Suppress the tilt in the
+notation. Put $F_m=m^{-1}\log_2 Z_m(B)$,
+$D=\max_{0\le i<m}Z_i(B)2^{-iF_m}$, $Z_0=1$.
+Suppose that at each start a collection of marked $k$-blocks
+is determined by the preceding letters and a fixed exterior,
+with total possible weight at most $C r^k$ there, $C\ge1$.
+One may instead use the reverse reading order throughout.
+For $K\ge2$ let $E$ be the event that the union of marked
+intervals of lengths at least $K$ inside an $n$-word covers
+at least $\delta n$ sites. If $F_m>\log_2 r$ then
+\[
+ \frac{Z_n(E)}{Z_n(B)}
+ \le D(n+1)\,2^{n\left(
+ F_m-P_B-\frac{\delta}{3}(F_m-\log_2 r)
+ +2H_2(1/K)+\frac{\log_2(CD)}{K}\right)}.             \tag{1}
+\]
+Here $P_B$ denotes pressure and $H_2$ binary entropy.
+
+Select disjoint intervals greedily in decreasing length. Every
+discarded interval meets a selected interval of at least its length
+and lies in its threefold enlargement. The selected total length
+$L$ is at least $\delta n/3$. For $j$ selected intervals there
+are at most $\binom{n}{j}^2$ descriptions by their starts and
+inclusive ends. Read in order. Each intervening gap of length
+$i$ costs at most $D2^{iF_m}$ by factoriality, and the marked
+pieces together cost at most $C^j r^L$ by sequential summation.
+This upper count can forget interactions between pieces.
+Now $j\le n/K$, $Z_n(B)\ge2^{nP_B}$, and the binomial bound
+gives (1). When $P_B>\log_2 r$ first choose $m$, then $K$,
+obtaining an exponentially small bound for each fixed $\delta>0$.
+No conditional probability estimate on arbitrary pasts is needed.
+
+\emph{Two applications at zero tilt.}
+Use $r=3.30$, $C=29$ and the Round 9 lower growth $3.39349964$.
+For any $\delta>0$, all sufficiently large finite cutoffs have
+the following property uniformly in the cutoff. Except for an
+exponentially small fraction of their words, the union of right
+arms of \emph{all} missing violations has size below $\delta n$.
+Indeed first take $m$ in the full language, then $K$ in (1),
+then take $S\ge m$ so large that no arm shorter than $K$ can
+violate beyond $S$. Use $F_m$ and $D$ unchanged, and
+$P_{A^{(S)}}\ge P_A$. Erasing those right arms, without
+renumbering sites, leaves no fully supported forbidden event.
+
+Also join two independent uniform words in $A_n$. For a
+violation across the cut with its whole right arm inside the
+second word apply (1) there with the first word fixed.
+If the right arm itself straddles the cut, the whole left arm
+lies inside the first word. Apply (1) backwards there with
+the second word fixed. For bounded $k<K$ the spans are bounded,
+so all such crossing events, runs and quadruplexes can be removed
+by erasing a bounded neighborhood of the cut. For any fixed
+positive fraction, except on an exponentially small fraction of
+pairs, this procedure erases less than that fraction of all sites.
+Filling the holes or closing the gaps could create new violations.
+
+\paragraph{[EXACT THEOREM] An extreme-composition pressure.}
+For the locked model, let $\gamma>1$ solve $\gamma^4=\gamma+1$.
+For every $S\ge12$,
+\[
+ \lim_{t\to+\infty}(P_S(t)-t)
+ =\lim_{t\to+\infty}(P(t)-t)=\log_2\gamma .
+\]
+On the alphabet C,G, omit the quadruplex test for an upper
+bound and enforce the span-12 test and the run rule. The
+eleven-letter suffix graph has 384 vertices. The only cyclic
+strong components have sizes $20,20,40,40$. For the two smaller
+ones $\det(I-zA)=1-z^3-z^4$, and for the others it equals
+$1-3z^{15}-z^{16}$. These identities follow in the replay
+by the Newton recurrence on power traces. The positive growth
+roots of the latter pair are below $6/5<\gamma$.
+For the reverse inequality concatenate freely
+$\mathtt{GCC}$ and $\mathtt{GCCC}$. There is no four-run or
+G triple, and each triple contains at most one G, hence
+cannot have an opposite triple anywhere. Two pairs never
+suffice. Parsing is unique at G and the renewal equation
+is $\gamma^{-3}+\gamma^{-4}=1$. This proves the claimed
+entropy on the all-GC face for both languages. Finally the
+maximizers of $h-t(1-p)$ have $1-p\le 2/t$ for $t>0$.
+Every accumulation point is supported on that face.
+Upper semicontinuity and the matching lower comparison prove
+the limits.
+
+\paragraph{[EXACT BOUND] A failure of tail monotonicity.}
+Write $d(t)=P_{12}(t)-P_{13}(t)$ and
+$\Delta_S(t)=P_S(t)-P(t)$. With every term in bits,
+\[
+\begin{array}{c|cc}
+2^t&\text{strict lower bound on }d&\text{strict upper bound on }d\\ \hline
+0.66&0.0031866&0.0031868\\
+1&0.0032754&0.0032758\\
+2&0.0043139&0.0043282
+\end{array}
+\]
+In particular $d(\log_2 0.66)-d(0)<-0.000088$ and
+$d(1)-d(0)>0.00103$. The single increment is neither
+nondecreasing nor nonincreasing on the real axis because
+$d(+\infty)=0$. The full $\Delta_{12}$ is not nondecreasing
+either, since $\Delta_{12}(0)\ge d(0)>0$ but
+$\Delta_{12}(+\infty)=0$. These conclusions leave its behavior
+near zero open.
+
+\emph{Certificate.}
+Enumerate all run violations and every negative pair of arms
+with a free intervening loop through the indicated span.
+A deterministic prefix automaton propagates rejection through
+suffix links. Its product with the G run, the current chain of
+G triples and its age retains exactly the quadruplex exclusion.
+Successive completions are separated by at least four. After ten
+steps without another completion the chain can be forgotten.
+There are respectively 718680 and 1657303 reachable nonrejecting
+states. Each automaton has one cyclic strong component, of size
+688052 and 1511868 respectively. For multiplier $a$ let $U$
+be its transfer, with weights $1,a,a,1$. Starting from $10^9$
+on nonrejecting states, iterate $x\mapsto
+1+\lfloor Ux/(2+2a)\rfloor$ on positive products and retain
+zero products as zero, for 50 passes. All nonrejecting entries
+remain positive. The extrema of $(Ux)_i/x_i$ enclose growth
+by iteration, regardless of convergence. Quotients rounded
+outward to eight decimal places and rational bounds on the
+logarithms give the table. These arithmetic checks are
+external to the formal model.
