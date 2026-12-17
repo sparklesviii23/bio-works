@@ -1,0 +1,321 @@
+\topic{35}{Bleeding, telangiectasia and blood counts}
+
+\result
+The equations in the archive reproduce all twelve trial predictions for three models.
+The error for a complete trial does not measure discrimination between patients.
+Event counts from two periods give a stronger result about prior epistaxis.
+The calculation applies only to participants who entered the second period.
+
+\subsubsection{Trial predictions}
+The four parent trials report different observation times~\cite{pulsar,review,zenith,hyper,fda}.
+The analysis excludes the extension cohort.
+Some participants entered that cohort after a parent trial~\cite{longsafety}.
+The endpoint counts participants with epistaxis at least once.
+The separate count of episodes can exceed this number.
+
+Let $X$ be the model exposure for a simulated participant.
+Each model predicts a trial probability $1-\operatorname{E}[\exp(-bX)]$.
+The fit estimates one common positive scale $b$ from the other three trials.
+The independent model uses a product of factors.
+The copula model gives the five factors a common normal component.
+It applies a bounded response to their mean~\cite{archive}.
+
+A separate calculation eliminated the five free ligand concentrations from the equilibrium equations of \secref{1}.
+A matrix exponential gave the impulse response of the exposure model.
+Convolution with the historical trial inputs gave the time series.
+The highest absolute difference from a saved probability was less than $4\times10^{-13}$.
+A finer grid changed the two integrated features by less than $0.07\%$ at the final resolution.
+This test checks the numerical calculation.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Trial & Events & Days & Product (\%) & Copula (\%)\\
+\midrule
+PULSAR & $9/74$ & 168 & 6.12 & 11.51\\
+STELLAR & $36/163$ & 313 & 13.64 & 24.32\\
+ZENITH & $39/86$ & 435 & 53.70 & 38.40\\
+HYPERION & $51/160$ & 443 & 40.35 & 34.65\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The mean absolute error across trials fell from 7.828 to 3.153 percentage points.
+The error was 3.439 points with zero correlation in the copula model.
+Time alone gave 6.522 points.
+A subsequent comparison used time multiplied by $1+f+w$.
+Here $f$ is the fraction in functional class III or IV.
+The variable $w$ is the fraction with a prostacyclin infusion.
+This comparison gave 2.990 points.
+
+A common multiplicative factor in $X$ cancels through the scale $b$ if the optimum remains inside its bounds.
+This applies to the common factor for antithrombotic therapy in the product model.
+The trial probabilities cannot identify its effect.
+The factor for infusion varies across trials.
+The test for STELLAR removed the two factors derived from its outcomes.
+
+\question{How stable is the difference?}
+With predictions fixed, the central $95\%$ interval for the improvement over the product model was $[-1.82,8.74]$ points.
+This calculation used independent beta distributions with a half count in each outcome.
+A second calculation generated 30,000 sets of binomial outcomes.
+It kept the four trial populations and sampled the two STELLAR infusion groups separately.
+It estimated the scales and the infusion factor again for each set.
+
+The central simulation interval for the improvement was $[-3.28,9.14]$ points.
+The copula had lower error in $84.0\%$ of these sets.
+The interval against the time model with two margins was $[-0.88,0.96]$ points.
+These calculations omit changes in the trial population and in event ascertainment.
+
+\subsubsection{Checks of the inputs and the duration model}
+The registries give class III counts of $84/163$ and $124/160$ in the treated arms of STELLAR and HYPERION~\cite{tabstellar,tabhyperion}.
+The European Medicines Agency (EMA) reports 53 treated infusion users and 49 control users in ZENITH~\cite{emaZ}.
+The pooled fraction is $102/172$.
+The archived value of $59\%$ describes this pooled population.
+
+With these three arm counts, the copula error was 2.992 points.
+This calculation retained the pooled HYPERION infusion fraction of $17\%$~\cite{fda}.
+Rounding to the nearest percent permits 53 to 55 users among 320 participants.
+Allocation of zero through 55 users to the treated arm gave errors of 2.607 to 3.499 points.
+This range uses only the constraints from the pooled percentage and arm sizes.
+
+For STELLAR, the updated model predicted $36.24\%$ with infusion and $16.59\%$ without infusion.
+The corresponding observations were $16/65$ and $20/98$~\cite{review}.
+The predicted difference was 19.64 points.
+The observed difference was 4.21 points.
+The assessment of these subgroups followed inspection of the data.
+
+\begin{proposition}[Duration of observation]
+Suppose the event probability at duration $t$ is $g(t)=1-\exp(-rt)$, where $r>0$.
+Let $m$ be a median of the duration $T\in[0,H]$.
+Then
+\[
+  \tfrac12g(m)\leq\operatorname{E}g(T)
+  \leq\tfrac12\{g(m)+g(H)\}.
+\]
+Both bounds are sharp.
+If the mean duration is at most $a$, then $\operatorname{E}g(T)\leq g(a)$.
+\end{proposition}
+\begin{proof}
+At least half of the durations are at least $m$.
+At least half are at most $m$.
+Monotonicity gives the two bounds.
+Equal masses at $m$ and the appropriate endpoint attain each bound.
+Concavity and Jensen's inequality give the last assertion.
+\end{proof}
+
+Set $g(168)=9/74$ as a sensitivity test.
+If only the median of 435 days is available, a second mass at 1259.54 days can give the ZENITH fraction.
+EMA Table 23 gives a mean follow-up of 15.0 months and a maximum of 30.4 months~\cite{emaZ}.
+Allow half a rounding unit, 31 days per month and 56 additional days.
+The mean is then at most 522.55 days.
+The upper bound is $0.332$, below the observed $39/86=0.453$.
+
+Thus the fixed rate cannot match both empirical fractions exactly under these assumptions.
+An initial probability of at least $0.177$ would pass the mean constraint.
+The exact binomial interval for $9/74$ is $[0.057,0.218]$.
+Sampling error matters.
+Death, discontinuation and onset can also affect the observed durations.
+
+\subsubsection{What the individual margins permit}
+For ZENITH, the overall rate and an exact infusion share of $0.59$ alone permit subgroup rates from $0.074$ through $0.769$.
+The actual treated arm has 53 infusion users.
+Of the 13 participants with the specified thrombocytopenia event, all received an infusion at baseline.
+Six of the 13 had epistaxis~\cite{emaZ}.
+The possible epistaxis count in the infusion group is still 6 through 39.
+At the lower limit all 33 other participants have epistaxis.
+At the upper limit none do.
+
+For STELLAR, FDA Tables 39 and 40 give separate margins for baseline infusion and concomitant antithrombotic therapy~\cite{review}.
+Among 36 participants with epistaxis, 16 received an infusion and 32 received an antithrombotic agent.
+The intersection has 12 to 16 participants.
+Among the other 127, the counts were 49 and 106.
+Their intersection has 28 to 49 participants.
+All $5\cdot22=110$ combinations give nonnegative tables.
+The event fraction with both exposures can range from $12/61$ to $16/44$.
+Concomitant use need not precede the event.
+
+\begin{theorem}[Best discrimination from separate binary margins]\label{th:join}
+Let a binary outcome and $k$ binary indicators have known conditional margins.
+Let $z_j$ give the positive fraction for indicator $j$ in noncases and cases, in that order.
+Set $\mathbf 1=(1,1)$.
+Define
+\[
+  D=\operatorname{conv}\{0,\mathbf 1,z_j,\mathbf 1-z_j:1\leq j\leq k\}.
+\]
+For each admissible joint law, take the best AUC of any score on the indicators.
+The minimum of these best AUCs is the area under the upper boundary of $D$.
+The assertion permits real probabilities.
+\end{theorem}
+\begin{proof}
+This is the binary experiment construction for the Blackwell order~\cite{blackwell}.
+Every indicator and its complement give feasible test points.
+Mixtures of tests give all of $D$.
+Sorting the joint cells by likelihood ratio gives the upper boundary of all such tests.
+This follows by exchange of two cells in the wrong order.
+Thus the area is a lower bound.
+
+For attainment, follow the upper boundary of $D$ from zero to $\mathbf 1$.
+Use each consecutive difference as a pair of probabilities for one latent category.
+Both coordinates are nonnegative and each column of probabilities sums to one.
+The slopes decrease along the boundary.
+A test of an initial set of categories gives each upper vertex.
+Its complement gives the opposite lower vertex by symmetry.
+
+A mixture of these tests gives each $z_j$.
+Given the category, draw the indicators independently with the probabilities of these tests.
+These probabilities do not depend on the outcome.
+Every test of the indicators now gives a randomized test of the category.
+The category has the asserted boundary.
+The lower bound and this construction give equality.
+\end{proof}
+
+\question{What changes with integer counts?}
+Let $c_i,d_i$ count cases and noncases in joint cell $i$.
+The two totals are $C$ and $D_0$.
+The best AUC for that table is
+\[
+  \tfrac12+\frac{\sum_{i<j}|c_i d_j-c_j d_i|}{2CD_0}.
+\]
+For a pair of different cells, a likelihood ratio score takes the larger of the two products.
+Ties contribute half.
+The calculation enumerated all integer allocations for each set of margins separately.
+
+\begin{center}
+\begin{tabular}{llrrr}
+\toprule
+Outcome & Indicators & Real minimum & Count minimum & Count maximum\\
+\midrule
+Epistaxis, STELLAR & $I,A$ & .5411 & .5411 & .7165\\
+Epistaxis, ZENITH & $F,G$ & .5676 & .5676 & .8358\\
+Epistaxis, ZENITH & $F,G,T$ & .5731 & .5734 & .9591\\
+Telangiectasia & $F,G$ & .5469 & .5494 & .8292\\
+Hemoglobin event & $F,G$ & .6091 & .6138 & .9083\\
+Platelet event & $F,G,I$ & .7260 & .7292 & .9636\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last three rows also use ZENITH~\cite{emaZ}.
+The symbols $I,A$ denote infusion and antithrombotic therapy.
+The symbols $F,G,T$ denote class IV, recorded filtration below 60 and triple therapy.
+The unit of filtration is mL per minute per $1.73\,\mathrm{m}^2$.
+One participant without a filtration category has no documented low value.
+The last two rows use the specified adverse events of interest.
+
+The third row uses 540 tables for cases and 4465 tables for noncases.
+Its continuous minimum is $2101/3666$.
+The integer minimum is $1051/1833$.
+The difference is one half of a concordant pair.
+These extrema describe an optimal score with full knowledge of each possible table.
+They do not give the performance of a score learned from new observations.
+
+\subsubsection{Two periods of observation}
+The STELLAR registry gives 20 treated participants with early epistaxis and 24 episodes~\cite{tabstellar}.
+The later period has 25 participants with nonserious epistaxis and one with serious epistaxis.
+The later counts give 37 episodes.
+The combined 61 episodes agree with the FDA review~\cite{review}.
+A person can have both types of episode.
+
+Assume that the periods partition the same event records and that the 158 later participants come from the original 163.
+Then 25 or 26 participants had later epistaxis.
+The union contains 36.
+Thus 9 or 10 participants had events in both periods.
+Exactly 16 participants first had an event in the later period.
+
+Let $a$ be the number of early cases who entered the later period.
+Then $15\leq a\leq20$.
+For $b\in\{9,10\}$ repeat cases, the risk ratio for a later event is
+\[
+   \frac{b/a}{16/(158-a)}.
+\]
+It ranges from 3.88 to 5.96.
+The AUC for the early event alone ranges from 0.639 to 0.673.
+The same calculation for telangiectasia gives two repeat cases and an AUC from 0.532 to 0.549.
+The lengths of follow-up can differ.
+
+\question{Can telangiectasia warn of later epistaxis?}
+In STELLAR, 12 of 27 treated participants with telangiectasia also had epistaxis.
+The odds ratio for co-occurrence was 3.73.
+The two-sided Fisher test gave $p=0.0044$.
+In ZENITH the overlap was $11/22$, with odds ratio 1.29 and $p=0.629$~\cite{review,emaZ}.
+The two tests do not test for a difference between trials.
+
+The reports do not establish which event came first in the overlapping cases.
+Even if telangiectasia came first in every pair, it could flag at most $12/36$ and $11/39$ of the epistaxis cases.
+Reversal of the order permits zero warnings.
+The two margins in HYPERION permit 0 to 42 overlapping cases~\cite{tabhyperion}.
+The episode counts for PULSAR and ZENITH also require a check for duplicate participants across severity classes~\cite{tabpulsar,tabzenith}.
+
+\subsubsection{An internal check of the platelet figure}
+Figure 7 of the FDA review shows epistaxis against the lowest platelet count~\cite{review}.
+The caption describes a logistic regression.
+The black line has an apparent probability of 0.254 at its left end and 0.410 at its right end.
+A logistic curve matches the line to within one pixel.
+This shape alone does not establish a fit to the participants.
+
+\begin{proposition}[Calibration of the displayed line]
+Suppose the line gives the probabilities from an ordinary logistic regression on the displayed participants.
+Suppose each participant has weight one and the intercept is free of a penalty.
+These assumptions are inconsistent with the figure and the reported counts.
+\end{proposition}
+\begin{proof}
+For a finite optimum the intercept equation is $\sum_i p_i=\sum_i y_i$.
+In the original image, the rows for one and zero have centers at 107 and 462.
+Pixel coordinates start at the upper left boundary.
+The lowest point of the black line ends at row boundary 373.
+Allow two pixels of error in the line and in each reference row.
+
+The probability is smallest when both reference coordinates move up and the line moves down.
+The lower bound is $(460-375)/(462-107)=85/355$.
+The increasing curve extends this bound beyond the right edge of the line.
+The platelet counts are nonnegative.
+The 321 participants with measurements have at most 39 events in distinct people.
+Even the treated arm alone has only $36/163$.
+
+There is a second check if the graph shows only a subset.
+Each dot occupies two adjacent pixels at its upper edge.
+In the row at index 458, a left to right scan finds 130 foreground pixels at least two columns apart.
+No dot can cover two of these pixels.
+Superposition cannot reduce this minimum of 130 noncases.
+Thus the event fraction is at most $39/(130+39)<85/355$.
+This contradicts the intercept equation.
+\end{proof}
+
+Weights, a different population or a different response could give another curve.
+The calculation cannot determine which method produced the line.
+It does not imply a relation between platelet count and epistaxis.
+
+\question{Can the dots resolve the direction of association?}
+An integer program placed colored dots at all possible positions.
+The program imposed the arm totals and the platelet categories of FDA Table 44.
+It checked the final colors after it drew the dots in a feasible order.
+With one pixel of horizontal error, the treated arm permits 2 to 5 epistaxis cases below 75 and 18 to 23 below 150.
+The unit is $10^9$ platelets per liter.
+
+No event dot is compatible with a minimum below 50.
+The difference in mean minimum count between cases and noncases can have either sign.
+The bounds on the treated difference are $-90.4$ and $+30.4$ in the same units.
+The minimum can occur after epistaxis.
+This variable cannot serve as a baseline predictor.
+
+\subsubsection{Other adverse outcomes}
+STELLAR recorded an increase in hemoglobin above 2 g/dL from baseline in $94/162$ treated participants and $11/158$ controls~\cite{review}.
+An increase above 4 g/dL occurred in 9 and 0 participants.
+The shift from normal to high in the label is a different endpoint~\cite{fda}.
+FDA Table 46 reports three overlapping flags with counts 17, 9 and 25.
+The union contains 40 people.
+
+The excess count is $17+9+25-40=11$.
+Each person with at least two flags contributes one or two to that excess.
+Thus 6 to 11 people had at least two flags.
+Enumeration of all 170 admissible tables confirms both limits from those margins alone.
+
+The long-term study reports 18.3 first epistaxis events and 3.2 serious bleeds per 100 person-years at risk~\cite{longsafety}.
+These rates and the crude fractions in electronic records use different denominators~\cite{bleed,rise}.
+A comparison must specify the event, period, detection method and population at risk.
+
+\test
+An independent series needs an event history, dates for blood tests and treatment changes, and a common start of follow-up.
+A comparison model must include prior events.
+Separate tests must assess new events, recurrent events and serious bleeding.
+This analysis gives no clinical rule for treatment or dose changes.

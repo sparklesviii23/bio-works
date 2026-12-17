@@ -1,0 +1,38 @@
+\subsection{Plan for the remaining reads}\label{plan:remaining}
+This plan follows the test of the first eight binary megabytes of each file.
+That test gave 717 exact starts for the first label and zero for the second label in release 22.
+The comparison of the two groups gave $p=0.36$ for the first label.
+Tests of the supplied counts gave smaller values.
+All files contain samples that have already entered the analysis.
+Further reads from the same samples can test a measurement.
+They cannot give independent clinical validation.
+
+Use all 142 files from the same release of the European Nucleotide Archive.
+Verify the size, MD5 value, number of reads and digest of the first part of each file.
+Use the same reference files and the same 240 labels as in the count analysis.
+Release 22 gives 236 different mature sequences for these labels.
+For each sequence, count exact starts.
+A read can support more than one length.
+Count each read once for the denominator of reads with a match.
+Do not export reads.
+
+Exclude the records from the first test for the primary comparison.
+Test the first orientation of the 22-base pair in the remaining records.
+Use the same 64 samples, five strata, total read denominator and permutation method as for the first test.
+Report the second orientation even if the count is zero.
+Repeat the analysis for the complete files.
+Include a maximum statistic across the different release 22 sequences with nonzero variance.
+Also use the denominator of reads with at least one match.
+For each denominator, use residual standard deviations from the model with the five intercepts.
+Report the number of cases and controls in each stratum.
+Use the same rule for zeros and the same transformation as in the first test.
+
+Check exact starts of lengths 18 through 22 for both orientations of the original pair.
+Compare the two releases within the first 30 bases.
+Count the starts of the two controls in both orientations.
+Check the rank correlations with the supplied counts.
+Compare the sign and size of the contrast across strata.
+Check the contrast relative to the geometric mean of the two controls with a half count correction.
+These additional tests describe sensitivity to the measurement and the denominator.
+The controls need not have constant expression.
+The new analysis does not reproduce the original alignment software.

@@ -1,0 +1,36 @@
+\subsection{Genome annotation in GSE273007}
+\label{plan:ratreads}
+
+The study identifies the animals as rats.
+The series metadata and the supplement name the mouse reference GRCm38.p6.
+The public workbook contains six samples and 12959 rows.
+All seven genes have a name in that workbook.
+This check follows inspection of its column names, totals and gene coverage.
+It precedes analysis of the read data.
+The check concerns the reference choice in an observational dataset.
+
+Use the same six public runs for both references.
+Use the paired records when possible.
+Use kallisto with the Ensembl coding transcript files for
+rat release 110 and mouse release 102.
+Use the same options and include all transcripts in each file.
+Check the number of records and the proportion of fragments that
+have a compatible transcript.
+Compare the gene labels in the workbook with the two sets of annotations.
+An exact label match, an alias and a match of orthologs are different.
+
+Sum the estimated fragment counts by gene.
+Use the total estimated count for the denominator.
+Repeat the seven-gene and five-gene comparisons with all 20 allocations.
+Check the separate genes and leave one animal out of the comparison at a time.
+Compare these results with the estimate from the workbook.
+Also use transcript abundance per million as a sensitivity check.
+Use the source labels \gene{Ctgf} and \gene{Cyr61} as synonyms for
+\gene{Ccn2} and \gene{Ccn1}.
+For a missing or ambiguous label, report the limitation.
+Do not select transcripts for their direction of change.
+
+A comparison of alignment rates can test consistency with an animal source.
+It cannot prove which software or exact index the investigators used.
+The comparison includes changes in transcript annotation and software.
+It is not a controlled comparison of species alone.

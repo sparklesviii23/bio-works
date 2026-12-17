@@ -1,0 +1,26 @@
+\subsection{Plan for read orientation in the valve cohort}\label{plan:mirna}
+This local check follows inspection of the processed counts and the two public reference releases.
+The two miR-550 labels have identical count profiles in 142 samples.
+In release 22 their mature reference entries are reverse complements.
+The current reference changes both lengths.
+The file list and a range request for the compressed header preceded this plan.
+No count of sequence matches in the reads preceded it.
+
+Use the first eight binary megabytes of each compressed single read file for GSE325416.
+Use only complete records.
+Do not export sequences.
+For the primary comparison, count exact matches to the first 22 bases of each read for the two release 22 entries.
+Report the total in each orientation.
+Count samples with support for each orientation and for both.
+Compare with the deposited counts by rank correlation after division by the number of reads in each sample.
+Use the total number of reads in the archive index as the denominator for the deposited counts.
+The prefix of a file need not represent a random sample.
+
+Check the first 30 bases for exact matches to each reference entry in each release.
+Use \gene{miR-16-5p} and \gene{miR-451a} as comparisons for orientation with the release 22 entries.
+Use the annotated orientation and its reverse complement for each comparison.
+Test the association of the dominant miR-550 orientation with disease as an exploratory analysis.
+Use the same set of strata with both labels as in the count permutation test.
+Use $\log_2(1+\text{matches per million reads})$ with a separate intercept for each stratum.
+Use a two-sided permutation test with 25,000 allocations within strata.
+The raw read comparison cannot identify the precursor locus or a regulatory target.

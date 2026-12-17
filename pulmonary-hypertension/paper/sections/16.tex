@@ -1,0 +1,169 @@
+\topic{16}{Zeros and modes in RNA counts from single cells}
+
+\result
+The two counts of significant tests in the archive reproduce.
+One continuous distribution of cell rates can generate a similar result.
+A separate prediction test gives no mean advantage to a density with extra modes.
+A finite count distribution can leave the frequency of biologically silent cells unknown.
+
+\subsubsection{Reconstruction of the dip tests}
+The archive contains 92,735 cells from four studies~\cite{archive,169471,185479,210248,228643}.
+For a cell with total count $n$, let $Y$ be the sum of the seven counts.
+The original test uses $\log(1+10^4Y/n)$.
+It requires at least 50 observations and positive variation for each test.
+The correction for multiple tests applies jointly to 91 results.
+
+With zeros, 41 of 47 groups pass the correction.
+With only positive counts, none of 44 eligible groups passes.
+The second analysis changes the population of cells and the set of groups.
+A zero in the first analysis can reflect several processes.
+The original counts do not label a result as a false positive.
+
+\subsubsection{A continuous model for the observations}
+Suppose $Y$ has a Poisson distribution conditional on $n$ and a latent rate $X$ with mean $r$.
+Use a gamma distribution for $X$ with shape $k$.
+The conditional mean of $Y$ given $n$ is $\mu=nr$.
+The variance is $\mu+\mu^2/k$ and
+\[
+  \Pr(Y=0\mid n)=(1+\mu/k)^{-k}.
+\]
+This gamma distribution has at most one mode.
+The analysis estimates $r,k$ separately in each group and keeps the observed depths fixed.
+
+In 499 simulations per group, the median number of nominal dip rejections was 41.
+The central 95\% range was 39 to 43.
+The observed dip was inside the simulated range in 36 of 47 groups.
+The fraction of zeros was inside the corresponding range in 37.
+No upper-tail excess passed the diagnostic correction.
+The fit and the diagnostic use the same groups.
+The nominal rejection count in this simulation has no multiplicity correction.
+
+\question{Can removal of zeros hide a real mixture?}
+Consider two equally frequent cell types with Poisson rates 0.0004 and 0.002 per count.
+Let log depth have standard deviation 0.5.
+For 500 cells and 400 repetitions, the positive counts gave rejection rates of 0.25\%, 77.75\% and 100\%.
+The respective median depths were 1,000, 5,000 and 20,000.
+The probability of detection changes the proportions of the two types among positive counts.
+
+\subsubsection{Prediction for a donor outside the fit}
+The next test uses a binomial observation with total count $n$ and latent fraction $X$ in $[0,1]$.
+Both models use constant densities on the same 22 intervals.
+One model requires the density to increase and then decrease, with equality permitted.
+The other model permits any shape.
+Each fit omits one donor from a specified study and cell type.
+The training set determines the mode of the first model.
+
+The calculation requires three or more eligible donors per study and cell type.
+This gives 45 groups and 92,185 cells.
+The training criterion uses equal weights for donors.
+It averages over count reduction to fixed depth levels.
+The primary test uses the original counts of the omitted donor.
+The score is the mean log probability per cell in natural units.
+A positive difference favors the unrestricted model.
+
+\begin{table}[htbp]\centering
+\caption{Prediction of cell counts outside the fit. Each row gives the average difference across omitted donors.}
+\label{tab:counts}
+\begin{tabular}{llrrr}
+\toprule
+Series & Cell type & Cells & Positive / total & Difference\\
+\midrule
+GSE169471 & Endothelial & 2,137 & 1/6 & $-.00323$\\
+ & Fibroblast & 656 & 1/6 & $-.00806$\\
+GSE185479 & Arterial endothelial & 73,803 & 2/6 & $-.00013$\\
+GSE210248 & Endothelial & 1,683 & 0/4 & $-.00136$\\
+ & Fibroblast & 4,503 & 3/4 & $+.00175$\\
+ & Smooth muscle & 3,123 & 2/6 & $-.00196$\\
+GSE228643 & Endothelial & 1,483 & 1/5 & $-.00013$\\
+ & Fibroblast & 1,715 & 2/4 & $-.00030$\\
+ & Smooth muscle & 3,082 & 1/4 & $-.00163$\\
+\midrule
+All & Equal weights for groups & 92,185 & 13/45 & $-.00194$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The unrestricted model gained 0.00098 on the reduced training counts.
+Its mean difference on the original test counts was $-0.00194$.
+The median was $-0.00075$.
+The difference after count reduction in the test set was $-0.00092$.
+Eight of nine combinations in \tabref{tab:counts} had a negative mean difference on the original counts.
+The folds share training data and some donors contribute several cell types.
+
+\checksim
+Three simulations use the same group sizes and the reduced depths.
+A single uniform interval gives a mean difference of $-0.00005$ in 20 repetitions.
+Two equally weighted intervals with centers in a ratio of four give $+0.00699$.
+A ratio of 16 gives $+0.04380$.
+Both mixtures give positive averages in all 20 repetitions.
+The simulations use common distributions across donors within each comparison.
+They test sensitivity to these specific alternatives.
+
+\subsubsection{A sharp ambiguity at zero}
+Suppose the exact count law is available at every integer depth up to $d$.
+Assume a common distribution for $X$ at all depths.
+For $Y\mid n,X\sim\operatorname{Binomial}(n,X)$, each count probability is an integral of a polynomial of degree at most $d$.
+The factorial moments of $Y$ at depth $d$ give the first $d$ moments of $X$.
+Thus those moments contain exactly the information about the latent distribution in these count laws.
+
+\begin{theorem}[Largest silent fraction for uniform moments]\label{thm:silent}
+Let $0<b\le1$ and $d=2m+e$, where $e$ is zero or one.
+Suppose the count laws equal those for a uniform fraction on $[0,b]$.
+Among all latent distributions on $[0,b]$ with these count laws, the sharp range of $\Pr(X=0)$ is
+\begin{equation}\label{eq:silent}
+  0\le \Pr(X=0)\le \frac{1}{(m+1)(m+1+e)} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Set $u=X/b$.
+For any polynomial $q$ of degree at most $m$ with $q(0)=1$, the polynomial $(1-u)^e q(u)^2$ bounds the indicator of zero from above.
+Its expectation equals its integral against the uniform law on $[0,1]$.
+
+Use the shifted Jacobi polynomials $P_k^{(e,0)}(2u-1)$ for the weight $(1-u)^e$.
+Their values at zero are $(-1)^k$.
+Their squared norms are $1/(2k+1+e)$.
+Expansion in this basis and the Cauchy--Schwarz inequality give the minimum integral
+\[
+  \left(\sum_{k=0}^m(2k+1+e)\right)^{-1}
+   =\frac{1}{(m+1)(m+1+e)} .
+\]
+Equality holds for coefficients proportional to $(-1)^k(2k+1+e)$.
+Call the minimizing polynomial $q_*$.
+
+First variation by $u r(u)$ shows that $q_*$ is orthogonal to polynomials of degree below $m$ for weight $u(1-u)^e$.
+It has $m$ simple roots in $(0,1)$.
+Otherwise the product of its sign change factors would have lower degree and a nonzero inner product with $q_*$.
+
+Use the roots, the point zero and also the point one if $e=1$ as nodes.
+Define quadrature weights by integration of the Lagrange basis at these nodes.
+Division by $u(1-u)^e q_*(u)$ leaves a quotient of degree at most $m-1$ for inputs of degree at most $d$.
+Orthogonality makes the integral of the product with that quotient zero.
+The remainder has an exact interpolation formula.
+Thus the quadrature preserves all required moments.
+
+The weight at zero is the integral of $(1-u)^e q_*(u)^2$.
+For $e=1$, the weight at one is positive by the same argument with the endpoints exchanged.
+For an interior node $v$, use the polynomial
+\[
+   u(1-u)^e\left(\frac{q_*(u)}{u-v}\right)^2 .
+\]
+It is nonnegative, has degree at most $d$, and vanishes at all other nodes.
+Its integral is positive, so the weight at $v$ is positive.
+All weights sum to one.
+The discrete law attains the upper endpoint and the uniform law attains zero.
+Mixtures of these laws attain the intermediate values.
+\end{proof}
+
+\checksim
+At depth 2 the maximum silent fraction is $1/4$.
+At depth 500 it is $1/63{,}001$ under these same uniform moments.
+A numerical check used 80 combinations of depth and support.
+The largest absolute difference in a count probability was below $9\times10^{-14}$.
+Exact rational calculations verified the minimum integral through degree 32.
+
+\limitcase
+Equation~\eqref{eq:silent} concerns a specified set of exact moments.
+It gives no estimate of the silent fraction in the four human studies.
+Unknown capture and variation between donors add further ambiguity.
+A stable state also requires evidence about time or history.
+A gain in count prediction alone cannot establish that property.

@@ -1,0 +1,133 @@
+\topic{17}{Differences between lung, heart and arterial cells}
+
+\result
+The signs in the original comparison reproduce.
+The estimates depend on the tissue, definition of disease and sample pool.
+An additional human cell study separates shear from pressure.
+Its result also depends on the scale for each gene.
+
+\subsubsection{Which severity contrast changes direction?}
+The analysis uses Spearman's coefficient $\rho$ on donor scores from the archive~\cite{archive}.
+The two definitions of severity in chronic thromboembolic pulmonary hypertension (CTEPH) use the same hearts.
+A comparison of severe and intermediate PH in fibrotic lung uses a different tissue and disease.
+
+\begin{table}[htbp]\centering
+\caption{Rank correlation of the seven-gene score with the stated phenotype.}
+\label{tab:rank}
+\begin{tabular}{llrr}
+\toprule
+Source & Phenotype & Samples & $\rho$\\
+\midrule
+GSE198618~\cite{198618} & PAH, right ventricular decompensation & 18 & $+.648$\\
+GSE249696~\cite{249696} & CTEPH, high risk & 71 & $+.427$\\
+GSE249696 & CTEPH, ordered severity & 71 & $+.593$\\
+GSE24988~\cite{24988} & Fibrotic lung, severe versus intermediate PH & 62 & $-.474$\\
+GSE240921~\cite{240921} & PAH, right ventricular decompensation & 27 & $+.295$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first row compares seven decompensated and 11 compensated hearts.
+The two-sided permutation probability is 0.00591.
+Standardization within these 18 hearts alone changes $\rho$ to 0.626.
+A logarithmic transformation of the normalized counts also changes the contribution of each gene.
+The numerical result in \secref{21} uses that transformation.
+
+GSE240921 gives $p=0.141$ and AUC 0.670 with interval $[0.451,0.868]$ for 13 versus 14 hearts.
+A sample name and its recorded status disagree.
+Removal of that record gives $\rho=0.344$ and $p=0.091$.
+A profile check with 13,308 other genes also flags one possible overlap between series.
+Profile similarity alone cannot prove donor identity.
+The analysis keeps the series separate.
+
+\subsubsection{A test in left ventricular failure}
+The external test in GSE345645 uses adult right ventricular free wall tissue~\cite{345645,rvrna}.
+The primary comparison includes 35 hearts with right ventricular failure and 78 with preserved right ventricular function.
+All 113 hearts have left ventricular failure.
+The other 29 hearts provide a separate reference without failure.
+
+The analysis standardizes each log count per million within the two primary groups.
+The model adjusts for library pool and sequencing run.
+The estimated difference is $+0.261$ with an HC3 interval of $[-0.0007,0.5230]$ and $p=0.0506$.
+The lower limit fails the specified criterion of a value above zero.
+The AUC is 0.608 with interval $[0.495,0.715]$.
+A secondary permutation test gives $p=0.0425$.
+
+\question{Does the direction persist across the two pools?}
+On the common scale in the main run, the differences are $+0.696$ in pool A and $-0.109$ in pool B.
+The sample counts are 55 and 54.
+The interaction estimate after adjustment for age, sex, cause, RNA integrity and run is $-0.775$.
+Its interval is $[-1.252,-0.298]$ with $p=0.00170$ and adjusted $q=0.00815$.
+Additional adjustment for marker expression and depth gives $-0.346$ with $p=0.091$.
+The pool can reflect differences in patients and tissue composition as well as technical effects.
+
+For 112 hearts, the adjusted cardiac index difference per standard deviation of score is $-0.032$ with interval $[-0.177,0.113]$.
+Right atrial pressure increases by $1.94\,\mmHg$ with interval $[0.54,3.34]$.
+The definition of the clinical groups already uses pressure information.
+In GSE120852, the difference between right and left chambers permits a separate test~\cite{120852}.
+Five hearts with failure of both ventricles and five with left ventricular failure give a difference of $+0.072$ with $p=0.929$.
+These data cannot establish specificity to the right chamber.
+
+\subsubsection{An independent test of pressure and shear}
+GSE303084 contains 72 profiles from arterial endothelial cells of 18 donors~\cite{303084,flow}.
+The source report is a preprint.
+There are six donors in each of three groups.
+The groups comprise controls, idiopathic PAH and PAH with congenital heart disease.
+The two rounds contain different donors.
+Both rounds permit a paired comparison of high and low shear at the lower pressure.
+
+Let $Y_{s,p}$ be the score at shear level $s$ and pressure level $p$ for the same donor.
+Let 0 denote the low level and 1 the high level.
+The first round also permits a pressure comparison and an interaction test.
+The three contrasts are
+\[
+  S=Y_{1,0}-Y_{0,0},\quad
+  P=\tfrac12\sum_{s=0}^1(Y_{s,1}-Y_{s,0}),\quad
+  I=(Y_{1,1}-Y_{1,0})-(Y_{0,1}-Y_{0,0}).
+\]
+The analysis uses a common standardization within each round.
+The test enumerates all sign changes of the donor contrasts under a symmetry assumption.
+
+\begin{table}[htbp]\centering
+\caption{Paired tests of the seven genes. The intervals use the paired $t$ approximation. The last column gives the Holm correction across the three contrasts.}
+\label{tab:shear}
+\begin{tabular}{lrrrrr}
+\toprule
+Contrast & Donors & Mean & Interval & Exact $p$ & Adjusted $p$\\
+\midrule
+Shear & 18 & $-.277$ & $[-.481,-.073]$ & .0114 & .0343\\
+Pressure & 9 & $-.067$ & $[-.270,.137]$ & .4570 & .4570\\
+Interaction & 9 & $-.272$ & $[-.532,-.012]$ & .0508 & .1016\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The shear estimate is $-0.093$ in round 1 and $-0.461$ in round 2.
+Without gene standardization the mean log difference is $-0.050$ with $p=0.474$.
+The unscaled contribution of \gene{COL1A1} is $+0.432$.
+The mean for \gene{CCN1} and \gene{CCN2} is $-0.265$ on that scale.
+The separate reference genes \gene{KLF2}, \gene{KLF4} and \gene{NOS3} give $+0.800$.
+Thus individual genes do not respond as a single unit.
+
+\question{Which part of the score carries the result?}
+After removal of both \gene{CCN} genes the standardized difference is $-0.071$ with $p=0.414$.
+The individual \gene{LOXL2} contrast is $-0.307$ in standardized units and $-0.137$ on the log scale.
+The maximum statistic across the seven genes gives probabilities of 0.011 and 0.015 for these two scales.
+This extra analysis uses the same donors.
+
+The shear contrast differs by $-0.394$ between PAH and control sources after adjustment for round.
+A test of 7,056 label assignments within rounds gives $p=0.031$.
+The 1,680 assignments within round and sex give $p=0.082$.
+The second restriction also changes the estimate to $-0.380$.
+The subgroup result requires a separate study.
+
+GSE277556 supplies paired measurements in pulmonary artery smooth muscle cells from five sources~\cite{277556,integrin}.
+The two contrasts with the corresponding controls give $-0.102$ and $-0.171$ for the panel.
+Their exact probabilities are 0.375 and 0.188.
+With five independent pairs the smallest two-sided probability is $2/32$.
+The cell type and perturbation both differ from the endothelial study.
+
+\limitcase
+A change of RNA abundance after a change of shear does not establish a therapeutic response.
+A right ventricular mechanism would need a consistent change at similar load within the relevant cell class.
+The clinical and cell comparisons do not supply that link.

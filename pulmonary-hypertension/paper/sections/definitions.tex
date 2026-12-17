@@ -1,0 +1,109 @@
+\section{Definitions and scope}
+
+\subsection{Clinical quantities}
+Pulmonary hypertension (PH) refers to a mean pulmonary arterial pressure above $20\,\mmHg$ at rest~\cite{defs,guidelines}.
+Right heart catheterization (RHC) gives the pressures for the hemodynamic classification.
+Let $P$ denote the mean pulmonary arterial pressure (mPAP).
+Let $W$ denote the pulmonary arterial wedge pressure.
+Let $Q$ denote the cardiac output in liters per minute.
+The pulmonary vascular resistance (PVR) in Wood units is
+\begin{equation}\label{eq:pvr}
+  R=\frac{P-W}{Q}.
+\end{equation}
+The cardiac index is $Q$ divided by body surface area.
+The product of resistance and body surface area gives the indexed resistance.
+These two adjustments have different directions.
+
+Precapillary PH requires $W\le15\,\mmHg$ and $R>2$ Wood units in addition to the pressure criterion.
+Postcapillary PH requires $W>15\,\mmHg$.
+A value of $R>2$ separates combined postcapillary and precapillary PH from isolated postcapillary PH.
+Pulmonary arterial hypertension (PAH) is a clinical diagnosis in group 1.
+The pressure criteria alone do not establish PAH~\cite{defs,guidelines}.
+
+The right ventricle (RV) ejects blood into the pulmonary artery.
+The end-diastolic volume is $\EDV$ and the end-systolic volume is $\ESV$.
+The geometric stroke volume is $\SV=\EDV-\ESV$.
+The ejection fraction is $\EF=\SV/\EDV$.
+The forward stroke volume can differ from the geometric value.
+
+\subsection{Identification}
+\begin{definition}[Identification]
+Let $F$ give all observations for a state $x$ in a set $\mathcal X$.
+The observations identify a quantity $g$ if
+\[
+  x,x'\in\mathcal X,\quad F(x)=F(x')\quad\Longrightarrow\quad g(x)=g(x').
+\]
+For a statistical model, $F$ can specify a probability law.
+\end{definition}
+
+\begin{definition}[Sharp bound]
+A bound is sharp if no smaller interval contains all values of $g$ compatible with the observations.
+An endpoint can be a limit.
+If the proof constructs a state at the endpoint, the bound is attainable.
+\end{definition}
+
+These definitions depend on the observations.
+A pressure trace contains information that its mean does not contain.
+A joint distribution contains information that two separate distributions do not contain.
+A bound for a table can change when a figure gives more information.
+Section~\ref{topic:21} gives such an example.
+
+\begin{remark}[Precision]
+A unique inverse can have large errors.
+For example, a small error in $P-W$ can give a large relative error in $R$ when $P$ and $W$ are close.
+A statement about identification does not give a confidence interval.
+\end{remark}
+
+\subsection{Molecular measurements}
+A ligand is a molecule that binds to a receptor.
+An assay can measure free ligand, bound ligand or a combination of the two.
+A response after binding can depend on the receptor concentration and on the state of the cell.
+Bone morphogenetic proteins (BMPs) belong to the transforming growth factor beta family.
+The analysis distinguishes the measured protein from the gene that encodes it.
+
+The source score uses seven genes.
+These genes are \gene{YAP1}, \gene{WWTR1}, \gene{LOX}, \gene{LOXL2}, \gene{COL1A1}, \gene{CCN2} and \gene{CCN1}.
+The last two also have the names \gene{CTGF} and \gene{CYR61}.
+Let $x_{ij}$ be the specified expression value for sample $i$ and gene $j$.
+For a fixed comparison set, the score is
+\begin{equation}\label{eq:score}
+  S_i=\frac{1}{|J|}\sum_{j\in J}
+  \frac{x_{ij}-\bar x_j}{s_j},
+  \qquad
+  s_j^2=\frac{1}{n-1}\sum_{i=1}^{n}(x_{ij}-\bar x_j)^2 .
+\end{equation}
+Here $J$ contains the available genes with positive variance.
+The analysis gives the number of genes when the panel is incomplete.
+
+A change of the comparison set changes the weights $1/s_j$.
+A unit of $S$ need not equal one standard deviation of $S$.
+A high score can occur because the sample contains more cells of a specified type.
+The score alone does not measure activity of YAP or TAZ, matrix stiffness or collagen cross-links.
+
+\subsection{Statistical tests}
+The unit of replication is the donor, patient, animal or independent source culture unless the text specifies another unit.
+Cells from one donor give repeated observations.
+A paired contrast uses the difference within each pair.
+An exact permutation test requires exchangeability under its null hypothesis.
+An exact calculation cannot correct a failure of that assumption.
+
+The symbol $p$ denotes a probability under the stated null hypothesis.
+The symbol $q$ denotes a probability after adjustment for multiple tests.
+The text identifies the family of tests for each adjustment.
+Intervals have a nominal level of 95\% unless the text gives another level.
+An interval from a fixed prediction model excludes uncertainty from the fit of that model.
+A separate analysis can include this uncertainty.
+
+The area under a receiver operating characteristic curve (AUC) is a rank probability for a binary comparison.
+A tie contributes one half.
+The concordance index uses comparable pairs when the time to an event is the outcome.
+A prediction test uses observations outside the fit.
+A negative prediction $R^2$ means that the reference prediction has a smaller squared error.
+
+\subsection{Scope of the tests}
+The biological questions require a distinction between an observed response and its cause.
+The models in this paper give predictions for that purpose.
+The tests use data from completed studies.
+No new physical assay or clinical procedure forms part of the analysis.
+No result gives an individual treatment or dose.
+

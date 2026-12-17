@@ -1,0 +1,37 @@
+\subsection{Plan for a common linear predictor}
+\label{plan:commonblood}
+
+The archive analysis and the full probe check came first.
+The latter recovered the two inhibin genes and left both lung rank correlations negative.
+This plan concerns a different question.
+Can one linear combination give a positive correlation with a target in all three series?
+
+Use all 12 original predictors in each series with the two repeated symbols resolved.
+Restrict the analysis to the 72, 14 and 58 cases from GSE33463, GSE113439 and GSE117261.
+Use the seven-gene average as the primary target.
+Use the three receptor genes as a second target.
+Keep the original definition of each target.
+Subtract the case mean from each predictor in each series.
+Divide each column by its Euclidean norm.
+Use the same transformation for the target.
+Round each result to the nearest multiple of $10^{-10}$.
+Calculate correlations after removal of any residual mean.
+
+Find the largest possible minimum Pearson correlation across the three series.
+Use a single vector of real weights.
+Give an upper bound and a witness for the lower bound.
+Require a gap less than $10^{-5}$.
+Repeat the calculation for each pair of series.
+For each pair, apply its witness to the omitted series.
+Report all three external correlations for each target.
+
+Compare the primary maximum with 999 new maxima after random permutation of the target within each series.
+Use the NumPy default generator with seed 20261216.
+Keep the three permutations independent within each draw.
+Count ties in the upper tail and add one to both counts.
+Check the side of the observed threshold for each draw.
+Report a range if any draw remains uncertain.
+This test requires exchangeable target labels within each series under the null hypothesis.
+It concerns the absence of association in all three series together.
+It cannot validate a link between blood and lung samples.
+

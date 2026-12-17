@@ -1,0 +1,256 @@
+\topic{4}{A decrease in BMP signals with a decrease in resistance}
+
+\result
+The decreases can occur together.
+The pressure and flow data do not determine the direction of change in the matrix.
+A separate ambiguity concerns the order of two response times.
+
+\subsubsection{An early endothelial response}
+The human cell series GSE134890 contains matched measurements in four pulmonary artery endothelial cell lines~\cite{134890}.
+The analysis uses the mean change in the base-two logarithm of \gene{ID1}, \gene{ID2} and \gene{ID3} expression.
+The time point is 1.5 hours.
+Both ligands give a positive change in each line relative to the control.
+
+\begin{table}[htbp]\centering
+\caption{Paired changes in the three-gene response. The intervals use the paired $t$ model. The probabilities use all 16 sign assignments.}
+\begin{tabular}{lrrr}
+\toprule
+Comparison & Mean & Interval & Exact $p$\\
+\midrule
+BMP9 minus control & 2.096 & $[1.629,2.562]$ & 0.125\\
+BMP10 minus control & 2.269 & $[1.595,2.943]$ & 0.125\\
+BMP9 minus BMP10 & $-0.173$ & $[-0.411,0.064]$ & 0.250\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The smallest possible two-sided probability with four independent signs is $2/16$.
+It differs from the result of a normal model for the paired differences.
+These data show a response at an early time.
+They do not give the time constant for repair of a vessel.
+
+\subsubsection{Identical resistance with three matrix trajectories}
+In a dimensionless example let the resistance be a product of matrix and tone.
+For $t\ge0$, define
+\[
+ R(t)=1-0.25(1-e^{-2t}),\qquad
+ M_\alpha(t)=1-\alpha(1-e^{-0.4t}),\qquad
+ A_\alpha(t)=R(t)/M_\alpha(t).
+\]
+For $\alpha=0,0.15,-0.15$, all factors are positive and $M_\alpha A_\alpha=R$.
+At $t=8$, the three matrix values are $1.000,0.856,1.144$.
+The resistance is $0.750$ in each case.
+Thus the same decrease in resistance permits an unchanged matrix, a decrease or an increase.
+This counterexample requires no measurement error.
+
+\begin{theorem}[Exchange of two time constants]\label{th:clocks}
+Let $\tau_1,\tau_2>0$.
+Consider the system
+\[
+ \tau_1 x'=u-x,\qquad \tau_2 z'=x-z .
+\]
+The input can also be a fixed smooth function of $t$ and $z$.
+If $z(0)$ and $z'(0)$ agree, exchange of $\tau_1$ and $\tau_2$ preserves the entire output $z$.
+The two intermediate states differ by $(\tau_2-\tau_1)z'$.
+\end{theorem}
+\begin{proof}
+The second equation gives $x=z+\tau_2z'$.
+Substitution in the first equation gives
+\[
+       \tau_1\tau_2 z''+(\tau_1+\tau_2)z'+z=u .
+\]
+The coefficients are symmetric in the time constants.
+Uniqueness for the initial value problem gives equal outputs on the common interval of existence.
+Subtraction of the two formulas for $x$ gives the difference.
+\end{proof}
+
+If the initial intermediate state is known and the initial slope is nonzero, that information can distinguish the order.
+An initial equilibrium with $x(0)=z(0)$ has zero slope.
+It does not distinguish the order.
+If $u$ is known and $-z'$ and $u-z$ are linearly independent, the output determines the two reciprocal rates as an unordered pair.
+Indeed,
+\[
+  z''=-(1/\tau_1+1/\tau_2)z'+(u-z)/(\tau_1\tau_2).
+\]
+The sum and product determine the two roots of a quadratic.
+
+\checksim
+In one example, $\tau_1=0.8$, $\tau_2=5$ and $u=0.15+0.7/(1+\exp[-8(z-0.5)])$.
+The initial output is 0.3 and the initial slope is 0.08.
+The two initial intermediate values are 0.700 and 0.364.
+The largest difference in the two computed outputs at 601 times is below $2\times10^{-10}$.
+The coefficients of the output equation recover both rates.
+
+For two specified alternatives with equal prior weight, let a measurement of $x$ have normal error with standard deviation $\sigma$.
+The midpoint rule gives error probability
+\[
+              \Phi\left(-\frac{|(\tau_2-\tau_1)z'|}{2\sigma}\right).
+\]
+Here $\Phi$ is the standard normal distribution function.
+At $\sigma=0.05$, the error is 0.00039 at the start of this example.
+The smallest error on the grid at or after time 1 is 0.279.
+At or after time 5 it is 0.395.
+These times have no clinical units.
+
+\test
+The proposed explanation requires a change in functional BMP activity before a separate change in structure.
+The order requires an intermediate measurement while the terminal response changes.
+A short separation between the two changes would weaken the proposed large difference in time constants.
+The cell experiment, the circulating protein studies and the clinical trials concern different populations~\cite{134890,han,pilot,pulsar,zenith}.
+They do not establish a sequence from early endothelial change to late vascular injury.
+
+\subsubsection{Does a fall in the BMP9 signal measure net uptake?}
+
+A study of heart failure compared 40 patients with high pulmonary resistance and 40 with low resistance~\cite{gdfgradient}.
+The two groups came from the extreme quartiles of a series of 160.
+The study measured the GDF2 signal for BMP9 in pulmonary arterial blood and in blood from the wedge position.
+The assay gives relative units on a base-two logarithmic scale~\cite{olinkgdf,npx}.
+
+The methods, the axis of Figure 1 and Table 3 specify the difference as the wedge value less the arterial value.
+One sentence in the results describes the opposite subtraction.
+The calculations use the order in the methods.
+The mean difference in the group with high resistance was $-0.15676$.
+Its adjusted probability was 0.003769.
+The corresponding ratio of geometric means is $2^{-0.15676}=0.8970$.
+
+\question{Did the two resistance groups differ?}
+Figure 2F gives separate tests against zero.
+A comparison of the two groups uses a different null hypothesis.
+The means and standard deviations from the bars give a difference of $-0.0705$ units.
+The Welch test gives $t=-1.247$ and $p=0.216$.
+With an error of two pixels in each mean and each standard deviation, $|t|\le1.761$ and $p>0.082$.
+Thus these summaries do not establish a difference between the two groups.
+
+For GDF2 the two plots agree with Table 3 after rounding.
+For BNP and oncostatin M the second plot gives 0.003 and 0.008.
+The table gives 0.000298 and 0.000815.
+The vertical coordinates in the first plot support the table.
+There are 24 significant rows at high resistance with 22 different printed protein identifiers.
+The table repeats the identifiers for IL6 and for the transferrin receptor.
+An assay count and a count of proteins need separate definitions.
+
+\subsubsection{A bound for transport with unknown links}
+
+The following model deliberately gives the signal a simple physical interpretation.
+Assume a common calibration with concentration proportional to two raised to the reported value.
+Assume a common plasma fraction, the same inflow and outflow, and a steady state.
+Assume that the wedge result represents outflow.
+These assumptions permit a calculation of relative transport.
+They do not follow from the assay.
+
+Let $x_i$ denote the arterial log signal.
+Let $d_j$ denote the paired log difference.
+The public plots show the two distributions without their joint assignment $\pi$.
+Define
+\[
+ a_i=2^{x_i},\qquad b_j=2^{d_j}-1,\qquad
+ L=\frac{\sum_i Q_i a_i b_{\pi(i)}}{\sum_i Q_i a_i}.
+\]
+Here $Q_i$ is cardiac output.
+A positive $L$ means that the total outflow of material exceeds the total inflow in this model.
+The target differs from a mean of individual ratios.
+
+\begin{theorem}[A certificate for all assignments and flows]\label{th:transport}
+Let $Q_i\ge0$, with mean $\mu>0$ and sample standard deviation $s$.
+Put $D=n\mu^2+(n-1)s^2$.
+For a proposed upper limit $z$, let $w_{ij}=a_i(b_j-z)$.
+Suppose that a number $h<0$ and vectors $u,v$ satisfy
+\[
+ u_i+v_j\ge (w_{ij}-h)_+^2,\qquad
+ D\bigg(\sum_i u_i+\sum_j v_j\bigg)\le(n\mu h)^2.
+\]
+Then $L\le z$ for every assignment.
+Use $-w$ for a lower limit.
+\end{theorem}
+\begin{proof}
+For every assignment, $\sum_i Q_i^2=D$.
+By nonnegativity and the Cauchy--Schwarz inequality,
+\[
+ \sum_i Q_i w_{i,\pi(i)}
+ \le n\mu h+\sqrt{D\sum_i(w_{i,\pi(i)}-h)_+^2}
+ \le n\mu h+\sqrt{D\bigg(\sum_i u_i+\sum_j v_j\bigg)}\le0.
+\]
+The denominator of $L$ is positive.
+\end{proof}
+
+A complementary example uses a fixed assignment.
+Set $w_i=w_{i,\pi(i)}$ and let $s_w>0$ be its sample standard deviation.
+The choice
+\[
+ Q_i=\mu+s\frac{w_i-\bar w}{s_w}
+\]
+attains $n\mu\bar w+(n-1)s\,s_w$ for the sum in the proof if all flows are nonnegative.
+The calculation checks positivity in each example.
+
+\question{Which data enter the bounds?}
+The analysis estimates 40 centers in each of Figures 2B and 2F.
+Two centers in F require a correction for contact or overlap with the line for the mean.
+The fitted log differences have mean $-0.15634$ and standard deviation 0.23255.
+The fit uses no correspondence between the two plots.
+
+The reported adjusted probability has rank nine among the high-resistance rows.
+It is distinct from the adjacent values.
+With a complete list of significant tests, the Benjamini--Hochberg rule then gives the raw probability $9(0.003769)/m$.
+Here $m$ is the number of tests in the family.
+For $m=275$ the paired $t$ model gives a standard deviation of 0.23251.
+A shift and scale to both printed moments move each center by less than 0.09 pixel.
+The alternative $m=276$ also gives a movement below 0.2 pixel.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Model for the 40 observations & Lower endpoint & Upper endpoint\\
+\midrule
+Equal flow in every record & $-0.14953$ & $-0.02985$\\
+Flow $3.0\pm0.7$ L/min, 275 tests & $-0.17637$ & $+0.00749$\\
+Flow $3.0\pm0.7$ L/min, 276 tests & $-0.17635$ & $+0.00746$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+With equal flow, opposite and equal rank order give the two endpoints by rearrangement.
+With variable flow, the theorem and the examples enclose each endpoint within $10^{-8}$ for the specified numerical inputs.
+For 275 tests the least flow standard deviation that permits $L=0$ lies between 0.55084681 and 0.55084682 L/min.
+For this threshold only the flow moments and the two signal distributions enter the calculation.
+
+\question{Do the pressure data exclude the examples?}
+No.
+The two examples for each assay count admit the following additional sample means and standard deviations.
+Each resistance exceeds 3.92 Wood units.
+The wedge pressure is positive.
+The mean pulmonary artery pressure exceeds 20 mmHg in every constructed record.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Quantity & Mean & Standard deviation\\
+\midrule
+Resistance (Wood units) & 5.86 & 1.87\\
+Wedge pressure (mmHg) & 23.3 & 6.7\\
+Mean pulmonary artery pressure (mmHg) & 40.4 & 9.1\\
+Cardiac index (L/min per $\mathrm{m}^2$) & 1.5 & 0.3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The construction imposes $P_i=W_i+Q_i R_i$ in each record.
+It sets the correlation of $Q$ and $R$ to
+\[
+ \frac{40(40.4-23.3-3.0\cdot5.86)}{39(0.7)(1.87)}.
+\]
+This choice fixes the mean of $P-W$.
+The variance of $P$ then fixes the required correlation between $W$ and $QR$.
+A separate interval calculation checks the resulting examples and all 9600 inequalities for the assignment bounds.
+
+\limitcase
+The positive example is sensitive to error in the original graph.
+It keeps its sign for every displacement of up to one vertical pixel per point around the fitted centers.
+A displacement of two pixels in adverse directions can change its sign.
+The numerical precision of the certificates refers to fixed inputs.
+It does not describe the precision of the measurements.
+
+A measured mean decrease across the lung therefore does not determine the sign of the total transport in this model.
+Even a direct measurement of transport would give only the difference between production and removal.
+Equal additions to the two rates preserve that difference.
+The study population had heart failure with reduced ejection fraction.
+The calculation does not estimate an effect of sotatercept in PAH.

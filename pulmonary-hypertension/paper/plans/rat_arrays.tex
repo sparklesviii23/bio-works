@@ -1,0 +1,39 @@
+\subsection{Rat arrays and a second study of the right ventricle}
+\label{plan:ratarrays}
+
+The single array for hypoxia animal 296 gave no value for either
+\gene{Wwtr1} spot in the normalized table.
+In a first check of that raw file, a positive difference between
+the foreground median and the background median in each channel
+predicted all 27239 numerical entries.
+This specification follows that check and the panel results.
+The other 39 raw files and the expression table for GSE273007
+had not entered this calculation.
+
+Test the rule on all other files from GSE42579.
+Check identifiers, order, blank values, the two spot intensities
+and the sign of the preceding differences.
+Do not assign a finite published value to a blank spot.
+Use an independent reanalysis to test sensitivity to background correction.
+Truncate each negative difference to zero.
+Use offsets of 1, 16, 50 and 100 intensity units in both channels.
+Use the base-two log ratio of red to green.
+Subtract its median within each array.
+Also check the ratio of the two foreground medians without background subtraction.
+Report the difference in the two groups for the same five genes and
+for the six genes with a match.
+Repeat the tests with animals as units and compare the results across offsets.
+These calculations do not reproduce the original normalization.
+
+For GSE273007 the series record gives three control samples at day zero
+and three samples with right ventricular decompensation at week eight.
+Use all seven original genes with a unique mapping.
+Use the count matrix with a total count offset if available.
+Use the deposited abundance when counts are absent.
+Take the base-two logarithm after addition of one unit per million.
+Standardize each gene across the six animals.
+Use the mean of the seven values and all 20 allocations of the animals.
+Check the result for the five common genes.
+Use the animal as the unit.
+The stage comparison includes effects of age and time.
+It cannot isolate the effect of progression.

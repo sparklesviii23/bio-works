@@ -1,0 +1,36 @@
+\subsection{Plan for three metabolic studies}\label{plan:metabolites}
+This local plan has the date 15 December 2026.
+Study summaries, feature names, sample counts, data ranges and missing values were available before the comparisons below.
+The source article had reported a change in intermediates of the tricarboxylic acid cycle.
+The analyses below check that observation with a fixed score.
+The studies do not form a trial.
+
+\paragraph{Primary comparison.}
+Use citrate, 2-oxoglutarate, succinate, fumarate and malate in ST005219 and ST003455.
+Use exact feature names after conversion to lower case.
+Check that each feature has one row.
+Use the base two logarithm.
+For a zero, use half of the smallest positive sample value of that feature.
+Exclude blanks and quality controls from the estimates.
+Use complete features for standardization within each study.
+Calculate each score as the equal mean of the five standardized features.
+Compare each PAH plasma group with the common controls.
+Use a two-sided Welch test for plasma and all balanced label assignments for the ten smooth muscle samples.
+Apply a Holm correction across the three tests.
+The two plasma comparisons share controls.
+
+\paragraph{Sensitivity.}
+Check the individual features, glutamate, glutamine and 2-oxoglutaramate where present.
+For each measurement mode, subtract the sample median of log intensities before standardization.
+Compare this result with the primary estimate.
+Check detection and variation in reference samples where available.
+A change in pool size cannot give a rate of molecular transfer.
+
+\paragraph{Plasma across the lung.}
+ST000464 has spectra with sample type and phenotype.
+The public table has no unique subject key for both sites.
+Keep the reported intensity scale.
+Compute the possible paired mean differences and numbers of increases under all matchings of the smaller set to the larger set.
+Use the smallest and largest possible differences as sensitivity limits.
+Retain zeros and identify ties.
+Do not assign individual metabolites to unidentified spectral intervals.

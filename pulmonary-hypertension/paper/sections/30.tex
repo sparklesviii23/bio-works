@@ -1,0 +1,127 @@
+\topic{30}{Early detection and verification of negative results}
+
+\result
+A period of two to three years is not a universal delay.
+One multinational survey gave a mean of 17.0 months from first symptoms to diagnosis~\cite{delay}.
+The corresponding physician estimate was 13.8 months.
+The survey, the first referral and a hemodynamic diagnosis measure different stages.
+
+\subsubsection{Pressure and loss of vessels}
+An mPAP of exactly $20\,\mmHg$ does not exceed the current threshold~\cite{defs}.
+In a UK referral study of 2,929 patients, mortality was higher at $21$ to $24\,\mmHg$ than below $21\,\mmHg$~\cite{mildph}.
+The reported hazard ratio was 1.36 with a 95 percent interval of 1.14 to 1.61.
+This association gives no percentage of vessels lost.
+
+\begin{proposition}[Pressure cannot count lost vessels]
+Suppose a fraction $d<1$ of identical parallel channels disappears.
+If conductance per remaining channel changes by a factor $k>0$, then
+\[
+  \frac{R_1}{R_0}=\frac{1}{(1-d)k}.
+\]
+Thus any $0\le d<1$ can reproduce a fixed positive resistance ratio if $k$ is unknown.
+\end{proposition}
+\begin{proof}
+Parallel conductances add.
+Divide the initial conductance by the final conductance and choose $k=R_0/(R_1(1-d))$.
+\end{proof}
+For example, let resistance increase from 1.5 to 3 Wood units.
+At $W=8$ and $Q=5$, the final pressure is $23\,\mmHg$.
+Loss fractions of zero, one half and seven tenths require factors of $1/2$, $1$ and $5/3$.
+For rigid cylindrical channels of fixed length and viscosity, the corresponding radius factors are $k^{1/4}$.
+A claim of 50 to 70 percent loss requires independent constraints on caliber or perfusion.
+
+\subsubsection{How many negatives need verification?}
+DETECT studied 466 patients with systemic sclerosis at increased risk~\cite{detect}.
+Catheterization identified PAH in 87.
+The algorithm referred about 62 percent and missed about four percent of PAH cases.
+The performance applies to those selection criteria.
+
+At a prevalence of one percent, 90 percent sensitivity and 95 percent specificity give a positive predictive value of $15.4\%$.
+For a predictive value of at least $80\%$, the required specificity is $99.773\%$ at the same sensitivity.
+Referral burden and the number of missed cases are separate quantities.
+
+\begin{proposition}[Finite verification sample]
+Suppose the reference test confirms $T>0$ cases among all screen positives.
+There are $N$ screen negatives.
+If at most a fraction $r$ of the negatives have disease, sensitivity is at least
+\[
+ \frac{T}{T+\lfloor Nr\rfloor}.
+\]
+To test a sensitivity target $t\in(0,1)$, put $K=\lfloor T(1-t)/t\rfloor+1$.
+Suppose $K\le N$.
+In a simple random sample of $n$ negatives without replacement, let $X$ count the missed cases.
+For $X\le j$ the largest lower tail probability under sensitivity below $t$ is
+\[
+  \sum_{i=0}^j\frac{\binom ni\binom{N-n}{K-i}}{\binom NK}.
+\]
+\end{proposition}
+\begin{proof}
+The first bound assigns the maximum allowed number of cases to the negatives.
+A sensitivity below $t$ requires at least $K$ missed cases.
+For a fixed random sample, each additional case can only increase the count.
+Thus the largest lower tail occurs at $K$.
+Count the placements of the $K$ cases with exactly $i$ inside the sample.
+\end{proof}
+
+For $T=75$ and $N=9700$, a one percent ceiling still permits sensitivity as low as $43.6\%$.
+At target $t=0.90$, nine or more missed cases violate the target.
+For a one-sided test at $0.05$, zero discoveries require at least 2,746 randomly verified negatives.
+With one discovery the minimum is 4,162.
+Exact integer calculations check each minimum and the preceding sample size.
+The reference diagnosis must be accurate.
+This calculation makes no recommendation for invasive procedures.
+
+\subsubsection{A control for sample origin in platelet RNA}
+The published comparison used patients with PH and mPAP above $25\,\mmHg$~\cite{platelet,platefull}.
+Its validation set had ten patients in each pressure class.
+The reported AUC was $0.95$ for a selected RNA panel.
+This task discriminates between precapillary and postcapillary PH among patients with established PH.
+It does not test detection of early disease against an unaffected group.
+
+GSE229083 contains 100 profiles and 4,279 transcript features~\cite{229083}.
+None of the seven genes in the main panel had a usable match in this matrix.
+A case-sensitive prefix in the sample title alone gives an AUC of $0.940$.
+A separate linear ridge model with all transcripts gives a mean AUC of $0.898$ in 50 repetitions of five folds.
+The largest common title pattern contains 47 precapillary and six postcapillary samples.
+Within that pattern the mean AUC is $0.829$ for RNA and $0.751$ for two library features.
+
+\question{How much of the comparison uses overlapping identifiers?}
+A further analysis read the number after the letters TR.
+One sample had no such number.
+A lower number identifies the precapillary class with AUC $0.970$ across 99 samples.
+Group the numbers by the integer part of their quotient by 100.
+Only one range contains both classes.
+Of 2,450 pairs with opposite classes, 2,354 are in different ranges.
+The order of the ranges predicts the label in all 2,354 pairs.
+Within the common range, the same direction gives AUC $0.240$.
+
+A new comparison used the 16 precapillary and six postcapillary samples in that range.
+Each fit excluded the two samples under comparison.
+The model estimated all feature means and scales from the other 20 samples.
+The test calculated the same statistic for all $\binom{22}{6}=74\,613$ allocations.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Predictors & AUC & Allocations at least as large & Upper tail\\
+\midrule
+Identifier number & 0.760 & 5,230 & 0.0701\\
+Library size and detection & 0.563 & 33,074 & 0.4433\\
+All transcripts & 0.719 & 10,056 & 0.1348\\
+\bottomrule
+\end{tabular}
+\end{center}
+The fitted direction of the number in the common range differs from the overall direction.
+Selection of the range followed inspection of the full data.
+The probabilities refer to exchangeable labels in the selected range.
+
+\test
+Within the precapillary class alone, RNA predicted the higher identifier range with AUC $0.962$.
+Within the postcapillary class alone, the AUC was $0.997$.
+The number need not specify a date, a laboratory batch or a center.
+The analysis does not show that the published algorithm used sample names.
+It shows that RNA has substantial information about sample origin or selection even within a pressure class.
+
+\limitcase
+A new test must separate disease from recruitment and assay conditions.
+A suitable evaluation would keep the complete feature rule fixed across centers and time periods.
+It would include patients near the current boundary and verify an appropriate sample of negative results.

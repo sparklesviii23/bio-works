@@ -1,0 +1,28 @@
+\subsection{Mean stress and the area of a specimen}\label{plan:artery}
+Inspection of the published figures, methods, headers and example values preceded this local plan.
+The input is the source workbook for the human conduit artery study~\cite{arterybench}.
+Figure S1c gives force at 325 positions for three sets of specimens.
+The sets contain 26 donor, 50 left heart disease and four PAH curves.
+Figure 1c gives mean true stress for four groups.
+The two groups with left heart disease contain 28 and 22 samples.
+
+Let $F_i(d)$ be force at displacement $d$.
+Use the factor $1+d/5$ and a constant positive initial area for each specimen.
+First fit unrestricted linear coefficients for each group mean on the odd positions.
+Count positions from one.
+Use all 50 curves for each of the two groups with left heart disease.
+Keep the even positions for a numerical check.
+Report rank, condition number, support, signs, error on the even positions and the fit to all positions.
+
+Check the standard errors in the stress table separately.
+Use the sixth degree polynomial of true strain to predict stiffness.
+Compare both the value at 0.5 and the nearest grid value with the distribution of printed values.
+Also compare the first crossing of 1 MPa on the grid with the printed strains.
+No patient label can follow from a column index alone.
+
+A small residual does not establish a unique assignment of specimens.
+Check sensitivity to rounding of the displayed forces and to a change in the degree of the polynomial.
+If exact recovery fails, report the failure.
+Use a scale invariant analysis of the force curves as a separate test.
+Use the donor and left heart disease groups for the primary comparison.
+The four PAH specimens permit only a descriptive check.

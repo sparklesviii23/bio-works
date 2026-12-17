@@ -1,0 +1,662 @@
+\topic{39}{Measurement and analysis at separate sites}
+
+\result
+Two sites can reproduce the coefficients and covariance of a specified regression without the exchange of patient records.
+The result can still disclose information about an individual.
+A separate calculation gives the exact maximum accuracy for one private count.
+A test of transfer found large errors in predictions at the other site.
+
+\subsubsection{Data that have the same names}
+
+The OMOP project mapped data for 6457 of 6622 participants in PH registries.
+Some elements required new concepts~\cite{omop}.
+In January 2026, GoDeep reported more than 45000 participants.
+More than 39000 met the pressure criterion for PH~\cite{godeep,godeep26}.
+Studies of exercise and sotatercept used the TriNetX network~\cite{trifit,trisota}.
+These examples establish that common data models and network analyses exist.
+They do not establish that each center can process the same raw pressure signal, image or molecular measurement.
+
+A comparison requires a definition of each variable.
+For example, let $G$ denote the difference between mean pulmonary artery pressure and wedge pressure.
+Let $B$ be the body surface area, $Q$ the cardiac output, $I=Q/B$ the cardiac index and $P=G/Q$ the resistance.
+The indexed resistance is $Z=G/I=BP$, in Wood units times square meters~\cite{pvunits,guidelines}.
+A change from $BP$ to $P/B$ has a factor of $B^2$ between the numerical values in these units.
+
+\test
+Of 38 magnetic resonance records, 36 have flow data~\cite{mr,mrdata}.
+In all 36 records, $G/I$ reproduces the indexed resistance to $10^{-9}$.
+Division of the recorded resistance by $Q/I$ fails a tolerance of 0.05 in all 36.
+Multiplication by $Q/I$ fails in eight.
+A formula that reproduces a field can also identify dependence between fields.
+
+\begin{proposition}[One area for two sets of measurements]
+Suppose positive intervals specify $Q,I,G,P,Z$.
+The feasible values of $B$ form an interval or the empty set.
+The same result holds for the imaging identities below.
+An area common to both modalities exists exactly when the two intervals intersect.
+\end{proposition}
+\begin{proof}
+For the catheter data use four variables $(1,Q,I,G)$.
+Each measurement gives bounds on $x_i/x_j$.
+For an upper bound $u$ on that ratio, assign length $\log u$ to an edge from $j$ to $i$.
+The reciprocal of a lower bound supplies the reverse edge.
+A negative cycle contradicts the inequalities.
+Otherwise shortest paths give the sharp bounds on $\log Q-\log I$.
+In fact, path distances from a vertex satisfy the inequalities and attain each bound from that vertex.
+Subtract the potential for the constant vertex to fix its value at zero.
+Interpolation gives every intermediate difference.
+The program uses products of rational numbers for the path test.
+
+For imaging, let $E,V,D$ denote right ventricular end-systolic, stroke and end-diastolic volume.
+Use $D=E+V$.
+An interval $[l,h]$ for indexed volume gives $lB\le D\le hB$, or the corresponding bounds on $V$ or $E$.
+Bounds on the ejection fraction give $lD\le V\le hD$ with a fraction on the unit scale.
+Include the left ventricular end-diastolic volume and its index.
+All the constraints are linear.
+Elimination of the volumes leaves an interval for $B$.
+For any common value, the remaining unknowns in the two modalities can vary independently.
+\end{proof}
+
+The primary test permits errors of 0.5 in the volume and indexed volume fields.
+It permits 0.5 percentage point in ejection fraction and $1\,\mmHg$ in $G$.
+Each of $Q,I,P,Z$ has tolerance 0.05 in its own units.
+These tolerances specify the question.
+The spreadsheet does not give a single rule for rounding.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Tolerance & Imaging & Catheter & Both separately & One area & Separate areas only\\
+\midrule
+Half & 17 & 33 & 14 & 2 & 12\\
+Primary & 32 & 34 & 30 & 14 & 16\\
+Double & 32 & 35 & 31 & 22 & 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Of the 30 compatible pairs at the primary tolerances, one requires an area ratio of at least 1.3769 between modalities.
+For the 14 common intervals, the median width is $0.0123\,\mathrm{m}^2$.
+The two records without flow data permit the imaging identities.
+
+\question{Can a single omission resolve each conflict?}
+The test counts the pressure difference as one field.
+The ratio of stroke to end-systolic volume adds no independent measurement.
+The calculation enumerates all sets of omitted fields in order of size.
+Of the 22 conflicts, nine require one omission, ten require two, two require three and one requires four.
+In 19 cases more than one smallest set exists.
+The sets refer to entries in the table.
+An omission does not locate the cause of the discrepancy.
+The acquisition dates and methods can differ.
+
+\subsubsection{The pulmonary pressure fields in the heart failure cohort}
+
+The workbook for the 113 diseased hearts has 15 blank mean pressures~\cite{rvrna,345645}.
+Another 14 values fall below diastolic pressure.
+Thirteen of these values are zero.
+The recorded ratio of right atrial to wedge pressure differs from the quotient by more than 0.005 in one record.
+Both versions reproduce all 113 group assignments with the source criteria.
+
+\question{What can the unreported or incompatible means change?}
+Use the same standardized seven-gene score and adjustment variables as in \secref{17}.
+With the 84 means between the diastolic and systolic measurements, the slope is $0.855\,\mmHg$ per standard deviation.
+Keep those means fixed.
+Permit each of the other 29 means to vary between its two reported pressures.
+The full slope can range from $-2.428$ to $2.568\,\mmHg$.
+
+For a second test, permit deviations of $0.5\,\mmHg$ in the reported pressures.
+Permit 0.005 in each of $I,Z$ and 0.0005 in the atrial ratio.
+The one absent index $I$ can vary from 0.01 to 100.
+Keep the diastolic, systolic, wedge and atrial measurements and all available cardiac indices within these bounds.
+Use the smallest number of omissions among the mean pressure, indexed resistance and atrial ratio.
+A blank carries no cost.
+
+Let $M,W,A,r$ denote the mean pressure, wedge pressure, right atrial pressure and atrial ratio.
+At each record the calculation first restricts $W$ by the condition $rW=A$.
+The feasible interval for $M$ is the intersection of its pressure bounds with the range of $W+IZ$.
+For the product, the four pairs of endpoints give the extrema.
+Each step preserves feasibility because the two remaining factors are independent of $W$.
+
+When the index $Z$ can have either sign, at least 21 entries in 20 records need omission.
+Six records have more than one smallest set.
+All such solutions omit the same 14 incompatible means and one ratio.
+The slope range is $[-0.4255,0.6686]$.
+With $Z\ge0$, at least 23 entries in 22 records need omission.
+The slope range is $[-0.7008,0.6529]$ after a new minimization.
+A more restrictive model can change the set of records that require omissions.
+
+\begin{lemma}[Value of a record check]
+Let $b=\sum_i w_i M_i$ be a coefficient with a fixed design of full rank.
+Suppose each set of possible values for $M_i$ has attained endpoints $l_i,h_i$.
+If records can vary independently, the exact width for $b$ is
+\[
+  \sum_i |w_i|(h_i-l_i).
+\]
+With $k$ exact checks of equal cost, the $k$ largest summands give the maximum decrease in width.
+\end{lemma}
+\begin{proof}
+Choose the high endpoint for a positive weight and the low endpoint for a negative weight.
+Reverse the choices for the minimum.
+The subtraction gives the sum.
+Each exact measurement removes its summand, independent of the measured value.
+\end{proof}
+For the pressure bounds alone, eight checks can halve the width and 20 can remove $90\%$ of it.
+The count for half the width becomes 21 in the second test with signed resistance.
+All these calculations use the design as recorded.
+They give no rule to modify an observation.
+
+\subsubsection{Pressure measurements at different times}
+
+The arterial and wedge marks in SCG-RHC have median absolute separations of 106 and 100 seconds in the two phases~\cite{scg}.
+Only two of 20 baseline pairs and three of 19 repeat pairs have a gap of at most 60 seconds.
+None of the 39 pairs of 20-second windows overlap for a positive time.
+A pressure reference from a different time can affect the test in \secref{20}~\cite{rhcpit}.
+
+\question{Can a change of reference remove the exclusions?}
+Let $W$ denote the constant wedge pressure and $\bar y$ the observed mean arterial pressure.
+Retain the cap $H(W)=4(\bar y-W)$.
+First permit any $W\ge0$ for which $H(W)>0$.
+
+\begin{lemma}[A test at the lower limit of the offset]
+A strict exclusion by Proposition~\ref{prop:parallel} at $W=0$ excludes every $W\ge0$ with this cap.
+\end{lemma}
+\begin{proof}
+Suppose a circuit fits at $W$.
+A separate component with input $2W$ on the active half and zero on the other half has mean $W$.
+Its pressure tends uniformly to $W$ as its time constant tends to infinity.
+The total cap is at most $4(\bar y-W)+2W\le4\bar y$.
+The support inequality at zero holds in the limit.
+This contradicts strict exclusion.
+\end{proof}
+The argument uses the larger class with separate inputs for the exclusion.
+The examples for inclusion use a single common input.
+At zero, four more records fit one component and three more fit multiple components.
+The original 30 fits remain available at their original offsets.
+Of the 17 exclusions, ten persist.
+
+\subsubsection{Removal of the upper bound on the input}
+
+Keep a common nonnegative input, an arbitrary finite number of positive components and a quiet half cycle.
+The input for each example has a finite maximum.
+There is no prescribed upper bound that applies to all examples.
+The pressure tolerance remains $2\,\mmHg$.
+Set $n=2d$ and measure time in sample intervals.
+For each phase, number the observations from $i=0$ to $n-1$, with the first $d$ observations in the quiet interval.
+
+\begin{theorem}[All possible sampled curves in the limit]\label{thm:offset}
+With fixed offset $W$, the closure of the sampled curves is the set
+\[
+  W+\sum_{j=1}^m a_j r_j^i+v_i,\qquad
+  a_j\ge0,\quad 0\le r_j\le1,\quad
+  v_i=0\ (i<d),\qquad v_i\ge0\ (i\ge d).
+\]
+Here $0^0=1$.
+For a free nonnegative offset, use $W=0$ and permit an atom at $r=1$.
+For an arbitrary real offset, the closure is the set
+\[
+ b-\sum_{j=1}^m q_j\sum_{k=0}^{i-1}r_j^k+v_i,\qquad
+ b\in\R,\quad q_j\ge0,\quad 0\le r_j\le1 .
+\]
+An empty sum has value zero.
+\end{theorem}
+\begin{proof}
+At the first sample, let $a_j$ include the weight and the pressure of component $j$.
+During the quiet interval this pressure decreases by a factor $r_j$ per sample.
+Later inputs add a nonnegative amount.
+For a free real offset take $b=W+\sum_j a_j$ and $q_j=(1-r_j)a_j$.
+
+For a fixed offset, the first coordinate bounds the sum of the masses in any convergent sequence.
+For a free real offset, the first two coordinates determine $b$ and $\sum_j q_j$ when $d\ge2$.
+The test uses $d=16$.
+The compact convex hull of each curve of powers therefore suffices for limits of bounded vectors.
+A finite mixture represents each point of that hull.
+For $d=1$, the free real offset permits any second value by a decrease or a positive addition.
+
+For the converse, first put all rates strictly between zero and one by approximation.
+In the real-offset formula use $a_j=q_j/(1-r_j)$ and $W=b-\sum_j a_j$.
+Place the first sample at time 1 and the last at time $n$.
+Apply a periodic unit input from time 0 to $1/2$.
+The quiet interval extends from $1/2$ to $d+1/2$.
+The periodic response at time 1 is
+\[
+  h_j=\frac{\sqrt{r_j}-r_j}{1-r_j^n}>0 .
+\]
+Use coefficient $a_j/h_j$ for this component.
+The response at sample $i$ gives exactly $a_jr_j^i$.
+
+Add a pulse of height $v_i$ and width $\eta<1/2$ before each active sample.
+Add one fast component with coefficient one and time constant $\eta/L$.
+At every sample its difference from $v_i$ is at most $M\exp(-L)$, with $M=\max(1,\max_i v_i)$.
+The original components receive these pulses too.
+Their additional pressure is at most
+\[
+ \eta\sum_i v_i \sum_j
+ \frac{a_j}{h_j}\frac{-\log r_j}{1-r_j^n}.
+\]
+This follows by summation of the periodic exponential kernel.
+Take $L$ large and then take $\eta$ small.
+The resulting common flow gives the required approximation.
+Divide all coefficients by their sum and multiply the input by the same sum to obtain weights that sum to one.
+\end{proof}
+
+\test
+For a dual vector $c$, impose $c_i\le0$ at the active samples.
+For fixed $W$, require $\sum_i c_i r^i\le0$ on $[0,1]$.
+For a free real offset, require
+\[
+ \sum_i c_i=0,\qquad
+ -\sum_i c_i\sum_{k=0}^{i-1}r^k\le0 \quad (0\le r\le1).
+\]
+In each case the scalar product with the observations above the specified offset, divided by $\|c\|_1$, bounds the error from below.
+Use the observations directly for a free real offset.
+A Bernstein polynomial test verifies each inequality on the full interval.
+
+The program bounds the infimum of the error over all phases and all rates.
+It then converts each strict fit to an example with finite parameters.
+The arithmetic uses $\sqrt{r_j}$ on a rational grid and $-\log r_j\le(1-r_j)/r_j$.
+The largest number of components in these examples is six.
+Some pulse widths are less than $10^{-30}$ sample intervals.
+Such examples have no interpretation as measured flow.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Pressure reference & Baseline & Repeat & PH series & All compatible\\
+\midrule
+As recorded & 13/20 & 9/18 & 8/9 & 30/47\\
+Any nonnegative constant & 18/20 & 11/18 & 8/9 & 37/47\\
+Any real constant & 19/20 & 13/18 & 8/9 & 40/47\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Removal of the cap alone gives no additional fits.
+Every test above has a strict result.
+Even an arbitrary real reference fails in seven cycles.
+In one PH trace, the infimum of the error with a free real reference is between 4.7891 and $4.7892\,\mmHg$.
+The model still requires a half cycle with no input.
+The proof gives no exclusion for a model with a different quiet interval or a variable offset within a beat.
+
+\subsubsection{How much drift can account for the difference?}
+
+With no fixed cap, let $W_*$ be the supremum of the feasible nonnegative constant references.
+Theorem~\ref{thm:offset} permits a smaller offset by addition of a constant component in the limit.
+The program maximizes $W$ for each phase.
+For the dual inequalities above and $\sum_i c_i<0$, a necessary bound is
+\[
+ W\le\frac{\sum_i c_i y_i-2\|c\|_1}{\sum_i c_i}.
+\]
+The lower bound uses a strict fit.
+The maximum width of the intervals for $W_*$ in the 29 compatible SCG-RHC cycles is below $0.0001\,\mmHg$.
+
+For a separate timing model, hold the wedge value constant during the arterial window $J$.
+Let $m$ be the measured mean of the other wedge window.
+Assume that the wedge value changes by at most $L$ per second.
+If $D$ is the mean distance of the wedge samples from $J$, then the infimum of $L$ is
+\[
+ L_*=\frac{(m-W_*)_+}{D}.
+\]
+Indeed, each value differs from the constant by at most $L$ times its distance from $J$.
+A function equal to the constant plus $L$ times that distance attains the upper change in the mean.
+If $m$ is feasible, use a constant.
+At a limit, use a sequence of strict fits.
+For 10000 samples at 500 Hz in each window, $D$ equals the absolute gap in seconds minus 9.999.
+
+Of the 18 compatible baseline cycles, eight have a measured wedge mean above the limit.
+The median required change for these eight is $2.330\,\mmHg$.
+The median minimum rate is 1.552 and the largest is $13.497\,\mmHg$ per minute.
+At a limit of 2 per minute, 16 baseline cycles and 11 repeat cycles are compatible.
+This calculation uses a window mean.
+It does not reproduce the individual wedge samples or measure the actual rate of drift.
+
+\subsubsection{Calculation at two sites}
+
+The emulation uses 69 complete records from the CTEPH series and 112 from the series with left ventricular failure~\cite{ct,rvrna,345645}.
+The columns of $X$ are an intercept, site, age, sex and systolic pulmonary artery pressure.
+The outcome $y$ is cardiac index.
+The calculation keeps the two populations distinct.
+The pressure fields and clinical selection processes need independent checks before clinical use.
+
+\begin{proposition}[A distributed estimate and its covariance]
+Suppose the design matrix has full rank and every leverage is below one.
+Two sums of matrices suffice for the pooled least-squares coefficients and the HC3 covariance.
+\end{proposition}
+\begin{proof}
+In the first round sum $[X,y]^\top[X,y]$ over sites.
+Set $G=(X^\top X)^{-1}$ and $b=GX^\top y$.
+Each site uses the same $G,b$ to calculate
+\[
+  h_i=x_i^\top Gx_i,\qquad
+  u_i=\frac{x_i(y_i-x_i^\top b)}{1-h_i}.
+\]
+In the second round sum $u_i u_i^\top$ over records.
+Left and right multiplication of the result by $G$ gives the pooled covariance.
+\end{proof}
+A direct comparison gives maximum differences of $9.33\,10^{-15}$ for coefficients and $4.02\,10^{-16}$ for covariance.
+This check uses the global leverage.
+
+\question{Can a recipient see the site statistics?}
+The test represents a signed integer $v$ as $a$ and $v-a$ modulo $2^{128}$.
+Each entry uses a separate uniform $a$.
+Under this ideal law either share alone is uniform for every $v$.
+Two recipients sum their respective shares.
+Addition of the two totals recovers the sum modulo the same number.
+The program verifies that no integer sum in the regression exceeds the signed range.
+
+The first matrix has 21 distinct entries and the second has 15.
+The four streams of shares contain 2304 bytes before overhead.
+With 12 decimal places in the inputs to each matrix product, the maximum coefficient difference is $4.89\,10^{-15}$ or less.
+The maximum covariance difference is $3.42\,10^{-15}$ or less.
+All calculations ran in one process.
+
+A single recipient can handle the shares without access to the other set.
+The totals still disclose exact summaries.
+With two sites, one site can subtract its contribution to recover the other summary.
+The simulation supplies no network safeguards, protection against collusion or defense against false inputs~\cite{secure}.
+The next tests concern only the specified outputs.
+
+\subsubsection{Transfer to a new patient}
+
+For transfer, omit the site indicator.
+Use the same transformation of the seven genes in both sources.
+The program rechecked all $71\times7$ initial values in the CTEPH archive from the supplied expression table.
+Use $\log_2(1+x)$ for counts per million $x$.
+The earlier score used all measurements at the destination for standardization.
+That comparison gave $R^2=-0.114$ and $-0.218$ in the two directions.
+The calculation below uses training records alone for standardization across individuals.
+One new record suffices for prediction.
+
+\begin{proposition}[Best common linear rule on two fixed samples]
+Let $L_j(b)$ be the residual sum of squares divided by the centered total sum of squares at site $j$.
+Assume full rank at each site and a positive denominator.
+The largest possible smaller value of $R^2$ for the two sites is
+\[
+ 1-\max_{0\le\lambda\le1}\min_b
+       \{\lambda L_1(b)+(1-\lambda)L_2(b)\}.
+\]
+\end{proposition}
+\begin{proof}
+Any weighted mean of the losses is at most their maximum.
+For each weight the weighted mean has a unique minimizer $b_\lambda$.
+The minimum is concave in $\lambda$.
+Its derivative is $L_1(b_\lambda)-L_2(b_\lambda)$ because the derivative with respect to $b$ vanishes.
+At an interior maximum the losses agree.
+At an endpoint maximum the loss with weight one is at least the other loss.
+In both cases the mean equals the maximum loss.
+\end{proof}
+
+The program takes a proposed weight and solves the normal equations again with rational numbers.
+The weighted minimum and the larger individual loss give bounds within $2\,10^{-14}$ on these designs.
+A separate test leaves each person out once and fits the common rule again.
+The two sites contribute training data in that test.
+The transfer tests use only the opposite site.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Transfer to} & Best common &\multicolumn{2}{c}{One person out}\\
+\cmidrule(lr){2-3}\cmidrule(l){5-6}
+Design & LVF & CTEPH & fit & LVF & CTEPH\\
+\midrule
+Clinical & $-0.200$ & $-0.235$ & 0.004 & $-0.023$ & $-0.055$\\
+With standardized mean & $-6.532$ & $-0.357$ & 0.010 & $-0.040$ & $-0.053$\\
+With mean & $-1.080$ & $-0.338$ & 0.007 & $-0.041$ & $-0.058$\\
+With matrix contrast & $-0.529$ & $-0.197$ & 0.024 & $-0.063$ & $-0.018$\\
+With seven terms & $-1.188$ & $-0.320$ & 0.136 & $-0.007$ & 0.043\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each entry is an $R^2$ relative to the mean of the applicable test source.
+LVF denotes left ventricular failure.
+The matrix contrast subtracts the mean of the other four genes from the mean of the three matrix genes.
+For an additive change to any fixed predictor, the best possible error variance is the variance of its residuals.
+From CTEPH to LVF, even the best correction to the intercept gives negative $R^2$ for each of the four RNA designs.
+The numerical agreement of two implementations cannot ensure successful transfer.
+
+\subsubsection{Privacy for a count}
+
+Two inputs are adjacent if one person in a fixed number of eligible positions changes.
+For an event $A$ in the output, differential privacy requires
+\[
+  \Pr(M(D)\in A)\le \exp(\epsilon)\Pr(M(D')\in A)+\delta
+\]
+for each ordered adjacent pair $D,D'$~\cite{nistdp}.
+For pure privacy, $\delta=0$.
+Write $g=\exp(\epsilon)$.
+The tests below have separate outputs.
+The guarantees do not apply to a joint publication of all the results.
+
+Count the records with cardiac index below 2.0 in the reported units.
+This is a numerical test of a count with sensitivity one.
+The threshold gives no treatment recommendation.
+Use independent noise at the sites and permit only the sum to leave the protected calculation~\cite{negbin}.
+
+\begin{proposition}[Minimum number of independent contributions]
+Let $h$ be a positive integer.
+Each site adds the difference of two independent negative binomial variables with shape $1/h$ and success probability $1/2$.
+If at least $h$ independent contributions remain unknown to a recipient, the noisy count has pure privacy with $g=2$.
+For fewer than $h$ positive contributions, the unbounded integer release fails that guarantee.
+\end{proposition}
+\begin{proof}
+With $k$ such sites the two sums have shape $a=k/h$ by multiplication of their probability generating functions.
+For $a=1$, the difference has mass $2^{-|j|}/3$ at integer $j$.
+The ratio of adjacent masses is at most two in either direction.
+For $a>1$, an independent difference with shape $a-1$ adds more noise.
+For $0<a<1$, the individual masses $p_j$ satisfy
+\[
+ p_{j+1}/p_j=(j+a)/(2j+2)<1/2.
+\]
+Thus $\sum_j p_jp_{j+1}<\sum_j p_j^2/2$.
+The mass at zero exceeds twice the mass at one.
+With no noise the count is exact.
+\end{proof}
+
+The variance is $4k/h$.
+At $k=h=2$ the smallest integer radius for at least $95\%$ probability is four people.
+For 181 people this gives 2.21 percentage points.
+At $k=8,h=1$ the radius is 11.
+A rational sum bounds the omitted mass by $10^{-43}$ for the tested cases.
+The calculation also tests addition modulo $2^{128}$.
+Modular reduction preserves the privacy inequality.
+The accuracy calculations use the unbounded law.
+The data release contains no simulated individual shares.
+
+\subsubsection{Best possible accuracy for a private count}
+
+The geometric mechanism has known optimality properties~\cite{ghosh,gupte}.
+The following calculation gives a finite formula for the best uniform coverage of an integer error interval.
+The proof also gives the probabilities for a release that attains the bound.
+
+\begin{theorem}[Uniform coverage at a specified radius]\label{thm:privatecount}
+Let a count take all integer values from 0 to $n$ on a path of adjacent inputs.
+Let $g\ge2$ and let $r$ be a nonnegative integer.
+Use pure privacy with factor $g$.
+For an integer report $Y$, define
+\[
+  d=2r+1,\quad m=\lfloor n/d\rfloor,\quad
+  x=\frac{g^{-r}}{g+1},\quad t=g^{-\lfloor m/2\rfloor}.
+\]
+The smallest possible worst probability of $|Y-\text{count}|>r$ is
+\[
+ q=x\begin{cases}
+ 2(g+1)(1-t)/(g+1-2t),&m\ \text{even},\\
+ [2g-(g+1)t]/(g-t),&m\ \text{odd}.
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+If $m=0$, a constant report covers the range.
+Suppose $m\ge1$.
+For any event of probability $u$ at one input, the maximum permitted probability at a neighbor is
+\[
+ f(u)=\min\{gu,1-(1-u)/g\}.
+\]
+The second bound comes from the complement.
+Superscripts on $f$ denote iterations.
+Put $F=f^d$.
+
+First construct $v_0=q$ and $v_{j+1}=q-1+F(v_j)$ for $0\le j<m$.
+The sequence decreases to $v_m=0$.
+To verify this fact, on $[x,2x]$ there are $r$ multiplications by $g$ and then $r+1$ uses of the second branch.
+Thus $F(u)=1-g^{-r-1}+u/g$.
+For $j\le\lfloor m/2\rfloor$ the recurrence gives
+\[
+ v_j=\frac{(g-g^{-j})q-(1-g^{-j})(g+1)x}{g-1}.
+\]
+For odd $m$ the last value here is $x$, with $F(x)=1-x$.
+For even $m$ it is $q/2$.
+In the even case the preceding value is at least $x$ because $1-q/2\ge F(x)$.
+The formula decreases from $q<2x$.
+This verifies the branch conditions for all steps to the midpoint.
+The identity $F^{-1}(u)=1-F(1-u)$ gives $v_{m-j}=q-v_j$ for the remaining steps.
+
+Now suppose the worst error probability is $p$.
+At count $jd$ write $R_j=\Pr(Y>jd+r)$.
+The same event is the complement of the lower error at count $(j+1)d$.
+Consequently $R_0\le p$ and
+\[
+  R_{j+1}\le p-1+F(R_j).
+\]
+If $p<q$, induction gives $R_m<v_m=0$, which is impossible.
+
+For attainment define the upper tails at count $i$ and integer threshold $s$ by
+\[
+ \Pr_i(Y>s)=
+ \begin{cases}
+ 1,&s<r,\\
+ f^{\,i-a}(v_{\lfloor a/d\rfloor}),\quad a=s-r,&r\le s<n-r,\\
+ 0,&s\ge n-r.
+ \end{cases}
+\]
+A negative exponent uses the inverse.
+The tails decrease with the threshold and determine a probability distribution.
+The slopes of $f$ lie in $[1/g,g]$.
+Each difference of adjacent tails thus satisfies privacy for the corresponding output mass.
+At count $i$ the upper error is $v_{\lfloor i/d\rfloor}$ when $i\le n-d$ and zero otherwise.
+The lower error is $1-F(v_{\lfloor i/d\rfloor-1})$ when $i\ge d$ and zero otherwise.
+Their sum is at most $q$ by the recurrence.
+\end{proof}
+
+\checksim
+For $n=181$ and $g=2$, the best worst coverage at radius three is $180203/196584=0.91667$ to five decimal places.
+At radius four it is $23537/24560=0.95835$.
+The ordinary geometric release already gives $23/24$ at radius four before truncation.
+No private count at this factor can give $95\%$ coverage with a radius of three.
+
+An independent linear program used all output probabilities without imposing the form of the solution.
+For 240 small problems, the largest difference from the formula was below $3\,10^{-16}$.
+Exact checks also recover the probability matrices from a geometric release with values limited to $[0,n]$ and a further random map.
+
+\subsubsection{Release of a noisy regression matrix}
+
+For a second simulation, form
+\[
+  z=6^{-1/2}\bigl(1,\ s,\ (a-50)/50,\ f,\ (p-75)/75,\ (I-2.5)/2.5\bigr)^\top.
+\]
+Use the two values $-1,1$ for site $s$ and sex $f$.
+Here $a$ is age in years and $p$ is systolic pressure in mmHg.
+Limit the entries in parentheses to $[-1,1]$.
+Consider the sum of $zz^\top$.
+Use each diagonal entry once and each upper off-diagonal entry with multiplier $\sqrt2$.
+
+\begin{lemma}[Sensitivity of the matrix]
+The Euclidean sensitivity for replacement at a fixed site is exactly $\sqrt{2}$ on this bounded domain.
+\end{lemma}
+\begin{proof}
+The vector norm equals the Frobenius norm of the matrix.
+For any two records the squared difference is
+\[
+ \|z\|^4+\|z'\|^4-2(z^\top z')^2\le2 .
+\]
+Two corner vectors can agree on the constant, site and sex and have opposite signs in the remaining three coordinates.
+Their norms are one and their inner product is zero.
+\end{proof}
+
+The simulation uses independent Gaussian errors in these coordinates.
+The scale $\sigma$ solves the analytic equation~\cite{balle}
+\[
+ \Phi\left(\frac{\Delta}{2\sigma}-\frac{\epsilon\sigma}{\Delta}\right)
+ -e^\epsilon\Phi\left(-\frac{\Delta}{2\sigma}-\frac{\epsilon\sigma}{\Delta}\right)
+ =10^{-6},\qquad \Delta=\sqrt2 .
+\]
+The assumed mechanism protects the total before its release.
+Set negative eigenvalues of the noisy matrix to zero.
+Use a ridge penalty of one on each of the five predictors, including the intercept.
+Limit predictions to $[0,5]$ in the original units of cardiac index.
+
+Starting with the first eligible record, the test set contains every fifth record from each source.
+There are 144 training records and 37 test records.
+The root mean square error for the training mean is 0.709.
+The ridge model without noise gives 0.726.
+The following intervals are percentiles of 4096 simulations with the data fixed.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$\epsilon$ & $\sigma$ & Median error & Central $95\%$ & Fraction below mean error\\
+\midrule
+$\log 2$ & 8.401 & 1.211 & $[0.755,2.005]$ & 0.0039\\
+2 & 3.154 & 0.873 & $[0.717,1.295]$ & 0.0107\\
+4 & 1.688 & 0.790 & $[0.707,0.982]$ & 0.0300\\
+8 & 0.923 & 0.755 & $[0.704,0.862]$ & 0.0471\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+With one site out and $\epsilon=\log 2$, the median errors are 1.376 and 1.393.
+These results concern one design, scale and estimator.
+They give no general impossibility result for prediction under privacy.
+The numerical simulation tests accuracy only.
+A public simulation seed and a floating-point implementation supply no assurance of privacy in operation.
+
+\subsubsection{Release of one decision}
+
+The last test permits a single yes or no answer.
+Keep the training set fixed and separate from the test set.
+A positive answer reports a smaller empirical loss for a new predictor.
+For each person define the gain as old squared error minus new squared error.
+For an unknown binary outcome use the smaller of the two gains.
+If the predictions and outcomes lie in $[0,1]$, each score lies in $[-1,1]$.
+For the cardiac index test, limit predictions and observations to $[0,5]$ and divide by five.
+
+\begin{proposition}[Best probability for a one-bit report]\label{prop:onebit}
+Suppose every data set with a nonpositive sum of gains permits a probability of at most $\alpha$ for a positive report.
+Let $d$ be the minimum number of replacements to reach this set.
+The maximum probability of a positive report under pure privacy with factor $g$ is $f^d(\alpha)$, with $f$ as in Theorem~\ref{thm:privatecount}.
+\end{proposition}
+\begin{proof}
+On a shortest path from the null set, each step permits at most the update $f$.
+Distance to the set changes by at most one between adjacent data sets.
+Thus the assignment $f^d(\alpha)$ satisfies both probability inequalities on each edge.
+The construction is a distance rule for binary privacy~\cite{binarydp}.
+\end{proof}
+
+Let each score $s_i$ permit separate replacement down to $l_i$.
+Sort $s_i-l_i$ in decreasing order.
+The smallest number of terms with sum at least $\sum_i s_i$ is $d$ for a positive sum.
+No other choice of that many replacements can reduce the sum by more.
+For arbitrary score replacement use $l_i=-1$.
+For a change of outcome alone, take the smaller of the two gains.
+An independent linear program checked 18 finite examples with up to six people and five possible scores per person.
+
+\test
+For ASPIRE, the worst mean gain from the more recent walk is $0.00007033$~\cite{aspdata,aspire}.
+The calculation covers every completion of the 45 unknown outcomes among 177 records in \secref{37}.
+A single replacement suffices to reverse the conclusion.
+This also holds for a change of outcome alone.
+With $\alpha=0.05$ and $g=2$, the best probability of a positive report is 0.10.
+The limit controls the output at each fixed input.
+It is separate from the probability of a sampling error.
+
+The clinical model also has higher loss than the training mean in both directions of transfer.
+For the reverse claim in favor of the mean, the distances on the score table are both one.
+If only the outcomes can change, the distances are three in LVF and two in CTEPH.
+The maximum probabilities then become 0.40 and 0.20.
+
+\limitcase
+These probability bounds concern eligible test positions and fixed predictions.
+They do not protect the training data.
+The exact count, gain, distance, regression and comparison tables cannot all receive the guarantee for one binary output.
+A live system needs a common definition of eligibility and visits, a disclosure policy and a check for repeat use of the same records.
+No hospital transmitted data to this emulation.

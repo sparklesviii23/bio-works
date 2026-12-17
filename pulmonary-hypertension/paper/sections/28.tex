@@ -1,0 +1,221 @@
+\topic{28}{Persistent obstruction after pulmonary embolism}
+
+\result
+A diagnosis after acute pulmonary embolism need not indicate new disease.
+Independent information about initial disease, clearance and distal changes can narrow the range of possible explanations.
+The treatment comparison depends on which patients become eligible for a later procedure.
+
+\subsubsection{When did the disease start?}
+The FOCUS study followed 1,017 patients after acute pulmonary embolism~\cite{focus}.
+Sixteen patients received a diagnosis of chronic thromboembolic pulmonary hypertension (CTEPH).
+The median time to diagnosis was 129 days.
+The estimated cumulative incidence at two years was $2.3\%$ with a 95 percent interval of $1.2$ to $4.4\%$.
+This estimate differs from the crude proportion $16/1017$.
+
+In a subset of 303 patients, experts suspected chronic disease at the initial examination in eight patients~\cite{ctearly,ctearlyconf}.
+Four of the five subsequent cases were in this group.
+In a separate series of 341 patients, expert review identified 27 patients at the initial examination~\cite{ctimage}.
+This group included eight of nine subsequent cases.
+The initial images do not establish the date of onset.
+
+\begin{proposition}[New diagnoses and new disease]
+Suppose $H$ of $D$ subsequent cases had a positive initial assessment.
+Within these cases assume a sensitivity of at least $a$ for pre-existing disease.
+Assume a false positive fraction of at most $b$ among cases with later onset.
+For $a>0$ and $b<1$, the sharp limits on the number $T$ of cases with pre-existing disease are
+\[
+  \max\{0,\lceil(H-bD)/(1-b)\rceil\}\ \le T\le\
+  \min\{D,\lfloor H/a\rfloor\}.
+\]
+\end{proposition}
+\begin{proof}
+A valid table requires $aT\le H\le T+b(D-T)$.
+For sufficiency, allocate $\min(H,T)$ positive assessments to the pre-existing cases.
+The other $H-\min(H,T)$ positive assessments satisfy the second constraint.
+\end{proof}
+For example, set $a=0.8$ and $b=0.2$.
+Each series permits zero or one case of new disease among the subsequent diagnoses.
+These are conditional counts.
+Without the assumptions, the possible number of new cases extends from zero to $D$.
+The data do not establish the assumed accuracy.
+
+\subsubsection{What can remain after the removal of an obstruction?}
+Arterial and venous changes can occur together in CTEPH.
+Human tissue shows changes in small arteries, septal veins and small venules~\cite{ctmicro}.
+A similar pressure gradient in two groups does not establish a common mechanism.
+In an additive model let $B$ be the background resistance.
+Let $M$ be the initial removable resistance and $D$ the initial distal resistance.
+Write
+\[
+ R_0=B+M+D,\qquad R_1=B+(1-c)M+D+\delta,\qquad \Delta=R_0-R_1.
+\]
+Assume $M,D,D+\delta\ge0$, $0<f\le c\le1$ and $|\delta|\le e$.
+
+\begin{proposition}[Sharp limits on removable resistance]
+A decomposition exists exactly when $R_0,R_1\ge B$ and the following interval is nonempty.
+Every $M$ in this interval is possible.
+\[
+ \max(0,\Delta-e)\le M\le\min(R_0-B,(\Delta+e)/f).
+\]
+\end{proposition}
+\begin{proof}
+Let $C=cM$.
+Then $\delta=C-\Delta$.
+The requirements on $C$ are
+\[
+ \max(0,fM,\Delta-e,M-R_1+B)\le C\le\min(M,\Delta+e).
+\]
+Each lower term must be at most each upper term.
+These comparisons give the stated conditions.
+Choose any such $C$ and put $D=R_0-B-M$.
+For $M=0$ take $c=f$.
+For $M>0$ take $c=C/M$.
+\end{proof}
+
+After pulmonary endarterectomy, PVR decreased in 16 of 19 pairs~\cite{ct,249696}.
+The median decrease was 4.05 Wood units.
+Mean pressure decreased in 15 pairs.
+Cardiac index did not increase in five of these 15 pairs.
+Linear programs checked both limits for 36 sets of assumptions.
+With $B=e=0$, the three increases in resistance exclude this model for those pairs.
+At minimum clearance fractions of $0.50$, $0.75$ and $0.90$, respectively 3, 12 and 16 of the other pairs require $D>0$.
+An estimate of anatomical clearance must also specify how that clearance changes resistance.
+Parallel pathways and recruitment can change this relation.
+
+\subsubsection{Selection of tissue and the source of cathepsin S}
+A study of 712 patients reported prior venous thromboembolism in 576 patients~\cite{cthistory}.
+The rates of surgery were $22.6\%$ with this history and $3.7\%$ without it.
+If the denominators are complete, rounding to one decimal place permits only 130 and five operations.
+The share with prior thromboembolism then changes from $80.9\%$ in the full group to $96.3\%$ in the surgical group.
+A surgical series can underrepresent disease without a known prior event.
+
+The study identified cathepsin S as a candidate.
+A separate test used five human endarterectomy specimens from GSE271435~\cite{ctpea,271435}.
+The local specification preceded the analysis of \gene{CTSS}.
+After quality checks, 11,047 barcodes remained.
+The marker rules selected 3,657 myeloid profiles and 1,649 endothelial profiles.
+The rules excluded 38 profiles that met both criteria from these groups.
+The groups accounted for $89.73\%$ and $3.75\%$ of 38,165 retained \gene{CTSS} counts.
+
+Myeloid profiles had a higher concentration in all five specimens.
+The median difference in the base two logarithm of one plus counts per million was $4.03$.
+A two-sided exact sign test gives $p=0.0625$.
+The minimum of three markers gave the same five directions.
+Six additional markers outside the selection rule had the expected directions in every specimen.
+
+\question{Can a mixture explain all the counts in the endothelial group?}
+Use four reference profiles from the same specimen.
+One reference contains the myeloid profiles.
+The other three contain barcodes with 1 to 9, 10 to 50 and 51 to 100 counts.
+These last profiles represent possible sources of background RNA.
+Let $y$ be the vector of observed fractions in the endothelial group.
+The first entry denotes \gene{CTSS}.
+The other entries denote six independent marker choices and the sum of all other transcripts.
+
+\begin{theorem}[Minimum unexplained share]\label{thm:ctss}
+Let each column of a reference matrix have target fraction $c_j$ and remaining fractions $A_{\cdot j}$.
+All entries are nonnegative and each column sums to one.
+Let $y=(y_0,b)$ have unit sum with $y_0>0$.
+Suppose
+\[
+  U=\max\{c^{\mathsf T}x: x\ge0,\ Ax\le b\}
+\]
+is finite.
+Permit a factor $k>0$ on the target entry in each reference before normalization.
+The least fraction of the observed target outside all reference contributions is
+\[
+  \max(0,1-kU/y_0).
+\]
+\end{theorem}
+\begin{proof}
+Absorb the column normalization $1+(k-1)c_j$ into each weight $x_j$.
+The remaining entries require $Ax\le b$.
+The target contribution cannot exceed $kU$ or $y_0$.
+Take a maximizing vector.
+If $kU>y_0$, multiply the vector by $y_0/(kU)$.
+The residual vector is nonnegative.
+Its sum is one minus the total weight of the normalized references.
+Thus the vector supplies a valid remainder and attains the limit.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Specimen & Target counts & Minimum share & Factor for zero & Count model limit\\
+\midrule
+1 & 1150 & 0.831 & 5.92 & 0.514\\
+2 & 47   & 0.935 & 15.45 & 0\\
+3 & 179  & 0.976 & 42.39 & 0.669\\
+4 & 25   & 0.843 & 6.39 & 0\\
+5 & 31   & 0.679 & 3.12 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The minimum shares use $k=1$.
+Exact rational solutions and their dual bounds agree.
+The last column uses simultaneous one-sided limits under a conditional multinomial model for the counts.
+Only two specimens retain a positive lower bound under that model.
+Cell dependence and an unmeasured source can invalidate this interpretation.
+A remainder does not prove synthesis by an endothelial cell.
+
+\question{Does the change in ventricular tissue follow the change in resistance?}
+The 21 clinical pairs in GSE249696 have free wall tissue before surgery and septal tissue after surgery~\cite{ct,249696}.
+The mean change in $\log_2(1+\text{normalized count})$ for \gene{CTSS} was $0.460$ with a 95 percent interval of $0.091$ to $0.828$.
+All 22 pairs with matching identifiers gave $0.495$.
+In ten other hearts the mean septum minus free wall difference was $-0.271$~\cite{291508}.
+Subtraction of this estimate gives $0.731$ with an interval of $0.262$ to $1.200$.
+This calculation assumes that the anatomy effect transfers across groups.
+Three septal pairs gave $0.314$ on the count per million scale with an interval of $-0.680$ to $1.309$~\cite{249694}.
+
+The correlation of ranks for the change in \gene{CTSS} and the change in PVR was $0.176$ in 18 pairs.
+The correlation with the mean change in five myeloid markers was $0.640$ in 21 pairs.
+After subtraction of the marker change, the mean difference was $-0.029$ with an interval of $-0.288$ to $0.231$.
+This subtraction cannot distinguish a change in cell fractions from a common response within cells.
+
+The exploratory arterial comparisons with controls gave opposite directions~\cite{130391,84538,ctartery}.
+The differences were $0.276$ for the mean of three array probes and $-0.692$ for the reverse strand count analysis.
+The series had 14 and three CTEPH specimens, respectively.
+Each had four controls.
+Neither comparison tests the original distinction by thromboembolism history.
+
+\subsubsection{What does random allocation establish about treatment order?}
+RACE enrolled 105 patients with inoperable CTEPH~\cite{race}.
+At week 26 the geometric mean PVR was $39.9\%$ of baseline after initial balloon pulmonary angioplasty.
+It was $66.7\%$ after initial riociguat.
+Treatment-related serious adverse events occurred in 22 of 52 and five of 53 patients.
+At week 52 the ratio of geometric means by initial allocation was $0.91$ with an interval of $0.79$ to $1.04$.
+The second period permitted additional treatment.
+
+Of 53 patients with initial riociguat, 36 subsequently had angioplasty.
+Five of these 36 had a serious adverse event related to angioplasty.
+Let $S$ indicate a patient who would receive later angioplasty under the drug-first strategy.
+Let $s=\Pr(S)$, $p$ be the risk with immediate angioplasty and $r$ the risk with later angioplasty conditional on $S$.
+Assume random allocation, consistent event definitions, complete observation and no interference between patients.
+
+\begin{proposition}[Comparison in patients who would have later angioplasty]
+For $s>0$ the difference in procedure risk, later minus immediate, in this group lies in the sharp interval
+\[
+ \left[r-\min(1,p/s),\quad r-\max(0,(p+s-1)/s)\right].
+\]
+\end{proposition}
+\begin{proof}
+The overlap of $S$ and an event under immediate angioplasty can range from $\max(0,p+s-1)$ to $\min(p,s)$.
+Divide by $s$ and subtract the result from $r$.
+Any overlap in the interval permits a two by two probability table.
+Within $S$ assign the later event with probability $r$ independently of the immediate event.
+\end{proof}
+
+The sample fractions give limits of $-151/312$ and $-11/936$.
+The upper limit is only 1.18 percentage points below zero.
+For an upper limit below zero the inequality $p>1-s+sr$ must hold.
+The comparison is thus $22/52$ against $22/53$.
+A one-sided exact test gives $p_{\rm test}=0.546$.
+Simultaneous binomial limits give a conservative 95 percent outer interval of $-0.965$ to $0.330$.
+Selection and sample size both matter.
+This result concerns events related to the procedure.
+It does not compare all harms during both strategies.
+
+\limitcase
+The operable population requires separate evidence~\cite{guidelines}.
+No calculation here establishes the best order of surgery, angioplasty and medication.
+The frequency of new clot organization, recurrence and distal disease in an individual remains unknown.

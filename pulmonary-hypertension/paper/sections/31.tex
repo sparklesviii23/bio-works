@@ -1,0 +1,634 @@
+\topic{31}{Blood and lung measurements}
+
+\result
+The available blood data do not establish an individual measure of change in the pulmonary arteries.
+A blood test can separate two groups even if it gives little information about the lung score within a group.
+Three different tests show the distinction.
+The first uses separate studies of patients.
+The second uses two tissues from the same donor.
+The third checks the identity of a small RNA signal in a different type of PH.
+
+\subsubsection{Which samples and which genes enter the comparison?}
+
+The original analysis used peripheral blood mononuclear cells from GSE33463~\cite{archive,33463}.
+The comparison included 30 cases of idiopathic PAH, 42 cases with systemic sclerosis and 41 controls.
+It excluded the other 27 samples.
+The two lung series give 14 cases with 11 controls and 58 cases with 25 controls~\cite{113439,117261}.
+The first series excludes one case of chronic thromboembolic PH.
+The second uses donor lungs as controls.
+
+Each score uses the mean of gene values after standardization within the series.
+All seven genes in the matrix score have measurements in each series.
+A second score uses \gene{BMPR2}, \gene{ACVRL1} and \gene{ENG}.
+This score measures receptor gene expression.
+It cannot measure the functional reserve of a receptor.
+
+The public series matrices reproduce all 4,729 available values for the 22 genes.
+The maximum absolute difference is less than $2\times10^{-15}$.
+The case mean for the seven genes in blood exceeds the control mean by 0.211 units.
+The HC3 interval is $[0.079,0.342]$.
+The corresponding differences are 0.219 for idiopathic disease and 0.204 for disease with systemic sclerosis.
+The receptor difference in the full blood comparison is 0.050 with interval $[-0.144,0.244]$.
+
+\question{How well do the original predictors work?}
+The fit uses 12 other genes from the same sample.
+A repeat of the six outer folds and five inner folds gives the same 144 coefficients and 144 predictions within $10^{-9}$.
+The matrix score gives $R^2=0.034$ and rank correlation 0.280.
+The receptor score gives $R^2=0.460$ and rank correlation 0.711.
+The target and the predictors share the same assay.
+The original target scales use all samples in the series.
+
+The lung analysis applies the mean of the six coefficient vectors to each standardized lung profile.
+The original rule gives zero weight to a missing standardized value.
+For \gene{INHBA} and \gene{INHBB}, the platform repeats one symbol and one gene number twice in each annotation.
+The original analysis restored \gene{INHBA} in GSE117261.
+Use of both unambiguous records in both studies adds 133 values.
+Table~\ref{tab:lungtransfer} gives the rank correlations.
+
+\begin{table}[htbp]
+\centering
+\caption{Prediction within lung tissue with weights from blood. No row uses a patient with both tissues.}
+\label{tab:lungtransfer}
+\begin{tabular}{lrrrr}
+\toprule
+&\multicolumn{2}{c}{Seven genes}&\multicolumn{2}{c}{Three receptors}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Series&Original&Both genes&Original&Both genes\\
+\midrule
+GSE113439&$-0.297$&$-0.297$&$-0.310$&$-0.266$\\
+GSE117261&$-0.163$&$-0.148$&$-0.031$&$-0.031$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\question{Does the choice of weights explain the result?}
+Consider any common linear combination of the 12 predictors.
+Use the case samples only.
+Center each predictor and the target within each series.
+Divide each column by its Euclidean norm.
+Round to the nearest multiple of $10^{-10}$.
+Center again to remove the residual mean.
+
+\begin{proposition}[Best common correlation]\label{prop:commonblood}
+Let $G_i=X_i^\top X_i$, $c_i=X_i^\top y_i$ and $d_i=y_i^\top y_i$ for series $i$.
+The columns of $X_i$ contain the predictors.
+The vector $y_i$ contains the target.
+A common positive factor can multiply all three products in a series.
+Suppose $G_i$ is positive definite and $d_i>0$.
+Put
+\[
+ R_*=\max_{w\ne0}\min_i\frac{c_i^\top w}{\sqrt{d_i w^\top G_i w}}.
+\]
+Let $m_i\ge0$ have positive sum.
+Suppose that vectors $z_i$ satisfy
+\[
+ \sum_i z_i=\sum_i m_i c_i,\qquad
+ z_i^\top G_i^{-1}z_i\le b^2 m_i^2d_i,\qquad b\ge0.
+\]
+Then $R_*\le b$.
+Any common vector gives a lower bound.
+\end{proposition}
+\begin{proof}
+The maximum exists on the unit sphere.
+The Cauchy--Schwarz inequality gives
+\[
+ \sum_i m_i c_i^\top w
+ =\sum_i z_i^\top w
+ \le b\sum_i m_i\sqrt{d_i w^\top G_i w}.
+\]
+If all the correlations exceed $b$, the left side exceeds the right side.
+This contradiction proves the bound.
+\end{proof}
+
+All eight fits have integer witnesses and bounds.
+An exact check uses the integer moments in the results files.
+For the seven genes the result is
+\[
+ 0.3558118248\le R_*<0.3558118249 .
+\]
+For the receptor genes the interval is $[0.4993731628,0.4993731629)$.
+Thus a common positive fit exists.
+A correlation of one half in all three series is impossible for either target under these rules.
+
+\begin{table}[htbp]
+\centering
+\caption{Common weights from two series. Each test uses the series that the fit omits.}
+\label{tab:commonweights}
+\begin{tabular}{lrrrr}
+\toprule
+&\multicolumn{2}{c}{Seven genes}&\multicolumn{2}{c}{Three receptors}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Test series&Fit minimum&Test&Fit minimum&Test\\
+\midrule
+GSE33463&0.522&$-0.134$&0.568&$-0.064$\\
+GSE113439&0.363&0.058&0.609&0.041\\
+GSE117261&0.476&0.063&0.664&0.042\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The fits give small or negative correlations in the omitted series in Table~\ref{tab:commonweights}.
+In 58 of 999 random permutations the common maximum for the seven genes exceeds the observed value.
+The bounds separate all draws from that value.
+The probability estimate with the original arrangement is $59/1000$.
+The test assumes exchangeability within each series under a joint null hypothesis.
+These checks do not estimate the correlation between blood and lung in the same patient.
+
+\question{What can separate cohorts identify?}
+Suppose the 72 blood scores and 58 lung scores from GSE117261 define two empirical distributions in a common population.
+A joint distribution can have any Pearson correlation from $-0.9905$ to $0.9931$, to four decimal places.
+To see this, split the masses on a common probability grid.
+For two ordered pairs, the gain from concordant pairing is $(x_2-x_1)(y_2-y_1)\ge0$.
+Repeated exchanges give the maximum with equal order and the minimum with opposite order.
+The means and variances stay fixed.
+Mixtures of these two joint distributions give all intermediate values.
+A separate linear program on the $72\times58$ mass table gives the same limits.
+The common population is an assumption.
+The two studies give no individual links.
+
+\subsubsection{A direct test in 467 donors}
+
+GTEx version 8 has 755 whole blood profiles and 578 lung profiles~\cite{gtex8,gtexpaper,gtexnames}.
+Of these, 467 donors have one of each.
+The primary test uses the same seven genes after the transformation $\log_2(1+\mathrm{TPM})$ in each tissue.
+The rank correlation is 0.0692.
+The donor bootstrap interval is $[-0.0202,0.1588]$.
+Of 19,999 random pair permutations, 2,665 give an absolute correlation at least this large.
+The corrected probability estimate is 0.1333.
+
+Removal of one donor at a time gives 0.0636 to 0.0757.
+The correlation is 0.738 for \gene{XIST} and 0.631 for the erythroid markers.
+Sex can explain part of the first control result.
+Neither control alone establishes correct sample identity.
+Of 20,000 panels with similar expression and detection profiles, 52.45\% give a correlation at least as large as 0.0692.
+
+Adjustment for age class, sex and death category leaves a partial rank correlation of 0.041.
+The technical check also includes the collection site, RNA integrity and ischemic time in each tissue.
+In 460 complete pairs, the result falls from 0.080 to 0.034.
+An additional adjustment for erythroid and white cell markers gives 0.045.
+These markers can remove a shared biological signal.
+
+\question{How much can a change in the links affect the answer?}
+Hold the two sets of ranks fixed.
+Count each donor whose partner changes once.
+Thus an exchange between two donors costs two changes.
+Table~\ref{tab:rankchanges} gives exact minima.
+The exercise makes no claim of an error in GTEx.
+
+\begin{table}[htbp]
+\centering
+\caption{Minimum number of changed links among 467 pairs for each limit on rank correlation. Site refers to the blood collection center.}
+\label{tab:rankchanges}
+\begin{tabular}{lrrrr}
+\toprule
+&\multicolumn{3}{c}{Seven genes}&\gene{XIST}\\
+\cmidrule(lr){2-4}
+Restrictions on an exchange&$\rho\le0$&$\rho\ge0.25$&$\rho\ge0.50$&$\rho\le0$\\
+\midrule
+None&8&20&60&86\\
+Same site and sex&8&21&62&Impossible\\
+Same site, sex and age class&8&24&77&Impossible\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}[Cost of a change in parity]\label{lem:linkcost}
+Let $p$ maximize an assignment score with integer entries $C_{ij}$ on the permitted links.
+Let $v_j-v_i\ge C_{i,p(j)}-C_{i,p(i)}$ for each permitted replacement.
+Give edge $i\to j$ the cost
+\[
+ L_{ij}=v_j-v_i-C_{i,p(j)}+C_{i,p(i)}
+\]
+and the bit
+\[
+ b_{ij}=\bigl({\bf1}_{i\ne p(j)}+{\bf1}_{i\ne p(i)}\bigr)\bmod 2 .
+\]
+An assignment with a different parity of changed links loses at least the cost of the least expensive cycle with odd bit sum.
+If no such cycle exists, the parity cannot change.
+\end{lemma}
+\begin{proof}
+A second assignment has the form $p\circ q$ for a permutation $q$.
+The sum of the edge costs for $i\to q(i)$ equals the score loss because the potentials cancel.
+Each cost is nonnegative.
+The sum of the bits gives the change in parity.
+At least one cycle of $q$ has odd sum when the parity changes.
+This proves the assertion.
+Conversely, an odd cycle alone defines a permitted change with that cost.
+\end{proof}
+
+\test
+Write $x,y$ for twice the midranks minus $n+1$.
+Then $\rho=x^\top y/(\|x\|\|y\|)$.
+For a desired direction $\sigma=\pm1$ the gain from link $i\to j$ is $\sigma x_i(y_j-y_i)$.
+Subtract a rational penalty $\lambda\ge0$ for each changed link.
+Clear all denominators to get $C$.
+The potentials in Lemma~\ref{lem:linkcost} certify the penalized maximum because their differences sum to zero.
+Addition of the penalty for $k$ changes gives an upper bound on the gain with at most $k$ changes.
+
+In eight checks the first bound leaves a possible odd value of $k$.
+The optimum at the chosen penalty has an even number of changes.
+For seven unrestricted changes in the first row, the maximum permitted loss is 257,254 in the integer scale.
+The search excludes every odd cycle with cost at most this amount.
+An explicit permutation reaches the target with eight changes.
+Exhaustive enumeration checks the parity algorithm on 84 small problems at two cost limits.
+
+\subsubsection{Prediction from all 56,200 blood measurements}
+
+In 20 random partitions of the 460 complete pairs, the median test $R^2$ for the blood score is $-0.004$.
+The seven separate genes give 0.037.
+Donor and blood sample characteristics give 0.103.
+Addition of the seven genes to these characteristics gives 0.092.
+
+A second test uses all 56,200 blood features.
+The two largest collection sites have 325 and 130 pairs.
+The third site has five pairs.
+For each direction between the first two sites, the training samples determine the lung score scale and the ridge penalty.
+The denominator in $R^2$ is the squared error of the training mean in the test set.
+The covariates have no penalty.
+
+\begin{table}[htbp]
+\centering
+\caption{Prediction of the lung score at another collection site. The last column gives the gain over the covariates alone.}
+\label{tab:allblood}
+\begin{tabular}{lrrrr}
+\toprule
+Train to test&Covariates&With seven genes&With all genes&Gain\\
+\midrule
+325 to 130&0.108&$-0.389$&0.112&0.004\\
+130 to 325&0.236&0.107&0.236&0.000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The primary gain is 0.0039 with a bootstrap interval from $-0.0472$ to 0.0585.
+The reverse fit selects the infinite penalty.
+Neither direction meets both comparison limits of $R^2\ge0.25$ and a gain of at least 0.05.
+These are analysis limits.
+They have no clinical interpretation.
+Random folds and intact isolation batches give respective gains of 0.0084 and 0.0072 with all three sites.
+
+Without covariates, the full blood profile gives $R^2=0.066$ and 0.175 for the lung score in the two directions.
+The same tests give 0.928 and 0.676 for lung \gene{XIST}.
+The fitted model can recover some shared variation.
+It gives no general limit on nonlinear predictors.
+GTEx measures whole blood and bulk lung in a general donor population.
+It gives no direct test of blood mononuclear cells against arterial lesions in PAH.
+
+\subsubsection{The identity of a small RNA signal}
+
+The SIOVAC studies concern persistent PH after correction of valve disease~\cite{325715,325416}.
+The messenger RNA series has 146 records.
+One suffix differs between the expression table and the sample list.
+The primary comparison keeps 115 cases and 30 controls with exact labels.
+After adjustment for batch and sex, the difference for \gene{BMPR2} is 0.023 on the $\log_2(1+\mathrm{FPKM})$ scale, with $p=0.651$.
+The seven-gene difference is 0.147 with $p=0.0549$.
+The two-test correction gives 0.110 for the latter.
+A separate study found lower blood \gene{BMPR2} in several PH groups with another assay~\cite{carrierblood}.
+
+There are 142 small RNA profiles and 141 exact matches between assays.
+Sex and group agree in all 141.
+No partial correlation with \gene{BMPR2} passes the correction for 240 tests.
+The smallest adjusted value is 0.116.
+The shared labels do not establish the identity of the aliquots.
+
+\question{Do two significant labels give two signals?}
+Among 240 expressed labels, 43 pass the Benjamini--Hochberg correction before adjustment for sex and batch.
+Three pass after adjustment.
+Two of these have identical counts in all 142 samples.
+They are hsa-miR-550a-3p and hsa-miR-550b-2-5p.
+Call them A and B in that order.
+The 240 labels give 233 distinct count vectors.
+Two vectors pass after adjustment.
+Among 65 people from batches with both groups, only the shared vector passes, with a difference of $-0.748$ and $q=0.0283$.
+
+Five strata of batch and sex have both groups.
+They contain 35 cases and 29 controls.
+A separate test uses 25,000 permutations within these strata.
+The maximum absolute statistic gives an adjusted probability of 0.0186 for the shared vector.
+The Benjamini--Hochberg correction of the individual permutation estimates gives 0.0652.
+These two corrections use different reference distributions.
+
+There are eight pairs of labels in the six sets of duplicate profiles.
+In miRBase release 22, five pairs have identical mature sequences.
+The other three pairs are exact reverse complements~\cite{mirbase22,mircurrent}.
+A and B are in the latter set.
+Both have length 22 in release 22.
+In the later reference files their lengths are 23 and 18.
+The reverse complement of the shorter entry occurs within the longer one.
+The precursor records also include a reverse complementary pair.
+Equal counts cannot specify which orientation produced the reads.
+The distinction between an observation and a molecular state also applies in Section~\ref{sec:rnamodel}.
+
+\test
+The first check uses the first 8\,MiB of each compressed file in the European Nucleotide Archive~\cite{ena}.
+These portions give 68,509,749 complete records out of 2,111,389,468.
+A total of 717 records start with the release 22 sequence for A.
+They occur in 131 samples.
+No record starts with the sequence for B.
+An exact match at any position gives 719 and zero.
+For the later references the corresponding counts at any position are zero and 141.
+A count therefore needs a reference version, an orientation and a rule for the ends.
+
+After division by the read totals, the rank correlation between exact starts for A and supplied counts is 0.707.
+The conditional contrast for A in the first portions is $-0.306$ on the $\log_2(1+x)$ scale for counts per million reads.
+A file prefix need not be a random sample.
+A complete check of the records outside each prefix addresses that limitation.
+
+\begin{proposition}[Exact reference distribution for a log contrast]\label{prop:logperm}
+For each sample put $q_i=1+10^6 c_i/d_i$, with nonnegative integer count $c_i$ and positive integer denominator $d_i$.
+Let $k_s$ of the $n_s$ members of stratum $s$ have a case label.
+For an allocation $A$ put
+\[
+ S(A)=\sum_{i\in A}\log q_i,\qquad
+ C=\sum_s \frac{k_s}{n_s}\sum_{i\in s}\log q_i .
+\]
+The two-sided test of the absolute stratum-adjusted contrast counts values at or beyond the two limits
+$S(A_{\rm obs})$ and $2C-S(A_{\rm obs})$.
+A finite comparison of rational products suffices for every tie.
+\end{proposition}
+\begin{proof}
+Subtraction of the stratum means gives the numerator $S(A)-C$.
+The denominator depends only on the stratum sizes and counts.
+The absolute value gives the two limits.
+Multiplication by a common denominator of all the rational coefficients gives integer exponents.
+Exponentiation preserves order and gives products of rational numbers.
+If both limits coincide, every allocation counts once.
+\end{proof}
+
+The pairs $(n_s,k_s)$ are $(3,1),(18,11),(21,12),(10,7),(12,4)$.
+Their binomial coefficients give 1,666,887,846,624,000 allocations.
+The comparison uses bounds on partial sums and exact products near the limits.
+An exponent of 315 clears the denominators at the reflected limit.
+Fourteen small exhaustive tests include ties and small differences.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact two-sided counts for one selected profile. The probabilities have no correction for selection.}
+\label{tab:prefixcount}
+\begin{tabular}{llrr}
+\toprule
+Source&Denominator&Extreme allocations&Probability\\
+\midrule
+A, first portions&Reads in the portions&609,501,521,575,423&0.365652\\
+Supplied counts&All reads&198,288,479,139&0.000119\\
+Supplied counts&Sum for the sample&419,887,729,184&0.000252\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% WHOLE_FILE_RESULTS
+
+\subsubsection{Alternative blood measurements}
+
+Plasma cell-free DNA has an association with outcome in PAH~\cite{cfdna}.
+In cohort B the numbers of deaths or transplants in the three concentration groups are $14/54$, $23/53$ and $35/54$.
+The crude ratio for the highest and lowest groups is 2.50 with a log scale interval of $[1.53,4.09]$.
+This calculation ignores the time at risk.
+Multiple cell types can contribute DNA to plasma.
+
+A study of endothelial microparticles found higher baseline concentrations of CD62e-positive particles in patients with a subsequent adverse event~\cite{vesicles}.
+Seven of 21 patients had an event.
+The tissue and plasma protein measurements in \secref{21} also concern different specimens~\cite{protein}.
+The imaging measurements in \secref{40} describe ventricular function.
+Each alternative needs a specified reference for the process of interest.
+
+\question{Can a serum protein indicate a source in the lung?}
+A study of the extracellular domain of NOTCH3 gives measurements in the pulmonary artery and left atrium of ten people with idiopathic PAH~\cite{notch,notchdata}.
+Extended Data Figure~5 gives the two values for each person.
+The marker positions give approximate means of 19.42 and 34.71\,ng/ml in the artery and atrium.
+All ten differences are positive.
+Under independent symmetric signs, the two-sided probability is $2/2^{10}=0.00195$.
+
+The smallest difference is approximately 9.15\,ng/ml.
+At two pixels of vertical error on each marker, it remains above 8.56\,ng/ml at the fitted scale.
+A separate test uses the upper arterial and lower atrial ends of the displayed standard deviation bars.
+With another two pixels of error on each end, the minimum still exceeds 4.83\,ng/ml.
+These bars do not give a confidence interval for the difference.
+
+\begin{proposition}[Unmeasured inflow]\label{prop:unmeasured}
+Let $r$ be the measured atrial to arterial concentration ratio.
+The sampled branch supplies a fraction $f\ge f_0$ of the input.
+The other branch has at most $b$ times the sampled concentration, with $b\ge1$.
+Let $\eta$ bound the product of the relative output assay factor and the input to output plasma flow ratio.
+At steady state the output to input mass rate ratio has the sharp lower bound
+\[
+ \frac{r}{\eta\{f_0+(1-f_0)b\}} .
+\]
+\end{proposition}
+\begin{proof}
+Divide all input concentrations by the true concentration in the sampled branch.
+The mean input concentration is at most $f+(1-f)b$ on this scale.
+It decreases with $f$ for $b>1$.
+The flow and assay factors together reduce the measured ratio by at most the factor $\eta$.
+Setting all three quantities at their adverse limits gives equality.
+\end{proof}
+
+With two pixels of error the smallest lower bound on $r$ is 1.363 for the markers and 1.191 for the adverse bar ends.
+For example, set $f_0=1/2$ and $\eta=1$.
+All ten lower bounds exceed one if $b<1.38$ in the second calculation.
+At $b=1.5$, eight still exceed one.
+These assumptions are sensitivity values.
+The figure establishes a concentration difference.
+Identification of a cellular source or the rate of production requires additional measurements.
+
+\subsubsection{A check of the NOTCH3 threshold}
+
+The serum study reports areas of 0.98, 0.97 and 0.94 for idiopathic PAH against controls in San Diego, Phoenix and Boston~\cite{notchdata}.
+The study reports no similar elevation in several other group 1 subtypes.
+The threshold of $13.0$\,ng/ml came from the first site.
+A comparison against healthy controls does not give the performance among patients with other causes of PH.
+
+The Boston site has 51 controls.
+The closest specificities to 97\% are $49/51=96.08\%$ and $50/51=98.04\%$.
+Neither rounds to 97\%.
+A check enumerates the counts for all three sites and their sum.
+The check uses sensitivity, specificity, precision, recall and the $F_1$ score at one cutoff.
+An additional tolerance of at least 0.42156 percentage points beyond the stated rounding is necessary.
+A tolerance of 0.42157 suffices.
+
+For example, the numbers of true and false positives can be $(93,17)$, $(129,7)$ and $(85,2)$ at that tolerance.
+The pooled values are $(307,26)$.
+This example also gives the 307 cases above the cutoff in the survival plots.
+In the untreated group the text also gives sensitivity 0.88 and recall 0.84.
+They must agree for one positive class, one threshold and the same observations.
+The data do not establish which convention or subset caused the differences.
+
+\subsubsection{Can one risk table give the published survival comparisons?}
+
+Figure~4 of the serum study gives two groups of 34 and 307 people~\cite{notch,notchdata}.
+The annual numbers at risk are $(34,34,32,30)$ and $(307,262,221,169)$.
+The text gives annual counts of $(36,29,37)$ deaths, $(7,11,12)$ losses and $(2,3,5)$ transplants.
+Their sums exactly equal the annual decreases in the risk sets.
+Assume no late entry, no repeated exits and the stated three-year observation period.
+A transplant censors the death analysis and counts as an event for the composite outcome.
+
+The lower concentration group has a visible step before one year in both panels.
+The table allows no exit from this group in the first year.
+The following check first keeps the table and the final height of the curve.
+A second check changes the first annual counts from $(34,262)$ to $(33,263)$.
+Both checks keep all three annual totals.
+
+\begin{lemma}[Number of events from a final height]
+Suppose a group starts with $n$ people and ends with $a>0$ people still at risk.
+For $d$ events the final product limit estimate satisfies
+\[
+ \frac a{a+d}\le \widehat S\le \frac{n-d}n .
+\]
+\end{lemma}
+\begin{proof}
+Put all censor times before all events for the lower bound.
+Each event then uses the smallest possible risk set.
+Put all censor times after all events for the upper bound.
+Both products telescope.
+An event block with ties gives the same product as consecutive single events without censoring.
+\end{proof}
+
+The final proportions in the two graphs are approximately 0.883 and 0.882.
+A vertical error of 1.5 pixels at the two axis positions and at each final height gives upper bounds of 0.907 and 0.906.
+Three events permit a minimum of $30/33=0.9091$.
+Thus both outcomes require four events in the lower group at this error limit.
+At two pixels, either three or four events are possible.
+
+\begin{proposition}[Information for a binary hazard ratio]\label{prop:coxlimit}
+Consider an ordinary unpenalized Cox fit with a fixed binary indicator.
+Use distinct event times or the Breslow or Efron rule for ties.
+Let $D$ be the event count and $L$ the count in the lower group.
+At a finite interior optimum the information for the coefficient is at most $L(1-L/D)$.
+Adjustment for nuisance coefficients cannot increase this upper bound.
+\end{proposition}
+\begin{proof}
+For each of the $D$ denominator terms, let $p_j$ be the fraction of the risk weight in the lower group.
+The score equation gives $\sum_j p_j=L$.
+The negative second derivative in the coefficient direction is
+\[
+ \sum_j p_j(1-p_j)=L-\sum_jp_j^2\le L-L^2/D.
+\]
+Elimination of the other coefficients subtracts a nonnegative quadratic form.
+\end{proof}
+
+The two printed hazard ratios are 3.32 for death and 3.67 for the composite.
+The printed intervals are $[1.8,6.0]$ and $[2.1,6.5]$.
+For a conventional 95\% Wald interval, the ratio of upper to lower limit is at least
+\[
+ \exp\left(2\Phi^{-1}(0.975)\big/\sqrt{L(1-L/D)}\right).
+\]
+With $L=4$, the two lower bounds are 7.386 and 7.359 to three decimal places.
+Rounding permits at most 3.458 and 3.196 in the publication.
+The two widths need at least 12 and 13 events in the lower group.
+This calculation does not apply to a continuous covariate, a robust sandwich estimate or a different statistical model.
+
+\question{Are the hazard ratios themselves possible?}
+Yes.
+One synthetic order of the same annual exits gives 3.32006 and 3.67228 with no event ties.
+A second order with the one-year change gives 3.32024 and 3.67486.
+Integer comparisons of the score at both rounding limits verify each result.
+An independent Cox fit in R gives the same point estimates.
+The first order gives ordinary intervals of approximately $[1.22,9.03]$ and $[1.35,9.96]$.
+An event order that gives the reported point estimates need not give the reported intervals.
+
+\subsubsection{An exact test over all event orders}
+
+At one event time let $a$ and $b$ be the two numbers at risk.
+Put $N=a+b$, $p=a/N$ and let $l$ of the $k$ events occur in the lower group.
+The usual log-rank numerator and variance are
+\[
+ U=\sum(kp-l),\qquad V=\sum kp(1-p)\frac{N-k}{N-1}.
+\]
+The reported tests give $P<0.001$ for each outcome.
+The annual counts permit an exact upper bound on the test statistic.
+
+\begin{theorem}[Annual risk sets and the largest log-rank statistic]\label{thm:yearlyrank}
+For the stated annual counts with four events in the lower group, the largest $U^2/V$ is less than 7.188 for death.
+It is less than 8.504 for death or transplant when all ten transplants occur in the higher group.
+The bounds permit ties and any order of withdrawals within each year.
+\end{theorem}
+\begin{proof}
+In either comparison $U>0$ and $U/(2V)<1$.
+Indeed $p\ge30/341$, $p\le34/199$ and $k\le42$.
+Thus $(1-p)(N-k)/(N-1)>1/2$.
+For each order,
+\[
+ U^2/V=\max_{0\le t\le1}4t(U-tV).
+\]
+For fixed $t$ maximize $U-tV$ first.
+The contribution per event before subtraction of the lower group count is
+\[
+ g=p-tp(1-p)\omega,\qquad \omega=\frac{N-k}{N-1}.
+\]
+This function increases with $a$ and decreases with $b$.
+For fixed $b$, its derivative in $a$ has the sign of
+\[
+ 1-t\left((1-2p)\omega+
+               p\,\frac{N}{N-1}(1-\omega)\right)>0 .
+\]
+For fixed $a$, an increase in $b$ decreases $p$ and increases $\omega$.
+Both changes decrease $g$.
+
+Move all higher group censor times to the start of the year.
+Move all lower group censor times to its end.
+For a fixed list of block sizes, place the higher group events as early as possible.
+This keeps $a$ as large as possible at every subsequent block.
+For the composite, each transplant needs a distinct block with a higher group event.
+Reserve one such event for each required block that remains.
+If there are $H$ higher group events and $m$ transplants, the maximum cumulative number after $j$ events in $s$ blocks is
+\[
+ \min\{j,H-\max(0,m-s)\}.
+\]
+This gives a feasible order for every partition with at least $m$ blocks.
+The transplant dates are distinct and in the interiors of the stated years.
+
+For each year a finite recursion retains the greatest sum at each event count and block count.
+Each possible next block gives one transition.
+The block count can stop at $m$ for the constraint.
+Addition of the three maxima gives a line $U-tV$ for an optimal order at $t$.
+All the quantities are rational.
+
+Start with optimal lines at 0 and 1.
+For two successive lines, calculate their intersection and optimize there.
+If the new value is equal to the old value, no line can improve between the two tested arguments.
+This follows by linear interpolation on each side of the intersection.
+If the new value is larger, insert the new line and repeat.
+The set of possible lines is finite.
+For each retained order evaluate $U^2/V$.
+The largest value is exact because a maximizing order must maximize $U-tV$ at $t=U/(2V)$.
+
+For the original table the two searches retain 213 and 241 distinct pairs $(U,V)$.
+The maxima are approximately 7.187475 and 8.503860.
+The files give the exact fractions and orders that attain them.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Smallest two-sided log-rank probability from the usual chi-square reference with one degree of freedom. Four lower group events are fixed.}
+\label{tab:notchorders}
+\begin{tabular}{lrr}
+\toprule
+Annual count assumption&Death&Death or transplant\\
+\midrule
+Original, distinct events&0.007389&0.003619\\
+Original, ties permitted&0.007341&0.003544\\
+One change at year one, distinct events&0.007885&0.003889\\
+One change at year one, ties permitted&0.007856&0.003825\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The ordinary probabilities in Table~\ref{tab:notchorders} exceed 0.001.
+A relaxation permits any lower group allocation within the annual totals.
+It also permits either group to contain a transplant.
+Three lower group events still give minimum probabilities above 0.0027 and 0.0012.
+With two events, both probabilities can fall below 0.001 in separate fits.
+Thus the two-pixel error limit does not remove the discrepancy.
+
+The calculation also checks 86,448 small event schedules across 288 settings.
+A separate implementation in R verifies each reported extremal statistic from its event order.
+The proof concerns the annual totals, risk counts, final curve heights and specified tests.
+The study restricts access to individual patient data.
+These calculations cannot determine which data, convention or model produced the difference.
+
+\limitcase
+A test for the original arterial question needs a fixed blood predictor and a dated arterial reference in the same patients.
+The paired count, both sums, both sums of squares and the sum of products suffice for a Pearson correlation.
+Rank correlation needs common rank definitions.
+A response claim also needs repeated observations with a common time origin.
+The studies above leave the direct PAH comparison open.

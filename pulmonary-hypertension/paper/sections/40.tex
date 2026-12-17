@@ -1,0 +1,469 @@
+\topic{40}{Repeat measurements and clinical outcomes}
+
+\result
+Some studies already link measurements in the same patients to later events.
+The number of participants in a study gives little information about the number with a complete series.
+The public data examined here do not establish the size of the full series in the question.
+
+\subsubsection{Which links already exist?}
+
+The ASPIRE data link repeat shuttle walks to death~\cite{aspire,aspdata}.
+The Brussels data link echocardiography to death or transplantation~\cite{brdata}.
+A smaller series has magnetic resonance images, catheter measurements and a clinical endpoint~\cite{mrdata}.
+The CTEPH series has measurements of gene expression before and after a decrease in load~\cite{ct}.
+A patient number in one release has no implied relation to the same number in another release.
+
+The PVDOMICS publication reports 1226 participants at entry and 1193 in the analysis~\cite{pvbase}.
+The repository reports 1195 at entry, with two exclusions~\cite{pvdata}.
+Both sources give 750 participants with PH, 347 comparators and 96 controls.
+The calculations below specify the denominator for each use.
+
+The longitudinal protocol permits assessment at least six months after entry~\cite{pvdlong}.
+The first level includes a visit, echocardiography and blood collection.
+The other levels permit remote assessment or a review of records.
+The protocol accepts available catheter and magnetic resonance results within three months on either side of the visit.
+A protocol specifies possible observations.
+It does not establish how many participants had each test.
+
+\question{What can the public files establish?}
+The July 2026 dictionary has 5567 field entries in seven files~\cite{pvdict,pvforms}.
+The clinical and mortality files have a common participant key.
+The three metabolite files have both participant and sample keys.
+Each has 1266 numeric analyte codes of the form A followed by digits.
+The sample field for time distinguishes rest, peak exercise and the period after exercise.
+These values do not identify study years.
+
+The dictionary specifies TAPSE in centimeters.
+The pressure fields distinguish spontaneous respiration from an expiratory hold.
+The blood fields include albumin, hemoglobin, platelet count and two estimates of filtration.
+Red cell width has units of percent.
+The peptide label alone does not establish the assay for NTAR.
+The field for genetic contact records consent.
+It cannot supply a genotype.
+
+The search found no explicit field label for BMP9, BMP10, soluble ALK1, collagen, lysyl oxidase or bleeding.
+A coded analyte or a separate release can escape a label search.
+The forms include annual assessment and an event form.
+An item on a form need not have values in the released data.
+
+\begin{proposition}[Coverage from separate counts]
+Let $k$ sets of records have sizes $n_1,\ldots,n_k$ in a common population of size $N$.
+The number in every set has sharp limits
+\[
+  \max\{0,\textstyle\sum_i n_i-(k-1)N\}
+  \quad\text{and}\quad
+  \min_i n_i.
+\]
+\end{proposition}
+\begin{proof}
+The union of the complements contains at most the sum of their sizes.
+Place the complements consecutively around a circle of $N$ positions.
+Their union covers as many different positions as the inequality permits.
+Nested sets give the other endpoint.
+\end{proof}
+
+The inventory of 20 November 2026 lists 1766 vials of longitudinal venous EDTA plasma from 211 people~\cite{pvdata}.
+The C1 visit has 1074 people with this material.
+With a common denominator of 1193, between 92 and 211 have both entries.
+Of 1108 people with plasma metabolite data, between 126 and 211 could also have longitudinal plasma.
+These are conditional counts of people.
+They do not give the dates, assay compatibility or usable volume.
+
+TOPMed lists 1176 people with consent~\cite{pvdtop}.
+If the common population has 1193 people, at least 194 of the 211 fall in the consent set.
+With 1226 people the lower limit is 161.
+Neither calculation establishes permission to link a participant to a particular measurement.
+
+\subsubsection{Three measurements of the right ventricle}
+
+A separate PVDOMICS analysis has plasma metabolites and at least one of three measurements in 979 people~\cite{pvmetric}.
+Let $F$ denote fractional area change.
+Let $G$ denote six-segment global longitudinal strain.
+Let $R$ denote ejection fraction from magnetic resonance imaging.
+The first two measurements use echocardiography.
+Their sample sizes are 872, 707 and 685, respectively.
+The three sets have 479 people in common.
+
+\begin{proposition}[Exact multiplicities]
+There are 173 people with one measurement and 327 with two.
+\end{proposition}
+\begin{proof}
+Write $b_j$ for the count with exactly $j$ measurements.
+Then $\sum b_j=979$ and $\sum j b_j=2264$.
+Subtraction gives $b_2+2b_3=1285$.
+Use $b_3=479$.
+\end{proof}
+
+\question{Which Group 1 count agrees with Table 1?}
+The column for $G$ gives 225 people and $36.1\%$ for Group 1.
+The fraction $225/707$ gives $31.8\%$.
+Only 255 gives the printed percentage after rounding.
+The total of 481 people with PH less the counts in Groups 2 through 5 also gives 255.
+This arithmetic identifies a possible correction.
+It does not identify the original patient records.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Quantity & Use 255 & Keep 225 & Allow 225 to 255\\
+\midrule
+Group 1 with any image & 295--353 & 295--353 & 295--353\\
+Group 1 with all three & 74--230 & 49--225 & 49--230\\
+Prevalent Group 1 with all three & 26--230 & 5--225 & 5--230\\
+Incident Group 1 with all three & 0--48 & 0--48 & 0--48\\
+PH with all three & 253--430 & 253--429 & 253--430\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each column assumes the same primary classification as at entry.
+The middle column allocates the remaining 30 participants to Groups 2 through 5.
+The last column permits any allocation of those 30 across the five groups.
+Both alternatives keep the other printed counts as lower limits.
+
+\bound
+Use one nonnegative integer for each nonempty subset of $\{F,G,R\}$ and each clinical stratum.
+Separate incident from prevalent disease within each group.
+Limit each stratum by its size at entry.
+Impose the reported totals for each measurement, the union, the triple intersection and prevalent PH.
+For example, Group 1 has 353 people at entry.
+The first column requires at least $295+255+230-2(353)=74$ people in all three sets.
+The joint calculation shows that 74 is possible with the other restrictions.
+
+Death or transplantation occurred in 247, 204 and 177 people in the three measurement sets.
+The median times of follow-up were 23, 22 and 25 months.
+Assume a single event status per person.
+With the specified margins, 247 to 354 people in the union had an event.
+The triple intersection permits 0 to 177 events.
+This is a count over the available periods of observation.
+It is not a risk at a common time.
+
+\subsubsection{Time between blood collection and imaging}
+
+The reported medians were 6, 5 and 5 days.
+The lower quartile was one day for each test.
+The upper quartiles were 16, 15 and 19 days~\cite{pvmetric}.
+Assume nonnegative integer gaps in days.
+Treat the printed quartiles as exact type 7 sample quantiles.
+The calculation uses the column with 255 for Group 1.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Maximum gap in days & One common echo exam & Separate dates permitted\\
+\midrule
+0 & 0--171 & 0--171\\
+5 & 0--436 & 0--436\\
+7 & 0--479 & 0--479\\
+14 & 0--479 & 0--479\\
+19 & 131--479 & 0--479\\
+24 & 131--479 & 0--479\\
+25 & 132--479 & 0--479\\
+30 & 132--479 & 0--479\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table gives the number of people with all three measurements within the stated gap from blood collection.
+The first column of results assigns one gap to $F$ and $G$ when both are available.
+It does not require the magnetic resonance exam on that day.
+
+\begin{proposition}[A change at day 25]
+Under the common exam assumption, at least 132 of the 479 meet a 25-day limit.
+This bound is sharp for the stated margins.
+\end{proposition}
+\begin{proof}
+For $G$, the 354th gap is 5.
+The 530th and 531st gaps sum to 30.
+Thus the 531st gap is at most 25.
+At most $707-531=176$ fail the limit.
+For $R$, the 514th gap is 19.
+At most $685-514=171$ fail.
+The common exam makes the $G$ limit sufficient for both echo measures in the triple intersection.
+At least $479-176-171=132$ remain.
+The integer allocation for day 25 attains this value.
+The supplement gives the constraints and a separate check of each allocation.
+\end{proof}
+
+A nearest-rank convention gives 132 in place of 131 at day 19.
+A limit of seven days does not force any overlap, even with a common exam.
+For Group 1 alone the limits at 30 days are 0 and 230.
+Adding the 211 longitudinal plasma records still permits zero complete cases.
+
+\subsubsection{Changes in the plasma protein profile}
+
+A study of four protein clusters reports repeat samples from 125 UK and 79 French patients with PAH~\cite{ukcluster}.
+The median intervals were 12.1 and 4.6 months.
+The UK cohort included prevalent disease.
+The French cohort included newly diagnosed patients.
+The two samples do not represent the same stage of treatment.
+
+Let $T_{ij}$ count patients in cluster $i$ at the first assessment and cluster $j$ at the next assessment.
+The labels on the flows in Figure 4 give the following tables in numerical cluster order.
+\[
+ T_{\rm UK}=\begin{pmatrix}
+ 21&7&1&0\\8&29&4&4\\0&9&7&5\\0&5&2&23
+ \end{pmatrix}
+ \qquad
+ T_{\rm France}=\begin{pmatrix}
+ 7&1&4&0\\3&6&10&6\\1&6&21&6\\0&1&0&7
+ \end{pmatrix}.
+\]
+All row and column sums agree with the labels at the sides of each diagram.
+The UK count of changes is $125-80=45$, or $36\%$.
+The French count is $79-41=38$, or $48.1\%$.
+The text and caption give $38\%$ for France.
+At this denominator, 30 changes would give $38\%$ after rounding.
+
+The supplement reports 17 increases in therapy in the UK cohort.
+Even if every increase occurred with a change of cluster, at least 28 changes occurred without such an increase.
+A change in the assigned cluster can result from measurement error.
+If up to five labels at each assessment are incorrect, the UK count can range from 35 to 55.
+Each correction can change the total by at most one.
+Corrections on different patients can attain both endpoints.
+
+\test
+Under exchange of the two visits for each person, condition on the unordered pairs of clusters.
+Let $m_{ij}=T_{ij}+T_{ji}$ for $i<j$.
+The counts in one direction then have independent binomial laws with parameters $m_{ij}$ and $1/2$.
+The sum of $(T_{ij}-T_{ji})^2/m_{ij}$ over nonempty pairs gives exact upper tails of 0.5228 and 0.0108.
+The sum of the squared changes in the four cluster sizes gives 0.4406 and 0.0335.
+These are four exploratory tests.
+The first statistic in France passes a Bonferroni limit of 0.0125.
+Changes in treatment, assay conditions or selection can also break exchangeability.
+
+\subsubsection{Survival after a change of cluster}
+
+The two UK survival panels in Figure 4 stop at three years.
+The risk tables and the final heights of the curves give a check that needs no individual record.
+Panel C starts with clusters 2 and 3.
+Panel D starts with cluster 1.
+
+\begin{center}
+\begin{tabular}{llrrrrr}
+\toprule
+Panel & Next state & Start & Year 1 & Year 2 & Year 3 & Deaths\\
+\midrule
+C & Cluster 1 & 8 & 7 & 5 & 5 & 3\\
+C & Other cluster & 58 & 56 & 53 & 53 & 5\\
+D & Other cluster & 8 & 8 & 8 & 7 & 1\\
+D & Cluster 1 & 21 & 18 & 13 & 7 & 14\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}[A limit from the last risk count]
+Suppose $n$ people enter at time zero and $k>0$ remain at the final count.
+Assume no later entry and no loss at the exact boundary between the count and the curve.
+If at least one observation ends by censoring, the final Kaplan--Meier estimate is at least $k/(n-1)$.
+\end{lemma}
+\begin{proof}
+A death with $r$ at risk multiplies survival by $(r-1)/r$.
+Censoring multiplies it by one.
+For a fixed number of deaths, censoring before all deaths minimizes survival.
+With $c$ censored, this minimum is $k/(n-c)$.
+Tied deaths have the same product as consecutive deaths at the same time.
+\end{proof}
+
+All four heights agree with $k/n$ within two pixels in the embedded figure.
+The nearest boundary for one or more censored observations is 3.96 pixels away.
+The last column follows under the assumptions of the lemma.
+An event exactly at a risk count can change the interpretation.
+
+For each year, the calculation permits every order and every tie among the indicated deaths.
+The ordinary two-sided log-rank test uses the hypergeometric variance for ties.
+The search includes 608 schedules for C and 16384 for D.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Panel & Range of $p$ through year 3 & Published $p$ & Binary Fisher test\\
+\midrule
+C & 0.00827--0.02359 & $<0.001$ & 0.05016\\
+D & 0.01112--0.01983 & 0.006 & 0.01419\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The published values cannot follow from these three-year schedules alone.
+The supplement gives a calendar date for the last observation.
+The analysis can include a longer period than the figure shows.
+One additional death in C can give $p=0.00054$.
+In D, four additional censored observations and one more death can give $p=0.00594$.
+A separate calculation in R reproduces both examples.
+These examples establish compatibility with longer follow-up.
+They give no evidence that those particular events occurred.
+
+\question{Does the second label improve classification?}
+Assume the same time origin and endpoint in both panels.
+Use membership in cluster 1 as a binary predictor.
+Each assessment has 29 positive labels.
+The count of deaths with a positive label changes from 15 to 17.
+None of the 30 people who started in cluster 4 moved to cluster 1.
+
+Let $D$ be the total number of deaths.
+The two panels imply $23\le D\le53$.
+For a binary score, the area under the ROC curve is half the sum of sensitivity and specificity.
+Its change is
+\[
+  \frac{1}{D}+\frac{1}{125-D}.
+\]
+It lies between 0.0328 and 0.0533 after rounding.
+This comparison holds only for the selected repeat sample and a common outcome clock.
+A use of future information at the first assessment would invalidate a prospective prediction.
+
+\subsubsection{Incomplete assessment and death in ASPIRE}
+
+The fixed predictions in \secref{37} have a negative change in Brier score under every completion of the 45 unknown outcomes.
+Removal of one influential observed record can increase the upper limit to $+0.00104$.
+Only $45.5\%$ of the ridge fits retained a negative upper limit.
+A separate question concerns the sign of a crude risk difference after a change in walk distance.
+
+The test set has 332 participants.
+Of 203 with a walk at month zero, six died by month 12 and 14 had follow-up only to that month or earlier.
+This leaves 183 with follow-up beyond month 12.
+The last available test in months 1 to 12 defines the repeat measurement.
+The calculation uses the mean for multiple results in a month.
+A gain of at least 30 meters defines improvement for this exploratory calculation.
+It is not a treatment target.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Shuttle walk & Death by month 36 & Follow-up beyond 36 & Unknown\\
+\midrule
+Gain of at least 30 m & 8 & 49 & 11\\
+Smaller gain or decrease & 29 & 46 & 34\\
+No repeat test & 0 & 2 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proposition}[A sign determined by two counts]
+Among the 177 with a repeat test, the mortality risk in the first row is lower except in two cases.
+Both require death in all 11 unknown outcomes in that row.
+The other row must have zero or one death among its 34 unknown outcomes.
+\end{proposition}
+\begin{proof}
+Let $x,y$ denote the two counts of additional deaths.
+A nonnegative difference requires $109(8+x)\ge68(29+y)$.
+At $x=10$ the left side is 1962.
+The right side is at least 1972.
+At $x=11$ the inequality requires $y\le1$.
+\end{proof}
+
+One additional known survivor in the first row or two additional known deaths in the second row settle the sign.
+The two possible count pairs do not have a specified probability.
+For example, one of the pairs permits 34 different assignments of the death.
+
+\begin{theorem}[Number of records necessary in the worst case]
+Consider a yes or no decision of the form $\sum_i w_i X_i\ge q$ with binary inputs.
+Call a variable relevant if some change in that variable alone changes the decision.
+Every exact adaptive procedure that inspects one variable at a time must inspect all relevant variables in some case.
+\end{theorem}
+\begin{proof}
+Complement inputs with negative weights and adjust the threshold.
+Discard irrelevant inputs.
+If a variable is relevant, each variable with at least its weight is relevant.
+To see this, take a configuration in which the smaller variable changes the decision.
+If the larger variable is off, use it in place of the smaller one.
+If it is on, set the smaller one on and test the larger one.
+Both operations give a change of decision.
+
+Suppose at least two variables remain.
+Among the variables other than the next one to inspect, choose one of minimum weight.
+Give the inspected variable its value in a configuration that makes the chosen variable relevant.
+The chosen variable remains relevant.
+The weight property keeps every other untested variable relevant.
+Induction proves the claim.
+\end{proof}
+
+Each of the 45 unknown outcomes can change this decision.
+The worst case therefore requires 45 observations.
+Expected cost depends on assumptions.
+With independent fair binary outcomes, the minimum expected count is 2.001.
+With independent death probabilities $8/57$ and $29/75$ it is 1.163.
+These examples give the value of information in two models.
+They do not estimate the true death rate among patients lost to follow-up.
+
+\subsubsection{Risk when the repeat test is absent}
+
+Suppose the first two rows have totals $n_1,n_0$ and death counts $d_1,d_0$ after assignment of the unknown outcomes.
+Let the row without a repeat test have $u$ deaths, $v$ survivors and $w$ unknown outcomes.
+For this question a missing test has a hypothetical binary result.
+No test value is assigned after death.
+
+\begin{proposition}[Sharp risk difference with two missing variables]
+The largest possible difference in the two risks is
+\[
+  \max_{j=0,\ldots,w}
+  \left\{\frac{d_1+u+j}{n_1+u+j}-
+             \frac{d_0}{n_0+v+w-j}\right\}.
+\]
+The lower limit follows by interchange of the two groups and a change of sign.
+\end{proposition}
+\begin{proof}
+A death with unknown group can go to the first group.
+This cannot decrease its risk or increase the risk in the second group.
+A known survivor can go to the second group for the same reason.
+With both entries unknown, a person in the first group can count as a death.
+A person in the second group can count as a survivor.
+The only remaining choice is the number $j$ in the first group.
+Each choice is possible.
+\end{proof}
+
+The risk difference from the observed outcomes in the first two rows is $-0.2463$.
+For all 177 with a repeat test, the limits are $-0.4603$ and $0.0134$.
+For all 183 eligible survivors, they are $-0.4786$ and $0.0582$.
+A separate enumeration checked 244944 completions of 2187 small tables.
+
+\question{How much selection can reverse the sign?}
+In each group with a repeat test, let the odds of death among those lost differ from the observed odds by a factor in $[1/\Gamma,\Gamma]$.
+Allow all assignments in the row without a repeat test.
+With $d$ known deaths and $h$ known survivors, the upper probability is $\Gamma d/(\Gamma d+h)$.
+The lower probability is $d/(d+\Gamma h)$.
+
+For an upper limit, use the upper probability for improvement and the lower probability for the other group.
+The first value of $\Gamma$ that permits a nonnegative expected difference lies in
+\[
+ [14.4835683,14.4835684].
+\]
+The ratio model permits expected counts that are not integers.
+For the realized proportions in the two censored groups, the least finite factor is $957/46$.
+It permits eight and one additional deaths, respectively, and assigns the four wholly unknown records to improvement with death.
+
+This apparent resistance to selection depends on the window and the sample.
+A restriction to tests in months 6 to 12 leaves 34 patients without a qualifying repeat test.
+A nonnegative expected difference is then possible at $\Gamma=1$.
+In the original fit set with the longer window, the threshold is only 1.814 after rounding.
+No result establishes a causal effect of an increase in walk distance.
+
+\subsubsection{A local test for a complete record}
+
+An example specification uses the first assessment and a second assessment near day 365.
+It requires a span of at most seven days within each assessment.
+The blood results must refer to the same day.
+The definitions of the assays, treatment record and imaging methods must remain fixed.
+The test requires review of a genetic result.
+It distinguishes this review from consent for future contact.
+
+The program checks 18 fields at each assessment.
+They include the inputs to both ratios, a defined matrix score, two BMP measurements and soluble ALK1.
+The check retains the original units.
+It cannot verify which molecular species an assay detects.
+All predictors must be available by day 365.
+Eligibility requires evidence of survival beyond that day.
+
+The four endpoints are death, transplantation, admission for PH and bleeding.
+The observation period ends at day 1095.
+For a nonfatal outcome, the code distinguishes an event, a known absence, an earlier death and incomplete observation.
+A decision on the definition of bleeding must precede use of the program.
+The test covered 33 synthetic cases and a duplicate participant check.
+It does not establish performance in an institution.
+
+\limitcase
+If each of six requirements has $90\%$ coverage, joint coverage can range from $40\%$ to $90\%$.
+Independence gives $0.9^6=53.14\%$.
+Even a complete longitudinal series cannot distinguish all causal explanations in \secref{37}.
+The series can test time order and prediction.
+A causal comparison still needs restrictions on treatment selection or a suitable intervention.

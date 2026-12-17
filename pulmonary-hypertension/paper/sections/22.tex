@@ -1,0 +1,314 @@
+\topic{22}{Wall thickness and elastic modulus}
+
+\result
+The answer depends on the information in the images and the law for the wall material.
+A membrane product leaves an exact ambiguity.
+For an isotropic cylinder with known axial stretch, a nonlinear pressure curve removes that ambiguity.
+The minimum number of exact observations depends on the unknown pressure offset and reference geometry.
+Small errors can remove the practical advantage.
+
+\subsubsection{Measurements of a product}
+Let $E(t)>0$ be a modulus and $h(t)>0$ the wall thickness.
+Assume that the observations depend on them only through $M(t)=E(t)h(t)$ after correction for geometry and pressure.
+Every positive function $c$ gives the same observations under
+\[
+  (E,h)\longmapsto(cE,h/c).
+\]
+The number of time points has no effect on this symmetry.
+A numerical example uses $E=1+0.8t$, $h=1+0.2t$ and $c=\exp(-0.6t)$.
+
+A second calibrated measurement $N=E^\alpha h^\beta$ gives a determinant $\beta-\alpha$ in logarithmic coordinates.
+If this determinant is nonzero, then
+\[
+  \log E=\frac{\beta\log M-\log N}{\beta-\alpha},\qquad
+  \log h=\frac{\log N-\alpha\log M}{\beta-\alpha}.
+\]
+A direct measurement of thickness has $(\alpha,\beta)=(0,1)$.
+A calibrated bending stiffness proportional to $Eh^3$ also has independent information.
+Independent standard deviations of 0.03 and 0.10 for $\log M$ and $\log h$ give 0.104 for $\log E$.
+Exponents close to each other amplify the error.
+
+\subsubsection{A nonlinear counterexample}
+Imaging and catheter data can enter models of the pulmonary artery with additional material assumptions~\cite{painverse,pacmr,paivus}.
+Consider a different, ideal test of uniqueness.
+Assume a circular, homogeneous, incompressible neo-Hookean cylinder at static equilibrium~\cite{shell}.
+There is no residual stress.
+The axial stretch is one.
+The geometry and shear modulus stay constant across load states.
+
+Let $a$ be the square of the unloaded inner radius.
+Let $w$ be the difference of the squared outer and inner radii.
+Let $z>a$ be the observed squared inner radius and $m>0$ the shear modulus.
+The unknown constant $p_0$ includes the external pressure and any constant instrument offset.
+Incompressibility gives $s^2=r^2-z+a$ for the reference radius $s$ at current radius $r$.
+The hoop stress minus the radial stress equals $m(r^2/s^2-s^2/r^2)$.
+Radial equilibrium gives
+\begin{align}
+ p(z)-p_0
+ &=m\int_{\sqrt z}^{\sqrt{z+w}}\left(\frac{r^2}{s^2}-\frac{s^2}{r^2}\right)\frac{dr}{r}\nonumber\\
+ &=\frac{m}{2}\left[\log\frac{(a+w)z}{a(z+w)}+
+              (z-a)\left(\frac1z-\frac1{z+w}\right)\right].\label{eq:cylinder}
+\end{align}
+The unloaded thickness equals $\sqrt{a+w}-\sqrt a$.
+
+\begin{theorem}[Number of exact pressure and radius pairs]\label{thm:cylinder}
+Assume the law in \eqref{eq:cylinder}, with $m,a,w>0$.
+Four distinct radii identify all four parameters, including $p_0$.
+Three suffice if either $p_0$ or $a$ is known.
+Two suffice if both are known.
+These counts are minimal in the interior of the parameter domain.
+\end{theorem}
+
+\begin{proof}
+Put $b=ma$, $C=bw+mw^2/2$ and $D=bw^2/2$.
+Differentiation gives
+\[
+  p'(z)=\frac{Cz+D}{z^2(z+w)^2}.
+\]
+First fix the pressure increments on two adjacent intervals with endpoints $z_1<z_2<z_3$.
+For any $w>0$ these increments determine $C,D$ by two linear equations.
+The weighted means of $z$ on the two intervals lie strictly on opposite sides of $z_2$.
+Thus the equations have independent rows.
+They define smooth functions $b(w),m(w)$ even before the sign restrictions.
+
+Use a dot for differentiation along this curve of solutions.
+On each interval the integral of $\dot p'$ is zero.
+Its numerator over $z^2(z+w)^3$ is
+\[
+  (\dot C z+\dot D)(z+w)-2(Cz+D).
+\]
+This polynomial has a root $x$ inside the first interval and a root $y$ inside the second.
+If it vanishes identically, choose any such $x,y$.
+Write the polynomial as $K(z-x)(z-y)$.
+Evaluation at $-w$ and comparison of coefficients give
+\begin{equation}\label{eq:cylcoef}
+ K=\frac{w^2(b+mw)}{(w+x)(w+y)},\qquad
+ \dot b=\frac{2Kxy}{w^3},\qquad
+ \dot m=-\frac{2K\{w(x+y)+3xy\}}{w^4}.
+\end{equation}
+
+Between any two admissible values of $w$, the quantity $b+mw$ stays positive.
+In fact, at a zero of this quantity, $Cz+D=-mw^2(z+w)/2$.
+The positive pressure increments then require $m<0$.
+Equation~\eqref{eq:cylcoef} gives $\dot b=\dot m=0$ at the zero.
+Thus every zero crosses from positive to negative.
+Two positive endpoints exclude a zero between them.
+
+It follows that $K>0$, $b$ increases and $m$ decreases between admissible endpoints.
+Both $b$ and $m$ stay positive.
+The value $a=b/m$ increases strictly and stays below $z_1$.
+This proves uniqueness with known $a$.
+For $z_4>z_3$, the increment from $z_3$ to $z_4$ increases strictly because $\dot p'(z)>0$ there.
+The fourth observation thus determines $w$ and the first determines the offset.
+
+For a known offset, differentiate $p(z_1)-p_0=\int_a^{z_1}p'(z)\,dz$ along the same curve.
+The integral of $\dot p'$ on this range is at most
+\[
+ \frac{Kxy}{a(a+w)^3}.
+\]
+The contribution to subtract at the moving lower limit is
+\[
+ p'(a)\dot a=\frac{mw}{a(a+w)}\dot a
+ >\frac{2Kxy}{a(a+w)w^2}.
+\]
+Here $\dot a>\dot b/m$.
+The subtracted term is larger, so the first absolute pressure decreases strictly.
+It determines $w$.
+
+Finally suppose that both $a$ and $p_0$ are known.
+For $v>w$ compare the derivative curves for $w$ and $v$ with unit modulus.
+Put $d=aw/(2a+w)$ and $e=av/(2a+v)$.
+The logarithmic derivative of their ratio in that order is
+\[
+ \frac{e-d}{(z+d)(z+e)}-\frac{2(v-w)}{(z+w)(z+v)}<0 .
+\]
+The ratio of the first term to the magnitude of the second is
+\[
+ \prod_{u\in\{w,v\}}\frac{a(z+u)}{(2a+u)z+au}<1 .
+\]
+Integration from $a$ preserves the strict decrease of the ratio by the weighted mean property.
+Thus the ratio of the higher to the lower pressure above $p_0$ increases strictly with $w$.
+Two observations determine $w$ and $m$.
+
+For minimality, three observations with unknown offset admit the local curve above.
+One observation with known $a,p_0$ permits a change of $w$ with a compensating change of $m$.
+With known $a$ alone, two observations determine $m,p_0$ for each nearby $w$.
+With known $p_0$ alone, the pressure ratio for two observations varies strictly with $w$ at fixed $a$.
+A small change of $a$ preserves a solution by continuity and strict bracketing.
+The pressure level then fixes $m$.
+\end{proof}
+
+\subsubsection{Precision and the effect of axial stretch}
+The numerical check uses dimensionless quantities.
+Direct quadrature agrees with the formula in 100 tests.
+Twelve sets of exact data recover the parameters with three or four radii under the applicable assumptions.
+In one example $a=1$, $w=0.21$, $m=37$ and $p_0=1$.
+Four inner radii have equal spacing from 1.05 to 1.15.
+A decrease of 0.1\% in $w$ permits a fit to the first three pressures with $m=38.03$ and $p_0=0.807$.
+The fourth pressure changes by only $3.3\times10^{-8}$.
+
+For known $a=1$ and $p_0=0$, take radii 1.05 and 1.15, with thickness 0.10.
+Each pressure can differ from its true value by a fixed fraction of the higher pressure.
+The smallest possible ratio uses the lower numerator and upper denominator.
+The opposite choice gives the largest ratio.
+The monotone inverse gives exact endpoints.
+For radius errors, the same comparison uses opposite radius endpoints in the theoretical ratio.
+
+\begin{table}[htbp]\centering
+\caption{Possible unloaded thickness for the two exact target radii with specified error limits.
+Zero denotes an infimum.}
+\label{tab:wall}
+\begin{tabular}{rrrr}
+\toprule
+Absolute radius error & Pressure error fraction & Lower limit & Upper limit\\
+\midrule
+0 & 0.0001 & 0.09796 & 0.10205\\
+0 & 0.0010 & 0.07999 & 0.12095\\
+0 & 0.0050 & 0.00808 & 0.21600\\
+0 & 0.0100 & 0 & 0.36965\\
+0.001 & 0 & 0 & 0.26043\\
+0.001 & 0.0010 & 0 & 0.29055\\
+0.001 & 0.0250 & 0 & $\infty$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\limitcase
+An unknown constant axial stretch $\lambda$ restores a symmetry.
+The reference radius now satisfies $s^2=a+\lambda(r^2-z)$.
+The hoop and radial stretches are $r/s$ and $s/(\lambda r)$.
+Substitution in the stress integral gives \eqref{eq:cylinder} with $(a,w,m)$ replaced by $(a,w,m)/\lambda$.
+A common positive factor on $a,w,m,\lambda$ leaves the full pressure curve and the loaded outer radius unchanged.
+
+The theorem concerns a fixed material across load states.
+Different dates can have different material properties.
+A distal artery can also have anisotropy, residual stress, axial motion or a layered wall.
+A third independent mechanical measurement can test the recovered properties outside the fitted pressure range.
+
+\subsubsection{A direct test with human arterial strips}
+The study of conduit arteries gives 80 force curves at 325 displacements~\cite{arterybench,arterydata}.
+The four mean stress curves refer to donors, two groups with left heart disease and four PAH specimens.
+The two groups with left heart disease contain 28 and 22 samples.
+In this test the initial length is 5 mm.
+At displacement $d_j$ the stretch is $\lambda_j=1+d_j/5$.
+The true strain is $\log\lambda_j$.
+
+Let $F_{ji}$ be the force in mN for specimen $i$ and $A_i$ its initial area in square millimeters.
+For volume conservation and uniform stretch the mean true stress in kPa gives
+\[
+ t_j=\bar\sigma_j/\lambda_j=\sum_i F_{ji}/(n A_i).
+\]
+The calculation first fits the coefficients on alternate positions.
+All four matrices have full column rank.
+The maximum absolute errors on the other positions are 0.392, 0.274, 0.099 and 0.708 kPa.
+Three fits give at least one negative coefficient.
+
+\begin{proposition}[Force error and an unknown area]
+For a fixed set of eligible specimens the infimum of the uniform force error is
+\[
+ \inf_{\substack{w\ge0,\ \sum_iw_i=1\\b>0}}\|Fw-bt\|_\infty.
+\]
+Every vector $q$ with $q^\top t\le0$ and $\|q\|_1\le1$ gives the lower bound $\min_i(q^\top F)_i$.
+\end{proposition}
+\begin{proof}
+Divide the reciprocal area coefficients by their sum and call the result $w$.
+Let $b$ be the reciprocal of the sum.
+The absolute error in a weighted average cannot exceed the largest input error.
+An equal correction to every force in one row attains the required change.
+A zero weight is a limit of positive weights.
+Conversely, positive weights give $A_i=b/(nw_i)$.
+Multiplication by $q$ proves the lower bound.
+\end{proof}
+
+\begin{table}[htbp]\centering
+\caption{Least possible error in mN. The middle column permits an additional constant offset. The last column uses positions 152 through 325.}
+\begin{tabular}{lrrr}
+\toprule
+Group & Full curve & With offset & Final 174 positions\\
+\midrule
+Donors &0.46547&0.13962&0.00075\\
+Left heart disease without PH &0.28866&0.10542&0.00071\\
+Left heart disease with PH &0.25274&0.06878&0.00092\\
+PAH &1.87990&0.94699&0.00281\\
+\bottomrule
+\end{tabular}
+\end{table}
+The offset test also requires $\sum_j q_j=0$.
+The force display permits a rounding error of 0.005 mN.
+The calculation allows either left heart group to use all 50 eligible columns.
+The last interval starts at the first position for which all four separate fits can meet that tolerance.
+Inspection of the residuals preceded this choice.
+
+At that tolerance, removal of any one of 29 specific columns excludes the first left heart group.
+The second group requires 22 columns.
+One column occurs in both sets.
+This is a property of the released tables under the stated model.
+It does not establish duplicate enrollment.
+
+\begin{proposition}[Separate groups]
+For the last 174 positions the infimum over all disjoint groups of sizes 28 and 22 lies between
+$0.05484614$ and $0.05484615$ mN.
+\end{proposition}
+\begin{proof}
+The tables supply weights for one partition at the upper limit.
+For the lower limit, each division assigns one undecided column to one of the two groups.
+A full group fixes the other group by exclusion.
+At each terminal node allow all undecided columns in the tested group.
+The preceding proposition excludes even that larger set.
+The independent integer check verifies 579 terminal nodes and every division in the tree.
+The calculation includes rounding of the transformed stress to $10^{-11}$ kPa.
+\end{proof}
+
+The study reports two to four technical repeats per specimen.
+The procedure for combining repeats can affect this test.
+For example, consider two repeats with reciprocal areas $a_1,a_2$ and forces $F+h,F-h$.
+The effective force after normalization is $F+h(a_1-a_2)/(a_1+a_2)$.
+Thus different areas can introduce a variable difference even if the arithmetic mean force is exact.
+The release cannot determine the cause of the residuals.
+
+\subsubsection{Shape and pressure}
+A constant area cancels in the ratio of the derivative of stress to stress.
+For the fitted derivative of a polynomial of degree six this ratio gives an AUC of 0.489.
+The comparison uses all 50 samples with left heart disease against 26 donors.
+The point of evaluation is the grid point nearest a true strain of 0.5.
+Degrees three through nine give values near 0.49.
+
+The reported individual stiffness and pressure pairs give $\rho=0.386$ in 50 patients.
+Within the groups below and above the original division at 25 mmHg, the correlations are 0.191 and 0.024.
+The difference between the group means accounts for 85.3 percent of the total rank covariance.
+A model for log stiffness includes age, sex, the group indicator and pressure.
+The slope per 10 mmHg is 0.055 with interval $[-0.323,0.433]$.
+This comparison does not locate a physiological threshold.
+
+Only 46 records have a strain at 1 MPa.
+The corresponding correlation with pressure is $-0.338$.
+All possible ranks of the four missing values give bounds of $-0.406$ and $-0.187$ for the pooled correlation.
+At pressures of 20 mmHg or less the limits are $-0.438$ and $0.207$.
+The calculation permits ties.
+The workbook also lists only three strains for the four PAH specimens.
+
+\subsubsection{Can an individual curve reach the stated threshold?}
+Let $\mu(x)$ and $s(x)$ be the mean and conventional standard error for $n$ curves at strain $x$.
+At every point an individual value satisfies
+\[
+                    E_i(x)\le\mu(x)+(n-1)s(x).
+\]
+Indeed, if its deviation is $d$, the other deviations sum to $-d$.
+Their sum of squares is at least $d^2/(n-1)$.
+The total is $n(n-1)s^2$.
+Equality requires equal deviations for the other samples.
+
+For five untreated specimens in supplementary Figure 9 the earliest reported strain is 0.407931.
+The mean is 0.486474 MPa and the standard error is 0.117440 MPa.
+The upper limit is 0.956235 MPa.
+The next two grid points also exclude 1 MPa.
+The fitted polynomials exclude a crossing before 0.41198 under the coefficient tolerance in the companion volume.
+The check uses MPa as in the figure.
+The spreadsheet heading for the derivative uses kPa.
+The stress derivative for the control agrees within 0.00014 MPa with the figure convention.
+
+For the 26 donors in the main figure, the individual values give a standard error of 0.13759 MPa.
+The curve gives 0.23159 MPa at the nearest grid point.
+The means agree to six decimal places.
+These discrepancies restrict joint use of the tables.
+They do not determine the original calculation.

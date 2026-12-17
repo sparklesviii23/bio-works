@@ -1,0 +1,129 @@
+\topic{18}{Plexiform lesions, cell selection and time of onset}
+
+\result
+Plexiform lesions have a higher mean score than the intima and media in the same patients.
+The direction survives every single exclusion consistent with the published counts for this comparison.
+The result lacks specificity to the seven genes.
+The tissue measurements cannot date a clone or establish irreversible closure.
+
+\subsubsection{Which regions enter the comparison?}
+The public GSE256539 matrix has 18,815 probes and 220 regions from 11 patients with idiopathic PAH and five controls~\cite{256539,spatial}.
+The analysis checked all 4,139,300 entries against the individual count files.
+The matrix contains zeros for 1,246 entries absent from those files.
+The processed release retains 8,273 genes in common with the raw endogenous counts.
+It omits \gene{LOX}.
+
+\begin{table}[htbp]\centering
+\caption{Region counts in the public matrix and the six groups in Figure 6 of the source article~\cite{spatial}.}
+\label{tab:regions}
+\begin{tabular}{lrr}
+\toprule
+Source and region & Public matrix & Article\\
+\midrule
+PAH, plexiform lesions & 39 & 39\\
+PAH, obliterative lesions & 37 & 37\\
+PAH, intima and media & 37 & 36\\
+PAH, adventitia & 37 & 37\\
+Control, intima and media & 36 & 34\\
+Control, adventitia & 31 & 28\\
+Other regions with the lymph label & 3 & 0\\
+\midrule
+Total & 220 & 211\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The primary analysis uses all relevant public regions.
+It calculates the mean log abundance for each donor, gene and region type.
+It then standardizes each gene over the paired means.
+Each patient has one difference between the two panel scores.
+The exact test uses all $2^{11}$ sign changes of these differences.
+It uses their magnitudes as well as their signs.
+
+\subsubsection{A difference within patients}
+Nine of 11 patients have a higher score in plexiform lesions than in the intima and media.
+The mean difference is $+0.325$ with a paired $t$ interval of $[0.081,0.569]$.
+The exact probability is 0.0186.
+Upper quartile normalization gives $+0.538$ with $p=0.00391$.
+The six common genes in the processed release give $+0.307$ with $p=0.00195$.
+The comparison of obliterative lesions with the same reference gives $-0.170$ with $p=0.347$ for the primary score.
+
+Assume that the six published groups are subsets of the corresponding public regions with no change of label.
+Only one missing intima and media region can affect the primary comparison.
+For each of 37 choices, the analysis recalculates the means and gene scales.
+All 11 pairs remain available.
+
+\begin{table}[htbp]\centering
+\caption{Range over the 37 possible exclusions. The test does not identify which region the authors excluded.}
+\label{tab:delete}
+\begin{tabular}{llrr}
+\toprule
+Lesion & Method & Mean difference & Exact $p$\\
+\midrule
+Plexiform & Counts per million & $[.286,.348]$ & $[.0098,.0322]$\\
+Plexiform & Upper quartile & $[.507,.560]$ & $[.0020,.0059]$\\
+Plexiform & Processed, six genes & $[.255,.347]$ & $[.0010,.0059]$\\
+Obliterative & Counts per million & $[-.204,-.144]$ & $[.247,.442]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Specificity and cell content}
+Of 20,000 panels with similar abundance, variation and detection, 30.08\% have a signed difference at least as large.
+For the paired $t$ statistic the corresponding fraction is 26.49\%.
+A paired test against zero and a comparison with other genes answer different questions.
+
+In plexiform regions, only 7.7\% of \gene{LOX} and 5.1\% of \gene{LOXL2} counts exceed the empirical threshold.
+The threshold is the mean of the negative controls plus two standard deviations in the region.
+Removal of both genes gives a difference of $+0.454$ with $p=0.00684$.
+The log ratio to endothelial markers decreases in all 11 patients.
+The log ratio to smooth muscle markers increases in all 11.
+A marker can change within a cell type, so neither ratio supplies a cell count.
+
+The endothelial marker score increases by 1.462.
+The smooth muscle score decreases by 1.128 and the cell cycle score decreases by 0.607.
+The last result has adjusted $q=0.0187$ in the panel analysis.
+A snapshot of low cell cycle expression in an established lesion cannot exclude earlier growth.
+
+\subsubsection{Can the tissue show a lineage transition?}
+Human studies report features of an endothelial to mesenchymal transition and local lymphoid tissue~\cite{endmt,lymph}.
+The regional score for \gene{SNAI1}, \gene{SNAI2}, \gene{TWIST1} and \gene{VIM} gives $-0.428$ with adjusted $q=0.152$.
+A mixture of adjacent cells can express these genes without a transition in any one cell.
+A regional score also cannot rule out a rare transition.
+
+The additional immune comparison uses four sets of markers in three regions relative to intima and media.
+The sets cover chemokines, lymphotoxins, B cells and T cells.
+The smallest Holm probability across the 12 comparisons is 0.117.
+Few T cell markers exceed the negative control threshold.
+Only one patient and one control have regions with the lymph label.
+This design cannot compare the architecture of tertiary lymphoid tissue between groups.
+
+\subsubsection{A clock for a clone}
+An earlier study reported different clonality patterns in primary and secondary disease~\cite{clone}.
+Even a precise measurement of a clone fraction does not identify the time of its origin.
+
+\begin{proposition}[Selection and recruitment]\label{pr:clone}
+Fix $0<f_0<f_1<1$ and any elapsed time $t>0$.
+Both selective expansion and recruitment alone can give the change from $f_0$ to $f_1$.
+\end{proposition}
+\begin{proof}
+For selective expansion set $f'=s f(1-f)$.
+For recruitment set $f'=b(1-f)$.
+Integration gives the two positive rates
+\[
+  s=\frac{\logit f_1-\logit f_0}{t},\qquad
+  b=\frac{\log(1-f_0)-\log(1-f_1)}{t}.
+\]
+Each gives the specified endpoint.
+The time can vary continuously with a reciprocal change in the rate.
+\end{proof}
+
+For $f_0=0.001$, $f_1=0.5$ and one unit of time, the rates are 6.907 and 0.692.
+At five units they decrease by a factor of five.
+These values illustrate the ambiguity.
+They have no calibration to a human vessel.
+
+\test
+An early driver should precede closure within a comparable vascular unit.
+Clonal ancestry, local cell state and the order of immune accumulation require distinct observations.
+Irreversibility additionally requires observations after a change in the proposed driver.

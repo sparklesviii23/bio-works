@@ -1,0 +1,45 @@
+\subsection{Data at separate sites}
+The first comparison used 181 records from two public sources.
+It reproduced a pooled regression and its HC3 covariance to numerical precision.
+The results for transfer of predictions are known.
+The analysis of survival also showed a small difference in the test set for ASPIRE.
+This plan concerns new tests of computation and disclosure.
+
+Fix the number of eligible participants at each site.
+Use replacement of one participant at one site as the definition of adjacent input.
+Use age, recorded sex, systolic pulmonary artery pressure and the site to model the cardiac index.
+First verify the pooled calculation with two recipients of additive shares.
+Check the precision of the site computations and the sum.
+Separate the information in the result from the information in transit.
+
+For a count, use a cardiac index below 2.0 in the reported units.
+Test independent shares of noise for a count with sensitivity one.
+Use an odds factor of two for the privacy loss.
+Check the probability distribution when two, four or eight sites participate.
+Check the effect of changes in the minimum number of sites that supply independent noise.
+Do not publish individual data, shares or keys.
+
+For the regression, use a bounded design.
+Use a center of 50 and a scale of 50 for age in years.
+Use 75 and 75 for systolic pressure in millimetres of mercury.
+Use 2.5 and 2.5 for cardiac index.
+Limit the three transformed values to the interval from $-1$ to 1.
+Use $-1$ and 1 for the two groups of each indicator.
+Include the intercept.
+Divide the vector of six values by $\sqrt{6}$.
+Test a Gaussian release of the symmetric matrix of sums of products.
+Use $\delta=10^{-6}$ and $\epsilon$ equal to $\log 2$, 2, 4 and 8.
+Compare the error with a fixed penalty of one on the normalized design and a positive semidefinite projection.
+Use every fifth eligible row at each source for a test.
+The split starts at the first row.
+Use separate tests for clinical transfer and for removal of a site.
+The simulated noise serves to measure error.
+The simulations do not give a private release.
+
+For a fixed comparison of predictions, test release of a single binary result.
+Use at most 0.05 probability of a positive report at each input with a nonpositive margin.
+Use the same ASPIRE comparison at month 12 and every possible completion of the unknown outcomes.
+Also test the clinical model against the mean from the other site.
+Keep the training data fixed and separate from the test set.
+Quantify the effect of the distance from a reversal of the result.
+The guarantee for a binary output does not extend to release of the underlying margin or the cohort data.

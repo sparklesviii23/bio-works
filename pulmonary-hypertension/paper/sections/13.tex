@@ -1,0 +1,65 @@
+\topic{13}{What can a sample from a living patient show?}
+
+\result
+Endothelial material from a living patient is available in some studies.
+A sample of selected cells cannot show the full structure of a distal vessel.
+The relation between these two measurements needs a separate model.
+
+\subsubsection{Evidence from human studies}
+Clinical studies report analysis of endothelial cells from pulmonary artery catheters~\cite{catheter,interact}.
+GSE243193 includes such material from several PH groups~\cite{243193}.
+The records for group 2 give six source labels for combined postcapillary and precapillary PH after removal of repeated labels.
+Nine comparators have no subtype label.
+The seven-gene difference is $-0.018$ with $p=0.936$.
+The data cannot establish that the nine comparators had isolated postcapillary PH.
+
+A separate report gives observations from two transplants in one patient, 13 years apart~\cite{transplant}.
+The second graft supplies tissue from a different organ.
+These observations can show recurrence in a patient.
+They cannot trace a single vessel across this interval.
+
+\question{Is fatal bleeding inevitable?}
+The absolute statement has no support.
+A review of transbronchial biopsies reported a relative risk of bleeding of 1.01 with interval $[0.71,1.45]$ for PH versus controls~\cite{biopsyrisk}.
+Three studies gave a relative risk of significant hypoxia of 2.06 with interval $[1.12,3.76]$.
+Most studies included mild or moderate PH.
+A transbronchial biopsy differs from targeted collection of an intact distal arteriole.
+These data cannot establish safety for that procedure in severe PAH~\cite{guidelines}.
+
+\subsubsection{A bound for selection of cells}
+Suppose a fraction $p$ of the target cells has a specified state.
+Let $r$ be the recovery probability for that state divided by the recovery probability for the other state.
+Assume $1/G\le r\le G$ for $G\ge1$.
+Let the fraction of cells from other sources be at most $e<1$.
+Let $q$ denote the observed state fraction in the full sample, without sampling error.
+
+\begin{proposition}[Selection and other sources]\label{pr:proxy}
+Define
+\[
+  a=\max\{0,(q-e)/(1-e)\},\qquad b=\min\{1,q/(1-e)\}.
+\]
+The sharp interval for $p$ is
+\[
+  \frac{a}{G(1-a)+a}\ \le\ p\ \le\
+  \frac{Gb}{1-b+Gb}.
+\]
+\end{proposition}
+\begin{proof}
+The recovered fraction among target cells is $s=rp/(1-p+rp)$.
+The outside contribution can change $s$ to any value from $(1-e)s$ to $(1-e)s+e$.
+Thus $a\le s\le b$.
+The inverse $p=s/(r(1-s)+s)$ increases with $s$ and decreases with $r$.
+Both extreme choices have valid recovery probabilities after a common change of scale.
+An outside fraction of $e$ can give the required value of $q$ at either endpoint.
+\end{proof}
+
+For example, set $q=0.50$, $e=0.10$ and $G=2$.
+The possible target fraction is 0.286 to 0.714.
+These values illustrate the model.
+The human data do not supply $G$ or $e$.
+The model also lacks a spatial coordinate.
+
+\test
+Pairs of accessible samples and distal tissue from the same person can test agreement where both already exist.
+A comparison by disease stage can test transfer to early disease.
+A calibration from end-stage tissue alone leaves that transfer open.

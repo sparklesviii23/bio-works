@@ -1,0 +1,25 @@
+\subsection{Plan for a comparison within a common identifier range}\label{plan:platelet}
+This is a local follow-up analysis.
+The prior checks included the labels, the sample names, the counts in each range and the full expression classifier.
+They showed an association of diagnosis with the number after the letters TR.
+They did not include this analysis within a single range of one hundred numbers.
+The study has no external registration.
+
+Group each available number by its integer quotient after division by 100.
+Use the only group with both diagnoses.
+Report discrimination by the number alone and by library features.
+Use the same expression transformation as for the original split analysis.
+For each pair with different labels, fit the model on the other samples.
+Center and scale all features with the training data.
+Use linear ridge regression with an intercept and a penalty of 0.1 times the number of features.
+Compare the two predictions.
+Give half a point for a tie.
+Repeat for every allocation that preserves the number of cases in this group.
+Use the upper tail of the rank statistic for each model.
+For the primary comparison, report the value for all deposited transcripts.
+Treat all test results as exploratory because the earlier checks influenced this choice.
+
+For an additional control, use RNA to predict the higher range among samples with the same clinical label.
+Separate numbers below 2000 from higher numbers for the precapillary samples.
+Separate numbers below 3000 from higher numbers for the postcapillary samples.
+Do not infer a site, a date or a batch from the number.

@@ -1,0 +1,83 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,longtable,tabularx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{etoolbox}
+\BeforeBeginEnvironment{tabular}{\begin{adjustbox}{max width=\linewidth}}
+\AfterEndEnvironment{tabular}{\end{adjustbox}}
+\usepackage[hidelinks,pdfusetitle,bookmarksnumbered,bookmarksopen]{hyperref}
+\usepackage{bookmark}
+\urlstyle{same}
+\setlength{\LTcapwidth}{\textwidth}
+\setlength{\emergencystretch}{4em}
+
+
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+
+\newcommand{\studyPart}[1]{%
+  \part*{#1}%
+  \addcontentsline{toc}{part}{#1}}
+\newcommand{\topic}[2]{%
+  \subsection{#2}%
+  \label{topic:#1}}
+\newcommand{\result}{\paragraph{Result.}}
+\newcommand{\test}{\paragraph{Test of the explanation.}}
+\newcommand{\limitcase}{\paragraph{Limit.}}
+\newcommand{\bound}{\paragraph{Bound.}}
+\newcommand{\evidence}{\paragraph{Measurements.}}
+\newcommand{\checksim}{\paragraph{Numerical check.}}
+\newcommand{\question}[1]{\paragraph{#1}}
+\newcommand{\gene}[1]{\textit{#1}}
+\newcommand{\figref}[1]{Figure~\ref{#1}}
+\newcommand{\tabref}[1]{Table~\ref{#1}}
+\newcommand{\secref}[1]{Section~\ref{topic:#1}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\corr}{\operatorname{corr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\med}{\operatorname{med}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\given}{\mathrel{|}}
+\newcommand{\mPAP}{\mathrm{mPAP}}
+\newcommand{\PVR}{\mathrm{PVR}}
+\newcommand{\ea}{E_{\mathrm a}}
+\newcommand{\ees}{E_{\mathrm{es}}}
+\newcommand{\SV}{\mathrm{SV}}
+\newcommand{\EDV}{\mathrm{EDV}}
+\newcommand{\ESV}{\mathrm{ESV}}
+\newcommand{\EF}{\mathrm{EF}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\mean}{\operatorname{mean}}
+\newcommand{\SD}{\operatorname{SD}}
+\newcommand{\mmHg}{\mathrm{mmHg}}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\newcommand{\localfile}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\togroup}[1]{\textup{(\ref{#1})}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\publicationdate}{16 December 2026}
+

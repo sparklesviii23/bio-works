@@ -1,0 +1,274 @@
+\topic{1}{Competition for shared receptors}
+
+\result
+The equilibrium concentrations have a unique solution under the assumptions below.
+The change in one receptor complex can have either sign.
+A second result gives a restriction on the response to two ligands.
+The measurements violate that restriction in nine profiles~\cite{bmpnet,mixture,mixdata}.
+
+\subsubsection{Conservation of each molecular species}
+A ligand can bind to more than one receptor.
+Activins, growth differentiation factors and BMPs share some receptor types.
+A soluble trap gives an additional binding site~\cite{bmpnet,review}.
+The model includes a free concentration $f_i$ and a positive total $T_i$ for each species $i$.
+The row $s_j$ of a nonnegative matrix $S$ gives the stoichiometry of complex $j$.
+The positive constant $K_j$ is its association factor.
+The model assumes reversible mass action in one compartment.
+
+\begin{theorem}[Equilibrium]\label{th:equilibrium}
+Let $y_i=\log f_i$ and $b_j=K_j\exp(s_jy)$.
+The conservation equations $f+S^\top b=T$ have exactly one positive solution.
+At that solution,
+\[
+  \frac{\partial\log b}{\partial\log T_k}=S J^{-1}e_k T_k,\qquad
+  J=\diag(f)+S^\top\diag(b)S .
+\]
+Here $e_k$ is the $k$th coordinate vector.
+\end{theorem}
+\begin{proof}
+Define
+\[
+  V(y)=\sum_i\exp(y_i)+\sum_j K_j\exp(s_jy)-T^\top y.
+\]
+The gradient is $f+S^\top b-T$.
+The Hessian is $J$.
+For any nonzero vector $v$,
+\[
+  v^\top Jv=\sum_i f_i v_i^2+\sum_j b_j(s_jv)^2>0 .
+\]
+Each term $\exp(y_i)-T_i y_i$ has a finite minimum.
+It tends to infinity at both ends of the real line.
+All complex concentrations are positive.
+Thus $V$ tends to infinity as $\|y\|$ tends to infinity.
+Strict convexity gives a unique minimum.
+
+The conservation equations hold at the minimum.
+The Hessian is invertible there.
+Implicit differentiation with respect to $\log T_k$ gives $J\,\partial y/\partial\log T_k=e_k T_k$.
+The formula follows because $\log b=\log K+Sy$.
+\end{proof}
+
+\subsubsection{When a trap increases receptor occupancy}
+Consider two ligands, one receptor and one soluble trap.
+Each ligand can form a complex with the receptor or with the trap.
+Let $r$ be the free receptor concentration and let $d$ be the free trap concentration.
+The association factors are $\alpha_i>0$ for the receptor and $\beta_i>0$ for the trap.
+For ligand $i$, define
+\[
+ D_i=1+\alpha_i r+\beta_i d,\quad
+ x_i=T_i/D_i,\quad C_i=\alpha_i r x_i,\quad
+ w_i=T_i\alpha_i/D_i^2 .
+\]
+Here $x_i$ is free ligand and $C_i$ is the receptor complex.
+The receptor total $R_0=r+C_1+C_2$ remains constant.
+
+\begin{proposition}[Release of a shared receptor]\label{pr:release}
+An increase in the trap total decreases both free ligand concentrations.
+It increases $C_1$ locally if and only if
+\begin{equation}\label{eq:release}
+                 w_2(\beta_2-\beta_1)>\beta_1.
+\end{equation}
+The same statement holds after exchange of the indices.
+At most one complex can increase at a given point.
+Each complex has at most one interior maximum.
+\end{proposition}
+\begin{proof}
+First use $d$ as the independent variable.
+A prime indicates a derivative with respect to $d$.
+Differentiation of the receptor balance gives
+\[
+ H r'=r\sum_i w_i\beta_i,\qquad
+ H=1+\sum_i w_i(1+\beta_i d)>0 .
+\]
+Thus $r'>0$, each $D_i$ increases and each $x_i$ decreases.
+For the first complex,
+\[
+ \frac{H C_1'}{w_1}
+   =H\{(1+\beta_1d)r'-r\beta_1\}
+   =r\{w_2(\beta_2-\beta_1)-\beta_1\}.
+\]
+A positive derivative requires $\beta_2>\beta_1$.
+The condition for the other complex requires the opposite inequality.
+If $\beta_2>\beta_1$, the right side in~\eqref{eq:release} is constant and $w_2$ decreases strictly to zero.
+Thus the sign can change only once, from positive to negative.
+
+It remains to check the direction of change for the trap total.
+Let $k$ denote the trap in Theorem~\ref{th:equilibrium}.
+The derivative of $\log d$ with respect to $\log T_k$ is $T_k(J^{-1})_{kk}>0$.
+This proves the assertion for positive totals.
+Continuity gives the limit at zero.
+\end{proof}
+
+\checksim
+In dimensionless units let $(T_1,T_2,R_0)=(1,4,1)$.
+The four dissociation parameters are $(0.3,0.1,k,0.03)$ in receptor order and then trap order.
+The calculation uses five values of $k$ and 61 trap totals per value.
+A separate scalar solver first fixes $d$ and solves for $r$.
+It then solves for $d$ at the specified total.
+
+Both calculations agree to within $1.3\times10^{-10}$ in the stored concentrations.
+All 610 derivative signs agree.
+For $k=100$, the free concentration $x_1$ falls from $0.9135$ to $0.4064$ at the maximum of $C_1$.
+The complex increases from $0.0865$ to $0.5497$.
+This is a counterexample to uniform suppression.
+The parameters do not represent a clinical exposure.
+
+\begin{table}[htbp]\centering
+\caption{Largest receptor response in the model with two ligands. The ratio uses the value at zero trap as its denominator.}
+\label{tab:release}
+\begin{tabular}{rrrrr}
+\toprule
+$k$ & Trap total at $\max C_1$ & Ratio for $C_1$ & Trap total at $\max C_2$ & Ratio for $C_2$\\
+\midrule
+0.01 & 0 & 1.000 & 1.576 & 1.018\\
+0.10 & 3.688 & 1.742 & 0 & 1.000\\
+1.00 & 4.820 & 3.994 & 0 & 1.000\\
+10.00 & 7.276 & 5.637 & 0 & 1.000\\
+100.00 & 14.790 & 6.354 & 0 & 1.000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{A restriction on the shape of the response}
+A simpler model assumes one receptor population.
+Let $x,y$ be free binding weights for two ligands.
+The response is a nondecreasing function of
+\[
+ s(x,y)=\frac{s_0+ax+by}{1+x+y},\qquad a,b\ge s_0 .
+\]
+The path starts at $(X,0)$ and ends at $(0,Y)$.
+First $y$ increases to $Y$.
+Then $x$ decreases from $X$ to zero.
+Both $X$ and $Y$ are positive.
+
+\begin{theorem}[Response of one receptor population]\label{th:shape}
+Let $z_j$ denote the response at position $j$ on this path.
+For $i\le j\le k$,
+\[
+                          z_j\ge\min(z_i,z_k).
+\]
+A maximum occurs at an endpoint or at the corner.
+\end{theorem}
+\begin{proof}
+On each straight segment the derivative of $s$ has a constant sign.
+A decrease on the first segment requires $b<(s_0+aX)/(1+X)\le a$.
+An increase on the second segment requires $a<(s_0+bY)/(1+Y)\le b$.
+These requirements are incompatible.
+A nondecreasing transformation preserves the stated inequality.
+\end{proof}
+
+\begin{proposition}[Smallest uniform change to the intervals]\label{pr:shape}
+Suppose each measurement gives an interval $[L_j,U_j]$.
+Define
+\[
+ M_j=\min\left(\max_{i\le j}L_i,\max_{k\ge j}L_k\right),
+ \qquad d=\tfrac12\max\left(0,\max_j(M_j-U_j)\right).
+\]
+The number $d$ is the smallest $e\ge0$ for which a sequence in $[L_j-e,U_j+e]$ satisfies the three-point inequality.
+\end{proposition}
+\begin{proof}
+Any such sequence has $z_j\ge M_j-e$ and $z_j\le U_j+e$.
+Thus $e\ge d$.
+The sequence $M$ increases weakly up to a global maximum of $L$ and decreases weakly after it.
+It also satisfies $M_j\ge L_j$.
+The sequence $M-d$ therefore attains the bound.
+For nonnegative measurements, replacement of negative values by zero preserves the inequality.
+\end{proof}
+
+For a fixed peak, the left part uses successive maxima from the left.
+The right part uses successive maxima from the right.
+The peak uses the larger of the two values.
+The minimum over the two endpoints and the corner gives a second test.
+Linear programs check both formulas on 56 cases.
+A fit to either shape constraint alone does not establish a fit to the receptor equation.
+
+\evidence
+The source experiment measured ten ligands in seven cell conditions~\cite{mixture,mixdata}.
+The ligands were BMP2, BMP4, BMP5, BMP6, BMP7, BMP9, BMP10, GDF5, GDF6 and GDF7.
+Each condition gives 45 pairs of different ligands and 10 pairs of the same ligand.
+Each profile has nine positions.
+Each interval covers the available repeat measurements at one position.
+These intervals have no specified confidence level.
+
+Nine of the 315 profiles for different ligands require $d>0$.
+Three require $d>0.01$ and one requires $d>0.05$.
+One of 70 profiles for the same ligand requires $d>0$.
+Its value is $0.00053$, below all nine positive values for different ligands.
+The restriction to three possible peaks raises the count from 9 to 11.
+No pair of BMP9 and BMP10 violates the first restriction.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1.05cm,y=4.0cm,>=Latex,font=\small]
+\draw[->] (.50,0)--(9.75,0) node[right]{Position};
+\draw[->] (.5,0)--(.5,1.08) node[above]{Response};
+\foreach \z in {0,0.25,0.50,0.75,1.00}{\draw (.43,\z)--(.5,\z) node[left=3pt]{\z};}
+\foreach \x in {1,...,9}{\draw (\x,0)--(\x,-.018) node[below]{\x};}
+\draw[thin,densely dashed] (2,.5099)--(8,.5099);
+\draw[thin,densely dashed] (4.15,.1842)--(5.85,.1842);
+\draw[thick] plot coordinates {(1,.8488)(2,.8437)(3,.7845)(4,.5447)(5,.1821)(6,.4322)(7,.5152)(8,.5242)(9,.5583)};
+\foreach \x/\l/\u/\m in {1/.7683/.8944/.8488,2/.8236/.8842/.8437,3/.7828/.8041/.7845,4/.4515/.6002/.5447,5/.1607/.1842/.1821,6/.4275/.485/.4322,7/.5036/.5851/.5152,8/.5099/.5412/.5242,9/.4987/.5783/.5583}{
+  \draw (\x,\l)--(\x,\u) (\x-.075,\l)--(\x+.075,\l) (\x-.075,\u)--(\x+.075,\u);
+  \fill (\x,\m) circle (1.7pt);}
+\draw[<->] (5.62,.189)--(5.62,.505) node[midway,right=9pt,fill=white,inner sep=1.5pt]{$2d$};
+\end{tikzpicture}
+\caption{BMP4 and BMP10 in condition d1~\cite{mixdata}. Points give medians. Bars give repeat ranges. The gap at position 5 determines the smallest change.}
+\label{fig:shape}
+\end{figure}
+
+The largest value occurs for BMP4 and BMP10 in condition d1.
+The lower limits at positions 2 and 8 exceed the upper limit at position 5.
+The gap is $0.5099-0.1842$ to four decimal places.
+The smallest change is $0.1628$ on the scale of that condition.
+The calculation before the final scale adjustment gives $0.1519$.
+All three complete original tracks show the decrease and subsequent increase.
+
+\subsubsection{Prediction of the intermediate responses}
+Two receptor populations permit a different result.
+For example, consider the response
+\[
+ s_2(x,y)=\frac{x}{1+x+ky}+\frac{y}{1+y+kx}.
+\]
+Both ends of the unit path give $1/2$.
+The corner gives $2/(2+k)$, below $1/2$ for $k>2$.
+Thus a second population can account for the shape.
+A prediction test examines whether this change improves the estimates of the intermediate values.
+
+Each fit uses the two ends and the corner of one profile.
+The test uses the other six positions.
+A separate fit for the common parameter excludes the test condition and the test ligand pair.
+This leaves 264 profiles for that fit.
+The comparison uses the same 1,890 intermediate positions for each method.
+
+\begin{table}[htbp]\centering
+\caption{Absolute prediction error on the scale of the cell condition. Smaller values indicate a closer fit.}
+\label{tab:mixture}
+\begin{tabular}{lr}
+\toprule
+Method & Mean absolute error\\
+\midrule
+One population, fixed parameter & 0.0833\\
+One population, fit to three points & 0.0691\\
+Two populations, fit to three points & 0.0587\\
+Two populations, separate parameter fit & 0.0484\\
+Saturation curve, separate parameter fit & 0.0447\\
+Linear interpolation by position & 0.0422\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two-population fit with a separate parameter gives a lower error than linear interpolation for 133 of 315 profiles.
+It gives a lower mean error in three of seven conditions.
+The data support a failure of the first shape constraint in specific conditions.
+They do not identify a unique replacement model.
+
+\test
+Equation~\eqref{eq:release} predicts a decrease in free ligand with an increase in its receptor complex.
+Measurements of both quantities at the same time can test this prediction.
+A change in the response with constant occupancy requires a different explanation.
+Depletion can also change the path in free concentrations.
+A test of the shape theorem requires the specified path.
+
+\limitcase
+The data do not determine the concentrations of all receptor types in a human vessel.
+Heterodimers, receptor transport, cell injury and feedback can change the response~\cite{bmphet}.
+Neither assay covers the full set of activins, GDF8, GDF11 and BMPs in PAH.

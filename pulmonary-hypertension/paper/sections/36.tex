@@ -1,0 +1,292 @@
+\topic{36}{Order of treatment and changes in exposure}
+
+\result
+Two classes of periodic models give an exact optimum for exposure variability.
+A change in the objective or in the response kernel can change the optimum.
+The clinical evidence separates addition of treatment from withdrawal.
+
+\subsubsection{Addition and withdrawal}
+The 2026 European Respiratory Society update supports additional sotatercept for previously treated PAH at intermediate-low through high risk on follow-up~\cite{ers}.
+The update gives no corresponding recommendation for low risk because the evidence is limited.
+ZENITH and HYPERION tested addition to background therapy~\cite{zenith,hyper}.
+They did not randomly assign the order of the treatments.
+
+The registry lists 25 planned participants in SIRIUS, a single-group study of initial combination therapy~\cite{sirius}.
+WATERLOO plans a randomized comparison of withdrawal and continuation in 78 participants~\cite{waterloo}.
+The primary outcome is the difference in change in mean pulmonary artery pressure at 24 weeks.
+Death or clinical deterioration is a secondary outcome.
+Neither record had posted results at the date of the review.
+
+\question{How much evidence can zero events give?}
+Suppose an arm has 39 participants with complete follow-up and independent events of common probability $p$.
+If there are no events, the exact one-sided $95\%$ upper limit for $p$ is
+\[
+  1-0.05^{1/39}=0.07394.
+\]
+At least 59 observations with no events are necessary for this limit to fall below $0.05$.
+The 39 participants form an example with equal allocation.
+These numbers are not observations from WATERLOO.
+
+\subsubsection{Selection in the withdrawal series}
+Olsson and colleagues reported 27 patients on parenteral treprostinil~\cite{withdrawals}.
+Four of 14 attempts at withdrawal failed.
+The report describes recovery in all four cases after treatment changes.
+For the failure fraction $4/14$, the exact two-sided binomial interval is $[0.084,0.581]$.
+In a separate group of seven patients who stopped selexipag, no clinical deterioration occurred during follow-up.
+The corresponding upper limit is $0.410$.
+
+The table compares ten successes with 17 other patients.
+The latter group includes four failures and 13 patients without an attempt.
+Three of three patients with subcutaneous therapy had a successful withdrawal.
+For intravenous therapy the fraction was $7/24$ in the full group and $7/11$ in the group with an attempt.
+The two-sided Fisher probabilities are $0.0410$ and $0.5055$, respectively.
+Selection can alter this comparison.
+
+Suppose each patient has a defined outcome under the same withdrawal policy.
+The number of possible successes among the 13 other patients is zero through 13.
+The full fraction can therefore range from $10/27$ to $23/27$.
+An assumption that the other group has a success fraction at most $10/14$ reduces the upper bound to $19/27$.
+Neither calculation compares withdrawal with continuation.
+
+\begin{proposition}[Discrimination among the 14 attempts]\label{prop:wean}
+Assume complete observations at six months, no tied ranks, type 7 quartiles and an exact two-sided rank test.
+Use the printed precision for all three sets of quartiles and for the test.
+On a grid of tenths, the possible AUC for lower pressure as an indicator of success extends from $3/40$ to one.
+For a longer walk the limits are $15/40$ and one.
+The same limits hold on a grid of hundredths.
+\end{proposition}
+\begin{proof}
+Place the ten successes in the 27 ordered positions.
+Let $v_i$ count other patients below the $i$th success.
+Then $0\leq v_1\leq\cdots\leq v_{10}\leq17$, and $U=\sum_i v_i$.
+The pooled rank of success $i$ is $i+v_i$.
+Each vector gives one order.
+
+An exact count of the $\binom{27}{10}$ orders gives two possible values of $U$ per printed probability.
+For pressure, $p=0.035$ permits 43 and 127.
+For walk distance, $p=0.046$ permits 45 and 125.
+The quartiles exclude 127 for pressure and 45 for distance.
+There are 18,780 candidate orders at $U=43$ and 23,246 at $U=125$ before the quartile check.
+
+For each order the quartile conditions are linear inequalities on the ordered measurements.
+For $n$ values, the quartile at fraction $p$ interpolates at position $1+(n-1)p$.
+For example, the first quartile of the ten successes is $(3x_3+x_4)/4$.
+An integer display of $q$ permits values in $[q-0.5,q+0.5)$.
+Multiplication by four and the grid scale gives integer constraints.
+
+For a fixed order, each of the 17 other patients contributes a definite number of concordant pairs.
+The four smallest contributions give the lower bound.
+The four largest give the upper bound.
+Enumeration with the three sets of quartiles gives the stated limits.
+The calculation files include synthetic examples at both limits.
+\end{proof}
+
+\question{Does the date of measurement matter?}
+The four failures had pressures of 36 to 49 mmHg and walk distances of 458 to 524 m at the start of withdrawal.
+The table gives measurements at six months on sotatercept.
+These dates need not agree.
+As a sensitivity test, impose the two reported ranges on the four failures at six months.
+
+The possible AUC then extends from $16/40$ to $31/40$ for pressure and from $20/40$ to $26/40$ for distance.
+For each order, it suffices to enumerate the first and last failure positions.
+The two interior positions give extreme contributions nearest one end or the other.
+This test does not identify a clinical threshold~\cite{withdrawals,deesc}.
+
+\question{Are the baseline summaries consistent?}
+The row for functional class II gives a total of eight and subgroup counts of two and eight.
+Subtraction gives six for the second group.
+Six of 17 also rounds to the printed $35\%$.
+The calculation retains this discrepancy.
+
+For stroke volume index the two first quartiles are 26 and 23.
+The pooled first quartile is 6 in the published table~\cite{withdrawals}.
+Assume complete data and the same type 7 rule.
+The median of the ten successes is 30.
+Thus $x_4\leq30.5$ and $x_3\geq(4\cdot25.5-30.5)/3>22.5$.
+The fifth value in the other group is at least 22.5.
+
+At most six values can fall below 22.5.
+The pooled first quartile uses the seventh and eighth values.
+These assumptions exclude the printed value of 6.
+The calculation does not determine the original values or the cause of the discrepancy.
+
+\subsubsection{Time order and a response with memory}
+For a fixed mean input, Jensen's inequality favors a constant input for a concave instantaneous benefit and a convex instantaneous cost.
+A threshold can reverse the order.
+An internal state adds a second problem.
+Consider $\tau\dot z=u-z$ over two intervals of unit length.
+Set $r=\exp(-1/\tau)$.
+
+The final value after $u_1,u_2$ is
+\[
+ z(2)=r^2 z(0)+(1-r)(ru_1+u_2).
+\]
+Reversal changes the result by $(1-r)^2(u_2-u_1)$ in the original order minus the reversed order.
+The mean and the distribution of input remain the same.
+A fast benefit and a slow cost can favor one order.
+Exchange of the two time constants can favor the other order.
+
+\subsubsection{An exact result for a single compartment}
+Consider a periodic positive state $x$ with at most $m$ positive jumps of total size $Q$ per period $T$.
+Between jumps, $\dot x=-g(x)$.
+Assume that $g$ is positive, continuous and strictly increasing for $x>0$.
+Assume also that $\int_0^1 dx/g(x)=\infty$ and that $Q/T<\sup g$.
+The quantity $g(x)$ is the rate of removal.
+
+\begin{theorem}[Convex costs of removal]\label{th:pass}
+Among these inputs, equal jumps at equal intervals minimize the time average of every convex function of $g(x)$.
+For strictly convex cost the optimum is unique up to a time shift.
+The same input minimizes the peak and maximizes the trough of $x$.
+\end{theorem}
+\begin{proof}
+Choose $a,b$ such that
+\[
+   b-a=Q/m,\qquad \int_a^b\frac{dx}{g(x)}=T/m.
+\]
+The integral decreases continuously from infinity to a value less than $T/m$ as $a$ increases.
+This gives a unique interval.
+The equal input traverses it $m$ times per period.
+
+Let $n(x)$ count downward passages at level $x$ for another input.
+The time density is $w(x)=n(x)/g(x)$.
+It has integral $T$ and satisfies $\int g(x)w(x)\,dx=Q$ by conservation.
+The equal input has density $w_*=m{\bf1}_{[a,b]}/g$.
+Since $n\leq m$, the difference $w-w_*$ is nonpositive inside $[a,b]$ and nonnegative outside.
+
+Let $L$ be the line through the two endpoint values of a convex function $\phi$ on $[g(a),g(b)]$.
+Then
+\[
+ \int\phi(g)(w-w_*)\,dx
+ =\int \{\phi(g)-L(g)\}(w-w_*)\,dx\ \geq 0.
+\]
+The two conserved integrals cancel the linear and constant terms.
+Strict convexity forces equality of the densities almost everywhere.
+Each of the $m$ passages must then cover the full interval and no more.
+Thus all jumps and intervals agree.
+
+If the peak were less than $b$, the cost $(g-g(b'))_+$ would vanish for some $b'<b$ above that peak.
+The equal input has strictly positive cost there.
+This contradicts the inequality.
+The cost $(g(a')-g)_+$ gives the result for the trough.
+\end{proof}
+
+For $g(x)=kx$ this also orders the convex costs of concentration.
+The optimal trough is $(Q/m)/(\exp(kT/m)-1)$.
+For nonlinear removal, the theorem concerns the removal rate.
+It applies to a cost of concentration only if the cost as a function of $g$ is convex.
+
+\checksim
+For $g(x)=x$ and $g(x)=x/(1+x)$, exact passage integrals checked 2560 random inputs in 40 settings.
+The checks used a quadratic cost, the concave function $v/(1+v)$ of the removal rate $v$, and both extreme levels.
+All comparisons agreed with the theorem.
+
+\subsubsection{Variance in a linear model with several compartments}
+Let $H$ be the transfer function from a periodic impulse input to the measured state.
+Let $\omega=2\pi/T$.
+The input weights $w_j$ are nonnegative and sum to one.
+The phases $\theta_j$ lie on a circle.
+Assume that the periodic output has finite variance.
+
+\begin{theorem}[Periodic variance]\label{th:regular}
+Suppose there is a positive, nonzero measure $\nu$ on $(0,\infty)$ such that
+\[
+ |H(i n\omega)|^2=\int_0^\infty e^{-s n^2}\,d\nu(s),
+ \qquad n=0,1,\ldots,
+ \qquad \sum_{n\geq 0}|H(i n\omega)|^2<\infty .
+\]
+Among inputs with at most $m$ impulses, the unique minimum of variance uses equal weights and regular spacing, up to rotation.
+\end{theorem}
+\begin{proof}
+The conclusion is immediate for $m=1$.
+For $m\geq2$, Parseval's identity reduces the problem to minimization of
+\[
+  \sum_{n\in\mathbb Z}|H(i n\omega)|^2\left|\sum_jw_j e^{i n\theta_j}\right|^2 .
+\]
+The zero term is fixed.
+It suffices to minimize this expression for the weights $q^{n^2}$ with $q=e^{-s}\in(0,1)$.
+Integration then gives the result.
+
+For this sequence the sum is $\sum_{j,k}w_j w_k F(\cos(\theta_j-\theta_k))$.
+The Jacobi product~\cite{theta} gives
+\[
+   F(x)=\prod_{\ell\geq1}(1-q^{2\ell})
+        (1+2q^{2\ell-1}x+q^{4\ell-2}).
+\]
+All derivatives of $F$ are positive on $[-1,1]$.
+In fact each variable factor is a positive constant plus a positive multiple of $1+x$.
+The product converges locally uniformly in the complex plane.
+
+Use the polygon interpolation argument of Cohn and Kumar~\cite{regular}.
+In increasing order take the $m-1$ nodes $\cos(2\pi j/m)$, $1\leq j<m$, with repetitions.
+Let $P$ be the Hermite interpolant of degree at most $m-2$ at those nodes.
+The error formula gives $F\geq P$ on $[-1,1]$.
+The nodal product consists of squares and, for even $m$, a factor $x+1$.
+Equality holds only at the nodes.
+
+For completeness, write $z=e^{i\theta}$ and put $A_0=1$.
+For $1\leq r<m$ put
+\[
+ A_r=z^{-r/2}\prod_{j=0}^{r-1}
+       \bigl(z+e^{i(2j-r+1)\pi/m}\bigr).
+\]
+The coefficient of $z^{r/2-k}$ in $A_r$ is
+\[
+   \prod_{j=1}^k\frac{\sin((r-k+j)\pi/m)}{\sin(j\pi/m)}>0.
+\]
+Induction gives this formula.
+For the next product rotate all previous factors by $-\pi/m$ and add the last factor.
+The sine addition formula reduces the resulting two coefficients to the displayed product.
+
+For $1\leq l\leq m-2$ choose $r=l$ if $l$ and $m-1$ have the same parity.
+Otherwise choose $r=l-1$.
+Pairing the conjugate factors gives the first $l$ factors of the Newton basis at $\cos\theta$ as
+\[
+    2^{-l}A_r A_{2l-r}.
+\]
+All Fourier coefficients are therefore nonnegative.
+The Newton coefficients are divided differences of $F$ and are positive.
+Thus $P(\cos\theta)$ has nonnegative Fourier coefficients.
+
+Let $p_0$ be the constant Fourier coefficient.
+The energy is at least
+\[
+ p_0+\{F(1)-P(1)\}\sum_j w_j^2
+ \ \geq\ p_0+\frac{F(1)-P(1)}{m}.
+\]
+The correction retains the exact diagonal terms.
+The regular polygon with equal weights attains this bound.
+Its nonconstant Fourier sums vanish through degree $m-2$.
+Equality forces $m$ equal weights and every distinct pair to have a nodal inner product.
+These conditions force the regular polygon.
+\end{proof}
+
+\question{Does the model in the archive meet the condition?}
+For its absorption rate $a$, two disposition rates $b,c$ and zero at $-z$, one has $0<b<z<c$.
+With $u$ equal to squared angular frequency, the squared gain is proportional to
+\[
+ \frac{1}{u+a^2}\frac{u+z^2}{(u+b^2)(u+c^2)} .
+\]
+The second factor is a positive mixture of $1/(u+b^2)$ and $1/(u+c^2)$.
+Each reciprocal is a Laplace integral of a positive exponential.
+Multiplication gives the required representation.
+
+A continuous time calculation used the observability Gramian for 2560 unequal inputs in 40 dimensionless settings.
+All had higher variance than the equal input.
+An independent Fourier sum checked 400 cases.
+The maximum difference in variance divided by squared mean was $3.15\times10^{-8}$ or less.
+The truncation bound was $3.50\times10^{-8}$ or less.
+
+\question{Is a positive impulse response sufficient?}
+No.
+Add a delayed copy of a positive exponential response with delay $T/2$.
+All odd harmonics cancel.
+Two equal inputs half a period apart retain every even harmonic.
+Separation by a quarter period cancels the harmonics with index $2$ modulo $4$ and retains the others that remain.
+This strictly reduces variance.
+
+\limitcase
+These optima concern periodic states and specified costs.
+They do not determine effects on vascular lesions, exercise capacity, bleeding or survival.
+An adaptive policy changes the input when a measurement changes.
+A comparison of policies needs an observation model, a common time origin and an outcome after each possible action.
+The clinical evidence does not establish an alternative treatment interval~\cite{fda}.

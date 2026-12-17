@@ -1,0 +1,103 @@
+\topic{12}{Rare variants, regulatory targets and diagnostic yield}
+
+\result
+Evidence for a gene, a variant and an individual risk has three different levels.
+The requested fraction of 15 to 20\% has no unique denominator.
+A count from one testing program gives a useful bound on the proposed fraction.
+
+\subsubsection{Which genes have support?}
+The expert review includes \gene{SOX17}, \gene{TBX4}, \gene{KCNK3}, \gene{ATP13A3} and \gene{GDF2} among definitive gene relationships~\cite{curate}.
+Biallelic variants in \gene{EIF2AK4} have a specific relation to pulmonary veno-occlusive disease and pulmonary capillary hemangiomatosis (PVOD/PCH).
+The inheritance pattern and the phenotype are part of the assessment~\cite{gencons}.
+The ClinGen records classify the evidence for \gene{ABCC8} as moderate and that for \gene{AQP1} as limited~\cite{clin}.
+A further study reports two pathogenic or likely pathogenic variants in \gene{ABCC8} and 30 variants of uncertain significance across ten genes~\cite{rare26}.
+A variant of uncertain significance cannot count as a confirmed diagnosis.
+
+There is evidence for regulatory activity near \gene{SOX17}~\cite{sox}.
+An association with expression can have more than one candidate target.
+For example, the V11 lung data link rs7576387 to \gene{BMPR2}, \gene{PIMREGP1} and a third transcript, ENSG00000272966~\cite{gtex11,gtexapi}.
+A bulk measurement cannot specify the target cell, the isoform or the stage of development.
+
+\subsubsection{A bound from incomplete testing}
+The Dutch cohort contained 114 patients with idiopathic PAH and 12 with PVOD~\cite{dutch}.
+Initial tests for two genes in 70 patients gave 22 findings in \gene{BMPR2}.
+Of the other 48 patients, 28 had an expanded test.
+A further 56 patients entered the expanded program directly.
+The two routes gave three and seven additional findings.
+Six of the ten findings were outside \gene{BMPR2}.
+
+\begin{table}[htbp]\centering
+\caption{Observed diagnostic yield in one referral program. Several denominators overlap. The intervals use the exact binomial method.}
+\label{tab:yield}
+\begin{tabular}{lrrr}
+\toprule
+Group & Positive / total & Percent & Interval in percent\\
+\midrule
+All referrals & 32/126 & 25.4 & $[18.1,33.9]$\\
+Expanded panel after a negative test & 3/28 & 10.7 & $[2.3,28.2]$\\
+Expanded panel on entry & 7/56 & 12.5 & $[5.2,24.1]$\\
+Other genes among panel tests & 6/84 & 7.1 & $[2.7,14.9]$\\
+Other genes among all referrals & 6/126 & 4.8 & $[1.8,10.1]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Missing panel results]\label{pr:panel}
+Keep the 22 initial diagnoses fixed.
+Count at most one primary finding per patient.
+For the same sequence of tests, the possible fraction with a primary finding outside \gene{BMPR2} is $(6+k)/126$, where $0\le k\le20$ is an integer.
+\end{proposition}
+\begin{proof}
+Twenty patients with a negative initial result had no expanded test.
+Any subset of these 20 could supply an additional finding outside \gene{BMPR2}.
+The 106 other records fix the count at six before this addition.
+\end{proof}
+The range is 4.8 to 20.6\%.
+A fraction from 15 to 20\% requires 13 to 19 of the 20 missing results to be positive for other genes.
+Only three of the 28 patients who accepted the additional test had any positive result.
+Selection can affect both groups.
+These bounds concern the primary finding under this testing policy.
+They cannot bound all undiscovered regulatory effects.
+
+\subsubsection{Germline and acquired variants}
+The PAH Biobank study reports two comparisons for \gene{DNMT3A}~\cite{dnmt}.
+The first comparison concerns predicted damaging germline variants in a subset of European ancestry.
+The second combines germline and somatic variants in the full group.
+The two groups overlap.
+The tests below use the published counts without covariate adjustment.
+
+\begin{table}[htbp]\centering
+\caption{Sensitivity to the count definition and test. The odds ratios and intervals use conditional inference.}
+\label{tab:rare}
+\begin{tabular}{lrrrr}
+\toprule
+Group & PAH & Reference & Odds ratio and interval & Fisher $p$\\
+\midrule
+Germline & 6/1,832 & 6/7,509 & $4.11\ [1.10,15.39]$ & .0176\\
+Combined & 33/2,572 & 613/141,456 & $2.99\ [2.03,4.25]$ & $1.21\times10^{-7}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the combined data, a Pearson test gives $1.65\times10^{-10}$.
+This reproduces the reported value.
+The exact test gives a larger probability with the same direction of association.
+A sensitivity test changes positive case labels to negative and holds both denominators fixed.
+Two label changes in the first comparison or 16 in the second give exact $p>0.05$.
+This exercise measures sensitivity to classification.
+It supplies no evidence that these errors occurred.
+
+\subsubsection{Which risk follows from a case series?}
+Let $C$ denote carriage and $D$ disease in a specified population by age $t$.
+For positive carrier frequency, Bayes' rule gives
+\[
+  \Pr(D\mid C)=\Pr(C\mid D)\Pr(D)/\Pr(C).
+\]
+The case fraction alone leaves two population quantities unknown.
+Age, ascertainment and variant classification also affect this calculation.
+An acquired variant in blood has a time of origin that can differ from the onset of disease.
+
+\test
+An inherited regulatory explanation predicts segregation or enrichment in a comparable population.
+It also predicts an allele effect on the specified transcript in the cell and developmental period of interest.
+A different target or a signal restricted to an acquired blood clone would change that explanation.

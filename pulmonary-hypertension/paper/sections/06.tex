@@ -1,0 +1,150 @@
+\topic{6}{BMPR2 function and differences in treatment response}
+
+\result
+One pooled response cannot determine four functional responses.
+A small clinical series gives a difference in risk category at follow-up.
+Its margins do not establish which group had the larger proportion of patients with an improvement.
+
+\subsubsection{Which effects can a pooled trial identify?}
+Let $\theta$ contain four class effects.
+For this calculation the classes are mutually exclusive.
+Let $W$ contain the known fractions of each class in each study.
+On an additive scale with common class effects, the study means are $W\theta$.
+A single mean has a nonzero row of weights.
+It gives rank one and a null space of dimension three.
+
+With several means the dimension is $4-\rank W$.
+Four independent rows are sufficient for a linear inverse.
+The means must refer to the same outcome, follow-up time and population model.
+A label for the variant location does not establish a functional class.
+Loss of transcript, impaired transport, altered ligand binding and interference with the other allele can overlap.
+
+\begin{proposition}[Symmetric classification error]
+Suppose a fraction $e$ of each class receives an incorrect label.
+The three incorrect labels have equal probability.
+The linear operator on class counts is
+\[
+                 A=(1-4e/3)I+(e/3)\mathbf1\mathbf1^\top .
+\]
+For a contrast $v$ with $\mathbf1^\top v=0$, the multiplier is $1-4e/3$.
+\end{proposition}
+\begin{proof}
+The diagonal entries of $A$ equal $1-e$.
+The other entries equal $e/3$.
+The second term in $Av$ vanishes for a contrast.
+\end{proof}
+
+With equal class frequencies, the same operator maps true class means to observed class means.
+For a true frequency vector $\pi$ with positive entries, the general operator is
+\[
+               \diag(A\pi)^{-1} A\diag(\pi).
+\]
+Thus the simple multiplier requires a condition on composition for means.
+At $e=0.375$ the simple multiplier is $1/2$.
+The inverse then multiplies the variance of a noisy contrast by four.
+At $e=0.75$ all columns are equal.
+
+The supplied ClinVar extract has 548 distinct variation identifiers after the genome and clinical classification filters~\cite{archive,clin}.
+A text search assigns 198 positions to the kinase interval, 106 to the extracellular interval and 103 to the tail.
+It cannot assign 105 entries to a position.
+The other 36 fall in the leader, membrane or linker intervals.
+These counts refer to annotations.
+They do not give treatment effects.
+
+\subsubsection{A randomized study and a separate clinical series}
+The PULSAR analysis included 76 participants~\cite{pulsarg}.
+Of these, 23 had pathogenic \gene{BMPR2} variants and two had other pathogenic variants.
+The other 51 had no variant or a variant of uncertain significance under the study definitions.
+The report found no clear difference in the changes in resistance and walk distance by variant status.
+This comparison does not resolve four functional classes.
+
+A public Hannover manuscript gives separate follow-up counts for 16 patients~\cite{kamp,abstract}.
+The manuscript and conference report do not constitute two independent cohorts.
+This analysis uses Table 1 of the manuscript.
+The four main rows have 2, 4, 4 and 4 patients.
+Two additional patients have entries for several domains and lack a 12-month assessment.
+One of the two died before that visit.
+
+Group A combines the extracellular and cytoplasmic rows.
+Group B combines the kinase row and the combined cytoplasmic and kinase row.
+The comparison follows the question in the source report.
+It is exploratory.
+The groups differ at baseline, and all patients received treatment.
+
+\begin{table}[htbp]\centering
+\caption{Status by domain group in the 14 patients in the four main rows~\cite{kamp}. Each column gives a count.}
+\label{tab:domain}
+\begin{tabular}{lrrrrr}
+\toprule
+& \multicolumn{2}{c}{Low risk} & & \multicolumn{2}{c}{Functional class I or II}\\
+\cmidrule{2-3}\cmidrule{5-6}
+Time & A $(n=6)$ & B $(n=8)$ & & A $(n=6)$ & B $(n=8)$\\
+\midrule
+Baseline & 2 & 2 && 2 & 1\\
+3 months & 6 & 3 && 5 & 3\\
+6 months & 6 & 2 && 5 & 3\\
+12 months & 6 & 2 && 5 & 5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At month 12, the difference in the low-risk fraction is 0.75.
+The two-sided Fisher probability is 0.00966.
+There are seven distinct divisions of four named rows into two nonempty groups.
+Enumeration of all assignments of eight low-risk labels to 14 positions gives $p=0.02897$ for the smallest probability across these divisions.
+This calculation assumes exchangeable labels under the null hypothesis.
+It does not correct for selection of time, outcome or study.
+
+At the same visit, the functional class comparison gives $p=0.580$.
+The differences in the fractions in class I or II are identical at baseline and month 12.
+The result therefore depends on the outcome.
+A low risk category is a prediction from clinical variables.
+It is not a measurement of survival.
+
+\subsubsection{Status and change in the same patients}
+The report gives counts at each visit.
+It does not give the transitions between all categories.
+For each main row, the calculation enumerates all permutations of the final categories relative to the initial categories.
+Every possible transition table corresponds to at least one such permutation.
+Every permutation has the published margins for that row.
+The extrema are therefore sharp for the stated margins.
+
+Exactly four of six patients in group A improve by at least one risk category.
+In group B, any count from two through six can improve.
+The difference in fractions can range from $4/6-6/8=-0.083$ to $4/6-2/8=0.417$.
+The two-sided Fisher probabilities range from 0.277 to 1.
+An apparent difference in final status does not establish the sign of this comparison.
+
+A different question concerns entry into the lowest category among patients above it at baseline.
+The counts are four of four in A and zero through two of six in B.
+The exact probabilities range from 0.00476 to 0.0762.
+This variation comes from the unknown pairing.
+It occurs before any adjustment for baseline severity or selection.
+
+\paragraph{Checks on the printed table.}
+At month 6 the four main rows give functional class counts $(2,6,6)$.
+All six rows give $(2,7,7)$.
+The printed total is $(2,5,7)$.
+The calculation retains the row counts and marks this discrepancy.
+The month 12 totals agree for both categorical outcomes.
+
+A second check concerns a possible interpretation of the continuous summaries.
+If the centers are arithmetic means for all listed patients, the baseline walk mean is 418.75 m.
+The printed center is 432 m.
+Rounding to the nearest meter cannot explain this gap.
+For 16 nonnegative measurements with mean 173, the largest possible sample standard deviation is $173\sqrt{16}=692$.
+The printed spread for the three-month NT-proBNP value is 824.
+
+To see the last bound, let $x_i\ge0$.
+Then $\sum_i x_i^2\le(\sum_i x_i)^2$.
+Subtraction of $n\bar x^2$ and division by $n-1$ give $s^2\le n\bar x^2$.
+Thus those values cannot be a mean and sample standard deviation for the stated group.
+Other summary conventions and denominators require clarification.
+The analysis does not use these centers to estimate an effect.
+
+\test
+A domain effect requires a treatment comparison within each functional group.
+The critical quantity is the difference of these treatment effects between groups.
+A test must account for classification error, baseline severity, deaths and incomplete follow-up.
+The public series provides information on prognosis during treatment.
+It lacks the comparison necessary to identify a treatment interaction.

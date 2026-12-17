@@ -1,0 +1,100 @@
+\topic{8}{Information from three families}
+
+\result
+The difference in \gene{BIRC3} expression repeats across the three families.
+The probability limit of 0.25 applies to a specified test of family differences.
+A test with stronger exchangeability conditions has a different limit.
+Neither test establishes protection from PAH.
+
+\subsubsection{The original comparison and two checks from raw counts}
+GSE79613 gives expression data from endothelial cells derived from induced pluripotent stem cells~\cite{carrierdata,gu}.
+The public file with the variance transformation matches the archived matrix for all 55,870 rows and 11 columns~\cite{archive}.
+The separate count file has 34,706 features.
+The read totals range from 20.7 million to 36.4 million.
+The smallest \gene{BIRC3} count is 17.
+
+For each family, the contrast subtracts the mean for affected carriers from the value for the carrier without diagnosed disease.
+The three differences for \gene{BIRC3} are 1.692, 0.670 and 1.545.
+The unweighted mean is 1.302 on the published scale.
+Each unaffected carrier has a higher value than each affected carrier in the same family.
+The comparison with the three control columns gives a different result.
+Only one unaffected carrier exceeds the corresponding control value.
+
+\begin{table}[htbp]\centering
+\caption{Sensitivity of the \gene{BIRC3} comparison to the expression scale. The probability in the last column uses 16 allocations of carrier status.}
+\label{tab:families}
+\begin{tabular}{lrrr}
+\toprule
+Scale & Mean difference & Smallest difference & $p$\\
+\midrule
+Published transformation & 1.302 & 0.670 & 0.0625\\
+$\log_2(1+\text{counts per million})$ & 1.091 & 0.675 & 0.0625\\
+$\log_2(1+\text{count after median ratio adjustment})$ & 1.517 & 0.710 & 0.1250\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The median ratio adjustment uses 15,862 features with counts above zero in all samples.
+A separate comparison keeps genes with at least one count per million in at least six samples.
+There are 12,888 genes with measurements on all three scales.
+On the published scale, 1,620 genes have a higher value in each unaffected carrier than in all affected relatives.
+Of these genes, 128 have a mean difference at least as large as that for \gene{BIRC3}.
+The other two scales give counts of 176 and 97 for the combined condition.
+
+The comparison with 1,000 genes of similar mean expression gives counts of 12, 14 and 10.
+These counts describe the specificity of a pattern in the same data.
+They do not give independent probabilities of protection.
+For example, \gene{LRP1} has negative differences in all three families on the published scale.
+The differences for \gene{CAV1}, \gene{GREM1} and \gene{FKBP1A} have different signs across families.
+An RNA difference cannot determine protein transport or function~\cite{gu}.
+
+\subsubsection{Exact resolution and statistical power}
+\begin{proposition}[Family sign test]\label{pr:sign}
+Suppose the $n$ nonzero family differences have independent symmetric signs conditional on their magnitudes.
+For the absolute sum, the smallest attainable two-sided permutation probability is $2^{1-n}$.
+\end{proposition}
+\begin{proof}
+All $2^n$ signs are equally probable.
+The absolute sum attains its maximum when all signs are positive or all signs are negative.
+All nonzero magnitudes are strictly positive.
+No other assignment attains that maximum.
+\end{proof}
+
+For \gene{BIRC3}, the exact result is $2/8=0.25$.
+The Benjamini--Hochberg adjustment across 31 genes gives 0.96875.
+A different null hypothesis permits any carrier in each family to have the unaffected label.
+The numbers of choices are 4, 2 and 2.
+Among these 16 allocations, one gives an absolute mean at least as large as the observed value.
+The adjusted probability is 0.484375.
+
+The second null hypothesis requires exchangeability of individual roles within each family.
+Age, treatment, cell source or a difference in observation time can violate that assumption.
+The minimum for the first test is therefore not a universal lower bound.
+A comparison in transformed B cells from GSE10767 gives changes of $-0.439$ and $-0.622$ for two \gene{BIRC3} probes~\cite{10767}.
+These seven observations concern another cell source.
+They give no independent confirmation of the endothelial direction.
+
+\begin{table}[htbp]\centering
+\caption{Independent families for a two-sided sign test. The family of tests uses a Bonferroni level of $0.05/K$.}
+\label{tab:power}
+\begin{tabular}{rrr}
+\toprule
+Number of tests $K$ & First possible rejection & First power at least 0.80 for $\Pr(+)=0.70$\\
+\midrule
+1 & 6 & 49\\
+31 & 11 & 98\\
+20,000 & 20 & 187\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each $n$, the exact binomial tails under probability $1/2$ specify a rejection set.
+The sum of the probabilities in this set under probability 0.70 gives power.
+The first value above 0.80 need not imply that the next value also exceeds 0.80.
+The discrete rejection set changes with $n$.
+
+\test
+A protective factor must precede disease.
+A prospective test requires the baseline measurement and subsequent onset in independent families.
+Age at entry and time without disease are part of the outcome.
+A signal restricted to established cases or one cell source would weaken the protective interpretation~\cite{carriers}.

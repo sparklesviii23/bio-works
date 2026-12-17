@@ -1,0 +1,282 @@
+\topic{10}{Expression, blood traits and disease risk}
+
+\result
+The two red cell associations in the archive reproduce.
+The evidence for a shared regional signal depends on the expression release and the statistical model.
+A separate analysis of PAH gives a stronger case for further study of \gene{BMPR2} than of \gene{ACVRL1}.
+The available observations cannot establish a causal effect of a change in lung expression.
+
+\subsubsection{Which calculation gives the small adjusted probabilities?}
+The archive gives an exposure coefficient $x$ and an outcome coefficient $y$ for a selected allele~\cite{archive}.
+Write $s_x,s_y$ for the standard errors.
+The ratio estimate is $y/x$.
+The archive uses the conditional standard error $s_y/|x|$.
+Thus the test statistic in absolute value is $|y|/s_y$.
+The small $p$ value tests the association with the outcome.
+It cannot test the exclusion of other pathways.
+
+The archive contains 120 rows with 110 aligned estimates.
+The calculation assigns $p=1$ to missing tests.
+It then applies the Benjamini--Hochberg correction to 340 primary tests and 596 additional tests in separate families.
+The primary family covers 17 genes, two tissues and ten outcomes.
+All 110 ratios and all 120 adjusted values reproduce within numerical tolerance.
+
+For the G allele of rs2277381, the GTEx V8 coefficient for lung expression of \gene{ACVRL1} was $-0.315407$.
+The coefficients for hematocrit and hemoglobin were $0.02064$ and $0.01832$.
+The ratios were $-0.06544$ and $-0.05808$ on the source scales.
+The respective adjusted values were $6.835\times10^{-8}$ and $9.920\times10^{-7}$.
+
+\subsubsection{A bound for a second pathway}
+\begin{proposition}[Effect of a direct path]\label{pr:direct}
+Assume a joint normal model for $(x,y)$ with known standard errors.
+Let $\theta$ be the effect per unit of expression.
+Suppose $|\E(y)-\theta\E(x)|\le d$ and the error correlation has magnitude at most $c\le1$.
+Let $z$ be the two-sided normal critical value.
+The union of the acceptance sets over these unknowns is
+\begin{equation}\label{eq:fieller}
+  |y-\theta x|\le d+z\sqrt{s_y^2+\theta^2s_x^2+2c|\theta|s_xs_y}.
+\end{equation}
+The smallest value of $d$ that admits zero is $(|y|-zs_y)_+$.
+\end{proposition}
+
+\begin{proof}
+A direct effect in $[-d,d]$ can reduce the absolute residual to $(|y-\theta x|-d)_+$.
+The largest variance occurs at the correlation endpoint with sign opposite to $\theta$.
+These choices can occur together.
+Substitution of $\theta=0$ gives the last result.
+If $|x|>zs_x$, the right side has Lipschitz constant at most $zs_x$.
+The triangle inequality for the norm of the two error terms gives this bound.
+Each linear branch of the left side then has one outer intersection with the right side.
+\end{proof}
+
+At $z=1.960$, zero enters the set at $d=0.01428$ for hematocrit and $d=0.01215$ for hemoglobin.
+These values equal 69.2\% and 66.3\% of the observed outcome coefficients.
+For example, set $c=0.5$ and $d=|y|/2$.
+The intervals are $[-0.1652,-0.0106]$ and $[-0.1484,-0.0080]$.
+Both include zero at $d=3|y|/4$.
+These calculations use individual tests.
+The data supply no upper bound for $d$.
+Instrument selection and multiple tests require separate controls.
+
+\subsubsection{Which release supplies the regional evidence?}
+The identifier QTD000271 occurs in two releases of the eQTL Catalogue~\cite{eqtl,catnotes,qtd7,qtd8}.
+The sample count for lung changes from 510 to 601.
+The count for aorta changes from 387 to 472.
+A comparison of 11 fields matched all 22,943 archived rows across seven regional tables to release 7.
+The next comparison uses the intersection of variants in both releases.
+It keeps the outcome data and analysis rule fixed.
+The releases have many donors in common.
+
+For marker $i$, let $b_i$ have standard error $s_i$ and a normal prior with standard deviation $w$.
+Define the approximate Bayes factor $A_i$ for expression by
+\[
+  \log A_i=\tfrac12\{\log(1-v_i)+v_i(b_i/s_i)^2\},
+  \qquad v_i=w^2/(w^2+s_i^2).
+\]
+Use the same formula for the outcome factor $B_i$.
+The prior standard deviations are 0.15 for expression, 0.15 for the blood traits and 0.20 for log odds of PAH.
+Each region extends 500,000 bases on each side of the gene start.
+
+Let $P=10^{-4}$ be the weight for one trait and $J$ the weight for a shared variant.
+For at most one causal marker per trait, the five weights are
+\[
+  1,\quad P\sum_i A_i,\quad P\sum_i B_i,\quad
+  P^2\sum_{i\ne j} A_i B_j,\quad J\sum_i A_i B_i .
+\]
+The last weight divided by the sum is $H_4$.
+The model assumes independent errors between the two studies.
+A prior for shared effects changes the result even if the data stay the same~\cite{priors}.
+
+\begin{table}[htbp]\centering
+\caption{Probability of a shared signal in the model with one signal per trait. The comparison uses the same markers within each row.}
+\label{tab:qtl}
+\begin{tabular}{llrrrrr}
+\toprule
+&&&\multicolumn{2}{c}{Release 7}&\multicolumn{2}{c}{Release 8}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Lung gene & Outcome & Markers & $J=10^{-6}$ & $J=10^{-5}$ & $J=10^{-6}$ & $J=10^{-5}$\\
+\midrule
+\gene{ACVRL1} & Hematocrit & 3,016 & .467 & .898 & .812 & .977\\
+\gene{ACVRL1} & Hemoglobin & 3,016 & .496 & .908 & .816 & .978\\
+\gene{ACVRL1} & PAH & 2,706 & .003 & .025 & .007 & .068\\
+\gene{BMPR2} & PAH & 1,787 & .004 & .038 & .080 & .467\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The full archived comparison has 3,102 variants for each blood trait.
+At $J=10^{-5}$, it gives $H_4=0.897$ and $0.907$.
+At $J=10^{-6}$, the values decrease to 0.466 and 0.495.
+Conditional on a shared signal, the largest marker probabilities are only 0.114 and 0.089.
+The 95\% sets contain 15 and 14 markers.
+\tabref{tab:qtl} separates the effect of release from a change in marker coverage.
+
+\subsubsection{Evidence outside the lung}
+In whole blood, the G allele has a negative association with expression of \gene{ACVRL1}~\cite{inter,eqtl}.
+INTERVAL gives $-0.415$ with $p=1.11\times10^{-61}$.
+Lepik gives $-0.463$ with $p=5.96\times10^{-10}$.
+TwinsUK gives $-0.237$ with $p=0.080$.
+Four smaller lung endothelial comparisons give $p$ values from 0.258 to 0.816~\cite{natri}.
+These comparisons have 53 to 73 donors.
+A difference in statistical significance cannot establish a difference between tissues.
+
+For INTERVAL and the two European blood traits, $H_4$ equals 0.937 and 0.949 at $J=10^{-5}$.
+A decrease to $10^{-6}$ gives 0.600 and 0.651.
+At the first value of $J$, a change in prior effect sizes gives a range of 0.133 to 0.959 for hematocrit.
+Several transcripts in the region can have associations with the same allele.
+
+\subsubsection{A separate check of the PAH data}
+The analysis uses the original summary file for GCST007228~\cite{sox,gwascat}.
+The file passes the source checksum.
+All 23,125 regional records agree with the archived subset for odds ratio, sample count and $p$ value.
+The harmonized labels reverse the allele order on 186 records without a reciprocal change in odds ratio.
+None of the seven instruments has this problem.
+The single-signal weights use squared statistics.
+The analysis of signed joint effects excludes rows with this discrepancy.
+
+Of 11,367,818 records, 6,273,314 include all four studies.
+Seventy-six have $p<5\times10^{-8}$.
+There are 19 at the HLA region and 54 near \gene{SOX17}.
+Two on chromosome 10 have data from one study each.
+One on chromosome 2 requires separate attention.
+
+At rs1344629 near \gene{BMPR2}, allele G has an odds ratio of 0.813 with interval $[0.755,0.876]$.
+The reported $p$ value is $4.97\times10^{-8}$.
+Reconstruction from the rounded interval gives $4.85\times10^{-8}$.
+All four studies give the same direction.
+The source article used a separate rule for replication across studies~\cite{sox}.
+A threshold in the pooled file cannot replace that rule.
+The row gives 11,773 observations and the article gives 11,744 participants.
+The reason for the difference remains unclear.
+
+Among seven selected instruments, rs7576387 near \gene{BMPR2} has the strongest PAH association.
+The G allele has an odds ratio of 0.855 with interval $[0.796,0.918]$.
+The source gives $p=1.79\times10^{-5}$.
+The Holm correction for seven tests gives 0.000125.
+For rs2277381-G near \gene{ACVRL1}, the odds ratio is 1.088 with interval $[0.975,1.214]$ and $p=0.133$.
+The stronger evidence for red cell traits cannot substitute for the PAH endpoint.
+A broad PH diagnosis also changes the genetic target~\cite{phwarning}.
+
+The European reference correlation between the two G dosages near \gene{BMPR2} is 0.690~\cite{phase3}.
+For statistics $z_i,z_j$ and correlation $r$, the approximate conditional statistic is $(z_i-rz_j)/\sqrt{1-r^2}$.
+For PAH, the conditional values at rs7576387 and rs1344629 are $-0.73$ and $-3.45$.
+For lung expression in GTEx V11, they are $3.16$ and $1.23$.
+This reversal in marker order merits a check with the original study genotypes.
+
+For rs7576387, the lung coefficient in Catalogue release 7 is $0.0785$ with $F=2.19$.
+The ratio interval in \eqref{eq:fieller} has no finite bound on both sides.
+Release 8 gives $0.1195$ with $F=26.19$.
+For $d=c=0$, the ratio is $-1.314$ with interval $[-2.417,-0.663]$.
+The official GTEx V8 exposure gives $-1.415$ with interval $[-2.605,-0.714]$.
+A direct log odds effect of 0.0853 in magnitude admits zero for this last test.
+
+\subsubsection{Two signals per trait}
+The second model permits the empty set, every single marker and every pair in each trait.
+Let $R$ be the reference correlation matrix.
+For a set $S$, define $D=\diag(w/s_i)$ on $S$, $G=I+D R_{SS}D$ and $q=Dz_S$.
+Integration of the normal score likelihood gives
+\[
+  \log\operatorname{BF}(S)=\tfrac12(q^\top G^{-1}q-\log\det G).
+\]
+Weights for a trait are proportional to $P^{|S|}\operatorname{BF}(S)$.
+The model uses a common sample approximation.
+Errors in reference correlations can have a large effect~\cite{lddiagnostic}.
+
+Let $r_i,s_i$ be the marginal probabilities of inclusion under the two separate models.
+Let $U_{ij},V_{ij}$ be their pair probabilities.
+Under independence, the probabilities of exactly two, one and zero shared markers are
+\[
+ h_2=\sum_{i<j} U_{ij}V_{ij},\quad
+ h_1=\sum_i r_i s_i-2h_2,\quad h_0=1-h_1-h_2 .
+\]
+The middle identity follows from the expected size of the intersection.
+Weight $h_k$ by $(J/P^2)^k$ and normalize.
+The sum for $k=1,2$ gives the probability of at least one shared marker.
+
+For \gene{BMPR2}, 1,477 markers pass the joint filters.
+At $J=10^{-5}$, release 8 gives 0.413 with one signal and 0.824 with up to two.
+Changes in correlation shrinkage and marker selection give 0.824 to 0.944 for two signals.
+At $J=10^{-6}$, the range is 0.310 to 0.621.
+Release 7 gives 0.038 to 0.052 at the higher prior.
+For \gene{ACVRL1} and PAH, release 8 gives 0.072 and 0.086 on 2,071 markers.
+
+For INTERVAL and European hematocrit, a 5\% decrease in off-diagonal correlations changes the estimate from 0.323 to 0.965.
+Different orders of removal of correlated markers give 0.070 to 0.991.
+Two markers with identical reference dosages can have different study statistics.
+The model needs accurate study correlations to separate these effects.
+
+\subsubsection{What can a list of significant variants establish?}
+The GTEx Portal publishes selected pairs and separate fine mapping results~\cite{gtex11,gtexapi}.
+The V11 lung set for \gene{ACVRL1} contains 17 variants.
+It assigns inclusion probability 0.420 to rs2277381 and 0.084 to rs12578436.
+V10 gives 0.413 and 0.091 in a set of 16.
+Neither version lists a lung set for \gene{BMPR2} in the tables under study.
+The individual association for rs7576387 occurs in V8, V10 and V11.
+These outputs use different selection rules.
+
+\begin{theorem}[Sharp bounds for omitted factors]\label{thm:omitted}
+Fix the markers, the outcome factors $B_i\ge0$ and positive weights $P,J$.
+For each marker, assume an independent interval constraint $L_i\le A_i\le U_i$ with $0\le L_i\le U_i<\infty$.
+Order the markers by decreasing $B_i$.
+A maximum of $H_4$ occurs with $A_i=U_i$ on a prefix and $A_i=L_i$ elsewhere.
+Reverse the order for the minimum.
+The prefix can be empty.
+\end{theorem}
+\begin{proof}
+Put $D=1+P\sum_i B_i$ and $t=(\sum_i A_i B_i)/(1+P\sum_i A_i)$.
+Then
+\[
+  H_4=\frac{Jt}{D+(J-P^2)t}.
+\]
+The denominator is positive by the five original weights.
+The derivative with respect to $t$ is positive.
+The partial derivative of $t$ with respect to $A_i$ has the sign of $B_i-Pt$.
+At a maximum, a positive sign requires $U_i$ and a negative sign requires $L_i$.
+At equality, any change in this coordinate leaves the ratio constant.
+These conditions give the prefix.
+The same argument with the signs reversed gives the minimum.
+\end{proof}
+
+If an omitted factor can take any nonnegative value, start that factor at zero.
+Each increase makes $t$ a weighted average of its initial value and the values $B_i/P$ for the omitted markers.
+A single factor that increases without limit approaches its corresponding endpoint.
+This gives the sharp infimum and supremum for unrestricted omissions.
+
+\question{When can the significance filter supply an upper bound?}
+Assume that the study tested every omitted marker with the same rule.
+Also assume that the omitted $p$ values equal or exceed the largest reported value for the gene.
+Let $z_0>1$ be the corresponding absolute normal statistic.
+For $0\le v<1$, the largest possible factor is
+\[
+ \max_v\sqrt{1-v}\exp(vz_0^2/2)=\frac{\exp((z_0^2-1)/2)}{z_0}.
+\]
+The derivative of the logarithm vanishes at $v=1-z_0^{-2}$.
+This argument cannot constrain a marker that the study did not test.
+
+\begin{table}[htbp]\centering
+\caption{Bounds for GTEx V11 on the fixed marker list from release 7 of the Catalogue. The shared weight is $10^{-5}$.}
+\label{tab:bounds}
+\begin{tabular}{llrrr}
+\toprule
+Lung gene & Outcome & Pairs present & With filter assumption & Unrestricted\\
+\midrule
+\gene{ACVRL1} & Hematocrit & 33/3,102 & $[.9781,.9789]$ & $[.0000,.9789]$\\
+\gene{ACVRL1} & Hemoglobin & 33/3,102 & $[.9778,.9786]$ & $[.0000,.9786]$\\
+\gene{ACVRL1} & PAH & 33/2,752 & $[.0703,.0716]$ & $[.0150,.7144]$\\
+\gene{BMPR2} & PAH & 241/1,808 & $[.6762,.6773]$ & $[.0003,.6773]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The calculation reconstructs standard errors from effect estimates and nominal probabilities under a normal approximation.
+It treats the observed factors as fixed.
+Exhaustive enumeration of box corners gave the same bounds on 63 small test problems.
+The bounds in \tabref{tab:bounds} describe possible model outputs.
+They have no confidence level.
+Small positive endpoints can round to zero.
+
+\test
+A lung pathway predicts compatible conditional effects in the relevant vascular cells.
+A distinct blood signal can persist after adjustment for the lung signal.
+Data on joint genotypes and both tissues could distinguish these explanations.
+Even exact agreement of the causal markers would leave the exclusion of a direct path open.

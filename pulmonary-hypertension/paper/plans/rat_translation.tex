@@ -1,0 +1,46 @@
+\subsection{Plan for a common matrix comparison}
+\label{plan:ratcontrast}
+
+This additional analysis follows the check of the rat and mouse references.
+The plots and reported directions in Figure~7 of the animal study were known.
+The seven-gene results and the sizes of the sample groups were also known.
+The question concerns the same set of genes across three models of disease and human tissue.
+
+Use the 13 normal and 13 decompensated human samples in GSE240921.
+Use the clinical field for the groups.
+Use all three control and all three SuHx samples from GSE273007 with the rat count estimates.
+Use batch one of GSE240923 with the six late cases and all ten controls.
+Also use batch two with the eight decompensated rats and all eight controls.
+As a separate check, include the four decompensated and five control animals from GSE242014.
+
+Require HCOP support from both Ensembl and NCBI.
+Keep only pairs of stable Ensembl identifiers that occur once on each side after this restriction.
+Use the intersection of the available identifiers in all five matrices.
+Require a count per million of at least one in at least one quarter of each set of samples.
+Use only these samples for the filter.
+Use human Gene Ontology annotation with ancestor terms from version 3.21.0 of the human gene package.
+The primary gene set concerns extracellular matrix organization, GO:0030198.
+Use collagen fibril organization, GO:0030199, and the original seven genes for secondary comparisons.
+
+Use the logarithm to base two of one plus the count per million.
+For each gene subtract the mean across the included samples in that series and divide by the sample standard deviation.
+Omit genes with no variation in any series from the common set.
+Average the resulting values for each sample.
+Calculate the difference of the case and control means.
+Count every allocation of the case labels.
+The primary question is an increase in the matrix score in human tissue, SuHx and the first monocrotaline series.
+Use the maximum of the three upper tail probabilities for this joint claim.
+Show the two-sided results as well.
+These comparisons require exchangeability within each dataset under its respective null hypothesis.
+They do not give independent confirmation of the published pathway analysis.
+
+For the reported sample sizes of six and eight in the monocrotaline analysis, use every subset of eight controls in batch one.
+Also use every subset of six cases in batch two.
+Keep the common gene set fixed.
+Calculate the means and standard deviations again for each subset.
+Report the range of differences and probabilities.
+Use within-sample ranks on the common set as a separate check in all five full comparisons.
+Also compare the directions and ranks of gene changes between rat and human tissue.
+Use the same gene list for each comparison.
+The analysis does not assume that a gene name identifies an ortholog.
+

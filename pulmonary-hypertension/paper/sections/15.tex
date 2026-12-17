@@ -1,0 +1,60 @@
+\topic{15}{Local states and a single peak in bulk tissue}
+
+\result
+Equal contributions from independent binary states give a distribution with one mode or a flat maximum.
+Unequal contributions can give separated peaks.
+Neither shape can establish the number of stable states in an individual vessel.
+
+\begin{theorem}[Independent binary states]\label{thm:sum}
+Let $X_i$ be independent variables in $\{0,1\}$ with success probabilities $p_i$.
+The distribution of $\sum_i X_i$ has consecutive support and a log concave mass function.
+A common affine transformation preserves unimodality on the transformed lattice.
+\end{theorem}
+\begin{proof}
+A deterministic contribution changes only the location.
+For the other terms the probability generating polynomial is
+\[
+  \prod_i(1-p_i+p_i z).
+\]
+Its roots are real and negative.
+All coefficients between the constant term and the leading term are positive.
+Newton's inequalities give log concavity after division by the binomial coefficients.
+The binomial coefficients are themselves log concave.
+The product of two positive log concave sequences is log concave.
+The ratios of consecutive probabilities therefore decrease or remain constant.
+They can cross one at most once.
+A nonzero common scale preserves or reverses the order.
+A zero scale gives one point.
+\end{proof}
+
+\subsubsection{Counterexamples}
+Two independent fair switches with weights 1 and 3 give masses of $1/4$ at 0, 1, 3 and 4.
+The mass at 2 is zero.
+An example with 25 switches gives two isolated maxima.
+Let 24 switches have weight 1 and one have weight 40.
+The distribution is the equally weighted sum of two binomial laws with disjoint supports.
+Their maxima occur at 12 and 52.
+Independence alone therefore cannot prove the proposed result~\cite{archive}.
+
+Dependence gives a second counterexample.
+If all equal-weight states copy one fair binary variable, the sum has mass only at its endpoints.
+A third ambiguity concerns time.
+An irreversible mixture of fixed subtypes and a collection of reversible switches at equilibrium can have identical cross-sectional probabilities.
+
+\subsubsection{Dilution in a human tissue model}
+The regional data in GSE256539 permit a numerical check~\cite{256539,spatial}.
+Let $x_I$ and $x_P$ denote mean abundances in intima and media and in a plexiform lesion for one person.
+Mix these measurements on the linear scale as $(1-f)x_I+fx_P$.
+Then apply the logarithm and the fixed gene scales.
+The calculation gives a mean score difference of 0.0287 at $f=0.05$ and 0.344 at $f=1$.
+The fraction $f$ refers to RNA contribution.
+It has no direct conversion to vessel area.
+
+The order of averaging and transformation differs from the direct regional test in \secref{18}.
+In particular, the logarithm of a mean can differ from the mean of logarithms.
+The two pure regional contrasts therefore have different numerical values.
+
+\test
+A test for hysteresis requires distinct prior histories at comparable current inputs.
+A difference in cell composition alone can give the same spatial contrast.
+A cross-sectional distribution lacks the required history.

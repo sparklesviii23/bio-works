@@ -1,0 +1,242 @@
+\topic{21}{Changes in the right ventricle after treatment}
+
+\result
+The human data show a decrease in RV mass in some patients with little change in mean pressure.
+A single common relation between three measured load changes and mass change fails a quantitative test.
+The data leave a direct myocardial action of the drug unresolved.
+A decrease in mass does not measure a decrease in fibrosis.
+
+\subsubsection{Pressure, volume and mass}
+Kremer and colleagues reported measurements before and during sotatercept treatment in 28 patients with PAH~\cite{kremer,kremerdata}.
+A pressure response required a decrease of at least 10\% in mPAP.
+Seven patients did not have this response.
+In this group, mean mPAP changed from 46.9 to $47.0\,\mmHg$.
+Mean effective arterial elastance $\ea$ changed from 0.93 to $0.91\,\mmHg$ per milliliter.
+
+Median RV mass decreased from 56.1 to 46.4 g.
+Mean end-diastolic volume decreased from 237.3 to 202.1 mL.
+The median ratio of end-systolic elastance $\ees$ to $\ea$ changed from 0.88 to 0.81 ($p=0.26$).
+The six-minute walk distance increased by 15 m ($p=0.23$).
+The two additional cohorts in the source also showed a decrease in mass and chamber size in the groups without a pressure response.
+
+\question{How many patients had a decrease?}
+Let positive differences denote a decrease in mass.
+Let $k$ of $n$ differences be positive, with positive sum $S$ over all patients and sum of squares $H$.
+For the paired $t$ statistic,
+\[
+  t^2=\frac{(n-1)S^2}{nH-S^2},\qquad S^2\le kH,\qquad
+  k\ge\left\lceil\frac{nt^2}{n-1+t^2}\right\rceil .
+\]
+The inequality follows from Cauchy--Schwarz on the positive terms.
+If the paired test applies, the printed probabilities in Table S1 give the lower bounds in \tabref{tab:mass}.
+The calculation uses the upper limits of rounding.
+
+For a signed rank test, let $w_i$ be the positive rank weights.
+The normal score without a correction is $\sum_i \operatorname{sign}(d_i)w_i/\sqrt{\sum_iw_i^2}$ for differences $d_i$.
+A positive score is at most $\sqrt{k}$ by the same argument.
+An exact symmetric two-sided test has probability at least $2^{1-k}$.
+All assignments that preserve the $k$ positive signs have at least the observed sum.
+Sign reversal gives the other tail.
+
+\begin{table}[htbp]\centering
+\caption{Decrease in RV mass for three definitions of a response below 10\%. Groups can overlap.
+The last two columns use point locations within each source panel.}
+\label{tab:mass}
+\begin{tabular}{lrrrrr}
+\toprule
+Load measure & $n$ & Reported $p$ & Minimum $k$ for $t$ & Decreases & Approximate $p$ for $t$\\
+\midrule
+Mean pressure & 7 & 0.003 & 6 & 7 & 0.00282\\
+Resistance & 8 & $<0.001$ & 7 & 8 & 0.00056\\
+Arterial elastance & 7 & 0.02 & 5 & 6 & 0.02041\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{What can the correlations establish?}
+Let $x$ contain the percent changes in mPAP, PVR and $\ea$ in this order.
+Let $y$ denote the change in mass in grams.
+Table S2 of the source gives 20 Pearson correlations between seven outcomes and the three components of $x$.
+It omits the correlations between the components of $x$.
+The next result treats the 20 printed decimals as exact.
+
+\begin{proposition}[Range of the multiple correlation]\label{prop:pv}
+For these 20 constraints alone, the coefficient of determination for linear regression of $y$ on $x$ with an intercept has the sharp range
+\[
+  0.0361\le R^2\le1 .
+\]
+\end{proposition}
+\begin{proof}
+Let $R$ be the correlation matrix of $x$, with upper entries $(a,b,c)=(R_{12},R_{13},R_{23})$.
+The correlation vector for mass is $r=(0.01,0.15,0.19)^\top$.
+One variable gives the lower bound $0.19^2$.
+For $(a,b,c)=(-4/25,1/19,15/19)$, the last column of $R$ times $0.19$ equals $r$.
+This gives equality.
+For the other end, set
+\[
+ b=31/50,\qquad c=11/20,\qquad
+ a=\frac{9251}{27540}+\frac{\sqrt{79575910}}{13770}.
+\]
+Then $\det(R-rr^\top)=0$ and $r^\top R^{-1}r=1$.
+
+For both choices, the leading principal minors of $R$ are positive.
+The other complete correlation rows in source order, apart from the row for absolute change in $\ea$, form the matrix
+\[
+ \begin{pmatrix}
+  0.17&0.20&0.29\\
+  -0.34&-0.41&-0.65\\
+  -0.44&-0.44&-0.61\\
+  0.48&0.35&0.82\\
+  -0.43&-0.33&-0.31
+ \end{pmatrix}.
+\]
+For the incomplete row, put $d=(0.63,0.49)^\top$ and $I=\{1,2\}$.
+Set its third entry to $d^\top R_{II}^{-1}R_{I3}$.
+Direct substitution gives $1-q^\top R^{-1}q>0$ for every other row $q^\top$ in each case.
+The smallest of these residual variances exceeds 0.006 at the first end and 0.041 at the second.
+The supplement gives the exact values.
+
+For each outcome, use coefficients $R^{-1}q$ and an independent residual with this variance.
+This gives a positive semidefinite correlation matrix of order ten.
+Its Gram vectors fit in the centered subspace of $\R^{28}$.
+Convex combinations of the two matrices preserve all 20 entries.
+The load block stays positive definite, so the intermediate value theorem gives the full range.
+\end{proof}
+
+This construction describes correlation matrices.
+It imposes no identities between volumes, flows and pressures.
+The source figures contain additional constraints.
+
+\subsubsection{Information in the three scatter plots}
+The analysis uses the marker centers in Figure 2A and supplementary Figures S2A and S2B~\cite{kremerdata}.
+The three estimates of the Pearson correlation are 0.0076, 0.1510 and 0.1895.
+All three agree with the printed values after rounding.
+The common vertical axis gives a possible correspondence between the plots.
+The two colors identify pressure response groups.
+
+The analysis permits each supplementary height to differ from the main height by at most five supplementary pixels after scale adjustment.
+Each panel permits 96 assignments that preserve color.
+All 9,216 combinations enter \tabref{tab:loadfit}.
+The comparison for each omitted observation uses the mean of the other 27 observations.
+The estimates apply to the printed points.
+They have no interpretation as confidence limits for a population.
+
+\begin{table}[htbp]\centering
+\caption{Fit of the three load changes to mass change. The center column uses vertical order within each color.}
+\label{tab:loadfit}
+\begin{tabular}{lrrr}
+\toprule
+Measure & Minimum & Vertical order & Maximum\\
+\midrule
+$R^2$ in the sample & 0.0716 & 0.1547 & 0.1796\\
+$R^2$ with one observation out & $-0.1469$ & $-0.0040$ & 0.0204\\
+$R^2$ with nonnegative slopes & 0.03645 & 0.03939 & 0.04404\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two markers show a decrease in mass with less than 10\% reduction in each load measure.
+One shows a decrease of at least 13.7 g with no reduction in any of the three.
+These statements permit two pixels of error in each coordinate in addition to the five-pixel assignment tolerance.
+At ten pixels for the assignment, one such decrease of at least 12.0 g remains.
+At twelve pixels, some assignments give no such case.
+The errors here concern the graph.
+Clinical measurement error can be larger.
+
+\subsubsection{A test that permits nonlinear effects of load}
+Suppose that one function $f$ predicts the change in mass from $x$ for every patient.
+Assume that it is nondecreasing in each coordinate.
+The condition $f(0)=0$ excludes a common change at constant load.
+The analysis also removes this condition.
+
+\begin{theorem}[Uniform error of a common response]\label{thm:loadorder}
+For a finite set of observations $(x_i,y_i)$, define
+\[
+ D(u,v)=L\max_j(u_j-v_j)_+.
+\]
+For $L=\infty$, set $D(u,v)=0$ if $u\le v$ component by component and $+\infty$ otherwise.
+For finite $L$, require that $f$ have Lipschitz constant at most $L$ in the maximum norm.
+Put
+\[
+  A=\tfrac12\max_{i,j}\{y_i-y_j-D(x_i,x_j)\},\quad
+  B=\max_i\{y_i-D(x_i,0)\},\quad
+  C=\min_i\{y_i+D(0,x_i)\}.
+\]
+With $f(0)=d$, the smallest possible maximum absolute residual equals $\max(A,B-d,d-C)$.
+With unrestricted $d$, it equals $A$.
+\end{theorem}
+\begin{proof}
+Monotonicity and the norm bound give $f(u)-f(v)\le D(u,v)$ by comparison with the componentwise maximum of $u$ and $v$.
+The triangle inequality gives the three lower bounds.
+For any error $e$ at least this large, set
+\[
+ f(v)=\max\left(d-D(0,v),\ \max_i\{y_i-e-D(x_i,v)\}\right).
+\]
+For infinite $L$, include a constant below $d$ and all $y_i-e$ to keep $f$ finite.
+This function has the required order and, for finite $L$, the required norm bound.
+At each $x_j$ it lies between $y_j-e$ and $y_j+e$.
+At zero it equals $d$.
+Finally, $B-C\le 2A$ by the triangle inequality for $D$.
+The choice $d=(B+C)/2$ suffices for finite $B,C$.
+A missing finite endpoint removes its restriction on $d$.
+\end{proof}
+
+For unrestricted slopes, the minimum error ranges from 18.70 to 30.00 g across assignments.
+Removal of the condition at zero gives the same limits.
+A two-pixel error on each axis still gives a lower bound of 18.29 g.
+An independent linear program agrees with the formula in 150 checks.
+
+\question{Can a single extreme value cause the failure?}
+For a permitted residual $e$, put $i\prec j$ when $x_i\le x_j$ and $y_i>y_j+2e$.
+This strict order is transitive.
+Any retained set must have no comparable pair.
+The theorem proves that this condition suffices when $d$ is free and $L=\infty$.
+
+Make a left and a right copy of the indices.
+Join left $i$ to right $j$ for $i\prec j$.
+A maximum matching with $m$ edges gives disjoint chains with $n-m$ components.
+An admissible set has at most one element in each chain.
+Conversely, a minimum vertex cover has $m$ vertices by the bipartite matching theorem.
+The indices with neither copy in the cover form an admissible set of at least $n-m$ elements.
+Thus the exact minimum number of exclusions is $m$.
+
+At 5 g of residual error, the minimum number of exclusions ranges from 12 to 13 of 28.
+With two pixels of additional error, the calculation retains only certain violations of the order.
+At least 11 exclusions remain necessary at 5 g, five at 10 g and two at 15 g.
+These error levels are sensitivity parameters.
+They do not define clinical thresholds.
+
+\subsubsection{Which measurements can distinguish a myocardial effect?}
+The test rejects a common deterministic relation at the specified error levels.
+Individual time courses, initial mass, pulsatile load, volume status and treatment selection can each affect the result.
+A threshold for a response after treatment can also select patients by measurement error.
+The failure of this relation cannot assign a causal effect to the myocardium.
+
+A separate analysis compared ten compensated and ten decompensated RV samples from patients with PAH~\cite{protein,tables}.
+All samples had measurable COL6A3 and COL18A1.
+The decompensated group had higher abundance by 0.898 and 0.877 on the base-two logarithmic scale.
+The adjusted probabilities were 0.0198 and 0.0154.
+Only three and eight samples had measurable LTBP2 in the respective groups.
+The counts for TNC were zero and eight.
+Assumptions about absent measurements affect both results.
+
+The four corresponding RNA measurements give a higher mean score in both PAH series~\cite{198618,240921}.
+In the second series, $p=0.0255$ and the adjusted value is 0.224.
+In left ventricular failure, $p=0.0383$ and the adjusted value is 0.134~\cite{rvrna}.
+The estimated effect is much larger in pool A than in pool B.
+Fibroblasts supply the largest median share of the recovered nuclear transcripts for all four genes.
+
+In 65 CTEPH records, the clinical model includes age, sex, systolic pressure, NT-proBNP and filtration rate~\cite{ct}.
+With one record out at a time, the matrix score reduces the root mean square error for cardiac index from 0.486 to 0.469.
+The conditional interval for the difference in mean squared errors is $[-0.0399,0.0080]$.
+In left ventricular failure, error increases from 0.588 to 0.602 with the simpler reference model.
+The plasma figure gives groups of 31 and 29.
+The summary means imply groups of 30 and 30 if the combined totals stay fixed.
+A single reassignment does not reconcile all the means.
+
+\test
+The evidence includes a small randomized trial of ranolazine~\cite{ran}.
+The reviewed indications do not specify direct reversal of RV fibrosis~\cite{ers}.
+A causal comparison requires a treatment contrast and information on the intervening load trajectory.
+A difference in contractile reserve or matrix burden at equivalent load would support a myocardial pathway.
+Residual differences in the complete load history would weaken this interpretation.

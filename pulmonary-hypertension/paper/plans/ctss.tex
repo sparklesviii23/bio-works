@@ -1,0 +1,37 @@
+\subsection{Plan for cathepsin S}\label{plan:ctss}
+This local specification has the date 15 December 2026.
+It has no external registration.
+The selection of the gene follows a report on prior venous thromboembolism.
+The available information included study designs, file formats, group counts and other molecular results in these series.
+This analysis had no previous test of \gene{CTSS} in these data.
+
+\paragraph{Primary comparison.}
+Use the five specimens in GSE271435.
+Use barcodes with 300 to 6000 detected genes and at most 20 percent mitochondrial counts.
+Require detection of at least two of \gene{CDH5}, \gene{KDR}, \gene{VWF}, \gene{CLDN5} and \gene{EMCN} for the endothelial group.
+Use the same rule with \gene{LST1}, \gene{TYROBP}, \gene{FCER1G}, \gene{AIF1} and \gene{CSF1R} for the myeloid group.
+Exclude barcodes that meet both rules from both groups.
+Keep specimens with at least 20 barcodes per group.
+Sum counts within each group by specimen.
+Calculate the difference in \(\log_2(1+\text{counts per million})\) for \gene{CTSS}.
+Subtract the endothelial value from the myeloid value.
+Report both detection fractions and the fraction of total \gene{CTSS} counts in each group.
+Use the specimen as the unit for an exact two-sided test of signs.
+Check the result with a minimum of three markers and a minimum of ten barcodes.
+The marker rules identify profiles with these transcripts.
+They do not assign cell identity with certainty.
+
+\paragraph{Secondary comparisons.}
+Use the 21 clinical pairs in GSE249696.
+Use the base two logarithm of one plus the supplied normalized count.
+Subtract the value before surgery from the value after surgery.
+Give the mean change in \gene{CTSS} with a 95 percent paired Student interval.
+Use all 22 identifier pairs as a sensitivity analysis.
+Check the three septal pairs in GSE249694.
+Estimate the septum minus free wall contrast in the ten pairs in GSE291508.
+For a separate sensitivity analysis, subtract the mean of this contrast from the clinical mean change.
+Use a Welch interval with independent groups.
+Check the rank correlation of the clinical change with the change in PVR and the mean change in the five myeloid markers.
+Use complete pairs for each comparison.
+Other analyses are exploratory.
+No ventricular measurement can confirm a contrast between histories of venous thromboembolism.

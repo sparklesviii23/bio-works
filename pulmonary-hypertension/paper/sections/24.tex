@@ -1,0 +1,144 @@
+\topic{24}{The onset of acute right ventricular failure}
+
+\result
+A feedback model gives an exact boundary between two long-term states.
+The boundary depends on the duration of a disturbance and the time scale of the response.
+The clinical transition to shock needs additional measurements.
+The model has no calibrated time or pressure scale for treatment decisions.
+
+\subsubsection{Feedback and loss of reserve}
+An increase of RV volume can change septal position and reduce filling of the left ventricle.
+A decrease in systemic pressure can then reduce coronary perfusion and further impair RV function~\cite{rvshock,guidelines}.
+Let $D$ denote a dimensionless measure of dilation.
+Let $L$ describe the combined loss of perfusion and filling reserve.
+The model for a nonnegative drive $a$, gain $g>0$ and time constant $\tau$ is
+\begin{equation}\label{eq:shock}
+ D'=a+gL-D,\qquad \tau L'=F(D)-L,\qquad F(D)=\frac{D^2}{1+D^2}.
+\end{equation}
+For $\tau=0$, set $L=F(D)$.
+The half strip $D\ge0$, $0\le L\le1$ is invariant.
+A bounded drive gives a bounded solution.
+
+\begin{proposition}[Critical gain]
+Two attracting equilibria separated by a saddle require $g>8\sqrt{3}/9$.
+At such a gain they exist for every positive $a$ strictly between the two extrema of $D-gF(D)$.
+For $\tau=0$ the middle equilibrium is unstable in the scalar equation.
+\end{proposition}
+\begin{proof}
+The maximum of $F'(D)=2D/(1+D^2)^2$ is $9/(8\sqrt{3})$ at $D=1/\sqrt{3}$.
+Thus $D-gF(D)$ has two distinct turning points exactly above the stated gain.
+The equilibria solve $D-gF(D)=a$.
+For $\tau>0$ the Jacobian has trace $-1-1/\tau$ and determinant $(1-gF'(D))/\tau$.
+The two outer equilibria have positive determinant and the middle one has negative determinant.
+For zero lag the sign of the scalar derivative gives the result.
+\end{proof}
+
+\subsubsection{Critical duration}
+Let the three roots at baseline be $D_1<D_2<D_3$.
+Start at the low equilibrium.
+Replace $a$ by a constant $b$ above the local maximum of $D-gF(D)$ for a time $T$.
+Then restore $a$.
+
+\begin{theorem}[A single critical duration]\label{thm:critical}
+There is a unique finite $T_c>0$ such that the state returns to the low equilibrium for $T<T_c$.
+It approaches the high equilibrium for $T>T_c$ and the middle equilibrium for $T=T_c$.
+In the scalar case
+\[
+  T_c=\int_{D_1}^{D_2}\frac{ds}{b+gF(s)-s}.
+\]
+\end{theorem}
+\begin{proof}
+Separation of variables proves the scalar statement.
+For positive lag, the off-diagonal derivatives are positive at $D>0$.
+The flow preserves componentwise order by comparison at first contact.
+The derivatives during the pulse solve a linear system with these same positive off-diagonal entries.
+They start at $(b-a,0)$ and become strictly positive for positive time.
+The states at the ends of pulses thus form a strictly increasing curve.
+
+For any constant drive $q>0$ eliminate $L$ to obtain
+\[
+ \tau D''+(1+\tau)D'+D-q-gF(D)=0.
+\]
+The energy
+\[
+ \tfrac12\tau(D')^2+\int_0^D (s-q-gF(s))\,ds
+\]
+has derivative $-(1+\tau)(D')^2$.
+Every accumulation point of a bounded trajectory belongs to an invariant set of constant energy.
+The only trajectories with constant energy are equilibria.
+There are finitely many of them.
+The intersection of the nested compact connected closures of the trajectory tails is connected.
+It therefore contains just one equilibrium.
+
+Two strictly ordered points cannot both approach the saddle.
+Their positive difference solves the linear equation with the Jacobian averaged along the segment between the two states.
+Near the saddle this matrix approaches the saddle Jacobian.
+That Jacobian has a positive eigenvalue and a strictly positive left eigenvector $w$ for it.
+For sufficiently late time, the derivative of the projection of the difference on $w$ is at least a positive multiple of the projection.
+This precludes convergence of the difference to zero.
+The same reasoning applies to a strict comparison with the saddle itself.
+
+Short pulses end in the open basin of the low state.
+A sustained pulse tends to the unique equilibrium for $b$, above the baseline saddle in both coordinates.
+Thus long pulses end in the basin of the high state.
+Continuity and openness of both basins require an intermediate pulse that approaches the saddle.
+Strict order proves uniqueness and gives the two sides of the boundary.
+\end{proof}
+
+\subsubsection{Verification of the duration}
+The numerical search follows the stable direction of the saddle backward and the pulse trajectory forward.
+The intersection proposes a time.
+An independent calculation uses polynomial upper and lower solutions with integer coefficients after scaling.
+It verifies the state on each side of the proposed time.
+
+\begin{table}[htbp]\centering
+\caption{Bounds for the critical duration at gain 1.8.
+The baseline drive is about 0.12398 and the pulse drive is about 0.27356.
+All quantities are dimensionless.}
+\label{tab:shock}
+\begin{tabular}{rrr}
+\toprule
+$\tau$ & Lower bound & Upper bound\\
+\midrule
+0 & 3.20185 & 3.20188\\
+0.05 & 3.3616 & 3.3618\\
+0.5 & 4.7750 & 4.7752\\
+2 & 9.33086 & 9.33089\\
+5 & 18.30806 & 18.30809\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\question{How does a trajectory certificate work?}
+Use time $s\in[0,1]$ for a step of length $h\le1/5$.
+Let $X,Y$ be candidate polynomials for $D,L$.
+For a constant drive $q$, form
+\[
+ R_1=X'+h(X-q-gY),\qquad
+ R_2=(\tau Y'+hY)(1+X^2)-hX^2.
+\]
+The sum of absolute coefficients bounds each polynomial on this interval.
+For positive $\tau$ and $g\le2$, take $\delta$ at least twice the bound for $R_1$ and at least the bound for $R_2$ divided by $\tau$.
+Add $\delta s$ to both candidates for the upper solution.
+Subtract it for the lower solution.
+
+The first differential residual changes in the required direction by at least $\delta(1-h)$.
+The second residual before multiplication by $1+X^2$ changes by at least $\tau\delta$ because $F$ has Lipschitz constant below one.
+The calculation checks nonnegativity of the lower trajectory.
+Order comparison now bounds the true endpoints of the step.
+For zero lag the scalar residual after multiplication by $1+X^2$ gives the same test with factor two.
+
+The check covers three gains, three pulse levels for each gain and five lags.
+It encloses each critical time in an interval of width $2\times10^{-5}$.
+There are 17,176 polynomial steps.
+For the shorter pulse the upper solution passes strictly below the saddle.
+For the longer pulse the lower solution passes strictly above it.
+The bounds in \tabref{tab:shock} include outward rounding.
+
+\limitcase
+The same peak drive and initial condition admit both recovery and persistent dilation.
+A change of the drive can also remove the high equilibrium.
+The high state thus gives no proof of irreversible tissue damage or death.
+The model combines several physiological processes in $L$.
+A test in patients requires time-resolved measures of systemic pressure, septal position, ventricular filling and perfusion before deterioration.
+The available catheter cycles lack these joint observations.

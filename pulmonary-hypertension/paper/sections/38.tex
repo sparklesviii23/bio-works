@@ -1,0 +1,921 @@
+\topic{38}{Animal models and treatment effects in people}
+
+\result
+The model, the time of assessment and the endpoint changed the result.
+In one study, the direction of a gene score was certain for all the missing values.
+The result of the significance test was uncertain.
+A separate search found five agents with an earlier report in either of two animal models and a closed PAH trial.
+The trials had different results.
+This search cannot give the failure rate for all agents.
+
+\subsubsection{The same gene score in different models}
+
+The first comparison used right ventricular tissue.
+Two sets of rats with disease after monocrotaline exposure had 13 and 19 animals~\cite{240923,242014,rvrna}.
+The seven genes gave areas under the curve of 0.690 and 0.705 for decompensation.
+The respective permutation probabilities were 0.295 and 0.152.
+Nine rats in the comparison with pulmonary artery banding gave 0.350 and $p=0.556$.
+Banding changes the load on the ventricle.
+It does not reproduce the pulmonary lesions.
+
+GSE42579 includes 40 arrays from 24 rats~\cite{42579,suhx}.
+The primary comparison used six rats with Sugen and hypoxia (SuHx) and six with hypoxia alone.
+Five genes had measurements in all the animals.
+The mean of their standardized values was 1.123 units higher with SuHx.
+Of 924 allocations, 12 had an absolute difference at least this large.
+The comparison of two SuHx groups with and without carvedilol gave $+0.085$ and $p=0.855$.
+
+The changes in the rat study had small correlations with the changes in two human studies of decompensation~\cite{198618,240921}.
+The correlations were $-0.051$ for 6184 shared symbols and $+0.082$ for 6352 shared symbols.
+The comparison used exact matches of gene names.
+A name can refer to genes with different functions in the two species.
+A change in cell fractions can also change the score in both species~\cite{spatial,rvrna}.
+
+\subsubsection{The absent gene and the missing measurement}
+
+No probe for \gene{YAP1} met the criteria.
+One rat in the hypoxia group had no measurement for \gene{WWTR1}.
+Each standardized column has sum zero and length $r=\sqrt{11}$.
+Let $c$ have six entries of $1/6$ and six entries of $-1/6$.
+Let $s$ be the sum of the five complete columns.
+Let $u$ be the standardized column for \gene{WWTR1} after replacement of the missing value by the mean.
+Let $v$ be the standardized indicator for that position.
+
+\begin{proposition}[All values for the missing measurement]
+The possible columns for \gene{WWTR1} are
+\[
+ z(\theta)=u\cos\theta+v\sin\theta,\qquad -\pi/2<\theta<\pi/2 .
+\]
+For each vector $a$ the supremum of $a^\top z$ is
+$\sqrt{\max(0,a^\top u)^2+(a^\top v)^2}$.
+The possible seven-gene contrasts have closure $[0.446,1.336]$ to three decimal places.
+\end{proposition}
+\begin{proof}
+Before standardization, a change to the missing entry adds a multiple of the centered indicator.
+Its inner product with the centered column at the mean is zero.
+Normalization therefore gives the stated arc.
+Maximization on the semicircle gives the formula.
+The missing gene can have any centered vector of length $r$.
+Its largest contrast is $r\|c\|$.
+The opposite vector gives the smallest contrast.
+Addition of these bounds to the extrema of $c^\top(s+z)$ and division by seven give the interval.
+Continuity gives all intermediate values.
+\end{proof}
+
+\question{Can the two groups have the same ranks?}
+There are 924 orders of the two group labels.
+For each order, sort the values of $s+z$ within each group.
+An exchange of two inverted values cannot increase the squared distance to a nondecreasing target.
+Thus isotonic regression gives the minimum distance to that order.
+The projection preserves the sum.
+
+A distance below $r$ permits a strict order.
+First apply a small perturbation that removes the ties.
+Then move along a centered increasing direction until the displacement has length $r$.
+The order remains strict.
+For a tie, the area with midranks lies between the areas for the two extreme resolutions of the tie.
+
+The distance to the set of allowable orders is 1-Lipschitz.
+The speed of $z(\theta)$ is $r$.
+Thus a grid with maximum distance $h$ to the nearest point gives an error of at most $rh$.
+After this allowance, all more extreme orders had positive exclusion margins.
+The smallest possible area is $25/36$.
+If the missing value must be in the measured range, it is $29/36$.
+Both largest areas are one.
+
+\begin{theorem}[Exact limits of the permutation test]\label{thm:ratperm}
+Keep all available measurements.
+Use the absolute difference of means and include ties.
+The smallest permutation probability is $2/924$.
+The largest probability is $170/924$.
+If the missing \gene{WWTR1} measurement is in the observed range, the largest probability is $48/924$.
+\end{theorem}
+\begin{proof}
+For each allocation with contrast $a$, set $h=3(c-a)$.
+Write $w$ for the negative of the missing \gene{YAP1} column.
+The original contrast is positive by the preceding bound.
+Each allocation and its complement have opposite contrasts.
+Thus the numerator of the probability is twice the number of inequalities
+\[
+ h^\top w\ \geq\ h^\top(s+z)
+\]
+that hold.
+This number includes the zero row.
+
+Each nonzero row has $h^\top u>0$ and $h^\top v\leq0$.
+All six case measurements exceed the mean of the eleven available values.
+All five measured controls are below it.
+The missing position belongs to a control.
+These facts give the two signs.
+At opposite angles, the positive angle gives the smaller threshold.
+Above zero all the thresholds decrease.
+The upper end of the observed range is farther from the mean than the lower end.
+Consequently the upper limit of the arc, or the largest observed value, gives a simultaneous lower bound on the thresholds.
+
+For the upper bound on the count, allow $\|w\|\leq r$.
+An increase along $c$ preserves every satisfied inequality.
+It also permits extension to the sphere.
+The finite calculation used a lower bound $T_h/D$ on each threshold, with $D=10^{14}$.
+The calculation used integer square roots and the decimal values after aggregation for each rat.
+
+For any set of required rows, choose nonnegative integer multipliers $\lambda_h$.
+Put $q=\sum\lambda_h h$, $B=\sum\lambda_h T_h$ and $Q=q^\top q$.
+Then $q^\top w\geq B/D$.
+For $B>0$, the condition $B^2>11D^2Q$ excludes the set.
+In the other cases, put $m=q^\top h$ and $H=h^\top h$ for a candidate row.
+If the unconstrained maximum in direction $h$ is feasible, the maximum is $\sqrt{11H}$.
+Otherwise the maximum is
+\[
+ \frac{mB+\sqrt{(11D^2Q-B^2)(QH-m^2)}}{DQ}.
+\]
+This follows by projection onto $q$ and its orthogonal complement.
+
+The search includes and excludes each candidate in turn.
+It rejects a row only when the upper bound is below the lower threshold.
+It stops a branch when the number of remaining rows cannot improve the count.
+Integer comparisons gave upper bounds of 85 and 24 in 648 and 14 nodes.
+The file \code{suhx_exact_witness.csv} gives finite directions and values that attain both bounds.
+Another direction attains the single zero row in the upper tail.
+All the comparisons for the nonzero rows in these examples are strict.
+\end{proof}
+
+\question{How large must the missing measurement be?}
+A probability of at least 0.05 needs 24 upper-tail allocations.
+The same search excluded all values below the mean.
+For each of eleven intervals it used the smaller threshold at the two ends of each arc.
+The only interior stationary point on the negative part of the arc is a maximum, if it exists.
+
+At the largest measured value, only one set of 23 nonzero rows remained possible.
+Above the mean the thresholds decrease.
+The infimum of the raw values that permit this set is between
+$0.9355899292$ and $0.9355899299$ on the scale of the series.
+The largest measured value is 0.9551364.
+The lower certificate uses five independent rows in the matrix $A$.
+For their lower bounds $b$, the vector $\lambda=(AA^\top)^{-1}b$ is positive.
+Thus $\|w\|^2\geq b^\top\lambda>11$ by the Cauchy--Schwarz inequality.
+At the upper value, the rational witness satisfies all 23 inequalities inside the ball.
+The calculation gives a threshold for this dataset.
+It does not estimate the missing value.
+
+\subsubsection{Test with the original scanner data}
+
+The supplementary table contains 45220 positions on each array.
+The series contains 43379.
+After alignment of repeated probe identifiers, the two files agreed at all retained positions to $5\times10^{-8}$.
+This check included missing entries and 20 relevant positions per array.
+Equality of the sets of repeated values does not imply equality at each physical coordinate.
+
+On one array, a positive difference between the foreground and background medians in both channels predicted every numeric entry.
+The rule also predicted every blank.
+On the other 39 arrays it agreed at 1763579 of 1763580 positions.
+The exception contained the study number in a numeric field.
+For the rat with missing \gene{WWTR1}, both red signals were below background.
+The differences were $-43$ and $-185$.
+Neither value determines a normalized log ratio.
+
+A separate calculation used the raw foreground alone or the positive part of each difference with four offsets.
+The six measured genes gave differences from 1.352 to 1.720.
+The permutation probabilities were $2/924$ or $4/924$.
+This analysis uses a different measurement scale.
+It does not recover the absent gene.
+
+\subsubsection{A separate check of the reference species}
+The GSE273007 record describes rat tissue.
+It names a mouse reference, GRCm38.p6, for the analysis with Salmon 0.14.1.
+The supplement gives the same reference~\cite{273007,rats}.
+This discrepancy permits two separate checks.
+The first concerns the identity of the samples.
+The second concerns the effect of the transcript reference.
+
+\question{Which files belong to each column?}
+The first three descriptions give the numbers 31, 32 and 33.
+All three descriptions for the diseased animals give 34.
+The workbook uses 34, 35 and 36.
+The analysis compares all $6!=720$ assignments of the raw runs to the six columns~\cite{ratproject,ratsra}.
+The comparison uses 10,536 common gene names that identify only one gene in each reference.
+For each gene, subtract the mean across the six samples after the logarithmic transformation.
+Then maximize the sum of the six correlations between profiles of residuals.
+
+The unique maximum gives columns 31 through 36 for runs SRR29979669 through SRR29979664 in descending order.
+With rat counts the mean correlation is 0.800.
+The gap between the two best sums is 0.921.
+Each half of the genes gives the same assignment.
+The number of common zero values also gives this assignment.
+All 24 combinations of the reference, measure, gene subset and criterion agree.
+
+The names of the submitted files provide a separate check.
+All 12 names in the Sequence Read Archive agree with the second sheet of the workbook after removal of the compression suffix.
+The six file pairs give exactly the same order as the expression analysis.
+This resolves the column labels in the public data.
+It does not check the identity of the original tissue in the laboratory.
+
+\question{What changes with the reference?}
+The two computations used the same 117,916,054 pairs of reads~\cite{sratk,sraobj,kallisto,kallversion,transcript}.
+The rat reference from Ensembl release 110 gave 91,554,112 compatible pairs.
+The mouse reference from release 102 gave 43,732,002.
+The proportions in the six runs were 74.6 to 78.7\% and 32.5 to 39.8\%.
+The numbers with a unique transcript assignment were 62,777,095 and 13,940,990.
+These results compare two sets of transcripts with different annotations.
+They do not isolate the effect of species alone.
+
+A second input method gave identical results for the first 20,000 pairs in one run.
+The comparison covers 46,856 rat and 119,414 mouse transcript estimates.
+Counts for the 13 mitochondrial transcripts account for 45.8 to 62.0\% of the rat total and 0.5 to 1.2\% of the mouse total.
+The corresponding group of names in the workbook accounts for 51.8 to 67.2\% of the total.
+The relative weights of matched names depend on capitalization.
+A label check alone cannot determine the index that the original software used.
+
+\begin{table}[htbp]
+\centering
+\caption{Six right ventricles in GSE273007. Each entry gives the case difference and the two-sided probability among 20 assignments.}
+\label{tab:ratref}
+\begin{tabular}{lrrrr}
+\toprule
+&\multicolumn{2}{c}{Seven genes}&\multicolumn{2}{c}{Five genes}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Data&Change&$p$&Change&$p$\\
+\midrule
+Workbook&0.606&0.20&0.654&0.10\\
+Rat, estimated counts&0.315&0.40&0.646&0.20\\
+Mouse, estimated counts&0.708&0.20&0.702&0.10\\
+Rat, transcripts per million&0.190&0.80&0.540&0.20\\
+Mouse, transcripts per million&0.227&0.70&0.406&0.40\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The five-gene set omits \gene{Yap1} and \gene{Wwtr1}.
+In Table~\ref{tab:ratref} every difference stays positive after removal of any one animal.
+Complementary allocations have opposite contrasts.
+Thus the smallest attainable two-sided probability is $2/20=0.10$.
+The original analysis used Salmon and a separate normalization.
+The comparison here uses kallisto.
+It cannot establish which reference actually generated the workbook.
+
+\subsubsection{Which genes can support the same comparison across species?}
+
+The original study reports 1,840 genes in the human list, 3,081 in the monocrotaline list and 838 in the SuHx list~\cite{rats}.
+The two intersections with the human list contain 522 and 107 genes.
+An intersection count needs a reference set.
+Under uniform selection of a list of size $n$ from $N$ eligible genes, the expected intersection with the human list is $1840n/N$.
+The observed intersections exceed these means only for $N\ge10861$ and $N\ge14411$, respectively.
+
+For an upper tail probability below 0.05, the smallest eligible counts are 11,505 and 16,795.
+The test uses the hypergeometric distribution.
+Addition of a gene outside the human list can only decrease the number of hits in a random sample of fixed size under a common random order.
+Integer calculations check the probabilities on both sides of each limit.
+The null model requires equal eligibility.
+Neither the original gene universe nor a probability for a pathway follows from the diagrams.
+
+The diagrams also leave the intersection of all three lists between zero and 107 when the universe is large enough.
+Within the human list the two rat subsets can be disjoint or nested.
+Outside the human list both arrangements are again possible.
+The two diagrams alone do not give a common direction of change.
+
+\question{Does the same matrix score increase across studies?}
+An additional analysis fixes the gene set across all five comparisons.
+It requires support for a human and rat gene pair from both NCBI and Ensembl in HCOP~\cite{hcoppaper,hcop}.
+Each identifier must occur once after the restriction.
+There are 15,317 such pairs.
+A common expression and variability filter leaves 10,363.
+
+Of these genes, 222 have an annotation for extracellular matrix organization and 57 for collagen fibril organization~\cite{genego,matrixgo,collagengo}.
+All seven original genes remain.
+Each comparison uses the case and control samples in its own series.
+The analysis converts counts to counts per million, adds one and takes the logarithm to base two.
+It standardizes each gene and averages across the specified gene set.
+A second comparison uses ranks within each sample before standardization.
+
+\begin{table}[htbp]
+\centering
+\caption{Right ventricular tissue and the 222 matrix genes. The probability columns give the upper tails for a positive difference.}
+\label{tab:matrixortholog}
+\begin{tabular}{lrrrrrr}
+\toprule
+&Cases&Controls&Log scale&$p$&Rank scale&$p$\\
+\midrule
+Human&13&13&0.299&0.0912&0.338&0.0026\\
+SuHx&3&3&$-0.354$&0.8500&0.170&0.2500\\
+Monocrotaline, first batch&6&10&0.405&0.0017&0.428&0.0006\\
+Monocrotaline, second batch&8&8&0.576&0.00008&0.497&0.00008\\
+Banding&4&5&0.433&0.0317&0.373&0.0238\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The comparison in Table~\ref{tab:matrixortholog} uses controls in each study~\cite{240921,240923,242014,273007}.
+The earlier comparison between two stages of disease uses a different reference.
+The human result on the log scale has 948,187 upper tail assignments out of 10,400,600.
+A joint claim of an increase in the human, SuHx and first monocrotaline series requires an increase in each series.
+The largest upper tail probability is 0.85.
+For the ranks it is 0.25.
+An intersection test uses the largest probability because at least one component null hypothesis holds under the joint null hypothesis.
+
+The reported monocrotaline comparison has eight controls and six cases.
+There are 45 possible subsets of eight controls in the first batch and 28 subsets of six cases in the second.
+The matrix difference ranges from 0.348 to 0.451 in the first and from 0.527 to 0.611 in the second.
+All upper tail probabilities are below 0.0044.
+This check does not establish which animals entered the published fit.
+
+The human and SuHx changes have a rank correlation of 0.078 across all 10,363 genes and 0.349 across the matrix genes.
+The corresponding matrix correlations for the two monocrotaline comparisons are 0.530 and 0.462.
+These are correlations between genes.
+Genes share regulatory mechanisms and measurements.
+They do not give 10,363 independent experimental units.
+
+\subsubsection{When can the denominator change the sign?}
+
+The mitochondrial fraction differs substantially among the six SuHx and control samples.
+Let $m_i$ denote that fraction and $c_{ig}$ the original count per million for a gene outside the mitochondrial genome.
+For $0\le x\le1$ remove fraction $x$ of the mitochondrial counts from the denominator only.
+The gene value and its derivative, on the natural log scale, are
+\[
+ y_{ig}(x)=\log\left(1+\frac{c_{ig}}{1-xm_i}\right),\qquad
+ y_{ig}'(x)=\frac{m_i c_{ig}}{(1-xm_i)(1-xm_i+c_{ig})}.
+\]
+The logarithm base has no effect after standardization.
+The same samples and the same genes enter the comparison for every $x$.
+
+\begin{proposition}[All changes in a six-sample permutation test]\label{prop:ratscale}
+Let $w_i(x)$ be the score of animal $i$ and $D$ the case sum minus the control sum for three cases and three controls.
+For each case $i$ and control $j$ put $h_{ij}=w_i-w_j$.
+For continuous scores the sign and both permutation tails can change only at zeros of the 19 functions
+\[
+                     D,\quad h_{ij},\quad h_{ij}-D.
+\]
+\end{proposition}
+\begin{proof}
+The original allocation and its complement give $D$ and $-D$.
+The nine exchanges and their complements give $D-2h_{ij}$ and $2h_{ij}-D$.
+This accounts for all 20 allocations.
+Equality with $D$ or $-D$ gives the stated equations.
+Continuity keeps each comparison fixed between successive zeros.
+\end{proof}
+
+For a centered gene vector $v$ the standardized column is $\sqrt5\,v/\|v\|$.
+Its derivative is
+\[
+ \frac{\sqrt5}{\|v\|}\left(v'-v\frac{v^\top v'}{\|v\|^2}\right).
+\]
+Interval arithmetic bounds this derivative on each test interval~\cite{arb}.
+A midpoint value and the derivative bound can exclude a root.
+A strict derivative sign and opposite endpoint signs prove that exactly one root occurs.
+Other intervals require subdivision.
+
+The full check uses 1,523 intervals across the three panels.
+There are three roots for the seven genes, seven for the collagen genes and nine for the matrix genes.
+Each final interval has width at most $2^{-31}$.
+Direct comparison of the 20 allocations checks each open region.
+The results concern the decimal counts from the software.
+
+\begin{table}[htbp]
+\centering
+\caption{Effect of the mitochondrial denominator in the six samples. The last column brackets the only change of sign for each affected score.}
+\label{tab:ratden}
+\begin{tabular}{lrrl}
+\toprule
+Genes&Difference at $x=0$&Difference at $x=1$&Zero of the difference\\
+\midrule
+Seven&0.315&0.735&None\\
+Collagen, 57&$-0.160$&0.235&$(0.643789361,0.643789363)$\\
+Matrix, 222&$-0.354$&0.047&$(0.949503064,0.949503066)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two-sided probability for the seven genes falls from 0.40 to 0.30, 0.20 and 0.10.
+The successive transitions occur near 0.2244, 0.4558 and 0.9296.
+Ties count in the tail.
+Table~\ref{tab:ratden} shows why the positive result for seven genes cannot establish a rise in the whole matrix program.
+The calculation does not identify a preferred denominator or an absolute amount of RNA.
+
+\subsubsection{Do the protein measurements support the stated tests?}
+
+The legend of Figure~7 in the rat study describes the bars as means with standard errors~\cite{rats}.
+The methods specify standard deviations.
+The legend gives five animals per group and a $t$ test.
+Both definitions permit a check from the ends of the displayed intervals.
+
+Write $d$ for the distance between the two centers in pixels.
+Let $a,b$ be the two half lengths.
+The independent Student statistic is $d/\sqrt{a^2+b^2}$ for standard errors.
+It is $\sqrt5$ times this value for standard deviations.
+The common vertical scale cancels.
+The conventional two-sided reference has eight degrees of freedom.
+
+\begin{table}[htbp]
+\centering
+\caption{Approximate two-sided probabilities from the two interpretations of the bars. The last two columns give the minimum movement in pixels for the printed upper limit.}
+\label{tab:ratbars}
+\begin{tabular}{llrrrrr}
+\toprule
+Model&Ratio&Limit&$p$, SE&$p$, SD&Pixels, SE&Pixels, SD\\
+\midrule
+Monocrotaline&AMPK&0.05&0.3192&0.0449&15.92&0\\
+& mTOR&0.05&0.3802&0.0715&23.04&2.74\\
+& SERCA2&0.05&0.2433&0.0226&14.68&0\\
+SuHx&AMPK&0.001&0.0078&0.00005&5.07&0\\
+& mTOR&0.05&0.2338&0.0205&12.80&0\\
+& SERCA2&0.01&0.0553&0.00104&10.53&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The AMPK and mTOR ratios use the phosphorylated signal over the total signal.
+The SERCA2 ratio uses GAPDH as the denominator.
+Table~\ref{tab:ratbars} tests each stated upper limit.
+It does not require the probability to exceed the limit for another symbol.
+
+\begin{proposition}[Uncertainty of both ends of a bar]\label{prop:ratbars}
+Let $r$ be the allowed movement of each end in pixels.
+Let $k$ be the critical statistic divided by the factor 1 or $\sqrt5$.
+The largest possible difference minus $k$ times the combined half length is
+\[
+ d+2r-a-b+
+ \max_{\substack{(a-r)_+\le u\le a\\(b-r)_+\le v\le b}}
+  \left(u+v-k\sqrt{u^2+v^2}\right).
+\]
+\end{proposition}
+\begin{proof}
+The larger of the two absolute endpoint shifts equals the sum of the absolute changes in center and half length.
+An increase in half length cannot help.
+A reduction from $a$ to $u$ leaves $r-a+u$ for a shift of the first center.
+The other shift can reach $r-b+v$ in the opposite direction.
+This gives the formula.
+
+The function in the maximum is homogeneous of degree one.
+A maximum occurs on the boundary of the rectangle.
+For a fixed $u$ the only additional candidate on an edge is $v=u/\sqrt{k^2-1}$ if $k>1$.
+Exchange $u,v$ for the other edges.
+The four corners complete the list.
+\end{proof}
+
+Bisection of the maximum gives the limits in Table~\ref{tab:ratbars}.
+The values are infima for a strict test.
+In the standard error interpretation none of the six comparisons reaches its printed limit even with two pixels of error.
+With standard deviations, five meet the limits at the measured positions.
+A one-sided test with standard deviations permits all six upper limits.
+These results do not establish which test the study used.
+
+\subsubsection{A separate check of the twelve scans}
+
+The supplementary file contains six scans per model~\cite{rats}.
+The checks use the labels on the scans and exclude positions that have an exclusion mark.
+The number of visible lanes differs among images.
+For example, the two SuHx AMPK images each show four control and four disease lanes.
+The monocrotaline AMPK images show three control and six disease lanes after the exclusions.
+A photograph of a lane gives no animal identifier.
+
+\begin{lemma}[Ratio with unknown lane pairs]\label{lem:lanes}
+Let $a_1\le\cdots\le a_m$ and $b_1\le\cdots\le b_n$ be the positive optical summaries for a numerator and denominator.
+A group has $k\le\min(m,n)$ distinct pairs.
+The sharp limits on the mean ratio are
+\[
+ \frac1k\sum_{j=1}^k\frac{a_j}{b_{n-k+j}}
+ \quad\text{and}\quad
+ \frac1k\sum_{j=1}^k\frac{a_{m-k+j}}{b_{k+1-j}} .
+\]
+\end{lemma}
+\begin{proof}
+Monotonicity selects the smallest numerators and largest denominators for the minimum.
+The rearrangement inequality pairs the two selected lists in the same order because reciprocation reverses the order.
+The other endpoints and opposite order give the maximum.
+Each choice is feasible.
+Independent intervals on the optical summaries permit the adverse endpoints in each list.
+\end{proof}
+
+Use the largest number of distinct pairs up to five in each group.
+Only the two mTOR comparisons have at least five visible pairs per group under this rule.
+The calculation tests 12 definitions of image intensity, width and height.
+Each center can also move independently by up to two pixels in either direction on the integer grid.
+The checks of the formula include 3,359 assignments in small examples.
+
+For monocrotaline, the optical SERCA2 ratio for cases relative to controls lies between 0.204 and 0.872 with outward rounding.
+For SuHx the interval is $[0.040,0.519]$.
+For the SuHx AMPK ratio it is $[0.347,0.790]$.
+The intervals for the other three comparisons contain one.
+These are conditional bounds on displayed intensity ratios.
+Dark clipping, background, lane identity and unshown observations limit the inference.
+No physical calibration of these scans to protein concentration is available.
+
+\subsubsection{Which animal studies came before a clinical trial?}
+
+The title of one review refers to 400 animal studies.
+Its first supplementary table has 409 data rows~\cite{ani400,animalmap}.
+There are 288 rows about prevention, 119 about reversal and two about both.
+Of the 409 rows, 263 name monocrotaline, 13 name SuHx and two name both models.
+These three counts are mutually exclusive.
+A row can name several agents.
+The table does not give a result for each agent.
+
+A second review puts 17 entries in one category~\cite{repurpose}.
+The category includes early termination and other results.
+Nine agents in those entries have a name or synonym in the first table.
+The count includes the peptide name for aviptadil and one component of the combination with spironolactone.
+None of the nine matches in that table had a SuHx label.
+Other reviews describe further trials with negative results~\cite{negph}.
+
+The independent registry search used the condition without a restriction on the outcome.
+It gave 1405 interventional records~\cite{anireg,animixed}.
+The comparison of names gave 150 links to 133 records for 59 agents.
+Of these records, 87 had random allocation.
+The eligibility check kept PAH separate from mixed groups, other conditions and studies without a clear PH group.
+The unit is a registry record until the check for duplicate reports.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Selection within randomized PAH records & Records & Agents & With results\\
+\midrule
+All matches & 27 & 20 & 12\\
+Animal report in an earlier year & 16 & 12 & 8\\
+Earlier report in either model & 14 & 10 & 7\\
+Earlier reversal study in either model & 9 & 6 & 5\\
+Earlier reversal study with SuHx & 3 & 3 & 2\\
+\midrule
+Closed trials without the known extension & 17 & 14 & 11\\
+Of these, earlier report in either model & 7 & 5 & 6\\
+Of these, earlier reversal study & 5 & 4 & 4\\
+Of these, earlier reversal study with SuHx & 2 & 2 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Closed trials here have the registry status completed or terminated.
+The extension of the inhaled imatinib study uses participants from the parent trial.
+An entry with results can have no measurements for the primary endpoint.
+The dates concern publication and trial start.
+They do not give the date of the animal experiment.
+
+\question{How much do omissions and duplicates matter?}
+Two reports from 2003 and 2005 describe reversal with simvastatin and imatinib~\cite{simreversal,imatreversal}.
+Their addition increases the count of closed records with an earlier reversal study from five to eight.
+The count of agents increases from four to five.
+This change includes an earlier imatinib trial.
+
+If mixed groups also qualify, the original rule for either model gives eleven closed records and seven agents.
+One design report lists both ranolazine registrations~\cite{ranstudy,ranreg,ranreg2,ran}.
+The animal report came between the two start years.
+Use of the earlier start for the same study gives ten matches and six agents.
+A count from the later record alone can therefore reverse the temporal order.
+
+\subsubsection{What happened in the clinical trials?}
+
+\question{Simvastatin, aspirin and atorvastatin.}
+A rat study found less pulmonary hypertension with simvastatin~\cite{simrat}.
+A separate study found no reversal with statins in its model~\cite{simnull}.
+In a trial with 42 people, the six-month difference in RV mass was $-9.1$~g with simvastatin ($p=0.028$).
+The reduction did not persist at twelve months~\cite{simsix,simreg}.
+
+ASA-STAT used a different primary outcome~\cite{asastat,asareg}.
+The six-month difference in walk distance was $-27.6$~m with simvastatin, with a 95\% interval of $[-59.6,4.3]$~m.
+The corresponding result for aspirin was $-0.5$~m with $[-28.4,27.4]$~m.
+The registry gives 64 participants at entry.
+Its primary comparisons give 32 and 33 participants, in agreement with the 65 in the article.
+The records do not explain this difference.
+APATH included PAH and chronic thromboembolic disease.
+The difference for atorvastatin was $-2.5$~m with $[-38,33]$~m at six months~\cite{apath}.
+
+\question{Imatinib and sorafenib.}
+In one comparison, RV systolic pressure in rats was 82.9~mmHg with the control treatment.
+It was 54.0~mmHg with imatinib and 35.0~mmHg with sorafenib~\cite{imatrat}.
+A human study of sorafenib assessed tolerability in twelve people~\cite{sorafenib}.
+It had no randomized comparison of clinical efficacy.
+
+In the 59-person imatinib trial, the walk result was inconclusive despite a decrease in resistance~\cite{imatpilot}.
+In IMPRES, oral imatinib increased walk distance by 32~m at 24 weeks.
+The 95\% interval was $[12,52]$~m~\cite{impres,imreg}.
+Serious adverse events occurred in 44\% and 30\% of the two groups.
+There was no clear difference in time to clinical deterioration.
+The trial of inhaled imatinib did not demonstrate a reduction in resistance at 24 weeks~\cite{impahct}.
+A common drug name does not specify the formulation, the population or the endpoint.
+
+\question{Spironolactone, pioglitazone and other agents.}
+Animal studies found changes with mineralocorticoid receptor antagonism~\cite{spirorat,spirorat2}.
+In the trial of spironolactone with ambrisentan, two participants entered.
+The primary outcome table has zero observations in both sequences~\cite{spirotrial}.
+In another study, 35 of 42 participants completed the crossover.
+The investigators found no clear change in collagen metabolites~\cite{spiron}.
+The trial with pioglitazone had one participant in each arm for the primary comparison~\cite{piog}.
+
+A review reports that the trial of terguride missed its primary target for resistance~\cite{terg}.
+A separate review reports no clear exercise or hemodynamic effect in an unpublished phase II study of inhaled aviptadil~\cite{viph}.
+These statements have less detail than a full trial report.
+There is no estimate of zero effect from an empty outcome table.
+
+\question{Which two agents had an earlier SuHx reversal study and a closed PAH trial?}
+The two matches were carvedilol and metformin~\cite{carved,metrat,metmct}.
+In the first trial, two people completed a crossover.
+The reported mean changes in RV ejection fraction were 10 and 2.5 percentage points~\cite{carvtrial}.
+The two people contributed to both periods.
+A separate trial with mixed groups gives more information on glucose uptake~\cite{carvedph}.
+The metformin record gives two sets of walk measurements for the same visits~\cite{mettrial}.
+
+\subsubsection{Reconstruction of a paired test of glucose uptake}
+
+PAHTCH had three groups of ten people.
+Four participants had PH outside group 1~\cite{pahtchpaper}.
+The endpoint was the ratio of right to left ventricular uptake of fluorodeoxyglucose.
+The paper gives $p=0.04$ for a paired test in the group with an increase in dose.
+The registry lists analysis of variance with three groups and $p=0.04$~\cite{pahtchreg}.
+The two tests have different null hypotheses.
+
+The calculation used the ten line segments in Figure 3 of the article.
+Each fit used at least 375 horizontal positions away from the symbols.
+The largest root mean square residual was 0.150 pixel to three decimal places.
+A fit to ten tick marks gave 147.73 pixels for a factor of two.
+The maximum residual at a tick was 3.43 pixels.
+Neither the origin nor the constant scale changes a paired $t$ statistic on this axis.
+
+Eight lines indicated a decrease.
+The geometric mean of the six-month ratio divided by the baseline ratio was 0.756.
+The paired test gave $p=0.0363$.
+Direct readings at the symbols gave $p=0.0391$.
+The 1024 possible changes of sign for the lines gave $p=0.0410$ under sign symmetry.
+After deletion of one line, the paired probabilities ranged from 0.0103 to 0.0793.
+These deletions do not establish group membership.
+
+\begin{proposition}[Error in the lines of a paired plot]
+Let $d_i$ be the vertical displacements.
+Choose the sign so that their sum is positive throughout a box $l_i\leq d_i\leq u_i$.
+The smallest absolute paired $t$ statistic occurs at a vertex.
+A largest absolute statistic occurs at $d_i=\min(u_i,\max(l_i,b))$,
+where $\sum_i d_i(d_i-b)=0$.
+This statement assumes a positive variance throughout the box.
+\end{proposition}
+\begin{proof}
+Put $S=\sum d_i$ and $Q=\sum d_i^2$.
+The squared statistic is $(n-1)S^2/(nQ-S^2)$.
+The sublevel sets of $\sqrt Q/S$ are convex by the triangle inequality.
+Thus a vertex maximizes this ratio.
+At a minimum of $Q/S^2$, each component of the gradient has the sign of $d_i-Q/S$.
+The constraints give the stated formula for $b=Q/S$.
+Each nonconstant part of $\sum_i d_i(d_i-b)$ has negative slope at a positive root.
+The clipped vector also minimizes the ratio by the first-order condition for the convex function $\|d\|-(\sqrt Q/S)\sum_i d_i$.
+\end{proof}
+
+An allowance of two pixels at each end gave $0.0274\leq p\leq0.0479$ to four decimal places.
+Four pixels gave $[0.0205,0.0628]$.
+For the test that changes the signs and uses the sum, a subset contributes to the upper tail if its sum is nonpositive.
+All subset sums increase with each coordinate.
+The two opposite corners therefore give exact bounds.
+At two pixels these bounds are 0.0352 and 0.0547.
+
+\question{Can the graph identify the treatment difference?}
+Four mathematical examples use the same plotted lines with a common shift of 2.1 pixels.
+They satisfy all eighteen rounded raw quartiles in Table 5, including the medians.
+They also satisfy the six printed logarithmic quartiles of the full plotted group with logarithms to base two.
+Each time has an analysis of variance on the logarithms that rounds to $p=0.7$.
+Each example gives a paired probability that rounds to 0.04 in the plotted group.
+The other two paired probabilities exceed 0.05.
+
+Even the additional requirement of $p=0.04$ for a three-group analysis of the changes permits opposite signs.
+The table gives the ratio of the two geometric changes.
+The numerator is always the plotted group.
+The examples change the unreported values in the other two groups.
+
+\begin{center}
+\begin{tabular}{clrrr}
+\toprule
+Example & Comparator & Ratio of changes & $p$ for the three changes & Paired $p$ in comparator\\
+\midrule
+1 & Placebo & 0.738 & 0.0419 & 0.758\\
+2 & Placebo & 1.110 & 0.0380 & 0.080\\
+3 & Fixed dose & 0.804 & 0.0380 & 0.373\\
+4 & Fixed dose & 1.067 & 0.0420 & 0.063\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The examples do not use the printed quartiles of the subgroup of nine.
+There is a separate numerical issue for that subgroup.
+Under type 7 interpolation, its upper quartile is an observed value.
+The raw result of 1.0 at six months requires a value of at least 0.95.
+A logarithm to base two that rounds to $-0.08$ requires a value at most $2^{-0.075}=0.94934$ to five decimals.
+These requirements are incompatible.
+This calculation depends on the logarithm, the convention for quartiles and the number of people.
+The cause of the discrepancy is unknown.
+
+
+\subsubsection{Two results for the same walk test}
+
+The metformin trial used a factorial design with 73 participants~\cite{mettrial,metsap}.
+The second intervention used mobile messages to encourage activity.
+Let A denote metformin and the activity intervention.
+Let B denote placebo and usual care.
+Let C denote metformin and usual care.
+Let D denote placebo and the activity intervention.
+
+The registry version of 16 September 2026 lists both a primary and a secondary outcome for the six-minute walk distance.
+Both give measurements at baseline and week 12.
+The entries in parentheses are standard deviations in metres.
+The first count is the number at entry.
+The second is the number at week 12.
+
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+Arm & Counts & Baseline in both & Primary at week 12 & Secondary at week 12\\
+\midrule
+A & 18, 14 & 414.5 (87.9) & 457.2 (110.2) & 408.1 (72.3)\\
+B & 17, 12 & 461.7 (135.6) & 474.9 (123.6) & 474.9 (123.6)\\
+C & 19, 16 & 448.9 (85.9) & 454.8 (112.3) & 454.8 (112.3)\\
+D & 19, 18 & 483.0 (85.6) & 485.6 (72.3) & 485.6 (118.5)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The secondary table gives the count for each visit.
+The primary table gives the smaller count for both rows together.
+The check first uses the two week-12 summaries.
+It does not assume that the same participants completed both assessments.
+
+\begin{lemma}[One replacement]\label{lem:replacement}
+Let two samples of size $n$ agree in at least $n-1$ observations after a permutation.
+Let $m_j$ and $s_j$ denote their means and sample standard deviations.
+Then
+\[
+ |s_1-s_2|\leq\sqrt n\,|m_1-m_2|\leq s_1+s_2 .
+\]
+\end{lemma}
+\begin{proof}
+The difference of the sample vectors is $n(m_1-m_2)e_i$ for a coordinate vector $e_i$.
+Center the two vectors.
+Their lengths are $\sqrt{n-1}s_j$.
+The distance between them is $\sqrt{n(n-1)}\,|m_1-m_2|$.
+The triangle inequalities give the result.
+\end{proof}
+
+In A, the smallest scaled gap after rounding is $\sqrt{14}\,49=183.34$~m to two decimals.
+The largest sum of the standard deviations is 182.60~m.
+In D, the largest scaled gap is $\sqrt{18}\,0.1<0.425$~m.
+The smallest gap in the standard deviations is 46.10~m.
+Thus both arms require at least two different values.
+
+Two replacements suffice in each arm.
+For A, take twelve common values with mean 420 and centered sum of squares 27000.
+For D, take sixteen with mean 485.6 and centered sum of squares 79000.
+The common values can be symmetric about the mean.
+The two remaining values in each sample solve the first two moment equations.
+All the values in these examples are between 203 and 769~m.
+
+Two subsets of 18 people from 19 have at least 17 people in common.
+Thus different subsets alone cannot explain D if each person has one fixed measurement at that visit.
+This result allows for rounding to the nearest 0.1~m.
+It does not identify which value is correct or whether the analyses used different definitions.
+
+\question{Can the two baseline rows be the summaries of nested samples?}
+In D, let $s_{18},s_{19}$ be the standard deviations and let $d$ be the difference of the means.
+If the smaller set is a subset, then
+\[
+ 18s_{19}^2=17s_{18}^2+18\cdot19d^2.
+\]
+Even a rounding allowance of 0.5~m for the second mean gives $|d|\leq0.55$~m.
+The standard deviations require $|d|\geq4.53$~m.
+The result excludes that interpretation of the denominators.
+The two rows could both describe all participants at baseline.
+
+\question{Which conclusions depend on the table?}
+For a vector of four means, use $w=(1,-1,1,-1)/2$ for the drug contrast.
+Apply it to the differences of the two marginal means in each arm.
+The primary values give $+16.40$~m.
+The secondary values give $-8.15$~m.
+The combination relative to B gives $+29.50$ or $-19.60$~m.
+The contrast of C with B is $-7.30$~m in both tables.
+The interaction is $+47.40$ or $-1.70$~m.
+These calculations do not give an adjusted estimate from the trial.
+
+Of the participants with functional class data, 4 of 33 with metformin and 7 of 32 with placebo improved.
+The two-sided Fisher probability was 0.339.
+Of the 73 participants, eight had no result for this comparison.
+All assignments of their binary outcomes give a risk difference from $-0.197$ to $+0.022$.
+The registry gives five and three participants with a PAH admission, respectively.
+It reports zero deaths in each arm~\cite{mettrial}.
+
+\subsubsection{Adjustment for baseline with incomplete observations}
+
+A model with the four arm intercepts and a common slope for baseline permits an exact sensitivity calculation.
+The adjustment plan also mentions age, functional status and site~\cite{metsap}.
+The published margins do not give their joint values.
+The following result concerns only the model with baseline.
+
+In arm $i$, let $N_i$ people have baseline mean $x_i$ and centered sum of squares $S_i>0$.
+Let $n_i$ of them have outcome mean $y_i$ and centered sum of squares $T_i>0$.
+Assume $3\leq n_i<N_i$.
+Let $q_i$ be the difference between the baseline mean in that subset and $x_i$.
+The centered baseline sum of squares in the subset is $U_i$.
+Define
+\[
+ g_i=\sqrt{\frac{S_i(N_i-n_i)}{n_iN_i}},\qquad
+ R=\frac{\sum_i\sqrt{S_iT_i}}{\sum_i S_i},\qquad
+ G=\sum_i |w_i|g_i.
+\]
+
+\begin{theorem}[Sharp limits for a common baseline slope]\label{thm:retention}
+Suppose $U_i\geq fS_i$ in every arm, with $0<f\leq1$.
+Assume $\max_i\sqrt{T_i/S_i}\leq 2R$.
+For real observations with the given margins, the adjusted contrast of the intercepts has the exact interval
+\[
+ w^\top y\ \pm\ \frac{R}{\sqrt f}
+ \left(|w^\top x|+\sqrt{1-f}\,G\right).
+\]
+Here $w$ is a fixed contrast with $\sum_i w_i=0$.
+\end{theorem}
+\begin{proof}
+The decomposition into the two subsets gives
+\[
+ U_i+\frac{n_iN_i}{N_i-n_i}q_i^2\leq S_i .
+\]
+Thus $|q_i|\leq\sqrt{1-f}\,g_i$.
+The absolute common slope is at most $\sum_i\sqrt{U_iT_i}/\sum_i U_i$ by the Cauchy--Schwarz inequality.
+The tangent to $\sqrt{U_iT_i}$ at $U_i=fS_i$ has slope at most $R/\sqrt f$.
+The sum of these tangents there equals $(R/\sqrt f)\sum_i fS_i$.
+Consequently the slope cannot exceed $R/\sqrt f$ in absolute value.
+
+The contrast is $w^\top y-bw^\top(x+q)$ for slope $b$.
+Set each $U_i=fS_i$.
+Choose each $q_i$ at the end that increases $|w^\top(x+q)|$.
+Give all missing participants in that arm the same baseline value.
+The decomposition is then exact.
+Parallel or opposite centered outcome vectors attain either sign of the largest slope.
+Rotation in the centered subspace permits all intermediate slopes because $n_i\geq3$.
+\end{proof}
+
+Use the common printed baseline summaries for all participants in each arm.
+Take the observed follow-up summaries in turn.
+For the drug contrast, $|w^\top x|=40.65$~m and $G=93.21$~m.
+The two values of $R$ are 0.917 and 0.946.
+Both satisfy the condition on the individual ratios.
+The table shows the adjusted limits in metres.
+The fraction $f$ refers to a sum of squares.
+It is different from the fraction of participants with measurements.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Minimum $f$ & Primary values & Secondary values\\
+\midrule
+1.00 & $[-61.54,13.04]$ & $[-87.24,-10.36]$\\
+0.99 & $[-70.32,21.82]$ & $[-96.30,-1.30]$\\
+0.95 & $[-82.12,33.62]$ & $[-108.46,10.86]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+With the secondary values, the largest $f$ that permits zero is 0.98703 to five decimals.
+For the primary values, even $f=1$ permits zero.
+A separate fit in R checked the two endpoints for sixteen combinations of data source and $f$.
+The largest absolute difference from the formula was below $10^{-5}$~m.
+
+\begin{corollary}[Bounded measurements can give unbounded adjusted results]
+In these examples there is no finite bound on the adjusted drug contrast without a positive lower bound on $f$.
+This remains true if all distances must be in $[0,800]$~m.
+\end{corollary}
+\begin{proof}
+Use the signs $(-,+,-,+)$ for $q$.
+Within each subset of size $n_i$, use a centered unit vector with entries
+$\sqrt{2/n_i}\cos(2\pi j/n_i)$ for $1\leq j\leq n_i$.
+Multiply it by $\sqrt{fS_i}$ for the baseline values and by $\pm\sqrt{T_i}$ for the outcomes.
+Add the specified means.
+The missing baseline values are $x_i-n_iq_i/(N_i-n_i)$.
+Direct substitution bounds all distances between zero and 800 for $0<f\leq1$.
+The adjusted endpoints tend to opposite infinities as $f$ tends to zero.
+\end{proof}
+
+The divergence is a property of the regression as the baseline column approaches a linear combination of arm indicators.
+It does not imply a large biological effect.
+The unadjusted change among the people with both visits has finite limits.
+With only the full baseline summaries, these limits are $w^\top(y-x)\pm G$.
+They are $[-76.81,109.61]$ and $[-101.36,85.06]$~m for the two sets of week-12 values.
+
+\subsubsection{What can an animal study predict?}
+
+\begin{proposition}[A missing link between treatment effects]
+Suppose a study measures one binary result per agent in animals and another in people.
+Let the two fractions of positive results be $p$ and $q$, with $p>0$.
+If only the two margins are known for the same set of agents, the fraction of human successes among animal successes is in
+\[
+ \left[\frac{\max(0,p+q-1)}p,\ \frac{\min(p,q)}p\right].
+\]
+Both ends are possible.
+\end{proposition}
+\begin{proof}
+Let $a$ be the joint fraction of positive results.
+The four cells are $a,p-a,q-a,1-p-q+a$.
+Nonnegativity gives the bounds.
+Each endpoint gives a valid table.
+For finite samples with integer margins the endpoint counts are integers.
+\end{proof}
+
+Here even those margins are incomplete.
+The selected agents, the endpoints and the time intervals differ.
+A common response in RNA can reflect a change in the proportion of fibroblasts, compensation or damage.
+There is no controlled comparison that assigns a failure to age, other disease, clonal growth or the structure of a lesion~\cite{animal,spatial}.
+The available data do not establish the proposed count of complete failures.
+
+\test
+A test of transport between species needs a fixed set of agents with an independent result for each agent.
+The targets must distinguish the vessel lesion, the load, myocardial function and safety.
+A prediction for an agent must exclude that agent from model selection.
+A prediction of pressure alone cannot establish a treatment effect on survival.
+

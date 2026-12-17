@@ -1,0 +1,73 @@
+\subsection{Trial records after 2013}
+\label{plan:trialexternal}
+
+This check follows analysis of the older trials.
+The registry returned 97 records for the outcome search and 102 for
+the text search before this specification.
+No outcomes from these searches were visible.
+The safety analysis already used records for sotatercept.
+Other parts of this report also used published results.
+This specification is local.
+It is not a public registration.
+
+Use the union of both searches in ClinicalTrials.gov.
+Require results, a condition search for pulmonary hypertension or PAH
+and a search for pulmonary vascular resistance or PVR.
+Use the registry data available at the time of this check.
+Require random allocation to parallel groups and a start in 2014 or later.
+Include trials in adults with PAH.
+Keep other forms of PH in separate groups.
+Exclude healthy cohorts, mixed indications without separate results,
+surgical stress tests, planned switches before assessment and
+two active treatments without a common comparator.
+Accept a placebo or usual care with the same background policy.
+
+Require the absolute change from baseline in pulmonary vascular resistance.
+Exclude indexed values, ratios, transformed scores and percentages
+from the primary calculation.
+Use an arithmetic mean in each arm.
+If necessary, accept a difference in adjusted means with the same units.
+Keep medians separate.
+Use the primary comparison if it meets these rules.
+Otherwise use the eligible contrast closest to week 24.
+Break a tie in favor of the earlier time.
+Require at least eight weeks.
+Use the reported control group once.
+Pool eligible active groups with weights proportional to their sizes.
+Do not use a group in which the treatment was changed before assessment.
+Use the conversion of one Wood unit to 80 dyn\,s\,cm$^{-5}$.
+
+Require explicit counts for all deaths by arm.
+Use the same randomized period as the resistance assessment.
+Allow a safety period of up to 28 additional days.
+Use the reported denominators.
+Prefer the mortality endpoint, then the all-cause safety table,
+then a complete participant count with an explicit death category.
+Do not infer a zero from an empty field or from the absence of an event term.
+Report other time intervals and medians separately where possible.
+Keep trials with no deaths in the record.
+
+The primary set excludes sotatercept because the earlier checks used its data.
+Also report results with these trials.
+Use the slope from the older trials with the normal prior of standard
+deviation 0.5 per 100 units.
+Keep the first control sign from the original report.
+Condition on each new trial death count and the combined number of
+active-arm deaths in the new set.
+Compare the log probability of the new allocation under the predictive
+distribution with that under a common odds ratio.
+Keep the older trial data fixed.
+Calculate the conditional null tail for the gain.
+Use complete enumeration when feasible.
+If necessary, use at least 200000 conditional simulations.
+Show the number of possible allocations.
+One possible allocation gives no test of the slope.
+
+For a second comparison, condition only on each trial death count.
+Use a normal prior with standard deviation 1.5 on the common log odds ratio.
+In the slope model this prior applies at a difference of $-200$.
+Both prior means are zero.
+Fit both models to the older trials only.
+Compare the sum of the individual log probabilities of the observed allocations.
+Include the model of equal odds as a second reference.
+Do not interpret the result as an absolute risk of death.

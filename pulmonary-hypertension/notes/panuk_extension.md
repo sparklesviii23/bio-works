@@ -1,0 +1,5 @@
+# Pan-UKB follow-up to the extra BBJ traits
+
+The original Phase 3 European Hb, Ht and platelet findings and all ten aligned BBJ results are already known. Use public Pan-UKB inverse-rank-normalized summary results. Compare the same eight extension traits at the same aligned rs2277381-G and check rs12578436-A. Compute Holm over eight within European results and flag values previously inspected. Retain all released ancestry strata with confidence flags. Do not equate an underpowered test or missing row with absence of effect. Do not combine the Japanese study with the UK East Asian group as if they were the same study.
+
+Exploratory follow-on to separate red-cell count from size and turnover will check RDW, reticulocyte percentage, reticulocyte count, mean reticulocyte volume, mean sphered cell volume, immature reticulocyte fraction, high scatter percentage and count. Apply a separate Holm family of eight. Include the effects of measurement scaling and correlations when interpreting. These are associations with blood traits in populations and cannot assign a drug effect.

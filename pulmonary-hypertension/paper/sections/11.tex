@@ -1,0 +1,107 @@
+\topic{11}{Transfer of genetic associations between populations}
+
+\result
+The two red cell associations have the same direction in BioBank Japan and the European comparison.
+A second marker gives the same result.
+Other traits at this locus have different directions.
+These tests concern transfer of an association with a blood trait.
+Calibration of a PAH risk score requires PAH outcomes.
+
+\subsubsection{An allele check}
+The PAH Biobank analysis of rare germline variants used 1,832 participants of European ancestry out of 2,572 participants~\cite{dnmt}.
+The common variant study of PAH also used European cohorts~\cite{sox}.
+Ancestry, country of recruitment and health care access describe different aspects of these cohorts.
+
+The allele pair C/G at rs2277381 has a strand ambiguity.
+The analysis checks the genome build, the reference base and the allele convention in the source files~\cite{bbj,bolt,panuk,panukref}.
+The position on chromosome 12 is 51,912,243 on GRCh38 and 52,306,027 on GRCh37.
+The frequency of G is about 0.292 in BioBank Japan and 0.112 in the European comparison.
+The check uses rs12578436-A as a second marker.
+The G/A pair at this marker has no strand ambiguity.
+
+\begin{table}[htbp]\centering
+\caption{BioBank Japan estimates on the source scales. The last column gives the original European coefficient.}
+\label{tab:bbj}
+\begin{tabular}{llrrrr}
+\toprule
+Trait & Marker & Estimate & Standard error & $p$ & Europe\\
+\midrule
+Hematocrit & rs2277381-G & .02318 & .00345 & $1.9\times10^{-11}$ & .02064\\
+Hematocrit & rs12578436-A & .02332 & .00346 & $1.6\times10^{-11}$ & .02061\\
+Hemoglobin & rs2277381-G & .02296 & .00339 & $1.3\times10^{-11}$ & .01832\\
+Hemoglobin & rs12578436-A & .02316 & .00340 & $9.2\times10^{-12}$ & .01831\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{What changes when the marker changes?}
+\begin{proposition}[Transfer of a marker coefficient]\label{pr:transfer}
+Let $G$ be a causal allele count and $M$ a marker count with positive variances.
+Suppose $Y=a+bG+e$ and $\Cov(e,M)=0$.
+The marginal coefficient on $M$ equals
+\[
+ b_M=b\,\corr(G,M)\frac{\SD(G)}{\SD(M)} .
+\]
+\end{proposition}
+\begin{proof}
+Divide $\Cov(Y,M)=b\Cov(G,M)$ by $\Var(M)$.
+\end{proof}
+For binary alleles on one chromosome, let $f$ and $g$ be their frequencies.
+The frequency $h$ of their joint occurrence satisfies
+\[
+  \max(0,f+g-1)\le h\le\min(f,g).
+\]
+Every such value gives a valid table with entries $h,f-h,g-h,1-f-g+h$.
+The covariance equals $h-fg$.
+Thus a change in association between alleles can reverse the marker slope for a fixed causal effect.
+The variance ratio can also change the magnitude.
+
+\begin{table}[htbp]\centering
+\caption{Reference dosages of rs2277381-G and rs12578436-A in Phase 3 of the 1000 Genomes Project~\cite{phase3}. JPT is part of EAS.}
+\label{tab:ancestry}
+\begin{tabular}{lrrrrr}
+\toprule
+Source label & People & Frequency G & Frequency A & $r^2$ & Unequal counts\\
+\midrule
+AFR & 661 & .0068 & .0015 & .220 & 7\\
+AMR & 347 & .0692 & .0692 & 1.000 & 0\\
+EAS & 504 & .3601 & .3562 & .976 & 6\\
+EUR & 503 & .0994 & .0994 & 1.000 & 0\\
+SAS & 489 & .1452 & .1452 & 1.000 & 0\\
+JPT & 104 & .2548 & .2548 & 1.000 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two markers agree for 654 of 661 people in AFR.
+The small number of minor alleles makes a simple percent agreement misleading.
+The reported correlation concerns these samples only.
+The marker pair near \gene{BMPR2} also has different correlations in the reference sets.
+Its squared correlation is 0.475 in EUR and 0.339 in AFR.
+
+\subsubsection{Which other blood traits have evidence in both studies?}
+The extension uses eight traits with study definitions from BioBank Japan and Pan-UKB~\cite{bbj,panuk,ukfield}.
+The rule assigns the larger of the two $p$ values when signs agree.
+It assigns 1 when signs differ.
+Under the null that at least one effect is zero, rejection requires a true null $p$ value below the threshold.
+Thus the rule controls the probability of a false rejection without an independence assumption.
+A Holm correction then covers eight tests at each marker.
+This analysis follows selection of the locus.
+
+In Japan, red cell count, mean cell volume and both measures of hemoglobin per cell pass the adjustment.
+Platelet count also passes.
+An increase in cell volume requires an explanation beyond a uniform change in plasma volume.
+In the European data the signs for platelets and mean cell hemoglobin concentration reverse.
+Red cell count passes the joint test with adjusted $p=0.000064$.
+Mean cell volume gives 0.0476 at the first marker and 0.0518 at the second.
+
+A separate European family of eight tests gives adjusted $p=0.0041$ for reticulocyte volume.
+The immature reticulocyte fraction gives 0.0077.
+The test for red cell distribution width gives 0.964.
+These related traits cannot identify a specific molecular pathway.
+
+\test
+An external cohort with a consistent PAH definition can test calibration by site and population.
+The key measurements are observed event rates, the calibration intercept and the slope of the fixed score.
+A change after local marker replacement would support an effect of linkage.
+Complete marker agreement in a small reference set gives no guarantee of risk calibration.

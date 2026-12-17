@@ -1,0 +1,127 @@
+\topic{32}{Administrative codes and errors in the case definition}
+
+\result
+A diagnostic code can identify a population for review.
+A procedure code does not contain the measured pressure.
+A treatment requirement can increase precision and omit untreated cases.
+A test of a rule that uses subsequent treatment cannot establish performance at the initial visit.
+
+\subsubsection{Correction for measurement error}
+Let $\pi$ denote the true disease fraction.
+Let $s$ and $c$ be the sensitivity and specificity of the recorded label in the target population.
+The recorded fraction is
+\[
+ q=s\pi+(1-c)(1-\pi)=1-c+(s+c-1)\pi.
+\]
+If $s+c\ne1$, the solution is $\pi=(q+c-1)/(s+c-1)$.
+A denominator near zero amplifies small errors.
+If $s+c=1$, all values of $\pi$ give the same $q$.
+
+\begin{proposition}[A reversal across centers]
+Even common sensitivity above $1/2$ and specificity of at least $0.95$ do not preserve the order of disease frequencies.
+\end{proposition}
+\begin{proof}
+Use sensitivity $0.90$ at both centers.
+For $\pi=0.02$ and $c=0.95$, the recorded fraction is $0.067$.
+For $\pi=0.04$ and $c=0.995$, it is $0.0408$.
+\end{proof}
+
+\subsubsection{Independent arithmetic check}
+A study of administrative records used two settings~\cite{ehr,ehrtables}.
+The Veterans Health Administration (VA) population had 12,012 eligible records.
+Boston Medical Center (BMC) had 503.
+The initial diagnosis codes had positive predictive values of 16 and 36 percent.
+A rule that also required catheterization and treatment gave estimates of 70 and 86 percent.
+The treatment window included prescriptions after the index date.
+
+For each additional rule, the study reviewed 50 positive and 50 negative records at each site.
+Suppose $n$ of $N$ records meet a rule.
+Let $p$ and $q$ be the reported positive and negative predictive values.
+The method in Table 2 of the study estimates the numbers of true positives and false negatives as
+\[
+       T=np,\qquad F=(N-n)(1-q).
+\]
+The sensitivity estimate is $T/(T+F)$.
+A direct estimate from equal numbers of positive and negative charts can give a different result.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{VA sensitivity (\%)} & \multicolumn{2}{c}{BMC sensitivity (\%)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Rule & Printed & Check & Printed & Check\\
+\midrule
+Catheterization & 84.0 & 72.43 & 86.0 & 90.24\\
+Associated condition & 68.4 & 68.42 & 68.7 & 68.75\\
+Both preceding criteria & 44.2 & 44.20 & 56.3 & 56.07\\
+Treatment & 86.4 & 86.35 & 92.0 & 91.93\\
+Catheterization and treatment & 77.6 & 77.58 & 78.9 & 78.93\\
+\bottomrule
+\end{tabular}
+\end{center}
+The check retains fractional estimated counts.
+Both catheterization rows report a negative predictive value of $96\%$.
+This corresponds to two missed cases among 50 negatives.
+Changing that count to one at VA and three at BMC reproduces the printed sensitivities and specificities after rounding the estimated counts.
+This is a sensitivity analysis.
+It does not establish which entries require correction.
+
+\subsubsection{Joint uncertainty across nested rules}
+Use $R$ for a catheterization code, $A$ for an associated condition and $T$ for treatment.
+The rules give the sizes of $R,A,T,R\cap A,R\cap T$ within the coded population.
+They do not give all joint counts.
+The same population must supply the true disease counts for all rules.
+
+For each chart sample, invert both tails of the hypergeometric distribution.
+Use tail probability $0.05/(2\cdot22)$ for each tail.
+This covers 11 margins per site with joint coverage of at least 95 percent across both sites.
+The coverage assumes simple random selection within each reported stratum and accurate chart review.
+It permits dependence between samples.
+
+\begin{proposition}[Completion of the chart tables]
+Fix the numbers of cases in the full population and in $R$.
+Suppose the margins for $A$ and $T$ each permit a table with these numbers.
+Require nonnegative counts for cases and noncases within and outside $R$.
+Then a common table for $A,T,R$ and disease status exists.
+\end{proposition}
+\begin{proof}
+Work within each of the four groups defined by $R$ and disease status.
+Let the group size be $m$ and the counts for $A,T$ be $a,b$.
+Choose their intersection between $\max(0,a+b-m)$ and $\min(a,b)$.
+Any integer in this interval gives four nonnegative counts.
+Assemble the four tables.
+\end{proof}
+
+An integer search used the printed predictive values.
+The following limits apply to the rule with both catheterization and treatment.
+Each endpoint has a complete table with 16 cells.
+A second optimization checked all 72 endpoints across two sites and two assumptions about the disputed rows.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Quantity & VA & BMC\\
+\midrule
+Sensitivity & $0.222$ to $0.989$ & $0.572$ to $0.813$\\
+Specificity & $0.942$ to $0.987$ & $0.887$ to $0.977$\\
+Positive predictive value & $0.482$ to $0.868$ & $0.700$ to $0.938$\\
+Change in precision from the extra treatment rule & $-0.040$ to $0.567$ & $0.104$ to $0.290$\\
+Fraction of true $R$ cases lost with this rule & $0$ to $0.680$ & $0$ to $0.188$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These limits are sharp within a conservative simultaneous confidence set.
+The VA margins do not require a gain in precision from the extra treatment rule.
+The BMC margins do require a gain under the same assumptions.
+
+\test
+An external cohort of 177 patients in another study permitted a separate integer check~\cite{ehrtest}.
+Each of seven rows in its validation table permits exactly one table at the displayed precision.
+The rule with an encounter diagnosis, echocardiography, catheterization and treatment identified five of 28 cases.
+It included three false positives.
+The positive predictive value was $62.5\%$ and sensitivity was $17.9\%$.
+
+\limitcase
+The target can be any PH, a hemodynamic category or clinically adjudicated PAH.
+A common data model can standardize fields~\cite{omop}.
+It cannot recover an absent result.
+Transport requires local validation across positive, negative and uncertain records at a common prediction time.

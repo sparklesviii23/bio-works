@@ -1,0 +1,200 @@
+\topic{27}{Regional oxygen exchange in lung disease}
+
+\result
+Redistribution of blood flow can reduce oxygen uptake at fixed total flow.
+A lower arterial oxygen content can still accompany higher oxygen delivery if total flow increases.
+The acute response, the mean at the end of a trial and structural repair are different outcomes.
+The clinical data do not support a universal decrease in oxygenation.
+
+\subsubsection{Flow and transfer capacity}
+Let a region have blood flow $q_i$ and effective transfer capacity $G_i$ in the same units.
+Use a common limiting oxygen content $C_*$ and venous content $C_v$.
+Assume the outgoing content is
+\[
+  C_i=C_*-(C_*-C_v)\exp(-G_i/q_i).
+\]
+A region with no blood flow contributes zero to all sums of transported oxygen.
+Let $Q=\sum q_i$, $G=\sum G_i$ and $U=\sum q_i(1-\exp(-G_i/q_i))$.
+For oxygen use $V$ in milliliters per minute, flow in liters per minute and content in milliliters per deciliter, conservation gives
+\[
+ C_v=C_*-\frac{V}{10U},\qquad C_a=C_v+\frac{V}{10Q},\qquad
+ \text{oxygen delivery}=10 Q C_a.
+\]
+Only solutions with admissible contents enter the numerical comparison.
+
+\begin{proposition}[Optimum at fixed total flow]
+For $G_i>0$ the unique maximum of $U$ at fixed $Q>0$ has $q_i/Q=G_i/G$.
+\end{proposition}
+\begin{proof}
+The second derivative of the contribution of region $i$ with respect to $q_i$ is $-G_i^2\exp(-G_i/q_i)/q_i^3$.
+Thus the contribution is strictly concave.
+The first derivatives are equal when all ratios $G_i/q_i$ are equal.
+This interior solution is the unique maximum.
+\end{proof}
+
+\subsubsection{What does one aggregate measurement tell about mismatch?}
+Normalize the distributions as $p_i=q_i/Q$ and $g_i=G_i/G$.
+Let $a=G/Q$.
+The total variation distance $d$ is the share of the flow that would need redistribution for equality of the two distributions.
+Define the normalized loss $\Delta$ by
+\[
+ d=\tfrac12\sum_i |p_i-g_i|,\qquad
+ \Delta=1-\exp(-a)-U/Q .
+\]
+This definition compares flow with effective transfer capacity.
+It requires no assumption that a ventilation measurement equals that capacity.
+
+\begin{theorem}[Sharp bounds on transfer loss]\label{thm:transfer}
+Allow regions of zero flow or zero capacity.
+With the continuous convention for zero weights,
+\[
+ \min_{d\le t\le1}\left\{
+ t\,e^{-a(1-d/t)}+(1-t)e^{-a(1+d/(1-t))}-e^{-a}
+ \right\}
+ \ \le\ \Delta\ \le\ (1-e^{-a})d.
+\]
+Both bounds and every intermediate value are attainable.
+\end{theorem}
+\begin{proof}
+Group the regions where $p_i>g_i$.
+Their flow share is $t$ and their capacity share is $t-d$.
+The other group has shares $1-t$ and $1-t+d$.
+Convexity of $\exp(-ax)$ gives the lower bound by Jensen's inequality in each group.
+Zero flows follow by a limit.
+Two regions at the minimizing shares give equality.
+
+On $0\le x\le1$, the chord between the endpoints gives $e^{-ax}-e^{-a}\le(1-e^{-a})(1-x)$.
+For $x>1$ the left side is negative.
+Use $x=g_i/p_i$ and sum with weights $p_i$.
+The positive differences $p_i-g_i$ sum to $d$.
+The distributions $(d,0,1-d)$ and $(0,d,1-d)$ attain the upper bound.
+Mix the two constructions on disjoint regions in any common proportion.
+The distance remains $d$ and the losses mix linearly.
+\end{proof}
+
+The expression to minimize is convex in $t$.
+At fixed interior $t$ its derivative in $d$ is positive for $d>0$.
+The domain of $t$ shrinks as $d$ increases.
+Thus bisection of the lower bound and division by $1-e^{-a}$ give the two limits for $d$.
+
+For $G_1=0.3$, $G_2=6$, $Q=5$ and first flow share 0.20, the loss is 0.04301.
+If only the loss and $a$ are known, the sharp interval for $d$ is about $[0.0600,0.2195]$.
+The actual value in this example is 0.1524.
+The numerical tests include 6,000 random distributions and 147 pairs of boundary constructions.
+
+For $V=250$ and $C_*=20$, the same example gives $C_a=17.57$ and delivery of 879 mL per minute.
+At $Q=6$, 17 of 31 tested distributions give lower $C_a$ and higher delivery.
+The count concerns the specified grid.
+The model omits feedback from ventilation, recruitment and the oxygen dissociation curve.
+
+\subsubsection{Recalculation of trial results}
+In a study of PH with chronic obstructive pulmonary disease (COPD), acute sildenafil exposure lowered arterial oxygen tension at rest by about $6\,\mmHg$~\cite{acutevq}.
+The study found increased perfusion of regions with low ventilation relative to perfusion.
+The exercise comparison showed no clear decrease in oxygen tension.
+This is a test of acute physiology.
+
+A separate review reports nine trials and 827 participants~\cite{gas,gasdata}.
+Its first forest plot contains seven numeric comparisons and its second contains five.
+The two sets overlap.
+The analysis uses the means, standard deviations and group counts in each plot.
+It reproduces all 12 standardized differences, confidence intervals and percentage weights at the printed precision~\cite{revman}.
+
+\begin{table}[htbp]\centering
+\caption{Standardized differences in oxygenation. Positive values indicate higher oxygenation in the active group.
+The intervals use the normal approximation in the source analysis.}
+\label{tab:oxy}
+\begin{tabular}{lrrrr}
+\toprule
+Analysis & Trials & Summed counts & Difference & 95\% interval\\
+\midrule
+End of trial, published plot & 7 & 576 & 0.002 & $[-0.173,0.177]$\\
+Change from baseline, published plot & 5 & 297 & 0.013 & $[-0.217,0.244]$\\
+End, alternate counts for INCREASE & 7 & 502 & 0.002 & $[-0.183,0.188]$\\
+End, alternate counts and omit Maron & 6 & 460 & 0.032 & $[-0.152,0.217]$\\
+End, omit both studies & 5 & 208 & 0.067 & $[-0.240,0.374]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\question{Do the numbers refer to the same visit?}
+The row for Maron and colleagues uses 28 and 14 observations with means 94.0 and 94.7.
+Its standard deviations are 1.56 and 2.47.
+The original randomized groups have 28 and 14 participants~\cite{maron}.
+The review's baseline table uses 15 and nine.
+Supplementary Table 12 of the trial reports changes in resting saturation at 12 months for 15 and seven participants.
+
+The original trial's Supplementary Table 4 gives \emph{baseline} quartiles of $(93,94,95)$ and $(93,95,96)$.
+The averages of these triples are 94 and 94.67.
+For a group of size $n$, the quartile estimate of the standard deviation is~\cite{wan}
+\[
+  \frac{Q_3-Q_1}{2\Phi^{-1}((0.75n-0.125)/(n+0.25))}.
+\]
+It gives 1.5623 and 2.4712.
+Thus all six entries in this end-of-trial row match the baseline calculation after rounding.
+This match does not establish how the values entered the plot.
+The sensitivity test omits the row.
+
+The INCREASE row has 54.3\% of the weight and uses 163 participants per arm~\cite{increase,gasdata}.
+A separate public report of trial measurements gives the same two means of 94.5 and standard deviations of 4.35 and 4.22~\cite{waxpat,waxmirror}.
+Its Table 11 gives 130 and 122 available pre-walk measurements at week 16.
+The two publications use different denominators for these summaries.
+The alternative counts in \tabref{tab:oxy} test the effect of this difference.
+An independent derivation of the values for the missing measurements is unavailable.
+
+\subsubsection{How much can equal sample sizes change the comparison?}
+Consider any 122 of the 130 recorded active measurements and all 122 observed controls.
+Assume whole percentage points, the printed minimum, maximum and median, and rounding of the mean and sample standard deviation.
+The original report gives the active range 74 to 100 and control range 78 to 100.
+Both medians are 95.
+Under these assumptions the sharp interval for the difference between the two sample means is
+\[
+  [-28/61,\ 72/61]\quad\text{percentage points}.
+\]
+
+\begin{proof}
+The permitted active totals are 12,279 to 12,291.
+The permitted control totals are 11,523 to 11,535.
+Deletion of eight values removes at most 800.
+This proves the lower limit.
+
+For the other limit let $S$ be an active total and $T$ the sum of its smallest eight readings.
+Let $b(k,s)$ be the minimum sum of squares of $k$ integers with sum $s$.
+With $s=ku+r$, $0\le r<k$, it equals $(k-r)u^2+r(u+1)^2$.
+A transfer of one unit from a larger to a smaller entry reduces the sum of squares whenever the difference exceeds one.
+
+For $T\le624$ the sum of all 130 squares is at least
+\[
+ 74^2+b(7,T-74)+58\cdot95^2+b(63,S-T-58\cdot95-100)+100^2 .
+\]
+For this bound, equalize the two middle readings at 95.
+This preserves the median and reduces or preserves the sum of squares.
+The preceding 56 readings after the first eight cannot exceed 95.
+The remaining total forces a mean above 95 among the upper 63 readings after removal of the maximum.
+Thus the smallest sum uses 95 for each of the 56 readings.
+Balance the other two groups separately.
+
+Subtract $S^2/130$ and compare with $129(4.355)^2$ for the 13 possible totals.
+The maximum permitted retained sum $S-T$ is 11,667.
+Values $T>624$ cannot increase this maximum.
+The upper limit follows from the minimum control total.
+Two pairs of synthetic integer frequency tables attain the limits and satisfy the printed standard deviations, means, extrema and medians.
+\end{proof}
+
+This comparison changes only the observed subset.
+It does not impute readings after death or identify a causal effect in survivors.
+A separate calculation permits any hypothetical missing readings in specified ranges.
+It requires the outcome to exist in both groups.
+
+\subsubsection{Clinical scope}
+In PH with interstitial lung disease, INCREASE found a difference of about 31 m in six-minute walk distance~\cite{increase}.
+In PH with COPD, the PERFECT study stopped because of safety concerns~\cite{perfect}.
+The near-zero pooled oxygenation contrast cannot establish equal risk across these groups.
+
+The TETON trials addressed idiopathic pulmonary fibrosis~\cite{tetons,tetonpool}.
+The combined analysis reported median changes in forced vital capacity of $-45.4$ and $-161.7$ mL at week 52.
+The reported treatment contrast was 111.8 mL with interval 79.7 to 144.0 mL.
+Slower loss of lung function does not measure regeneration of lung tissue or reversal of pulmonary vascular lesions.
+
+\test
+An individual test of the transfer model requires regional perfusion, a measure of local transfer capacity, oxygen contents and total flow at the same time.
+A change in delivery without the predicted redistribution would require a change in capacity or another mechanism.

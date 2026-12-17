@@ -1,0 +1,513 @@
+\topic{37}{Clinical events, prediction and surrogate endpoints}
+
+\result
+The most recent shuttle walk improved the prediction of death in one selected cohort.
+A separate analysis of randomized trials found a relation between changes in resistance and the distribution of deaths.
+The result was sensitive to the values in two trials.
+Neither analysis measured recovery of the pulmonary vessels.
+
+\subsubsection{What the endpoints measure}
+
+ZENITH recorded 15 primary events with sotatercept and 47 with placebo.
+The endpoint included death, lung transplantation and admission to hospital for deterioration of PAH.
+The hazard ratio was 0.24.
+There were 7 and 13 deaths, respectively~\cite{zenith}.
+HYPERION recorded 17 and 59 events in a different population.
+Its endpoint also included a decrease in exercise capacity~\cite{hyper}.
+
+The two composites have different meanings.
+Across 35 cohorts, the trial effects on clinical deterioration and on death had $R^2=0.35$ with interval $[0.10,0.59]$~\cite{cwdeath}.
+A comparison of three trials found limits to the use of low risk as a surrogate~\cite{lowgoal}.
+A separate analysis of two trials attributed $29\%$ of the effect on clinical deterioration to changes in each of two risk scores~\cite{risktrial}.
+The estimate for the six-minute walk distance was $19\%$.
+In four trials with 1119 participants, the estimates for changes in hemodynamics were $1.2$ to $13.9\%$~\cite{pvripd}.
+
+\begin{proposition}[The effect of a change to the surrogate]
+Let $A$ be random treatment.
+Let $U$ and $E$ be independent variables with mean zero, independent of $A$.
+The joint distribution of $A$, a surrogate $S$ and an outcome $Y$ can permit every real value for the causal slope of $Y$ on $S$.
+\end{proposition}
+\begin{proof}
+For each real $b$, use the structural equations
+\[
+ S=A+U,\qquad Y=bS+(1-b)(A+U)+E.
+\]
+Substitution gives $Y=A+U+E$ for every $b$.
+A separate intervention that sets $S=s$ gives $\E[Y]=bs+(1-b)\E[A]$.
+Its derivative with respect to $s$ is $b$.
+\end{proof}
+
+The proof permits a common cause of the marker and the outcome.
+A treatment effect on the marker and a treatment effect on survival can occur without mediation.
+A valid prediction of a trial result is a separate question.
+
+\subsubsection{Prediction in the ASPIRE cohort}
+
+The data contain 1105 people with PAH and at least two measurements.
+There were 376 deaths~\cite{aspire,aspdata}.
+The test was an incremental shuttle walk.
+It differs from the six-minute walk.
+The source divided the patients into two sets with separate identifiers.
+
+The first comparison required a walk at month zero.
+The second comparison required survival to month 12 and a repeat test in months 1 to 12.
+Both analyses used death by month 36 from the original start.
+The second prediction therefore covered 24 months.
+The model included age, sex and functional class.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Comparison & Fit & Test & Brier score before & Brier score after\\
+\midrule
+Add the first walk & 504 & 203 & 0.16479 & 0.16240\\
+Replace the first walk with the latest & 398 & 177 & 0.15518 & 0.14547\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A lower Brier score indicates less error.
+The first change was $-0.00239$ with a bootstrap interval of $[-0.01308,0.00858]$.
+The second was $-0.00971$ with interval $[-0.01770,-0.00186]$.
+The area under the time-dependent ROC curve increased from 0.739 to 0.781 in the second comparison.
+These intervals hold the fits fixed and use inverse probabilities for censoring.
+
+Only 1245 of 2000 attempts to repeat the second fit without a penalty gave usable estimates.
+The lowest class stratum had one death in the fit set.
+With a fixed ridge penalty, all 1500 repeats gave estimates.
+The change was $-0.00973$ with interval $[-0.01914,-0.00165]$.
+A restriction to repeat tests in months 6 to 12 gave an interval that included zero.
+
+\begin{proposition}[Unobserved status at month 36]
+For two fixed forecasts $a_i,b_i$, put
+\[
+ d_i(y)=b_i^2-a_i^2-2y(b_i-a_i).
+\]
+Each unobserved binary outcome contributes an interval with endpoints $d_i(0),d_i(1)$ to the total change in squared error.
+The sum of the lower endpoints and the sum of the upper endpoints give sharp limits after addition of the known terms.
+\end{proposition}
+\begin{proof}
+Expand $(b_i-y)^2-(a_i-y)^2$.
+Each missing label occurs in only one summand.
+All choices of the smaller endpoint can occur together.
+The same is true of the larger endpoints.
+\end{proof}
+
+Of the 177 patients, 37 died and 45 had incomplete follow-up at the horizon.
+For the fixed predictions, all $2^{45}$ completions give a lower ordinary Brier score with the latest walk.
+The interval for the change is $[-0.0207545,-0.0000703]$.
+This calculation uses equal weights for all patients.
+Only $45.5\%$ of the ridge fits retained a strictly negative upper limit.
+The result depends on the fitted predictions and on selection for another test.
+
+\subsubsection{Prediction of clinical events from the six-minute walk}
+
+Gabler and colleagues reported 21 comparisons in ten trials of seven drugs~\cite{walkgab}.
+The analysis included 2404 participants.
+The event definition excluded a decrease in walk distance.
+A death also contributed a distance of zero at week 12.
+Thus the two measures have a common component.
+
+Let $x$ be the difference in changes in distance in meters.
+Let $y$ be the log odds ratio for a clinical event.
+Use the weights in Table 4 of the source.
+For each of two entries below 0.1, the initial calculation used 0.05.
+The fitted line was
+\[
+ \widehat y=-0.62605-0.008703x,\qquad R^2=0.17089.
+\]
+
+\question{Can rounding explain both thresholds?}
+The source gives 41.8 meters with all trials and 25.7 meters without PHIRST.
+The upper prediction limit from the printed values crosses zero at 42.83 and 26.97 meters.
+This calculation uses the residual scale, a Student quantile and unit weight for a future observation.
+One common set of values inside the rounding intervals gives both published crossings.
+The file \code{trial_round_examples.csv} specifies these values.
+The example establishes compatibility only.
+
+The threshold depends on the precision of the future observation.
+At the mean precision of the source rows, the first crossing is 3.93 meters.
+With the absolute inverse-variance scale and unit future weight, there is no crossing from $-40$ to $120$ meters.
+These roots refer to treatment effects in trials.
+They give no threshold for recovery in an individual patient.
+
+\question{Does the distance improve a prediction outside the fit?}
+The reference model used only the weighted mean of the other observations.
+Each calculation omitted all comparisons for one trial or one drug.
+Thus the trial test kept the participants in a common control arm together.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Omitted unit & Reference error & Error with distance & Gain & Units with a gain\\
+\midrule
+Trial & 0.10460 & 0.10081 & $3.62\%$ & 6 of 10\\
+Drug & 0.10259 & 0.09919 & $3.32\%$ & 3 of 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The error is the weighted mean squared error for the reported log odds ratios.
+A numerical certificate bounds the change in error for all values in a specified rounding model.
+For 19 rows it requires a common log estimate and standard error for the printed odds ratio, interval and weight.
+For two rows it permits weights from 0 to 0.1.
+It allows each distance to change by 0.05 meters.
+The upper bounds are $-0.000353$ by trial and $-0.000013$ by drug.
+
+Without the constraints from the printed confidence limits, one example gives $+0.00222$ by trial.
+The sign certificate concerns the printed data.
+It does not exclude sampling error.
+Under a common true effect and independent normal errors, a gain this large has probability 0.133 by trial.
+The probability ranges from 0.115 to 0.153 in four models of errors within a trial.
+The calculation uses the distribution of a quadratic form~\cite{imhof}.
+
+\subsubsection{Which trial records support the hemodynamic regressions?}
+
+A review reported an adjusted slope of 0.0022 with $p=0.0332$ for the relation between resistance change and total mortality~\cite{trialmeta}.
+The review gave 21 trials and 3306 participants.
+The 52 arm sizes in Table S2 sum to 3438.
+Reports 9 and 13 describe SUPER-1 and a subgroup of 84 participants in that trial~\cite{super,superctd}.
+Removal of the subgroup leaves 3354.
+The totals alone cannot identify the analysis sample.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Field in Table S3 & Studies & Arms & Participants & Events\\
+\midrule
+Walk distance & 17 & 42 & 2368 & ---\\
+All adverse events, Y2 & 12 & 27 & 2106 & 121\\
+Total mortality, Y3 & 14 & 29 & 2323 & 74\\
+Admission to hospital, Y4 & 7 & 17 & 646 & 4\\
+Death from PAH, Y5 & 18 & 44 & 3113 & 74\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table includes arms with numerical entries.
+A blank or a dash does not give a zero.
+All four event totals agree with Table S4.
+For Y2, Table S4 gives 2169 participants.
+For the walk test it gives 2520.
+These numbers exceed the totals in the arms with a numerical entry.
+
+\question{Can the two mortality columns have their stated meanings?}
+Of 26 arms with both counts, eight have more deaths from PAH than deaths from all causes.
+The counts cannot all refer to nested events in the same participants over the same period.
+There is evidence against one exchange of the headings for all studies.
+
+\begin{itemize}[leftmargin=*]
+\item The 1996 trial reported eight deaths with conventional care and none with epoprostenol.
+Column Y3 contains these counts.
+The control change in resistance was $+1.5$ Wood units, or $+120\ \mathrm{dyn\,s\,cm^{-5}}$~\cite{barst}.
+Table S3 gives $-120$.
+It also gives $-1.9$ instead of $+1.9$ mmHg for the pressure change.
+\item In the treprostinil trial, seven participants in each arm died during treatment.
+Another five died after withdrawal~\cite{trep}.
+The original resistance measure included an index for body size.
+The two beraprost counts at the end of the trial were two and one~\cite{berap}.
+Both studies have zeros in Y3 for both arms.
+\item APATH reported 11 deaths with placebo and nine with atorvastatin~\cite{apath}.
+Those numbers occur in Y5.
+In the two main arms of PATENT-1, the product information gives three and two deaths~\cite{patent1}.
+These are the Y5 entries.
+The four and one admissions to hospital agree with Y3.
+\end{itemize}
+
+An independent review had the same publication identifiers for 16 reports~\cite{deathrev}.
+The supplement gives the comparisons by arm and the differences in denominators.
+A numerical match cannot establish that the time intervals were the same.
+
+\begin{proposition}[Selection in the plot of adverse events]
+Use the numerical Y2 entries, the published arm sizes and the printed changes in cardiac index.
+Select or omit all available arms of a report together.
+Use the log odds of the event rate with a correction of one half in both cells of an arm with no events.
+Use weights $1/(v_i+t)$, where $v_i$ is the usual variance of the log odds and $t\geq0$.
+Only the selection without reports 6, 7 and 10 can give the printed intercept and slope in Figure 2 of the review.
+\end{proposition}
+\begin{proof}
+Put $s=t/(1+t)$.
+Let $r_i$ be the log odds minus the printed intercept and slope terms.
+Allow the two coefficients to vary by half a unit in the last place.
+Both normal equations must contain zero.
+Their summands are the two components of
+\[
+  \frac{(1,x_i)r_i}{s+(1-s)v_i}.
+\]
+On each interval of $s$, the denominator takes its extreme values at the endpoints.
+Use outward bounds for the numerator and the reciprocal.
+Reject a selection if either sum excludes zero.
+
+Of the 4095 nonempty selections, 4093 have two independent columns.
+Division of $[0,1]$ to a maximum depth of 16 leaves one selection.
+It contains 21 arms, 1495 participants and 77 events.
+The estimates $-2.5734564$ and $-2.0811725$ give the required rounded values.
+The methods volume gives the arithmetic bounds.
+\end{proof}
+
+The same selection gives all four printed lines to four decimal places.
+The fit uses restricted maximum likelihood.
+For resistance the unadjusted slope is 0.003746.
+Use of all available arms gives 0.002938.
+This result identifies a selection under the model.
+It gives no reason for the selection.
+It does not specify the selection for mortality.
+
+Adjustment for age, the printed percentage of women and the fraction in classes III and IV gives a further check.
+The class fraction uses the sum of known class counts.
+For Y2 and resistance the estimate is 0.003115 with $p=0.00150$ after the three exclusions.
+For Y3 and resistance the corresponding estimate is 0.002333 with $p=0.0411$.
+With all available arms it is 0.002324 with $p=0.0942$.
+These calculations do not recover the precise analysis of mortality in the source.
+
+\begin{theorem}[Precision available in a table of event counts]
+Suppose the arms are independent in a regression of log odds with an intercept.
+Let $k_i$ be the count in arm $i$ and $n_i$ its size.
+Permit a correction of up to one half in each cell and a nonnegative variance between arms.
+For each printed predictor $x_i$, let the absolute error be at most $e_i$.
+Then the model variance of a slope satisfies
+\[
+  \Var(\widehat b)\ \ge\
+  \left[\sum_i
+    \frac{(k_i+1/2)(n_i-k_i+1/2)}{n_i+1}
+    (|x_i-c|+e_i)^2\right]^{-1}
+\]
+for every real $c$.
+The sum can include all available arms, even if the regression uses only a subset.
+\end{theorem}
+\begin{proof}
+The variance of each log odds estimate is the sum of the reciprocal cell counts after the correction.
+Its reciprocal increases with either count.
+An extra variance can only decrease the weight.
+The information for the slope is the minimum weighted residual sum of squares for the predictor after projection on the other columns.
+The constant $c$ is one candidate for this projection.
+The triangle inequality gives the displayed bound.
+Extra arms add nonnegative terms to the upper bound on information.
+\end{proof}
+
+\question{Is there enough information for the five results on admission to hospital?}
+Use the weighted mean of the printed predictor for $c$.
+Allow an error of 0.05 in cardiac index and 0.5 in the other predictors.
+Use the printed slopes with an allowance of 0.00005 and two-sided normal tests.
+The next table gives lower bounds rounded down.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Change in predictor & Printed $p$ for Y4 & Lower bound for $p$\\
+\midrule
+Mean pulmonary artery pressure & 0.0519 & 0.1400\\
+Pulmonary vascular resistance & 0.1174 & 0.3344\\
+Right atrial pressure & 0.6571 & 0.7206\\
+Cardiac index & 0.3520 & 0.4750\\
+Six-minute walk distance & 0.2847 & 0.3336\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+None of the five pairs of slopes and probabilities can come from the stated calculation with the Y4 counts.
+A further test permits any event count in each arm.
+Then each weight is at most $(n_i+1)/4$.
+For the printed changes in right atrial pressure, the Y5 slope of $-0.0016$ requires $p\geq0.9592$.
+The printed value is 0.9552.
+This second check treats the predictors as exact.
+
+The two tests concern a specific model of the printed arm data.
+They do not apply to a different dataset or to all variance estimators.
+The original analysis file would resolve which rows, definitions and estimates entered each model.
+
+\subsubsection{Resistance and death within randomized comparisons}
+
+The next analysis uses a separate rule for mortality.
+It uses deaths in the independent review when the publication identifier and the total size agree~\cite{deathrev}.
+It requires a resistance change in each arm.
+It adds APATH and the two principal arms of PATENT-1~\cite{apath,patent1}.
+It uses the original sign for the control change in 1996.
+The local specification followed inspection of the tables.
+
+Each active group enters once.
+Where necessary, a mean with weights from arm sizes combines the changes in the active groups.
+The other changes come from Table S3.
+The analysis assumes comparable definitions within each trial.
+It does not establish common measurement times across trials.
+
+There were 1683 participants in 11 comparisons.
+Three trials had no deaths.
+The other eight had 34 deaths in control groups and 15 in active groups.
+The counts alone omit differences in group size.
+The next calculation retains those sizes.
+
+\begin{proposition}[A conditional test of the slope]\label{prop:allocation}
+In trial $j$, let $n_{1j},n_{0j}$ be the sizes of the two groups.
+Let $m_j$ be the total deaths and $k_j$ the deaths in the active group.
+Let $x_j$ be the active change in resistance minus the control change in $\mathrm{dyn\,s\,cm^{-5}}$.
+Assume independent binomial counts.
+Suppose the log odds ratio for death is $\alpha+\beta x_j/100$.
+Conditional on all $m_j$ and on $K=\sum_j k_j$, the probability of an allocation is proportional to
+\[
+  W(k)\exp\!\left(\beta\sum_j x_j k_j/100\right),
+  \qquad
+  W(k)=\prod_j\binom{n_{1j}}{k_j}\binom{n_{0j}}{m_j-k_j}.
+\]
+\end{proposition}
+\begin{proof}
+Multiply the binomial probabilities.
+For fixed $m_j$, the terms in the control odds have the same value for each allocation.
+The remaining factor from $\alpha$ is $\exp(\alpha K)$.
+Normalization cancels both factors.
+\end{proof}
+
+At $\beta=0$, enumeration of 18273 allocations gives a probability for each tail.
+The two-sided test doubles the smaller inclusive tail and limits the result to one.
+The slope estimate is 0.850 per 100 units.
+Inversion of the tails gives the interval $[0.187,1.685]$.
+This analysis uses changes in resistance as fixed quantities.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Analysis & Slope & Two-sided $p$\\
+\midrule
+Reference & 0.850 & 0.00925\\
+Sign from Table S3 for the first control & 0.661 & 0.14666\\
+Without the 1996 trial & 0.586 & 0.15879\\
+Without APATH & 0.801 & 0.10055\\
+Without AIR and APATH & 1.153 & 0.06854\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+AIR and APATH included more than one type of pulmonary hypertension.
+AIR measured resistance before and after inhalation~\cite{air}.
+The comparison in Table S3 uses the latter value.
+The earlier value changes the contrast from $-335$ to $-105$.
+It gives $p=0.00886$ in the reference calculation.
+Independent code in R checked the reference test, the control sign and the next two sensitivity results.
+
+\begin{theorem}[Smallest uniform change in the resistance contrasts]\label{thm:radius}
+For the stated two-sided test, the minimum of $\max_j|\delta x_j|$ that permits $p\geq0.05$ is
+\[
+       r_*=\frac{392309}{11800}=33.2465254\ldots\ \mathrm{dyn\,s\,cm^{-5}}.
+\]
+\end{theorem}
+\begin{proof}
+Use trial order $5,8,3,4,20,14,1,18$ from Table S2.
+The contrasts and a change that attains the limit are
+\begin{align*}
+ x&=(-7.6,-30159/118,-128,-335,-214,-172.7,-392,-84),\\
+ \delta x&=(-r_*,-r_*,-361613/11800,-r_*,-14357/472,r_*,r_*,-r_*).
+\end{align*}
+The exact counts give $p=0.050006436\ldots$ at this point.
+
+For the converse, put $a=k-k_{\rm obs}$.
+The upper tail contains an allocation when $a\cdot(x+\delta x)\geq0$.
+Three rows of $a$ are
+\[
+  \begin{pmatrix}
+  -1&-1& 1& 0&-2&3&1&-1\\
+  -1& 0&-1&-1& 1&4&0&-2\\
+   0&-1& 0& 0& 1&2&0&-2
+  \end{pmatrix}.
+\]
+Their sum $v$ has $\|v\|_1=20$ and $v\cdot x=-392309/590$.
+If $\|\delta x\|_\infty<r_*$, the three rows cannot all enter the upper tail.
+
+Columns 1, 2, 6 and 7 each have one weak sign over every allocation.
+Set their errors at the endpoints that increase the upper tail.
+Divide the other four intervals into boxes.
+In each box, retain each row whose maximum can reach zero.
+When the three rows are present, subtract the smallest of their weights from the retained total.
+The calculation uses integer upper bounds for the probabilities.
+The 243 boxes in the calculation give $2\Pr(\text{upper tail})\leq0.049998710$ below $r_*$.
+The supplement specifies the divisions and the bound on numerical error.
+\end{proof}
+
+\question{Do the reported measurement intervals preserve the result?}
+The 1996 trial gives a difference of $-4.9$ Wood units with limits $[-7.6,-2.3]$~\cite{barst}.
+APATH gives $-84$ with limits $[-306,138]$ in the units of the theorem~\cite{apath}.
+The Cartesian product of the two intervals permits two-sided probabilities from 0.00628 to 1.
+For example, the contrasts $-184$ and $-4477/20$ give 1.
+The intervals specify a sensitivity region.
+They do not give a simultaneous confidence region for all trial effects.
+
+\subsubsection{Prediction in omitted and subsequent trials}
+
+\question{Does the relation predict the distribution of deaths in other trials?}
+For each of 28 pairs, the calculation estimated the slope from the other six informative trials.
+The prior was normal with mean zero and standard deviation 0.5.
+For the omitted pair, the calculation used each trial death count and the combined number of active-arm deaths.
+The prediction concerned the division of those deaths between the two active arms.
+
+The slope model increased the conditional log probability for 18 pairs.
+For two pairs, only one allocation was possible.
+The sum of the changes in log probability was $6.8505$.
+The largest contribution was $1.982$ from the 1996 trial and APATH.
+The null calculation repeated the entire prediction for each allocation.
+Its upper tail was 0.01334.
+The overlap between pairs is part of this calculation.
+
+\question{What can subsequent trials test?}
+Two registry searches returned 102 distinct trials with results~\cite{ctqueries,regdefs}.
+Of these, 29 had parallel random allocation and a start in 2014 or later.
+The main comparison required an absolute mean change and death counts in the same period.
+It excluded sotatercept because the safety review already used those data.
+The specification preceded the inspection of the new registry results.
+
+ARROW and TORREY met these rules~\cite{arrow,torrey}.
+They had 237 participants in total.
+ARROW recorded four deaths as reasons for withdrawal during the 24-week period.
+The participant counts balance.
+A reason for withdrawal can miss a later death.
+TORREY recorded no deaths through week 28.
+
+Conditioning on the combined number of active-arm deaths left one allocation.
+Thus the main comparison could not test the slope.
+With conditioning only on each trial total, the probability of the ARROW allocation was 0.391 with the slope.
+It was 0.292 with a fitted common effect and 0.428 with equal odds.
+There is only one informative comparison.
+
+Addition of PULSAR left two allocations.
+The log probability decreased by 0.395 relative to the common-effect model.
+Addition of the median change from STELLAR gave nine allocations and a gain of 0.593~\cite{tabpulsar,tabstellar}.
+The null tail for the gain was 0.0994.
+A median and a mean can describe different effects.
+
+\begin{proposition}[Minimum attainable tail probability]\label{prop:trialmass}
+Include three further studies with a ratio or a percentage change~\cite{apd,elevate,fres}.
+Continue to exclude sotatercept.
+Under the conditional null in Proposition~\ref{prop:allocation}, the observed allocation has probability
+\[
+      \frac{43823361680}{767079817813}=0.0571301\ldots.
+\]
+No deterministic test of size 0.05 on this conditional sample space can reject at this allocation.
+For the inclusive upper tail of any convex score, the sharp lower bound is
+\[
+       \frac{47187753620}{767079817813}=0.0615161\ldots.
+\]
+\end{proposition}
+\begin{proof}
+In the order ARROW, rodatristat ethyl, frespaciguat and APD811, the totals are $(4,1,3,2)$.
+The active counts are $(3,1,1,0)$.
+The product of binomial coefficients gives the first probability after normalization over 22 allocations.
+Any rejection set that contains this point has at least that mass.
+
+The observed point is the midpoint of $(2,1,2,0)$ and $(4,1,0,0)$.
+A convex score at one or both neighbors is at least the score at the midpoint.
+The smaller added mass is $3364391940/767079817813$.
+The linear score with coefficients $(1,21,0,-21)$ attains the bound.
+\end{proof}
+
+The last limit applies even if the transformation of resistance is unknown.
+The conditional log of a mixture of exponential likelihood ratios is convex in the allocation.
+For the additional tests the calculation multiplied the relative effects by 400, 800 or 1200.
+All three choices gave the same upper tail of 0.06152 without sotatercept.
+These conversions are sensitivity tests.
+They do not reconstruct changes in the arithmetic mean.
+
+\limitcase
+The evidence supports a relation in the older data under specific assumptions.
+Validation of survival as a consequence of a change in resistance remains open.
+The trial comparisons contain no direct count of lesions that disappeared.
+SOFAPI and a separate intravascular imaging study had no results in the registry at the time of this check~\cite{sofapi,vascreg}.
+A test of structural recovery requires repeated observations of the affected vessels.
+A test of reserve requires performance under load over time.

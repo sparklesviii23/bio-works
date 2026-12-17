@@ -1,0 +1,628 @@
+\topic{20}{Equal mean pressure and resistance with different ventricular loads}
+
+\result
+Mean pressure, wedge pressure and mean flow determine resistance.
+They leave pulsatile work and myocardial reserve unknown.
+For a specified circuit the peak, trough and mean give sharp bounds on the time constant and on pressure work.
+A test of actual pressure cycles shows where the assumptions fail.
+
+\subsubsection{Patients with similar mean measurements}
+The CTEPH data give 17 disjoint pairs among 62 eligible records~\cite{ct,249696}.
+The permitted differences are $2\,\mmHg$ in mean pulmonary arterial pressure and 0.5 Wood units in resistance.
+The median absolute differences are $0.34$ liters per minute per square meter in cardiac index and 3 mm in tricuspid displacement.
+With a zero pressure difference and a resistance tolerance of 0.05, no pair remains.
+
+A separate cardiac magnetic resonance (CMR) study gives three pairs with the first two tolerances~\cite{mr,mrdata}.
+The median absolute difference in right ventricular ejection fraction is 16 percentage points.
+All three pairs span different clinical groups.
+Their recorded event flags agree within pairs.
+These observations concern ventricular function at one assessment.
+They cannot show different survival at identical load.
+
+\subsubsection{A pressure model}
+Use time in units of one beat of duration $T$.
+Let $p$ be pressure above a constant wedge pressure and $u$ the product of resistance and forward flow.
+Assume a periodic, absolutely continuous pressure with
+\begin{equation}\label{eq:pressure}
+  k p'=u-p,\qquad 0\le u\le H,\qquad
+  \min p=B,\quad \int_0^1p\,dt=M,\quad \max p=A .
+\end{equation}
+Here $0<B<M<A<H$ and $k=RC/T>0$ in consistent units.
+For $R$ in Wood units, compliance $C$ in milliliters per mmHg and $T$ in seconds, $k=0.06 RC/T$.
+Integration gives $\int_0^1 u\,dt=M$.
+The circuit omits distributed wave reflection, valve dynamics and variation in wedge pressure.
+
+\begin{figure}[htbp]\centering
+\input{generated/waves.tex}
+\caption{Two calculated pulmonary artery pressure cycles with the same mean. The compliance values are in milliliters per mmHg. The vertical line marks the end of ejection.}
+\label{fig:twins}
+\end{figure}
+
+In \figref{fig:twins}, resistance is 5 Wood units, mean flow is 5 liters per minute and wedge pressure is $10\,\mmHg$.
+Heart rate is 75 per minute.
+The flow is constant for 35\% of the beat and zero for the rest.
+This fraction refers to time.
+Both mean pressures are $35\,\mmHg$.
+The peaks are 56.58 and $38.68\,\mmHg$ and the troughs are 18.23 and $31.48\,\mmHg$.
+
+\subsubsection{A sharp interval for the time constant}
+Define
+\begin{align*}
+ L&=\log(A/B), & U&=\log((H-B)/(H-A)),\\
+ I_0&=L+U, & I_1&=HU,\qquad I_2=H\{HU-(A-B)\}.
+\end{align*}
+
+\begin{lemma}[Time at each pressure]\label{lem:arcs}
+For every continuous $g\ge0$ on $[B,A]$, a solution of \eqref{eq:pressure} satisfies
+\[
+  \int_0^1 g(p(t))\,dt
+   \ \ge\ k\int_B^A g(s)\left(\frac1{H-s}+\frac1s\right)\,ds .
+\]
+\end{lemma}
+\begin{proof}
+Split the cycle at one trough and the next selected peak.
+On the first part, $g(p)\ge k g(p)p'/(H-p)$.
+On the return, $g(p)\ge -k g(p)p'/p$.
+The two inequalities hold even when the derivative changes sign.
+Integration of the two antiderivatives gives the result.
+\end{proof}
+
+\begin{theorem}[Feasible values of $k$]\label{thm:wave}
+Assume that forward flow is zero on a continuous interval of length at least $D$, where $0\le D<1$.
+A positive $k$ is feasible if and only if
+\begin{equation}\label{eq:kbound}
+ \frac{D}{L}\le k\le
+ \min\left\{\frac1{I_0},\frac{M-B}{I_1-B I_0},
+                    \frac{A-M}{A I_0-I_1}\right\}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The integrals on the right in Lemma~\ref{lem:arcs} for $1,s,s^2$ are $kI_0,kI_1,kI_2$.
+Apply the lemma to $1$, $s-B$ and $A-s$ to obtain the three upper bounds.
+The denominators are positive.
+With zero flow for time $D$, pressure falls by the factor $\exp(-D/k)$.
+It cannot fall below $B$ from a value at most $A$.
+This gives the lower bound.
+
+For sufficiency, use $u=H$ on a rise from $B$ to $A$ and $u=0$ on the return.
+These parts take times $kU$ and $kL$.
+The remaining time and required integral are
+\[
+  w=1-kI_0,\qquad j=M-kI_1 .
+\]
+The three upper bounds give $w\ge0$ and $Bw\le j\le Aw$.
+Keep pressure at $A$ for $(j-Bw)/(A-B)$ and at $B$ for the remaining time.
+At each hold, use $u=p$.
+The complete return already has zero flow for $kL\ge D$.
+\end{proof}
+
+For $D=0$, the lower endpoint zero is only a limit.
+For $H\le A$ the circuit cannot rise from $B$ to $A$ in finite time.
+These cases require separate treatment in an inverse calculation.
+
+\subsubsection{Sharp bounds for power}
+Let $\mathcal P$ be the mean product of pressure above wedge and flow.
+Let $\mathcal P_0$ be the corresponding power with steady flow.
+Multiplication of \eqref{eq:pressure} by $p$ and integration cancel the derivative of $p^2/2$.
+It follows that
+\begin{equation}\label{eq:power}
+  \frac{\mathcal P}{\mathcal P_0}
+  =\frac{\int_0^1p u\,dt}{M^2}
+  =\frac{\int_0^1p^2\,dt}{M^2}
+  =1+\frac{\Var(p)}{M^2}.
+\end{equation}
+The extra fractions in \figref{fig:twins} are 21.37\% and 0.69\%.
+These values concern hydraulic work across the pressure gradient.
+They do not give total metabolic cost.
+
+\begin{theorem}[Range of gradient power]\label{thm:power}
+For any feasible $k$ in Theorem~\ref{thm:wave}, the sharp bounds are
+\begin{equation}\label{eq:powerbounds}
+  \frac{kI_2+j^2/w}{M^2}\le\frac{\mathcal P}{\mathcal P_0}
+       \le\frac{kI_2+(A+B)j-ABw}{M^2}.
+\end{equation}
+At $w=0$, both residual terms are zero.
+Every value between the bounds is attainable.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:arcs} makes the difference of the two time measures a nonnegative measure on $[B,A]$.
+Its mass is $w$ and its first moment is $j$.
+For $w>0$ its second moment is at least $j^2/w$ by the Cauchy--Schwarz inequality.
+The inequality $(s-A)(s-B)\le0$ gives the upper bound $(A+B)j-ABw$.
+
+The lower bound uses a hold at $j/w$ during the rise.
+The upper bound uses the two endpoint holds in Theorem~\ref{thm:wave}.
+Split the hold time in any proportion between these constructions.
+This preserves the mean and the interval with zero flow.
+The second moment then varies linearly between the two extremes.
+If $w=0$, the nonnegative residual measure vanishes.
+\end{proof}
+
+An increase in $k$ increases the compulsory measure in Lemma~\ref{lem:arcs}.
+Consequently any pressure distribution feasible at a larger $k$ meets the moment inequalities at a smaller feasible $k$.
+The widest power bounds occur at the smallest permitted $k$.
+When $D=0$ the limiting variance range is zero to $(A-M)(M-B)$.
+A separate variance measurement can narrow the range for $k$ through \eqref{eq:powerbounds}.
+
+\checksim
+Direct integration checked 60 rectangular flow examples.
+A further 90 settings tested power by quadrature, linear programming and integration of both extreme paths.
+The largest error in the latter checks was below $10^{-6}$.
+The tests also checked recovery of compatible values of $k$ from power.
+
+\subsubsection{An assumption that the pressure summaries can reject}
+Suppose $u=h$ for a fraction $f$ of the beat and zero for the rest.
+For $0<f<1$, decay fixes $k=(1-f)/L$.
+With $x=fL/(1-f)$ the rise and mean satisfy
+\[
+ h=A+\frac{A-B}{\exp(x)-1},\qquad M(f)=fh .
+\]
+The range of $M(f)$ is the open interval $((A-B)/L,A)$.
+The function is strictly increasing.
+
+\begin{proof}
+The pressure on the rise at relative time $z$ is
+\[
+ B+(A-B)\frac{1-\exp(-xz)}{1-\exp(-x)} .
+\]
+For $0<z<1$ the fraction increases with $x$.
+It is the cumulative probability to $z$ of a density proportional to $\exp(-xt)$ on $[0,1]$.
+A larger $x$ gives a decreasing ratio of the two densities and shifts mass toward zero.
+The rise average is at least $(A+B)/2$.
+The decay average is the smaller logarithmic mean $(A-B)/L$.
+As $f$ increases, both the rise average and its weight increase.
+The endpoint limits follow from the formula for $h$.
+\end{proof}
+
+Of 38 CMR records, 28 have the required order of pressures above wedge~\cite{mr,mrdata}.
+Fourteen of these 28 fail the rectangular flow test at every positive ejection fraction of the beat.
+A tolerance of $2\,\mmHg$ on the mean leaves seven failures.
+For variable flow with $H=4M$ and $D=0.5$, 26 of 28 are feasible.
+The separate medians of the lower and upper excess power bounds are 13.8\% and 23.9\%.
+The lower bound exceeds 10\% in 18 of the 26 records.
+These are conditional calculations with reported pressures.
+They are not confidence limits for individual work.
+
+\subsubsection{Pressure intervals at discrete times}
+The next problem uses the samples of a complete cycle.
+Divide pressure above wedge and the flow input by the specified cap $H$.
+Denote the normalized pressure by $y$ and the input by $v$.
+Set $\lambda=1/k$.
+The equation is $y'=\lambda(v-y)$ with $0\le v\le1$.
+Let $[l_i,u_i]\subseteq[0,1]$ be the allowed interval for $y$ at sample $i$.
+
+\begin{lemma}[Reachable pressures]\label{lem:reach}
+On a segment of length $t$ with no additional flow constraint, a starting pressure $a$ can reach exactly
+\[
+  [r a,\ 1-r(1-a)],\qquad r=\exp(-\lambda t).
+\]
+For an ordered list of pressure intervals on a line, feasibility is equivalent to
+\begin{equation}\label{eq:pairs}
+  r_{ij} l_i\le u_j,\qquad r_{ij}(1-u_i)\le 1-l_j
+\end{equation}
+for every $i<j$, where $r_{ij}$ is the decay factor for that time difference.
+\end{lemma}
+\begin{proof}
+Integration gives the extrema at inputs zero and one.
+A constant intermediate input attains every intermediate endpoint.
+To advance an interval $[a,b]$, replace it by $[ra,1-r(1-b)]$ and intersect with the next observation.
+The lower endpoint after each step is the maximum of the earlier lower endpoints with decay.
+The upper endpoint is the minimum of the corresponding upper endpoints after propagation.
+The intersection remains nonempty exactly when both inequalities hold for every earlier observation.
+Backward selection of one predecessor at each step gives a path.
+\end{proof}
+
+Without a prescribed interval of zero flow, use every ordered pair with forward distance on the circle.
+These inequalities are also sufficient.
+To see this, repeat the observations over any finite number of periods.
+Longer distances only decrease the decay factor, so all pairs on the line satisfy \eqref{eq:pairs}.
+Average a feasible path over these periods.
+Each average at a sample remains in its interval and satisfies the linear bounds.
+The two endpoint averages differ by at most the reciprocal of the number of periods.
+A convergent subsequence of the finite vector of averages therefore gives a periodic solution.
+
+\subsubsection{Exact treatment of the time between observations}
+Suppose there are $n$ equal steps per period and the required interval of zero input has length $d/n$ with integer $0<d<n$.
+Choose one of the $n$ gaps as a possible start.
+Label the following sample times $1,\ldots,n$ in step units.
+Let the start be $\delta\in[0,1]$ after the preceding sample.
+Write
+\[
+ x=\exp(\lambda/n)>1,\qquad h=x^\delta,\qquad z=h c,
+\]
+where $c$ is pressure at the start of zero flow.
+The unknown phase now has the single constraint $1\le h\le x$.
+
+Define the five quantities
+\begin{align*}
+ L_*&=\max\left\{\max_{i\le d} l_i x^i,\ \max_{i>d} l_i x^{i-n}\right\},
+ & U_*&=\min_i u_i x^i,\\
+ K_*&=\min_{i>d}(1-l_i)x^i,
+ & V_*&=\max_{i>d}(1-u_i)x^{i-n},\\
+ C_*&=\frac{x^n-x^d}{x^n-1}.
+\end{align*}
+The variable $C_*$ is a pressure limit in normalized units.
+
+\begin{theorem}[Continuous start phase]\label{thm:phase}
+Assume the ordered pairs of active samples satisfy \eqref{eq:pairs} at the selected $x$.
+This gap contains an admissible start if and only if $L_*\le U_*$ and
+\begin{equation}\label{eq:phase}
+ \max\{1,L_*+V_*,L_*/C_*\}
+ \ \le\
+ \min\left\{x,\frac{K_*+U_*}{x^d},
+             \frac{K_*-V_*}{x^d-1},\frac{K_*}{x^d-C_*}\right\}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The first $d$ samples have pressure $z x^{-i}$.
+At the end of the quiet interval the pressure is $c x^{-d}$.
+The pressure must return to $c$ at the start of the next cycle.
+Apply Lemma~\ref{lem:reach} to the active samples between these two fixed endpoints.
+
+The initial endpoint and the upper observations require $z\le u_i x^i$.
+The lower observations and the final endpoint require $z\ge l_i x^{i-n}$ for $i>d$.
+The other two directions of reach give $z\ge h x^d-K_*$ and $z\le h-V_*$.
+Reach from the initial endpoint to the final one gives $z\le h C_*$.
+With the quiet observations included, the complete condition is
+\[
+ \max\{L_*,h x^d-K_*\}\le z\le\min\{U_*,h-V_*,h C_*\}.
+\]
+Compare each lower bound with each upper bound.
+Elimination of $z$ and inclusion of $1\le h\le x$ give \eqref{eq:phase}.
+Every admitted $h$ gives the phase $\delta=\log(h)/\log(x)$.
+The lemma supplies the missing pressures and a bounded input.
+The conditions include starts at the observations by continuity.
+\end{proof}
+
+\subsubsection{A check with rational arithmetic}
+At fixed $x$, \eqref{eq:phase} covers a full interval of phases.
+For a rational interval $a\le x\le b$, all the powers in the formulas have integer exponents.
+The ratio $C_*$ increases with $x$.
+Indeed it is the fraction of $1+x+\cdots+x^{n-1}$ in the terms with indices $d$ through $n-1$.
+Increasing $x$ gives relatively more weight to these terms.
+
+The program bounds $L_*$ and $V_*$ from below and $U_*,K_*,C_*$ from above on each interval.
+It discards an interval only if an inequality must fail throughout.
+Two observations in the quiet interval can supply an upper bound on $x$.
+For example, $l_i>0$ with $2\le i\le d$ requires $x^{i-1}l_i\le1$.
+An interval without a verified upper bound remains open unless a feasible path exists.
+
+For a positive result, the program chooses rational $x,h,c$ and checks every step of the reachable interval calculation.
+For exclusion it checks all possible start gaps.
+The rational test treats the numerical pressure samples after signal processing as exact inputs.
+It gives no certificate for filtering, timing or the physiological assumptions.
+The companion volume gives the full exclusion inequalities.
+
+\subsubsection{Test with human pressure records}
+The public SCG-RHC study provides a separate source of pressure traces from patients with heart failure~\cite{scg,scgpaper}.
+Its timestamps identify 20 baseline records and 19 repeat records during vasodilator infusion.
+The calculation uses the catheter pressure channel at 500 samples per second.
+It uses the first 20 seconds from each specified time, a 12 Hz filter and a median cycle with 32 equally spaced samples.
+The independent reference value supplies the constant wedge pressure.
+
+The primary cap is four times the observed mean gradient.
+The input must be zero for at least half the cycle.
+The permitted pressure error is $2\,\mmHg$ at each sample.
+The test fixes the cap before variation of the fitted pressures.
+It does not impose a separate mean flow observation on these cycles.
+
+\begin{figure}[htbp]\centering
+\input{generated/traces.tex}
+\caption{Baseline checks in 20 records. In (a), filled points give the median and open points give the maximum absolute difference from the study value. In (b), each point gives the number of feasible records at the indicated tolerance. Lines join the tested values.}
+\label{fig:scg}
+\end{figure}
+
+The median baseline record contains 22 complete cycles.
+The median absolute differences between the window and reference means are $0.48\,\mmHg$ for arterial pressure and $0.59\,\mmHg$ for wedge pressure.
+The largest wedge difference is $10.05\,\mmHg$.
+The two positions have different recording times.
+A median cycle can also differ from any actual beat.
+
+\begin{table}[htbp]\centering
+\caption{Compatibility of pressure traces with the selected circuit. Boundary failures include pressure below wedge or above the cap after the stated tolerance.}
+\label{tab:scg}
+\begin{tabular}{lrrrr}
+\toprule
+Setting & Fits & Flow constraint fails & Boundary fails & Missing\\
+\midrule
+Baseline, primary & 9 & 8 & 3 & 0\\
+Repeat, primary & 8 & 8 & 2 & 1\\
+Baseline, 16 samples & 12 & 5 & 3 & 0\\
+Baseline, 64 samples & 6 & 11 & 3 & 0\\
+Baseline, wedge from window & 6 & 8 & 6 & 0\\
+Baseline, centered window & 7 & 9 & 4 & 0\\
+Baseline, preceding window & 4 & 8 & 8 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At baseline, restriction of the start to the sample grid gives only six feasible records.
+Continuous phases give nine.
+Across 23 settings and both phases, there are 897 evaluations with 26 missing cycles or measurements.
+The rational calculation and a separate numerical search agree on all 871 available evaluations.
+They share the same pressure inputs and circuit.
+These evaluations include repeated use of the same records.
+
+\question{How much error is necessary?}
+Increasing the permitted error can only enlarge the feasible set because the cap stays fixed.
+Bisection therefore brackets the infimum error for each record.
+For the primary setting, each bracket has width at most $0.00391\,\mmHg$.
+The baseline median lies between 2.076 and $2.081\,\mmHg$.
+The repeat median lies between 2.376 and $2.381\,\mmHg$.
+
+For a quiet fraction of 0.25, the baseline median is about $1.10\,\mmHg$.
+For a fraction of 0.625 it is about $2.84\,\mmHg$.
+A cap of twice the mean with half a cycle of zero flow gives about $5.43\,\mmHg$.
+The sensitivity to these assumptions limits the use of an inferred time constant in individual patients.
+
+\subsubsection{An independent test in pulmonary hypertension}
+The second study provides one representative pulmonary arterial trace for each of nine patients with PH~\cite{cdg,cdgdata}.
+The authors obtained these traces from clinical reports by digitization.
+The two sets of observation files for the nine patients agree within $10^{-12}$ in the fields under test.
+The analysis uses the recorded waveforms and the mean of the recorded wedge trace.
+It excludes a repeated terminal time from the periodic reconstruction.
+The largest difference between the first and last pulmonary pressure is $1.12\,\mmHg$ after outward rounding.
+
+The local plan in the companion volume fixed the settings before the analysis of pressure values.
+With 32 equally spaced samples, three cycles meet the primary requirements and six fail the dynamic test.
+None fails the pressure limits alone.
+At 64 samples, the same three cycles meet the requirements.
+The median minimum tolerance lies in $[4.3320,4.3360]\,\mmHg$ at 32 samples and $[4.4609,4.4649]\,\mmHg$ at 64 samples.
+
+With a quiet fraction of 0.25, four cycles fit at $2\,\mmHg$.
+With a fraction of 0.625, two cycles fit.
+With half a cycle of zero flow and a cap of twice the observed mean gradient, no cycle fits.
+A wedge change of $-2$ or $+2\,\mmHg$ gives three or two fits, respectively.
+The median range of the wedge trace within a cycle is $9.40\,\mmHg$.
+This variation limits the interpretation of a test with a constant downstream pressure.
+
+
+\subsubsection{Which part of the cycle causes failure?}
+The following analysis is exploratory.
+For each possible quiet half of the cycle, retain only the 16 consecutive observations in that interval.
+Ignore the other half of the cycle for this test.
+Let $z_i$ be the observed pressure above the fixed wedge value.
+
+The minimum uniform error for a nonnegative nonincreasing sequence is
+\[
+  \max\left(0,-\min_i z_i,\tfrac12\max_{i<j}(z_j-z_i)\right).
+\]
+The three bounds are necessary.
+For sufficiency, take the maximum of zero and the later lower endpoints at each time, including the current time.
+For a single exponential with error $e$, put $l_i=\max(0,z_i-e)$ and $u_i=z_i+e$.
+For a fixed decay factor $r\in(0,1]$, the initial amplitude must belong to every interval $[l_i/r^i,u_i/r^i]$.
+Pairwise comparisons give upper and lower bounds on powers of $r$.
+Integer powers permit exact comparisons without evaluation of the roots.
+
+A broader model permits an arbitrary positive mixture of exponential decays.
+It includes the limits $r=0,1$ on this finite sample grid, with $0^0=1$.
+For an amplitude measure $\nu\ge0$, the prediction is
+\[
+ t_i=\int_0^1 r^i\,d\nu(r),\qquad i=0,\ldots,15 .
+\]
+Any explicit positive mixture gives an upper bound on the error.
+For a lower bound use a vector $c$ with $\sum |c_i|\le1$ and $\sum c_i r^i\le0$ on $[0,1]$.
+Then $c^\top z\le c^\top(z-t)\le\|z-t\|_\infty$.
+The program verifies the polynomial sign over the entire interval with Bernstein coefficients and subdivision.
+It takes the minimum over all 32 possible starts.
+
+\begin{table}[htbp]\centering
+\caption{Eligible cycles at a tolerance of $2\,\mmHg$.
+The first three tests apply only to the quiet half of the cycle.
+The final column uses the complete original model.}
+\label{tab:decay}
+\begin{tabular}{lrrrrr}
+\toprule
+Source & Available & Monotone & Mixture & Single decay & Full model\\
+\midrule
+Heart failure, baseline & 20 & 20 & 16 & 14 & 9\\
+Heart failure, repeat & 18 & 17 & 14 & 13 & 8\\
+PH, independent series & 9 & 8 & 8 & 7 & 3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The error bounds differ by less than $0.0001\,\mmHg$ in all 47 available cycles.
+For the PH series the median minimum error is about $0.939\,\mmHg$ for a mixture and $1.276\,\mmHg$ for a single decay.
+Five of the six failures of the complete model still permit a mixture on the quiet interval.
+A test of passive decay alone thus cannot account for all failures.
+
+
+\subsubsection{Can several time constants fit the full beat?}
+Consider any finite sum of first-order passive pressure components.
+Each component has its own time constant and a nonnegative input with its own cap.
+The caps sum to at most $H$.
+All inputs are zero on the same half cycle.
+The first test permits a different input shape for each component.
+It therefore gives a necessary test for the more restrictive model with a common flow.
+
+\begin{proposition}[Exclusion of a full class of passive circuits]\label{prop:parallel}
+Write $d=n/2$ and let the quiet interval start between samples 0 and 1.
+Use indices $1,\ldots,n$ with cyclic extension.
+For real coefficients $c_i$ define
+\[
+ P_j(r)=\sum_{k=0}^{n-1} c_{j+k}r^k,\qquad S(r)=\sum_{k=0}^{n-1}r^k,
+ \qquad
+ B(r)=\frac{\max(0,P_1(r),P_{d+1}(r))+\sum_{j=d+2}^{n}(P_j(r))_+}{S(r)} .
+\]
+For observations $z$ with uniform tolerance $e$, any feasible circuit requires
+\[
+ c^\top z-e\|c\|_1 \ \le\ H\max_{0\le r\le1}B(r).
+\]
+\end{proposition}
+\begin{proof}
+For one component let $r$ be the pressure retention over one sample interval.
+The update from sample $j-1$ to $j$ is $x_j=r x_{j-1}+(1-r)u_j$.
+Here $u_j$ is an exponentially weighted input average.
+Periodicity gives $c^\top x=\sum_j P_j(r)u_j/S(r)$.
+
+Let the offset of the quiet start be $s$ sample intervals with $0\le s\le1$.
+For unit cap, $u_1$ is at most $\gamma=(r^{1-s}-r)/(1-r)$.
+Also $u_{d+1}$ is at most $1-\gamma$ and $u_2$ through $u_d$ are zero.
+The two partial intervals therefore contribute at most $\max(0,P_1,P_{d+1})$ to the numerator.
+The other inputs lie between zero and one.
+Sum the bounds with weights equal to the component caps and include the permitted observation error.
+\end{proof}
+
+For each gap the program either excludes the gap or searches for a circuit that fits.
+The exclusion test uses Bernstein coefficients for all numerator polynomials and the denominator on the same interval.
+At each coefficient index take the maximum or positive part in the numerator formula.
+Convexity bounds the numerator by the polynomial with those coefficients.
+A strict coefficient comparison after subdivision proves the inequality fails for every rate.
+A different certificate can apply in each gap.
+
+For a positive test the program gives rational decay factors, cap allocations and bounded inputs.
+It verifies the exact periodic recurrence at one common phase.
+A rational subinterval factor permits exact calculation of the contribution from each partial step.
+The original one-component fits remain feasible by inclusion.
+
+At $2\,\mmHg$ this larger class fits 13 of 20 baseline cycles, nine of 18 repeat cycles and eight of nine PH cycles.
+It gives ten additional fits in the three series combined.
+The full calculation excludes every remaining cycle in this class.
+This conclusion applies to nonnegative passive components.
+It leaves wave reflection, negative components, time-varying wedge pressure and timing error outside the model.
+
+
+\subsubsection{Minimum number of time constants with one common flow}
+A more restrictive circuit uses a common input $u$.
+For positive coefficients $w_j$ with sum one, its pressure is
+\begin{equation}\label{eq:commonflow}
+ p(t)=\sum_{j=1}^m w_j x_j(t),\qquad k_j x_j'(t)=u(t)-x_j(t),\qquad 0\le u(t)\le H .
+\end{equation}
+All components are periodic.
+The common input vanishes on a continuous half cycle.
+The main comparison still fixes the cap and the pressure limits only.
+It minimizes the number of distinct positive $k_j$.
+For an additional test the input must also have mean $H/4$.
+
+\begin{table}[htbp]\centering
+\caption{Minimum number of passive components with a common flow at $2\,\mmHg$.
+The last column counts exclusions for every finite number of components.}
+\label{tab:passive}
+\begin{tabular}{lrrrr}
+\toprule
+Source & One & Two & Three & Excluded\\
+\midrule
+Heart failure, baseline & 9 & 4 & 0 & 7\\
+Heart failure, repeat & 8 & 1 & 0 & 9\\
+PH, independent series & 3 & 4 & 1 & 1\\
+\midrule
+Total & 20 & 9 & 1 & 17\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The one-component calculation gives the first column and excludes a single component for each other cycle.
+The less restrictive test in Proposition~\ref{prop:parallel} proves all 17 exclusions.
+Explicit common inputs at rational rates give the nine two-component fits and the one three-component fit.
+With the extra mean constraint, the same 30 cycles have fits with at most three components.
+The columns in \tabref{tab:passive} give the minima without that extra constraint.
+
+\question{Why are two components insufficient in one cycle?}
+For two components let their retention factors per sample be $0\le r\le s\le1$.
+Set index zero at the first sample in the quiet interval.
+The pressure there is $A+B$ with $A,B\ge0$.
+In the first 16 samples the pressure is $Ar^j+Bs^j$.
+Write the permitted pressure at each sample as $[l_j,u_j]$.
+
+A rectangle $a\le r\le b$, $c\le s\le f$ with $a\le c$ must admit
+\[
+  Aa^j+Bc^j\le u_j,\qquad Ab^j+Bf^j\ge l_j
+   \qquad(0\le j<16).
+\]
+Elimination of $A$ gives lower and upper limits for $B$.
+For any later sample $j$ and positive integer $h$, nonnegative inputs require
+\[
+  u_{j+h}\ge a^h l_j+(c^h-a^h)c^j B .
+\]
+Indeed, at least $c^jB$ remains in the slower component at $j$.
+Its retention for the next $h$ steps is at least $c^h$.
+The faster component retains at least $a^h$.
+These inequalities still hold if each component has a separate nonnegative input.
+
+For the exceptional PH cycle, the order test excludes 21 of the 32 possible start gaps.
+The positive mixture test on the quiet samples excludes ten more.
+In the remaining gap the program checks 973 rectangles by subdivision of the entire rate range.
+The two tests of the quiet amplitudes exclude 183 and 287 terminal rectangles.
+The later-sample inequality excludes the last 17.
+Integer comparisons use outward bounds for pressure.
+Thus no pair of rates suffices.
+
+\subsubsection{How slow must the slowest component be?}
+In the same cycle, let $K$ be the infimum of $\max_j k_j$ over every finite circuit in \eqref{eq:commonflow}.
+The infimum with or without the extra mean constraint satisfies
+\begin{equation}\label{eq:slowest}
+  29.04822 < K < 29.04823 .
+\end{equation}
+Time has units of a beat.
+The precision of this interval concerns a mathematical problem on fixed input numbers.
+It has no interpretation as precision of a clinical estimate.
+
+\begin{proof}
+For the lower bound in the remaining gap, set
+\[
+  q=0.84873032359205,\qquad R=0.99892478108411 .
+\]
+Choose the polynomial $P(x)=c_0+c_2x^2+c_7x^7+x^{15}$ with $P(q)=P'(q)=P(R)=0$.
+The exact rational solution has signs $-,+,-,+$ in ascending order.
+The rule of signs gives at most three positive roots with multiplicity.
+Thus $P(x)\le0$ on $[0,R]$.
+For the observed pressures $z_i$ above wedge, the exact calculation gives
+\[
+ \frac{\sum c_i z_i}{\sum |c_i|}-2 > 3.4\times10^{-10}\ \mmHg .
+\]
+The dual inequality for the quiet interval excludes any mixture with all retention factors at most $R$.
+Therefore the largest time constant exceeds $-1/(32\log R)$.
+With $b=1-R$ the upper bound $-\log R\le b+b^2/2+b^3/(3R)$ gives the lower limit in \eqref{eq:slowest}.
+
+For the upper bound the program uses 16 subintervals per sample and three finite rates.
+Their approximate time constants are 0.000326, 0.190533 and 29.048226 beats.
+The three weights are about 0.14037, 0.21058 and 0.64905.
+The input has a common quiet interval and mean $H/4$.
+The largest retention per subinterval is exactly $0.999932764935799$.
+The first three terms of the series for the negative logarithm give the required upper limit for time.
+
+The program bounds all recurrence steps and the initial periodic state with integers.
+The largest width in predicted pressure is below $7\times10^{-25}\,\mmHg$.
+The maximum absolute residual on the active samples is below $1.795\,\mmHg$.
+On the quiet samples it is below $1.999999999\,\mmHg$.
+This provides the upper bound with a common flow.
+\end{proof}
+
+
+\question{Is this time scale stable?}
+For the quiet interval alone, restrict every retention factor to $[0,R]$ and repeat the mixture bounds.
+Replacement of $r$ by $Rr$ in the polynomial test covers the full restricted interval.
+Bisection in $R$ gives \tabref{tab:quiettime}.
+
+\begin{table}[htbp]\centering
+\caption{Sensitivity of the minimum slowest time constant for the quiet interval of the exceptional PH cycle.
+These intervals give necessary conditions for the full model.}
+\label{tab:quiettime}
+\begin{tabular}{rrr}
+\toprule
+Pressure tolerance in $\mmHg$ & Lower limit in beats & Upper limit in beats\\
+\midrule
+1.98 & \multicolumn{2}{c}{No positive mixture}\\
+1.99 & 549.55 & 550.71\\
+2.00 & 29.046 & 29.051\\
+2.05 & 6.462 & 6.463\\
+2.10 & 4.324 & 4.325\\
+2.25 & 2.828 & 2.829\\
+2.50 & 1.410 & 1.411\\
+3.00 & 1.259 & 1.261\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The quiet interval requires more than 549 beats at $1.99\,\mmHg$.
+Its minimum decreases to about 4.32 beats at $2.10\,\mmHg$.
+The input for the three-component witness can change on a time scale shorter than the interval between samples.
+The proof gives neither a measured flow pattern nor evidence for three anatomical compartments.
+The sensitivity also limits any interpretation of the large time constant as a property of the patient.
+
+
+\test
+A test of prognosis needs pressure, flow and reserve measurements before the outcome.
+A fixed model with mean load alone can then serve as the reference for a model with pulsatile work and load history.
+A better pressure fit alone cannot establish better prognosis~\cite{pvc}.

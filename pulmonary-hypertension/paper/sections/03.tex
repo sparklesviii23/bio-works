@@ -1,0 +1,254 @@
+\topic{3}{Static protein scores and measured affinity}
+
+\result
+The reversed order of the five scores in the source analysis is reproducible.
+The average of two coordinate copies gives a Spearman correlation of $-0.700$.
+A change in copy weight cannot make the correlation positive for the primary affinity table.
+The calculation does not establish a general requirement for a particular solvent model.
+
+\evidence
+The source score subtracts the receptor and partner energies from the energy of their complex~\cite{archive}.
+The calculation uses the wild-type entries only.
+An apparent dissociation constant $K_d$ gives an apparent standard free energy
+\[
+           G^\circ=R_g T\log(K_d/1\,\mathrm M).
+\]
+Here $R_g$ is the gas constant.
+The source comparison uses $T=298.15$ K as a common convention.
+The regulatory assay used $310.15$ K.
+This change multiplies the apparent energies by the same positive factor.
+It does not change their order.
+The five constants come from Table 56 of the regulatory review~\cite{review}.
+Multivalent binding and differences between assays can affect these constants.
+
+\begin{table}[htbp]\centering
+\caption{Endpoint scores and apparent energies in kcal/mol. The two copies use different coordinates.}
+\label{tab:binding}
+\begin{tabular}{lrrrrr}
+\toprule
+Ligand & Copy A & Copy B & Mean & $K_d$ (pM) & $G^\circ$\\
+\midrule
+Activin A & $-33.35$ & $-39.72$ & $-36.54$ & 43.0 & $-14.14$\\
+Activin B & $-24.01$ & $-26.28$ & $-25.14$ & 10.8 & $-14.96$\\
+BMP10 & $-39.32$ & $-32.18$ & $-35.75$ & 77.4 & $-13.79$\\
+BMP9 & $-39.83$ & $-37.53$ & $-38.68$ & 7480.0 & $-11.09$\\
+GDF11 & $-35.57$ & $-35.67$ & $-35.62$ & 67.8 & $-13.87$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The rank correlations for A and B are $-1.000$ and $-0.300$.
+Of the $5!=120$ rank permutations, 28 give an absolute correlation of at least 0.700.
+The exact two-sided probability is $0.2333$ for the mean score.
+Six of the ten pair orders disagree with the apparent energy in both copies.
+A small number of ligands limits the precision of this test.
+
+\begin{proposition}[Effect of an offset]
+Let $d_i$ be the score minus the apparent energy.
+For a common additive correction $c$,
+\[
+  \min_c\max_i|d_i+c|=\tfrac12(\max_i d_i-\min_i d_i).
+\]
+\end{proposition}
+\begin{proof}
+The difference between the largest and smallest residuals does not depend on $c$.
+At least one absolute residual equals or exceeds half that difference.
+The negative midpoint of the two extremes attains the bound.
+\end{proof}
+
+For the mean score the lower bound is $8.705$ kcal/mol.
+An offset cannot change the ranks.
+For a weight $w\in[0,1]$, the score $wA_i+(1-w)B_i$ is affine in $w$.
+Two such scores can exchange order only at a zero of their difference.
+The four interior crossings occur at $0.25304$, $0.48258$, $0.55839$ and $0.64573$.
+The five open intervals give correlations of $-0.3,-0.6,-0.7,-0.9,-1.0$, respectively.
+
+At a crossing, the vector of average ranks is the mean of the vectors on the two sides.
+Its covariance with the reference ranks remains negative.
+This also gives a negative correlation at each crossing.
+A separate calculation combines the copy weights with 90 combinations of published constants.
+The range then extends to $+0.3$.
+Those combinations are sensitivity tests of the reference values.
+
+\subsubsection{The direction of the rate ratio}
+
+The note below Table 56 gives the ratio of the association rate to the dissociation rate~\cite{review}.
+That ratio has units of inverse concentration.
+The numerical column uses the reciprocal relation
+\[
+  K_d=\frac{k_{\rm off}}{k_{\rm on}},\qquad
+  \frac{\mathrm{s}^{-1}}{\mathrm{M}^{-1}\mathrm{s}^{-1}}=\mathrm M .
+\]
+For activin A the printed rates give $4.82\cdot10^{-4}/(1.12\cdot10^7)$ M.
+The result is 43.04 pM.
+The table gives 43.0 pM.
+All nine rows with two rate estimates agree with the reciprocal relation within the precision of the display.
+The largest relative difference between the central values is $0.339\%$.
+The table gives a separate equilibrium fit for BMP9.
+
+The temperature correction changes the minimum maximum error for the mean score to 8.783 kcal/mol.
+Exclusion of BMP9 leaves four ligands with kinetic fits.
+The mean score then gives a correlation of $-0.4$.
+All the open intervals of the copy weight still give negative correlations.
+
+
+\subsubsection{Can one scale factor per assay reconcile the measurements?}
+
+The test uses 77 published estimates for ten natural ligands.
+The receptors are ActRIIA, ActRIIB and BMPRII.
+The test groups sotatercept with ActRIIA as an explicit assumption.
+The analysis also excludes the sotatercept rows in a separate test.
+The data include two temperatures and two methods of measurement~\cite{review,aykul,aykuls,townson,growth,bli,actc,nodal,bmpfour}.
+Separate groups identify the temperatures and the two fits in one study~\cite{growth}.
+There are ten groups in all.
+The calculation uses the primary numerical tables and two figure panels.
+It preserves more digits than the sensitivity test with the review values~\cite{spr}.
+
+Let $D_{ij}$ be a positive measurement for molecular pair $i$ and group $j$.
+The model uses a common value $k_i>0$ for the pair.
+The scale $a_j>0$ can differ between groups.
+The smallest error factor $F$ must satisfy
+\[
+             D_{ij}/F\leq k_i a_j\leq F D_{ij}.
+\]
+The following result also permits intervals $[L_{ij},U_{ij}]$ in place of point measurements.
+
+\begin{theorem}[A test of scale equivalence]\label{th:affinity}
+Assign a value $z_i=k_i$ to each pair and $z_j=1/a_j$ to each group.
+Give the arrow from $j$ to $i$ the weight $U_{ij}$.
+Give the reverse arrow the weight $1/L_{ij}$ if $L_{ij}>0$.
+An optional order condition $z_s\leq z_t$ gives an arrow from $t$ to $s$ with weight one.
+Let $W_C$ be the product of the weights on a directed cycle $C$.
+Let $m_C$ count the measurement arrows on that cycle.
+The least possible error factor is
+\[
+             F_*=\max\{1,\ \max_{C:m_C>0} W_C^{-1/m_C}\}.
+\]
+The inner maximum can use only simple cycles.
+\end{theorem}
+\begin{proof}
+Multiply each measurement weight by $F$.
+Each arrow from $u$ to $v$ gives an upper bound on $z_v/z_u$.
+Multiplication around a cycle gives $1\leq F^{m_C} W_C$.
+A cycle with repeated vertices splits into simple cycles.
+
+Conversely, add a source with one arrow of weight one to each vertex.
+For each vertex take the least product along a path from the source.
+A cycle cannot decrease the product.
+Thus a simple path attains each positive minimum.
+Extension of any such path by one arrow gives the necessary inequality.
+These minima supply all the required values of $z$.
+\end{proof}
+
+Without scale adjustment the least factor is 8.0433.
+With one scale per group the least factor is
+\[
+                (9195/23)^{1/4}=4.47153\ldots .
+\]
+Four measurements suffice for the lower bound.
+One group gives 61.3 and 230 pM for ActRIIA with activin B and BMPRII with BMP10~\cite{aykuls}.
+A second group gives 1.6 and 2400 pM for the same pairs~\cite{growth}.
+Their ratio of ratios is $61.3\cdot2400/(230\cdot1.6)$.
+The full set of inequalities admits the same bound.
+The 45 measurements by surface plasmon resonance at $25\,^\circ$C also give that bound.
+Omission of any one group leaves a factor of at least 4.0099.
+
+A second test removes one measurement at a time.
+It fits least squares on the logarithmic scale with one term per pair and one term per group.
+The remaining data determine 69 of the 77 predictions.
+The median error factor is 2.69.
+Of those 69 errors, 44 exceed a factor of two.
+This test uses the same set of experiments for several predictions.
+
+\question{How much error permits a positive rank correlation?}
+The five ligands in Table~\ref{tab:binding} have 23 ActRIIA measurements in the combined data.
+For each of the $5!$ possible orders, the graph includes the four successive order conditions.
+A weak order gives the infimum of $F$ for the associated strict order.
+Any increase in $F$ gives enough slack for a small perturbation of tied values.
+At a crossing of copy scores the sign of the covariance follows from the adjacent open intervals.
+
+\begin{table}[htbp]\centering
+\caption{Least error factors for the five ligand orders. Each entry is an infimum over the permitted orders.}
+\label{tab:affinity}
+\begin{tabular}{lrrr}
+\toprule
+Condition & Table 56 & Other reports & Combined \\
+\midrule
+Any order & 1.000 & 2.319 & 2.319\\
+Some copy weight gives $\rho>0$ & 1.995 & 3.354 & 3.354\\
+Mean gives $\rho\geq0$ & 2.677 & 4.385 & 4.385\\
+Mean gives $\rho>0$ & 10.504 & 8.755 & 10.743\\
+Mean gives $\rho=1$ & 26.317 & 17.647 & 26.317\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At the least error for the combined data, only one order is possible.
+The order starts with activin B and continues with activin A, GDF11, BMP10 and BMP9.
+The mean correlation is then $-0.7$.
+The infimum for a positive mean correlation is $(4675000/351)^{1/4}$.
+A separate calculation checks all 408 bounds with rational numbers.
+These factors measure incompatibility with a fixed model.
+They are not estimates of experimental precision.
+
+\subsubsection{Two receptor types on one surface}
+
+A sum of two positive binding terms has the form
+\[
+       y(x)=b_1\frac{x}{K_1+x}+b_2\frac{x}{K_2+x},
+       \qquad b_i,K_i>0 .
+\]
+For distinct $K_i$, the poles at $-K_i$ cannot cancel.
+Thus the ideal curve determines the unordered pair $\{K_1,K_2\}$.
+A separate issue is the agreement of fitted constants between surfaces.
+The test compares the single and mixed receptor estimates in Tables 2 and 3 of the optical study~\cite{bli}.
+The mixed fits use a kinetic model.
+The test uses their reported constants only.
+
+Each ligand has three receptor pairs with ALK2 in common.
+The calculation permits either assignment of the two constants in each mixed fit.
+Each estimate can vary by $d$ reported standard deviations in either direction.
+Only positive values are admissible.
+The single ALK2 constant must agree across all three comparisons for the ligand.
+An additional calculation permits one free scale per mixed fit.
+
+\begin{table}[htbp]\centering
+\caption{Minimum $d$ for agreement with all three pairs. The unit is the reported standard deviation.}
+\label{tab:poles}
+\begin{tabular}{lrr}
+\toprule
+Ligand & Fixed scale & Separate mixed scales\\
+\midrule
+BMP2 & 6.000 & 0.751\\
+BMP4 & 4.299 & 1.947\\
+BMP7 & 20.634 & 1.741\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For BMP7 the two single estimates with ALK2 and ActRIIA are 18.4 and 1.3 nM.
+The mixed estimates are 7.1 and 350.6 nM.
+Even the larger single estimate needs $(350.6-18.4)/(12.3+3.8)$ standard deviations for agreement with 350.6 nM.
+The other assignment cannot reduce this bound.
+At $d=1$, one of the nine individual pairs admits agreement at a fixed scale.
+Six pairs admit agreement with separate mixed scales.
+At $d=2$, the latter model permits all nine pairs together.
+
+The source gives three replicates for each estimate.
+A band of one standard deviation is a sensitivity condition.
+It does not define a confidence interval.
+The data do not distinguish a change in apparent affinity from model error or a change in the measurement scale.
+Failure of the fixed model alone cannot establish cooperation between receptors.
+
+\question{Can affinity replace the response in a cell assay?}
+A logarithmic regression uses four of the five uncensored pairs of affinity and reporter potency.
+It then predicts the fifth pair.
+This test uses GDF8 in place of BMP9 because the available assay rows differ.
+For BMP10, the ratio of the observed value to the prediction is 50.3.
+This error refutes an assumption of close agreement for all five entries.
+
+\test
+An independent comparison requires a fixed definition of affinity and a set of natural complexes outside the fit.
+The comparison must include uncertainty in each assay.
+The five entries do not establish the performance of explicit solvent, free energy calculations or joint structure prediction.
+They also do not establish that only one of these methods can succeed.

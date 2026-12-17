@@ -1,0 +1,210 @@
+\topic{5}{Matrix turnover and persistent stiffness}
+
+\result
+A reduction in matrix production can leave a residual burden.
+Two measurements after the initial measurement can bound the residual under a mixture of decay rates.
+A separate model gives conditions for two stable states at the same load.
+No result in this section establishes removal of a human vascular lesion.
+
+\subsubsection{The limit of a reduction in production}
+Let the initial matrix burden be one.
+A fraction $F$ persists over the time scale of interest.
+The rest has half-life $h>0$.
+Let $u\in[0,1]$ be the fraction of the original production that continues.
+With initial balance between production and loss, the model gives
+\[
+  B(t)=m+(1-m)2^{-t/h},\qquad m=F+(1-F)u .
+\]
+For a goal $b<1$, the time to reach the goal is finite only if $m<b$.
+In that case, it is
+\[
+                      h\log_2\frac{1-m}{b-m}.
+\]
+If $F=0.4$ and $u=0$, a goal of 0.4 is a limit.
+If $m$ is known and $u<1$ is known independently, then $F=(m-u)/(1-u)$.
+With unknown $u$, the values $0\le F\le m$ can give the same curve.
+Thus the residual need not consist of the original molecules.
+
+\subsubsection{A bound without a single half-life}
+Let $Z$ be the fraction of a component that remains after one fixed interval.
+The distribution of $Z$ gives the initial weights of the components.
+For equal intervals assume $B_n=\E Z^n$.
+The asymptote is $m=\Pr(Z=1)$.
+A component with $Z=0$ represents complete loss by the first follow-up.
+The model permits $Z=0$ so that the bounds include this limiting case.
+
+\begin{theorem}[Two follow-up measurements]\label{th:turnover}
+Let $s=B_1$, $t=B_2$ and $s^2\le t<s<1$.
+Suppose all components with $Z<1$ have $Z\le h_0<1$, where $h_0>0$.
+The exact interval for $m$ is
+\begin{equation}\label{eq:turnover}
+  \max\left(0,\frac{t-h_0s}{1-h_0}\right)
+   \ \le\ m\ \le\
+  \frac{t-s^2}{1-2s+t}.
+\end{equation}
+An empty interval excludes the model.
+Without a separate upper limit below one, the lower endpoint is zero.
+\end{theorem}
+\begin{proof}
+After removal of mass $m$ at one, the remaining mass is $1-m$.
+Its first two unnormalized moments are $s-m$ and $t-m$.
+The Cauchy--Schwarz inequality gives
+\[
+             (s-m)^2\le (1-m)(t-m).
+\]
+The support restriction gives $t-m\le h_0(s-m)$.
+The denominator $1-2s+t$ is positive because it is at least $(1-s)^2$.
+The two inequalities give~\eqref{eq:turnover}.
+
+Conversely, let $m$ lie in this interval.
+The upper bound is strictly below $t$ because $s>t$.
+Put $b=(t-m)/(s-m)$ and $w=(s-m)/b$.
+Then $0<b\le h_0$ and $0<w\le1-m$.
+Masses $1-m-w,w,m$ at $0,b,1$ have the required moments.
+If there is no separate limit, $b<1$ still holds.
+\end{proof}
+
+\begin{corollary}[Two readings in intervals]\label{co:turnover}
+Let $s\in[l,r]$, $t\in[c,d]$ with $r^2<c\le d<l$ and $0<l\le r<1$.
+For $h_0<1$, a fit exists if and only if $d\ge(1+h_0)l-h_0$.
+The upper bound uses $(s,t)=(l,d)$.
+The lower bound uses
+\[
+    s_*=\min\{r,\max\{l,(c+h_0)/(1+h_0)\}\},\qquad
+    t_*=\max\{c,(1+h_0)s_*-h_0\}.
+\]
+\end{corollary}
+\begin{proof}
+On this rectangle the two bounds overlap exactly when $t\ge(1+h_0)s-h_0$.
+This condition follows by multiplication of the positive denominators and cancellation of $1-s$.
+The upper bound decreases with $s$ and increases with $t$.
+Thus the most favorable corner for feasibility also gives the largest upper bound.
+
+For fixed $s$, the smallest admissible $t$ is $\max\{c,(1+h_0)s-h_0\}$.
+On the constant part the lower bound is nonincreasing in $s$.
+On the other part it is nondecreasing.
+Their intersection, or the nearest endpoint, gives the stated formula.
+\end{proof}
+
+\begin{table}[htbp]\centering
+\caption{Illustrative limits on the residual. The exact readings are 0.70 and 0.55. Each interval in the last column permits an error of 0.01 in either reading.}
+\begin{tabular}{lrr}
+\toprule
+Largest finite retention $h_0$ & Exact readings & Readings with error\\
+\midrule
+No separate limit & $[0,0.400]$ & $[0,0.466]$\\
+0.75 & $[0.100,0.400]$ & $[0.030,0.466]$\\
+0.60 & $[0.325,0.400]$ & $[0.285,0.466]$\\
+0.50 & $[0.400,0.400]$ & $[0.387,0.466]$\\
+0.40 & No fit & No fit\\
+\bottomrule
+\end{tabular}
+\label{tab:matrix}
+\end{table}
+
+The calculations check 810 combinations of moments and limits with rational arithmetic.
+The interval is empty in 158 cases.
+For the remaining 652 cases, 1,304 linear optimization results agree with the endpoints.
+The optimization grid includes the support points from the proof.
+It checks attainment and the implementation.
+The inequalities in the proof exclude any more extreme result outside that grid.
+
+\subsubsection{A test for two stable mechanical states}
+Let $x\ge0$ denote a dimensionless tissue state.
+Let $a\ge0$ be a constant drive and $g>0$ the feedback gain.
+Consider
+\[
+                    x'=a+g\frac{x^2}{1+x^2}-x .
+\]
+This equation is an example of positive feedback with a saturating response.
+It does not specify the biochemical rates for YAP, TAZ, LOX or LOXL2.
+
+\begin{proposition}[Threshold for two folds]
+Two distinct folds require $g>8\sqrt{3}/9$.
+Two stable positive equilibria require a positive drive strictly between the two fold values.
+\end{proposition}
+\begin{proof}
+The equilibrium equation gives $a=x-gx^2/(1+x^2)$.
+The derivative of the right side is $1-2gx/(1+x^2)^2$.
+The maximum of $2x/(1+x^2)^2$ occurs at $x=1/\sqrt3$.
+It equals $9/(8\sqrt3)$.
+Above the threshold the derivative has two positive zeros.
+The outer branches have a negative derivative in the differential equation and are stable.
+\end{proof}
+
+The calculation checks 2,100 combinations of gain and drive.
+At $g=1.8$, two stable states occur at all 59 tested drive values from 0.095 through 0.153 in steps of 0.001.
+At $g=1.52$, none of the 350 values gives two stable states.
+A high value of a tissue marker cannot establish which case applies.
+
+\evidence
+The matrix score uses \gene{LOX}, \gene{LOXL2} and \gene{COL1A1}.
+In GSE163456, the changes relative to controls are $+1.419$ for YAP and $+0.964$ for TAZ~\cite{163456}.
+Each comparison uses three cultures per group and gives an exact two-sided $p=0.10$.
+In pulmonary artery endothelial cells, the seven-gene score increases by 0.452 on the stiffer surface~\cite{75793}.
+The comparison uses three matched replicate numbers and gives $p=0.25$.
+The experimental work on LOXL2 gives separate evidence about mechanical change in animals~\cite{lox}.
+
+\test
+At the same current load, a system with two stable states can retain the effect of its past load.
+Slow relaxation in a system with one stable state can also give a loop over a short interval.
+Independent estimates of the turnover rate, elastic modulus and mature cross-links can distinguish these explanations.
+A change in RNA alone cannot establish loss of cross-links or restored vessel patency~\cite{spatial}.
+The treatment sources in this review do not establish an approved method for direct removal of these cross-links in PAH~\cite{ers,guidelines}.
+
+\subsubsection{Human pulmonary arteries and the choice of a control}
+The source study measured large pulmonary arteries~\cite{arterybench,arterydata}.
+Its principal disease group had PH with left heart disease.
+The results do not describe the distal lesions of PAH.
+A comparison with GSE236251 gives agreement for 6160 values from 220 genes in 28 samples~\cite{236251}.
+One positive scale per sample gives an absolute error below 0.0001 for each entry.
+The two sources therefore give overlapping evidence.
+
+The reported changes in $\log_2$ expression relative to donors are $-0.664$ for LOX and $+1.061$ for LOXL2.
+The difference of the two log counts cancels a common normalization factor.
+This difference increases by 1.621 in 15 cases relative to eight donors ($p=0.00033$).
+The increase is 0.256 relative to five patients with left heart disease without PH ($p=0.610$).
+Two other artery series give differences of 0.035 and $-0.540$~\cite{130391,84538}.
+Each series has four PAH cases and four controls.
+The two Holm probabilities are 0.914 and 0.686.
+
+The imaging and protein results also depend on the measurement.
+Table~\ref{tab:crosslink} gives ratios of group means for PH with left heart disease relative to donors.
+The calculation uses 30 tests across ten measurements and three group comparisons.
+The last column uses the Benjamini--Hochberg correction.
+\begin{table}[htbp]\centering
+\caption{Selected measurements in human arteries. The sample counts differ by measurement.}
+\label{tab:crosslink}
+\begin{tabular}{lrrrr}
+\toprule
+Measurement & Donors & Cases & Ratio & Adjusted $p$\\
+\midrule
+Fibrillar collagen volume &7&6&1.768&0.0087\\
+Area with glycation products &10&8&3.772&0.00069\\
+LOX intensity &9&7&1.262&0.477\\
+LOX area &9&7&1.074&0.650\\
+LOX relative to beta actin &6&6&0.530&0.027\\
+\bottomrule
+\end{tabular}
+\end{table}
+These summaries do not identify an individual relation between enzyme activity and material stiffness.
+
+\subsubsection{Protection before injury}
+Supplementary Figure 9 compares the strain at a stiffness of 1 MPa in human donor tissue~\cite{arterybench}.
+Pentagalloyl glucose (PGG) preceded the elastase exposure in the combined condition.
+A paired $t$ test gives $p=0.00190$ for five pairs without elastase.
+The mean increase in strain is 0.0732.
+The comparison with elastase gives an increase of 0.1905 in four pairs ($p=0.02237$).
+The exact two-sided sign permutation probabilities are 0.0625 and 0.125.
+
+A third comparison gives $p=0.00842$ for elastase against the untreated control.
+At four decimal places each displayed probability selects one assignment of the paired values.
+The three searches use 120, 24 and 120 assignments.
+The result assumes complete pairs and the stated two-sided tests.
+The implied difference of the two effects is 0.1233 in the four common pairs.
+Its paired interval is $[-0.0082,0.2548]$.
+
+With these assignments the increase of 0.1905 offsets 73.4 percent of the mean strain loss of 0.2595.
+One of four final values exceeds the untreated value.
+Section~\ref{topic:22} gives a separate check of the underlying curves.
+This experiment cannot establish repair after the injury.

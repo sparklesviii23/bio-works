@@ -1,0 +1,26 @@
+\subsection{A fixed rule for a new individual}
+
+The earlier RNA score uses the mean and standard deviation at the destination.
+The clinical prediction and a model with this score both had negative values of $R^2$ in both directions.
+A new test uses data from the training set for all transformations across people.
+Keep participants with age, recorded sex, systolic pulmonary artery pressure and cardiac index.
+Use the CTEPH series and the series with left ventricular failure.
+Use the same seven transcripts and the same transformation to log counts per million plus one.
+
+Compare five designs.
+Use the three clinical variables without RNA.
+Then add the mean of the seven standardized measurements.
+Also test the mean without standardization, the difference between the means of the three matrix genes and the other four genes, and seven separate terms.
+Fit the intercept in every case.
+Do not use the site as an input to the prediction.
+Use least squares for transfer in both directions.
+Check whether any change to the intercept alone can give positive $R^2$ at the destination.
+
+Find the best simultaneous value of $R^2$ for the two sources within each class of linear rules.
+This is a bound for these data.
+It uses both outcomes in the fit.
+For a separate test, omit one person at a time and fit the rule again.
+Compare the joint rule with ordinary least squares and the mean of the training observations.
+Use the mean of the relevant test source as the reference for $R^2$.
+All comparisons are exploratory.
+Use no test result to select a new predictor.

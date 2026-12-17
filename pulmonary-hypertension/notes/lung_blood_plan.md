@@ -1,0 +1,13 @@
+# Fresh human lung and valve cohort checks
+
+Local analysis note after metadata and published abstract/description review and before retrieving these expression values. Existing results for the same panel and the SIOVAC authors' emphasis on BMPR2 were already known. This is a new test relative to the supplied archive, with no external preregistration or guarantee of distinct tissue banks.
+
+## Primary lung test
+
+GSE272776, a separate bulk lung RNA study, eight PAH and eight controls. Normalize as log2(FPKM + 1), keep one value per symbol (mean log value for duplicate symbols), use alias rules previously fixed, require all seven genes variable. Standardize genes over all 16 and compare the seven-gene score by the observed difference in means with the two-sided exact random-label distribution over 12,870 allocations. Report Hedges g, raw AUC and sample deletion sensitivity. Primary positive evidence requires higher PAH and p below .05. Inspect untransformed and rank versions, negative control matched panels and composition markers as sensitivity analyses. Audit sample provenance and clinical mismatch. None of these validate clinical use. GSE293580 supplies a separate secondary test by donor pseudobulk (each of IPAH, SSc-PAH versus failed donors and both pooled) subject to complete feature availability. Retain the former held-out result unchanged.
+
+## Group 2 and modification tests
+
+GSE325715 and GSE325416, patient blood in the setting of corrected valve disease. Prioritize a contrast of annotated HTP against controls in BMPR2 abundance and separately the seven-gene panel on complete variable features. Check batch and sex overlap and library names rather than assuming row order, including for the microRNA pairing. Use log2(FPKM + 1) and log2(CPM + 1), group contrasts adjusted for categorical batch and sex with HC3. Two-sided and correct the two transcript targets. Check residual pattern and stability by leaving each batch out. Use expressed microRNAs (CPM >= 1 in at least 25% of samples) for exploratory blood association, correct the full family. Do not equate correlations with direct targeting or label unknown PVR trajectories. Verify actual separation of IpcPH from CpcPH before any claim. 
+
+GSE335339, paired input and chemically processed samples from five PH and five controls. Determine from workbook structure if abundance or site-level modification fractions are available. Each person counts once. Keep modification, mRNA abundance and folding distinct. GSE317316, four samples per pressure group, exploratory stiffness comparison only. Include only endpoints whose identifiers and assay units can be verified.

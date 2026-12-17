@@ -1,0 +1,46 @@
+\subsection{Plan for prediction from the full blood profile}
+\label{plan:gtexwide}
+
+The first analysis used seven genes and clinical or technical variables from GTEx version 8.
+The seven-gene average had a rank correlation of 0.069 with its counterpart in lung.
+The donor and blood variables gave a median $R^2$ of 0.103 in random splits.
+These results and the sizes of the collection sites were known before this additional plan.
+The new analysis uses the same public donor samples.
+
+Retain the same 460 records with complete covariates.
+Use the seven-gene average in lung as the primary target.
+Calculate the mean and standard deviation of each lung feature in each training set only.
+Use all 56200 blood features in the original matrix.
+Transform abundance $x$ to $\log_2(1+x)$.
+Use linear ridge regression on this scale without division by the feature standard deviation.
+Keep the intercept and the stated covariates free of penalty.
+Fit the nuisance coefficients again at each split.
+Treat a category absent from a training set as the training average of that factor.
+
+Fit on the largest blood collection site and test on the second largest.
+This is the primary comparison.
+Reverse their roles for a second comparison.
+Use all sites in separate fivefold tests with random splits and with intact blood isolation batches.
+Use 20261216 as the seed for the random split.
+Use five inner folds for the penalty.
+Use the mean eigenvalue of the residual blood kernel times
+$0.001,0.01,0.1,1,10,100,1000$ or infinity.
+Select the penalty with the least total squared error in the inner tests.
+An infinite penalty gives the covariate model.
+
+Compare the prediction errors of the model with the full blood matrix and the model with covariates alone.
+Use age class, sex, death category, blood site, RNA integrity and ischemic time in blood.
+Repeat with the intercept alone as the reference.
+Also compare the seven separate blood genes.
+Report $R^2$ relative to the training mean and the difference in $R^2$.
+For each direction between sites, resample the test donors 5000 times with the fits fixed.
+An illustrative performance criterion requires $R^2\ge0.25$ and an increase of at least 0.05 in both directions.
+This criterion has no validated clinical interpretation.
+
+Repeat for the three matrix genes and the receptor score.
+Use \gene{XIST} as a positive control.
+For the primary target, permute the complete blood profiles within collection site and sex as a negative control.
+Repeat the negative control 32 times.
+Keep the lung outcomes and the other covariates fixed.
+Differences in sample quality can affect all comparisons.
+The test does not identify a pulmonary arterial lesion.

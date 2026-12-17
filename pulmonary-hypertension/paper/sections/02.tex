@@ -1,0 +1,220 @@
+\topic{2}{BMP9 and BMP10 during treatment with sotatercept}
+
+\result
+A change in the measured signal does not determine the change in free ligand.
+A finite mixture model gives an exact count of the necessary measurements.
+Even the complete response curve can leave an interval for the free concentration.
+
+\subsubsection{The human observations}
+The Hannover study reported changes of $-0.28$ for BMP9 and $-0.63$ for BMP10 at 24 weeks~\cite{han}.
+A separate study of nine patients found evidence of a decrease in BMP activity~\cite{pilot}.
+The prescribing information lists epistaxis and telangiectasia among the adverse reactions~\cite{fda}.
+These observations concern different quantities.
+They do not give receptor occupancy and subsequent events in the same vascular bed.
+
+Consider a calculation in which the reported changes are base-two logarithms of ratios.
+The corresponding signal ratios are $0.8236$ and $0.6462$.
+Let $T$ be the ratio of total antigen after treatment to total antigen before treatment.
+Let $a$ be free trap concentration divided by the apparent dissociation constant.
+Let $\epsilon$ be the signal per bound molecule relative to a free molecule.
+For a known scale factor $x$ on free trap, the equilibrium model gives
+\begin{equation}\label{eq:antigen}
+  y(x)=T\left(\epsilon+\frac{1-\epsilon}{1+ax}\right),
+  \quad T>0,\quad a>0,\quad 0\le\epsilon\le1 .
+\end{equation}
+The comparison requires a common scale for total antigen at each $x$.
+It also requires equilibrium after the change in $x$.
+
+\question{Can a single free concentration explain the two changes?}
+If $T=1$ and $\epsilon=0$, a ratio $r=y(1)$ gives a free trap concentration $K_d(1/r-1)$.
+The apparent constants from the regulatory review are 7,480 and 77.4 pM~\cite{review}.
+The two estimates are 1,602 and 42.4 pM.
+They contradict the common concentration under these assumptions.
+They do not measure free trap in the patients.
+
+An alternative fit uses a common $\epsilon=0.6424$ and a common free trap concentration of 7,283 pM.
+The free antigen fractions in this fit are 0.5067 and 0.0105.
+A change in total antigen alone can also reproduce both signals.
+At one scale factor, the choice $T=r(1+a)/(1+\epsilon a)$ gives the same observation for every admissible $a,\epsilon$.
+The data therefore do not select one explanation.
+
+\subsubsection{The inverse for a single binding class}
+\begin{proposition}[Three readings]\label{pr:inverse}
+Suppose $x_1>x_2>x_3\ge0$ and $\epsilon<1$ in~\eqref{eq:antigen}.
+Let $y_i=y(x_i)$ and $d_{ij}=(y_j-y_i)/(x_i-x_j)$.
+The three readings determine $a,T,\epsilon$.
+In particular,
+\[
+  R_s=\frac{d_{23}}{d_{12}},\qquad a=\frac{R_s-1}{x_1-R_s x_3}.
+\]
+\end{proposition}
+\begin{proof}
+Subtraction gives
+\[
+  d_{ij}=\frac{T(1-\epsilon)a}{(1+ax_i)(1+ax_j)}.
+\]
+Thus $R_s=(1+ax_1)/(1+ax_3)$.
+The denominator in the inverse is $(x_1-x_3)/(1+ax_3)>0$.
+With $a$ known, two readings determine $B,C$ in $y(x)=B+C/(1+ax)$.
+Then $T=B+C$ and $\epsilon=B/T$.
+\end{proof}
+
+A flat curve does not satisfy the hypotheses.
+An inverse outside the parameter range rejects an exact fit.
+Small differences between readings can give large errors in the inverse.
+
+\begin{table}[htbp]\centering
+\caption{Recovery of the free antigen ratio at $x=1$ in 30,000 simulations per row. The three scale factors are 1, 0.5 and 0.25.}
+\label{tab:inverse}
+\begin{tabular}{lrrr}
+\toprule
+Model & Relative error SD & Admissible fit (\%) & Within a factor of 1.25 (\%)\\
+\midrule
+BMP9 & 0.002 & 100.00 & 92.02\\
+BMP9 & 0.010 & 76.86 & 27.21\\
+BMP9 & 0.050 & 22.73 & 5.74\\
+BMP10 & 0.002 & 49.96 & 1.20\\
+BMP10 & 0.010 & 17.95 & 0.27\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The simulation assumes independent normal errors proportional to the signal.
+The last column counts successes among all simulations.
+It requires an admissible fit and a small error in $T/(1+a)$.
+The assumed errors do not give the precision of a clinical assay.
+
+\subsubsection{More than one binding class}
+A fourth measurement can detect some errors in the model.
+It cannot establish that the model has only one binding class.
+Heterodimers and several forms of a circulating protein give a reason to examine this problem~\cite{bmphet,spr}.
+
+\begin{theorem}[Number of readings for a finite mixture]\label{th:mixture}
+Consider the family
+\[
+ y(x)=B+\sum_{j=1}^{m}\frac{C_j}{1+a_jx},\qquad
+ B\ge0,\quad C_j>0,\quad 0<a_1<\cdots<a_m .
+\]
+For at most $m$ classes, $2m+1$ distinct exact readings at nonnegative arguments determine the curve and its parameters.
+For any $2m$ distinct nonnegative arguments, there are two different curves with $m$ classes that agree at those arguments.
+\end{theorem}
+\begin{proof}
+The difference of two curves has a common denominator of degree at most $2m$.
+Its numerator has degree at most $2m$.
+The denominator has no zero at a nonnegative argument.
+If the numerator has $2m+1$ distinct zeros, it vanishes identically.
+The poles determine the $a_j$ because each $C_j$ is positive.
+The partial fractions and the limit at infinity then determine all coefficients.
+
+For the converse, choose $0<b_1<\cdots<b_{2m}$.
+Let $x_i$ be the specified arguments.
+Define
+\[
+  H(x)=\frac{\prod_{i=1}^{2m}(x-x_i)}{\prod_{j=1}^{2m}(1+b_jx)}
+       =h_0+\sum_{j=1}^{2m}\frac{h_j}{1+b_jx}.
+\]
+The coefficient $h_0$ is positive.
+For pole $j$ the coefficient is
+\[
+  h_j=\frac{\prod_i(-1/b_j-x_i)}{\prod_{k\ne j}(1-b_k/b_j)} .
+\]
+The numerator is positive.
+The denominator changes sign at each successive index.
+There are exactly $m$ positive and $m$ negative coefficients.
+Put all positive terms and $h_0$ in one curve.
+Put the absolute values of the negative terms in the other curve.
+Addition of the same positive constant to both curves preserves the difference $H$.
+
+Each curve has $m$ classes.
+The curves agree at every $x_i$.
+They differ at every other nonnegative argument.
+\end{proof}
+
+The count includes any measurement at zero.
+An independent total at $x=0$ therefore supplies one of these readings.
+The theorem assumes exact data, separate poles and a known upper bound on the number of classes.
+It gives no positive lower bound on the separation of two noisy curves.
+
+\begin{proposition}[Free antigen with unknown signal from each complex]\label{pr:hidden}
+Suppose $C_j=T_j(1-\epsilon_j)$ and $B=\sum_j T_j\epsilon_j$.
+Assume $0\le\epsilon_j<1$ and no additional class.
+Define $F_0=\sum_j C_j/(1+a_j)$.
+Even with the whole curve, the sharp interval for $F=\sum_j T_j/(1+a_j)$ is
+\[
+    F_0+\frac{B}{1+a_m}\ \le\ F\ \le\ F_0+\frac{B}{1+a_1}.
+\]
+\end{proposition}
+\begin{proof}
+Put $b_j=T_j\epsilon_j$.
+These quantities are nonnegative and sum to $B$.
+Conversely, any such allocation gives $T_j=C_j+b_j$ and $\epsilon_j=b_j/(C_j+b_j)$.
+Thus $F-F_0=\sum_j b_j/(1+a_j)$.
+Allocation of all of $B$ to either extreme gives the endpoints.
+Mixtures of these allocations give the intervening values.
+\end{proof}
+
+A common visibility $\epsilon$ would give $\epsilon=B/(B+\sum C_j)$.
+That additional condition identifies $F$.
+The data must support the condition separately.
+
+\checksim
+For a two-class example, take $B=9/34$, $(a_1,a_2)=(1,4)$ and $(C_1,C_2)=(32/51,11/102)$.
+The total is one.
+The free fraction can vary from $33/85$ to $159/340$ with no change in any reading.
+A second curve has $B=18/85$, poles from $(1/2,2)$ and coefficients $(32/85,7/17)$.
+The curves agree exactly at $0,1/3,2/3,1$.
+At $1.5$ the responses are $0.53109$ and $0.52983$.
+
+Exact rational calculations check the construction for one through six classes.
+A separate numerical example uses a one-class fit to three readings from two classes.
+The absolute error at a fourth point is about $0.00004$.
+The fit gives a free ratio of $0.659$ when the true ratio in the model is $0.907$.
+A small prediction error at one point can therefore coexist with a large error in free antigen.
+
+\subsubsection{An independent test of the endothelial response}
+Published measurements of phosphorylation cover human umbilical vein endothelial cells~\cite{phospho}.
+The two technical records share 7,565 sites.
+Their union contains 12,779 sites.
+The study used an adjusted $p<0.05$ and an absolute change of at least $0.1$ on a base-two logarithmic scale.
+These criteria select 350 sites for BMP9 and 331 for BMP10.
+The two sets share 262 sites.
+
+\begin{table}[htbp]\centering
+\caption{Correlation of the two changes relative to the same control. Selection changes the quantity that the correlation describes.}
+\begin{tabular}{lrr}
+\toprule
+Sites & Count & Pearson correlation\\
+\midrule
+At least one change meets both criteria & 419 & 0.963\\
+All sites & 12,779 & 0.732\\
+Neither change meets both criteria & 12,360 & 0.531\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first calculation reproduces the published correlation.
+For the direct comparison of BMP10 with BMP9, the smallest reported adjusted $p$ is 0.0658.
+A single Benjamini--Hochberg correction across the full union gives a minimum of 0.111.
+The direct comparison does not establish equivalence.
+No equivalence margin forms part of this test.
+
+A shared control also affects the comparison.
+Let independent errors for the two ligands and the control have variances $V_9,V_{10},V_0$.
+With no biological effect, the correlation between the two differences is
+\[
+    \frac{V_0}{\sqrt{(V_9+V_0)(V_{10}+V_0)}} .
+\]
+Equal variances give $1/2$.
+This calculation does not estimate the error fraction in the published data.
+
+The correlations between technical records are 0.657 and 0.653 for the two ligand contrasts.
+The corresponding value for the direct difference is 0.370.
+All three reported SMAD1 rows meet the criteria for both ligands.
+None of the seven YAP1 rows or six WWTR1 rows do.
+Time, cell origin and measurement coverage limit this comparison.
+
+\test
+Loss of endothelial signaling predicts a decrease in a separate functional response before new vascular events.
+An analysis of this prediction also requires total antigen, platelet counts and other treatment exposures.
+A stable functional response with a change in the assay signal would weaken the explanation.
+The evidence does not establish that the change in BMP causes bleeding or limits the benefit for \gene{BMPR2} carriers~\cite{pulsarg}.

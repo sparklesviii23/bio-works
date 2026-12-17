@@ -1,0 +1,318 @@
+\topic{19}{Metabolic rates, iron and RNA modification}
+
+\result
+Several proteins and metabolites differ between cases and controls.
+The direction of a change in concentration alone cannot identify the direction of a change in flux.
+The evidence also differs between endothelial cells, smooth muscle and myocardium.
+The RNA measurements support a separate assay association with important limits on its interpretation.
+
+\subsubsection{Proteins and respiratory capacity}
+The lung study has measurements of six glycolytic proteins in eight PAH and eight control specimens~\cite{explant,272776}.
+The proteins are PFKP, ALDOA, GAPDH, ENO1, PKM and LDHA.
+The score gives AUC 1.000 and a two-sided permutation probability of $2/12{,}870$.
+After subtraction of the sample median, the AUC is 0.984 and $p=0.00031$.
+The two groups differ in the source of tissue.
+An AUC of one in 16 samples gives no assurance of perfect performance in a new study.
+
+A comparison with 20,000 panels matched for abundance and variation uses the difference divided by the overall score standard deviation.
+After median subtraction, 0.27\% have a signed difference at least as large.
+The fraction for the absolute difference is 4.55\%.
+The distribution of other panels is asymmetric.
+
+In the right ventricle, four proteins have complete measurements in ten compensated and ten decompensated PAH hearts~\cite{protein}.
+The common proteins are PFKP, ALDOA, GAPDH and LDHA.
+The median corrected score gives AUC 0.780 and $p=0.0102$.
+Removal of LDHA gives AUC 0.700 and $p=0.0981$.
+Of the matched panels, 27.79\% equal or exceed the signed effect in this comparison.
+
+A separate study provides measurements of oxygen consumption in adult right ventricular tissue~\cite{rvrna}.
+The units are picomoles per second per milligram.
+For complexes I and II together, the means are 5,360 without failure and 3,089 with left ventricular failure and preserved right ventricular function.
+The difference for ten versus nine specimens is $-2{,}271$ with interval $[-3{,}595,-947]$ and $q=0.0174$.
+Eight additional specimens with right ventricular failure give a mean of 3,192.
+The difference from the preserved group is $+103$ with interval $[-1{,}508,1{,}714]$ and $p=0.893$.
+The workbook has no key for a donor level link to the RNA data.
+
+\subsubsection{Measurements of the tricarboxylic acid cycle}
+The next calculation uses citrate, 2-oxoglutarate, succinate, fumarate and malate.
+It gives equal weight to the five standardized log intensities.
+The plasma data contain 402 PAH samples and 76 controls in each of two measurement modes~\cite{plasmamet,mwpl}.
+The two modes share sample labels.
+They are measurements of the same sample set.
+A separate study supplies five idiopathic PAH and five control sources of arterial smooth muscle cells~\cite{smcmet,mwsmc}.
+
+\begin{table}[htbp]\centering
+\caption{Five metabolites in three comparisons. Both plasma groups use the same controls. The last column gives the mean difference after subtraction of the median for each sample and mode.}
+\label{tab:met}
+\begin{tabular}{lrrrrr}
+\toprule
+Source & Cases / controls & Mean difference & Interval & Adjusted $p$ & Centered\\
+\midrule
+Plasma 1 & 219/76 & .858 & $[.701,1.016]$ & $1.72\times10^{-21}$ & .556\\
+Plasma 2 & 183/76 & .836 & $[.671,1.001]$ & $2.37\times10^{-19}$ & .517\\
+Smooth muscle & 5/5 & 1.662 & $[1.010,2.314]$ & .00794 & 1.136\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The intervals in \tabref{tab:met} use the Welch approximation.
+The probabilities use Welch tests for plasma and all 252 balanced assignments for the cells.
+The Holm correction covers the three comparisons.
+All five metabolites have positive measured intensities in all relevant samples.
+Their coefficients of variation in 31 plasma quality controls range from 8.6\% to 14.5\%.
+
+Removal of any one metabolite gives plasma differences from 0.770 to 0.941 across the two comparisons.
+The remaining 40 metabolites in the same measurement mode permit 658,008 alternative sets of five.
+For each set, take the smaller of the two differences relative to the common controls.
+Of these sets, 1.06\% equal or exceed the score difference of the selected set.
+After division by the standard deviation of each score, the fraction increases to 13.04\%.
+The influence of covariance between metabolites limits specificity.
+
+The plasma differences in log base two units for 2-oxoglutaramate are $+0.849$ and $+0.731$.
+The corresponding differences for glutamine are $-0.089$ and $-0.158$.
+The plasma measurements can reflect input, use or clearance in several organs.
+They do not give a stoichiometric balance in the lung.
+
+\subsubsection{Can the data identify a gradient across the lung?}
+The public data in ST000464 contain plasma spectra from the pulmonary artery and the wedge position~\cite{mwnmr}.
+There are 121 numerical intervals per spectrum.
+The intensities sum to approximately 1,000 in each spectrum.
+The public table has sample labels and a common subject field with no usable pair key.
+No individual metabolite assignment follows from these interval names.
+
+\begin{proposition}[Uncertain pairs]\label{pr:metpair}
+Let $x_{(1)}\le\cdots\le x_{(n)}$ be the sorted arterial measurements.
+Let $y_1,\ldots,y_k$ be the wedge measurements, where $k\le n$.
+If every wedge sample matches a distinct arterial sample, the paired mean difference has sharp limits
+\[
+  \bar y-\frac1k\sum_{j=n-k+1}^n x_{(j)}
+  \quad\text{and}\quad
+  \bar y-\frac1k\sum_{j=1}^k x_{(j)}.
+\]
+\end{proposition}
+\begin{proof}
+The order of the pairs does not affect the sum.
+Selection of the largest or smallest $k$ arterial values attains each limit.
+\end{proof}
+
+For the number of positive differences, the cost of pair $(i,j)$ is $\mathbf{1}_{y_i>x_j}$.
+Minimum and maximum cost assignments give the sharp limits for this count.
+The calculation treats ties separately when it tests for a strict majority.
+For PAH there are 21 arterial and 19 wedge spectra.
+The paired mean is positive under all assignments in 19 intervals and negative in 62.
+No interval requires a strict majority of increases or decreases under every assignment.
+
+The same absence of a required majority holds in the two other groups.
+They contain 38 and 38 spectra in pulmonary venous hypertension and 17 and 16 spectra without PH.
+The limits apply separately to each spectral interval.
+The matching that gives an endpoint can differ between intervals.
+An organ flux would also require absolute concentrations, appropriate sampling sites and flow.
+
+\subsubsection{An explicit balance with several solutions}
+Use nonnegative variables $(g,c,f,o,u)$ for glycolytic ATP production, oxygen use by three substrates and oxygen use without ATP production.
+Take illustrative oxygen and ATP totals
+\[
+ c+f+o+u=20,\qquad
+ g+5c+\tfrac{106}{23}f+4o=76+\tfrac{530}{23}.
+\]
+The vector $(20,8,5,4,3)$ satisfies both equations.
+The model restricts $g$ to $[0,40]$ and each oxygen term to $[0,20]$.
+For any $g$ in the full interval, set $f=o=0$, $c=(76+530/23-g)/5$ and $u=20-c$.
+These choices satisfy every bound.
+Thus even both totals together leave the entire assumed range for $g$.
+
+An independent measurement of the first component and of two substrate components gives five independent rows.
+The remaining two oxygen components then follow by subtraction.
+The resource model uses illustrative yields.
+It gives a test of mathematical sufficiency within this model.
+It has no fitted human fluxes.
+
+Even a single enzyme can give a reversal.
+Let rate be proportional to abundance times the active fraction.
+An abundance ratio of 1.8 with active fractions 0.25 and 0.10 gives a rate ratio of 0.72.
+An unchanged active fraction would give 1.8.
+The amount of protein alone cannot select either explanation.
+
+\subsubsection{Which mechanisms have independent evidence?}
+A study with stable isotopes found different patterns in human arterial smooth muscle and endothelial cells~\cite{isotope}.
+The smooth muscle cells showed more glucose use without a detected increase in glutamine use.
+Endothelial cells had more replenishment of cycle intermediates from glutamine and less fatty acid oxidation.
+Further experimental work supports a role for glutamine metabolism~\cite{glutamine}.
+These studies limit the claim that every vascular cell follows one switch.
+
+Mitochondrial fission concerns the division of individual organelles~\cite{fission}.
+Iron deficiency concerns available iron.
+Ferroptosis concerns cell death with lipid peroxidation~\cite{ferro}.
+Measurements of enzyme abundance, plasma iron and oxygen use cannot substitute for each other.
+In particular, an association of iron deficiency with outcomes cannot establish a benefit from replacement.
+
+Two randomized crossover studies included 39 and 17 patients with iron deficiency without anemia~\cite{iron}.
+They found no detectable benefit at 12 weeks on exercise, cardiopulmonary hemodynamics or the reported cardiac measurements.
+These studies do not rule out a different effect in anemia or at another time.
+The data here give no basis for a treatment recommendation.
+
+\subsubsection{Which RNA model does the measurement support?}\label{sec:rnamodel}
+The analysis uses five distinctions from the supplied RNA research~\cite{wc,turner-designability,rna-canonical-occupancy-folding,rna-mod-and-knots,eterna}.
+The first concerns the objective.
+The general-$k$ work uses maximum pair count for noncrossing Watson--Crick structures with restrictions on motifs and helices.
+The permitted isolated helices and the definition of the maximum are part of the mathematical problem.
+That objective gives no rule to convert an RNA count to a free energy.
+
+The second distinction concerns the energy model.
+The cited thermodynamic work fixes a Turner parameter set, temperature, treatment of dangling ends and integer energy convention.
+The Eterna comparisons also distinguish software releases.
+A witness in Vienna 1.8.5 and an exclusion under Turner 2004 in Vienna 2.6.4 can concern different problems.
+Any numerical comparison needs the same admissible structures and energy rule.
+
+The third distinction concerns the target.
+A minimum, a unique minimum and a state with high equilibrium probability have separate tests.
+The fourth concerns molecular modifications.
+A modified base can require parameters absent from a canonical model.
+The fifth concerns topology.
+Crossing pairs and noncanonical contacts can change the set of competing states.
+
+\begin{proposition}[Occupancy of one state]\label{pr:occupation}
+Fix a finite ensemble with $N>1$ states.
+Let the target have lower energy than every other state by at least $\delta>0$.
+Let $\tau$ be the thermal energy on the same scale.
+The target probability satisfies
+\[
+  \pi_0=\frac1{1+\sum_{j=1}^{N-1}\exp(-(E_j-E_0)/\tau)}
+  \ \ge\ \frac1{1+(N-1)\exp(-\delta/\tau)} .
+\]
+The lower bound is attainable.
+\end{proposition}
+\begin{proof}
+Each exponential is at most $\exp(-\delta/\tau)$.
+Set every competitor at the minimum permitted gap to attain equality.
+\end{proof}
+For a gap of one thermal unit and 100 competitors at that gap, the target probability is about 0.0265.
+The target is the unique minimum.
+This example uses abstract energies.
+The data below provide no energy gap or list of admissible structures.
+
+\subsubsection{A paired assay of candidate pseudouridine sites}
+GSE335339 supplies 65,736 candidate rows for five PH and five control lung specimens~\cite{335339}.
+Each specimen has an input channel and a processed channel.
+The name \emph{Treat} in the workbook refers to the assay.
+It gives no clinical treatment assignment.
+The analysis matches chromosome, position, strand and type across all ten sheets.
+
+The processed channels have 21,765 zero depths in PH and 36,810 in controls.
+Even at positive depth, 127,936 and 161,525 fitted fractions lie outside $[0,1]$.
+Truncation of these values would impose an unverified calibration.
+For a person $i$ and site $s$ with positive depth in both channels, use
+\[
+  d_{is}=\frac{a_{is}}{n_{is}}-\frac{b_{is}}{m_{is}},
+\]
+where $a,b$ count gaps and $n,m$ count opportunities in the processed and input channels.
+This difference can be negative.
+Its units are a fraction of read opportunities.
+
+All ten people have usable observations for 11 \gene{TGFBI} rows.
+Nine map to a $3'$ untranslated region and two to a $5'$ untranslated region.
+Each exact test keeps all sites and both channels of a person together.
+There are 252 assignments of five labels among ten people.
+The smallest possible two-sided probability without ties is $2/252$.
+
+Four individual sites have $p<0.05$.
+The smallest adjusted $q$ is 0.109.
+A maximum statistic across the 11 sites gives $p=0.175$ for the strongest result.
+Only three sites have at least five opportunities in both channels for every person.
+None has ten.
+
+\begin{table}[htbp]\centering
+\caption{Exploratory differences for \gene{TGFBI}. The last two columns give means by group where the same sites have equal weight.}
+\label{tab:psi}
+\begin{tabular}{lrrrr}
+\toprule
+Measure & Difference & Exact $p$ & PH & Control\\
+\midrule
+Processed & $+.05951$ & .00794 & .10164 & .04213\\
+Input & $-.00884$ & .03968 & .02909 & .03793\\
+Processed minus input & $+.06836$ & .00794 & .07255 & .00420\\
+Minimum depth five, three sites & $+.04714$ & .06349 & --- & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All single site deletions give a positive mean difference.
+Pooling counts within each person gives $+0.04465$.
+Fixed harmonic depth weights give $+0.06440$.
+The processed channel has 709 opportunities in PH and 426 in controls.
+Reduction to equal depth retains a positive direction in 98.55\% of draws and $p<0.05$ in 38.9\%.
+Of 20,000 sets matched by region and depth, 1.435\% give a signed difference at least as large.
+
+\subsubsection{What changes after a search across genes?}
+The site analysis has 41,469 complete rows at minimum depth one.
+No site passes the Benjamini--Hochberg correction in this family.
+The largest standardized absolute difference gives a permutation probability of 0.0873.
+The sets at depths 5, 10 and 20 are nested within the first set.
+A search across all four thresholds has the same maximum when each site keeps its original statistic.
+
+A second search averages the complete sites of each gene within a person.
+It uses the 4,270 gene labels that pass a simple format check.
+For 257 genes the unadjusted probability equals $2/252$.
+The \gene{TGFBI} result has $q=0.132$ and a maximum statistic probability of 0.786.
+A joint search across minimum depths and numbers of sites gives 0.897 for \gene{TGFBI}.
+Thus a gene chosen before the comparison and a gene selected after a search have different interpretations.
+
+The largest standardized gene difference in the first family occurs for \gene{PLD2}.
+Its permutation probability after the joint maximum correction is 0.0159.
+Only one site contributes.
+The median processed depth is three and the minimum is one.
+The processed gaps total zero of 25 opportunities in PH and seven of 16 in controls.
+The low depth and the upstream choice of sites limit this finding.
+
+\subsubsection{A direct check of the binding evidence}
+GSE334990 contains one PUS7 library and one comparator library from human pulmonary artery endothelial cells~\cite{334990}.
+Its metadata state a cutoff of $q<0.05$.
+The table contains 201,382 intervals.
+The reported negative base ten logarithm of $q$ exceeds $-\log_{10}(0.05)$ for only 2,262 intervals.
+All intervals have an unspecified strand in the interval field.
+
+The full table contains 13 intervals with the \gene{TGFBI} label.
+The smallest reconstructed $q$ for those intervals is 0.260.
+All 11 lung sites overlap a \gene{TGFBI} interval in the full table on GRCh38.
+None overlaps any interval that passes the stated threshold.
+A coordinate tolerance of one base gives the same conclusion.
+The result also persists at a tolerance of 1,000 bases.
+
+A broad coordinate overlap cannot establish specific binding.
+An absence after the filter cannot exclude binding in these cells or in another cell type.
+The samples for binding and modification differ.
+The six donor profiles in GSE335228 provide a separate abundance comparison after aggregation of 61,509 cells~\cite{335228}.
+Expression of \gene{PUS7} or \gene{TGFBI} in this study cannot establish the fraction of modified molecules in the other study.
+
+\subsubsection{Two remaining inverse problems}
+First suppose the observed group difference has the form $\Delta d=\kappa\Delta p+b$ for a true difference in modification probability $\Delta p$.
+If $\kappa>0$ and $|b|\le e$, the compatible interval is
+\[
+  [-1,1]\cap[(\Delta d-e)/\kappa,(\Delta d+e)/\kappa].
+\]
+The sign of the point estimate is secure only when $e<0.06836$ before rounding.
+This condition does not include sampling error.
+Neither the calibration slope nor the differential error follows from the reported counts.
+
+Now suppose the marginal modification probabilities $p_i$ are known exactly for the same transcript population.
+Let $x$ range over binary site patterns and let $\pi_x$ denote their frequencies.
+For a specified structural or functional response $F(x)$, its sharp limits are the two solutions of
+\[
+   \underset{\pi}{\min\ \text{or}\ \max}\quad\sum_x F(x)\pi_x,\qquad
+   \pi_x\ge0,\quad\sum_x\pi_x=1,\quad\sum_x x_i\pi_x=p_i .
+\]
+Each feasible point is itself a joint law.
+Thus every feasible value has a corresponding population of molecules.
+The linear programs do not require independent sites.
+
+For three marginals of one half, the probability of at least one modification ranges from 0.5 to 1.
+The probability of all three ranges from zero to 0.5.
+For the dimensionless example $F(x)=[1+\exp(2-4x_1x_2+1.5x_3)]^{-1}$, the range is 0.0743 to 0.4551.
+Independence gives 0.2436.
+No term in this example is a measured parameter of \gene{TGFBI}.
+
+\test
+An interpretation in terms of molecular structure needs calibrated modification fractions and joint molecular states for a specified transcript.
+A thermodynamic calculation also needs parameters for the admissible modified states.
+An abundance measurement cannot supply these inputs.
+The current comparison therefore ends at the assay and its uncertainty.

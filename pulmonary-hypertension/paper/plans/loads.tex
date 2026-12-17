@@ -1,0 +1,33 @@
+\subsection{Plan for human arterial cells}\label{plan:loads}
+This local specification has the date 15 December 2026.
+The study design, file headers and a first row of each count file were available before this specification.
+No analysis of the panel in these data had run.
+The two studies have no external registration for this analysis.
+
+\paragraph{Primary contrasts.}
+Use the two rounds of GSE303084.
+Keep the seven genes fixed.
+Use $\log_2(1+\mathrm{CPM})$ with all count rows in the library denominator.
+Standardize each gene within a round and calculate the mean across genes.
+For each source label, subtract low shear from high shear at low pressure.
+Estimate the mean of the 18 paired differences.
+Give each source the same weight.
+Report both rounds separately.
+
+Use the nine labels in the first round to calculate two more contrasts.
+Compute the difference between high and low pressure at each shear level.
+Average the two differences for the pressure effect.
+Subtract the result at low shear from the result at high shear for the interaction.
+Use all sign changes for a two-sided test of each contrast.
+Use the Holm correction across the three tests of the seven genes.
+The tests assume symmetry of independent differences about zero under the null.
+
+\paragraph{Sensitivity.}
+Compare with the mean across genes before standardization.
+Check each gene, the mean for \textit{CCN1} and \textit{CCN2}, and the mean for \textit{KLF2}, \textit{KLF4} and \textit{NOS3}.
+Compare both shear groups with the static reference.
+Report estimates for each diagnostic group.
+Keep these additional comparisons separate from the primary tests.
+For GSE277556, use each of the two published contrasts with its corresponding control.
+Pair by the five source numbers.
+The minimum exact two-sided probability for five pairs is 0.0625.

@@ -1,0 +1,121 @@
+\topic{7}{Incomplete penetrance of BMPR2 variants}
+
+\result
+At a fixed age, the same variant can occur in people with and without PAH.
+A risk of 20\% gives a useful example.
+It does not describe every family or age.
+The calculation below gives a necessary reduction under a common multiplier of cumulative hazards.
+The reduction can be insufficient when carrier risks differ.
+
+\subsubsection{Risk at a specified time}
+Let $H$ denote the cumulative hazard for one carrier up to a common time.
+Assume that competing events are absent.
+The probability of disease by this time is $p=1-\exp(-H)$.
+A constant multiplier $h$ on $H$ changes the probability to $1-(1-p)^h$.
+For a target $q<p$, equality requires
+\begin{equation}\label{eq:penetrance}
+                     h=\frac{\log(1-q)}{\log(1-p)} .
+\end{equation}
+At $p=0.20$ and $q=0.01$, this value is $0.045040$.
+A risk below 1\% requires a strictly smaller multiplier.
+Only an exponential rate model with a fixed prefactor gives the interpretation of $-\log h=3.1002$ as a dimensionless barrier change.
+This result gives no molecular energy in physical units.
+
+\begin{theorem}[Variation in baseline risk]\label{th:frailty}
+Let the cumulative hazard $H$ vary across carriers and put $p=1-\E\exp(-H)$.
+Suppose $0<h<1$ and $0\le H\le M$.
+Then the new risk $q_h$ satisfies the sharp inequalities
+\[
+  1-(1-p)^h\ \le\ q_h=1-\E e^{-hH}\
+   \le\ p\frac{1-e^{-hM}}{1-e^{-M}} .
+\]
+Without a finite limit $M$, the supremum is $p$ for each positive $h<1$.
+\end{theorem}
+\begin{proof}
+Put $X=e^{-H}$.
+The map $x\mapsto x^h$ is concave on $[e^{-M},1]$.
+Its mean is at most $(\E X)^h$.
+Its graph lies above the chord through the endpoints.
+The two inequalities follow after subtraction from one.
+A constant $H=-\log(1-p)$ attains the lower bound.
+A fraction $p/(1-e^{-M})$ at $M$ and the remaining fraction at zero attain the upper bound.
+The upper bound tends to $p$ as $M$ tends to infinity.
+\end{proof}
+
+For known $M$, the largest multiplier that gives $q_h\le q$ for every such distribution is
+\[
+                 h_*=-\frac1M\log\left(1-\frac{q(1-e^{-M})}{p}\right).
+\]
+The same multiplier applies to all carriers in this model.
+
+\begin{table}[htbp]\centering
+\caption{Model calculations for $p=0.20$ and $q=0.01$. The third column uses the homogeneous value of $h$.}
+\label{tab:frailty}
+\begin{tabular}{rrr}
+\toprule
+$M$ & $h_*$ & Largest risk for $h=0.045040$\\
+\midrule
+1 & 0.03212 & 0.01393\\
+4 & 0.01258 & 0.03359\\
+16 & 0.00321 & 0.10271\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The code checks the endpoints by linear optimization over distributions with fixed mean survival.
+A second calculation uses a gamma multiplier on a common hazard.
+Its mean is one and its variance is $v$.
+The marginal survival is $(1+vH)^{-1/v}$ for a common reference hazard $H$.
+The ratio of the two reference hazards is
+\[
+                h=\frac{(1-q)^{-v}-1}{(1-p)^{-v}-1}.
+\]
+It equals 0.04040 at $v=1$ and 0.02846 at $v=4$.
+An alternative model gives complete protection to part of a group with equal initial risk.
+For the remaining carriers to retain 20\% risk, the protected fraction must be 95\% to give 1\% overall risk.
+
+\subsubsection{What the carrier studies measure}
+The international consensus reports penetrance estimates of approximately 42\% in women and 14\% in men for \gene{BMPR2} variants~\cite{gencons}.
+The estimates depend on age, family selection and follow-up.
+DELPHI-2 found disease at entry and during follow-up~\cite{d2}.
+A detection rate from such a program cannot replace a lifetime probability.
+
+The DOLPHIN-GENESIS study compared 28 carriers without diagnosed PAH with 21 controls for imaging~\cite{carriers}.
+The mean indexed end-diastolic volumes of the right ventricle were 62.7 and 79.5 $\mathrm{mL/m^2}$, respectively.
+The corresponding end-systolic volumes were 27.1 and 34.2.
+The ratios of mean stroke volume to mean end-systolic volume were 1.314 and 1.325.
+The smaller volumes therefore give similar geometric ratios.
+
+The invasive comparison used 22 carriers and 15 historical controls.
+The mean ratios of end-systolic elastance to arterial elastance were 1.36 and 2.24.
+The six carriers without this measurement would need a mean ratio of
+\[
+                  \frac{28(2.24)-22(1.36)}{6}=5.47
+\]
+to remove the difference in unadjusted means by missingness alone.
+This calculation cannot remove bias from the choice of historical controls.
+
+\begin{lemma}[A covariance from published means]\label{lem:ratio}
+Let $A$ be arterial elastance, $E$ end-systolic elastance and $C=E/A$.
+For the same $n$ people with equal weights,
+\[
+              \widehat{\Cov}(A,C)=\frac{n}{n-1}(\bar E-\bar A\bar C).
+\]
+\end{lemma}
+\begin{proof}
+The product $A_iC_i$ equals $E_i$.
+Substitution in the sample covariance gives the result.
+\end{proof}
+
+The means and standard deviations imply correlations of $-0.971$ in the historical controls and $-0.609$ in the carriers.
+The outer intervals after allowance for the printed precision are $[-1,-0.622]$ and $[-1,-0.134]$.
+The denominator shared with $C$ contributes to this relation.
+The conclusion requires identical definitions and samples for all three quantities.
+Two reported transitions to PAH do not establish prediction of future disease.
+
+\test
+A fixed multiplier predicts proportional cumulative hazards at comparable ages within the stated strata.
+Different age patterns, a stable plateau or later convergence would require a different explanation.
+Candidate compensatory pathways in carrier cells require follow-up before diagnosis~\cite{gu}.
+A multicenter study also found lower blood \gene{BMPR2} expression in several disease groups~\cite{carrierblood}.
+A blood difference alone does not establish a protective mechanism.

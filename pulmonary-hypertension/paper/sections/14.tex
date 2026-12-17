@@ -1,0 +1,59 @@
+\topic{14}{Replication of the seven genes in lung and artery}
+
+\result
+The original score has a positive mean difference in the discovery studies.
+The three validation comparisons do not support a stable positive effect.
+One validation comparison uses lung tissue.
+The other two use pulmonary artery tissue.
+This distinction changes the claim that the data can test.
+
+\subsubsection{Reconstruction of the two pooled estimates}
+The first calculation uses the donor scores from five discovery series~\cite{archive,113439,117261,169471,185479,210248}.
+The second calculation reconstructs all seven standardized terms in the validation data~\cite{48149,130391,84538}.
+The comparison measure is the difference of means divided by the pooled standard deviation with the Hedges correction.
+Positive values indicate a higher mean score in cases.
+
+\begin{figure}[htbp]\centering
+\input{generated/forest.tex}
+\caption{Estimates for the original comparisons. Lines show approximate normal intervals for the individual studies. Diamonds show Hartung--Knapp intervals for the pooled estimates.}
+\label{fig:forest}
+\end{figure}
+
+The discovery result is $g=0.839$ with $I^2=0\%$.
+The modified Hartung--Knapp interval is $[0.298,1.380]$.
+The validation estimate is $-0.150$ with interval $[-1.896,1.596]$ and $p=0.747$.
+The two artery studies alone give $-0.466$ with interval $[-10.092,9.160]$.
+Removal of GSE130391 changes the pooled validation estimate to $0.130$.
+The data give little precision for heterogeneity.
+
+GSE254617 supplies a further comparison with distinct recorded PHBI identifiers~\cite{254617}.
+Its effect is $0.562$ for 37 cases and 33 controls.
+Its addition gives a pooled estimate of $0.154$ with interval $[-0.888,1.196]$.
+Distinct identifiers cannot exclude shared sources across all public datasets.
+
+\subsubsection{A separate comparison in lung}
+GSE272776 has eight PAH explants and eight surgical controls~\cite{272776,explant}.
+The fixed score difference is $-0.134$ with $g=-0.311$.
+An exact test over 12,870 label assignments gives $p=0.511$.
+The area under the receiver operating characteristic curve (AUC) is 0.359 with bootstrap interval $[0.094,0.656]$.
+Removal of one sample at a time gives $g$ between $-0.608$ and $-0.120$.
+
+The median mitochondrial fraction of the sum of reported FPKM values is 0.537 in cases and 0.244 in controls.
+FPKM denotes fragments per kilobase per million mapped fragments.
+Normalization by the sum of all rows changes $g$ to $-1.263$.
+Normalization by the sum of nuclear rows gives $-1.041$.
+The denominator therefore changes the magnitude.
+Tissue source and disease status also differ together.
+
+\subsubsection{Choice of control}
+In GSE236251 the same 15 artery samples from patients with PH and left heart disease give two results~\cite{236251}.
+The comparison with five patients with left heart disease without PH gives $g=-0.296$ and $p=0.556$.
+The comparison with eight healthy controls gives $g=0.679$ and $p=0.122$.
+In GSE293580 each group has four donors~\cite{293580}.
+The sample pool and disease subtype change together.
+This design cannot separate their effects.
+
+\test
+A general tissue marker requires a consistent direction across comparable specimens with the same control definition.
+The local measurement in \secref{18} tests a different question.
+A local effect can persist when the bulk score has poor transfer.

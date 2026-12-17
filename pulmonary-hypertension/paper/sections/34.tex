@@ -1,0 +1,157 @@
+\topic{34}{Information in a trial total}
+
+\result
+Four independent binomial risks cannot supply six independent first derivatives.
+The form of the observation law matters.
+For fixed stratum sizes, one total can have full local information rank and still give almost no power to distinguish two risk models.
+
+\subsubsection{One common risk per trial}
+Let $\theta$ have $d$ real coordinates.
+Trial $j$ reports an independent binomial count with known denominator $n_j$ and differentiable probability $p_j(\theta)$ strictly between zero and one.
+The four proportions in the supplied safety analysis have this form under its likelihood assumptions~\cite{archive,fda}.
+
+\begin{theorem}[Rank for binomial observations]
+For $J$ such counts the information is
+\[
+  \mathcal I(\theta)=\sum_{j=1}^J\frac{n_j}{p_j(1-p_j)}
+             \nabla p_j\,\nabla p_j^{\mathsf T}.
+\]
+It has rank at most $\min(d,J)$.
+An increase in any positive denominator with unchanged probability function leaves the rank unchanged.
+\end{theorem}
+\begin{proof}
+The score for one count $Y_j$ is
+$(Y_j-n_j p_j)\nabla p_j/(p_j(1-p_j))$.
+The variance of $Y_j$ is $n_jp_j(1-p_j)$.
+Independence gives the displayed sum.
+Its quadratic form vanishes exactly for vectors orthogonal to every gradient.
+\end{proof}
+For four counts and six coordinates at least two directions have zero first-order information.
+At locally constant rank $r$, the constant rank theorem gives a local level set of dimension $d-r$.
+At an isolated singular point a zero derivative alone does not establish a second solution.
+For example, $\theta\mapsto 1/2+\theta^3$ is injective near zero.
+
+\checksim
+Four logistic observations in a constructed example have rank four.
+One hundred repetitions of each retain rank four.
+Two independent stratum counts in each of four trials give rank six for another design.
+Timing, covariance and additional endpoints require their own observation laws.
+
+\subsubsection{One total with fixed composition}
+Suppose stratum $i$ has a fixed known size $n_i>0$ and each member has risk $p_i$.
+The outcomes are independent.
+Only the sum over all strata is observed.
+Its distribution is a Poisson binomial distribution~\cite{pbapprox}.
+
+\begin{theorem}[Information rank with fixed stratum sizes]
+For a total with probability generating polynomial
+\[
+             F(z)=\prod_i(1-p_i+p_i z)^{n_i},\qquad 0<p_i<1,
+\]
+the information rank for the free probabilities equals the number of distinct probabilities.
+For general parameters it equals the dimension of the span of
+$\sum_{i:p_i=u}n_i\nabla p_i$ over distinct values $u$.
+\end{theorem}
+\begin{proof}
+Each possible count has positive probability.
+Thus a direction has zero information exactly when every directional derivative of a coefficient is zero.
+This means the directional derivative of $F$ is the zero polynomial.
+Divide the derivative by $(z-1)F(z)$ as a rational function.
+The result is
+\[
+            \sum_u\frac{\sum_{i:p_i=u}n_i\,D p_i}{1-u+uz}.
+\]
+The denominators for distinct values have different roots.
+Multiplication by each factor and evaluation at its root show that each numerator must vanish.
+These conditions also suffice.
+\end{proof}
+In contrast, an independent random stratum choice for each member with the same probabilities of membership gives a binomial law after marginalization.
+The total then has one risk parameter.
+The roots in the fixed composition model determine a multiset of probabilities.
+They need not assign a particular risk to a named stratum.
+
+\subsubsection{Full rank with almost no ability to distinguish risks}
+Consider two sets of four risks.
+Each stratum has $n$ members.
+\[
+ p=(2,9,11,18)/20,\qquad q=(3,6,14,17)/20.
+\]
+Let $P,Q$ be their generating polynomials for one member per stratum.
+Direct multiplication gives
+\[
+ P(z)-Q(z)=-\delta(1-z)^4,\qquad \delta=9/2000.
+\]
+Both laws have mean two and variance $v=27/40$ per group of four.
+They agree through the third moment.
+Both have information rank four at every $n$.
+Write $d_n$ for half the sum of absolute coefficient differences between $P^n$ and $Q^n$.
+
+\begin{theorem}[A finite upper bound]\label{thm:counttv}
+For $n\ge2$,
+\[
+  d_n\le \frac{\pi^2\delta n}{8(n-1)^2(0.09)(0.21)} .
+\]
+\end{theorem}
+\begin{proof}
+For a probability polynomial $G$ of a sum of independent Bernoulli variables, the coefficients are unimodal.
+Indeed, one additional Bernoulli variable replaces each successive difference by a nonnegative weighted mean of two adjacent differences.
+This preserves one change from positive to negative.
+Thus the coefficient norm $\|(1-z)G\|_1$ is twice the largest probability.
+
+Let $\sigma^2$ be the variance of this sum.
+For $|t|\le\pi$, the modulus of its characteristic function is at most
+$\exp(-2\sigma^2\sin^2(t/2))$.
+This follows by multiplication of the individual squared moduli $1-4p_i(1-p_i)\sin^2(t/2)$.
+Use $\sin(|t|/2)\ge |t|/\pi$.
+Fourier inversion and the Gaussian integral bound the maximum probability by $\sqrt{\pi}/(2\sqrt{2}\sigma)$.
+
+Factor $P^n-Q^n$ as $(P-Q)\sum_{j=0}^{n-1}P^jQ^{n-1-j}$.
+In each term collect the Bernoulli factors separately for each of the four positions.
+Assign one factor $1-z$ to each position.
+The four variances are at least $n-1$ times $0.09,0.21,0.21,0.09$, respectively.
+Multiply the four norm bounds, sum over $j$ and divide by two.
+\end{proof}
+
+\begin{proposition}[Exact first-order limit]\label{prop:countlimit}
+Let $\phi$ be the standard normal density.
+Then
+\[
+  \lim_{n\to\infty} n d_n
+       =\frac{\delta}{2v^2}\int_{\mathbb R}|x^4-6x^2+3|\phi(x)\,dx
+       \simeq 0.0138301.
+\]
+\end{proposition}
+\begin{proof}
+Write $A(t)=e^{-2it}P(e^{it})$ and $B(t)=e^{-2it}Q(e^{it})$.
+Set $t=u/\sqrt{nv}$ and $H_n(u)=n(A(t)^n-B(t)^n)$.
+Both centered functions have expansion $1-vt^2/2+O(t^4)$.
+Their difference is $-\delta t^4+O(t^6)$.
+The same factorization as in \togroup{thm:counttv} gives
+$H_n(u)\to-\delta u^4 e^{-u^2/2}/v^2$ for fixed $u$.
+
+On $|t|\le\pi$ both moduli are at most $e^{-ct^2}$ for a fixed $c>0$.
+The first derivatives in $t$ are $O(|t|)$ and the second derivatives are bounded.
+For orders $j=0,1,2$ the derivatives of the difference are $O(|t|^{4-j})$.
+The product rule in the factorization therefore bounds $|H_n|+|H_n''|$ by $C(1+|u|^6)e^{-c'u^2}$ for $n\ge6$.
+Here the derivatives of $H_n$ are with respect to $u$.
+
+For coefficient $k$ put $x=(k-2n)/\sqrt{nv}$.
+Fourier inversion gives uniform convergence of $n\sqrt{nv}$ times the coefficient difference to $-\delta\phi^{(4)}(x)/v^2$ on this grid.
+Two integrations by parts give a uniform bound $C'/(1+x^2)$.
+The boundary terms cancel by periodicity at integer frequencies.
+The bound permits passage from the sums of absolute values to the integral.
+Finally $\phi^{(4)}(x)=(x^4-6x^2+3)\phi(x)$.
+\end{proof}
+
+\checksim
+An integer recurrence calculated both laws through a total of 10,000 participants at selected sizes.
+At 400 participants the total variation distance is $0.00013915$.
+At 10,000 participants it is $0.00000553$.
+For equal prior weights the best possible probability of a correct decision is $(1+d_n)/2$.
+This follows by choosing the larger probability separately at each possible count.
+The product $2500d_{2500}$ is $0.0138356$.
+
+\limitcase
+These examples separate information rank, unique interpretation of a risk parameter and the power of a single observed total.
+A useful safety analysis requires distinct observations that constrain the risk differences of interest.
+A full rank calculation alone cannot establish calibration in new patients.

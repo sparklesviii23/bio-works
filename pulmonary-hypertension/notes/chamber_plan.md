@@ -1,0 +1,3 @@
+# Follow-up chamber comparison
+
+GSE120852 is an earlier 15-heart expression study with left and right chambers, five per clinical class. Verify label and raw count mapping. Compare the RV difference between biventricular failure and left-heart failure alone, and test the RV-minus-LV interaction where pairing can be established. Evaluate the original seven-gene and exploratory four-gene matrix scores, the four shared glycolytic proteins at the transcript level and study-specific WIPI1. Exact two-sided 5 versus 5 label allocations, accounting for the person, and retain healthy control differences as secondary. Baseline RV tissue source and any overlap with other transplant banks must remain explicit. No confirmatory test of WIPI1 on its discovery series.

@@ -1,0 +1,76 @@
+\topic{25}{What the human tissue data can establish}
+
+\result
+The public data permit a direct check of tissue expression, clinical linkage and cell contributions.
+The number of independent hearts is much smaller than the number of nuclei or cells.
+The series does not provide serial measurements of coupling from multiple beats in PAH.
+
+\subsubsection{Tissue and pressure records}
+A one-to-one linkage of 142 adult tissue profiles to the clinical tables preserves the disease labels and RNA integrity values~\cite{rvrna,345645}.
+The main disease comparison uses 113 hearts from patients with left ventricular failure.
+The other 29 hearts are controls.
+Of the 113 records, 15 lack mean pulmonary arterial pressure.
+Fourteen other means lie outside the interval from diastolic to systolic pressure.
+Thirteen of the recorded means are zero.
+
+The indexed resistance is $(P-W)/\mathrm{CI}$ for cardiac index $\mathrm{CI}$.
+Two reported indexed values are nonpositive.
+The check requires a mean within the pressure interval, a positive indexed value and agreement with the calculated value within 0.05 indexed units.
+Seventy-five records pass all three checks.
+Of these, 47 meet the pressure criteria for postcapillary PH.
+Use of indexed values directly as Wood units would change the classification.
+
+The primary expression comparison appears in \secref{17}.
+An exploratory model adjusts for library pool, run, age, sex, ischemic disease and RNA integrity.
+A standard deviation increase in the seven-gene score corresponds to $1.94\,\mmHg$ higher right atrial pressure.
+The interval is $[0.54,3.34]\,\mmHg$ with adjusted probability 0.0279 across the 24 comparisons.
+For cardiac index the coefficient is $-0.032$ with $p=0.662$.
+The data do not establish that a change in the score causes venous congestion.
+
+\subsubsection{Which cells supply the transcripts?}
+The analysis recovers 60,790 of 61,398 annotated nuclei in 11 adult hearts~\cite{345646}.
+It uses raw counts matched to the released cell labels.
+The counts can differ from values after correction for ambient RNA.
+Among diseased hearts, three have RV failure and four have preserved RV function.
+There are only $\binom{7}{3}=35$ possible allocations of these labels.
+
+The median share of recovered \gene{COL1A1} transcripts in fibroblasts is 42.8\%.
+The corresponding share of \gene{YAP1} in cardiomyocytes is 41.3\%.
+For cell classes that meet the minimum count criterion, the smallest adjusted probability in the comparison is above 0.81.
+The number of nuclei does not increase the number of label allocations.
+
+\question{Can a change in tissue RNA identify a change within cells?}
+For two hearts let $w_{ji}$ be the RNA share of class $i$ and $x_{ji}$ its transcript concentration in heart $j$.
+Addition and subtraction of the cross terms give
+\begin{align*}
+ \sum_i (w_{1i}x_{1i}-w_{0i}x_{0i})
+ &=\tfrac12\sum_i(w_{1i}+w_{0i})(x_{1i}-x_{0i})\\
+ &\quad+\tfrac12\sum_i(x_{1i}+x_{0i})(w_{1i}-w_{0i}).
+\end{align*}
+The first term assigns a change to concentration within the classes.
+The second assigns a change to the mixture of RNA.
+Both depend on recovery of RNA and cell labels.
+Neither term identifies the number of cells.
+
+The average over pairs of diseased hearts in opposite groups illustrates cancellation.
+For \gene{YAP1}, the terms are $+8.24$ and $-7.04$ counts per million.
+The sum is only $+1.20$.
+For \gene{COL1A1}, the terms are $+17.00$ and $-2.83$.
+These are descriptive identities within a small series.
+
+\subsubsection{Spatial coverage}
+The spatial study contains 568,651 cells in nine hearts with 477 measured features~\cite{345643}.
+The assay contains none of the seven genes.
+Thus it cannot validate their joint score.
+A separate analysis uses \gene{NPPA} and \gene{NPPB} in cardiomyocytes.
+
+For 30 neighbors and a ten by ten spatial grid, the median adjusted correlations are 0.0046 with fibroblasts and 0.0040 with myeloid cells.
+The adjustment includes the local grid, library size, cell area and neighborhood radius.
+Changes in the number of neighbors and grid width give no clear evidence of an association.
+The hearts overlap with the tissue data.
+These measurements address a different question.
+
+\test
+A test of cellular activation requires replication of a change within the same cell class across independent hearts.
+A test of its relation to coupling also requires a pressure and volume reference in the same patients~\cite{pvc}.
+The present data lack that link.

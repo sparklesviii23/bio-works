@@ -1,0 +1,151 @@
+\topic{29}{Venous and capillary disease that resembles arterial disease}
+
+\result
+A noninvasive score discriminated well in three selected cohorts.
+Its printed probability equation gives impossible values in part of the observed range.
+A high rank accuracy does not establish safety for an individual patient.
+
+\subsubsection{Pressure and anatomy}
+Pulmonary veno-occlusive disease (PVOD) and pulmonary capillary hemangiomatosis (PCH) can present with precapillary PH~\cite{pvrev,guidelines}.
+A study of 94 patients with confirmed or highly probable disease found biallelic \gene{EIF2AK4} variants in 27 patients~\cite{pvod}.
+That study fraction does not measure test sensitivity among all referrals.
+In a series of 15 patients who received oral vasodilators, three developed pulmonary edema~\cite{edema}.
+A separate case report describes fatal edema~\cite{pvdeath}.
+
+\begin{proposition}[Indistinguishable pressures]
+In a series circuit with positive flow, the external pressures and flow permit every interface pressure between the two external pressures.
+\end{proposition}
+\begin{proof}
+For $P>W$ let $f$ be the downstream fraction of resistance.
+Then $P_c=W+f(P-W)$.
+For any proposed value in the interval, choose $f=(P_c-W)/(P-W)$.
+Both component resistances are nonnegative.
+\end{proof}
+For $W=10$, $P=40$ and $Q=5$, total resistance is six Wood units.
+The fractions $0.05$ and $0.80$ give interface pressures of $11.5$ and $34\,\mmHg$.
+With downstream resistance fixed, higher flow can increase this pressure while total resistance falls.
+The pressure and fluid model in \secref{26} explains this possibility.
+It cannot estimate the edema risk of a particular patient.
+
+\subsubsection{Independent reconstruction of a noninvasive test}
+A 2026 study evaluated a score for venous or capillary involvement~\cite{pvscore,pvsupp}.
+The components include gas transfer, oxygenation, CT findings, sex and tobacco exposure.
+The comparison included 37 cases and 60 controls from three centers.
+The patients were eligible for transplantation.
+The authors reported an area under the receiver operating characteristic curve (AUC) of $0.97$.
+
+The analysis read the coordinates of the points in Figure S6B.
+The reconstructed distributions agree with all 124 threshold values on the four lines in Figure S9 within $0.001$ of one count.
+The comparison used zero for missing components.
+The second method in Figure S6B used predictive mean matching.
+
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+& \multicolumn{3}{c}{Cases} & \multicolumn{3}{c}{Controls} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Center & Low & Middle & High & Low & Middle & High & AUC\\
+\midrule
+Amsterdam & 0 & 1 & 13 & 38 & 1 & 0 & 0.9991\\
+Madrid & 1 & 3 & 13 & 7 & 2 & 0 & 0.9412\\
+Stanford & 0 & 2 & 4 & 12 & 0 & 0 & 1.0000\\
+\midrule
+Combined & 1 & 6 & 30 & 57 & 3 & 0 & 0.9773\\
+\bottomrule
+\end{tabular}
+\end{center}
+Low means a score of $-3$ or less.
+High means a score of at least one.
+The middle group contains all other scores.
+The combined AUC compares all 2,220 case and control pairs and gives half credit to ties.
+Predictive mean matching gives $0.9766$.
+These estimates support strong discrimination.
+The empirical pooled value differs slightly from the printed value.
+
+\subsubsection{Probability and calibration}
+The supplementary methods give the following expression for the probability as a function of score $x$.
+\[
+ p(x)=0.558+0.0656x.
+\]
+At scores $-12$ and $12$ the expression gives $-0.2292$ and $1.3452$.
+It lies outside the unit interval for 33 of the 97 scores.
+For a probability, the admissible integer scores extend only from $-8$ to $6$.
+
+An independent linear fit gives $0.559040+0.065502x$.
+Divide the fitted values into ten groups by sample quantiles~\cite{hoslem}.
+For a group of size $n_j$ with $O_j$ events, let $E_j$ be the sum of the fitted values.
+The usual grouped expression is
+\[
+  \sum_j (O_j-E_j)^2\left(\frac{1}{E_j}+\frac{1}{n_j-E_j}\right).
+\]
+Two groups have $E_j<0$ and one has $E_j>n_j$.
+Some terms are negative.
+The calculation gives $5.1833$ and the nominal chi-square tail area is $0.7378$.
+Python and R reproduce the figure caption.
+Negative expected counts invalidate this calibration test.
+
+\question{Why do the text and figure differ?}
+The text reports $5.78$ and $0.672$.
+It also places $95.1\%$ of controls in the low group.
+The graphic gives $57/60=95.0\%$.
+A sensitivity calculation added one hypothetical control at each possible integer score.
+Only a score of $-7$ reproduces the printed coefficients, both text statistics and the low group percentage at the reported precision.
+That example gives $58/61$ and a statistic of $5.7784$.
+It demonstrates numerical compatibility.
+The reason for the discrepancy requires the original analysis records.
+
+\subsubsection{A bounded alternative and its limitations}
+A separate logistic fit used an intercept and the score divided by five.
+The objective adds $b^2/(2\cdot2.5^2)$ to the negative log likelihood for slope $b$.
+Each test excluded one center from the fit.
+The penalty was an exploratory choice.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Excluded center & Observed fraction & Mean prediction & Brier score & Log loss\\
+\midrule
+Amsterdam & 0.264 & 0.394 & 0.0516 & 0.189\\
+Madrid & 0.654 & 0.556 & 0.0921 & 0.465\\
+Stanford & 0.333 & 0.287 & 0.0154 & 0.066\\
+\midrule
+Combined & 0.381 & 0.417 & 0.0557 & 0.240\\
+\bottomrule
+\end{tabular}
+\end{center}
+The mean from each training set alone gives a combined Brier score of $0.2824$.
+The data outside Madrid show a further problem.
+All cases have scores of zero or more.
+All controls have scores of zero or less.
+Three cases and one control have a zero score.
+
+\begin{proposition}[No finite maximum in one training set]
+The unpenalized logistic likelihood outside Madrid has no finite maximizer.
+The limit gives infinite log loss on the Madrid test set.
+\end{proposition}
+\begin{proof}
+An increase in slope improves every term at a nonzero score.
+It leaves the zero scores unchanged.
+In the limit the best probability at zero is $3/4$.
+At every negative score the probability tends to zero.
+Madrid contains a case at a negative score.
+\end{proof}
+
+\subsubsection{What does a zero false positive count establish?}
+At the high boundary, 30 of 37 cases and none of 60 controls test positive.
+Let $s$ be sensitivity, $f$ the false positive rate and $\pi$ the disease fraction.
+The positive predictive value is $\pi s/(\pi s+(1-\pi)f)$.
+Under a fixed rule and independent sampling, simultaneous one-sided binomial limits give $s\ge0.6484$ and $f\le0.05963$ at 95 percent coverage.
+At an assumed prevalence of one percent the resulting lower limit on positive predictive value is only $0.099$.
+This calculation does not account for selection of the boundaries on the same data.
+
+For a target lower predictive value $q$, require $f\le f_*=\pi s_{\min}(1-q)/((1-\pi)q)$.
+With zero false positives among $n$ controls the upper confidence limit is $1-0.025^{1/n}$.
+At $q=0.8$ and $\pi=0.01$, the smallest $n$ for this specific guarantee is 2,251.
+This is a precision calculation under stated conditions.
+It is not a sample size requirement for every design.
+
+\limitcase
+A consecutive referral series with independent diagnostic review would test performance outside transplant cohorts.
+It must include patients without a known genetic diagnosis and account for missing measurements.
+The reconstructed models do not establish eligibility for therapy.

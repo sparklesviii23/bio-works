@@ -1,0 +1,7 @@
+# Extending the ACVRL1 result
+
+This local record follows the hematocrit (Ht), hemoglobin (Hb) and expression results and the earlier European platelet and disease tests. It precedes the BBJ extra trait results and the new reference LD. Work is exploratory. The outcome of interest is a pattern among correlated quantitative traits. The archived aligned allele rs2277381-G and nonpalindromic proxy rs12578436-A remain fixed.
+
+Check BBJ RBC count, MCV, MCH, MCHC, platelets, WBC, serum albumin and total protein at the same regional variants. For the lead use Holm over the eight new tests. The proxy checks orientation. A red-cell concentration signal without mean cell-size or mean cell-hemoglobin changes would be compatible with more red cells per unit volume. Parallel protein and several blood lineage concentrations could suggest a dilution or concentration mechanism. Nulls cannot exclude effects, and standardized trait estimates cannot be substituted into mass-balance equations. No assumption of identical people or identical measurement scale across traits.
+
+Compare dosage correlations in 1000 Genomes Phase 3 EUR, EAS and JPT and broader reference groups. Check sensitivity to secondary signals, different variant sets, assumed effect priors and LD uncertainty. Summarize only aggregate statistics. Treat LD from a reference population as approximate, not measured in the original participants. Colocalization, functional tissue of origin, causality and a drug effect are separate questions.

@@ -1,0 +1,135 @@
+\topic{23}{Limits of measurements of ventricular and arterial coupling}
+
+\result
+A ratio of volumes can duplicate the information in the ejection fraction.
+A ratio of tricuspid displacement to pressure can increase when displacement decreases.
+In paired data the two ratios often give different orders of patients.
+The size of the discrepancy depends on the permitted range of several unmeasured quantities.
+
+\subsubsection{Which stroke volume and which pressure?}
+Let $P_s$ denote end-systolic pressure, $V_0$ the volume intercept of a linear end-systolic relation and $r$ the regurgitant fraction.
+Let $v=V_0/\ESV<1$ and $0\le r<1$.
+Define the geometric ratio $G=\SV/\ESV$ and the forward stroke volume $\SV_f=(1-r)\SV$.
+For measures from the same geometric volumes,
+\[
+  G=\frac{\EF}{1-\EF},\qquad
+  \frac{\ees}{\ea}
+  =\frac{P_s/(\ESV-V_0)}{P_s/\SV_f}
+  =G\frac{1-r}{1-v}.
+\]
+If the arterial pressure term is $P_s-W>0$, the last ratio has an extra factor $1/(1-W/P_s)$.
+Thus increased wedge pressure has different consequences under the two conventions.
+A large end-systolic volume alone gives no value for $v$.
+
+For $G=0.6$, $r=0.4$ and $v=-0.25$, the pressure convention gives 0.288.
+For the same $G$ with $r=0$ and $v=0.5$, it gives 1.2.
+With $W/P_s=0.5$, the gradient convention doubles either result.
+These are examples of the definitions.
+They give no reference range for patients.
+
+\subsubsection{How often do the measurements disagree?}
+The echo ratio is tricuspid annular plane systolic excursion (TAPSE) divided by systolic pulmonary arterial pressure (sPAP).
+Longitudinal motion can change after cardiac surgery~\cite{postop}.
+Severe tricuspid regurgitation can affect the pressure estimate.
+Direct comparisons with measurements from several cardiac cycles apply to selected clinical groups~\cite{tap,pvc}.
+
+The CMR series has 38 patients with different forms of PH~\cite{mr,mrdata}.
+In three records, the reported stroke volume differs from $\EDV-\ESV$ by more than 2 mL.
+The largest difference is 35 mL.
+The rank correlation of the reported volume ratio with the ejection fraction is 0.995.
+The 29 patients with both ratios give a correlation of 0.612 with interval $[0.308,0.803]$.
+Of 406 pairs, 115 have opposite orders.
+
+\question{How much of the disagreement can the unmeasured terms explain?}
+Let $G_i$ be the reported volume ratio in order of increasing echo ratio.
+Allow independent corrections $l\le u_i\le h$ with $l>0$.
+A perfect strict match of the two orders exists exactly when
+\begin{equation}\label{eq:ranktest}
+ \frac{h}{l}>\max_{i<j}\frac{G_i}{G_j}.
+\end{equation}
+Necessity follows from $lG_i<hG_j$.
+For sufficiency, take the running maximum of $lG_i$ and add small strictly increasing increments where necessary.
+The observed ratio on the right is 4.451.
+For the symmetric interval $[1/k,k]$, the infimum of $k$ is 2.110.
+
+\begin{proposition}[Sharp number of reversals]\label{prop:reversal}
+For each patient let the corrected value belong to $[a_i,b_i]$.
+Consider only strict orders.
+For $i<j$, let $x_{ij}=1$ if the corrected value for $i$ exceeds the value for $j$.
+The minimum and maximum of $\sum_{i<j}x_{ij}$ over possible orders equal the integer optima with constraints
+\[
+  \mathbf 1\{a_i\ge b_j\}\le x_{ij}\le\mathbf 1\{b_i>a_j\},\qquad
+  0\le x_{ij}+x_{jk}-x_{ik}\le1\quad(i<j<k),
+  \qquad x_{ij}\in\{0,1\}.
+\]
+\end{proposition}
+\begin{proof}
+Every order satisfies the constraints.
+The triangle inequalities exclude both directed cycles on three vertices.
+A complete orientation with no such cycle gives a total order by transitivity.
+Write it as $\pi$ in increasing order.
+For every $i<j$, $a_{\pi_i}<b_{\pi_j}$.
+Choose $\epsilon>0$ smaller than all $(b_{\pi_j}-a_{\pi_i})/(j-i)$.
+Then
+\[
+  t_{\pi_j}=\max_{i\le j}\{a_{\pi_i}+(j-i)\epsilon\}
+\]
+lies in the specified interval and increases strictly.
+Thus every feasible orientation has a realization.
+\end{proof}
+
+Set $a_i=G_i(1-r_{\max})/(1-v_{\min})$ and $b_i=G_i/(1-v_{\max})$.
+The parameter intervals in \tabref{tab:couplingrank} are examples for sensitivity analysis.
+Each bound uses one order for all pairs simultaneously.
+The calculation checks each optimum with a feasible order and an integer bound from the dual linear program.
+
+\begin{table}[htbp]\centering
+\caption{Reversals relative to the echo order for 29 patients. The third column counts pairs that must reverse in isolation.}
+\label{tab:couplingrank}
+\begin{tabular}{rrrrr}
+\toprule
+$r_{\max}$ & Interval for $v$ & Isolated count & Joint minimum & Joint maximum\\
+\midrule
+0 & $[0,0]$ & 115 & 115 & 115\\
+0.10 & $[0,0]$ & 94 & 101 & 129\\
+0.20 & $[0,0]$ & 69 & 75 & 144\\
+0 & $[-0.10,0.10]$ & 74 & 82 & 142\\
+0.20 & $[-0.10,0.10]$ & 48 & 58 & 172\\
+0.40 & $[-0.25,0.25]$ & 7 & 13 & 241\\
+0.40 & $[-0.25,0.50]$ & 1 & 1 & 308\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $r_{\max}=0.20$ and $|v|\le0.10$, use of $\EDV-\ESV$ gives 60 to 169 reversals.
+Exclusion of records with a discrepancy above 2 mL leaves 27 patients.
+The same geometric calculation gives 54 to 149 reversals in 351 pairs.
+The tests permit errors in the volume interpretation and hold the echo order fixed.
+The data cannot show which order is closer to the true coupling.
+
+\subsubsection{Prediction and serial change}
+In Brussels, the PAH series has 102 patients and 42 deaths or transplants~\cite{brdata}.
+Concordance is 0.614 for the echo ratio and 0.604 for displacement alone.
+The interval for the difference is $[-0.053,0.073]$.
+Direct calculation agrees with the formula column for every record.
+An alternative column differs in 28 records.
+
+In 21 CTEPH pairs, the echo ratio increases in 17~\cite{ct}.
+Twelve of these 17 have equal or smaller displacement.
+The mean change in the logarithm of displacement is $-0.067$.
+The mean change in the logarithm of inverse pressure is $+0.640$.
+The two terms sum to the change of $+0.573$ in the logarithm of the ratio.
+
+\test
+For constant contractility, exact volumes $V_i$ and independent pressure errors with common standard deviation $\sigma$, the fitted slope has standard deviation
+\[
+ \SD(\widehat E_{\mathrm{es}})=\frac{\sigma}{\sqrt{\sum_i(V_i-\bar V)^2}} .
+\]
+This follows from the linear regression weights.
+At two volumes 2 mL apart with $\sigma=1\,\mmHg$, the value is 0.707 in pressure units per milliliter.
+At 10 mL apart it is 0.141.
+Error in volume and change of contractility require additional terms.
+
+A test against the multibeat relation needs a separate error estimate for each proposed failure condition.
+These include severe regurgitation, high wedge pressure, recent cardiac surgery and a dilated ventricle.
+The public cohorts lack this joint reference.

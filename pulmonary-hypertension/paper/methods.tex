@@ -1,0 +1,232 @@
+\input{layout.tex}
+\hypersetup{pdftitle={Pulmonary hypertension. Methods and verification},pdfauthor={Vlad-Andrei Pomirleanu}}
+\title{Pulmonary hypertension and right ventricular failure\\Methods and verification}
+\author{Vlad-Andrei Pomirleanu\thanks{The main paper gives the clinical context and the limits of each claim.}}
+\date{\publicationdate}
+\begin{document}
+\maketitle
+\begin{abstract}
+This volume specifies the inputs, tests and numerical checks for 40 research questions.
+It includes the local analysis plans.
+Each plan gives the information available at the time of its preparation.
+Some plans followed the inspection of earlier results.
+The plans do not imply external registration.
+The report distinguishes a repeat calculation from independent validation.
+\end{abstract}
+\setcounter{tocdepth}{2}
+\tableofcontents
+\section{Use of the research files}
+The file \code{results/claims.csv} gives the claim, result and evidence type.
+The first part of the identifier gives the question number.
+Use that number in \code{results/topics.csv} to find the article section and citation keys.
+The file \code{results/evidence.csv} identifies the result tables for each question.
+The source register is \code{results/sources.csv}.
+The input digests are in \code{results/downloads.tsv}, \code{results/regional.tsv} and \code{results/provenance.csv}.
+A download record establishes acquisition only.
+The analysis code identifies the inputs for each calculation.
+
+\subsection{Local checks}
+Start in the directory that contains \code{run.py}.
+Use Python 3.12 and the packages in \code{requirements.lock}.
+The first command checks the supplied results.
+The second command also rebuilds the two documents with Tectonic.
+\begin{verbatim}
+python run.py check
+python run.py report
+\end{verbatim}
+Use \code{lake build} in \code{formal} for the Lean proofs.
+The toolchain file specifies Lean.
+The package definition fixes the revision of Mathlib.
+The formal proofs cover selected mathematical statements.
+They do not verify clinical observations.
+
+\subsection{Analysis from the original inputs}
+The full calculation requires the separate archive \code{PH-Complete-Research.zip}.
+It also requires network access, R with Matrix and survival, a C++17 compiler, zlib and the data tools for the relevant studies.
+The analysis of paired RNA reads used kallisto 0.52.0 and the SRA Toolkit 3.4.1.
+The code in \code{src/rat_quant.py} specifies the external programs and intermediate files.
+The large sequence files and the original archive are absent from this distribution.
+Some stages require the intermediate files from the acquisition programs.
+A change in a public release can change the result.
+\begin{verbatim}
+python run.py analysis --archive PH-Complete-Research.zip
+python run.py report
+\end{verbatim}
+The option \code{--from-step} resumes the analysis at a named step.
+Keep the inputs and results of all earlier steps.
+The source files in the original archive serve as records.
+The analysis does not execute programs from the archive.
+
+\section{Checks of quantitative statements}
+\subsection{Binding and measurement scales}
+The file \code{input/kinetic.tsv} retains the precision of the published rates.
+The calculation expands each rate by half a unit in the last place.
+For positive intervals the smallest quotient uses the smallest numerator and largest denominator.
+The largest quotient uses the opposite endpoints.
+The independent check in \code{src/affinity_check.py} multiplies rational weights around each reported cycle.
+It also verifies the fitted value at each vertex against every upper bound.
+
+For mixed receptors let the single estimates lie in $[a,b]$ and $[z,w]$.
+Let the two mixed intervals be $[u,v]$ and $[s,t]$.
+A free common multiplier in the mixed fit permits the first value in
+$[a,b]\cap[zu/t,wv/s]$.
+A zero lower endpoint $s$ removes the second upper bound.
+This follows by division of positive intervals.
+The algorithm intersects the ranges for the common receptor across the three partners.
+It checks both assignments of the fitted constants for each partner.
+
+\subsection{Arterial force and stress}
+The data source is the workbook for the human conduit artery study~\cite{arterybench,arterydata}.
+The code retains all 325 displacements.
+The integer input table uses picometers for displacement and hundredths of a millinewton for force.
+The code divides stress by stretch and uses a scale of $10^{11}$.
+The verifier allows one unit of error at this scale.
+It multiplies every inequality by the positive denominators.
+The upper bound uses a complete allocation and a set of weights.
+The lower bound uses the dual vectors for all terminal allocations.
+The verifier in \code{src/artery_check.py} uses no optimizer.
+
+For a missing rank, the next block can include an observed tie group, a subset of the missing observations or both.
+The calculation retains the order of the observed groups.
+A state contains the number of used groups, the set of used observations and the sum of squared centered ranks.
+At each state the two extreme cross products suffice.
+The remaining ranks depend only on that state.
+Double the centered ranks to obtain integers.
+At the final state divide each extreme by its normalization factor.
+The check uses 54 small cases with exhaustive enumeration.
+
+\subsection{Uncertainty in mean stiffness}
+The reported polynomial fit to stress has degree six.
+Its derivative has degree at most five.
+Rescale the strain interval to $[-1,1]$.
+Let $v=(T_0,\ldots,T_5)^\top$ contain the Chebyshev polynomials.
+Represent each centered curve by its coefficient vector $c_i$.
+The squared standard error is
+\[
+  p=v^\top Gv,\qquad G=\frac{1}{n(n-1)}\sum_i c_i c_i^\top .
+\]
+Thus $G$ is positive semidefinite and has rank at most $n-1$.
+Conversely, an orthonormal basis perpendicular to the constant vector realizes any such factorization in $n$ samples.
+The average of $v$ over the interval is $h=(1,0,-1/3,0,-1/15,0)^\top$.
+The variance of the estimated average stiffness is $h^\top Gh$.
+
+Write $P_j$ for the matrix of coefficients of $T_j$ in $vv^\top$.
+The identity $2T_aT_b=T_{a+b}+T_{|a-b|}$ gives each matrix.
+The squared standard error determines the eleven numbers $\langle P_j,G\rangle$.
+Their target values are $p_j$.
+Each coefficient can differ by $\eta=10^{-9}$.
+For $d=1$ or $-1$ the condition
+\[
+ d hh^\top-\sum_j a_jP_j\succeq0
+ \quad\Longrightarrow\quad
+ d h^\top Gh\geq\sum_j a_jp_j-\eta\sum_j|a_j|
+\]
+gives the outer limits.
+The proof takes the matrix inner product with $G$.
+The check uses rational elimination for the matrix on the left.
+A matrix with three rows supplies each inner example.
+Every group has at least four observations.
+The error between each attained standard error and its corresponding outer limit is below $0.000001$ MPa.
+
+\begin{table}[htbp]\centering
+\caption{Mean stiffness across strain and limits on its standard error in MPa. The limits use the curves alone.}
+\begin{tabular}{lrrr}\toprule
+Group & Mean & Lower & Upper\\\midrule
+Donors &0.4554&0.0750&0.0893\\
+Left heart disease without PH &0.4697&0.0521&0.0612\\
+Left heart disease with PH &0.8233&0.0993&0.1171\\
+PAH &0.3898&0.0622&0.0742\\
+Control &0.5454&0.0739&0.1053\\
+PGG &0.2995&0.0469&0.0667\\
+Elastase &1.1311&0.1214&0.4107\\
+PGG before elastase &0.8092&0.1076&0.1805\\\bottomrule
+\end{tabular}
+\end{table}
+
+The control threshold test also allows $\eta$ per coefficient of the mean.
+Since $|T_j|\le1$, the pointwise errors are at most $6\eta$ and $11\eta$ for the mean and squared standard error.
+Below the crossing the upper mean is less than one.
+The square of its distance from one exceeds $(n-1)^2$ times the upper squared standard error.
+The script \code{src/artery_window.py} proves both inequalities with rational Bernstein coefficients.
+Subdivision halves a segment if the first test is inconclusive.
+
+\subsection{Ventricular measurements and trials}
+The table \code{results/pv_gram_exact.csv} gives the exact residuals for both correlation constructions in question 21.
+The column \code{residual_exact} preserves the algebraic form.
+The tables \code{results/trial_arms.csv} and \code{results/trial_totals.csv} specify the denominators for question 37.
+The radius check uses a coordinate grid with denominator $2^{27}$.
+The calculation rounds each retained probability up on a scale of $10^{14}$.
+For an impossible triple it removes the smallest of the three upper weights.
+The sum of the other two upper weights still bounds every permitted pair.
+The script \code{src/trial_radius.py} specifies the divisions.
+The witness table gives the allocation at the boundary.
+
+\subsection{Overlap and time}
+For question 40 the coefficients in \code{results/pvd_terms.csv} specify the marginal constraints.
+The indicator for the common echo examination applies to both echo measures.
+The time calculation first permits each percentile between its two adjacent order statistics.
+It then checks attainability with the interpolation condition.
+The two central gaps for strain sum to 30 days.
+The earlier quartile limits the larger central gap to 25 days.
+The files \code{results/pvd_proof.csv} and \code{results/pvd_time_proof.csv} give the numerical certificates.
+The independent check in \code{src/pvd_check.py} uses integer arithmetic.
+
+\section{Data sources and attribution}
+The data used for the analyses described in this manuscript were obtained from the GTEx Portal on 12/15/2026.
+This statement concerns the direct tissue analysis.
+The NIH Common Fund and NCI, NHGRI, NHLBI, NIDA, NIMH and NINDS supported GTEx.
+The \href{https://pan.ukbb.broadinstitute.org/downloads/}{Pan-UK Biobank} data use UK Biobank project 31063.
+The derived comparisons use the \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0 license}.
+See \href{https://doi.org/10.1038/s41588-025-02335-7}{Karczewski, Gupta, Kanai and colleagues}.
+
+Chan, Klein, Fan and Inan supplied the \href{https://physionet.org/content/scg-rhc-wearable-database/1.0.0/}{SCG-RHC data} under the \href{https://opendatacommons.org/licenses/by/1-0/}{Open Data Commons Attribution License}.
+The analysis derives pressure and timing summaries.
+The separate pulmonary pressure series uses data from \href{https://github.com/mjcolebank/CDG_NCSU}{CDG NCSU}.
+Copyright 2020 Mitchel Colebank, Amanda Colunga and Mette S. Olufsen.
+
+The NIH Common Fund National Metabolomics Data Repository supplied ST005219, ST003455 and ST000464.
+The Metabolomics Workbench at UC San Diego received support from grant U2C-DK119886.
+The source records are \href{https://doi.org/10.21228/M82W1V}{PR003370}, \href{https://doi.org/10.21228/M8JN72}{PR002128} and \href{https://doi.org/10.21228/M81K5Z}{PR000356}.
+The original files retain their terms of use.
+
+The analysis selects and reformats published values and calculates new comparisons.
+The \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12519707/}{oxygenation review} uses \href{https://creativecommons.org/licenses/by-nc/4.0/}{CC BY-NC 4.0}.
+The \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC8266793/}{animal review} and the conduit artery data use CC BY 4.0.
+The main paper gives the full source list.
+
+\section{Local analysis plans}
+The following records preserve the original plans.
+The last plan describes a whole-file RNA check that remains incomplete.
+\input{plans/animal.tex}
+\input{plans/area.tex}
+\input{plans/artery.tex}
+\input{plans/cdg.tex}
+\input{plans/common_blood.tex}
+\input{plans/counts.tex}
+\input{plans/ctss.tex}
+\input{plans/ctss_scale.tex}
+\input{plans/federated.tex}
+\input{plans/gtex_wide.tex}
+\input{plans/loads.tex}
+\input{plans/lox.tex}
+\input{plans/metabolites.tex}
+\input{plans/mirna.tex}
+\input{plans/offset.tex}
+\input{plans/pahtch.tex}
+\input{plans/platelet.tex}
+\input{plans/rat_arrays.tex}
+\input{plans/rat_pair.tex}
+\input{plans/rat_reads.tex}
+\input{plans/rat_translation.tex}
+\input{plans/transfer.tex}
+\input{plans/trial_contrast.tex}
+\input{plans/trial_external.tex}
+\input{plans/trial_predict_death.tex}
+\input{plans/trial_prediction.tex}
+\input{plans/mirna_full.tex}
+\begin{thebibliography}{9}
+\bibitem{arterybench}\href{https://pubmed.ncbi.nlm.nih.gov/37479718/}{Human pulmonary artery mechanics and left heart disease. Nature Communications, 2023.}
+\bibitem{arterydata}\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC10362055/#Sec45}{Source data and supplementary figures for the conduit artery study.}
+\bibitem{236251}\href{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE236251}{GSE236251. Human arterial RNA measurements.}
+\end{thebibliography}
+\end{document}

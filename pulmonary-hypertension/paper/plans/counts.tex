@@ -1,0 +1,37 @@
+\subsection{Plan for prediction of cell counts}\label{plan:counts}
+The date of this local specification is 15 December 2026.
+The archived mode tests and the distributions of depth and group size were available before this specification.
+No comparison of the two models below had run.
+This record has no external registration.
+
+\paragraph{Unit.}
+The measure is the total count for the seven genes in a cell.
+Use the same donor and cell groups as the original test with zero counts.
+Require at least three eligible donors for each combination of study and cell type.
+Combine disease groups within this combination.
+Omit all cells of one donor before each fit.
+
+\paragraph{Models.}
+Condition on the total count in each cell.
+Use a binomial observation with a latent fraction between zero and one.
+Use a constant latent density in each interval of a fixed grid.
+The edges are zero, the powers of two from $2^{-15}$ to $2^{-5}$ at half-unit exponent steps, and one.
+The first model permits only one mode, including a flat maximum or a maximum at the boundary.
+The second model permits any density on the same grid.
+Use the training data to select the mode of the first model.
+
+\paragraph{Fit.}
+Use equal weight for each training donor and equal weight for cells within each donor.
+Reduce each total to the largest value of $500\cdot 2^j$ that does not exceed it, for integer $j\ge0$.
+Average the log likelihood over the exact hypergeometric distribution of the reduced count.
+This step controls the number of distinct count pairs.
+Check the maximum directional derivative toward a feasible uniform interval for each fit.
+Record the numerical gap.
+
+\paragraph{Test.}
+The primary measure is the mean log probability of the original counts of the omitted donor.
+Subtract the result for the model with one mode from the result for the unrestricted model.
+Average across donor and cell groups with equal weight.
+Also report the direction by study and cell type and the score after count reduction.
+Use the same fitted distributions for both scores.
+Do not infer the existence of stable states from a difference in prediction alone.

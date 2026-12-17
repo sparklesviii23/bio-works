@@ -1,0 +1,298 @@
+\topic{33}{Laboratory results and imaging in the same prediction model}
+
+\result
+Two laboratory variables improved the estimate of concurrent cardiac index in one series.
+The effect did not establish the performance of two proposed laboratory ratios.
+An independent check of the published ratio study found a discrepancy in one mortality row.
+
+\subsubsection{The laboratory ratios}
+Iancu, \c{T}ilea and colleagues analyzed 148 PAH and 127 CTEPH admissions~\cite{tilea,tileafull}.
+The comment and reply distinguish unadjusted discrimination from an increment in prediction~\cite{tileacrit,tileareply}.
+The reply specifies the following definitions.
+Let $N$ be NT-proBNP in pg/mL, $A$ be albumin in g/dL and $D$ be the reported RDW-SD in fL.
+Let $G$ be estimated filtration in mL per minute per $1.73\,\mathrm{m}^2$.
+Then
+\[
+  \mathrm{NTAR}=\log_{10}(N/A),\qquad \mathrm{RGR}=D/G.
+\]
+Use of red cell distribution width in percent would change the variable.
+If albumin changes from g/dL to g/L without conversion of the threshold, the numerical NTAR decreases by one.
+A common change of units can preserve ranks and change classifications.
+
+\begin{proposition}[Information in a ratio]
+For positive $N,A$, a model that permits any measurable function of both measurements can reproduce every prediction from NTAR.
+A linear predictor with NTAR as its only laboratory term imposes equal and opposite coefficients on $\log_{10}N$ and $\log_{10}A$.
+\end{proposition}
+\begin{proof}
+Compose the prediction function with the map $(N,A)\mapsto\log_{10}N-\log_{10}A$.
+Expansion of the linear predictor gives the coefficient restriction.
+\end{proof}
+The same composition argument applies to $D/G$.
+A restriction can reduce variance in a small training set.
+It can also remove useful information.
+Only a comparison on new data can measure that tradeoff.
+
+\subsubsection{A missing histogram width}
+
+A red cell histogram can give a coefficient of variation and a width at $20\%$ of peak height.
+The two quantities can have different physical meanings~\cite{rdwh,rdwcalc}.
+The first can have units of percent.
+The second has units of volume.
+Even a known mean and variance do not determine the latter.
+
+\begin{proposition}[A change in the classification at 0.60]
+Two symmetric unimodal distributions can have the same mean, variance and central $68.26\%$ interval and give opposite RGR classifications at $G=72$.
+\end{proposition}
+\begin{proof}
+Set $x$ equal to the absolute difference from 90 fL.
+Let $p=0.6826$ and $a=9(1-p)/(5p)-0.77$.
+Join the following heights by straight lines and set the density to zero outside the support.
+Normalize the integral to one.
+\[
+\begin{array}{c|rrrrrr}
+ x&0&12&17&22&27&32\\
+ \hline
+ h(x)&1&0.5&0.32+49u/88&0.20-u&a+39u/88&0
+\end{array}
+\]
+Take $u=-0.05$ or $0.05$.
+Both sequences of heights decrease.
+The central half area before normalization is 9 on $[0,12]$.
+Its fraction of the full half area is $p$.
+The perturbation has zero integral.
+Its second moment also vanishes because
+\[
+ 49(17)^2-88(22)^2+39(27)^2=0
+\]
+and the three triangular basis functions have equal width.
+In both cases the variance is $981833/7200$ in squared fL.
+Linear interpolation at height 0.20 gives full widths 46.437 and 41.473 fL.
+Division by 72 gives 0.645 and 0.576.
+\end{proof}
+These examples concern the information in a summary.
+The examples do not reproduce the internal software of an analyzer.
+
+\subsubsection{What does the reported spread of RGR require?}
+
+In Table 2 the PAH group has 148 admissions.
+The mean and sample standard deviation of RDW-SD are 51.31 and 9.75.
+The corresponding numbers for RGR are 0.85 and 2.36.
+The three quartiles for estimated glomerular filtration are 63.62, 85.1 and 110.32~\cite{tileafull}.
+Use the same admissions for all three summaries and assume $R_i=D_i/G_i$ with $G_i>0$.
+
+\begin{lemma}[A bound independent of quartile convention]
+Let $t=\min_i G_i$, $a=(n-1)/n$, and use $s$ for a sample standard deviation.
+Then
+\[
+ t\le \frac{\bar D\bar R+a s_Ds_R}{\bar R^2+a s_R^2}.
+\]
+\end{lemma}
+\begin{proof}
+Sum $tR_i^2\le G_i R_i^2=D_iR_i$.
+Apply the Cauchy--Schwarz inequality to the centered sum.
+\end{proof}
+Even separate adverse limits for the numerator and denominator with half-unit rounding at the last decimal give $t<10.74$.
+
+\begin{theorem}[Filtration consistent with the first two moments and the quartiles]
+Use the percentile rank $0.5+np$ for fraction $p$, with linear interpolation~\cite{medpct}.
+Let $T$ be the supremum of the smallest filtration value over all compatible tables of 148 admissions.
+The following intervals enclose $T$.
+The upper limit of 130 is a separate sensitivity assumption.
+\[
+\begin{array}{lrr}
+ &\text{No upper limit}& G_i\le130\\
+ \hline
+ \text{Exact printed values}&[7.39572,7.39573)&[6.47809,6.47810)\\
+ \text{With rounding}&[7.44128,7.44129)&[6.52867,6.52868)
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+Sort the filtration values.
+For the three quartiles, average ranks 37 and 38, 74 and 75, and 111 and 112.
+Let $Q_j$ denote the upper permitted value for each quartile.
+For a proposed lower limit $t$ and multipliers $a>1/t^2,b,c$, write
+\[
+ R^2-aD^2-bD-cR
+ \le h(z)=\frac{(b+cz)^2}{4(a-z^2)},\qquad z=1/G .
+\]
+This follows by maximization over all real $D$ at $R=zD$.
+The maximum is convex in $z$ because every quadratic in the maximization is convex in $z$.
+
+For each certificate the tangent to $h(1/G)$ at each $Q_j$ has positive slope.
+It lies above $h(1/G)$ for $G\ge42$.
+To verify this fact, multiply the difference by $4(aG^2-1)$.
+The result is $(G-Q_j)^2$ times a linear polynomial with positive slope and nonnegative value at 42.
+The first quartile and median force $G_{37}\ge42$ even with rounding.
+Consequently the two ranks at each quartile contribute at most $2h(1/Q_j)$.
+All intermediate ranks up to the next pair use the tangent at the next quartile.
+In the last 36 positions the function increases with $G$.
+Use its value at 130 or its limit at infinity.
+
+For the first 36 positions fix the widths $D_i$ and their total ratio $\sum_{i=1}^{36} R_i$.
+Each $R_i$ can vary between $D_i/G_{37}$ and $D_i/t$.
+The maximum sum of squares needs at most one position strictly between its endpoints.
+Indeed, for two interior values move along a line of constant sum until one reaches a bound.
+Convexity permits a direction with no decrease.
+Reordering these 36 positions leaves the quartile pairs fixed.
+
+The calculation now counts the positions at $t$.
+For the one possible interior value, each subinterval requires only the larger of the two endpoint bounds on $h$.
+The certificate file supplies 67 rational checks over the four cases.
+For each check the upper bound on
+\[
+ a\sum_i D_i^2+b\sum_i D_i+c\sum_i R_i+\sum_i h(1/G_i)-\sum_i R_i^2
+\]
+is strictly negative at the stated right endpoint.
+This contradicts the first inequality of the proof.
+All denominators stay positive there.
+Continuity of the finite strict bounds also excludes a neighborhood of each right endpoint.
+
+For the left endpoints, the construction gives six groups with constant $G$ and central width $D$ in each group.
+In two groups replace two copies of $D$ by $D\pm\sqrt e$.
+This leaves the sums fixed and adds $2e$ and $2e/G^2$ to the two sums of squares.
+The accompanying rational tables verify the means, both sums of squares, positivity and all three quartiles.
+\end{proof}
+
+\limitcase
+The construction without an upper limit uses extremely large filtration values for a mathematical test.
+It has no physiological interpretation.
+The upper bound gives a direct check on the source data.
+An admission value of at least 15 for every record would contradict even the bound without quartiles.
+The article excludes end-stage renal disease at chronic kidney disease stage V~\cite{tileafull}.
+One low estimate at admission does not establish a chronic condition~\cite{kdigo,stagefive}.
+The summaries alone cannot establish a violation of the exclusion rule or an error in the reported spread.
+
+\subsubsection{An arithmetic check of the mortality tables}
+The study reports eight deaths in hospital for PAH and four for CTEPH.
+The post-discharge counts are seven and three.
+The unit is an admission.
+Repeated admissions can create dependence~\cite{tileareply}.
+
+\begin{proposition}[Allowed values of a reported area]
+Let $m$ and $n$ be the numbers of event and nonevent observations.
+An empirical AUC with half credit for ties has the form $W/(2mn)$ for integer $W$.
+A displayed value $k/1000$ requires
+\[
+ \left\lceil(2k-1)mn/1000\right\rceil\le W\le
+ \left\lfloor(2k+1)mn/1000\right\rfloor.
+\]
+\end{proposition}
+\begin{proof}
+Each pair contributes zero, one or two to twice the number of wins.
+Multiply the two limits for rounding by $2mn$.
+Both limits include equality to permit either convention at a tie.
+\end{proof}
+
+For the three-month CTEPH endpoint the reported NTAR area is $0.748$.
+With three events among 127 admissions, the interval for $W$ is $556.14$ to $556.884$ before integer rounding.
+With four deaths in hospital excluded, the interval is $538.2$ to $538.92$.
+Neither interval contains an integer.
+For the second denominator the RGR value of $0.741$ also fails this test.
+With one absent observation from the full group, the NTAR value alone is attainable as $552/738$.
+This possibility does not identify a missing record.
+
+\test
+A separate check used a beta quantile convention for an AUC interval~\cite{medroc}.
+For area $a$ and total $N=m+n$, use
+\[
+ L=B^{-1}_{Na,N(1-a)+1}(0.025),\qquad
+ U=B^{-1}_{Na+1,N(1-a)}(0.975).
+\]
+Here $B^{-1}_{r,s}$ is the quantile of a beta distribution with parameters $r,s$.
+For 41 of the 42 rows in Tables 4 to 6, an allowed area reproduces both printed limits with the full admission count.
+The exception is the same NTAR row.
+Its displayed limits are $0.670$ and $0.816$.
+Among integer totals from five to 400, only 146 to 149 can reproduce the area and both limits under this convention.
+This last check even permits a continuous area within the rounding interval.
+The calculation tests numerical compatibility.
+It cannot establish the method or the denominator used by the authors.
+
+\subsubsection{How much uncertainty can one area conceal?}
+For a pair of event and nonevent scores define $H_{ij}=2$ for a win, one for a tie and zero for a loss.
+Let $X_i=\sum_jH_{ij}$ and $Y_j=\sum_iH_{ij}$.
+Both sets of totals sum to $W$.
+The two-sample variance estimate of DeLong and colleagues~\cite{delong} is
+\[
+ V=\frac{m(n-1)\sum_i X_i^2+n(m-1)\sum_jY_j^2-(m+n-2)W^2}
+ {4m^2 n^2(m-1)(n-1)} .
+\]
+
+\begin{theorem}[Sharp limits on the variance at a fixed area]\label{thm:rankvariance}
+Consider all score orders with arbitrary ties.
+For each state $(a,b,w)$ retain the minimum and maximum of
+\[
+       m(n-1)\sum X_i^2+n(m-1)\sum Y_j^2
+\]
+for the first $a$ events and $b$ nonevents in increasing score order with partial event sum $w$.
+Start at $(0,0,0)$ with zero.
+A block of $f$ events and $g$ nonevents at the next score has contributions
+\[
+  x=2b+g,\quad y=2(m-a)-f,\quad
+  \Delta w=fx,\quad \Delta C=m(n-1)fx^2+n(m-1)gy^2.
+\]
+The two terminal values at $(m,n,W)$ give the exact extrema of $V$.
+\end{theorem}
+\begin{proof}
+Each new event beats all earlier nonevents and ties the $g$ new ones.
+Each new nonevent loses to every later event and ties the $f$ new ones.
+Thus $x$ and $y$ are final row and column sums for this block.
+Their values depend only on the present state and the block sizes.
+No later choice changes them.
+Every total order with ties has a decomposition into such blocks.
+Every path to the terminal state gives a score assignment.
+Induction on $a+b$ proves that the two extrema at each state suffice.
+Substitute the two terminal values into the expression for $V$.
+\end{proof}
+
+\checksim
+An independent enumeration of block orders for all class sizes from two to four gave the same extrema.
+For the CTEPH deaths in hospital, NTAR has reported AUC $0.817$.
+The only permitted numerator is 804 with $m=4$, $n=123$.
+The possible standard errors range from $0.0218$ to $0.1832$.
+Without ties, a two-sided permutation test under exchangeable ranks gives $0.0279$.
+This test differs from an asymptotic normal test.
+The calculations describe possible score arrangements.
+They do not restore independence between admissions from the same person.
+
+\subsubsection{An independent test with available laboratory variables}
+The CTEPH series has 65 complete records for this comparison~\cite{ct,249696}.
+Each fit excluded the record under test.
+The basic model used age, sex and systolic pulmonary arterial pressure.
+The laboratory variables were the natural logarithm of NT-proBNP and filtration rate.
+The echocardiographic variables were TAPSE and RV diameter.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Model & Root mean square error for cardiac index\\
+\midrule
+Basic & 0.587\\
+Basic with laboratory variables & 0.486\\
+Basic with echocardiography & 0.557\\
+Basic with both sets & 0.4935\\
+Both sets and the seven-gene score with the basic model & 0.499\\
+\bottomrule
+\end{tabular}
+\end{center}
+The change with laboratory variables was $-0.101$ in liters per minute per square meter.
+The bootstrap interval with fixed predictions was $-0.181$ to $-0.023$.
+This interval does not include uncertainty from a new fit.
+
+The common model with the RNA score used 69 CTEPH cases to predict cardiac index in 112 hearts with left ventricular failure~\cite{rvrna,345645}.
+The error was $0.608$ against $0.586$ for the training mean.
+In the reverse direction the errors were $0.625$ and $0.577$.
+The calculation already permitted use of the target distribution for RNA normalization without outcome labels.
+
+\subsubsection{Outcomes with imaging}
+The Brussels series had 102 patients with PAH and 42 deaths or transplants~\cite{br,brdata}.
+For each comparable pair, the fit excluded both patients.
+Adding TAPSE divided by systolic pulmonary pressure to age, sex and functional class increased concordance from $0.651$ to $0.677$.
+A separate series had 32 complete records and ten events for clinical deterioration~\cite{mr,mrdata}.
+Concordance was $0.5535$ for two laboratory variables, $0.684$ with RV ejection fraction and $0.842$ with PVR instead.
+These small comparisons do not estimate absolute survival probabilities in a new center.
+
+\limitcase
+The linked data do not contain the necessary ratios, full imaging and matching endpoints in the same patients.
+A test of the original ratios must use the stated units and the correct population at risk after discharge.
+It must keep all admissions of a patient on one side of each training and test split.
+The evidence does not establish a calibrated multicenter decision rule.

@@ -1,0 +1,135 @@
+\topic{9}{Sex differences in detection and prognosis}
+
+\result
+A selection model can give a higher detection rate in one group and worse outcomes in the other.
+A direct difference in prognosis can give the same summary.
+The conclusions depend on the target population, the time scale and the observations available before diagnosis.
+
+\subsubsection{Estimates from distinct populations}
+DELPHI-2 reported four detections in women and one in men~\cite{d2}.
+The exposure times were 114.4 and 101.2 person-years.
+The ratio of detection rates is 3.54.
+If all detections count as incident events, the conditional Poisson interval is 0.35 to 174.26.
+The calculation conditions on five detections.
+It includes cases that the study found at entry.
+
+PVDOMICS reported an adjusted hazard ratio of 1.46 for men relative to women in a broader PH population~\cite{pvsex}.
+A separate analysis uses two subsets of ASPIRE with a walk test at month zero~\cite{aspire,aspdata}.
+The model includes age, functional class and initial walk distance.
+A third comparison uses the Brussels PAH cohort~\cite{br,brdata}.
+Its endpoint includes transplantation.
+
+\begin{table}[htbp]\centering
+\caption{Adjusted hazard ratio for men relative to women. The source populations and adjustment variables differ.}
+\label{tab:sex}
+\begin{tabular}{lrrrr}
+\toprule
+Source & Patients & Events & Ratio & Interval\\
+\midrule
+ASPIRE, training set & 504 & 163 & 1.44 & $[1.03,2.00]$\\
+ASPIRE, test set & 203 & 56 & 2.20 & $[1.28,3.79]$\\
+Brussels & 102 & 42 & 1.69 & $[0.92,3.12]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two ASPIRE sets belong to one study.
+The sex comparisons use separate fitted models in each set.
+They do not assess transfer of a fixed coefficient.
+The Brussels model also uses the ratio of tricuspid displacement to systolic pressure.
+
+\subsubsection{Selection at diagnosis}
+Let $U$ be a standard normal susceptibility variable.
+Group $s$ enters the case series when $U>q_s$.
+Write $p_s=\Pr(U>q_s)$ and let $\bar\Phi$ be the normal upper tail.
+Assume $q_m\ge q_f$.
+The instantaneous event rate after entry is proportional to $\exp\{\beta(U-1)\}$ with $\beta\ge0$.
+This model gives the same rate at a specified $U$ in the two groups.
+
+\begin{proposition}[Initial ratio]\label{pr:selection}
+The ratio at entry satisfies
+\[
+  1\le R(0)=\frac{\bar\Phi(q_m-\beta)/p_m}{\bar\Phi(q_f-\beta)/p_f}\le\frac{p_f}{p_m}.
+\]
+\end{proposition}
+\begin{proof}
+Completion of the square in the normal density gives the displayed ratio.
+The higher threshold increases the conditional mean of a nondecreasing function.
+This gives the lower bound.
+The upper tail at $q_m-\beta$ cannot exceed the upper tail at $q_f-\beta$.
+Their ratio tends to one as $\beta$ increases without limit.
+\end{proof}
+
+The illustrative carrier probabilities 0.42 and 0.14 give an upper bound of three~\cite{gencons}.
+A coefficient of 0.618 gives an initial ratio of 1.46.
+Probabilities of 0.20 and 0.15 would permit at most 1.33.
+These examples do not assign carrier penetrance to the broader PH cohort.
+
+A fitted Cox coefficient depends on survival after entry.
+The calculation integrates the two event densities and risk sets at each time.
+It then solves the population score equation for the coefficient.
+At dimensionless time 0.5, three models give a fitted ratio of 1.46.
+They have $(\beta,\text{direct multiplier})$ equal to $(0,1.460)$, $(0.303,1.202)$ and $(0.605,1)$ to the precision shown.
+
+A decreasing logistic function of $U$ can also give mean right ventricular ejection fractions of 40.0\% and 34.5\%.
+The calculation sets these means as targets.
+It tests compatibility.
+It gives no independent estimate of a biological effect.
+
+\subsubsection{A distribution test without a normal assumption}
+For nested case selection, the group with the lower threshold includes all susceptibility states in the other group.
+The common states have weight $w=p_m/p_f$ within the first group.
+If outcomes at the same state have the same distribution, the observed laws must have a mixture representation.
+
+\begin{proposition}[Largest common fraction]\label{pr:overlap}
+Let $P,Q$ give outcome probabilities for two groups in a common set of bins.
+A probability law $D$ with $P=wQ+(1-w)D$ exists for $0\le w\le1$ if and only if
+\[
+                  w\le w_*=\min_{i:Q_i>0}\frac{P_i}{Q_i}.
+\]
+A subdivision of the bins cannot increase $w_*$.
+\end{proposition}
+\begin{proof}
+Each residual $P_i-wQ_i$ must be nonnegative.
+For $w<1$, division by $1-w$ gives a probability vector.
+At $w=1$ the conditions force equality of both laws.
+Addition of the inequalities for smaller bins gives the inequality for their union.
+\end{proof}
+
+The test uses the Kaplan--Meier estimates of death in each interval and the probability of survival to month 36.
+It assumes independent censoring within each group.
+The first calculation uses a single event interval.
+The next two use intervals of 12 and 6 months.
+All partitions include a final survival category.
+
+\begin{table}[htbp]\centering
+\caption{Largest compatible common fraction for the empirical outcome distributions in ASPIRE. Brackets give the central 95\% of 2,000 resampled calculations.}
+\label{tab:overlap}
+\begin{tabular}{lrrr}
+\toprule
+Set & One interval & Three intervals & Six intervals\\
+\midrule
+Training & $0.789\ [0.582,0.989]$ & $0.589\ [0.325,0.846]$ & $0.453\ [0.152,0.639]$\\
+Test & $0.471\ [0.276,0.823]$ & $0.268\ [0.060,0.564]$ & $0.247\ [0.000,0.379]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Small counts in a single interval can determine the minimum.
+The resample ranges describe instability.
+They are not simultaneous confidence bounds.
+The test does not correct for differences in age, disease severity or the selection of patients with repeated walk tests.
+
+A separate calculation permits any allocation of censored records to compatible later bins.
+The unknown masses in the second group enter the linear program after multiplication by $w$.
+The resulting constraints are linear.
+The maximum is one for all six comparisons.
+Thus the observed records alone permit a common distribution after this relaxation.
+The test requires stronger information about censoring to exclude that possibility.
+
+\test
+A direct test requires a common source population with known selection fractions.
+The comparison must include susceptibility measures before diagnosis and the same follow-up in both groups.
+A ratio above the applicable bound would exclude the specified selection model.
+Recorded sex alone does not measure CYP1B1 activity, estrogen metabolites, ventricular reserve or access to care.
+These data do not identify their individual causal effects.

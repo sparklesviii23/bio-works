@@ -1,0 +1,161 @@
+\topic{26}{Postcapillary hypertension, resistance and fluid accumulation}
+
+\result
+A change of the resistance threshold changes both the initial group and the count of later cases.
+The published resistance summaries permit a wide range of rates under the current definition.
+A decrease in total resistance can raise or lower the pressure at the capillary interface.
+The distribution of the resistance change and the response of the left heart determine the direction.
+
+\subsubsection{The denominator changes with the definition}
+A report on repeat catheterization includes 153 patients with isolated postcapillary PH by the earlier definition~\cite{trans,transfull}.
+The median interval was 0.7 years.
+Both visits required mPAP above 20 and wedge pressure above $15\,\mmHg$.
+At the first visit all resistance values were below 3 Wood units.
+At the second visit 50 were at least 3.
+The report gives quartiles by subsequent group in Tables 2 through 5.
+
+\begin{table}[htbp]\centering
+\caption{Resistance quartiles in Wood units from the repeat catheterization report~\cite{transfull}.
+The last column uses the current boundary of 2 Wood units.}
+\label{tab:resquart}
+\begin{tabular}{lrrrrr}
+\toprule
+Group and visit & $n$ & First quartile & Median & Third quartile & Possible count at or below 2\\
+\midrule
+Persistent, first & 103 & 1.17 & 1.90 & 2.28 & 52 to 77\\
+Persistent, repeat & 103 & 1.42 & 1.82 & 2.41 & 52 to 77\\
+Crossed, first & 50 & 1.63 & 1.99 & 2.41 & 25 to 37\\
+Crossed, repeat & 50 & 3.49 & 3.88 & 4.72 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Change of threshold in the selected sample]\label{thm:threshold}
+Assume complete PVR measurements and linear interpolation at rank $1+(n-1)p$ for quantile $p$~\cite{quantile}.
+Use the group sizes, earlier classification and printed PVR quartiles in \tabref{tab:resquart}.
+For the current definition, 77 to 114 patients qualify for the initial isolated group.
+Between 25 and 88 of them cross the new threshold.
+The sharp limits on the fraction are
+\[
+  \frac{25}{102}\le\text{fraction}\le\frac{88}{89}.
+\]
+\end{theorem}
+\begin{proof}
+For $n=103$ the median is observation 52 and the third quartile is halfway between observations 77 and 78.
+For $n=50$ the corresponding positions are 25.5 and 37.75.
+The medians at baseline are below 2 even with the stated rounding.
+The third quartiles exceed 2.
+These positions give the count restrictions in the last column.
+
+Let $x,z$ be the counts at or below 2 in the persistent group at the first and second visits.
+Let $y$ be the corresponding initial count in the group that crossed 3.
+All $y$ cross 2.
+In the persistent group, the number $j$ that cross 2 satisfies
+\[
+ \max(0,x-z)\le j\le\min(x,103-z).
+\]
+These are the two extreme intersections of subsets of the 103 records.
+The rate is $(y+j)/(x+y)$.
+At the lower end choose $x=z=77$, $y=25$ and $j=0$.
+At the upper end choose $x=z=52$, $y=37$ and $j=51$.
+The inequalities prove both bounds.
+Enumeration of all 8,788 count triples gives the same limits.
+
+Two synthetic tables attain the limits and reproduce all twelve PVR quartiles.
+Each has 50 crossings at the earlier threshold.
+In the lower and upper examples the initial rank sum tests give $p=0.14094$ and $0.13679$.
+The paired signed rank tests for the persistent group give $p=0.30701$ and $0.30857$.
+The other two PVR comparisons give $p<0.001$ in each example.
+Python and R agree at the printed precision with a continuity correction~\cite{wilcoxon}.
+Thus these four rounded PVR tests also permit both endpoints.
+\end{proof}
+
+The interval from 24.5\% to 98.9\% is an identification result for selected summaries.
+The examples impose no constraints from other clinical variables.
+They are artificial data.
+They contain no recovered patient records.
+Neither limit gives an incidence estimate in the population.
+
+\question{How much can selection and error change the interpretation?}
+Let $r$ be the fraction that crosses a specified threshold in a repeat sample.
+If the chance of repeat testing is $a$ times as large for those who cross, the corresponding source fraction is
+\[
+  \frac{r}{a(1-r)+r}.
+\]
+This follows from the odds form of Bayes' rule.
+For the earlier threshold, $r=50/153$ gives 19.5\% for $a=2$ and 10.8\% for $a=4$.
+The data do not determine $a$.
+
+With a constant true resistance of 2.5 and independent normal errors of standard deviation 0.5, the next reading reaches 3 with probability 0.159.
+The probability is the same after selection on a first reading below 3 in this fixed-value example.
+In the CMR series, 12 records meet the postcapillary pressure conditions~\cite{mrdata}.
+Nine have calculated resistance above 2.
+With independent error limits of $2\,\mmHg$ on both pressures and 10\% on output, two of the 12 can change category.
+Crossing a threshold does not prove irreversible remodeling.
+
+\subsubsection{Pressure at the capillary interface}
+Let $R=R_u+R_d$ be the sum of upstream and downstream resistance.
+The pump pressure falls at slope $B\ge0$ as flow increases.
+The wedge pressure rises at slope $S\ge0$.
+Let $u,v$ be nonnegative decreases of the two resistances, each at most its initial value, with $0<u+v<R$.
+Let $\delta_A,\delta_L$ be changes in the pump and left heart pressure intercepts.
+
+\begin{proposition}[Pressure changes after a resistance decrease]
+In this steady linear model with baseline flow $Q>0$, the changes satisfy
+\begin{align*}
+ \Delta Q &=\frac{Q(u+v)+\delta_A-\delta_L}{R+B+S-u-v},\\
+ \Delta W &=\delta_L+S\Delta Q,\\
+ \Delta P_c &=\delta_L-Qv+(R_d-v+S)\Delta Q.
+\end{align*}
+With fixed intercepts, the interface pressure $P_c$ increases exactly when
+\[
+ \frac{v}{u+v}<\frac{R_d+S}{R+B+S}.
+\]
+\end{proposition}
+\begin{proof}
+Subtract the initial balance $P-W=QR$ from the new balance.
+The left side changes by $\delta_A-\delta_L-(B+S)\Delta Q$.
+The new right side is $(Q+\Delta Q)(R-u-v)$.
+Solving gives the first two equations.
+Use $P_c=W+QR_d$ at both times for the third.
+Substitution and multiplication by the positive denominator give the sign test.
+\end{proof}
+
+If only $R$ is known, the full interval $W\le P_c\le W+QR$ is possible.
+Even a pressure increase need not produce edema.
+Let $z$ be steady additional fluid volume divided by remaining reserve and $\tau$ the clearance time.
+In a first-order fluid model the accumulated fraction is $z(1-\exp(-t/\tau))$.
+It reaches one at a finite time only for $z>1$, at $-\tau\log(1-1/z)$.
+Permeability, oncotic pressure and lymphatic drainage can change this comparison.
+
+\subsubsection{Human comparisons}
+A PAH study with 30 participants estimated an average downstream resistance fraction of 39\%~\cite{partition}.
+After sotatercept the mean decreases were 2.0 Wood units upstream and 1.0 downstream.
+The estimated interface pressure decreased by $3.8\,\mmHg$.
+With acute nitric oxide the total resistance decreased by 1.6 Wood units and the estimated pressure changed by $+0.3\,\mmHg$.
+These findings concern PAH.
+A direct transfer to PH due to left heart disease would require a comparable pressure partition and left heart response.
+
+CADENCE randomly assigned 164 patients with combined PH and heart failure with preserved ejection fraction~\cite{cadence}.
+At week 24 the two resistance shifts relative to placebo were $-1.02$ and $-0.75$ Wood units.
+The 95\% intervals were $[-1.81,-0.23]$ and $[-1.52,0.03]$.
+The corresponding walk distance changes were $+20.3$ and $+5.8$ m.
+The second interval for resistance includes zero.
+
+The pooled echo analysis included 158 participants at baseline~\cite{cadencerv}.
+RV areas decreased and ratios that include afterload improved.
+Unscaled TAPSE and fractional area change showed no clear improvement.
+This distinction also arises in \secref{23}.
+The separate PASSION trial of tadalafil stopped early and did not demonstrate clinical benefit~\cite{passion}.
+
+In GSE325715, 115 valvular PH cases and 30 controls have an adjusted \gene{BMPR2} difference of $+0.023$ on the logarithmic scale ($p=0.651$)~\cite{325715}.
+The seven-gene difference is $+0.147$ ($p=0.055$).
+Adjustment for composition reduces it to $+0.104$ ($p=0.178$).
+The pulmonary artery comparison in GSE236251 gives $-0.107$ for 15 cases relative to five controls with left heart disease ($p=0.556$)~\cite{236251}.
+The four numbered pressure pairs in GSE317316 give $+0.045$ ($p=0.875$)~\cite{317316}.
+These comparisons cannot establish the date of conversion in a patient.
+
+\test
+Records with the same decrease of total resistance can have opposite interface pressure changes.
+A repeated pressure partition, flow and wedge measurement can test the predicted sign.
+Fluid accumulation also requires a comparison of filtration with removal and reserve.
