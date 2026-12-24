@@ -1,0 +1,198 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathcal C}\newcommand{\E}{\mathbb E}
+\renewcommand{\Re}{\operatorname{Re}}
+\title{Three open questions in the physics of blood:\\ capillary oscillations, clotting waves, and delays in blood-cell production}
+\author{Pomirleanu Vlad-Andrei}\date{December 2026 (draft, not refereed)}
+\begin{document}\maketitle
+\begin{abstract}
+We prove three statements about mathematical models of blood. The first two answer points left open in the literature, and the third removes a restriction from a known theorem.
+(1) Ben-Ami et al.\ (2022) conjectured that oscillations in a three-node capillary network need a time delay. We prove this in the case they discuss, where the redundant vessel carries no red cells: at constant and equal inlet pressures every solution that stays in this regime converges to a steady state. The case of cells crossing that vessel without delay remains open.
+(2) For their eight-component model of coagulation, Ratto, Marion and Volpert (2019) wrote that convergence to the travelling wave is not proved when the initial data exceed the stationary pulse. We prove it for data that are below the unstable state at infinity, and give full proofs that, among data ordered with respect to a pulse, the pulse separates decay from growth.
+(3) Bernard, B\'elair and Mackey (2001) suggested that, at a given mean, a single discrete delay is the most destabilising delay distribution in the scalar linear equation used for blood-cell production. Bernard and Crauste (2015) proved this for distributions with an exponential moment. One trigonometric inequality gives a short proof for every distribution with finite mean, and shows that at the critical mean the discrete delay is the only marginal case.
+All results concern the stated models, not blood itself.
+\end{abstract}
+
+\section{Capillary oscillations}
+\subsection{Model}
+Vessels 1 and 2 bring blood of constant haematocrit $H_0$ from two inlets at equal pressure to nodes $a$ and $b$. Vessel 3, the redundant vessel or bridge, joins $b$ to $a$. Vessels 4 and 5 lead from $a$ and $b$ to a node $m$, and vessel 6 leads from $m$ to the outlet. Let $Q_i$ be the flows, with $Q_3>0$ from $b$ to $a$, so $Q_4=Q_1+Q_3$ and $Q_5=Q_2-Q_3$. Red cells move by plug flow. A vessel $i$ of volume $V_i$ filled with haematocrit $H$ has resistance $r_i(H)$. When $H$ varies along the vessel, its resistance $R_i$ is the volume average of $r_i(H)$. We assume $r_i\in C^1$ and $r_i'>0$, as in the viscosity law of Pries et al.\ used in \cite{benami}.
+
+Red cells enter the bridge only if the flow fraction exceeds a skimming threshold, $\psi_0\in(0,1)$ at $b$ and $\psi_0^*\in(0,1)$ at $a$. The source observes that below it a perturbation of $Q_3$ changes the haematocrit entering vessel 4 (or 5, if $Q_3<0$) at once, and concludes: ``we conjecture that in the absence of time delays, self-induced oscillations cannot be sustained'' \cite[Sec.~3.3]{benami}. We read the conjecture as the preceding sentence suggests: the bridge is free of red cells. Transit times in vessels 4, 5 and 6 are kept.
+
+\emph{Cell-free regime.} For all $t\ge0$, vessel 3 contains no red cells, $Q_1,Q_2>0$, and $Q_3\le\psi_0Q_2$ if $Q_3\ge0$, $|Q_3|\le\psi_0^*Q_1$ if $Q_3<0$. The sign of $Q_3$ may change.
+
+\begin{theorem}\label{cap}
+Let $H_0>0$, let the inlet pressure be a common positive function $P(t)$ and let $R_6(t)$ be any positive function, both continuous and bounded above and away from $0$. Suppose the haematocrits stay in a compact part of $[0,1)$. In the cell-free regime:
+\begin{enumerate}
+\item[(i)] if the flow ratios $Q_i/Q_j$ are periodic in $t$, they are constant;
+\item[(ii)] for every solution, $u=Q_3/Q_1$ converges to a steady value as $t\to\infty$.
+\end{enumerate}
+If $P$ is constant and $R_6$ is the resistance of vessel 6 fed by vessels 4 and 5, then every solution converges to a steady state. In particular no self-sustained oscillation exists in this regime.
+\end{theorem}
+Solutions in which red cells enter the bridge, at all times or from time to time, are not covered.
+
+\subsection{Reduction to one scalar equation}
+Set $u=Q_3/Q_1$. Then $R_1=r_1(H_0)$, $R_2=r_2(H_0)$ and $R_3=r_3(0)$ are constant. Equality of the inlet pressures gives $R_1Q_1-R_2Q_2=R_3Q_3$, hence
+\[ q(u):=\frac{Q_2}{Q_1}=\frac{R_1-R_3u}{R_2},\qquad \frac{Q_4}{Q_1}=1+u,\qquad \frac{Q_5}{Q_1}=q(u)-u .\]
+The regime keeps $u$ in a compact interval on which $q$, $1+u$ and $q-u$ are bounded below by positive constants. Indeed, for $u\ge0$ we have $R_1Q_1\ge R_2Q_2$, so $u\le\psi_0R_1/R_2$, $q\ge$ const.\ by $R_1Q_1=R_2Q_2+R_3Q_3\le (R_2+R_3\psi_0)Q_2$, and $q-u\ge(1-\psi_0)q$. For $u<0$ we have $u\ge-\psi_0^*$ and $q\ge R_1/R_2$. Adding the pressure drops along 1--4--6 gives $Q_1=P/\bigl(R_1+R_4(1+u)+R_6(1+q)\bigr)$, so $Q_1$ is bounded above and away from $0$.
+
+All cells arriving at $a$ from vessel 1 enter vessel 4, whatever the sign of $Q_3$, and likewise at $b$. The inlet haematocrits of vessels 4 and 5 are therefore
+\[ h_4(u)=\frac{H_0}{1+u},\qquad h_5(u)=\frac{H_0\,q(u)}{q(u)-u}=\frac{H_0}{1-u/q(u)} .\]
+Here $h_4'<0$, and $h_5'>0$ because $(u/q)'=R_1R_2/(R_1-R_3u)^2>0$. The pressure drops around the loop 3--4--5 give
+\[ \Phi(u,R_4,R_5)=R_3u+R_4(1+u)-R_5(q(u)-u)=0 .\]
+Since $\partial_u\Phi=R_3+R_4+R_5(1+R_3/R_2)>0$, this defines $u=U(R_4,R_5)$ for all $R_4,R_5>0$. Solving for $u$ gives, with $\Delta=R_2R_3+R_2R_4+R_2R_5+R_3R_5$,
+\[1+U=\frac{R_1R_5+R_2R_3+R_2R_5+R_3R_5}{\Delta}>0,\qquad q(U)-U=\frac{R_1R_3+R_1R_4+R_2R_4+R_3R_4}{\Delta}>0,\]
+so for all $R_4,R_5>0$
+\[ \partial_{R_4}U=-\frac{1+u}{\partial_u\Phi}<0,\qquad \partial_{R_5}U=\frac{q-u}{\partial_u\Phi}>0 .\]
+Use the clock $ds=Q_1\,dt$. Then $s\to\infty$ with $t$. In this clock $P$ and $R_6$ disappear. Let $\varphi_i(s)<s$ be the entry time of the blood leaving vessel $i\in\{4,5\}$ at time $s$, and let $g_4=1+u$, $g_5=q(u)-u$. After one transit,
+\begin{equation}\label{win} R_i(s)=\frac1{V_i}\int_{\varphi_i(s)}^s r_i(h_i(u))\,g_i(u)\,d\sigma,\qquad \int_{\varphi_i(s)}^s g_i(u)\,d\sigma=V_i .\end{equation}
+By a solution of \eqref{win} we mean one that also satisfies $u=U(R_4,R_5)$. Transit times are at most some $\bar S$. The map $\varphi_i$ is continuous, increasing, and tends to $\infty$. From \eqref{win}, $R_i'=\frac{g_i(u)}{V_i}\bigl[r_i(h_i(u(s)))-r_i(h_i(u(\varphi_i(s))))\bigr]$. Differentiating $u=U(R_4,R_5)$ and applying the mean value theorem, with $r_4\circ h_4$ strictly decreasing and $r_5\circ h_5$ strictly increasing, we get
+\begin{equation}\label{avg} u'(s)=\sum_{i=4,5}c_i(s)\,\bigl[u(s)-u(\varphi_i(s))\bigr],\qquad 0<\underline c\le c_i(s)\le\bar c .\end{equation}
+The coefficients are positive because both channels give positive feedback.
+
+\subsection{Proof of Theorem \ref{cap}}
+\begin{lemma}\label{max} Let $u$ be a bounded solution of \eqref{win} on a half-line or on $\R$, let $s_*$ be a time after the first transits, and suppose $u\le M=u(s_*)$ on $[\min_i\varphi_i(s_*),\infty)$. Then $u\equiv M$ on $[\varphi_4(s_*),\infty)$. The same holds for a minimum.\end{lemma}
+\begin{proof} Put $c=c_4+c_5$ and $k(s,\sigma)=\exp(-\int_s^\sigma c)$. From \eqref{avg}, $\frac{d}{d\sigma}[k(s,\sigma)u(\sigma)]=-k\sum_ic_iu(\varphi_i(\sigma))$. As $u$ is bounded and $c\ge2\underline c$, integration over $[s,\infty)$ gives
+\[u(s)=\int_s^\infty k(s,\sigma)\sum_i c_i(\sigma)\,u(\varphi_i(\sigma))\,d\sigma,\qquad \int_s^\infty k(s,\sigma)c(\sigma)\,d\sigma=1 .\]
+So $u(s_*)=M$ is an average, with positive weights, of values not above $M$. Hence $u(\varphi_4(\sigma))=M$ for all $\sigma\ge s_*$, and $\varphi_4$ maps $[s_*,\infty)$ onto $[\varphi_4(s_*),\infty)$.\end{proof}
+
+(i) Let $u$ be periodic in $t$. It attains its global maximum at arbitrarily late times, so at some $s_*$ after the first transits. By the lemma $u$ is constant from then on, and by periodicity in $t$ always. The other ratios are functions of $u$.
+
+(ii) Let $M=\limsup u$ and $m=\liminf u$ as $s\to\infty$. By \eqref{avg} $u$ is Lipschitz. Since $g_i$ is bounded below, $\varphi_i$ depends continuously on $u$. So by Arzel\`a--Ascoli translates of $u$ converge locally uniformly along subsequences to solutions on $\R$, with the same bounds on $c_i$. Choosing the translates suitably gives a limit with value $M$ at $0$ and values $\le M$. By Lemma \ref{max} it equals $M$ from some time on. So for every $\delta,T>0$ there are arbitrarily late intervals of length $T$ on which $|u-M|<\delta$. The same holds for $m$.
+
+Let $G(w)=U\bigl(r_4(h_4(w)),r_5(h_5(w))\bigr)$. The steady values are the solutions of $G(w)=w$. Suppose $m<M$ and let $w\in(m,M)$. If $G(w)\le w$, take a late interval of length $2\bar S$ on which $u<w$. As $\limsup u>w$, there is a first later time $s_1$ with $u(s_1)=w$. Then $u<w$ on both windows in \eqref{win} except at $s_1$. By strict monotonicity $R_4>r_4(h_4(w))$ and $R_5<r_5(h_5(w))$, hence $w=u(s_1)<G(w)\le w$, which is absurd. If $G(w)\ge w$, the mirror argument, starting from a late interval on which $u>w$, is equally absurd. So $m=M$, and $G(M)=M$ by continuity.
+
+Finally let $P$ be constant. As $u$ converges, so do the contents of vessels 4 and 5, then those of vessel 6, then $R_6$ and $Q_1$. \qed
+
+\begin{remark}[Fixed inlet flows] For constant prescribed $Q_1$ and $Q_2$, the other boundary condition in \cite{benami}, the same proof applies with $q$ constant: $\partial_u\Phi=R_3+R_4+R_5>0$, and $h_5=H_0q/(q-u)$ is still increasing.\end{remark}
+\begin{remark}[Limits of the proof] The proof does not extend to a bridge that carries cells but has no transit delay (zero volume). Then $R_3$ and $q$ also depend on $u$, and the coefficients corresponding to $c_4,c_5$ in \eqref{avg} can have opposite signs. Linear equations of that type can oscillate. Let $E(z)=(1-e^{-z})/z$, let $a,b$ be the two coefficients times the transit times, and let $\kappa$ be the ratio of the transit times. The characteristic equation $1=aE(\lambda)+bE(\kappa\lambda)$ has, numerically, a complex pair crossing the imaginary axis at $\lambda=\pm3i$ for $\kappa=0.05$ and $(a,b)\approx(-0.1139,1.0091)$. This is not a state of the network, and for the network this case is open. If both coefficients are negative, solutions periodic in $s$ are constant, since then $u(s)=\int_{-\infty}^s e^{-\int_\sigma^s|c|}\sum_i|c_i(\sigma)|\,u(\varphi_i(\sigma))\,d\sigma$ with $|c|=|c_4|+|c_5|$, and maxima propagate backwards.
+\end{remark}
+\begin{remark}[Numerical survey, not a proof]\label{survey} For the full model of \cite{benami} with $D=20$ we counted unstable eigenvalues at 472 nontrivial steady states on a $24\times16$ grid, $0.3\le\alpha\le2.2$, $0.3\le H_0\le0.8$. With the original bridge, 133 have two or more unstable eigenvalues. With zero bridge volume none has, and three have a single, hence real, unstable eigenvalue. At 12 sampled states with two or more unstable eigenvalues, bisection in the bridge volume (which assumes a single crossing) put the onset between about $0.07$ and $0.28$ of the original volume. The code reproduces the published values $Q_3/Q_1=0.853$ and $0.045$ at $(\alpha,H_0)=(0.5,0.5)$ and $(0.9,0.5)$.
+\end{remark}
+
+\section{Clotting waves}
+\subsection{Model and results}
+The system of \cite{ratto} is $v_t=Dv_{xx}+F(v)$, $x\in\R$, with $D$ diagonal and positive and
+\begin{align*}
+F_1&=k_1v_3v_6-h_1v_1, & F_2&=k_2v_4v_5-h_2v_2,\\
+F_3&=k_3v_8(\rho_3-v_3)-h_3v_3, & F_4&=k_4v_8(\rho_4-v_4)-h_4v_4,\\
+F_5&=k_5v_7(\rho_5-v_5)-h_5v_5, & F_6&=(k_6v_5+\bar k_6v_2)(\rho_6-v_6)-h_6v_6,\\
+F_7&=k_7v_8(\rho_7-v_7)-h_7v_7, & F_8&=(k_8v_6+\bar k_8v_1)(\rho_8-v_8)-h_8v_8,
+\end{align*}
+all constants positive. On $\C=\{v\ge0,\ v_i\le\rho_i\ (i\ge3)\}$ it is cooperative: $\partial_jF_i\ge0$ for $i\ne j$. As in \cite{ratto} we assume the bistable case, condition (1.6) there, which by \cite[Prop.~2.4]{ratto} and the text after it gives the following: the zeros of $F$ in $\C$ are $0<\bar w<w^-$, the Jacobians $F'(0)$ and $F'(w^-)$ are Hurwitz, and $F'(\bar w)$ has a positive eigenvalue. Then there is a wave $U(x-ct)$, unique up to translation, with $U(-\infty)=w^-$, $U(+\infty)=0$ and $U$ decreasing. The strong maximum principle below, applied to $U$ and its translates, gives $0<U<w^-$ and $U'<0$. If and only if $c>0$ there is a pulse $w$: $Dw''+F(w)=0$, $w$ even, $w>0$, $w'<0$ for $x>0$, $w(\infty)=0$ \cite{ratto}. (There $w$ is given on $x\ge0$ with $w'(0)=0$. We reflect it.) Moreover $w\le w^-$ \cite[Prop.~3.2]{ratto}, so $w<w^-$ by the strong maximum principle.
+
+The source discusses initial data above the pulse. It says that local convergence to $w^-$, and decay to $0$ below the pulse, can be proved with upper and lower solutions, and that for the system ``convergence to the travelling wave is not proved'' \cite[Sec.~5]{ratto}. The open statement is Theorem \ref{pulse}(c) below. For front-like data the source quotes convergence from \cite{vvv}, see \cite[(4.27)]{ratto}. We include a proof as Theorem \ref{wave}, to be self-contained and because (c) reuses it.
+
+Initial data $v_0$ are bounded, continuous and $\C$-valued. Inequalities between vectors are componentwise, and $<$ is strict in every component.
+
+\begin{theorem}[Convergence to the wave]\label{wave} If $\limsup_{x\to\infty}v_0<\bar w<\liminf_{x\to-\infty}v_0$, there is $\xi\in\R$ with $\sup_x|v(x,t)-U(x-ct-\xi)|\to0$ as $t\to\infty$.\end{theorem}
+\begin{theorem}[The pulse as a threshold]\label{pulse} Let $c>0$ and let $w$ be a pulse.
+\begin{enumerate}
+\item[(a)] If $v_0\le w$ and $v_0\not\equiv w$, then $v(\cdot,t)\to0$ uniformly.
+\item[(b)] If $v_0\ge w$ and $v_0\not\equiv w$, then $v(\cdot,t)\to w^-$ locally uniformly.
+\item[(c)] If, in addition to the hypotheses of (b), $\limsup_{|x|\to\infty}v_0<\bar w$, there are $\xi_\pm$ such that
+$\sup_{x\ge0}|v(x,t)-U(x-ct-\xi_+)|\to0$ and $\sup_{x\le0}|v(x,t)-U(-x-ct-\xi_-)|\to0$.
+\end{enumerate}\end{theorem}
+Even data give the same statements on a half-line with a no-flux wall. By translation, $w$ may be replaced by any $w(\cdot-h)$.
+
+\begin{remark} General convergence theorems for monotone systems exist \cite{vvv,rtv}. We claim no priority for Theorem \ref{wave}. Here $F'(0)$ is reducible, because the only nonzero entry in each of its first two rows is on the diagonal. The proofs below do not use irreducibility at $0$.\end{remark}
+
+\subsection{Tools}
+\emph{Comparison and strong maximum principle.} The box $\{0\le v\le\kappa\}$ with $\kappa_i=\rho_i$ for $i\ge3$ and $\kappa_1,\kappa_2$ large is invariant, since $F(\kappa)\le0$. The comparison principle holds in $\C$. Call $v\in\C$ \emph{interior} if $v>0$ and $v_i<\rho_i$ for $i\ge3$. The states $\bar w$, $w^-$ and the values of $U$ and $w$ are interior. If $v^1\le v^2$ are $\C$-valued solutions and one of them has interior values,
+then for $t>0$ either $v^1\equiv v^2$ or $v^1<v^2$. Indeed the difference solves a linear cooperative system with matrix $\int_0^1F'(v^1+s(v^2-v^1))\,ds$. Its entries for the dependences $8\to3,4,7$; $7\to5$; $4,5\to2$; $2,5\to6$; $3,6\to1$; $1,6\to8$ are positive, because one endpoint of the segment is interior, and these dependences connect all indices. The same holds for stationary solutions. (Some condition of this kind is needed: if only $v_3$ and $v_4$ are nonzero initially, the other components stay $0$.)
+
+\emph{Positive vectors.} $F'(0)$ and $F'(w^-)$ are Hurwitz with nonnegative off-diagonal entries. Hence there are $p^\pm>0$ with $F'(0)p^+<0$ and $F'(w^-)p^-<0$. (Take $p=-J^{-1}(1,\dots,1)^\top$. Irreducibility is not needed.) Choose $Z$ so large that, with some $\kappa_0>0$, $F(U+\theta p^\pm)-F(U)\le-2\kappa_0\theta$ in each component for $\pm z\ge Z$ and small $\theta\ge0$, and the analogous bound holds for $-\theta$. Then let $p(z)>0$ be smooth, equal to $p^-$ for $z\le-Z$ and to $p^+$ for $z\ge Z$. The eigenvector $\bar q>0$ of $F'(\bar w)$ has eigenvalue $\bar\lambda>0$.
+
+\emph{Kinetics.} Solutions of $\dot y=F(y)$ from $y_0\in\C$ with $y_0>\bar w$ tend to $w^-$, and those with $y_0<\bar w$ tend to $0$. For small $\delta$ the solutions from $\bar w\pm\delta\bar q$ are monotone in time and converge to equilibria, so to $w^-$ and $0$. The solution from $\kappa$ decreases to $w^-$.
+
+\begin{lemma}[Trapping]\label{trap} There are $\beta,\sigma,q_0>0$ such that for $0<q\le q_0$ and $\xi\in\R$: if $v(x,0)\le U(x-\xi)+q\,p(x-\xi)$ for all $x$, then for all $t\ge0$
+\[v(x,t)\le U(z)+q e^{-\beta t}p(z),\qquad z=x-ct-\xi-\sigma q(1-e^{-\beta t}).\]
+Likewise $v(x,0)\ge U(x-\xi)-q\,p(x-\xi)$ implies $v\ge U(z)-qe^{-\beta t}p(z)$ with $z=x-ct-\xi+\sigma q(1-e^{-\beta t})$.\end{lemma}
+\begin{proof} Let $\theta(t)=qe^{-\beta t}$ and let $\bar v$ be the claimed upper bound. Using $cU'+DU''+F(U)=0$,
+\[\bar v_t-D\bar v_{xx}-F(\bar v)=-\sigma\beta\theta U'-(c+\sigma\beta\theta)\theta p'-\beta\theta p-\theta Dp''-[F(U+\theta p)-F(U)].\]
+For $|z|\ge Z$, $p'=p''=0$ and the bracket is at most $-2\kappa_0\theta$ in each component, by the choice of $Z$. With $\beta$ small the sum is $\ge\kappa_0\theta$, since $U'<0$. For $|z|\le Z$, $-U'\ge\kappa_1>0$ and the other terms are at most $C\theta$ in size as long as $\sigma\beta q\le1$, so a large $\sigma$, followed by a small $q_0$, makes the sum positive. Values stay below $\rho$ because $w^-_i<\rho_i$. For the lower bound use the positive part $[U-\theta p]^+$. For small $q_0$, negative entries occur only where $z>Z$, so the margin $\kappa_0\theta$ is available there. Replacing them by $0$ can lower a component $F_i$ only through the products $v_3v_6$ and $v_4v_5$, and only by $O(\theta^2)$ (in $F_3,\dots,F_8$ the factors $\rho_i-v_i$ stay positive), which the margin $\kappa_0\theta$ absorbs for small $q_0$. The positive part of a subsolution of this kind is a subsolution, as $0$ is a solution and $F$ is cooperative.\end{proof}
+
+\subsection{Proof of Theorem \ref{wave}}
+\emph{Step 1.} First bound $v_0$ from above by uniformly continuous data equal to $\kappa$ far to the left and to a constant $<\bar w$ far to the right, and similarly from below, so that translates are precompact. By the kinetics and comparison, applied to limits of translates $x\to\pm\infty$, for each small $q$ there is $T$ with $v(\cdot,T)\le w^-+qp$ everywhere, $v(x,T)\le qp$ for $x$ large, and $v(x,T)\ge w^--qp$ for $-x$ large. (Here $qp$ is evaluated with the constant vectors $p^\pm$, after adjusting $q$ by a constant factor.) Hence $U(x+\xi_0)-qp\le v(x,T)\le U(x-\xi_0)+qp$ for large $\xi_0$. Lemma \ref{trap} traps $v$ between two translates of the wave up to an error tending to $0$.
+
+\emph{Step 2.} Let $K$ be the set of limits of $v(\cdot+ct_n,t_n)$, $t_n\to\infty$. By Step 1 and parabolic estimates, the trajectory in the moving frame is precompact in the sup norm. So $K$ is compact and lies between two translates of $U$, and through each $\varphi\in K$ passes an entire solution in $K$ (in the moving frame). Let $\xi^*$ be the least $\xi$ with $\varphi\le U(\cdot-\xi)$ for all $\varphi\in K$. Suppose some $\varphi\in K$ differs from $U(\cdot-\xi^*)$. By the strong maximum principle its successor $\varphi_1\in K$ after unit time satisfies $\varphi_1<U(\cdot-\xi^*)$. For $R>0$ set $\eta(R)=\sup_{|y|\ge R-1}|U'(y-\xi^*)|/\min p$, so $\eta(R)\to0$. Fix $R$ with $2\sigma\eta\le\frac12$. For small $\varepsilon=\varepsilon(R)\le1$, with $2\varepsilon\eta\le q_0$, we have $\varphi_1\le U(\cdot-\xi^*+\varepsilon)$ on $[-R,R]$. Outside, $\varphi_1\le U(\cdot-\xi^*)\le U(\cdot-\xi^*+\varepsilon)+\varepsilon\eta p$. For some large $t_n$, therefore, $v(\cdot+ct_n,t_n)\le U(\cdot-\xi^*+\varepsilon)+2\varepsilon\eta p$. By Lemma \ref{trap} all later limits lie below $U(\cdot-\xi^*+\varepsilon/2)$, which contradicts the choice of $\xi^*$. So $K=\{U(\cdot-\xi^*)\}$. \qed
+
+\subsection{Proof of Theorem \ref{pulse}}
+\begin{lemma}\label{inst} Let $L\psi=D\psi''+F'(w)\psi$. For some $R$, the Dirichlet problem for $L$ on $(-R,R)$ has principal eigenvalue $\lambda_R>0$, with eigenfunction $\psi_R>0$.\end{lemma}
+\begin{proof} $F'(w(x))$ is cooperative and irreducible for each $x$, as $w$ is interior. So $\lambda_R$ and $\psi_R$ exist, and $\lambda_R$ increases with $R$. Suppose $\lambda_R\le0$ for all $R$. Then $\lambda_R\to\lambda\le0$. Normalise $|\psi_R(0)|=1$. By Harnack's inequality for cooperative, fully coupled elliptic systems, a subsequence converges to $\phi>0$ on $\R$ with $L\phi=\lambda\phi\le0$. Let $\chi=-w'$, so $L\chi=0$, $\chi(0)=0$ and $\chi>0$ on $(0,\infty)$. Choose $R_0$ with $F'(w)p^+<0$ for $x\ge R_0$. Let $k>0$ be least with $k\phi\ge\chi$ on $[0,R_0]$. Then $y=k\phi-\chi$ satisfies $Ly\le0$ and $\liminf_{x\to\infty}y\ge0$. On $[R_0,\infty)$ a negative minimum of $y_i/p^+_i$ is impossible since $F'(w)p^+<0$, so $y\ge0$ on $[0,\infty)$. Equality holds in some component at a point of $(0,R_0]$, since $\chi(0)=0<\phi(0)$. By the strong maximum principle $y\equiv0$, contradicting $y(0)>0$.\end{proof}
+
+\begin{lemma}[Sliding]\label{slide} Let $W$ be a bounded stationary solution with values in $\C$. (1) If $W\ge w$ and $W\not\equiv w$, then $W\ge w^-$. (2) If $0\le W\le w$ and $W\not\equiv w$, then $W\equiv0$.\end{lemma}
+\begin{proof} (1) Write $w_h=w(\cdot-h)$ and let $h_0\ge0$ be the supremum of those $h$ with $W\ge w_{h'}$ for $0\le h'\le h$. Suppose $h_0<\infty$. Then $W\ge w_{h_0}$. If $W\equiv w_{h_0}$, then $w_{h_0}\ge w$, so $h_0=0$ and $W\equiv w$, which is excluded. So $W>w_{h_0}$. Fix $R_1$, large uniformly for $h\in[h_0,h_0+1]$ in the sense used below. Then $W>w_h$ on $[-R_1,R_1]$ for $h$ slightly above $h_0$. Let $m=(w_h-W)^+$ on $|x|>R_1$. Then $0\le m\le w_h$, which is small there. Where $m_i>0$, $W_i=(w_h-m)_i$ and $W\ge w_h-m$, so cooperativity gives $F_i(W)\ge F_i(w_h-m)$ and
+\[D_im_i''\ge-\bigl[F_i(w_h)-F_i(w_h-m)\bigr]=-(Mm)_i,\]
+with $M$ close to $F'(0)$, off-diagonal entries $\geq 0$, and $Mp^+<0$. If $m\not\equiv0$, let $\theta>0$ be the maximum of $m_i/p_i^+$ over $i$ and $x$. It is attained, as $m\to0$ at infinity and $m=0$ at $|x|=R_1$. There $m_i''\le0$ but $-(Mm)_i\ge-\theta(Mp^+)_i>0$, a contradiction. So $W\ge w_h$ for $h$ slightly above $h_0$, which contradicts the choice of $h_0$. Hence $h_0=\infty$, and by symmetry $W\ge w_h$ for every $h\in\R$, that is, $W\ge w(0)$ as a constant vector.
+
+Since $w''(0)\le0$, $F(w(0))=-Dw''(0)\ge0$. The kinetic solution from $w(0)$ is nondecreasing and tends to an equilibrium $e\ge w(0)>0$, and $W\ge e$ by comparison. If $e=\bar w$, then $w\le w(0)\le\bar w$. By the strong maximum principle $w<\bar w$, and since $w\to0$ at infinity, $w\le\bar w-\delta\bar q$ for a small $\delta>0$. By comparison with the kinetics, which carries $\bar w-\delta\bar q$ to $0$, the stationary $w$ would vanish. So $e=w^-$.
+
+(2) The same argument with the roles exchanged, $m=(W-w_h)^+\le W\le w$, shows $W\le w_h$ for all $h$. The case $W\equiv w_{h_0}$ is excluded, as $w_{h_0}\le w$ forces $h_0=0$. Letting $h\to\infty$ gives $W\le0$.\end{proof}
+
+\emph{Proof of (a) and (b).} Let $v_0\ge w$, $v_0\not\equiv w$. Then $v(\cdot,1)>w$, so $v(\cdot,1)\ge w+\varepsilon\psi_R$ on $[-R,R]$ for small $\varepsilon$. Extend $\psi_R$ by $0$. Inside $(-R,R)$,
+\[D(w+\varepsilon\psi_R)''+F(w+\varepsilon\psi_R)=\varepsilon\lambda_R\psi_R+O(\varepsilon^2|\psi_R|^2)>0\]
+for small $\varepsilon$, because by Hopf's lemma the components of $\psi_R$ are comparable to each other up to the boundary. At $|x|=R$ the kink is convex. So $w+\varepsilon\psi_R$ is a subsolution. The solution starting from it increases in $t$ to a stationary $W\ge w$, $W\not\equiv w$, and $W\ge w^-$ by Lemma \ref{slide}. From above, $v$ is bounded by the kinetic solution from $\kappa$, which tends to $w^-$. This proves (b). For (a), $v(\cdot,1)\le w-\varepsilon\psi_R$ for small $\varepsilon$, which is nonnegative and is a supersolution by the same computation (the kink is now concave). The solution from it decreases to a stationary $W$ with $0\le W\le w$, $W\not\equiv w$, so $W\equiv0$. The convergence is uniform because the solutions are bounded by $w$, which vanishes at infinity.
+
+\emph{Proof of (c).} \emph{Upper bound.} $v_0$ lies below some data satisfying the hypotheses of Theorem \ref{wave}, so $v(x,t)\le U(x-ct-\xi_1)+o(1)$ uniformly in $x$, and similarly for the reflected wave.
+
+\emph{Lower bound.} Let $\theta=qe^{-\beta t}$ and $\zeta(t)=ct+\ell-\sigma q(1-e^{-\beta t})$, and set
+\[\underline v=\bigl[U(x-\zeta)+U(-x-\zeta)-w^--\theta\,p(|x|-\zeta)\bigr]^+ .\]
+The constants are chosen in this order: $\beta$ as in Lemma \ref{trap} and below $\mu c$, with $\mu$ from \eqref{expo}; then $\sigma$; then $q$ small; then $\ell_0$ and $\ell$ large, in particular $\ell-\sigma q\ge Z$, so that $p(|x|-\zeta)$ is constant near $x=0$.
+
+For small $\mu,\delta>0$ the function $\delta p^-e^{\mu z}$ satisfies $(D\mu^2+c\mu+F'(w^-))p^-<0$. Comparison on a left half-line gives
+\begin{equation}\label{expo}0\le w^--U(z)\le Ce^{\mu z}\qquad(z\le0).\end{equation}
+Take $x\ge0$, $A=U(x-\zeta)$, $B=U(-x-\zeta)$. Then $0\le w^--B\le Ce^{-\mu\zeta}$, so $|F(A)+F(B)-F(A+B-w^-)|\le C'e^{-\mu\zeta}$. Compared with Lemma \ref{trap}, $\underline v_t-D\underline v_{xx}-F(\underline v)$ has two new terms: this difference, and $\sigma\beta\theta U'(-x-\zeta)\le0$, which has the right sign. Since $\beta<\mu c$ and $\ell$ is large, $e^{-\mu\zeta}$ is at most a small multiple of $\theta$ for all $t$. So the margins in Lemma \ref{trap} absorb the difference, and negative entries, which are $O(\theta)$, again cost only $O(\theta^2)$. Hence $\underline v$ is a subsolution.
+
+For the initial comparison let $U(z)\le q\,p^+$ for $z\ge\ell_0$, $\ell_0\ge Z$, and put $R=\ell+\ell_0$. For $|x|\ge R$ the bracket at $t=0$ is $\le0$. For $|x|\le R$ it is at most $w^--qp$, which lies below $v(\cdot,T)$ for some $T=T(R)$ by (b). So $v(\cdot,T+t)\ge\underline v(\cdot,t)$.
+
+\emph{Conclusion.} For $x\ge0$, $v$ is trapped between two translates of the right-moving wave up to $o(1)$. Let $K$ be the set of locally uniform limits of $v(\cdot+ct_n,t_n)$. Its elements lie between two fixed translates of $U$ on all of $\R$, so $K$ is compact in the sup norm and is made of entire solutions in the moving frame. Define $\xi^*$ as in the proof of Theorem \ref{wave}, and suppose some element of $K$ differs from $U(\cdot-\xi^*)$. As there we find $\varphi_1\in K$, $R$, $\varepsilon$ and $\eta$ with $\varphi_1\le U(\cdot-\xi^*+\varepsilon)+\varepsilon\eta p$. We claim that for some large $n$
+\[v(y+ct_n,t_n)\le U(y-\xi^*+\varepsilon)+2\varepsilon\eta\,p(y-\xi^*+\varepsilon)\qquad\text{for all }y\in\R .\]
+Let $N$ be large. On $[-N,N]$ this follows from local uniform convergence. For $y\ge N$ it follows from the upper bound, whose right side is small there. For all $y\le-N$, including $y<-ct_n$, it follows from $v\le w^-+o(1)$ and $w^--U(y-\xi^*+\varepsilon)\le\varepsilon\eta\min p$. Lemma \ref{trap} now gives the same contradiction as before. So $K=\{U(\cdot-\xi^*)\}$, and with the trapping the convergence is uniform on $x\ge0$. This gives $\xi_+=\xi^*$. The left side is symmetric. \qed
+
+\begin{remark}[Numerical illustration] For one bistable parameter set, Gaussian data of width $6$ on a half-line switch from decay to growth at an amplitude between $0.0049$ and $0.0054$ of $w^-$. The front then moves at speed $1.1435$ (variation $2\times10^{-4}$) with a stationary profile. See \texttt{code/clotting\_wave.py}.\end{remark}
+
+\section{Delays in blood-cell production}
+Linearised models of stem-cell and blood-cell production lead to
+\begin{equation}\label{dde}x'(t)=-a\,x(t)-b\int_{[0,\infty)}x(t-\tau)\,d\eta(\tau),\end{equation}
+where $\eta$ is a probability measure with mean $E$. The expectation that, among all $\eta$ with mean $E$, the Dirac mass $\delta_E$ is the most destabilising is stated in \cite{bbm}. The formal conjecture there is the case $a=0$. For $a=0$ and bounded delays the result goes back to Krisztin \cite{kr}. Bernard and Crauste \cite{bc}, see also \cite{b09}, proved it for all $a$ and all $\eta$ with an exponential moment, by reduction to extremal two-delay distributions. We give a shorter proof that needs only a finite mean and also settles the critical mean. For $E$ below the critical value the extension is modest, as it could also be reached from \cite{bc} by approximation. The scaling homotopy used below is already in \cite{bc}.
+
+\begin{lemma}\label{trig} Let $0<\phi<\pi$ and $\mu=(\sin\phi-\phi\cos\phi)/\sin^2\phi$. For all $\theta\ge0$,
+\[ \theta-\frac{\phi}{\sin\phi}\sin\theta+\mu(\cos\theta-\cos\phi)\ \ge0,\]
+with equality only at $\theta=\phi$.\end{lemma}
+\begin{proof} Let $g(\theta)$ be the left side times $\sin^2\phi$. Then $g(\phi)=g'(\phi)=0$ and $g''(\phi)=\phi-\sin\phi\cos\phi>0$. Also $g(0)=(1-\cos\phi)(\sin\phi-\phi\cos\phi)>0$ and $g(\theta+2\pi)=g(\theta)+2\pi\sin^2\phi$, so it suffices to treat $[0,2\pi]$. There $g'$ is a constant minus a sinusoid of period $2\pi$. It has a simple zero at $\phi$, so exactly two zeros in a period, one a local minimum of $g$ (namely $\phi$) and one a local maximum. So the minimum of $g$ over $[0,2\pi]$ is attained only at $0$, $\phi$ or $2\pi$, and $g(0),g(2\pi)>0=g(\phi)$.\end{proof}
+
+\begin{theorem}\label{delay} Let $\eta$ have finite mean $E$, and suppose \eqref{dde} with $\eta$ replaced by $\delta_E$ is asymptotically stable. Then $D(\lambda)=\lambda+a+b\int e^{-\lambda\tau}d\eta$ has no zero with $\Re\lambda\ge0$. There is $C$ such that every solution with bounded continuous initial history $x_0$ satisfies $|x(t)|\le C\sup|x_0|$ for $t\ge0$ and $x(t)\to0$. Here $C$ depends only on $a,b,\eta$.
+
+If $b>|a|$ and $E$ equals the critical value $E_c=\arccos(-a/b)/\sqrt{b^2-a^2}$, the same conclusion holds for every $\eta\ne\delta_{E_c}$.\end{theorem}
+\begin{proof} By Hayes' theorem \cite{hayes}, stability for $\delta_E$ means either $a\ge|b|$ and $a>-b$, or $b>|a|$ and $E<E_c$. In the first case let $\Re\lambda\ge0$ and $D(\lambda)=0$. Then $|\lambda+a|\le|b|\le a$ forces $\lambda=0$, but $D(0)=a+b>0$. In the second case rescale time, replacing $a/b$ by $a$, $bE$ by $E$ and $\eta$ by the law of $b\tau$, so that $b=1$. Let $\phi=\arccos(-a)\in(0,\pi)$, so $E_c=\phi/\sin\phi$.
+
+For $\rho\in[0,1]$ let $D_\rho(\lambda)=\lambda+a+\int e^{-\rho\lambda\tau}d\eta$. It is continuous in $(\rho,\lambda)$ for $\Re\lambda\ge0$ and holomorphic in $\lambda$ for $\Re\lambda>0$. Its zeros there satisfy $|\lambda|\le1+|a|$. Suppose $D_\rho(i\omega)=0$. Since $D_\rho(0)=1+a>0$ we may take $\omega>0$. Let $X=\rho\omega\tau$ with $\tau$ distributed as $\eta$. Then $\E\cos X=-a=\cos\phi$ and $\E\sin X=\omega$. Taking expectations in Lemma \ref{trig} gives
+\[\rho\,\omega E=\E X\ \ge\ \frac{\phi}{\sin\phi}\,\E\sin X=\omega E_c,\]
+so $\rho E\ge E_c$. This is impossible if $E<E_c$. If $E=E_c$ it forces $\rho=1$ and $X=\phi$ almost surely, that is, $\eta=\delta_{E_c}$. So $D_\rho$ has no zero on the imaginary axis for any $\rho\in[0,1]$. By compactness and continuity there is $\epsilon>0$ such that $D_\rho\ne0$ for $0\le\Re\lambda\le\epsilon$ and all $\rho\in[0,1]$. The argument principle on $\{\Re\lambda>\epsilon,\ |\lambda|<2+|a|\}$ shows that the number of zeros with $\Re\lambda>0$ does not depend on $\rho$. It is $0$ at $\rho=0$, where the only zero is $-(1+a)<0$.
+
+Return to general $a,b$. Let $r$ be the resolvent of \eqref{dde}: $r'=-ar-b\,\eta*r$, $r(0)=1$. With $e(t)=e^{-t}$ and $k=(a-1)e+b\,e*\eta\in L^1(0,\infty)$ this reads $r+k*r=e$, and $1+\hat k(\lambda)=D(\lambda)/(\lambda+1)\ne0$ for $\Re\lambda\ge0$. By the half-line Paley--Wiener theorem for $L^1$ kernels \cite{gls}, $r\in L^1$. Then $r'\in L^1$, so $r$ is bounded and $r\to0$. By variation of constants $x=r\,x_0(0)+r*f$ with $f(t)=-b\int_{(t,\infty)}x_0(t-\tau)\,d\eta(\tau)$ and $|f(t)|\le|b|\sup|x_0|\,\eta((t,\infty))$. The function $f$ is bounded and tends to $0$, and $r\in L^1$, so $r*f\to0$ and $|r*f|\le|b|\,\|r\|_1\sup|x_0|$. One may take $C=\|r\|_\infty+|b|\,\|r\|_1$.\end{proof}
+
+\begin{remark} If $b\ne0$ and $\eta$ has no exponential moment, $r$ does not decay exponentially. Otherwise $1/D=\hat r$, hence $\int e^{-\lambda\tau}d\eta$, would be analytic near $0$, and Landau's theorem for positive measures would give an exponential moment. So the conclusion is asymptotic, not exponential, stability. The bound $E<E_c$ is optimal, since it is sharp for $\delta_E$. For means above $E_c$ other distributions can be marginal too. Distributions with infinite mean, and nonlinear models, are not covered.\end{remark}
+
+\section{Status of the evidence}
+Theorems \ref{cap}, \ref{wave}, \ref{pulse} and \ref{delay} are written proofs. They have not been refereed or formalised. Remark \ref{survey} and the numerical illustrations are floating-point computations and are not used in any proof. The literature search was not exhaustive. We found no earlier proof of Theorem \ref{cap}, or of Theorem \ref{delay} without the moment condition. We could not read the full text of \cite{kk}, which treats general delay densities and may overlap with Theorem \ref{delay}. Theorem \ref{wave} is credited to \cite{vvv} in \cite{ratto}. We could not consult the full texts of \cite{vvv,rtv}, which may also bear on Theorem \ref{pulse}(c).
+
+\begin{thebibliography}{9}
+\bibitem{benami} Y. Ben-Ami, G. W. Atkinson, J. M. Pitt-Francis, P. K. Maini, H. M. Byrne, Structural features of microvascular networks trigger blood flow oscillations, \emph{Bull. Math. Biol.} (2022), \href{https://doi.org/10.1007/s11538-022-01046-y}{doi:10.1007/s11538-022-01046-y}; arXiv:2203.02308v2.
+\bibitem{ratto} N. Ratto, M. Marion, V. Volpert, Existence of pulses for a reaction-diffusion system of blood coagulation, arXiv:1904.01839v1 (2019); \emph{Topol. Methods Nonlinear Anal.} (2020).
+\bibitem{vvv} A. I. Volpert, V. A. Volpert, V. A. Volpert, \emph{Traveling Wave Solutions of Parabolic Systems}, Amer. Math. Soc., 1994.
+\bibitem{rtv} J.-M. Roquejoffre, D. Terman, V. A. Volpert, Global stability of traveling fronts and convergence towards stacked families of waves in monotone parabolic systems, \emph{SIAM J. Math. Anal.} 27 (1996), 1261--1269.
+\bibitem{bbm} S. Bernard, J. B\'elair, M. C. Mackey, Sufficient conditions for stability of linear differential equations with distributed delay, \emph{Discrete Contin. Dyn. Syst. Ser. B} 1 (2001), 233--256.
+\bibitem{bc} S. Bernard, F. Crauste, Optimal linear stability condition for scalar differential equations with distributed delay, \emph{Discrete Contin. Dyn. Syst. Ser. B} 20 (2015), 1855--1876; arXiv:1405.7333.
+\bibitem{b09} S. Bernard, Distributed delays stabilize negative feedback loops, arXiv:0910.4520 (2009).
+\bibitem{kr} T. Krisztin, Stability for functional differential equations and some variational problems, \emph{Tohoku Math. J.} 42 (1990), 407--417.
+\bibitem{hayes} N. D. Hayes, Roots of the transcendental equation associated with a certain difference-differential equation, \emph{J. London Math. Soc.} 25 (1950), 226--232.
+\bibitem{kk} \'E. Kaslik, E.-A. K\"ok\"ovics, Stability and bifurcations in scalar differential equations with a general distributed delay, \emph{Appl. Math. Comput.} (2023), \href{https://doi.org/10.1016/j.amc.2023.128100}{doi:10.1016/j.amc.2023.128100}.
+\bibitem{gls} G. Gripenberg, S.-O. Londen, O. Staffans, \emph{Volterra Integral and Functional Equations}, Cambridge Univ. Press, 1990.
+\end{thebibliography}
+\end{document}
