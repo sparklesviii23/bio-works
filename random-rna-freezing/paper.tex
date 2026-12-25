@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,microtype,booktabs}
+\usepackage[margin=2.7cm]{geometry}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\title{Is the height exponent of frozen random RNA equal to $2/3$?\\ Exact ground states of long chains}
+\author{Pomirleanu Vlad-Andrei}\date{December 2026 (draft, not refereed)}
+\begin{document}\maketitle
+\begin{abstract}
+At low temperature random RNA freezes into a fold whose height grows as $L^\zeta$ with chain length $L$. Early numerical work found $\zeta\approx0.67$, close to $2/3$, without an explanation. Field theory with a locking assumption gives about $0.63$. We compute exact ground states of long chains with a pruned algorithm, mostly at 4,000 and 8,000 sites, for five kinds of disorder. In three models with independent pair energies, two observables have local exponents that drift towards values near $0.64$. With one power-law correction to scaling the fits give $\zeta$ between $0.60$ and $0.64$ and reject $2/3$. With two slowly decaying corrections they allow $0.50$ to $0.69$, so $2/3$ is not excluded. Four-letter sequences with equal pair energies behave differently: their pair counts keep a local exponent of $0.67$ to $0.68$ at all sizes. We also prove that, for independent energies with unbounded support and an exponential moment, the two ends of a chain pair with each other with probability bounded below for a positive fraction of all lengths. We do not derive $\zeta$.
+\end{abstract}
+\section{Question and models}
+A secondary structure on sites $1,\dots,L$ is a set of pairs $(i,j)$ in which each site occurs at most once and no two pairs cross. Pair $(i,j)$ has weight $\varepsilon_{ij}$. The ground state maximises the total weight. The height $h(x)$ is the number of pairs $(i,j)$ with $i\le x<j$, and $\bar h$ is its average over $x$. The exponent $\zeta$ is defined by $\E\bar h\sim L^\zeta$. The number of pairs of length of order $L$ also grows as $L^\zeta$.
+
+At zero temperature $\zeta\approx0.67$ was found in several studies, and \cite{mg} state that they are ``not aware of any rigorous or heuristic argument'' for $2/3$. The field theory of \cite{lw,dw} describes the freezing transition. As quoted in \cite{bwb}, its one-loop pairing exponent is about $11/8$, that is $\zeta\approx0.625$. The two-loop estimate of \cite{dw} is $\zeta=0.63\pm0.01$, where the error is only the spread of Pad\'e approximants. A locking conjecture carries the value over to the frozen phase. Simulations at finite temperature up to $L=4000$ found a pairing exponent near $1.36$ at low temperature \cite{bwb}, which corresponds to $\zeta\approx0.64$. So the numerical literature is itself divided.
+
+We use five models. In the first three all $\varepsilon_{ij}$ are independent: standard Gaussian, exponential, or uniform on $[0,1]$. In the other two each site carries one of four letters at random and only complementary letters pair. In the \emph{spread} version these pairs have independent uniform weights on $[0,1]$. In the \emph{equal} version all have weight $1$, plus a random term below $10^{-3}$ with $512$ levels that breaks most ties. There is no minimum loop length.
+
+\section{Algorithm}
+Let $E(i,j)$ be the best weight on $i,\dots,j$. Then $E(i,j)$ is the maximum of $E(i,j-1)$ and $E(i,k-1)+C_j(k)$ over $i\le k<j$, with $C_j(k)=\varepsilon_{kj}+E(k+1,j-1)$. A value $k$ matters only if $C_j(k)$ exceeds the best weight on $k,\dots,j$ among structures without the pair $(k,j)$. Otherwise superadditivity of $E$ makes it redundant for every $i$. This known type of pruning keeps the exact optimum. The surviving updates are vector operations on contiguous memory. All weights are integers in units of $2^{-13}$ ($2^{-19}$ for equal pair energies), so the arithmetic is exact. One matrix also yields the ground states of all dyadic blocks. The optimal weights agreed with a naive dynamic programme on 224 random instances of up to 90 sites in four of the models, and with full enumeration for those with 9 sites. A separately written program with a different random generator reproduced the mean heights and pair counts of the exponential and uniform models up to $L=2000$ within statistical error.
+
+\section{Results}
+The samples have 4,500 chains of 4,000 sites for each model (4,800 for spread sequences), 760 chains of 8,000 sites for each model with independent energies, and 50 Gaussian chains of 16,000 sites. Blocks of one chain are correlated, so all errors come from the scatter between chains.
+For each model we measure $\bar h$ and the number $n$ of pairs whose length lies between about $L/8$ and $L/2$. Both should grow as $L^\zeta$. The table gives the local exponents $\log_2[y(2L)/y(L)]$ with one standard error.
+\begin{center}\small\begin{tabular}{@{}llcccccc@{}}\toprule
+&&$L=125$&250&500&1000&2000&4000\\\midrule
+$\bar h$&Gaussian&0.672(1)&0.663(2)&0.657(3)&0.658(4)&0.638(5)&0.641(14)\\
+$\bar h$&exponential&0.656(1)&0.646(2)&0.644(3)&0.638(4)&0.638(5)&0.624(15)\\
+$\bar h$&uniform&0.698(1)&0.687(2)&0.678(3)&0.660(4)&0.660(5)&0.627(14)\\
+$\bar h$&sequence, spread&0.711(2)&0.695(2)&0.681(3)&0.671(4)&0.670(6)&--\\
+$\bar h$&sequence, equal&0.705(2)&0.693(2)&0.680(3)&0.683(4)&0.677(6)&--\\
+\midrule
+$n$&Gaussian&0.632(2)&0.634(2)&0.643(4)&0.636(5)&0.636(7)&0.671(18)\\
+$n$&exponential&0.612(2)&0.618(3)&0.628(4)&0.629(5)&0.639(7)&0.630(20)\\
+$n$&uniform&0.675(2)&0.666(2)&0.653(3)&0.642(5)&0.636(7)&0.651(20)\\
+$n$&sequence, spread&0.669(2)&0.668(3)&0.668(4)&0.652(5)&0.656(8)&--\\
+$n$&sequence, equal&0.670(2)&0.672(3)&0.670(4)&0.667(6)&0.676(8)&--\\
+\bottomrule\end{tabular}\end{center}
+\begin{figure}[t]\centering\includegraphics[width=\textwidth]{figure.pdf}\caption{Local exponents between $L$ and $2L$. Dashed line: $2/3$. Grey band: $0.63$ to $0.64$, the field-theory estimates.}\end{figure}
+Heights in all five models start high and fall. For the pair counts the exponential model rises from below, the uniform model falls from above and the Gaussian model hardly moves. The three lie between $0.636$ and $0.639$ at the step from $2000$ to $4000$. The next step agrees with this but has errors of $0.02$.
+
+We fitted $\log y=a_m+\zeta\log L+B_mL^{-\omega}$ with common $\zeta$ and $\omega$ and separate $a_m,B_m$ for each model $m$. We scanned $0.1\le\omega\le2$ and used the full covariance between block sizes.
+\begin{center}\small\begin{tabular}{@{}lllcccc@{}}\toprule
+Models&&$L\ge$&$\zeta$ (95\%)&$\omega$&$\chi^2/\mathrm{dof}$&same, $\zeta=\frac23$\\\midrule
+three independent&$\bar h$&125&0.613 (0.597--0.624)&0.22&46.9/39&517.9/40\\
+three independent&$\bar h$&250&0.626 (0.603--0.636)&0.32&34.4/32&173.8/33\\
+three independent&$n$&125&0.638 (0.636--0.639)&0.70&34.3/39&201.5/40\\
+three independent&$n$&250&0.638 (0.636--0.639)&1.07&23.0/32&77.2/33\\
+and spread sequences&$\bar h$&125&0.618 (0.603--0.627)&0.25&49.0/43&608.1/44\\
+and spread sequences&$\bar h$&250&0.622 (0.597--0.636)&0.27&36.7/35&216.1/36\\
+and spread sequences&$n$&125&0.641 (0.639--0.642)&0.52&69.7/43&220.2/44\\
+and spread sequences&$n$&250&0.640 (0.636--0.642)&0.67&37.3/35&87.8/36\\
+all five&$\bar h$&125&0.609 (0.597--0.621)&0.20&70.8/47&612.9/48\\
+all five&$\bar h$&250&0.613 (0.558--0.630)&0.20&51.5/38&224.6/39\\
+all five&$n$&125&0.645 (0.642--0.648)&0.37&125.3/47&221.2/48\\
+all five&$n$&250&0.642 (0.636--0.645)&0.40&58.3/38&88.8/39\\
+\bottomrule\end{tabular}\end{center}
+The intervals are statistical and conditional on this form. Heights prefer a slower correction and a lower $\zeta$ than pair counts. Fits that include the sequence models and all sizes are poor for pair counts, so a common $\zeta$ and $\omega$ does not describe all five models.
+
+\paragraph{Is $2/3$ excluded?} Not without an assumption on the corrections. With one correction term, fixing $\zeta=2/3$ raises $\chi^2$ by $471$ for heights and $167$ for pair counts in the three independent models. With two terms, $L^{-\omega_1}$ and $L^{-\omega_2}$, and $\omega_i\ge0.1$, it rises by only $3.0$ and $0.2$. The 95\% range from heights is then $0.50$ to $0.69$. Fitting both observables together with their full covariance gives $0.48$ to $0.68$. The fits at $2/3$ use two slow terms, with $\omega=0.1$ and $0.2$. We find them contrived, but the data do not rule them out. Nor do the largest sizes alone decide: for $L\ge1000$ the pair counts are compatible with $2/3$. So the data favour $\zeta\approx0.63$ to $0.64$ on grounds of simplicity only. A theory of the leading correction exponent, or much longer chains, would be needed to decide.
+
+\paragraph{Equal pair energies.} In this model the pair counts have local exponents between $0.667$ and $0.676$ at every size, with no visible drift, and each observable alone fits $2/3$. The heights fall as in the spread model and end slightly higher. The optimum is highly degenerate before ties are broken. The model may cross over late, or it may belong to a different class. We cannot tell which. Early estimates near $2/3$ are what one expects from this model, or from short chains in the others.
+
+\section{A rigorous fact about chain ends}
+Let the $\varepsilon_{ij}$ be independent copies of a variable $\varepsilon$ with a continuous law, $\E e^{\lambda\varepsilon}<\infty$ for some $\lambda>0$, and $\PP(\varepsilon>x)>0$ for all $x$. This covers the Gaussian and exponential models. Let $\pi_n$ be the probability that sites $1$ and $n$ are paired in the ground state on $n$ sites.
+\begin{theorem}There is $c>0$ such that $\pi_n\ge c$ for a set of lengths $n$ of lower density at least $\frac12$.\end{theorem}
+\begin{proof}Let $e_n=\E E(1,n)$. There are at most $4^n$ structures, each with at most $n/2$ pairs. With $\Lambda=\max(1,\E e^{\lambda\varepsilon})$, the union of the exponential moments gives $\E e^{\lambda E(1,n)}\le4^n\Lambda^{n/2}$. By Jensen's inequality $e_n\le An$ with $A=\lambda^{-1}(\ln4+\frac12\ln\Lambda)$. Put $\delta_n=e_n-e_{n-1}$. It is nonnegative, because adding a site cannot lower the optimum, and $\sum_{n\le N}\delta_n\le AN$.
+
+Let $E^\circ$ be the best weight on $1,\dots,n$ among structures without the pair $(1,n)$, and $X=E^\circ-E(2,n-1)$. Then $0\le X\le E(1,n)-E(2,n-1)$, so $\E X\le\delta_n+\delta_{n-1}$. The pair $(1,n)$ is in the ground state if and only if $\varepsilon_{1n}>X$, up to ties of probability zero. Here $X$ is a function of the other weights and is independent of $\varepsilon_{1n}$. If $\delta_n+\delta_{n-1}\le4A$, Markov's inequality gives $\PP(X\le8A)\ge\frac12$, and so $\pi_n\ge c:=\frac12\PP(\varepsilon>8A)>0$. The sum of $\delta_n+\delta_{n-1}$ over $2\le n\le N$ is at most $2AN$. So at most $N/2$ of these $n$ violate the condition.\end{proof}
+The bound $c$ is tiny. Measured over all intervals of a chain of 4,000 sites, the frequency is 0.123 for Gaussian, 0.145 for exponential, 0.187 for uniform weights, and it falls by about $1\%$ when the length is doubled. By contrast, a pair of length $l$ deep inside a long chain occurs with probability of order $l^{\zeta-2}$. We attribute the difference to the condition that the interval decouples from the rest.
+
+\paragraph{Status.} The theorem is elementary and may be known. Nothing here is a derivation of $\zeta$.
+\begin{thebibliography}{9}
+\bibitem{mg} C. Monthus, T. Garel, Freezing transition of the random bond RNA model: statistical properties of the pairing weights, \emph{Physical Review E} 75 (2007), 031103; arXiv:cond-mat/0611611.
+\bibitem{lw} M. L\"assig, K. J. Wiese, Freezing of random RNA, \emph{Physical Review Letters} 96 (2006), 228101.
+\bibitem{dw} F. David, K. J. Wiese, Field theory of the RNA freezing transition, \emph{Journal of Statistical Mechanics} (2009), P10019; arXiv:0906.1472.
+\bibitem{bwb} W. D. Baez, K. J. Wiese, R. Bundschuh, On the behavior of random RNA secondary structures near the glass transition, \emph{Physical Review E} 99 (2019), 022415; arXiv:1808.02351.
+\end{thebibliography}
+\end{document}
