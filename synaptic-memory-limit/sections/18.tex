@@ -1,0 +1,62 @@
+\section{The seven-state bound near reversibility}\label{the-seven-state-bound-near-reversibility}
+
+A uniform numerical error is too expensive when the sector angle tends to zero. Expansion about the symmetric part exposes the first nonzero change in the norm and keeps the remainder proportional to a power of the angle.
+
+For \(F(z)=ze^{1-z}\), let \(A=H+J\) be a real operator on a finite-dimensional real Hilbert space, with \(H\) symmetric positive definite, \(J\) skew symmetric. Put \[\kappa=\|H^{-1/2}JH^{-1/2}\|,\quad q=\kappa^2,\quad u=q/(1+q).\] \textbf{Lemma.} For \(0\le u\le1/1000\) one has \[\|F(A)\|\le1+0.665q\le (1-2u/3)^{-1}.\] Thus the trace estimate of Section~7 proves \(|tS(t)|\le 6/e\) in this range for seven states. Every terminating decimal used below stands for a rational number.
+
+\subsection{Expansion and the spectral gap from the maximizer}\label{expansion-and-the-spectral-gap-from-the-maximizer}
+
+The case \(q=0\) is immediate. Otherwise \(q\le1/999\). Work in an orthonormal basis with \(H\) diagonal, with entries \(\lambda_i>0\). Write \(B=H^{-1/2}JH^{-1/2}/\kappa\), so \(\|B\|=1\). On the two rays \(z=r e^{\pm i\alpha}\), \(r>0\), \(\cos\alpha=1/3\), set \[D_z=\sqrt H(zI-H)^{-1},\qquad R_z=H(zI-H)^{-1}.\] Scalar maximization gives \[\|D_z\|\le d_r=\sqrt3/(2\sqrt r),\qquad \|R_z\|\le h=3/(2\sqrt2).\] For \(D_z\) the squared denominator divided by \(\lambda\) is \(\lambda+r^2/\lambda-2r/3\), minimized at \(\lambda=r\). For \(R_z\) use the distance from 1 to the ray \(z/\lambda\).
+
+The spectrum of \(A\) lies inside the sector, since \(|\Im x^*A x|\le \kappa\Re x^*A x\) and its real part is positive on nonzero \(x\). Integrate \(F(z)(zI-A)^{-1}\) on the positively oriented boundary of the sector with factor \(1/(2\pi i)\). The outer and inner circles vanish in the limits by exponential decay and invertibility at zero. The formula follows from Cauchy's formula on Jordan blocks. Expanding the resolvent gives \[F(A)=F(H)+\sum_{j\ge1}\kappa^j T_j,\qquad
+ T_j=\int\frac{F(z)}{2\pi i}\,D_z B(R_z B)^{j-1}D_z\,dz.\] Indeed \(\kappa h<1\), and \(|F(z)|=er e^{-r/3}\), so integration term by term is justified by the geometric norm bound \(\|T_j\|\le (9e/(4\pi))h^{j-1}\). The even terms are symmetric and odd ones skew symmetric by transposition. Denote the symmetric and skew parts of \(F(A)\) by \(E,O\), respectively. Summing the bounds with ratio \(qh^2\) gives \[\|E-F(H)\|\le2.1q,\qquad
+ \|E-F(H)-qT_2\|\le2.4q^2,\qquad
+ \|O/\kappa-T_1\|\le2.3q .
+ \tag{1}\]
+
+For each real unit vector \(x\) let \[d^2=\langle x,(I-F(H))x\rangle.\] Compare the outer resolvents on this vector with \((z-1)^{-1}\) since \(F(1)=1\). The required estimate is \[\|(D_z-(z-1)^{-1}I)x\|\le
+ d\,d_r \frac{1+r}{|1-z|}.
+ \tag{2}\] To see this put \(\lambda=a^2>0\). First \[(1-a)^2\le(1+a^2-a)(1-F(a^2)).\] Indeed \(e^{\lambda-1}\ge\lambda+(\lambda-1)^2/4\ge\lambda+a(a-1)^2\). The first inequality follows by Taylor's integral remainder, since \(\int_0^1(1-s)e^{-s}ds=1/e>1/4\), and the second uses \((1+a)^2\ge4a\). Next the numerator of \(a/(a^2-z)-1/(1-z)\) over the common denominator is \((1-a)(a+z)\). One has \[4r(1+a^2-a)|a+z|^2\le 3(1+r)^2|a^2-z|^2.\] Indeed three times the right side minus three times the left side equals, with \(p=a^2-r\), \[9(1+r^2)p^2+6rp^2+8a^2r^2+4ar(a^2+r^2)+8ar(1-r)p .\] This is nonnegative by \(1+r^2\ge (1-r)^2\) and completing a square. These scalar estimates prove (2) by summation.
+
+\subsection{The leading coefficient}\label{the-leading-coefficient}
+
+Write \(v=Bx\) and define functions \[b(\lambda)=\frac{\lambda(1-F(\lambda))}{(\lambda-1)^2},
+ \qquad a(\lambda)=\frac{\sqrt\lambda(F(\lambda)-1)}{\lambda-1}\] with continuous values at one. Then \[\begin{aligned}
+ \|T_1x-a(H)v\|&\le 2.9d,\\
+ \left|\langle x,T_2x\rangle-\sum_i b(\lambda_i)v_i^2\right|&\le 6.2d.
+ \end{aligned}
+ \tag{3}\] For the first line replace the rightmost \(D_z x\) by \((z-1)^{-1}x\). For the second line do so at both ends using a telescoping difference. Cauchy's divided differences yield the displayed leading terms. Explicitly, the quadratic term uses \(x^T B= -v^T\) and the integral of \(F(z)\lambda/[(z-\lambda)(z-1)^2]\), which equals \(-b(\lambda)\) since \(F'(1)=0\).
+
+For each replacement the norm estimates (2) and \(\|D_z\|\le d_r\), \(|1-z|^{-1}\le d_r\) give the error bound \[d\,\frac{3e}{4\pi}\, h^{j-1}
+ \int_0^\infty e^{-r/3}
+       \frac{1+r}{\sqrt{1+r^2-2r/3}}\,dr,\qquad j=1,2 .\] The integral is below \(4.4\) by the rational check below. This gives bounds \(2.9d,3.1d\) per replacement.
+
+For every \(\lambda>0\), \[b(\lambda)+\frac{a(\lambda)^2}{1+F(\lambda)}
+ =\frac{2\lambda(1-F(\lambda))}{(\lambda-1)^2(1+F(\lambda))}
+ \le0.636.
+ \tag{4}\] This scalar inequality is verified below. Also \(a^2/(1+F)\) is at most half the expression in (4), hence \(\|(I+F(H))^{-1/2}a(H)v\|\le 0.565\).
+
+\subsection{Schur complement}\label{schur-complement}
+
+The largest eigenvalue of the real symmetric block operator \[\begin{pmatrix} E&-O\\ O&-E\end{pmatrix}\] equals \(\|F(A)\|\), by conjugating the symmetric dilation with off-diagonal entries \(F(A),F(A)^T\) by a sum/difference basis change. To bound it by \(C=1+0.665q\), it suffices to show \[\langle x,E x\rangle +\langle Ox,(C I+E)^{-1}Ox\rangle\le C\] for each unit \(x\). Indeed, \(CI+E\succeq(1-2.1q)(I+F(H))>0\) by (1).
+
+Set \(k=(1-2.1q)^{-1}\), \(a_0=0.565\). The left side is at most \[1-d^2+
+ q\left[0.636+6.2d+2.4q+(k-1)a_0^2+
+ k\left\{2a_0(2.9d+2.3q)+(2.9d+2.3q)^2\right\}\right].\] This follows from (1), (3), (4) and \(\|v\|\le1\), preserving the combined leading coefficient before bounding the error terms. Completing the square in \(d\) bounds this by \(1+qR\), where \[R=0.636+2.4q+(k-1)a_0^2+
+ k\left[2a_0(2.3q)+(2.3q)^2\right]
+ +\frac{q[3.1+2.9k(a_0+2.3q)]^2}{1-2.9^2 kq}.\] The denominator is positive and \(R\) is increasing up to \(q=1/999\). At that endpoint \(R<0.665<2/(3+q)\). This proves the lemma.
+
+\subsection{Scalar certificate}\label{scalar-certificate}
+
+The certificate uses only Python standard-library exact integers and fractions. For (4), \(\lambda\ge6\) follows from \(2\lambda/(\lambda-1)^2\le12/25\). For \(0\le\lambda\le6\), after clearing the denominator replace \(F(\lambda)\) by \(\lambda\sum_{k=0}^{29}(1-\lambda)^k/k!\), a lower bound by Taylor's theorem. Its coefficient in the cleared expression is positive. Divide out the exact factor \((\lambda-1)^2\) and check positive Bernstein coefficients on each of the six unit subintervals, using the conversion in Section~8.
+
+For the integral below (3), the rational factor times the reciprocal square root increases up to \(r=1\) and decreases thereafter by differentiation. Use its larger endpoint value on grid intervals of step \(1/8\) up to 6, then nodes \(7,8,10,12,16,20\), then the value at 20 on the tail. These endpoint upper bounds use integer square roots rounded upwards. Integrals of \(e^{-r/3}\) are bounded by endpoint values of the odd and even Taylor polynomials through degrees 29 and 30. The remaining estimates use \(e<2.72,\ \pi>3.14,\ h<1.061\).
+
+Replay from the proofs directory with
+
+\begingroup\small
+\begin{verbatim}
+python3 peaks/tiny_cert.py
+\end{verbatim}
+\endgroup
+\clearpage

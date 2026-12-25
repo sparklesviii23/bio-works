@@ -1,0 +1,48 @@
+\begingroup\setlength{\parskip}{3pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\section{Counterexamples from eight states}\label{counterexamples-from-eight-states}
+
+A directed cycle can carry a stationary current. On one leg, opposing flows can be much larger than this current. Their contributions to the marked response add even though their contributions to the net current nearly cancel.
+
+The calculation uses stationary flows at unit event rate with equiprobable inputs.
+
+Fix \(M=n+2\), \(n\ge2\). Use states \(A=x_0,x_1,\ldots,x_{n-1},B,C\) with all signs positive except \(C\). Choose rates \(a,b,c>0\), \(J=(1/a+1/b+1/c)^{-1}\). Put mass \(\epsilon\) at each \(x_i\) with \(1\le i\le n-1\) and distribute the remaining mass over \(A,B,C\) in proportions \(J/a,J/b,J/c\). Take \(0<\epsilon<1/(n-1)\) and \(X=1/\epsilon\).
+
+Specify off-diagonal stationary fluxes in rescaled time. Each edge \(x_{i-1}\to x_i\) has forward flux \(X+J\) and reverse flux \(X\). The three remaining edges \(x_{n-1}\to B\), \(B\to C\), \(C\to A\) have flux \(J\). These flows balance. Divide each by its source mass to form a generator \(Q\), with diagonals completing zero row sums. Assign every forward path edge and the exit to \(B\) to depression, and every reverse path edge and \(C\to A\) to potentiation. First assign \(B\to C\) to potentiation. For the weight-monotone version assign that one edge to depression instead. Given \(t\) large enough, the assigned update probabilities are \(2Q_{ij}/t\) on their respective edges, holding otherwise. The mean matrix is \(I+Q/t\), so the output at age \(t\) uses \(h(1)\), where \(h(s)=e^{sQ}w\). The rescaled signal \(tS(t)\) is the sum over edges of flux times signed destination-minus-source difference at \(s=1\).
+
+Write \(d_i=h_{x_{i-1}}-h_{x_i}\). For \(s\) in any compact interval bounded away from zero the speed lemma gives uniformly bounded \(h'(s)\) at fixed \(M\). On the interior path the equations are \[Xd_{n-1}=J(h_{x_{n-1}}-h_B)+O(\epsilon),\qquad
+ Xd_i=(X+J)d_{i+1}+O(\epsilon)\quad(i<n-1).\] Thus all path values differ from \(h_A\) by \(O(\epsilon)\) and \(Xd_i=J(h_A-h_B)+O(\epsilon)\). The three slow coordinates tend to the solution of the directed cycle with rates \(a,b,c\). To check the initial value and convergence, sum the time derivatives weighted by the stationary masses on the path, including \(A\). The resulting derivative is \(J(h_B-h_A)\) by balance. The other two weighted derivatives are \(J(h_C-h_B)\) and \(J(h_A-h_C)\). All three weighted quantities are equi-Lipschitz up to zero. The first differs from its \(A\) contribution by at most \((n-1)\epsilon\). Passing to the limit in the integrated equations and using uniqueness gives the assertion.
+
+Let \(H=e^G(1,1,-1)^T\) for the three-state cycle generator \(G\). Each internal path edge pair contributes \((2X+J)d_i\), tending at age one to \(2J(H_A-H_B)\). Adding the last three edges gives the limit \[2nJ(H_A-H_B)-2\chi J(H_C-H_B),\] where \(\chi=0\) in the first version and \(\chi=1\) for weight monotonicity.
+
+The exact checker ring.py uses \(G=4(K-I)\) with \(K\) stochastic. It sums through order 50 of the Poisson series and bounds the rest by the first omitted term times \(1/(1-4/52)\). The same geometric comparison encloses \(e^{-1}\) and \(e^{-4}\) by reciprocation.
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\renewcommand{\arraystretch}{0.96}
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2143}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2143}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2857}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2857}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Restriction
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Rates \(a,b,c\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+First \(M\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Lower bound on limiting ratio to \((M-1)/e\) there
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Unrestricted & 0.606, 3.174, 0.605 & 8 & 1.00624753 \\
+Weight-monotone & 0.601, 3.114, 0.582 & 9 & 1.00958295 \\
+\end{longtable}\endgroup
+}
+
+In both cases the slope in \(M\) exceeds \(0.43>1/e\). Thus each strict inequality holds at every larger \(M\), and at some fixed sufficiently small positive \(\epsilon\) for each such \(M\). At that \(\epsilon\) the construction works for every sufficiently large target age \(t\). The model may depend on \(t\), as required for the pointwise envelope. This calculation alone gives no decision for eight states subject to weight monotonicity.
+\clearpage
+
+\endgroup

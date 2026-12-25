@@ -1,0 +1,52 @@
+\section{Scalar inequality for the occupation fraction}\label{scalar-inequality-for-the-occupation-fraction}
+
+The previous reduction retains two constraints on the random fraction of time spent in ordinary excursions. Using both gives a scalar inequality that holds for every admissible distribution.
+
+Put \(D(z)=\sum_{n\ge1,\ n\ {\rm odd}}e^{-n^2z}\) and \(D_*=\sup_{z>0}zD(z)\). Only \(D_*>0.368\) and its definition will be needed. The numerical lower bound follows already from \(e^{-1}+e^{-9}>0.368\), for example using \(e<2.718282\) by the Taylor series. Take \(0<p<1,\ v>0,\ q=p^2/[4(1-p)]\), and define \[F(u)=\frac{pv}{D_*}\min\left\{D(vu),\
+       \sum_{n\ge1}n e^{-n^2vu-nqv(1-u)}\right\},
+       \quad 0\le u\le1,\] with \(D(0)=+\infty\).
+
+\textbf{Lemma.} Let \(0<b\le1\) and \(0\le U\le1\) have \[\mathbb E U\ge b,\qquad
+ b\Pr(U\le u)\le(1-b)\frac{u}{1-u}\quad (0\le u<1).\] Then \(b\mathbb E F(U)\le1\).
+
+\subsection{Reductions}\label{reductions}
+
+Always \(F(u)\le p/u\) for \(u>0\). The distributional hypothesis implies for any nonnegative nonincreasing \(H\) on \([0,1]\) \[b\mathbb E H(U)\le(1-b)\int_0^b H(u)\frac{du}{(1-u)^2},
+ \qquad 0<b<1 .
+ \tag{1}\] Indeed the law with density \((1-b)/(b(1-u)^2)\) on \([0,b]\) has the largest allowed cumulative distribution. Apply monotonicity via quantiles. If \(b=1\), \(U=1\) almost surely and the lemma is immediate.
+
+For \(p\le0.19\), take \(r=0.19\). On \(u\ge r\) use \(F\le p/r\), and on \(u<r\) apply (1) with \(pv D(vu)/D_*\) cut off at \(r\). Thus \[b\mathbb E F(U)
+ \le b p/r + (1-b)\frac{p}{0.368(1-r)^2}\,\frac{\pi^2}8\le1 .\] This uses \(\int_0^\infty D(s)\,ds=\sum_{n\ {\rm odd},n>0}n^{-2}=\pi^2/8\).
+
+For \(v\le 1/8\), use \(D(x)\le\sqrt\pi/(4\sqrt{x})<0.444/\sqrt{x}\). Indeed Gaussian Poisson summation on the odd integers gives the first expression multiplied by \(1+2\sum_{m\ge1}(-1)^m e^{-\pi^2 m^2/(4x)}\le1\). By (1), \[b\mathbb E U^{-1/2}\le\sqrt b+(1-b)\operatorname{artanh}\sqrt b
+ \le 2\sqrt b .\] Consequently \(b\mathbb E F(U)\le 0.888\sqrt v/0.368<1\).
+
+For \(v\ge128\), assume \(p\ge0.19\), and use \(r=1/10\). On \(u\ge r\), the bound \(D(vu)\le e^{-vr}/(1-e^{-8vr})\) gives \(F<1\) because \(v e^{-v/10}\) decreases here and \(128e^{-12.8}/[0.368(1-e^{-102.4})]<1\). On \(u<r\), use the decreasing upper bound obtained by replacing \(1-u\) in the second series by \(1-r\), cut off at \(r\). Its contribution in (1) is at most \[(1-b)\frac{p}{0.368(1-r)^2}
+ \sum_{n\ge1}\frac{e^{-nqv(1-r)}}n
+ \le(1-b)\frac{4}{0.368(1-r)^3pv}<1-b.\] Here the sum is at most \(1/(e^{qv(1-r)}-1)\le1/(qv(1-r))\).
+
+\subsection{A two-parameter certificate}\label{a-two-parameter-certificate}
+
+It remains to consider \(1/8\le v\le128\). For \(0.19\le p\le0.95\), on each cell with upper endpoint \(P\) for \(p\) put \(A=P,\ \lambda=1.3\). Let \[H(u)=\sup_{s\in[u,1]}[F(s)-A-\lambda(1-s)]_+,\qquad
+ I=\int_0^1 H(u)\frac{du}{(1-u)^2}.\] This vanishes in the integrand for \(u\ge P/\lambda\) because \(F(s)\le P/s\). By (1) and the mean hypothesis, \[b\mathbb E F(U)\le Ab+\lambda b(1-b)+(1-b)I .\] It suffices that \[I\le A-\lambda+2\sqrt{\lambda(1-A)} .
+ \tag{2}\] Indeed \(A+(1-A)/(1-b)-\lambda b\) is at least this right side by the arithmetic-geometric mean inequality.
+
+For \(p\ge0.95\), it suffices to show \(F(u)\le p+1-u\). This follows from \(p/u\) for \(u\ge p\), and for \(u\le p\) the stronger estimate is \(F(u)\le p(2-u)\). In this last range use \[q(1-u)\ge\max\{(0.95)^2(1-u)/(4\cdot0.05),\ (0.95)^2/4\}.\] The mean hypothesis then gives \(b\mathbb E F(U)\le b(p+1-b)\le1\).
+
+\subsection{Rational verification}\label{rational-verification}
+
+Run the following at the proofs directory.
+
+\begingroup\small
+\begin{verbatim}
+python3 refine/scalar/verify.py
+\end{verbatim}
+\endgroup
+
+For each cell \(p\in[a,P],\ v\in[v_0,V],\ u\in[l,h]\) the routine uses lower bounds \(x\le vu,\ y\le qv(1-u)\) from \(v_0 l\) and \(v_0a^2(1-h)/(4(1-a))\), with the preceding extra lower bound in the high range. The inequalities used in score are \[D(x)\le\min\left\{\frac{0.444}{\sqrt x},\frac{e^{-x}}{1-e^{-8x}}\right\},
+ \qquad
+ \sum_{n\ge1} n e^{-n^2x-ny}\le
+ \frac{e^{-x-y}}{(1-e^{-3x-y})^2}.\] The latter uses \(n^2\ge1+3(n-1)\). The geometric bound on \(D\) uses \((2k+1)^2\ge1+8k\). The code may omit one of the bounds when its denominator is small. It multiplies the minimum by \(V/0.368\), obtaining an upper bound on \(F/p\). In the high range it compares this to \(2-h\). In the middle range it multiplies by \(P\), caps by \(P/l\) when possible, and subtracts \(P+\lambda(1-h)\). Traversing the \(u\)-bins from right to left, the running maximum with zero bounds \(H\) on each entire bin. The exact integration weight is \((h-l)/[(1-h)(1-l)]\); the last bin is always in the zero tail of \(H\).
+
+The denominator is \(10^{12}\). Multiplications and divisions round outward, with the integer square root giving a lower bound. The exponential upper bound is \(e^{-z}\le(1+z/32768)^{-32768}\) using fifteen successively upward-rounded squarings. The checker starts with ten dyadic \(v\)-intervals and the two indicated \(p\)-ranges. It recursively splits both children of any uncertified interval, using only \(v\)-splits in the high range. The depth limit raises an exception. All 506 \(u\)-bins are used as required by the two tests. The final counts are 644 middle cells and 30 high cells. The minimum positive margins in (2) and the high test, respectively, exceed \(0.0000338\) and \(0.0001059\).
+\clearpage

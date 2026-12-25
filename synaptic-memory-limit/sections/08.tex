@@ -1,0 +1,49 @@
+\section{The proposed late-time bound through six states}\label{the-proposed-late-time-bound-through-six-states}
+
+The preceding norm estimate loses too much at six states. Here the evolution of the norm and its derivative is bounded simultaneously. Polynomial inequalities certify the resulting energy estimate for the entire range of angles.
+
+Apply the graph estimate of Section~7. For every irreducible model on \(2\le M\le6\) states and every \(t>0\), it gives \[|t S(t)|\le (M-1-4u)\,\|Ae^{-A}\|,
+ \qquad A=t(I-K),\quad u=\sin^2\theta ,\] where the norm acts on the real mean-zero subspace of \(L^2(\pi)\), \(H=(A+A^*)/2\) is positive definite there, \(J=(A-A^*)/2\), and \(\tan\theta=\|H^{-1/2}JH^{-1/2}\|\).
+
+In this setting \(\theta\le \pi/2-\pi/M\). Indeed, decompose the balanced off-diagonal flows \(t\pi_i K_{ij}\) into nonnegative multiples of directed simple cycles, repeatedly subtracting the minimum flow on a cycle until no edges remain. Every positive balanced flow contains such a cycle by following positive edges. On a cycle of length \(k\) the corresponding form is that of \(I-\text{shift}\) in counting measure. The Fourier basis gives eigenvalues \(1-e^{2\pi i j/k}\), \(0\le j<k\), all obeying \(|\Im z|\le \cot(\pi/k)\Re z\). Thus the same inequality with \(k=M\) holds for each complex quadratic form on a cycle and for their sum. Changing variables by \(H^{1/2}\) proves the claimed angle bound. In particular \(0\le u\le3/4\).
+
+Every such real operator satisfies the following estimate \[\|Ae^{-A}\|\le\frac{e^{-1}}{1-4u/5}.\] It follows that \(|t S(t)|\le(M-1)/e\), since \(M-1\le5\). Reducible stationary models follow by convex combinations over closed classes, with singletons contributing zero. The reversible path construction in Section~7 supplies the limiting equality.
+
+\subsection{An energy inequality}\label{an-energy-inequality}
+
+Fix any real vector \(x\) in the mean-zero subspace. At \(0\le s\le1\) set \(f=e^{-sA}x\), and define \[p=\|f\|^2,\quad E=\langle f,H f\rangle,\quad r=\|Af\|^2,\quad
+ W=\langle Af,H Af\rangle,\quad Z=\langle Af,H f\rangle .\] Then \(p'=-2E,\ E'=-2Z,\ r'=-2W\). The vectors \(H^{1/2}f\) and \(H^{-1/2}J f\) are orthogonal, of lengths at most \(\sqrt E\) and \(\tan\theta\sqrt E\). Their inner products with \(H^{1/2}Af\) are \(Z\) and \(r-Z\). Consequently for differentiable real functions \(b,c\), \[\begin{aligned}
+ \frac{d}{ds}(p+2bE+cr)
+ &=-2(1-b')E+(c'-4b)Z+c'(r-Z)-2cW\\
+ &\le -2(1-b')E+\sqrt{(c'-4b)^2+\tfrac{u}{1-u}(c')^2}\sqrt{EW}-2cW .
+ \end{aligned}\] The right side is nonpositive on \(0<s\le1\) whenever \[c>0,\qquad c(1-b')\ \ge\ (b-c'/4)^2+\tfrac{u}{1-u}(c'/4)^2 .
+ \tag{1}\] With \(b(0)=c(0)=0\), integration gives \[\|x\|^2\ge\|f(1)+b(1)Af(1)\|^2+
+             (c(1)-b(1)^2)\|Af(1)\|^2.\] It suffices to obtain (1) with \[c(1)-b(1)^2\ \ge\ e^2(1-4u/5)^2.
+ \tag{2}\]
+
+\subsection{Rational certificate}\label{rational-certificate}
+
+Write \(y=4u/3\), so \((s,y)\) ranges over the unit square. Define the two bivariate polynomials \(B,G\) by parameters.txt. Its header gives a common denominator and the two polynomial degrees. The next seven rows are the coefficient numerators of \(B\), the last seven those of \(G\). Row \(i\), column \(j\), indexed from zero within each matrix, multiplies \(s^i y^j\). Set \[e_s=e^{2s},\quad h_s=\frac{1+(2s-1)e_s}{s^2},\qquad
+ b=(1-s)e_s-1+u s B,\qquad c=s^2(h_s+uG)\] with \(h_0=2\). These satisfy the initial conditions. Put \(B_p=B+sB_s,\ G_p=2G+sG_s,\ D=B-G_p/4\), where subscripts on the polynomials indicate \(s\)-derivatives in \(B_s,G_s\).
+
+For (1), the left side minus the right equals \(us^2/(1-u)\) times \[(1-u)\left[h_s(s^2G-B_p+2sD)-u(GB_p+D^2)\right]
+      -(e_s+uG_p/4)^2 .
+ \tag{3}\] Indeed \(1-b'=s^2 h_s-u B_p,\ c'/4=s(e_s+uG_p/4)\) and \(b-c'/4=-s^2h_s+usD\). The difference in (2) is \(u\) times \[\left[G+2B-uB^2+e_s(8/5-16u/25)\right]_{s=1}.
+ \tag{4}\] This factoring avoids any strict test at equality when \(u=0\).
+
+The script energy\_cert.py verifies strict positivity of \(h_s+uG\), (3) and (4) by rational arithmetic alone. For \(e_s,h_s\) respectively take the lower polynomials \[\sum_{i=0}^{18}\frac{2^i s^i}{i!},
+ \qquad
+ \sum_{i=0}^{18}\frac{(i+1)2^{i+2}s^i}{(i+2)!}.\] Adding \(10^{-10}\) gives upper bounds, since each tail is at most twice its first term evaluated at one. Formula (3) is affine in \(h_s\) and concave in \(e_s\), so the four endpoint substitutions suffice. The other tests use lower polynomials. To bound each polynomial, convert separately in each variable to Bernstein degree 40 in \(s\) and 32 in \(y\) (degree zero in \(s\) after endpoint evaluation). For a monomial of degree \(i\), its coefficient at index \(k\) in degree \(n\) is \(\binom{k}{i}/\binom{n}{i}\), zero if \(k<i\). These coefficients follow from the binomial theorem. The Bernstein basis functions are nonnegative and sum to one, so the minimum coefficient is a valid lower bound throughout the square.
+
+Replay from the proofs directory with
+
+\begingroup\small
+\begin{verbatim}
+python3 peaks/energy_cert.py
+\end{verbatim}
+\endgroup
+
+The lower bounds rounded down to nine decimal places are \(0.677540750\), \(0.001404097\) (all four substitutions), and \(0.105681458\), respectively. The coefficients were found numerically, but none of the fitting or optimization is part of the proof.
+
+\par\bigskip
+\clearpage

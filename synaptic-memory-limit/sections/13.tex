@@ -1,0 +1,16 @@
+\section{Rare marks in regenerative excursions}\label{rare-marks-in-regenerative-excursions}
+
+Visits to one departure state divide a trajectory into independent excursions. A mark attached to the first excursion has a small effect if many excursions have already ended. The estimate must also cover a few unusually long excursions.
+
+\textbf{Lemma.} Let \(R_1,R_2,\ldots\) be the positive durations of independent, identically distributed excursions, with finite mean \(\mu\). Each excursion carries a path and a real or complex centered mark \(\eta_j\), allowed to depend arbitrarily on its own duration and path. Assume \(|\eta_j|\le B\) and \(\mathbb E|\eta_j|\le Bp\) for \(0<p\le1\). In the concatenation started at a regeneration, let \(N=N(t)\) count the excursions completed by time \(t>0\). Let \(W_t\) be bounded in absolute value by 1 and unchanged by permutations of the first \(N\) whole excursions, for example the weight at time \(t\). Then \[|\mathbb E[\eta_1 W_t]|\le
+  50 B\left(\sqrt{p\mu/t}+\mu/t\right).\] In particular a bounded mark supported on long excursions and then centered satisfies these hypotheses after adjusting \(B\) by a factor two. Independent Poisson event times and independent randomizations inside excursions are allowed. A return must include at least one event, and a self-loop counts as a return.
+
+\textbf{Proof.} Divide by \(B\) and set \(n=t/\mu\). Then \(\mathbb E|\eta|^2\le p\). Write \(m_0=\lceil1/p\rceil\). If \(N<m_0\), either \(R_1>t/2\) or \(\sum_{j=2}^{m_0}R_j>t/2\). The latter event is independent of \(\eta_1\). Markov's inequality yields \[\mathbb E[|\eta_1|\,;\ N<m_0]\le 2/n+2p(m_0-1)/n\le4/n .\] On each event \(N=\ell\ge m_0\), symmetry permits replacing \(\eta_1\) by \(\ell^{-1}\sum_{a=1}^\ell\eta_a\) in the expectation against \(W_t\). Indeed permuting these excursions preserves the total duration, the unfinished excursion, and the number completed because all durations are positive.
+
+For dyadic bins \(m\le N<2m\), \(m=2^r m_0\), set \(Z_m=\max_{a\le2m}|\sum_{j=1}^a\eta_j|\). The contribution is at most \(\mathbb E[Z_m\,;\ N<2m]/m\). By Doob's \(L^2\) inequality \(\mathbb E Z_m\le2\sqrt{2mp}\), sufficient for \(m>n\).
+
+If \(m\le n\), the event \(N<2m\) implies \(\sum_{j=1}^{2m}R_j>t\). With the \(j\)-th summand removed from every partial sum, \(Z_m^{(-j)}\) is independent of \(R_j\), obeys the same maximal bound, and \(Z_m\le Z_m^{(-j)}+1\). Hence \[\frac{\mathbb E[Z_m\,;\ N<2m]}m
+ \le\frac{\sum_{j=1}^{2m}\mathbb E[R_j(Z_m^{(-j)}+1)]}{mt}
+ \le\frac{2(2\sqrt{2mp}+1)}n
+ \le\frac{8\sqrt{mp}}n .\] Both dyadic sums are geometric and together bounded by \((8+2\sqrt2)(1-2^{-1/2})^{-1}\sqrt{p/n}< 38\sqrt{p/n}\). Restoring \(B\) proves the claim. The zero-mark case \(p=0\) is immediate.
+\clearpage

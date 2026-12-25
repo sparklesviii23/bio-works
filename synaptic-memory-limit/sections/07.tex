@@ -1,0 +1,36 @@
+\section{The long-time envelope for at most five states}\label{the-long-time-envelope-for-at-most-five-states}
+
+Two quantities control the late signal. A stationary flow determines how much a single update can change the eventual readout. A matrix exponential determines how much of that change survives. The skew part of the flow enters both estimates.
+
+For every stationary model of Section 1 and every \(2\le M\le 5\), \[|tS(t)|\le (M-1)/e\qquad (t>0),\qquad
+\Lambda_M=\lim_{t\to\infty}t\,\mathrm{Env}_M(t)=(M-1)/e.\] The following proof is analytic.
+
+\subsection{Graph estimate valid for all state counts}\label{graph-estimate-valid-for-all-state-counts}
+
+First take an irreducible model on \(M\) states. Put \(A=t(I-K)\), \(h=e^{-A}w\), and \(L=\operatorname{diag}(p)A\). Both the row and column sums of \(L\) vanish. Write \(F_{ij}=-L_{ij}\) for \(i\ne j\) and \(F_{ii}=0\). Since \(pK=p\) and \(K=fP+(1-f)D\), \[tS(t)=t\sum p_i\big(fP_{ij}-(1-f)D_{ij}\big)(h_j-h_i).\] Thus \(|tS(t)|\le\sum F_{ij}|h_i-h_j|=b^T h\), where \(b\) is formed by choosing the signs according to \(h\), so \(b^T x\le\sum F_{ij}|x_i-x_j|\) for every \(x\). Solve \(v^T L=b^T\). The solution is unique up to constants since \(L\) has rank \(M-1\) and \(\sum b_i=0\).
+
+Let \(Z\) be the inverse of \(L\) grounded at \(r\), i.e.~invert after deleting row and column \(r\), then pad with zeros at \(r\). For \(a\ne r\), set \(y=Z e_a\), so \(Ly=e_a-e_r\). For each pair \(i,j\), the function \(u=Z^T(e_i-e_j)\) solves \(L^T u=e_i-e_j\). It attains its maximum at \(i\) by the maximum principle, since \(L^T\) is also a strongly connected graph Laplacian. This gives \[y_i-y_j=u_a\le u_i=Z_{ii}-Z_{ji},\qquad Z_{ii}-Z_{ji}\ge u_r=0 .\] Because the flows are balanced, the signed differences sum to zero. Consequently \[v_a-v_r=b^T y\le 2\sum_{ij} F_{ji}(y_i-y_j)_+
+\le 2\sum_{ij} F_{ji}(Z_{ii}-Z_{ji})=2\operatorname{tr}(L^T Z).\] The trace does not depend on \(r\). Indeed \(LZ=I-e_r\boldsymbol1^T\), and on \(\boldsymbol1^\perp\) the map \(L^TZ\) is the product of the restriction of \(L^T\) with the inverse of the restriction of \(L\) (projection off constants has no effect). The image of \(L^TZ\) lies in this subspace.
+
+Work on the mean-zero subspace of \(L^2(p)\) and write \(A=H+J\) as symmetric positive definite plus skew-symmetric. Let \(i\tan\theta_j\) be the eigenvalues of \(H^{-1/2}J H^{-1/2}\) with \(-\pi/2<\theta_j<\pi/2\), counting both signs. The matrix of the form \(\langle x,Ay\rangle_p\) is \(L\), and changing a representative modulo constants changes neither input. Thus the restrictions of the form to \(\boldsymbol1^\perp\) and to the mean-zero subspace are related by congruence, which preserves the trace of the transpose times the inverse. Normalizing the symmetric part by a further congruence yields \[T:=\operatorname{tr}(L^T Z)=\sum_{j=1}^{M-1}\cos(2\theta_j)
+=M-1-2\sum_{j=1}^{M-1}\sin^2\theta_j.\] Use the preceding inequality with \(a,r\) maximizing and minimizing \(v\). Since twice the standard deviation is bounded by the range, \(\|v-\mathbb E_p v\|_p\le T\). By Cauchy--Schwarz and \(\operatorname{Var}_p w\le1\), \[|t S(t)| \le T\|A e^{-A}\|\] with operator norm on mean-zero \(L^2(p)\). In particular \(0\le T\le M-1-4\sin^2\theta\) for \(\theta=\max_j|\theta_j|\), since nonzero angles occur in opposite pairs.
+
+\subsection{A dimension-independent sector estimate}\label{a-dimension-independent-sector-estimate}
+
+Write \(\operatorname{Re}B=(B+B^*)/2\). For any matrix with positive definite real part \(H_B\), set \(D_B=H_B^{-1/2}(B-H_B)H_B^{-1/2}\). The skew-adjointness of \(D_B\) gives \[\operatorname{Re} B^{-1}
+= H_B^{-1/2}(I-D_B^2)^{-1}H_B^{-1/2}
+\preceq H_B^{-1}.\] Applying this to \(B+xI\) in the principal log formula \[\log B=\int_0^\infty \left(\frac{I}{1+x}-(B+xI)^{-1}\right)\,dx\] gives \(\operatorname{Re}\log B\succeq\log H_B\). The formula follows from its scalar version by differentiation on Jordan blocks. It also shows that the log is operator-monotone on positive definite matrices, using reversal of the order under inversion.
+
+Apply the inverse identity to \(A\). Since \(\|D_A\|=\tan\theta\), \(\operatorname{Re} A^{-1}\succeq\cos^2\theta\,H^{-1}\). Now apply the log bound to \(A^{-1}\): \[\operatorname{Re}\log A=-\operatorname{Re}\log(A^{-1})
+\preceq-\log(\operatorname{Re} A^{-1})\preceq\log H+\log(\sec^2\theta) I.\] The principal branch is valid because both spectra are in the open right half-plane. As \(1+\log x-x\le0\) on \(x>0\), it follows that \(\operatorname{Re}(I+\log A-A)\preceq\log(\sec^2\theta)I\). Differentiating squared norms along the exponential of this matrix gives \[\|e A e^{-A}\|=\|\exp(I+\log A-A)\|\le\sec^2\theta .\]
+
+\subsection{Conclusion and sharpness}\label{conclusion-and-sharpness}
+
+With \(u=\sin^2\theta\) the graph and matrix bounds combine to \[e|t S(t)|\le \frac{M-1-4u}{1-u}\le M-1 \quad (M\le5).\] A reducible model is handled by mixing its stationary recurrent classes, singleton classes giving zero. All bounds hold uniformly in the event probability \(f\).
+
+For sharpness let \(a=(1-(M-2)\epsilon)/2>0\). Give a path of \(M\) states stationary mass \(a\) at each endpoint and \(\epsilon\) at each interior state. For \(f=1/2\) let potentiation move only right and depression only left. The allowed move at state \(i\) has probability \(2c/(t p_i)\) where \(c=(M-1)/4\). At boundaries or when no move occurs the state holds. This is feasible for every sufficiently large \(t\) at fixed \(\epsilon\). Choose a nondecreasing binary readout \(w\) with endpoint values \((-1,1)\). Then \(tS(t)=2c(h_M-h_1)\) by telescoping. The rescaled generator \(A\) is reversible with directed flux \(c\) on each edge. In particular \(L\) is the ordinary undirected path Laplacian times \(c\), independent of \(\epsilon\).
+
+Let \(g\) interpolate \((-1,1)\) linearly on the path. Then \(Ag\) vanishes at all interior states and equals \(\pm1/(2a)\) at the endpoints. Hence \(\|Ag-g\|_p\to0\), and also \(\|w-g\|_p\to0\). Spectral calculus for the positive semidefinite selfadjoint \(A\) gives \[\|e^{-A}w-e^{-1}g\|_p\le\|w-g\|_p+\|(A-I)g\|_p\to0\] by the scalar Lipschitz bound for \(e^{-x}\) on the nonnegative axis. Endpoint masses tend to \(1/2\), so \(h_M-h_1\to2/e\). This proves the matching lower bound even for weight-monotone models. It is valid as a lower bound for all \(M\ge2\).
+
+For the other branch \(0\le t\le M-1\), see Section~6 and the script small/early\_lg.py. The late branch here follows analytically.
+\clearpage

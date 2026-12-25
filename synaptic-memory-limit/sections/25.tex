@@ -1,0 +1,54 @@
+\section{Eight states with three visible states}\label{eight-states-with-weight-monotonicity.-a-uniform-exclusion-for-the-amplified-three-state-cycle}
+
+The first unrestricted example has three states of positive limiting mass. The sign of a single weight-changing move is essential to its response. The calculation below allows all three rates to vary.
+
+\textbf{Scope.} This rules out a strict violation in the three-state limiting construction of Section~16 when all moves respect the binary weights. The edge rates are arbitrary. Any of the five fast path states may be positioned on any of the three legs, with arbitrary binary weights. The following section extends this result to a broader class with vanishing stationary masses. General eight-state networks remain outside its scope.
+
+\subsection{Reduction to three differences}\label{reduction-to-three-differences}
+
+Use the construction in Section~16, allowing each leg of the directed triangle to have its own chain of \(k_i\) auxiliary states, where \(\sum k_i=5\). On a leg leaving macrostate \(i\) the first \(k_i\) links have forward flux \(X+J\) and backward flux \(X\). The final link into the next macrostate \(j\) has forward flux \(J\) and no reverse flux. As in that note, let \(X\to\infty\) and all five interior masses tend to zero. The macrostate flux \(J=(a^{-1}+b^{-1}+c^{-1})^{-1}\) and positive exit rates \(a,b,c\) are fixed. The same integrated balance proof applies on each leg. It gives the three limiting readouts \(h=\exp(-A)w\) with \(A=\operatorname{diag}(a,b,c)(I-\mathrm{shift})\), and every interior pair has limiting forward and reverse flux times readout difference equal up to sign to \(J(h_j-h_i)\).
+
+A directed edge label lies in \([-1,1]\) and is forced to have the sign of the destination weight minus source weight when these differ. This follows by assigning the incoming bits to edges, using the stationarity cancellation in Section~7. When the endpoint weights of a leg differ, some forward edge must make a weight change in the required direction. Consequently one of the \(2k_i+1\) limiting terms from this leg is exactly \(J(w_j-w_i)(h_j-h_i)/2\). The remaining \(2k_i\) terms contribute at most \(2k_i J|h_j-h_i|\). When the endpoint weights coincide, use the absolute bound for all terms.
+
+Constant macrostate weights give zero. Otherwise by a cyclic permutation and simultaneous sign reversal of weights and labels it suffices to set \(w=(1,1,-1)\). Write \(d_1=h_1-h_3,\ d_2=h_2-h_3\). The scaled signal \(S_*\) in the limit therefore satisfies \[e S_* \le 2eJ\left[\max(d_1,d_2)+5\max(|d_1|,|d_2|,|d_1-d_2|)\right].\] The next three estimates put this quantity strictly below seven.
+
+\subsection{Scalar parameters}\label{scalar-parameters}
+
+Put \(x=J/a,\ y=J/b,\ z=J/c\), so \(x+y+z=1\). Set \[s=xy+yz+xz,\quad p=xyz,\quad X=xy/s,\quad Y=yz/s,\quad Z=xz/s .\] Here \(X\) now denotes the normalized product, not the diverging flux above. Define \[q=XY+YZ+ZX=p/s^2,\quad \ell=\sqrt{1-3q},\quad
+ d=1-4q=(4\ell^2-1)/3,\quad v=Js/(2p).\] Then \(0\le\ell<1\), \(-1/3\le d<1\). Write \[C=\cosh(v\sqrt d),\qquad H=\sinh(v\sqrt d)/\sqrt d,\] with \(H=v\) at zero. These functions are real, using trigonometric functions for \(d<0\). The two nonzero eigenvalues of \(A\) are \(v(1\pm\sqrt d)\) by trace and principal minors. Applying the associated quadratic identity on the quotient by constants gives \[d_1=2e^{-v}(C+(1-2X)H),\qquad d_2=2e^{-v}(C+(-1+2Y)H).\] Indeed the initial two differences are both 2 and their time derivatives at zero are \(-2c,-2(b+c)\) respectively. In particular \(d_1-d_2=4Z e^{-v} H\).
+
+The estimate is \[4J=8v\,\frac{XYZ}{q}\le v P,\qquad P=\frac{8(1+2\ell)(1-\ell)}{9(1+\ell)} .\] To see this, write \(X,Y,Z\) as \((1+2\ell\cos(\alpha+2k\pi/3))/3\) for \(k=0,1,2\) in some order. This parametrizes the circle given by their fixed sum and fixed sum of squares. Their product is \((1-3\ell^2+2\ell^3\cos(3\alpha))/27\), at most \((1+2\ell)(1-\ell)^2/27\). Also, \[|11Z\pm(X-Y)|\le \frac{11+2\sqrt{124}\,\ell}3
+ \le U:=\frac{11+22.3\ell}3 .\] This is immediate from the same parametrization or Cauchy--Schwarz after centering.
+
+\subsection{Three scalar tests}\label{three-scalar-tests}
+
+The following inequalities are needed for all \(v\ge0\) and \(0\le\ell<1\). \[\begin{aligned}
+ v e^{1-v}\left|(1\pm\ell)C-(d\pm\ell)H\right|&<7/6,\qquad\text{(I)}\\
+ P v e^{1-v}(H-C)&<7/6,\qquad\text{(II)}\\
+ P v e^{1-v}(C\pm U H)&<7.\qquad\text{(III)}
+ \end{aligned}\] The two signs in each expression in (I) are taken together.
+
+\textbf{Application of (I).} On mean-zero \(L^2(x,y,z)\) write \(A=vI+B\), so \(B^2=v^2d I\). The symmetric part of \(B\) has eigenvalues \(\pm v\ell\). For example, the determinant of the symmetric part of \(A\) is \(3J^2/(4p)\) by summing the principal minors of the symmetrized generator, which has stationary undirected edge fluxes \(J/2\). This determinant equals \(v^2(1-\ell^2)\). The symmetric part of \(A e^{I-A}=v e^{1-v}[(C-dH)I+(C-H)B/v]\) has its two eigenvalues bounded in absolute value by (I). Since the real binary vector \(w\) has norm one and the constant subspace contributes zero, \[2eJ|d_1|=|\langle w,A e^{I-A}w\rangle|<7/6 .\] If \(H\ge0\) then \(d_2\le d_1\), and \(-d_2\le2e^{-v}(H-C)\). This and (II) give \(2eJ |d_2|<7/6\). If \(H<0\), necessarily \(d<0\) and \(v>\pi\sqrt3>5\). Here \(P\le8/9\), \(|H|\le v\), \(|C|\le1\) give \[2eJ|d_2|\le(8/9)v(1+v)e^{1-v}<7/6,\] using decrease for \(v\ge5\). Thus the claim follows whenever either \(|d_1|\) or \(|d_2|\) gives the maximum.
+
+In the last case the largest gap is \(|d_1-d_2|\). For \(H\ge0\) the expression in square brackets in the reduction is \(2e^{-v}(C+(11Z+Y-X)H)\), while for \(H<0\) it is \(2e^{-v}(C-(11Z+X-Y)H)\). Applying (III) proves the claim in both cases.
+
+\subsection{Proof of the scalar tests}\label{proof-of-the-scalar-tests}
+
+For \(\ell\ge7/8\) it follows that \(4/5<D=\sqrt d<1\) and \(\ell\ge D\). The two expressions in (I) before absolute values are linear combinations of \(f_\pm=v(1\pm D)\exp(1-v(1\pm D))\), each in \([0,1]\), with coefficients \((1+\ell/D)/2,(1-\ell/D)/2\) in some order. Thus the absolute value is at most \((1+5/4)/2=9/8\).
+
+For \(B_0\ge1\) it follows that \(C+B_0H\le(1+B_0/D)e^{Dv}/2\), giving \[P v e^{1-v}(C+B_0H)
+ \le \frac{(1+2\ell)(1+D)(1+B_0/D)}{3(1+\ell)^2}
+ \le \frac{3(1+2\ell)(1+B_0)}{4(1+\ell)^2}.\] For \(B_0=1\) the last bound is at most its value at \(\ell=7/8\), below \(7/6\), proving (II). For \(B_0=U\) the last bound is increasing on this interval by differentiation and its value at \(\ell=1\) is below seven, proving (III).
+
+For \(0\le\ell\le7/8\) use cycle\_cert.py. It checks seven cases of \[R(\ell)e^v > e\,v\,(A_0(\ell)C+A_1(\ell)H)\] after multiplying out the common positive denominator in \(P\). The right side matters only when its bracket is positive, so replace \(e\) there by the upper bound \(2.71829\). The script forms the first 61 coefficients, indexed from zero, of the difference in powers \(v^n/n!\). The subtracted coefficient for odd \(n\) is \(2.71829\,n A_0 d^{(n-1)/2}\) and for positive even \(n\) it is \(2.71829\,n A_1 d^{(n-2)/2}\). All subsequent coefficients are positive: \(R\ge1\), \(|A_0|,|A_1|\le12\), and \(|d|\le0.83^2\) give \(2.71829\cdot12\cdot n\cdot0.83^{n-2}<1\) for \(n\ge61\). For the coefficient bound in (III) one can use \((1+2\ell)(1-\ell)\le9/8\) and \(U\le(11+22.3\cdot7/8)/3\).
+
+Set \(v=6t/(1-t)\) and multiply the finite polynomial through order 60 by \((1-t)^{60}\). Convert both variables \(t,\ell/(7/8)\) to Bernstein form on the unit square. A positive lower bound for each coefficient suffices by convexity. The script starts by multiplying by \(2^{180}\) and rounding each coefficient down, then bisects along alternating axes by the de Casteljau procedure, rounding averages downward as well. Its positive leaf tests therefore certify the whole rectangle. Replay from the repository root with
+
+\begingroup\small
+\begin{verbatim}
+python3 refine/eight/cycle_cert.py
+\end{verbatim}
+\endgroup
+
+This argument tests all positive rates, including arbitrarily large ones. The limiting construction alone does not decide the eight-state question outside this family.
+\clearpage

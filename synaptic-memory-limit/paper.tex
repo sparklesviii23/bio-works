@@ -1,146 +1,225 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,microtype}
-\usepackage[margin=2.7cm]{geometry}\usepackage[hidelinks]{hyperref}
-\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
-\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}\newcommand{\Cov}{\operatorname{Cov}}\newcommand{\Var}{\operatorname{Var}}\newcommand{\sgn}{\operatorname{sgn}}
-\newcommand{\Pp}{\mathbf M^{\mathrm{pot}}}\newcommand{\Dd}{\mathbf M^{\mathrm{dep}}}\newcommand{\Env}{\mathcal E}\newcommand{\La}{\Lambda}
-\title{Memory limits of complex synapses\\at early and late times}
-\author{Pomirleanu Vlad-Andrei}\date{December 2026 (draft, not refereed)}
-\begin{document}\maketitle
-\begin{abstract}
-Lahiri and Ganguli (2013) bounded the memory curve of synapse models with $M$ internal states by an envelope: $e^{-rt/(M-1)}$ up to $rt=M-1$, and $(M-1)/(e\,rt)$ later. We show that for $M\ge3$ it is too high at early times, and that for $M\ge8$ it is false at late times. The memory curve is the covariance between one input bit and the output of an $M$-state machine. This gives two limits on the signal-to-noise ratio per $\sqrt N$: about $(4\pi rt)^{-1/4}$ for every $M$, and $\sqrt{2\ln M/(rt)}$. For $8\le rt\le M^{2-\varepsilon}$ and large $M$ an explicit synapse matches the smaller one up to a constant factor that depends on $\varepsilon$. For $M\ge2$ the exact limit is $e^{-rt}$ up to $rt=0.63206\ldots$; for $M\ge4$ it is larger than $e^{-rt}$ just after (computer-assisted). At late times a ring-shaped synapse exceeds the envelope, by a factor that grows at least like $\sqrt M$. The published area bound $M-1$ does hold for every model, and we give a short proof. It bounds the signal averaged over $[0,t]$ by $\min\{(rt)^{-1/2},2(M-1)/(rt)\}$, which is the right order for all $rt\ge1$.
-\end{abstract}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{153D50}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={Memory limits of complex synapses at early and late times},pdfauthor={Pomirleanu Vlad-Andrei}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Synaptic memory\quad Finite-state models}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\newcommand{\exact}{\textsf{\textbf{exact}}}
+\newcommand{\order}{\textsf{\textbf{order}}}
+\newcommand{\open}{\textsf{\textbf{open}}}
+\newcommand{\env}{\mathcal E}
+\newcommand{\proofs}[1]{\textnormal{[Proofs, \S#1]}}
+\newcommand{\repo}[2]{\href{https://github.com/sparklesviii23/bio-works/blob/main/synaptic-memory-limit/#1}{#2}}
+\begin{document}
+{\small\sffamily\color{ink} COMPUTATIONAL NEUROSCIENCE\hfill 25 December 2026}\par
+{\LARGE\bfseries\raggedright Memory limits of complex synapses\\ at early and late times\par}
+\vspace{3pt}
+\textbf{Pomirleanu Vlad-Andrei}\hfill{\small Research draft}
 
-\section{Setting}
-We use the model of \cite{lg}. A synapse has $M$ states with weights $w_i=\pm1$. Plasticity events arrive as a Poisson process of rate $r$. Each is potentiating with probability $f^+$ and depressing with probability $f^-=1-f^+$, independently, and moves the state by the stochastic matrix $\Pp$ or $\Dd$. Let $K=f^+\Pp+f^-\Dd$, $W=K-I$, and let $p$ be a stationary distribution, $pW=0$. For $N$ synapses the memory curve is \cite[(3)]{lg}
-\[\mathrm{SNR}(t)=\sqrt N\,S(rt),\qquad S(t)=2f^+f^-\,p\,(\Pp-\Dd)\,e^{tW}w .\]
-As in \cite{lg}, the correction to the noise for unbalanced synapses is ignored. From now on $r=1$. Let $\Env_M(t)$ be the supremum of $S(t)$ over all models with at most $M$ states. The envelope of \cite[(19)]{lg} states
-\begin{equation}\label{LG}\Env_M(t)\le L_M(t):=\begin{cases}e^{-t/(M-1)},&t\le M-1,\\ (M-1)/(et),&t\ge M-1.\end{cases}\end{equation}
-The authors write that its tightness ``for early times, less than $O(M/r)$, remains an open question'' \cite[Sec.~5]{lg}. They saw a gap at early times in numerical searches, and suspected that ``some other constraint'' is at work \cite[Sec.~4]{lg}. The results below confirm this and give the constraint. They also describe the envelope as tight for times longer than $O(M/r)$. Corollary \ref{nt}(ii) shows that it is not tight for $M\ll rt\ll M^2/\ln M$, and Theorem \ref{ring} shows that \eqref{LG} is false for every $M\ge8$ when $t$ is large enough.
+\textbf{Abstract.} A synapse receives a sequence of independent signals. Its measured weight has two values, but several internal states can have the same weight. How much evidence of one past signal can those states retain?
+At short delays the best two-state rule simply copies the last signal. A fourth state changes the first delay at which that rule loses optimality. At a delay of order \(M^2\) events, a synapse with \(M\) states can retain a signal of order \(1/M\), even if the response is concentrated in a brief peak. At much longer delays, the optimal coefficient grows as \(0.05740650897\ldots\,M^{3/2}\). The proposed late bound of Lahiri and Ganguli holds through seven states. An eight-state cycle exceeds it. [1,2]
 
-\paragraph{Reformulation.} Let $\xi_0=\pm1$ be the type of the tracked event at time $0$, with the synapse stationary before it, and let $w(t)$ be the weight at time $t$. Write $\sigma^2=\Var\xi_0=4f^+f^-\le1$.
-\begin{lemma}\label{cov}$S(t)=\Cov(\xi_0,w(t))$. With $a_k(t)=e^{-t}t^k/k!$ and $c_k$ the covariance of $\xi_0$ with the weight after $k$ further events, $S(t)=\sum_k a_k(t)c_k$.\end{lemma}
-\begin{proof}Let $A=p\Pp e^{tW}w$ and $B=p\Dd e^{tW}w$ be the means of $w(t)$ given $\xi_0=1$ and $\xi_0=-1$. Then $\Cov(\xi_0,w(t))=f^+f^-(1-(-1))(A-B)=2f^+f^-(A-B)$. The number of events in $(0,t]$ is Poisson and independent of the rest.\end{proof}
-So the question is how well the output of an $M$-state machine, fed independent bits, can correlate with one bit of age about $t$. By stationarity we may also view $c_k$ as $\Cov(\xi_{-k},w)$, where $w$ is the current weight and $\xi_0,\xi_{-1},\dots$ are the past events, latest first.
+\section*{1\quad Model and status}
+An input \(\xi=+1\) initiates potentiation with probability \(f\). An input \(\xi=-1\) initiates depression with probability \(1-f\). The corresponding transition matrices \(P,D\) have nonnegative entries and unit row sums. Put \(K=fP+(1-f)D\). Immediately before the tracked input, the state has a stationary law \(\pi K=\pi\). The column \(w\) assigns weight \(+1\) or \(-1\) to each state.
 
-\section{Limits for every number of states}
-Put $\tilde\xi_k=\xi_{-k}-\E\xi_{-k}$ and $X_t=\sum_{k\ge0}a_k(t)\tilde\xi_k$. Let $I_0$ be the modified Bessel function.
-\begin{theorem}\label{any}For every model, $\sum_kc_k^2\le\sigma^2$, $\int_0^\infty S(t)^2dt\le1$, and
-\[S(t)\le\E|X_t|\le\sigma\bigl(e^{-2t}I_0(2t)\bigr)^{1/2}\le\bigl(e^{-2t}I_0(2t)\bigr)^{1/2}\sim(4\pi t)^{-1/4}.\]
-Moreover $\sup_M\Env_M(t)=\sup_{f^+}\E|X_t|$.\end{theorem}
-\begin{proof}If $\sigma=0$ then $S=0$. Otherwise the variables $\tilde\xi_k/\sigma$ are orthonormal and $|w|\le1$, so Bessel's inequality gives $\sum c_k^2/\sigma^2\le1$. Jensen's inequality and $\int_0^\infty a_k=1$ give $\int S^2\le\int\sum_ka_kc_k^2=\sum_kc_k^2\le 1$. Next, $S(t)=\E[wX_t]\le\E|X_t|\le\|X_t\|_2=\sigma(\sum_ka_k(t)^2)^{1/2}$, and $\sum_ka_k^2=e^{-2t}I_0(2t)$. For the last claim, a machine whose $2^n$ states store the last $n$ events, with output $\sgn\sum_{k<n}a_k(t)\tilde\xi_k$, has $S(t)\ge\E|X_t|-4\sum_{k\ge n}a_k(t)$.\end{proof}
+Let \(t\) be the mean number of subsequent events. For a Poisson process of rate \(r\) and a physical delay \(\tau\), \(t=r\tau\). If \(X_t\) denotes the state at observation, the signal is
+\[
+ S(t)=\operatorname{Cov}(\xi_0,w(X_t))
+     =2f(1-f)\pi(P-D)e^{t(K-I)}w,\qquad
+ \env_M(t)=\sup_{\text{at most }M\text{ states}} S(t).
+\]
+The supremum ranges over the input probability, the two updates, the binary weights and the stationary law. Each age can have a different maximizing model. The normalization is the signal per \(\sqrt N\) for \(N\) synapses under equation (47) of [2].
 
-\begin{theorem}[Exact early limit]\label{exact}If $rt\le\ln(27/16)\approx0.523$, then $\Env_M(t)=e^{-t}$ for every $M\ge2$.\end{theorem}
-\begin{proof}Two states with $\Pp$ and $\Dd$ moving to $+1$ and $-1$ with certainty, and $f^\pm=\frac12$, have $w=\xi_0$ and $S(t)=a_0(t)=e^{-t}$. For the upper bound put $a=e^{-t}\ge\frac{16}{27}$. By symmetry let $f=f^+\le\frac12$. Write $X_t=2(T_0+Y-f)$ with $T_0=ab_0$, $Y=\sum_{k\ge1}a_kb_k$, where the $b_k\in\{0,1\}$ are independent with mean $f$. If $b_0=1$ then $X_t/2\ge a-f\ge0$. If $b_0=0$ then $X_t/2=Y-f$. As $\E X_t=0$,
-\[\E|X_t|=2\,\E[X_t;b_0=1]+4\,\E[(Y-f)^+;b_0=0]=4f(1-f)a+4(1-f)\,\E(Y-f)^+ ,\]
-because $\E[X_t;b_0=1]=2f\,(a+f(1-a)-f)=2f(1-f)a$. Now $0\le Y\le1-a$ and $\E Y=f(1-a)$. If $f\ge1-a$ the last term is $0$ and $\E|X_t|\le a$. If $f<1-a$, convexity gives $\E(Y-f)^+\le f(1-a-f)$, so $\E|X_t|\le4f(1-f)(1-f)\le\frac{16}{27}\le a$.\end{proof}
-For $M=2$ the limit is known at all times: a two-state curve has the form $S=\mathcal Ie^{-\nu t}$. Here $|\mathcal I|\le1$ as $S(0)\le1$, and $|\mathcal I|\le\nu$ by Theorem \ref{area}. So $S(t)\le L_2(t)$, and the machine of Theorem \ref{exact}, slowed down as in Section 6, attains it. Hence $\Env_2=L_2$. The next result gives the exact time at which $e^{-t}$ stops being the limit. Let
-\[G(t,f)=4f(1-f)\bigl[1+f\,(t+\tfrac{t^2}2)-f^2(1+t+\tfrac{t^2}2)\bigr].\]
-It increases with $t$ for $0<f<1$. Let $t_*=0.6320655\ldots$ be the time at which $\max_fG(t,f)$ over $0\le f\le\frac12$ equals $1$. The maximum is at $f=0.41747\ldots$
-\begin{theorem}[Exact limit around $t_*$; computer-assisted]\label{star}
-(a) If $t\le t_*$ then $\Env_M(t)=e^{-t}$ for every $M\ge2$. (b) If $t_*\le t\le0.69$ then $\Env_M(t)=e^{-t}\max_fG(t,f)$ for every $M\ge4$. This is larger than $e^{-t}$ for $t>t_*$.\end{theorem}
-\begin{proof}Consider the output that is $+1$ if $b_0=1$ or $b_1=b_2=1$, and $-1$ otherwise. The covariances of $b_0,b_1,b_2$ with the indicator of $+1$ are $f(1-f)$ times $1-f^2$, $f(1-f)$, $f(1-f)$. So this output has $S(t)=e^{-t}G(t,f)$. It needs four states: last two events potentiating; last event potentiating and the one before depressing; last event depressing after two potentiating ones; all other histories. This proves the lower bound in (b).
+The two branches of [1] refer to ages up to and beyond \(M-1\) events. Section 4 gives their formulas. A failure in the table means that for every sufficiently large target age there is an admissible model exceeding the proposed bound.
 
-For the upper bounds let $f\le\frac12$ and $\psi(t,f)=e^t\E|X_t|$. As $t<\ln2$ we have $a_0\ge\frac12\ge f$ and $a_1\ge a_2$. By Theorem \ref{exact} we may take $t\ge\ln\frac{27}{16}$. If $1-a_0\le f$ then the sign of $X_t$ is that of $\xi_0$, and $\psi=4f(1-f)\le1$. If $a_1+\sum_{k\ge3}a_k<f<a_1+a_2$, the output above is the sign of $X_t$, so $\psi=G(t,f)$. If $f\le0.15$ then $\E|X_t|\le\E|\tilde\xi_0|=4f(1-f)\le0.51$. Here $0.51\,e^t<1$ for $t\le t_*$, and $0.51\,e^t<\max_fG(t,f)$ for $t_*\le t\le0.69$: the values at $0.69$ are $1.017$ and $1.022$, and the gap shrinks with $t$ because $\partial_tG=4f^2(1-f)^2(1+t)<0.51\,e^t$. For the remaining $f$ we computed $\psi$ on a grid with steps $3\cdot10^{-4}$ in both variables, in floating-point arithmetic. The region is widened at its edges by two steps in $t$, events older than the thirteenth are replaced by a bound on their total weight, and $G$ is taken at the left end of each cell. The grid values, enlarged by half a step times the derivative bounds $|\partial_t\psi|\le2(1-f)e^t$ and $|\partial_f\psi|\le4e^t$, stay below $1$ by $0.002$ on $[\ln\frac{27}{16},t_*]$, and below $\max_fG$ by $0.0018$ on $[t_*,0.69]$. The derivative bounds follow from $\psi=2\,\E|\sum_k\frac{t^k}{k!}b_k-fe^t|$.\end{proof}
-Beyond $0.69$ we have numerical values only. For $0.83\le t\le1.27$ the best output found is the majority of the last three events at $f=\frac12$. It gives $\frac12e^{-t}(1+t+\frac{t^2}2)$ and needs six states. Later optima use more events and more states, for example ten states at $t=1.5$.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule
+States & Unrestricted updates & Weight-monotone updates\\\midrule
+\(2\) through \(7\)& Both branches of [1] hold & Both branches hold\\
+\(8\)& Late branch fails & Late branch remains \open\\
+\(9\) or more & Late branch fails & Late branch fails\\\bottomrule
+\end{tabularx}\end{center}
+Weight monotonicity means that potentiation cannot lower the weight and depression cannot raise it. This restriction concerns an individual update. The memory curve itself can rise.
 
-\section{The limit set by the number of states}
-\begin{theorem}\label{info}For every model with $M$ states and every $t>0$,\quad $S(t)\le\sqrt{\dfrac{2\sigma^2\ln M}{t}}\le\sqrt{\dfrac{2\ln M}{t}}$.\end{theorem}
-\begin{proof}Let $Z_u$ be the state at time $u$ after the tracked event, and $\iota(u)=I(\xi_0;Z_u)$ in nats.
+\newpage
+\section*{2\quad When an older input first helps}
+A fair two-state device sets its weight equal to the latest input. The tracked input survives precisely when no further event occurs. That event has probability \(e^{-t}\). After any later event the output is independent of the tracked input. Hence \(S(t)=e^{-t}\).
 
-\emph{Step 1: $S(t)^2\le2\sigma^2\iota(t)$.} Let $q^\pm$ be the law of $Z_t$ given $\xi_0=\pm1$. Then $f^+q^++f^-q^-=p$, so $q^\pm-p=\pm f^\mp(q^+-q^-)$. By Pinsker's inequality
-\[\iota(t)=f^+D(q^+\|p)+f^-D(q^-\|p)\ge\tfrac12\bigl(f^+(f^-)^2+f^-(f^+)^2\bigr)\|q^+-q^-\|_1^2=\tfrac12f^+f^-\|q^+-q^-\|_1^2 .\]
-Also $S(t)=2f^+f^-(q^+-q^-)w\le2f^+f^-\|q^+-q^-\|_1$. Combine the two.
+\textbf{The first competing rule.}
+Write \(b_j=1\) for a potentiating input \(j\) events before the present, with \(b_0\) the newest. One four-state rule gives a positive weight if
+\[
+ b_0=1\qquad\text{or}\qquad b_1=b_2=1 .
+\]
+A single depression after two potentiations therefore leaves the weight positive. The rule sometimes loses information about the newest input. In exchange it retains information about two older ones.
 
-\emph{Step 2: $\int_0^\infty\iota(u)\,du\le\ln M$.} Let $J_k$ be the mutual information between $\xi_{-k}$ and the current state $Z$, that is, after exactly $k$ further events. The number of further events is independent of $\xi_0$, so convexity of mutual information in the channel gives $\iota(u)\le\sum_ka_k(u)J_k$. Hence $\int\iota\le\sum_kJ_k$. The events are independent, so $\sum_{k\le n}J_k\le I(\xi_0,\dots,\xi_{-n};Z)\le H(Z)\le\ln M$.
+\textbf{Calculation.} Let \(c_j\) be the covariance of the current weight with the input sign \(j\) events ago. Independence of the Poisson count gives
+\[
+ S(t)=e^{-t}\sum_{j\ge0}\frac{t^j}{j!}c_j .
+\]
+For \(q=1-f\) and \(u=fq\), the four-state rule has \(c_0=4u(1-f^2)\), \(c_1=c_2=4u^2\) and all other \(c_j=0\). For instance, the newest bit decides the output unless the previous two are both positive. Its probability of deciding is \(1-f^2\). The second bit decides only when \(b_0=0\) and \(b_2=1\), an event of probability \(qf\). The third bit has the same influence.
 
-\emph{Step 3.} By the data-processing inequality $\iota$ is nonincreasing. So $t\,\iota(t)\le\int_0^t\iota\le\ln M$, and Step 1 gives the claim.\end{proof}
+\textbf{Short-delay optimum (\exact).}
+Define three competing scores after removal of the common factor \(e^{-t}\).
+\[
+ \begin{aligned}
+ G(t,f)&=4u[1-f^2+u(t+t^2/2)],\\
+ R(t,f)&=\frac{4u}{1-u}\,[q\cosh(t\sqrt u)+\sqrt u\sinh(t\sqrt u)],\\
+ O(t)&=\frac{16}{27}(1+t).
+ \end{aligned}
+\]
+Here \(G\) is the rule above. The three-state rule \(R\) steps right on a positive input and left on a negative input, staying put at a blocked endpoint. Only its leftmost state has negative weight. The score \(O\) requires at least one of the newest two bits to be positive.
+For \(0\le t\le0.815\), the unrestricted optimum is
+\[
+ e^t\env_M(t)=
+ \begin{cases}
+  1 & M=2,\\
+  \max\{1,\max_f R(t,f),O(t)\}& M=3,\\
+  \max\{1,\max_f G(t,f),O(t)\}&M\ge4 .
+ \end{cases}
+\]
+All maxima in \(f\) use \([0,1/2]\) by sign symmetry. The first crossings are \(0.65666116015\ldots\) for three states and \(0.632065586\ldots\) for four or more. At \(t=0.64\), a fourth state already improves the optimum. A third state alone gives no improvement. \proofs{2--3}
 
-\begin{corollary}[The envelope is not tight]\label{nt}\begin{enumerate}
-\item[(i)] If $M\ge6$ then $\Env_M(t)<L_M(t)$ for all $0<t\le M-1$. For $M=3,4,5$ this holds at least for $0<t<1.35,\,2.56,\,3.84$.
-\item[(ii)] If $t=t(M)\to\infty$ and $t\ln M/M^2\to0$, then $\Env_M(t)/L_M(t)\to0$.
-\item[(iii)] The time at which $\mathrm{SNR}$ last equals $\epsilon$ is at most $2N\ln M/(\epsilon^2r)$.\end{enumerate}\end{corollary}
-\begin{proof}(i) Let $n=M-1$. By Theorem \ref{any} it suffices that $\ln I_0(2t)<2t(1-1/n)$ on $(0,n]$. The left side is strictly convex and both sides vanish at $0$, so $t=n$ suffices, that is, $e^{-2n}I_0(2n)<e^{-2}$. The function $e^{-x}I_0(x)$ decreases, and $e^{-10}I_0(10)=0.1278<0.1353$. For $n=2,3,4$ the two sides cross at $t=1.357,2.563,3.842$. (ii) For $t\le M-1$, $L_M\ge e^{-1}$ and Theorem \ref{any} applies. For larger $t$, Theorem \ref{info} gives the ratio at most $e\sqrt{2t\ln M}/(M-1)$. (iii) is Theorem \ref{info}.\end{proof}
-The lifetime bound of \cite[(20)]{lg} is $\sqrt N(M-1)/(e\epsilon r)$. Bound (iii) is smaller when $(M-1)/\ln M>2e\sqrt N/\epsilon$. Extra states then help at most logarithmically. Theorem \ref{any} also gives a lifetime bound that does not depend on $M$, about $N^2/(4\pi\epsilon^4r)$ for small $\epsilon/\sqrt N$.
+\textbf{Other ages.} The companion volume gives an error-controlled series and a finite implicit formula using isolated roots. Both cover every finite \(M,t\). The root systems may be large. \proofs{4--5}
 
-\section{A synapse that matches the limits}
-\begin{theorem}\label{low}Let $m\ge1$ be an integer, $t\ge\max(4m^2,8m)$ and
-\[M\ge 4m\,2^m\bigl(2\lceil\sqrt{10t/m}\,\rceil+3\bigr).\qquad\text{Then}\qquad \Env_M(t)\ge\tfrac1{51}\sqrt{m/t}.\]\end{theorem}
-\begin{proof}Let $b=t/m$, $q=4m$, $u=\lceil\sqrt{10b}\,\rceil$, $h=u+1$. Then $b\ge q$ and $b\ge8$. A state is $(\phi,y,s)$ with a clock $\phi\in\mathbb Z_q$, a counter $y\in\{-h,\dots,h\}$ and a register $s\in\{\pm1\}^m$. The weight is $s_m$, and $f^\pm=\frac12$. An event $\xi$ first replaces $y$ by $y+\xi$ if $|y|<h$. Then, with probability $q/b$ and independently of $\xi$, the clock advances. If it returns to $0$, the register shifts, $s_1$ becomes $\sgn y$ (with $\sgn0=1$), and $y$ is reset to $0$. Events between two returns form a \emph{block}.
+\newpage
+\section*{3\quad The height of a brief peak}
+A bound on the area under a response curve leaves open the height of a narrow peak. For example, decreasing the width of a rectangular pulse by a factor of ten allows its height to increase tenfold at fixed area. A pointwise memory bound needs information about the evolution of the internal states.
 
-Condition on the clock history, which is independent of all $\xi$. Then $w(t)$ is the sign computed from one block. If that block does not contain the tracked event, the conditional covariance is $0$. If it does, the covariance is the influence of one bit on $\sgn y$. This is nonnegative, as $\sgn y$ is monotone in the bits. The block contains the tracked event exactly when the clock returns $m$ times during the events in $[0,t]$.
+\textbf{Two ways to lose a memory.} The Poisson count makes the position of the tracked input uncertain. Even a machine with a long record has to decide which input to report. A second loss occurs when different histories arrive at the same internal state. No future update can distinguish those histories from that state alone.
 
-\emph{Clock.} The phase $U$ before the tracked event is uniform on $\mathbb Z_q$. The number $A$ of advances in $[0,t]$ is a Bernoulli($q/b$) plus a Poisson($mq$) variable. There are $\lfloor(U+A)/q\rfloor$ returns, so the probability of $m$ returns is
-\[\E(1-|A-mq|/q)^+\ge1-\frac{q/b+\sqrt{mq}}q=\frac12-\frac1b .\]
+\textbf{A decreasing quantity.}
+Set \(T_s=e^{s(K-I)}\) and \(q_{ij}=\pi_iK_{ij}\). Compare two copies starting at the ends of a transition. The quantity
+\[
+ V(s)=\sum_{ij}q_{ij}\|T_s(i,\cdot)-T_s(j,\cdot)\|_1
+\]
+averages their remaining distinguishability. Stationarity permits subtraction of the propagated weight at the source of each transition. Taking absolute values then gives \(|S(s)|\le V(s)\). A stochastic matrix contracts the \(\ell^1\) distance between probability rows. Applying \(T_a\) to both rows proves \(V(s+a)\le V(s)\). Consequently
+\[
+             t|S(t)|\le tV(t)\le\int_0^t V(s)\,ds .
+\]
+This argument allows \(S\) to increase. The proof bounds the integral by sorting the state probabilities relative to their stationary masses and estimating how quickly their differences decay. \proofs{9}
 
-\emph{Block length.} Given $U$, the block of the tracked event has mean length $\frac{U+1}{q/b}+\frac{q-U}{q/b}-1<\frac{q+1}qb\le\frac54b$. So its length $L$ exceeds $5b$ with probability at most $\frac14$.
+\textbf{Uniform estimates (\order).}
+The notation \(A\asymp B\) means that \(A/B\) lies between two positive constants independent of both \(M\) and \(t\). For all \(M\ge2\),
+\[
+ \env_M(t)\asymp
+ \begin{cases}
+ 1 & 0\le t\le1,\\
+ \min\{t^{-1/4},\sqrt{(1+\log(M/\sqrt t))/t}\}
+     &1\le t\le M^2,\\
+ M^{1/3}t^{-2/3} & M^2\le t\le M^{7/2},\\
+ M^{3/2}/t & t\ge M^{7/2}.
+ \end{cases}
+\]
+At \(t=M^2\) the logarithm vanishes and both adjacent estimates give \(1/M\). For \(t\) between any two fixed positive multiples of \(M^2\), the same order holds. The constants can then depend on the two multiples.
 
-\emph{Influence.} Let $L\le5b\le u^2/2$ and let $R_j$ be the partial sums of the other $n=L-1$ bits. The tracked bit decides $\sgn y$ if $R_n=-(n\bmod2)$ and $\max_j|R_j|<u$, because then the counter never reaches $\pm h$. First, $\PP(R_n=-(n\bmod 2))\ge(2L)^{-1/2}$ by the standard bound on central binomial coefficients. Second, by the reflection principle, given this value of $R_n$ each of $\max R_j\ge u$ and $\min R_j\le-u$ has probability at most $\exp\bigl(-\frac{u(u-1)}{L/2+u}\bigr)\le\exp\bigl(-\frac{4(u-1)}{u+4}\bigr)<\frac14$, as $u\ge9$. So the influence is at least $\frac12(2L)^{-1/2}\ge\frac12(10b)^{-1/2}$.
+\textbf{Attainment.} A reflecting chain retains the required signal near \(M^2\). At greater ages, timing stages delay the return to a reflecting walk. Varying the number of stages gives the middle power \(t^{-2/3}\). The two late orders also hold with weight-monotone updates. \proofs{9, 13--15}
 
-Together $S(t)\ge\bigl(\frac12-\frac1b-\frac14\bigr)\frac1{2\sqrt{10b}}\ge\frac1{16\sqrt{10b}}\ge\frac1{51}\sqrt{\frac mt}$. Unused states can be added freely.\end{proof}
+\newpage
+\section*{4\quad The first violation of the proposed bound}
+Lahiri and Ganguli [1] proposed the upper envelope
+\[
+ L_M(t)=
+ \begin{cases}
+ e^{-t/(M-1)}&0\le t\le M-1,\\
+ (M-1)/(et)&t\ge M-1 .
+ \end{cases}
+\]
+The first branch holds for every state count. For \(2\le M\le7\), the late coefficient \((M-1)/e\) is also sharp. \proofs{6--8, 17--20}
 
-\begin{corollary}[Asymptotic form]\label{theta}For every $\varepsilon\in(0,1)$ there are $C_\varepsilon,M_\varepsilon$ such that for $M\ge M_\varepsilon$ and $8\le t\le M^{2-\varepsilon}$
-\[C_\varepsilon^{-1}\,B\le\Env_M(t)\le C_\varepsilon B,\qquad B=\min\Bigl\{t^{-1/4},\sqrt{\ln M/t}\Bigr\}.\]\end{corollary}
-\begin{proof}The upper bound is Theorems \ref{any} and \ref{info}. For the lower bound take \[m=\min\bigl\{\lfloor\sqrt t/2\rfloor,\ \lfloor\tfrac\varepsilon4\log_2M\rfloor\bigr\}\] in Theorem \ref{low}. Then $m\ge1$ and $t\ge\max(4m^2,8m)$, and the number of states needed is at most $M^{\varepsilon/4}\bigl(8\sqrt{10mt}+20m\bigr)\le M$ for large $M$.\end{proof}
+\textbf{What the area estimate implies.}
+If \(S(t)=\sum_a c_a e^{-t/\tau_a}\) with \(c_a\ge0\) and \(\tau_a>0\), then each term satisfies \(t e^{-t/\tau_a}\le\tau_a/e\). Thus
+\[
+  tS(t)\le e^{-1}\sum_a c_a\tau_a
+        =e^{-1}\int_0^\infty S(s)\,ds .
+\]
+The signed area is at most \(M-1\) in the full model. It equals the response of the stationary mean weight to a change in \(f\), multiplied by \(2f(1-f)\). The stationary tree formula bounds that derivative. \proofs{1} A stochastic update can nevertheless have complex decay modes or signed amplitudes. The termwise comparison needs the positivity assumptions just stated.
 
-\section{Memory curves that never increase}
-The machine above has a memory curve that rises before it falls. Without such a rise the logarithm disappears.
-\begin{theorem}\label{mono}If $S$ is nonincreasing, then $S(t)\le1/\sqrt t$ for every $M$. For $t\ge1$ and $M\ge2\lceil\sqrt{2t}\,\rceil$ the serial chain with $2\lceil\sqrt{2t}\,\rceil$ states has a nonincreasing curve with $S(t)\ge1/(2\lceil\sqrt{2t}\,\rceil)$.\end{theorem}
-\begin{proof}Since $\int S^2<\infty$, $S\ge0$, so $tS(t)^2\le\int_0^tS^2\le1$ by Theorem \ref{any}. Let $n=\lceil\sqrt{2t}\,\rceil$. The chain has states $1,\dots,2n$, potentiation moves one step right, depression one step left, the end states hold, $f^\pm=\frac12$, and $w=-1$ on the left half. Then $p$ is uniform, $\frac12p(\Pp-\Dd)=\frac1{2n}(\delta_{2n}-\delta_1)$, and by symmetry $S(t)=\frac1n\E_{2n}w(t)$. 
+\textbf{A directed cycle (\exact).}
+Consider three states \(A,B,C\) with weights \((1,1,-1)\). They advance in that order with rates \(a,b,c\). Let \(G\) be their continuous-time generator, \(J=(a^{-1}+b^{-1}+c^{-1})^{-1}\) the stationary flux, and \(H=e^G(1,1,-1)^{\mathsf T}\).
+Insert \(M-3\) states on the leg from \(A\) to \(B\). Each has small stationary mass. Large opposing flows on the inserted links leave a net forward flow \(J\). Their propagated weights are almost equal. Multiplication by the large flows leaves a finite contribution from each difference.
 
-The operator $W$ preserves functions that are antisymmetric about the middle. On the right half it acts on them as a walk that is killed at rate $1$ in state $n+1$: there $(Wg)(n+1)=\frac12(g(n+2)-g(n+1))-g(n+1)$. So its semigroup on the right half preserves order. Since $w=1$ on the right half and $Ww\le0$ there, $\E_{2n}w(t)$ is nonincreasing. Let $\varphi(x)=\sin\frac{\pi(x-n-1/2)}{2n}$. It is antisymmetric, satisfies $W\varphi=-\lambda\varphi$ with $\lambda=1-\cos\frac\pi{2n}$, including at the end states, and $\varphi\le w$ on the right half. Hence
-\[\E_{2n}w(t)\ge e^{-\lambda t}\varphi(2n)=e^{-\lambda t}\cos\tfrac\pi{4n}.\]
-Here $t\le n^2/2$, and $t\ge1$ gives $n\ge2$. For $n\ge3$, $\lambda t\le\pi^2/16$ and the right side is at least $e^{-\pi^2/16}\cos\frac\pi{12}>0.52$. For $n=2$, $t\le2$ and it is at least $e^{-2(1-\cos(\pi/4))}\cos\frac\pi8>0.51$. So $S(t)\ge\frac1{2n}$.\end{proof}
-All reversible models with nonnegative mode amplitudes $\mathcal I_a$, and all mixtures of decaying exponentials with nonnegative weights, are of this type. A bound of order $t^{-1/2}$ is in line with the known optimality of $t^{-1/2}$ decay in models with many variables \cite{bf}.
+With \(n=M-2\), the limiting value of \(tS(t)\) is
+\[
+      2nJ(H_A-H_B)-2\chi J(H_C-H_B).
+\]
+The choice \(\chi=0\) assigns the move \(B\to C\) to potentiation. The choice \(\chi=1\) assigns it to depression and respects the weight rule. \proofs{16}
 
-\section{Late times}
-\subsection{The area bound holds for every model}
-\begin{theorem}\label{area}For every irreducible model with $M$ states, $0<f^+<1$, and every $g\in[-1,1]^M$ in place of $w$, $\bigl|\int_0^\infty S_g(t)\,dt\bigr|\le M-1$. Consequently, for all $t>0$ and every model,
-\[\Bigl|\frac1t\int_0^tS(s)\,ds\Bigr|\le\min\Bigl\{\frac1{\sqrt t},\frac{2(M-1)}t\Bigr\},\]
-and $S(t)\le\min\{1/\sqrt t,(M-1)/t\}$ if $S$ is nonincreasing.\end{theorem}
-\begin{proof}Write $f=f^+$ and let $p=p(f)$ be the stationary distribution of $K(f)=f\Pp+(1-f)\Dd$. Differentiating $pW=0$ gives $\partial_fp=p(\Pp-\Dd)(-W)^{-1}$, where the inverse acts on row vectors of total mass zero. So $v:=\int_0^\infty 2f(1-f)\,p(\Pp-\Dd)e^{tW}dt=2f(1-f)\,\partial_fp$. By the Markov chain tree theorem $p_i$ is proportional to the sum, over spanning trees directed to $i$, of the product of the $M-1$ entries of $K(f)$ along the tree. Each entry has the form $f\alpha+(1-f)\beta$ with $\alpha,\beta\ge0$, so its logarithmic derivative lies in $[-\frac1{1-f},\frac1f]$. Hence all $u_i=\partial_f\ln p_i$ lie in one interval of length $R=\frac{M-1}{f(1-f)}$. Since $\sum p_iu_i=0$, $\sum p_i|u_i|\le R/2$. Therefore $\|v\|_1\le2f(1-f)R/2=M-1$. This is the first claim.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lXcc@{}}\toprule
+Updates & Rates \((a,b,c)\) & \(M\) & Limiting ratio, lower bound\\\midrule
+Unrestricted & \((.606,3.174,.605)\)&8&1.00624753\\
+Weight-monotone & \((.601,3.114,.582)\)&9&1.00958295\\\bottomrule
+\end{tabularx}\end{center}
+The ratio is \(etS(t)/(M-1)\). Both lower bounds exceed one. Each survives at finite rates and sufficiently large target age. For any one fixed mixing model the signal eventually decays exponentially. The violation is a statement about the optimum over models at each age.
 
-Next, $\int_0^tS=v\,(w-e^{tW}w)$ and $\|w-e^{tW}w\|_\infty\le2$. The bound $1/\sqrt t$ is the Cauchy--Schwarz inequality with $\int S^2\le1$. If $S$ is nonincreasing then $S\ge0$ and $tS(t)\le\int_0^tS\le\min\{\sqrt t,M-1\}$. For a reducible model $p$ is a mixture of the stationary laws of its recurrent classes, so $S$ is a convex combination of curves of irreducible models with at most $M$ states. For $f^+\in\{0,1\}$, $S=0$.\end{proof}
-The average bound has the right order for all $t\ge1$ and $M\ge2$. For $M\ge4$ and $t\le M^2/8$ one uses the chain of Theorem \ref{mono} when it fits. For the other cases one slows a model down: replacing $\Pp,\Dd$ by $\alpha\Pp+(1-\alpha)I$, $\alpha\Dd+(1-\alpha)I$ turns $S(t)$ into $\alpha S(\alpha t)$. So the factor $\sqrt{\ln M}$ in Theorem \ref{info} concerns only curves with a peak.
+\newpage
+\section*{5\quad The optimal coefficient at long delays}
+Fix the number of states and define the late coefficient by
+\[
+             \Lambda_M=\lim_{t\to\infty}t\env_M(t).
+\]
+Replacing each update by a mixture of itself and the identity slows the chain. Retaining an update with probability \(s/t\) reproduces the signal at age \(s\) at the later age \(t\), multiplied by \(s/t\). Hence \(t\env_M(t)\) is nondecreasing. A uniform estimate of order \(M^{3/2}\) makes its limit finite. \proofs{14, 21}
 
-\subsection{The envelope is false}
-Slowing down also shows that $t\,\Env_M(t)$ is nondecreasing. Let $\La_M=\lim_{t\to\infty}t\,\Env_M(t)$. The envelope \eqref{LG} would give $\La_M\le(M-1)/e$, with equality because the ring below with $q=1$ reaches this value for $M\ge3$, and $\Env_2=L_2$.
-\begin{lemma}$\La_M<\infty$.\end{lemma}
-\begin{proof}As before we may take the model irreducible. On $L^2(p)$ the matrix $K$ is a contraction. For $\omega\in\mathbb R$ we have $|1+i\omega|\ge1$, so the theorem of Davies and Simon \cite{ds} gives $\|(i\omega-W)^{-1}\|\le\cot(\tfrac\pi{4M})/\operatorname{dist}(i\omega,\operatorname{spec}W)$. The eigenvalues of $W$ satisfy $|\operatorname{Im}\lambda|\le\cot(\frac\pi M)|\operatorname{Re}\lambda|$ \cite{dd}, so the distance is at least $|\omega|\sin\frac\pi M$. By the standard characterisation of bounded analytic semigroups \cite[Thm.~2.5.2]{pazy}, a contraction semigroup with $\|\omega(i\omega-W)^{-1}\|\le A$ for all real $\omega\ne0$ satisfies $\|tWe^{tW}\|\le C(A)$. Now $S(t)=-v\,We^{tW}w$, and $|v_i|/p_i\le2(M-1)$ by the previous proof. So $tS(t)\le2(M-1)C(A)$ with $A$ depending only on $M$.\end{proof}
+\textbf{The allocation of states.}
+A directed cycle serves as a clock. Random holding times accumulate an error in the recorded phase. Additional timing stages reduce this error. A second group of states increases the contribution of the tracked input by carrying large opposing flows. Allocating a state to either group leaves fewer states for the other.
 
-\paragraph{The ring.} Let $n\ge2$, $q\ge1$, $M=n+q$, $f^\pm=\frac12$ and let $\kappa\in(0,1]$ be so small that all $2\gamma_j\kappa^2\le1$. The states $1,\dots,n$ form a \emph{sensitive group} $F$. Potentiation moves $i$ to $i+1$ and holds $n$. Depression moves $i$ to $i-1$ for $2\le i\le n-1$. It moves $n$ to $n-1$ with probability $\kappa$ and moves $1$ to $s_1$ with probability $\kappa$; otherwise these states hold. The \emph{timing stages} $s_1,\dots,s_q$ hold under depression. Under potentiation $s_j$ moves to $s_{j+1}$ with probability $2\gamma_j\kappa^2$, where $s_{q+1}$ stands for state $n$. Let $G$ be the generator of the cycle $F\to s_1\to\dots\to s_q\to F$ with rates $\frac12,\gamma_1,\dots,\gamma_q$, and let $J=(2+\sum1/\gamma_j)^{-1}$ be its flux.
-\begin{lemma}\label{slow}For weights that are constant on $F$, and fixed $\theta>0$, as $\kappa\to0$ the ring satisfies
-\[t\,S(t)\to2n\,\theta J\bigl[(e^{\theta G}w)_F-(e^{\theta G}w)_{s_1}\bigr]\quad\text{at }t=\theta/\kappa^2.\]\end{lemma}
-\begin{proof}At $\kappa=0$ the states $n,s_1,\dots,s_q$ are absorbing and all other eigenvalues of $W$ have negative real part. By perturbation theory the total projection for the eigenvalues near $0$ is analytic in $\kappa$. There $W$ acts as $\kappa^2(G+O(\kappa))$. The first-order term vanishes, since a step from $n$ to $n-1$ alone is followed by a return to $n$. The second-order rate out of $F$ is $\frac12$: from $n-1$ the walk spends mean time $2$ in state $1$ before reaching $n$, so the rate is $\frac\kappa2\cdot2\cdot\frac\kappa2$. So $h=e^{tW}w$ satisfies $h=e^{\theta G}w+O(\kappa)$ and $\partial_th=Wh=O(\kappa^2)$. Put $\Delta=h_F-h_{s_1}$. The equation $\partial_th=Wh$ at state $1$ gives $h_2-h_1=\kappa\Delta+O(\kappa^2)$, and at $2,\dots,n-1$ it shows that all gaps $h_{i+1}-h_i$ equal $\kappa\Delta+O(\kappa^2)$. The stationary law has $p_i=\kappa p_n(1+O(\kappa))$ for $i<n$. Thus $\frac12\sum_{i\in F}p_i[(\Pp-\Dd)h]_i=\frac12p_n\kappa^2\Delta\,[1+2(n-2)+2]+O(\kappa^3)=\kappa^2J(2n-1)\Delta+O(\kappa^3)$, as $J=p_n/2$ in the limit. The stages add $\kappa^2\sum_jp_{s_j}\gamma_j(h_{s_{j+1}}-h_{s_j})=\kappa^2J\Delta+O(\kappa^3)$. The sum is $2n\kappa^2J\Delta$.\end{proof}
-Let $c_q$ be the supremum of $2\theta J\,\|(\delta_F-\delta_{s_1})e^{\theta G}\|_1$ over $\theta$ and the rates. For $q=1$ one finds $c_1=1/e$. Choosing the signs of $w$ gives $\La_M\ge(M-q)\,c_q$ for $1\le q\le M-2$.
-\begin{theorem}\label{ring}(i) $\La_M>(M-1)/e$ for every $M\ge8$. So \eqref{LG} fails for every $M\ge8$ at all sufficiently large $t$.\\
-(ii) $c_q\ge(1+o(1))\sqrt q/(\pi e)$ as $q\to\infty$. Hence $\La_M\ge\bigl(\frac{2}{3\sqrt3\,\pi e}+o(1)\bigr)M^{3/2}$, and the envelope is exceeded by a factor of at least $(0.122+o(1))\sqrt M$.\end{theorem}
-\begin{proof}(i) For $q=2$, multiply time so that $\theta=1$ and take rates $0.606,\,3.174,\,0.605$ out of $F,s_1,s_2$. A $3\times3$ matrix exponential gives $c_2\ge0.4317$. Then $(M-2)\,0.4317>(M-1)/e$ for $M\ge8$. As $t\Env_M(t)$ is nondecreasing, one time is enough.
+\textbf{Upper bound.}
+Write \(a\) for the limiting fraction of states whose stationary masses are at least \(M^{-5/4}\) in a recurrent class. The remaining states have total stationary mass at most \(M^{-1/4}\), yet their combined signal can be decisive. The proof follows the successive returns to one such state. A nonzero leading response requires the return times to concentrate near multiples of a common period. Conditional variance bounds limit the accuracy with which the process can keep that period. \proofs{30--34}
 
-(ii) Let $w$ be a multiple of the real part of an eigenvector $\varphi$ of $G$ with eigenvalue $\lambda$, after scaling time so that $J=1$, with mean dwell time $\mu=q^{-1/2}$ in $F$ and equal stage rates $q/(1-\mu)$. The eigenvector equations are $\varphi_{s_1}=(1+\lambda\mu)\varphi_F$ and $\varphi_{s_{j+1}}=(1+\lambda\frac{1-\mu}q)\varphi_{s_j}$. They close up when $\ln(1+\lambda\mu)+q\ln(1+\lambda\frac{1-\mu}q)=2\pi i$. By the implicit function theorem there is a solution $\lambda=2\pi i-\frac{4\pi^2}q(1+o(1))$, because $\mu^2+(1-\mu)^2/q=\frac{2+o(1)}q$ and the cubic terms are $O(q^{-3/2})$. The moduli $|\varphi|$ change monotonically along the stages from $|\varphi_{s_1}|$ to $|\varphi_F|$, and their ratio is $|1+\lambda\mu|\to1$. So $w=\operatorname{Re}(\varphi e^{i\alpha})/\max|\varphi|$ is an admissible real output in $[-1,1]$, and an optimal output takes values $\pm1$ because $S$ is linear in $w$. With $\theta=q/4\pi^2$ and the best phase $\alpha$,
-\[2\theta\,\bigl|(e^{\theta G}w)_F-(e^{\theta G}w)_{s_1}\bigr|=(1+o(1))\,2\theta\,|\lambda|\mu\,e^{-1}=(1+o(1))\frac{\sqrt q}{\pi e}.\]
-Take $q=\lfloor M/3\rfloor$ and divide by $(M-1)/e$.\end{proof}
-For large $q$ the mechanism is a clock whose phase is read out. The dwell time in $F$ depends on the balance of events as strongly as $n$ states allow, and $F$ is visited about $q/40$ times before the phase is lost. The signal then oscillates in time. Its area stays below $M-1$, while $t\,S(t)$ exceeds $(M-1)/e$ and, for large $M$, even $M-1$.
+A binary readout of the phase leads to the sum over positive odd harmonics
+\[
+ D(v)=\sum_{k=1,3,5,\ldots}e^{-k^2v},\qquad D_*=\max_{v>0}vD(v).
+\]
+The parameter \(v\) measures the attenuation of the fundamental harmonic. A time error produces \(k\) times the angular error at frequency \(k\). Gaussian smoothing therefore multiplies this harmonic by \(e^{-k^2v}\). The square wave that maximizes the derivative changes sign after half a period. Its even harmonics vanish. The proof also charges the time spent on unusually long excursions. With this contribution included, the upper bound for the normalized coefficient is
+\[
+ \frac4{\pi^2}(1-a)\sqrt a\,D_* .
+\]
+The factor \((1-a)\sqrt a\) is largest at \(a=1/3\). A cycle with approximately \(M/3\) regular timing stages, one longer holding time and an inserted path attains the bound in the limit. The construction permits weight-monotone updates. \proofs{28--29, 35--36}
 
-The published derivation maximises $\sum_a\mathcal I_ae^{-t/\tau_a}$ under $\sum\mathcal I_a\le1$ and $\sum\mathcal I_a\tau_a\le M-1$. This needs $\mathcal I_a\ge0$ and real $\tau_a$. The ring violates the first condition for the rates in (i), where the curve is a difference of two decaying exponentials, and the second for large $q$. When both conditions hold, the envelope stands.
+\textbf{Sharp asymptotic coefficient (\exact).}
+Let \(\Lambda_M^{\rm mon}\) impose the weight rule. Then
+\[
+ \lim_{M\to\infty}\frac{\Lambda_M}{M^{3/2}}
+ =\lim_{M\to\infty}\frac{\Lambda_M^{\rm mon}}{M^{3/2}}
+ =\frac{8D_*}{3\sqrt3\,\pi^2}
+ =0.0574065089777849514\ldots .
+\]
+The same constant applies to \(t\env_M(t)/M^{3/2}\) under either update rule along every sequence with \(M\to\infty\) and \(t/M^{7/2}\to\infty\). At a fixed positive multiple of \(M^{7/2}\), the order estimate in Section 3 applies.
 
-\begin{remark}[Weight-monotone models]\label{sens}In the ring of (i), potentiation moves $s_1$ (weight $+1$) to $s_2$ (weight $-1$). The authors of \cite{lg} say that potentiation never lowering the weight, and depression never raising it, ``should be a property of any sensible model''. Their envelope does not assume it, and it does not save the envelope. Let depression drive $s_1\to s_2$ instead. The limit in Lemma \ref{slow} becomes $\theta J\,[(2n-1)(h_F-h_{s_1})-(h_{s_2}-h_{s_1})+(h_F-h_{s_2})]$ with $h=e^{\theta G}w$. With rates $0.601,3.114,0.582$ this exceeds $(M-1)/e$ by $0.9\%$ at $M=9$. It is linear in $M$ with slope above $0.43>1/e$. So \eqref{LG} fails for every $M\ge9$ within this class too.\end{remark}
+\newpage
+\section*{6\quad The eight-state question and verification}
+\textbf{Weight-monotone updates (\open).}
+The unrestricted eight-state example uses a potentiating event to lower a weight. Changing its assignment removes that violation. The remaining question is whether any weight-monotone eight-state network can exceed \(7/(et)\) at a late age. The current bounds are
+\[
+                 1\le \frac{e\Lambda^{\rm mon}_8}{7}\le1.081 .
+\]
+A reversible path gives the lower endpoint in the limit. The upper endpoint allows an excess of at most \(8.1\%\). It provides no example of a positive excess.
 
-\section{What remains open}
-\begin{remark}[Open points]\label{late}(1) The growth of $\La_M$: we know $\La_M\ge cM^{3/2}$ and only that $\La_M$ is finite. (2) The best peak height near $t=M^2$: Theorem \ref{info} and the serial chain differ there by a factor of order $\sqrt{\ln M}$, and we could not decide which has the right order. For averages and for nonincreasing curves Theorem \ref{area} settles the order. (3) Whether \eqref{LG} holds for $3\le M\le7$: numerical searches found no violation. They are weak evidence, because the same search also missed the known violation at $M=8$. (4) Exact values of $\Env_M(t)$ for $M\ge4$ and $t>0.69$, and for $M=3$ and $t>t_*$. (5) The constants in Corollary \ref{theta}. In the machine of Theorem \ref{low} we measured $S(t)\approx0.48\sqrt{m/t}$.\end{remark}
+\textbf{Which networks remain?}
+Let \(A=t(I-K)\). On the mean-zero subspace of \(L^2(\pi)\) in an irreducible class, write \(A=H+J\) for its symmetric and skew parts. Define
+\[
+ \kappa=\|H^{-1/2}JH^{-1/2}\|,\qquad
+ u=\frac{\kappa^2}{1+\kappa^2}.
+\]
+Reversible dynamics give \(u=0\). A violation needs an eight-state recurrent class with \(0.095<u<0.7\). The proof also excludes limiting constructions in which the hidden states have vanishing total stationary mass and the reduced flow tends to a simple directed cycle with finite positive flux and positive limiting visible masses. General networks can have several competing exits. \proofs{22--27}
 
-\begin{figure}[t]\centering\includegraphics[width=\textwidth]{figure.pdf}\caption{Left: the best of about 2,300 to 3,800 numerical optimisations at each time, for the case $M=12$ shown in \cite{lg}. Numerical maxima are lower estimates of $\Env_M$. Right: the same limits for $M=10^4$. The solid curve is the smallest of the bounds of Theorems \ref{any}, \ref{exact} and \ref{info}. The dashed curve is the published envelope. By Theorem \ref{ring} it is not a valid limit at late times.}\end{figure}
+\textbf{Evidence.}
+The label \exact\ identifies exact identities, inequalities or limits. Displayed decimal expansions are rounded or truncated. The label \order\ indicates bounds up to multiplicative constants. The archive separates finite arithmetic checks from the analytical arguments that justify the reductions. It includes a test of the symbolic generator. That test does not enumerate every possible network.
 
-\paragraph{Numerical checks.} All bounds were tested on 3,000 random models with up to 8 states, without violation. The machine of Theorem \ref{low} was built as explicit matrices with up to 7,424 states. For $M=12$ and $rt=1$ the best model found has $S=0.45985$. This equals $\frac54e^{-1}$, the value reached by the majority of the last three events, and agrees with the numerical value of the limit for unbounded $M$. The published envelope gives $0.913$. The ring of Section 6 was checked as a full matrix model without any limit. For $M=8,\dots,30$ we used 60-digit arithmetic; the ratio to the envelope is $1.006$ at $M=8$ and $1.13$ at $M=30$ with two stages. The models of Remark \ref{sens} were checked in the same way for $M=9,\dots,30$. For $M=26,40,80,160,200$ with $5$ to $64$ stages, at $t=2^{34}$, the ratios are $1.31,1.55,1.97,2.64,2.82$, within $0.4\%$ of Lemma \ref{slow}. These computations use floating-point arithmetic and are not part of the proofs, except for the elementary values in Corollary \ref{nt}(i), Theorem \ref{ring}(i) and Remark \ref{sens}, and the grid in Theorem \ref{star}.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Source & Scope of the check\\\midrule
+\repo{proofs/early/thresholds.py}{Early thresholds} & Rational enclosures for the first two changes of rule.\\
+\repo{proofs/ring.py}{Directed cycles} & Poisson series and tail estimates for both rate triples.\\
+\repo{proofs/refine/eight/gap_numeric.py}{Eight-state bounds} & Interval bounds for 75 bands of the sector parameter.\\
+\repo{proofs/refine/lower/constant.py}{Late coefficient} & Rational bounds for the maximizing \(v\) and the coefficient.\\\bottomrule
+\end{tabularx}\end{center}
 
-\paragraph{Status.} The proofs have not been refereed or formalised. We found no earlier statement of these results, but the search was not exhaustive.
+\section*{References and archived evidence}
+\textbf{[1]} S. Lahiri and S. Ganguli. \href{https://ganguli-gang.stanford.edu/pdf/Synapse.NIPS14.pdf}{A memory frontier for complex synapses}. \emph{Advances in Neural Information Processing Systems} 26 (2013), equations (3)--(6) and (17)--(19).
 
-\begin{thebibliography}{9}
-\bibitem{lg} S. Lahiri, S. Ganguli, A memory frontier for complex synapses, \emph{Advances in Neural Information Processing Systems} 26 (2013), 1034--1042.
-\bibitem{bf} M. K. Benna, S. Fusi, Computational principles of synaptic memory consolidation, \emph{Nature Neuroscience} 19 (2016), 1697--1706.
-\bibitem{ds} E. B. Davies, B. Simon, Eigenvalue estimates for non-normal matrices and the zeros of random orthogonal polynomials on the unit circle, \emph{Journal of Approximation Theory} 141 (2006), 189--213.
-\bibitem{dd} N. Dmitriev, E. Dynkin, On the characteristic numbers of a stochastic matrix, \emph{C. R. (Doklady) Acad. Sci. URSS} 49 (1945), 159--162.
-\bibitem{pazy} A. Pazy, \emph{Semigroups of Linear Operators and Applications to Partial Differential Equations}, Springer, 1983.
-\end{thebibliography}
+\textbf{[2]} S. Lahiri and S. Ganguli. \href{https://ganguli-gang.stanford.edu/pdf/Synapse.NIPS14.Supp.pdf}{Supplementary material}, equations (46), (47) and (54).
+
+\textbf{[3]} Pomirleanu Vlad-Andrei. \repo{supplement.pdf}{Mathematical proofs and certificates}. \repo{README.md}{Reproduction instructions} and \repo{proofs/replay.py}{verification program}. The reports have not undergone independent peer review or formal proof verification.
 \end{document}

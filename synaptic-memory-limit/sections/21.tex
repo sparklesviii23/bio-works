@@ -1,0 +1,46 @@
+\section{Computing a fixed-state late constant without an age cutoff}\label{computing-a-fixed-state-late-constant-without-an-age-cutoff}
+
+Taking a late limit permits arbitrarily large rates. Cutting off rates individually can change stationary probabilities. The finite approximation below preserves the relative products that determine both the invariant law and the resolvent.
+
+There is a second way to control the order of the limits. For every fixed \(M\ge2\) it gives a certified finite approximation to \(\Lambda_M\) itself and an explicit rate of convergence as \(t\to\infty\). The same proof works when the updates must respect the weight direction. The constants are deliberately very large. This is a computability result, with no assertion of practical efficiency or a decision of exact equality from small numerical errors.
+
+Let \(d=M(M-1)\) and, for \(n\ge1\), put \(B=d!\,n,\ \epsilon=2^{-n}\). For each number of states from 2 through M enumerate strongly connected graphs of positive generator rates. Allow any subset of the off-diagonal edges to be absent subject to strong connectivity. Put each positive rate in the finite set \[2^k(1+j2^{-n}),\qquad -B\le k\le B,\quad 0\le j<2^n\] with integer indices. For minus the generator \(A\), invariant probability \(p\), binary column \(w\) and signs \(\sigma_{ij}=\pm1\), take the score \[\mathcal L(A,w,\sigma)=
+ \sum_{i\ne j}p_i(-A_{ij})\sigma_{ij}
+ \big[(e^{-A}w)_j-(e^{-A}w)_i\big].\] In the restricted version enforce \(\sigma_{ij}=(w_j-w_i)/2\) whenever the weights differ. Write \(G_n\) for the largest score in the finite list, including zero.
+
+\textbf{Theorem.} With \[\begin{aligned}
+ N&=M^M,\quad C=M!(3M)^M,\quad L_M=20 C^2[1+(2M)!\,M^{2M}],\\
+ D_M&=(M-1)(4M+4N)(2L_M+M L_M)
+ \end{aligned}\] the following holds for either convention \[G_n\le t\mathcal E_M(t)\le\Lambda_M\le G_n+D_M2^{-n}
+ \quad\text{whenever}\quad t\ge4(M-1)2^{d!\,n}.
+ \tag{1}\] Here \(L_M\) denotes a bound used only in this section. In particular the fixed-\(M\) error at large \(t\) is \(O_M(t^{-1/d!})\), and \(\Lambda_M=G_1+\sum_{n\ge1}(G_{n+1}-G_n)\). The grids are nested and the series converges absolutely.
+
+Indeed every model at age \(t\) gives the displayed score with \(A=t(I-K)\) and edge signs in \([-1,1]\), so one may take the endpoints when maximizing. Stationary mixtures reduce to recurrent classes. Conversely every finite choice of rates and signs is realized at all sufficiently large ages by taking \(f=1/2\), putting twice the positive rate divided by age in the designated update matrix and filling the diagonals by holding. The stated threshold suffices on the grid. This also proves that the supremum of the continuous generator scores is exactly the late constant.
+
+\subsection{Keeping the important products of rates}\label{keeping-the-important-products-of-rates}
+
+Write the positive rates as \(2^{x_i}\) in \(D\le d\) coordinates. Use the following finite families of products.
+
+\begin{itemize}
+\tightlist
+\item
+  For each root use all spanning trees directed toward it. Also use all rooted spanning trees in one family.
+\item
+  Use all oriented spanning forests with an arbitrary set of roots, every non-root pointing toward its root. Allow the empty forest with product one.
+\end{itemize}
+
+Each family has at most \(N\) members because each vertex either chooses one destination or is a root. Each monomial has an exponent vector with entries zero or one and at most \(M\) nonzero entries. Within every family choose a largest product at the original rates. Compare its logarithm with that of each other product. Require the same difference in the new variables if the difference was at most \(n\), and require at least \(n\) otherwise. This finite linear system is feasible at the original \(x\). It has a solution with each coordinate of magnitude at most \(D!\,n\). Indeed intersect with the closed orthant containing the original point and minimize the sum of absolute values there. An extreme point of the compact minimizing face has \(D\) independent active constraints. Cramer's rule gives the bound since all coefficients are integers of absolute value at most one, right sides are bounded in magnitude by \(n\), and the denominator is a nonzero integer.
+
+Normalize the products in each family to a probability vector. Dividing first by the largest product, each unnormalized term changes by at most \(\epsilon\), and the sums are at least one. Thus each normalized vector changes by at most \(2N\epsilon\) in \(\ell^1\). Round each resulting rate down to a grid point. A product decreases by at most a fraction \(M\epsilon\), so renormalization costs at most another \(2M\epsilon\). Write \(E=(4M+4N)\epsilon\), allowing extra slack.
+
+The joint rooted-tree family gives \(p\) by the root marginal. The single-root families give \(v_i\), the conditional expectation of the sum of the edge signs in a tree rooted at \(i\). Differentiating stationary probabilities after multiplying the rates by \(e^{s\sigma_{ij}}\) gives \[\mathcal L=\sum_i p_i v_i (Ae^{-A} w)_i,\qquad |v_i|\le M-1 .\] The forest family gives the rows of \(R=(I+A)^{-1}\) as the distributions of the respective roots. Here is a direct determinant justification of all tree formulas. Expand a determinant by row multilinearity, each edge contributing its rate times \(e_i^T-e_j^T\), and a root contributing \(e_i^T\). A cycle gives dependent rows, and on a forest the determinant of the selected rows without coefficients is one by triangular ordering. A principal cofactor of \(A\) uses only the one specified root, yielding its stationary probability after normalization by the adjugate identity. In the system \((I+A)x=w\), expand the Cramer numerator with the same choices, using right-hand entry zero on edges and \(w_i\) at a root. The cycle dependency persists, and a forest gives the value at the root of the queried vertex. This proves the claimed inverse formula.
+
+Consequently the compressed and rounded rates change \(p\) in \(\ell^1\) by at most \(E\), \(v\) in sup norm by at most \((M-1)E\), and \(R\) in maximum absolute row sum by at most \(E\).
+
+\subsection{Uniform control at very fast rates}\label{uniform-control-at-very-fast-rates}
+
+For \(g(z)=(1/z-1)\exp(1-1/z)\) it follows that \(g(R)=Ae^{-A}\). Uniformly over these inverses in dimension at most M, \[\|g(R)\|_\infty\le L_M,\qquad
+ \|g(R)-g(R')\|_\infty\le L_M\|R-R'\|_\infty .\] The spectra have modulus at most one and argument bounded by \(\pi/2-\pi/M\) by the cycle sector estimate. Integrate on the two rays of angles \(\pm(\pi/2-\pi/(2M))\) up to radius 2, closed by the outer arc and a small inner arc. Send the inner radius to zero for each fixed pair of invertible matrices. Its integral tends to zero by exponential decay. On the other pieces, at radius \(r\), distance to either spectrum is at least \(r/M\). The cofactor formula and stochasticity bound each resolvent in row norm by \(C r^{-M}\). The resolvent difference is bounded by \(C^2 r^{-2M}\|R-R'\|_\infty\), and the same coefficient bounds a single resolvent. Hence \[|g(z)|\le 3(1+1/r)e^{-1/(Mr)}.\] On each ray use \(1+1/r\le3/r\) and \(\int_0^2 r^{-2M-1}e^{-1/(Mr)}\,dr\le M^{2M}(2M-1)!\). The outer arc has length at most \(2\pi\). Cauchy's formula now gives both bounds with the stated slack. Combining the three errors in the score proves (1).
+
+Finally \(G_n\) itself can be enclosed by rational arithmetic to any chosen tolerance. For each matrix take a rational uniformization rate \(\rho\) no smaller than its largest exit rate. Then \(e^{-A}\) is the Poisson mixture of powers of \(I-A/\rho\) with mean \(\rho\). After index \(l\) the omitted probability is at most \(\rho^{l+1}/(l+1)!\). Use the original score and multiply this error by \(2\rho\). Bound \(e^{-\rho}\) in the finite sum by rational Taylor bounds after subdivision. These procedures terminate, although their cost can be enormous. The two sides of (1) can certify strict comparisons separated by a positive gap. An equality case still needs a proof of equality.
+\clearpage

@@ -1,0 +1,19 @@
+\section{Sources and verification}\label{source-audit-and-verification}
+
+\textbf{The original paper.} Subhaneil Lahiri and Surya Ganguli, \href{https://ganguli-gang.stanford.edu/pdf/Synapse.NIPS14.pdf}{A memory frontier for complex synapses}, NeurIPS 2013, equations (3)--(6) and (17)--(19). Section 4 states the envelope for the stochastic synapse model. The initial-value and signed-area bounds alone do not enforce its late branch. The maximization over individual decaying modes is valid under an extra assumption of nonnegative amplitudes and positive real decay times. Indeed \(e^{-t/\tau}\le\tau/(et)\) gives the late branch directly in that class. Stochastic updates do not in general ensure these amplitude and spectrum conditions.
+
+\textbf{The supplement.} The authors' \href{https://ganguli-gang.stanford.edu/pdf/Synapse.NIPS14.Supp.pdf}{14-page supplementary material} develops Markov chain preliminaries, the signal formula and the area optimization. Equations (46) and (47) distinguish the corrected noise denominator and the convention used here. Equation (54) and the discussion of the initial flux bound identify the role of the weight restriction. Section 3 concerns area. The supplementary material states no additional universal assumption of nonnegative modal coefficients or of reversibility for the finite-age claim. Reversibility is used for the serial model in the area calculation. The counterexamples here are irreducible, have fair input and therefore have unit correction denominator even in (46). The bias-dependent early formulas concern (47). Optimality under (46) would require a separate calculation.
+
+\textbf{Operator bound.} Michel Crouzeix and César Palencia, \href{https://arxiv.org/abs/1702.00668}{The numerical range as a spectral set}, 2017, \href{https://doi.org/10.1137/17M1116672}{published version}. The intermediate-angle proof uses the \(1+\sqrt2\) bound for functions analytic on a neighborhood of the numerical range.
+
+\textbf{Earlier version.} The \href{https://github.com/sparklesviii23/bio-works/blob/2adfef5f6c365f2e6bdadd4e78955dea9caeacfb/synaptic-memory-limit/paper.pdf}{earlier manuscript} contains the covariance calculation, the counting construction, the reflecting chain and the original rates. Section 1 includes the arguments used here. The original simulations remain available in the repository. The early-time comparisons here use rational bounds on full intervals.
+
+\subsection{Reproducing the finite checks}
+From the \texttt{synaptic-memory-limit} directory, with Python 3, NumPy and SymPy available, run
+\begin{verbatim}
+python3 proofs/replay.py --full
+\end{verbatim}
+The program runs 27 entries. These include interval certificates, algebraic examples and implementation tests. The program stops on the first failure. The shorter default mode omits the five-state tensor check and the symbolic example. The calculations in the proofs use integers and rationals. The five-state implementation uses bounded signed integer arrays. Section 26 gives the overflow estimate.
+
+\textbf{Scope of verification.} The finite checks establish numerical comparisons and polynomial inequalities used in the arguments. The analytic proofs, including all passages to subsequences and the limiting variance estimates, require mathematical review. Neither report has been formally verified or independently refereed.
+\clearpage

@@ -1,0 +1,30 @@
+\section{The same constant at finite ages above the transition}\label{the-same-constant-at-finite-ages-above-the-transition}
+
+The last construction first lets the age tend to infinity at fixed state count. Here the individual rates are chosen explicitly so that every update probability is feasible at the prescribed finite age.
+
+The two successive limits can be strengthened. For \textbf{every} sequence \(M\to\infty\), \(t/M^{7/2}\to\infty\), \[\frac{t\,\mathcal E_M(t)}{M^{3/2}}\ \longrightarrow\ C_*,
+ \qquad
+ \frac{t\,\mathcal E_M^{\rm mon}(t)}{M^{3/2}}\ \longrightarrow\ C_* .\] This section proves the lower limit. The upper limit follows from the sharp upper bound at arbitrary ages. No uniform assertion of this exact coefficient is made at a fixed positive ratio \(t/M^{7/2}\).
+
+Use the notation of the matching construction, with \(q=\lfloor M/3\rfloor\), \(n=M-q\), \(d_F=L/\sqrt q\), \(J=1/L\) and \(d=(L-d_F)/q\). Choose \(\eta\to\infty\) such that \(\eta^2 M^{7/2}/t\to0\), for instance the fourth root of \(t/M^{7/2}\). In the expanded path take \[X=JM\eta,\qquad
+ p_0=Jd_F(1-1/\eta),\qquad
+ p_i=\frac{Jd_F}{(n-1)\eta}\quad(1\le i<n).\] Keep the \(q\) stage masses \(Jd\) exactly. Use the same balanced fluxes as before. The largest exit rate is \(O_L(M^{5/2}\eta^2)\), so even twice this rate times \(M/t\) tends to zero. The two update matrices with their holding probabilities are therefore feasible at the prescribed age.
+
+\subsection{Exact transfer through the fast path}\label{exact-transfer-through-the-fast-path}
+
+For \(\lambda\) in any fixed complex disk, normalize a trial eigenvector by \(\phi_0=1\). With \(a_i=\phi_{i-1}-\phi_i\), the equations up to the exit give \[a_1=-\lambda p_0/(X+J),\qquad
+ a_{i+1}=(X a_i-\lambda p_i\phi_i)/(X+J)\quad(1\le i<n-1).\] If \(D=\max_{i<n}|\phi_i|\), then \(X|a_i|\le|\lambda|Jd_F D\). Consequently \(D\le1+O(d_F/\eta)D\), so uniformly \(\phi_i=1+O(d_F/\eta)\). Solving the last row for \(\phi_B\) is equivalent by summation to \[J(\phi_B-1)=\lambda\sum_{i<n}p_i\phi_i,\qquad
+ \phi_B=1+\lambda d_F+O(d_F^2/\eta^2).\] Only the masses away from zero enter the last error. The remaining eigenvalue condition is \(\phi_B(1+\lambda d)^q=1\). Its logarithm has the same expansion \(L\lambda-L^2\lambda^2/q+o(1/q)\) as in the previous construction, uniformly on fixed disks. The same argument supplies eigenvalues \(i\omega_k-\omega_k^2L/q+o(1/q)\) for every fixed \(k\). Moreover the recurrence gives uniformly for all internal links \[X a_i=-\lambda J d_F+O(d_F/\eta).\] Indeed the cumulative weight after the initial mass is only \(Jd_F/\eta\) and replacing \((X/(X+J))^i\) by one costs \(O(1/\eta)\).
+
+\subsection{Readout and error after flattening}\label{readout-and-error-after-flattening}
+
+Form the unnormalized real combination of the eigenvectors with the same coefficients and phases as before. At regular stages it differs by \(O_{R,L}(1/q)\) from the bounded Fejér approximation, and throughout the path by \(O_{R,L}(d_F/\eta)\) from its value at zero. Thus dividing by the larger of one and its sup norm costs only a factor \(1+o(1)\). The cyclic total variation is bounded since the regular increments are \(O_{R,L}(1/q)\), the exit is \(O_{R,L}(d_F)\), and the sum of internal variations is \(O_{R,L}(d_F/\eta)\).
+
+Set the entire path and B to the value at zero, a perturbation \(z\) of sup norm \(O_{R,L}(d_F)\). For \(h=e^{M Q}z\), the speed estimate gives \(\|Qh\|_\infty=O_{R,L}(d_F)\). In the recurrence for the gaps of \(h\) replace each \(\lambda\phi_i\) by \((Qh)_i\). Thus every \(X|h_{i-1}-h_i|\) is at most \(Jd_F\|Qh\|_\infty=O_{R,L}(1/q)\). This argument controls the error after propagation even though the raw update rates on the path diverge.
+
+Consequently, for the resulting bounded readout \(w\) and \(H=e^{M Q}w\), the same eigenvalue computation as before gives uniformly in \(1\le i<n\) \[X(H_{i-1}-H_i)=
+ \frac{8J}{\sqrt q}
+ \sum_{\substack{1\le k\le R\\ k\ {\rm odd}}}
+ \left(1-\frac{k}{R+1}\right)e^{-k^2v}
+ +o_{R,L}(q^{-1/2}),\qquad v=12\pi^2/L .\] One common threshold rounds the flattened readout to signs. The path edges permit the original two assignments, the exit is equally split and the remaining edges cost only \(O_{R,L}(M)\) in expectation by bounded total variation. Some definite threshold attains at least that expectation. Sum the displayed gains times \(M(2X+J)/X\) over the path and take the same limits in \(M,R,L\) as in the matching construction. This proves the claimed finite-age lower limit under the weight-direction restriction.
+\clearpage

@@ -1,0 +1,50 @@
+\section{The sharp upper bound}\label{putting-the-sharp-upper-bound-together}
+
+The last step separates two effects on the same observation interval. The random delay in completed groups smooths the phase. The time spent on long excursions attenuates the remaining harmonics. Their combination determines the constant.
+
+\subsection{Separating the phase on the observation interval}\label{separating-the-phase-on-the-observation-interval}
+
+Keep \(B\) fixed. Write \[\lambda_B=\frac{2\pi^2}{L^2}\frac{V_B}{d_B},\qquad
+ d_B=b n_B/c .\] Let \(K\to\infty\) sufficiently slowly, \(K=o(M)\), and let \(\theta_M=2\pi/L_M\) for the centered period. Choose the window so that \(z(M+u)\to z_0(u)\) uniformly on \(|u|\le K\) in the sense that the supremum of the difference tends to zero, and \(K|L_M-L|\to0\). For any integer \(n\), the average of \(e^{-in\theta_M u} z(M+u)\) on that window converges to the Fourier coefficient \(\widehat z_0(n)\) on the \(L\)-circle. The same coefficient equals the limit of \[\mathbb E\left[e^{-n^2\lambda_B U'_M}
+ \frac1{2K}\int_{-K}^K e^{-in\theta_M u} w'(M+u)\,du\right],
+ \tag{1}\] where primes denote the timeline with prefix lengths replaced and \(U'_M\) its active fraction. Only the time of observation is shifted. The output stays real and bounded by one.
+
+Here are details of this identity, since a conditional independence error at the observation time would change the proposed constant. Given the prefix data and final units in the batch construction, take the last complete modified batch ending at or before \(M-2K\), or zero if none. Let \(D\) be the sum of the \(H\)'s through that batch. The conditional characteristic function of \(D\) at \(n\theta_M\) is \[\exp\left(-\tfrac12 n^2\theta_M^2
+       \sum_{\rm through\ that\ batch}\mathbb E[H^2\mid{\rm data}]\right)+o(1).\] Indeed the centered summands are conditionally independent and uniformly \(o(1)\), with bounded sum of conditional variances by (3) of the batch argument and the deterministic count bound. Uniformly up to \(CM\) batches, partial sums of these conditional variances differ from their deterministic mean line by \(o_P(1)\), by the maximal inequality and the \(C_B/M\) bound. The stopping index divided by \(M\) differs from \(U'_M/d_B\) by \(o_P(1)\), by the same occupation argument as at \(M\), since \(2K/M\to0\). This gives the multiplier of (1). Given the data, the modified window output depends only on later batches and hence is independent of \(D\).
+
+To compare the original window integral with the translated one, all cumulative displacements through \(2M/d+2\) batches are uniformly tight by the batch estimate. Restrict them first to a fixed bound \(R\), losing a probability tending to zero as \(R\) increases. Only \(O(1+K)\) batches after the chosen index can meet the window on either timeline, because each duration exceeds \(d\), including the possible batch straddling \(M-2K\). The extra displacement beyond \(D\) there is at most \(O_B((1+K)\delta_M)=o(1)\) on further slowing the window. Split each batch into prefix and terminal unit. On corresponding segments the output as a function of local time agrees over the common length. Unmatched lengths total \(O_B((1+K)\delta_M)\). On the matched part compare the exponential weights by their fixed Lipschitz bound, and at the two window edges lose length \(O(R+1)\). After division by \(2K\) the error tends to zero. This change of variable gives the factor \(e^{-in\theta_M D}\) multiplying the modified integral, without any continuity assumption on the random output. Take expectations and then let \(R\) grow. This proves (1).
+
+Let \(a_1\) be the limiting fraction of retained escape states as in the escape lemma. That lemma applies to the modified process. A terminal excursion longer than \(J_M\) always ends its batch and is independent of the preceding path given that it is long. The conditioning for the window translation is separate from the filtration for the escape martingale. That martingale does not reveal the terminal unit in advance. Given the prefix distance, the prefix law and its replacement length depend on the terminal unit only through the stopping condition. In its suffix after \(J_M\), no counter is retained. The prefix change uses no data about the future of this suffix. This is precisely the auxiliary construction permitted there. In particular for every fixed \(n\ge1\) and nonnegative continuous test of \(U'_M\), the harmonic bound holds with exponent \(-n h(1-U'_M)\), where \(h=2\pi^2/(L a_1)\). When \(a_1=0\) the multiplier is zero off \(U=1\) and one there, by taking a positive upper bound for \(a_1\) and decreasing it.
+
+Sample \(u\) independently uniformly on the window. Take a weak limit of the joint laws of \(U'_M,\theta_M u\bmod 2\pi,w'(M+u)\) on the compact product. The first two marginals together are the product of the law of \(U\) and normalized circle measure. Let \(f_B(U,\theta)\) be the conditional mean of the third coordinate given the first two. Thus \(|f_B|\le1\), and (1) and the localized harmonic bound give \[\widehat z_0(n)=\mathbb E[e^{-n^2\lambda_B U}\widehat f_B(U,n)],\qquad
+ |\widehat f_B(U,n)|\le (2/\pi)e^{-|n|h(1-U)}\quad (n\ne0)
+ \tag{2}\] almost everywhere. The latter follows by testing against all continuous nonnegative functions and taking a countable dense set of complex directions. Subsequence choices for the joint laws may depend on \(B\). The marginal law of \(U\) is always the same.
+
+If \(W\) were infinite, the batch variance bound (4) would give \(\lambda_B\to\infty\). Since \(U>0\) almost surely, (2) would imply \(z_0\) constant, already excluded. Thus \(W<\infty\) and \[\liminf_B\lambda_B\ \ge\ \frac{2\pi^2 W}{bL^2}
+ \ \ge\ x+y,\qquad
+ x=\frac{2\pi^2}{L a_0},\quad y=\frac{2\pi^2 Z}{bL^2}>0 .
+ \tag{3}\] Here positivity of \(y\) follows from the nonzero marked signal. The constants \(a_0,a_1\) count disjoint retained sets. Take the heavy states outside and inside the escape mask, respectively. Their use on each band is justified by (10) of the escape lemma.
+
+\subsection{From harmonics to the derivative}\label{from-harmonics-to-the-derivative}
+
+For a real function bounded by one on the circle, the derivative in angular units after heat evolution with Fourier multiplier \(e^{-n^2 z}\) has absolute value at most \[(4/\pi) D(z),\qquad D(z)=\sum_{n\ge1,\ n\ {\rm odd}} e^{-n^2 z}.\] Indeed the periodic heat kernel is even and decreasing on \([0,\pi]\). Approximate its initial mass by smooth even nonnegative decreasing bumps and apply the interval maximum principle to the derivative with zero boundary data, then take the limit at positive time. Its total variation in normalized measure is the difference of its endpoint values divided by \(\pi\), giving the formula. Apply this bound conditionally in (2), and also use the second bound of (2) term by term. Since \(\mathbb E U^{-1/2}<\infty\) by (5), the heat derivative estimate is integrable for all sufficiently large \(B\). It justifies differentiation by dominated convergence of the heat convolutions whose Fourier coefficients are those of \(z_0\). Sending \(B\) to infinity using (3) and monotonicity gives, with \(v=x+y\), \[|z_0'(0)|\le\frac8L\mathbb E
+ \min\left\{D(vU),\ \sum_{n\ge1} n e^{-n^2vU-n h(1-U)}\right\}.
+ \tag{4}\] One may first use \(v-\epsilon>0\) throughout and then send \(\epsilon\downarrow0\).
+
+\subsection{The constant}\label{the-constant}
+
+Let \(a=a_0+a_1\), \(\rho=a_0/a\). When \(a_1>0\) put \(q=h/v,\ \tau=x/v\). Then \[\frac{2\sqrt{\rho x y}}v
+ =2\sqrt{\frac{q\tau(1-\tau)}{q+\tau}}
+ \le p=2\sqrt q(\sqrt{1+q}-\sqrt q),\qquad
+ q=\frac{p^2}{4(1-p)} .\] The inequality follows by maximizing over \(\tau\in[0,1]\), at \(\sqrt{q^2+q}-q\). Apply the scalar lemma to (4) with the occupation bounds (5). It gives \[2\sqrt{\rho x y}\ b\,
+ \mathbb E\min\left\{ D(vU),\sum_{n\ge1} n e^{-n^2vU-nh(1-U)}\right\}
+ \le D_*=\max_{v>0}vD(v).\] If \(a_1=0\) only the atom \(U=1\) enters (4), and \(2\sqrt{xy}\le v\) suffices. Combining with (7) of the centering argument gives the single-source bound \[|g(0)|\le 2\sqrt{bZ/L}\ |z_0'(0)|
+ \le \frac4{\pi^2}\sqrt a\,D_* .
+ \tag{5}\]
+
+Finally, work on one irreducible recurrent class, as the original stationary signal is a convex combination over such classes. Rescale any horizon \(t\) to \(M\), so \(Q=(t/M)(K-I)\). Put \(z=P_M w\) in this last paragraph. For a common arbitrarily high uniformizing rate \(r\), use the kernel \(I+Q/r\). At source \(i\) take the raw mark \({\rm sign}(z_j-z_i)\) on a move to \(j\) and zero on a hold. Its centered signal at \(M\) is \[y_i(M)=\pi_i\sum_{j\ne i}Q_{ij}|z_j-z_i|
+       -\pi_i(\mathbb E_i\sigma)(Qz)_i .\] By increasing \(r\) one can make every \(\mu_i=o(1)\) and the total absolute error \(o(M^{-1})\) before selecting any subsequence. The uncentered sum times \(M\) bounds \(t|S(t)|\) because the event sign times the weight difference has mean \(S(t)\) by stationarity. Take heavy states to have \(\pi_i\ge M^{-5/4}\). Their total uncentered contribution times \(M\) is at most \(2M^{5/4}\) by the quantile bound on a subset of sources (rescale the time and kernel together). All other states have total stationary mass at most \(M^{-1/4}\).
+
+Pass to any subsequence on which the heavy fraction tends to \(a\). Choose a light source of largest absolute centered response if there are any. The uniform row bound, speed bound and compactness give a further subsequence with a local limit for \(\sqrt M\,y_i(M+\cdot)\). If that limit vanishes, this part contributes \(o(M^{3/2})\). Otherwise (5) holds and the heavy fraction is indeed \(a_0+a_1\). With at most \((1-a+o(1))M\) light sources, the limiting upper bound on the normalized envelope is \[\frac4{\pi^2}(1-a)\sqrt a\,D_*
+ \ \le\ \frac8{3\sqrt3\,\pi^2}D_* .\] This holds for arbitrary horizons and models along the sequence. Together with the lower construction it proves the same asymptotic equivalent for unrestricted updates and for weight-monotone updates.
+\clearpage

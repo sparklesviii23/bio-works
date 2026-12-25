@@ -1,0 +1,11 @@
+\section{A monotonicity identity and a failed extension}\label{a-monotonicity-identity-and-a-failed-extension}
+
+The weight rule gives an identity before propagation. A four-state example tests whether the identity persists under a resolvent average. This distinction limits which inequalities can be used in a matrix certificate.
+
+Use the graph notation from the small-state bounds. Let \(A\) be minus a generator, \(p\) its stationary law, \(L=\operatorname{diag}(p)A\) and \(F_{ij}=-L_{ij}\) for \(i\ne j\). Let \(s_{ij}\in[-1,1]\) be the mean assignment sign on edge \(i\to j\), forced to equal \((w_j-w_i)/2\) when the endpoint weights differ. Define the potential by \[v^T L h=\sum_{i\ne j}F_{ij}s_{ij}(h_j-h_i).\] Then \[\langle v,Aw\rangle_p=\langle w,Aw\rangle_p .\] Both sides equal twice the total flux over directed edges changing weight.
+
+One might try to use this alongside the spectral bounds by regularizing \(A\) to \(A(I+sA)^{-1}\), with \(s>0\). Even the lower bound zero for the left side then fails. Consider a directed four-cycle on \(0,1,2,3\), with all forward fluxes one, masses \((a,\epsilon,a,\epsilon)\) where \(a=1/2-\epsilon\), and weights \((+,+,-,-)\). Assign signs \((+,-,-,+)\) on the successive forward edges. The assignments respect monotonicity, and the potential is \((-1,1,1,-1)\) up to constants, since \(v_j-v_{j-1}=s_{j-1,j}-s_{j,j+1}\) with indices modulo four.
+
+Write \(y=(I+sA)^{-1}w\). Its entries have magnitude at most one by the maximum principle. They obey \(p_j(y_j-w_j)+s(y_j-y_{j+1})=0\), so as \(\epsilon\to0\) it follows that \(y_1-y_2,y_3-y_0\to0\). The two remaining equations give \(y_0\to(1+4s)^{-1}\), \(y_2=-y_0\). Using \(Ay=(w-y)/s\) and \(v=-w\) on the two states of nonvanishing mass, \[\langle v,Ay\rangle_p\to-4/(1+4s),\qquad
+ \langle w,Ay\rangle_p\to4/(1+4s).\] This is an obstruction to one proposed proof method. It gives no violation of the late-time memory bound.
+\clearpage

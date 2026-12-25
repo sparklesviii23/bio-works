@@ -1,0 +1,77 @@
+\section{Arbitrary hidden dynamics over a directed cycle}\label{arbitrary-hidden-dynamics-over-a-directed-cycle}
+
+A path is only one possible arrangement of hidden states. Hitting probabilities describe the return from an arbitrary hidden network. They permit a bound on the total upward variation contributed by each hidden state.
+
+\textbf{Theorem.} Consider any sequence of irreducible eight-state synapses in model of Section 1 with weight-monotone updates. Use the scaled generator \(-A=t(K-I)\), stationary law \(p\), and \(L=\operatorname{diag}(p)A\). Select \(m\ge2\) states called visible, with the remaining \(8-m\) hidden states having total mass tending to zero. Suppose the visible masses tend to strictly positive limits and the trace Laplacian \[L_* =L_{VV}-L_{VH}L_{HH}^{-1}L_{HV}\] tends to the Laplacian of a directed simple cycle with common finite strictly positive flux \(J\). Then \(\limsup e tS(t)\le7\). The inequality is strict for \(m\ge3\). The proof for \(m\ge4\) even allows unrestricted updates.
+
+Only the limiting trace must be a directed cycle. The visible masses, flux, microscopic transition rates, number of hidden excursions and edge labels may vary. The hidden network need not be a path. This includes all fixed-rate directed rings with fast path insertions from Section~25. General networks may have several distinct visible exits from one state.
+
+\subsection{Elimination of the hidden states}\label{elimination-of-the-hidden-states}
+
+Pass to subsequences to keep the cycle order and binary weights fixed. In the case \(m=8\) simply omit all hidden terms below. Otherwise \(-L_{HH}^{-1} L_{HV}\) is the matrix of hitting probabilities from a hidden state to the first visible state, since the finite irreducible chain hits the visible set almost surely. The same observation for the reverse chain shows that \(P=[I,-L_{VH}L_{HH}^{-1}]\) is nonnegative with every column summing to one. Write \(h(s)=e^{-s A} w\). Then \[\frac{d}{ds}P\operatorname{diag}(p)h(s)=-L_* h_V(s).\] The projected vector differs from \(\operatorname{diag}(p_V)h_V(s)\) by at most the hidden mass in \(\ell^1\), uniformly up to \(s=0\). Passing to the integrated equation, or using Grönwall's inequality, shows that \(h_V(1)\) tends to \(h^*=e^{-A_*} w_V\), where \(A_*=\operatorname{diag}(a_i)(I-\mathrm{shift})\) with \(a_i=J/\lim p_i\).
+
+Extend \(h_V(1)\) to a column \(z\) on all vertices by harmonic interpolation, \((Lz)_H=0\). For \(d=h(1)-z\) the speed bound of Section~14 gives \(\|(Ld)_H\|_1=o(1)\), since each component is bounded by the stationary mass times a universal speed bound for eight states. Also \(P L d=L_* d_V=0\), so \(\|Ld\|_1=o(1)\). The graph argument in Section~7 applies to any test column and gives \[\sum F_{ij}|d_i-d_j|\le 7\|Ld\|_1=o(1),
+ \qquad F_{ij}=-L_{ij}\ (i\ne j).\] Thus the signal can be computed with \(z\) in place of \(h(1)\). This remains valid even when individual fluxes diverge.
+
+\subsection{Cost of a hidden excursion}\label{cost-of-a-hidden-excursion}
+
+For \(m\ge3\), follow departures from visible \(i\) to the next visible hit. Use the flux of first jumps as the initial measure. Every edge flow equals the sum over starting visible vertices of the expected number of uses of that edge in these excursions. Indeed the outgoing loads at hidden vertices solve the same balance equations as the stationary loads, with the visible loads as input. The transient hidden jump matrix has spectral radius below one, giving uniqueness. By the Schur complement formula the mass ending at \(j\ne i\) equals the trace flux \(-L_{*,ij}\). Thus the mass ending at \(i+1\) tends to \(J\) and the mass ending away from \(\{i,i+1\}\) tends to zero. The return mass at \(i\) can diverge.
+
+For an excursion from \(i\), write \(\alpha\) for the probability of hitting \(i+1\) at the end. Use value zero at the starting vertex and on return to \(i\), and one at \(i+1\). At other terminal vertices use zero. The intermediate values are harmonic. Define \(\alpha^{(j)}\) analogously for every \(j\ne i\). Then throughout this excursion \[z=z_i+\alpha(z_{i+1}-z_i)+
+\sum_{j\notin\{i,i+1\}}\alpha^{(j)}(z_j-z_i).\]
+
+Let \(J_*=-L_{*,i,i+1}\). The total upward increment of \(\alpha\) over all first jumps out of \(i\) is \(J_*\). For a hidden vertex \(v\) with value \(a\), the expected total upward increment over all its departures is at most \((1-a)J_*\). Indeed telescope \((\alpha-a)_+\) over the excursion. The expected increment is nonnegative at every other vertex by convexity and harmonicity (also at the start), and at \(v\) it equals the upward increment of \(\alpha\). All expectations are finite at each step of the sequence, since the finite transient chain has finite mean absorption time. This proves that the positive variation is bounded by \((1+8-m)J_*\). The signed increment is \(J_*\). Consequently the omitted terminal probabilities \(\alpha^{(j)}\) above have total absolute variation \(o(1)\) by the same argument with \(-L_{*,ij}=o(1)\). Their contribution can be dropped, even for arbitrarily large microscopic fluxes.
+
+Along a further subsequence each hidden vertex has a limiting probability vector for the first visible hit. Assign it to leg \(i\) if this vector is supported on \(\{i,i+1\}\) and gives positive mass to \(i\). For \(m\ge3\) each vertex is assigned at most once. Write \(k_i\) for the counts, so \(\sum k_i\le8-m\).
+
+A vertex not assigned to \(i\) makes \(o(1)\) upward contribution to excursions starting at \(i\). If its limiting exit is surely \(i+1\), this follows from \(1-a=o(1)\). Otherwise its limiting exit law charges some \(j\notin\{i,i+1\}\). By the strong Markov property the mass of excursions from \(i\) ever hitting the vertex is \(o(1)\), since the terminal mass at \(j\) is \(o(1)\). After the first hit the expected total upward variation per such excursion is at most \(8-m\), by telescoping the same convex functions from that point onward, bounding each terminal value by one. The first jump into the vertex also costs at most one per such excursion. Hence even the upward increments \textbf{into} a vertex of this latter type are negligible.
+
+Each leg therefore contributes at most \((1+2k_i)J_*|z_{i+1}-z_i|+o(1)\), by subtracting the signed increment from twice the upward variation. Consequently \[\limsup e t S(t)\le eJ\left[
+   \sum_i |h_i^*-h_{i+1}^*|+
+   2(8-m)\max_i |h_i^*-h_{i+1}^*|
+ \right],\] without imposing weight monotonicity yet.
+
+There is a useful saving on a leg whose nonzero limiting increment opposes the change of weight. Suppose no hidden vertex has limiting exit surely at \(i+1\). Choose a vertex of largest current \(\alpha\) among the starting vertex and those assigned to \(i\) with the starting weight. Every strictly upward step from it to an assigned vertex or terminal has the unfavorable sign by weight monotonicity, apart from steps to other terminals of negligible total mass. Steps to unassigned vertices have negligible positive variation by the first-hit argument. Counting all downward steps at absolute value, it is therefore possible to subtract \(2J|h_i^*-h_{i+1}^*|\) from the bound before multiplying by \(e\). This proof does not require the maximizing vertex to be fixed along the sequence.
+
+For \(m=2\), use the graph argument directly on \(z\), obtaining \(7\|L_*z_V\|_1\) as an upper bound before multiplying by \(e\). The two-state right side tends to at most \(7/e\) by the scalar exponential estimate. The reversible path attains this limit.
+
+\subsection{Reduction of the other counts}\label{reduction-of-the-other-counts}
+
+For \(m=3\) use the notation of Section~25, so the weights are \((1,1,-1)\) after symmetry, unless constant. The sum of the three absolute increments is twice the largest gap. If the largest gap is \(|d_1|\) or \(|d_2|\) the bound already follows from \(2eJ|d_i|<7/6\). If \(H<0\), the same argument as there gives \(2eJ|d_1-d_2|\le(16/9)v^2 e^{1-v}<7/6\), since \(v>5\). It remains to consider \(h^*_1>h^*_3>h^*_2\), with the largest gap from 1 to 2. Leg \(2\to3\) has an unfavorable weight change. If no hidden vertex exits surely at 3 in the limit, use the preceding saving. If one does, that vertex is assigned to \(3\to1\), whose available gap is smaller than the largest by exactly \(h^*_3-h^*_2\). Retaining this one smaller gap in \(\sum k_i|h_i^*-h_{i+1}^*|\) gives the same saving. In either case the result is the weight-monotone bound of Section~25, strictly below seven.
+
+For \(m\ge4\), rotate so the largest gap is at index zero. Put \(D=8-m\) and let \(c_i\in\{-1,1\}\) choose the sign of \(h_i^*-h_{i+1}^*\) and \(\eta\) the sign of the largest gap. With \(g_i=c_i+\eta D(2\mathbf1_{i=0}-1)\), the bound is \[\langle g,F(A_*)w_V\rangle_{\pi},\quad
+ \pi_i=J/a_i,\quad F(z)=z e^{1-z},\] since subtracting a constant from \(g\) does not change the pairing. This gives \(|g_i|\le9-m\).
+
+The maximal sector angle of the directed cycle satisfies \(\tan\theta=\cot(\pi/m)\) by Fourier diagonalization of the stationary flow Laplacian in counting measure (see Section~8). For \(m=6\), \(u=3/4\) and the strict, positive-definite certificates of Section~22 bound the pairing by less than \((9-m)/k(3/4)=7\). For \(m=7,8\) the elementary energy estimate in Section~22 gives \((9-m)e/(2\sin(\pi/m))<7\).
+
+\subsection{Four and five visible states}\label{four-and-five-visible-states}
+
+For \(m=4,5\) use the rational approximations from four\_approx.json and five\_approx.json. The proof of Section~19 and scalar\_cert.py gives uniform scalar errors on slope-one and slope-\(69/50\) sectors of \(1/125\) and \(1/44\), respectively. The slopes cover the required sectors since \(\cot(\pi/5)=\sqrt{1+2/\sqrt5}<69/50\). Crouzeix--Palencia bounds the operator errors by \((1+\sqrt2)\) times these. Thus the respective errors in the pairing are less than \(0.1\) and \(0.3\). The certificates prove upper bounds \(6.9\) and \(6.7\) for the rational pairing, respectively.
+
+Here are details of the polynomial check. Use \(r_i=a_i/10\) and \(B=\operatorname{diag}(r_i)(I-\mathrm{shift})\). Write \(f,q\) for the polynomial numerator and denominator after substituting \((1-z)/(1+z)\) for their original variable and clearing \((1+z)^N\), with \(N=8\) or \(6\). The determinant \(d=\det q(B)\) is strictly positive by the sector certificate and continuity from \(r=0\), where \(q(0)>0\). Set \(C=\operatorname{adj}(q(B)) f(B)\). Each of \(d,C_{ij}\) is polynomial of degree at most \(N\) \textbf{in each rate}. Indeed factor \(q\) into linear factors and use that \(\det(B-\lambda I)\) and every minor are affine in each row rate. For a simple root expansion of \(f/q\), multiplication by the determinant cancels each resolvent denominator. Repeated roots follow by polynomial continuity.
+
+The scripts compute \(d,C\) by integer matrix multiplication and minors at the tensor grid \(\{0,\ldots,N\}^m\). They interpolate by Lagrange products with the common positive scale \((N!)^m\), and include a redundant off-grid test. The stationary mass numerators are \(p_i=\prod_{j\ne i} r_j\). Thus it suffices to prove \[10\sum_{ij} p_i g_i C_{ij} w_j\le b d \sum_i p_i,\qquad
+ b=69\ (m=4)\quad\text{or}\quad b=67\ (m=5).\]
+
+\begin{itemize}
+\tightlist
+\item
+  For four states enumerate the 224 choices of nonconstant weights up to reversal of every sign, arbitrary edge labels and maximal-gap sign. Here reversal means simultaneous multiplication by \(-1\). Substitute \(r_i=x_i/10\) and test nonnegative polynomial coefficients on the positive orthant. When needed split a coordinate into \(x=y/(2+y)\) and \(x=1+2y\), with positive denominator cleared to degree \(N+1\). This covers \(0\le x<\infty\) exactly. There are 3,432 accepted boxes.
+\item
+  For five states use \(f(0)=0\) and \(\pi^T B=0\) to undo the constant shift of \(g\). It suffices to dominate \(10\sum_{ij}p_i(1+6\mathbf1_{i=0})|C_{ij}|\). Substitute \(r_i=t_i/(2(1-t_i))\) and clear the product denominator of degrees \(N+1\). Tensor Bernstein coefficients are obtained by dividing each monomial coefficient by \(\prod_i 2^{j_i}\binom{N+1}{j_i}\) at its multi-index \(j\). At each coefficient test that the right side dominates the sum of absolute values of the 25 left entries. This is sufficient throughout a box by convexity. The checker bisects by de Casteljau when needed and verifies 246 boxes.
+\end{itemize}
+
+For the five-state check, coefficients are scaled by one common positive number to fit signed 64-bit arithmetic. Integer rounding is conservative. At initialization subtract a unit from the right coefficient for every inexact left entry. At a midpoint, sum the two coefficient rows, subtract a unit from the right for each odd left sum, then divide by two rounding down. The triangle inequality proves the invariant that the true right side minus any signed linear combination of the true left entries dominates the same computed quantity. Initial absolute entries are at most \(2^{53}+26\), each averaging step increases that upper bound by at most 26, and at most \(35\cdot7\) consecutive steps occur. Even the sum of 25 absolute values fits a signed 64-bit integer.
+
+Replay from proofs/refine/eight. The five-state script needs NumPy for signed integer arrays.
+
+\begingroup\small
+\begin{verbatim}
+python3 scalar_cert.py four_approx.json five_approx.json
+python3 four_cert.py
+python3 five_cert.py
+\end{verbatim}
+\endgroup
+
+Together with cycle\_cert.py and the two angular checks in Section~22, this excludes the stated class of projected cycles. It does not settle the general eight-state weight-monotone problem.
+\clearpage

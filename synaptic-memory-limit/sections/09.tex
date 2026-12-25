@@ -1,0 +1,50 @@
+\section{Pointwise peak theorem}\label{pointwise-peak-theorem}
+
+A short interval of high response can contribute little to the total area. The quantity used below instead measures how distinguishable the ends of an update remain. It decreases at every age, including ages at which the signal rises.
+
+Use the stationary model of Section 1 at unit rate, with the time parameter in units of expected event counts. Write \(\mathcal E_M(t)\) for its supremum over all models of at most \(M\) states. All logarithms are natural unless a base is displayed. The statement concerns the value at a single time, with no shape restriction on the signal.
+
+\textbf{Theorem.} For every integer \(M\ge 2\) and \(t\ge1\), \[\mathcal E_M(t)\le
+  2\left(4+\sqrt{18\log(1+2A)}+
+     \frac{4}{1-2^{-1/4}}\right)t^{-1/2},
+   \qquad A=\max(1,M^2/t).\] Consequently, uniformly in \(M\ge2\) and \(1\le t\le M^2\), \[\boxed{\mathcal E_M(t)\asymp
+ \min\left\{t^{-1/4},\sqrt{\frac{1+\log(M/\sqrt t)}{t}}\right\}.}\] In particular, for any fixed \(0<a\le b<\infty\), uniformly on \(aM^2\le t\le bM^2\) as \(M\to\infty\), the answer is \(\Theta_{a,b}(1/M)\).
+
+\subsection{A monotone auxiliary quantity}\label{a-monotone-auxiliary-quantity}
+
+Delete states of stationary mass zero. The remaining set is closed under the average transition matrix. Write \(\pi\) for the stationary probability, \(K=fP+(1-f)D\), \(T_s=e^{s(K-I)}\), and \(q_{ij}=\pi_iK_{ij}\). Both marginals of \(q\) equal \(\pi\). For \(f=0,1\) the signal vanishes. Otherwise the remaining states are closed for both updates.
+
+Define \[V(s)=\sum_{ij}q_{ij}\|T_s(i,\cdot)-T_s(j,\cdot)\|_1 .\] Right multiplication by a stochastic matrix contracts the row \(\ell^1\) norm, so \(V\) is nonincreasing. The rows of \(P-D\) sum to zero. Subtracting \((T_tw)_i\) in each row and using \(2f(1-f)|P_{ij}-D_{ij}|\le2K_{ij}\) gives \[|S(t)|\le2V(t)\le \frac2t\int_0^t V(s)\,ds.\] The average on the right controls a pointwise signal even when the signal oscillates.
+
+For each output state \(k\) write \(h_i=h_i^{(k)}(s)=T_s(i,k)/\pi_k\). Then \(h\ge0\), \(\sum_i\pi_i h_i=1\), \(\sum_k\pi_k h_i^{(k)}=1\), and \(h'=(K-I)h\). Hence \[V(s)=\sum_{kij}\pi_k q_{ij}|h_i^{(k)}-h_j^{(k)}|.\]
+
+\subsection{Weighted quantiles}\label{weighted-quantiles}
+
+Fix \(k\) and sort the \(h_i\) in decreasing order. Let \(F(s,u)\) be the integral of the decreasing rearrangement of \(h\) under \(\pi\) up to mass \(u\in[0,1]\). Equivalently, rank the states and concatenate intervals of lengths \(\pi_i\) with heights \(h_i\). Then \(0\le F\le1\). On each bounded time interval all pairwise differences of heights are real analytic in a neighborhood. Unless identically zero they have finitely many zeros there. Differentiation with a fixed ordering is therefore valid almost everywhere. Continuity permits integration across changes of order. Identical functions may be ordered arbitrarily.
+
+At a cut after a prefix \(B\), where \(u=\pi(B)\), choose any \(a\) separating its heights from those outside \(B\). Balance gives \[-F_s(s,u)=\sum_{i\in B,\ j\notin B}
+   \left[q_{ij}(a-h_j)+q_{ji}(h_i-a)\right]\ge0.\] The same sign holds at all \(u\) by interpolation. For the left and right endpoints of the interval of a state \(i\), choose \(a=h_i\) in both formulas. Together the endpoint values of \(-F_s\) dominate \(\sum_j q_{ij}|h_i-h_j|\), since the left endpoint counts jumps to higher states and the right endpoint jumps to lower states. The function \(-F_s\) is linear over this interval, and \(uh_i\le1\) throughout. Integrating with weight \(u^{-1/2}\) gives \[\tfrac12\sum_{ij} \pi_i\sqrt{h_i}\,q_{ij}|h_i-h_j|
+ \le \int_0^1 u^{-1/2}(-F_s(s,u))\,du.\] The time integral of the right side is at most \(2\). Thus after averaging with \(\pi_k\), those terms of \(\int_0^t V(s)ds\) with \(\pi_i\sqrt{h_i}\ge t^{-1/2}\) cost at most \(4\sqrt t\).
+
+\subsection{Dissipation on the remaining terms}\label{dissipation-on-the-remaining-terms}
+
+For a convex \(C^1\) function \(\phi\) with \(\phi(0)=\phi'(0)=0\), write \(D_\phi(y,x)=\phi(y)-\phi(x)-\phi'(x)(y-x)\). Stationarity gives \[-\frac d{ds}\sum_i\pi_i\phi(h_i)
+ =\sum_{ij}q_{ij}D_\phi(h_j,h_i).\] If \(\phi'\le L\), the integral of this dissipation is at most \(L\) since the mean of \(h\) is one. Below write \(x=h_i\), \(y=h_j\), and integrate against \(d\mu=ds\,\pi_k q_{ij}\), including the sums over \(k,i,j\), for \(0\le s\le t\). All restrictions of the integral are allowed by nonnegativity.
+
+For \(x\le A\) take \(\phi''(z)=\mathbf1_{[0,2A]}(z)/(1+z)\), defined by integration. Then \(L=\log(1+2A)\), and \[D_\phi(y,x)\ge \frac{(y-x)^2}{6(1+x+y)}.\] Indeed if \(y\le2A\), integrate over the full segment with second derivative at least \(1/(1+x+y)\). Otherwise the initial portion \(z\in[x,x+A]\) has second derivative at least \(1/(1+2A)\). Its contribution is at least \(A(y-x)/(2(1+2A))\ge (y-x)/6\). Since \(\int(1+x+y)\,d\mu=3t\), Cauchy--Schwarz bounds the contribution from \(x\le A\) by \(\sqrt{18t\log(1+2A)}\).
+
+For each \(H=2^r A\), \(r=0,1,\ldots\), consider the remaining terms on \(H<x\le2H\), so \(\pi_i\sqrt{x}<t^{-1/2}\). Take \(\phi''(z)=H^{-1}\mathbf1_{[0,4H]}(z)\). Then \(L=4\), and \[D_\phi(y,x)\ge \frac{(y-x)^2}{2(x+y)} .\] This follows immediately for \(y\le4H\) since \(x+y\ge H\). If \(y>4H\), integration on \([x,x+H]\) gives at least \((y-x)/2\). The possible source states lie in the fixed set \(B_H=\{i:\pi_i<1/\sqrt{tH}\}\). Its mass is at most \(M/\sqrt{tH}\le2^{-r/2}\). After dropping all restrictions except \(i\in B_H\), the estimate is \[\int_{i\in B_H}(x+y)\,d\mu=2t\pi(B_H)\] because the average over \(k\) of each height is one. Cauchy--Schwarz now bounds this level by \(4\sqrt t\,2^{-r/4}\). Summing the geometric series and the preceding estimates proves the claimed upper bound.
+
+\subsection{Matching lower bounds and uniformity}\label{matching-lower-bounds-and-uniformity}
+
+Theorem~\ref{any} gives the additional bound \(O(t^{-1/4})\). Equivalently, if \(N,N'\) are independent Poisson variables of mean \(t\), the squared signal is at most \(\Pr(N=N')\le\max_n\Pr(N=n)=O(t^{-1/2})\) by the past-bit orthogonality argument and Stirling's bound.
+
+For an elementary baseline take \(n=\lfloor\sqrt{t}/2\rfloor\) when \(4\le t\le M^2\). The symmetric reflecting chain on \(2n\) states with output the sign of the half, as in Theorem~\ref{mono}, has \[S(t)\ge n^{-1}e^{-(1-\cos(\pi/(2n)))t}\cos(\pi/(4n))
+       \ge \sqrt2 e^{-2\pi^2}t^{-1/2}.\] Indeed \(n\ge\sqrt t/4\). The first inequality follows by comparison on the positive half with the odd eigenfunction \(\sin(\pi(i-n-1/2)/(2n))\). For \(1\le t<4\) the two-state reset rule gives \(e^{-t}\). A constant-factor lower bound can also be taken uniformly up to \(bM^2\) by thinning the events by \(\min(1,1/b)\) above \(M^2\), which multiplies the signal by that same factor and rescales time accordingly.
+
+For \(1\le t\le M^2\) put \(R=M/\sqrt t\). If \(R<2^{16}\) or \(t<16\), the baseline already proves the required order. Otherwise take \[m=\left\lfloor\min\{\sqrt t/2,\tfrac14\log_2 R\}\right\rfloor .\] This is at least half the unrounded minimum, and \(t\ge\max(4m^2,8m)\). The construction of Theorem~\ref{low} requires \[4m\,2^m(2\lceil\sqrt{10t/m}\rceil+3)
+ \le (8\sqrt{10}+20)2^m\sqrt{mt}
+ \le R\sqrt t = M.\] For the last inequality, \(2^m\le R^{1/4}\), \(\sqrt m\le R^{1/4}\) for \(R\ge2^{16}\), and \(8\sqrt{10}+20<\sqrt R\). The construction therefore gives \(S(t)\ge\sqrt{m/t}/51\), as required.
+
+The constants above are explicit and unoptimized. These arguments establish the order, with no numerical input and no claim of an optimal leading constant.
+\clearpage

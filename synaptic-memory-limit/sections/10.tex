@@ -1,0 +1,15 @@
+\section{Leading coefficient on the information-limited side}\label{leading-coefficient-on-the-information-limited-side}
+
+The bound in Section 9 specifies the order of the peak. Determining the leading coefficient requires a sharper accounting of how much information can be spent on the histories relevant at one age.
+
+In the notation of Section~9, for any sequence of models and ages with \(R=M/\sqrt t\to\infty\), \(L=\log R=o(t)\), one has \[|S(t)|\le(1+o(1))\sqrt{\frac{2\log(M/\sqrt t)}{t}}.\] The bound is uniform over the event probability, update laws, stationary law and outputs in the unit cube. In particular it applies when \(L=o(\sqrt t)\).
+
+First, the monotone majorant in Section~9 can be used without the factor two. With \(h=T_tw\), stationarity cancels the multiple of \(K\) in \[S(t)=\sum_{ij}\pi_i(fP_{ij}-(1-f)D_{ij})(h_j-h_i).\] Thus \(|S(t)|\le V(t)\le t^{-1}\int_0^t V(s)\,ds\). Use \(x=h_i^{(k)}(s)\), \(y=h_j^{(k)}(s)\) and \(d\mu=ds\,\pi_k q_{ij}\) as in the dissipation proof.
+
+Set \[\rho=L^{-1/4},\quad H=R^{1/(1-\rho)},\quad
+ \delta=1/L,\quad \varepsilon=(L/t)^{1/4}.\] It suffices to treat parameters sufficiently far along the sequence that \(\rho,\varepsilon\le1/2\), \(\delta\le1\). On \(x\le H\), use the convex dissipation with \(\phi''(z)=\mathbf1_{[0,2H]}(z)/(z+\delta)\) and zero initial value and slope. Its total cost is \(L_1=\log(1+2H/\delta)=(1+o(1))L\), in the sense \(\int D_\phi(y,x)d\mu\le L_1\).
+
+Write \(\Delta=|x-y|\). When \(\Delta\le\varepsilon(x+\delta)\), the whole segment lies in \([0,2H]\), so \[D_\phi(y,x)\ge\frac{\Delta^2}{2(1+\varepsilon)(x+\delta)}.\] The contribution to \(\int\Delta\,d\mu\) is at most \(\sqrt{2(1+\varepsilon)(1+\delta)tL_1}\) by Cauchy--Schwarz and \(\int x\,d\mu=t\). When \(\Delta>\varepsilon(x+\delta)\), retain just the first \(\varepsilon(x+\delta)/2\) of the segment starting at \(x\). On this part \(|y-z|\ge\Delta/2\), \(z+\delta\le (1+\varepsilon/2)(x+\delta)\). Hence \(D_\phi(y,x)\ge\varepsilon\Delta/6\). The latter contribution is at most \(6L_1/\varepsilon=o(\sqrt{tL})\).
+
+For \(x>H\), weight the quantile argument in Section~9 by \(u^{-1+\rho}\) in place of \(u^{-1/2}\). The same proof gives \[\int \pi_i x^{1-\rho}\Delta\,d\mu\le 2/\rho.\] On the terms with \(\pi_i x^{1-\rho}\ge t^{-1/2}\), this costs at most \(2\sqrt t/\rho=o(\sqrt{tL})\). On the remaining terms, when \(2^rH<x\le2^{r+1}H\) the possible source states have total mass at most \[\frac M{\sqrt t(2^rH)^{1-\rho}}=2^{-r(1-\rho)}.\] The high-height estimate of Section~9 bounds their contribution by \(4\sqrt t\,2^{-r(1-\rho)/2}\). Summing over \(r\ge0\) gives \(O(\sqrt t)=o(\sqrt{tL})\). Combining the contributions proves the bound.
+\clearpage

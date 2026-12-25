@@ -1,0 +1,54 @@
+\section{Small sector angles cannot violate the eight-state bound}\label{small-sector-angles-cannot-violate-the-eight-state-bound}
+
+If the response nearly attains the graph bound, the potential must span nearly its full possible range. Ordering its values then puts most stationary mass near the two endpoints. This leaves room for only one slowly decaying direction.
+
+For every stationary eight-state model, unrestricted or weight-monotone, the proposed bound \(|etS(t)|\le7\) holds if its largest squared sector sine satisfies \(u\le1/50\). Smaller closed classes are already covered by the seven-state result.
+
+Use the notation of Section~7. On mean-zero \(L^2(p)\) write \(A=H+J\) for the symmetric positive definite and skew parts. Let \(F(z)=ze^{1-z}\). The argument uses two estimates, both valid in all finite dimensions, in the indicated angle range:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\|F(A)\|\le(1-4u/5)^{-1}\) by the energy inequality and its certificate in Section~8. The same holds for any positive multiple of \(A\) and any orthogonal compression with positive definite symmetric part, since the sector inequality is inherited.
+\item
+  \(\langle g,F(A)w\rangle_p\le(1-2u/3)^{-1}\) for every pair of columns in \([-1,1]^8\), by the operator estimate in Section~18 and the Markov certificate in Section~20, then convexity. This applies on the whole space with a zero block of \(A\) for constants.
+\end{enumerate}
+
+\subsection{Sorting the graph potential}\label{sorting-the-graph-potential}
+
+Suppose a violation exists. Use the sign choice of the graph proof in Section~7, so \(\langle v,F(A)w\rangle_p>7\) where \(v^TL=b^T\) and \(b^T x\le\sum_{ij}F_{ij}|x_i-x_j|\) for every column \(x\). Here \(F_{ij}\) denotes the edge flux, distinct from the scalar function \(F\). Sort \(v_1\le\cdots\le v_8\), subtract the midpoint of the range, and put \(R=(v_8-v_1)/2,\ g=v/R,\ x=F(A)w\). Thus \(g_1=-1,g_8=1\). The preceding results give \[7(1-2u/3)<R\le7-4u,\qquad
+ \langle g,x\rangle_p>7/R,\qquad \|x\|_p\le(1-4u/5)^{-1}.\] In particular \(u>0\).
+
+For \(1\le i\le7\) put \(s_i=\mathbf1_{\{i+1,\ldots,8\}}\) and \(N_{ij}=s_i^TLs_j\), \(Q_i=N_{ii}>0\). Each \(N_{ij}\) is nonnegative and at most \(\min(Q_i,Q_j)\): for nested sets it counts the flow crossing both cuts in one direction, and both directions across a single cut have equal flow. Let \(d_i=(v_{i+1}-v_i)/2\). Since \(b^Ts_j\le2Q_j\), \[\sum_i d_i N_{ij}\le Q_j .\] Thus \(0\le d_i\le1\). With \(\delta=7-R<14u/3\) it follows that \(\sum (1-d_i)=\delta\) and \(d_i\ge1-\delta\).
+
+In the cut basis, the quadratic form of \(H\) is the symmetric part of \(N\). After dividing row and column \(i\) by \(\sqrt{Q_i}\), its diagonal is one and its off-diagonal part has norm below \(1/4\). Indeed put \(a_{ij}=N_{ij}/Q_j\) for \(i\ne j\). The sum \(z\) of these entries is at most \(\delta/(1-\delta)<0.103\). For \(U_{ij}=N_{ij}/\sqrt{Q_i Q_j}\) off the diagonal and \(U_{ii}=0\), one has \(\sum U_{ij}^2\le z\) and \(\sum U_{ij}U_{ji}=\sum a_{ij}a_{ji}\le z^2/2\). The squared Frobenius norm of the symmetric part of \(U\) is therefore at most \(z/2+z^2/4<1/16\).
+
+\subsection{Only one nonconstant slow direction}\label{only-one-nonconstant-slow-direction}
+
+The total stationary mass \(m\) of the six interior indices in the ordering satisfies \[m\le\frac{1-[7(1-4u/5)/(7-4u)]^2}
+ {1-[1-2(1-\delta)/(7-\delta)]^2}<0.021 .\] Indeed \(\|g\|_p\ge7(1-4u/5)/(7-4u)\) by Cauchy--Schwarz, while the two end gaps force the displayed upper bound on the absolute interior values of \(g\). Substituting \(u=1/50,\delta=14/(3\cdot50)\) bounds the right side from above. Also \[\|x-g\|_p^2\le(1-4u/5)^{-2}+1-14/(7-4u)<0.01.\] The right side increases in the stated range by differentiation. Since \(\mathbb E_p x=0\) and \(2s_i-1\) agrees with \(g\) on the endpoints, \[2\langle s_i,x\rangle_p\ge\langle g,x\rangle_p-2(m+\sqrt m\,\|x-g\|_p)>0.928 .\]
+
+Write \(h=e^{-A}w\), so \(x=eAh\). The cut coefficients \(c_i=\langle s_i,x\rangle_p\) give \[\frac{1}{1.25}\sum_i\frac{c_i^2}{Q_i}
+ \le \langle x,H^{-1}x\rangle_p
+ \le \frac{e^2}{1-u}\langle h,Hh\rangle_p
+ \le \frac{e}{(1-u)(1-4u/5)} .\] The first bound is the inverse-form inequality on the quotient by constants, since the symmetric part of \(N\) is at most \(1.25\operatorname{diag}(Q_i)\). Equivalently maximize \(2\langle x,y\rangle-\langle y,Hy\rangle\) over linear combinations of the \(s_i\). The second bound uses \(\|I+H^{-1/2}JH^{-1/2}\|^2=1/(1-u)\). The last uses \(\langle h,Hh\rangle=\langle h,x\rangle/e\) and \(\|h\|\le1\).
+
+Every column \(y\) vanishing on both endpoints satisfies \[4\max_i |y_i|^2\le\Big(\sum_i|y_{i+1}-y_i|\Big)^2
+ \le\Big(\sum_i1/Q_i\Big)\langle y,Hy\rangle_p/0.75 .\] As \(\|y\|_p^2\le m\max_i|y_i|^2\), the min--max principle on this codimension-two subspace of the full space gives the following bound on the \textbf{second nonconstant} eigenvalue: \[\lambda_2(H)\ge
+ \frac{0.928^2(1-u)(1-4u/5)\,0.75}{m\cdot1.25 e}
+ >8.5 .\] This uses \(e<2.72\).
+
+\subsection{The isolated eigenvalue}\label{the-isolated-eigenvalue}
+
+All operators now act on mean-zero vectors. The smallest eigenvalue \(\lambda\) of \(H\) must be below \(1.2\). Otherwise, with \(\beta=1/1.2\), the identity \(F(A)=\beta^{-1}F(\beta A)e^{-(1-\beta)A}\) and \(\|e^{-s A}\|\le e^{-s\lambda}\) give \(\|F(A)\|\le1.2e^{-0.2}/0.984<1\), impossible.
+
+Use an orthonormal basis with the first vector a \(\lambda\) eigenvector of \(H\). Write \[A=\begin{pmatrix}\lambda&-b^T\\ b&D\end{pmatrix},
+ \qquad H_D=(D+D^T)/2\succeq 8.5 I,\qquad
+ b^T H_D^{-1} b\le \frac{u\lambda}{1-u}.\] The last statement is the sector bound. For \(r\le1.3\) the matrix \(D-rI\) is invertible. The real scalar function \(\lambda-r+b^T(D-rI)^{-1} b\) is nonnegative at \(r=\lambda\) and negative at \(r=1.3\) because the last term is at most \[\frac{u\lambda}{(1-u)(1-1.3/8.5)}<0.03 .\] Here the normalized inverse of \(I+H_D^{-1/2}(D-H_D)H_D^{-1/2}-rH_D^{-1}\) has norm at most \((1-r/8.5)^{-1}\) by its symmetric part for \(0\le r\le1.3\). At a root \(\nu\) the right eigenvector \((1,-(D-\nu I)^{-1}b)\) has lower component of norm at most \[\frac{\sqrt{u\lambda/[8.5(1-u)]}}{1-1.3/8.5}<0.07 .\] On the orthogonal complement of this eigenvector, \(H\succeq 8 I\), since the squared projection onto the original first coordinate is below \(0.07^2\) for every unit vector there.
+
+Rotate the orthonormal basis to start with that eigenvector, normalized. Now \[A=\begin{pmatrix}\nu&z^T\\0&B\end{pmatrix},
+ \qquad H_B\succeq8I .\] The complex Hermitian sector inequality \(H+i\sqrt{(1-u)/u}\,J\succeq0\) yields \(z^T H_B^{-1} z\le4u\nu\) by the scalar Schur complement. As above, splitting the exponential at \(\beta=1/8\) gives \(\|F(B)\|\le8 e^{-7}/0.984<0.01\). The upper-right row of \(F(A)\) is \[r^T=z^T(B-\nu I)^{-1}\big(F(B)-F(\nu)I\big).\] This follows from the power series or block diagonalization. The same normalized inverse estimate as before gives \[\|r\|^2\le \frac{4u\nu\cdot 8}{(8-\nu)^2}(1.01)^2 <0.95 u .\] For a unit vector \((a,y)\) the output squared norm is at most \((|a|+\|r\|\|y\|)^2+0.01^2\|y\|^2\). The maximum is at most \(1+\|r\|^2/(1-0.01^2)\), by the two-by-two Schur complement or by a weighted Cauchy inequality. Thus \[\|F(A)\|^2\le 1+0.96u < (1-4u/7)^{-2},\] contradicting \(R\le7-4u\) and the assumed violation.
+
+All decimal constants in this argument are rational bounds. The proof uses the earlier angle certificates only for the two estimates at its start.
+\clearpage

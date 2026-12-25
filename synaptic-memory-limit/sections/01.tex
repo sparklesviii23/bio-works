@@ -1,0 +1,105 @@
+\section{Results and scope}\label{results-and-scope}
+
+An input is observed only through the changes it induces in later state probabilities. The following definitions separate the age of the input from the number of internal states available to represent it.
+
+An event has sign \(+1\) with probability \(f\) and \(-1\) otherwise. Its stochastic update is respectively \(P\) or \(D\). Events and their independent randomizations are independent in time. Put \(K=fP+(1-f)D\), choose any stationary row \(\pi K=\pi\), and use binary output \(w\). The age \(t\) is the expected number of subsequent events, equal to rate times elapsed physical time. The signal and its envelope are \[S(t)=2f(1-f)\pi(P-D)e^{t(K-I)}w,\qquad
+ \mathcal E_M(t)=\sup_{\text{at most }M\text{ states}} S(t).\] This is the signal per \(\sqrt N\) with the noise convention of equation (47) in the supplementary material of Lahiri and Ganguli. Each age can have a different maximizing model. The supplementary material of the 2013 paper distinguishes a corrected denominator, discussed in the source note at the end.
+
+\textbf{The 2013 envelope.} The proposed upper bound is \(e^{-t/(M-1)}\) through \(t=M-1\) and \((M-1)/(et)\) afterwards. Its first branch holds for all \(M\ge2\). Both branches hold for \(2\le M\le7\), including the sharp late constant \(\Lambda_M=(M-1)/e\). For each \(M\ge8\) and all sufficiently large target ages, there exists a model beating the second branch. Requiring potentiation never to lower the weight and depression never to raise it still allows a violation for every \(M\ge9\). The restricted case \(M=8\) remains undecided for general networks. Sections 22--26 bound any possible excess by \(8.1\%\) and treat the directed-cycle limits specified in Section 26.
+
+\textbf{Pointwise order.} Write \(\asymp\) for two-sided bounds by universal positive constants. Uniformly for \(M\ge2\), \[\mathcal E_M(t)\asymp
+ \begin{cases}
+ 1,&0\le t\le1,\\
+ \min\{t^{-1/4},\sqrt{(1+\log(M/\sqrt t))/t}\},&1\le t\le M^2,\\
+ (Mt)^{1/3}/t,&M^2\le t\le M^{7/2},\\
+ M^{3/2}/t,&t\ge M^{7/2}.
+ \end{cases}\] In particular a peak at age comparable to \(M^2\) has height at most a constant times \(1/M\), and this order is attained. Thinning updates by mixing with identity makes \(t\mathcal E_M(t)\) nondecreasing. For \(\Lambda_M=\lim_{t\to\infty}t\mathcal E_M(t)\), the sharp leading term is \[\lim_{M\to\infty}\frac{\Lambda_M}{M^{3/2}}
+ =\frac{8}{3\sqrt3\,\pi^2}\max_{v>0}v\sum_{n=1,3,5,\ldots}e^{-n^2v}
+ =0.0574065089777849514\ldots .\] This holds also with the weight-direction restriction on updates. Here the late-time limit is taken first at each fixed state count. The same coefficient governs \(t\mathcal E_M(t)/M^{3/2}\) in the joint limit \(M\to\infty,\ t/M^{7/2}\to\infty\).
+
+\textbf{Exact values.} The first change from \(e^{-t}\) is at \(0.632065586\ldots\) for four or more states and \(0.65666116015\ldots\) for three. Subsequent sections give finite formulas through 0.815 for all state counts and through 1.670 for eleven or more, with additional smaller-state intervals. The two-state envelope is the 2013 curve at all ages. At every fixed age the unrestricted optimum needs only finitely many states. Two general formulas cover every finite \(M,t\). One is an absolutely convergent series with an explicit error bound. The other compares finitely many isolated roots of generated equations and recovers optimal machines. The latter is implicit, and its list can be very large.
+
+\textbf{Dependencies.} The seven-state argument uses the graph estimate for five states and the three angle ranges in Sections 17--20. The sharp late upper bound uses the quantile bound, the speed estimate, the rare-mark argument and the sections on return times. The final scalar reduction and the maximizer are certified by rational arithmetic. The results are research drafts with analytic proofs and, where specified, exact arithmetic checks. They have not been independently refereed or formally verified.
+
+\subsection{Evaluating the first phases}\label{evaluating-the-first-phases}
+
+There is a compact formula on the whole interval \(0\le t\le0.815\). In the following expressions \(q=1-f\), \(u=fq\), and maxima are over \(0\le f\le1/2\). Put \[\begin{aligned}
+ O(t)&=16(1+t)/27,\\
+ R(t,f)&=\frac{4u}{1-u}\big(q\cosh(t\sqrt u)+\sqrt u\sinh(t\sqrt u)\big),\\
+ G(t,f)&=4u\big(1-f^2+u(t+t^2/2)\big).
+ \end{aligned}\] The two short-time sections below prove \[e^t\mathcal E_M(t)=
+ \begin{cases}
+ 1 & M=2,\\
+ \max\{1,\max_f R(t,f),O(t)\}&M=3,\\
+ \max\{1,\max_f G(t,f),O(t)\}&M\ge4 .
+ \end{cases}\] Each candidate is attained. The first is a fair bit resetting the weight. The serial walk gives \(R\). Rule 2 gives \(G\). Rule 1 gives \(O\). For three states the switches occur near 0.65666116 and 0.79228389, and for four or more near 0.63206559 and 0.81125437. The later table identifies the additional phases at larger state counts. For a state count below a table threshold, a maximizing rule still gives equality whenever it fits.
+
+\subsection{Sharp leading behavior before the state-count peak}\label{sharp-leading-behavior-before-the-state-count-peak}
+
+For \(t\to\infty\), \(B=\log(M/\sqrt t)\to\infty\), the following limits hold \[\begin{array}{ll}
+ \mathcal E_M(t)\sim\sqrt{2B/t} & B=o(\sqrt t),\\[2pt]
+ \mathcal E_M(t)\sim C(c)\,t^{-1/4}& B/\sqrt t\to c\in(0,\infty),\\[2pt]
+ \mathcal E_M(t)\sim\pi^{-3/4}t^{-1/4}& B/\sqrt t\to\infty .
+ \end{array}\] The crossover function \(C\) is given by the Gaussian variational formula in this supplement. The lower bound at small \(B/\sqrt t\) compresses sign records in groups, allowing the timing and counting costs to be included in the state budget. These statements address the optimal envelope. They do not purport to compute the performance of a particular earlier construction.
+
+\subsection{Conditioning on the age of an input}
+The event at time zero is the one to be recalled. The two possible conditional means of the later weight are \(\pi P e^{t(K-I)}w\) and \(\pi D e^{t(K-I)}w\). Multiplying their difference by \(2f(1-f)\) gives the covariance formula above. In event order, let \(\xi_{-k}\) denote the sign \(k\) events before the present. Stationarity gives
+\[
+ c_k=\Cov(\xi_{-k},w(X)),\qquad S(t)=\sum_{k\ge0}a_k(t)c_k,\qquad
+ a_k(t)=e^{-t}t^k/k!.
+\]
+Here \(X\) is the state immediately after the newest event. The coefficients \(a_k\) describe uncertainty in position. The coefficients \(c_k\) describe what the machine remembers at a known position.
+
+For the next estimates write \(p=\pi,\ W=K-I,\ f^+=f,\ f^-=1-f\) and \(\sigma^2=4f(1-f)\). The symbol \(w\) also denotes the random value of the weight when it appears in an expectation.
+Put $\tilde\xi_k=\xi_{-k}-\E\xi_{-k}$ and $X_t=\sum_{k\ge0}a_k(t)\tilde\xi_k$. Let $I_0$ be the modified Bessel function.
+\begin{theorem}\label{any}For every model, $\sum_kc_k^2\le\sigma^2$, $\int_0^\infty S(t)^2dt\le1$, and
+\[S(t)\le\E|X_t|\le\sigma\bigl(e^{-2t}I_0(2t)\bigr)^{1/2}\le\bigl(e^{-2t}I_0(2t)\bigr)^{1/2}\sim(4\pi t)^{-1/4}.\]
+Moreover $\sup_M\Env_M(t)=\sup_{f^+}\E|X_t|$.\end{theorem}
+\begin{proof}If $\sigma=0$ then $S=0$. Otherwise the variables $\tilde\xi_k/\sigma$ are orthonormal and $|w|\le1$, so Bessel's inequality gives $\sum c_k^2/\sigma^2\le1$. Jensen's inequality and $\int_0^\infty a_k=1$ give $\int S^2\le\int\sum_ka_kc_k^2=\sum_kc_k^2\le 1$. Next, $S(t)=\E[wX_t]\le\E|X_t|\le\|X_t\|_2=\sigma(\sum_ka_k(t)^2)^{1/2}$, and $\sum_ka_k^2=e^{-2t}I_0(2t)$. For the last claim, a machine whose $2^n$ states store the last $n$ events, with output $\sgn\sum_{k<n}a_k(t)\tilde\xi_k$, has $S(t)\ge\E|X_t|-4\sum_{k\ge n}a_k(t)$.\end{proof}
+\subsection{Information stored in a finite state}
+An internal state with \(M\) possible values carries at most \(\ln M\) nats. The following estimate allocates that information across the independent input signs. It gives a useful first bound. Section 9 improves it near \(t=M^2\).
+\begin{theorem}\label{info}For every model with $M$ states and every $t>0$,\quad $S(t)\le\sqrt{\dfrac{2\sigma^2\ln M}{t}}\le\sqrt{\dfrac{2\ln M}{t}}$.\end{theorem}
+\begin{proof}Let $Z_u$ be the state at time $u$ after the tracked event, and $\iota(u)=I(\xi_0;Z_u)$ in nats.
+
+\emph{Step 1. $S(t)^2\le2\sigma^2\iota(t)$.} Let $q^\pm$ be the law of $Z_t$ given $\xi_0=\pm1$. Then $f^+q^++f^-q^-=p$, so $q^\pm-p=\pm f^\mp(q^+-q^-)$. By Pinsker's inequality
+\[\iota(t)=f^+D(q^+\|p)+f^-D(q^-\|p)\ge\tfrac12\bigl(f^+(f^-)^2+f^-(f^+)^2\bigr)\|q^+-q^-\|_1^2=\tfrac12f^+f^-\|q^+-q^-\|_1^2 .\]
+Also $S(t)=2f^+f^-(q^+-q^-)w\le2f^+f^-\|q^+-q^-\|_1$. Combine the two.
+
+\emph{Step 2. $\int_0^\infty\iota(u)\,du\le\ln M$.} Let $J_k$ be the mutual information between $\xi_{-k}$ and the current state $Z$, that is, after exactly $k$ further events. The number of further events is independent of $\xi_0$, so convexity of mutual information in the channel gives $\iota(u)\le\sum_ka_k(u)J_k$. Hence $\int\iota\le\sum_kJ_k$. The events are independent, so $\sum_{k\le n}J_k\le I(\xi_0,\dots,\xi_{-n};Z)\le H(Z)\le\ln M$.
+
+\emph{Step 3.} By the data-processing inequality $\iota$ is nonincreasing. Thus $t\,\iota(t)\le\int_0^t\iota\le\ln M$, and Step 1 gives the claim.\end{proof}
+\subsection{A clock and a register of block signs}
+A direct construction explains the square root of the logarithm in the information bound. Divide the input into random blocks and retain only the sign of each block sum. A register of \(m\) such signs needs \(2^m\) values. The clock must still select the block that contains the tracked event.
+\begin{theorem}\label{low}Let $m\ge1$ be an integer, $t\ge\max(4m^2,8m)$ and
+\[M\ge 4m\,2^m\bigl(2\lceil\sqrt{10t/m}\,\rceil+3\bigr).\qquad\text{Then}\qquad \Env_M(t)\ge\tfrac1{51}\sqrt{m/t}.\]\end{theorem}
+\begin{proof}Let $b=t/m$, $q=4m$, $u=\lceil\sqrt{10b}\,\rceil$, $h=u+1$. Then $b\ge q$ and $b\ge8$. A state is $(\phi,y,s)$ with a clock $\phi\in\mathbb Z_q$, a counter $y\in\{-h,\dots,h\}$ and a register $s\in\{\pm1\}^m$. The weight is $s_m$, and $f^\pm=\frac12$. An event $\xi$ first replaces $y$ by $y+\xi$ if $|y|<h$. Then, with probability $q/b$ and independently of $\xi$, the clock advances. If it returns to $0$, the register shifts, $s_1$ becomes $\sgn y$ (with $\sgn0=1$), and $y$ is reset to $0$. Events between two returns form a \emph{block}.
+
+Condition on the clock history, which is independent of all $\xi$. Then $w(t)$ is the sign computed from one block. If that block does not contain the tracked event, the conditional covariance is $0$. If it does, the covariance is the influence of one bit on $\sgn y$. This is nonnegative, as $\sgn y$ is monotone in the bits. The block contains the tracked event exactly when the clock returns $m$ times during the events in $[0,t]$.
+
+\emph{Clock.} The phase $U$ before the tracked event is uniform on $\mathbb Z_q$. The number $A$ of advances in $[0,t]$ is a Bernoulli($q/b$) plus a Poisson($mq$) variable. There are $\lfloor(U+A)/q\rfloor$ returns, so the probability of $m$ returns is
+\[\E(1-|A-mq|/q)^+\ge1-\frac{q/b+\sqrt{mq}}q=\frac12-\frac1b .\]
+
+\emph{Block length.} Given $U$, the block of the tracked event has mean length $\frac{U+1}{q/b}+\frac{q-U}{q/b}-1<\frac{q+1}qb\le\frac54b$. Its length $L$ exceeds $5b$ with probability at most $\frac14$.
+
+\emph{Influence.} Let $L\le5b\le u^2/2$ and let $R_j$ be the partial sums of the other $n=L-1$ bits. The tracked bit decides $\sgn y$ if $R_n=-(n\bmod2)$ and $\max_j|R_j|<u$, because then the counter never reaches $\pm h$. First, $\PP(R_n=-(n\bmod 2))\ge(2L)^{-1/2}$ by the standard bound on central binomial coefficients. Second, by the reflection principle, given this value of $R_n$ each of $\max R_j\ge u$ and $\min R_j\le-u$ has probability at most $\exp\bigl(-\frac{u(u-1)}{L/2+u}\bigr)\le\exp\bigl(-\frac{4(u-1)}{u+4}\bigr)<\frac14$, as $u\ge9$. The influence is therefore at least $\frac12(2L)^{-1/2}\ge\frac12(10b)^{-1/2}$.
+
+Together $S(t)\ge\bigl(\frac12-\frac1b-\frac14\bigr)\frac1{2\sqrt{10b}}\ge\frac1{16\sqrt{10b}}\ge\frac1{51}\sqrt{\frac mt}$. Unused states can be added freely.\end{proof}
+\subsection{The reflecting chain}
+A different construction has a memory curve that never rises. The chain moves between two reflecting endpoints. The distance from the central boundary measures resistance to a reversal of the observed sign.
+\begin{theorem}\label{mono}If $S$ is nonincreasing, then $S(t)\le1/\sqrt t$ for every $M$. For $t\ge1$ and $M\ge2\lceil\sqrt{2t}\,\rceil$ the serial chain with $2\lceil\sqrt{2t}\,\rceil$ states has a nonincreasing curve with $S(t)\ge1/(2\lceil\sqrt{2t}\,\rceil)$.\end{theorem}
+\begin{proof}A nonincreasing $S$ with $\int_0^\infty S^2<\infty$ cannot take a negative value. Hence $tS(t)^2\le\int_0^tS^2\le1$ by Theorem \ref{any}. Let $n=\lceil\sqrt{2t}\,\rceil$. The chain has states $1,\dots,2n$, potentiation moves one step right, depression one step left, the end states hold, $f^\pm=\frac12$, and $w=-1$ on the left half. Then $p$ is uniform, $\frac12p(\Pp-\Dd)=\frac1{2n}(\delta_{2n}-\delta_1)$, and by symmetry $S(t)=\frac1n\E_{2n}w(t)$.
+
+The operator $W$ preserves functions that are antisymmetric about the middle. On the right half it acts on them as a walk that is killed at rate $1$ in state $n+1$: there $(Wg)(n+1)=\frac12(g(n+2)-g(n+1))-g(n+1)$. The semigroup on the right half preserves order. Since $w=1$ on the right half and $Ww\le0$ there, $\E_{2n}w(t)$ is nonincreasing. Let $\varphi(x)=\sin\frac{\pi(x-n-1/2)}{2n}$. It is antisymmetric, satisfies $W\varphi=-\lambda\varphi$ with $\lambda=1-\cos\frac\pi{2n}$, including at the end states, and $\varphi\le w$ on the right half. Hence
+\[\E_{2n}w(t)\ge e^{-\lambda t}\varphi(2n)=e^{-\lambda t}\cos\tfrac\pi{4n}.\]
+Here $t\le n^2/2$, and $t\ge1$ gives $n\ge2$. For $n\ge3$, $\lambda t\le\pi^2/16$ and the right side is at least $e^{-\pi^2/16}\cos\frac\pi{12}>0.52$. For $n=2$, $t\le2$ and it is at least $e^{-2(1-\cos(\pi/4))}\cos\frac\pi8>0.51$. Thus $S(t)\ge\frac1{2n}$.\end{proof}
+\subsection{Signed area and averages}
+The integral of the response measures the change in equilibrium under a small change of input bias. This is the point at which the stationary tree formula enters the argument. Section 21 derives the tree identity directly by row expansion.
+\begin{theorem}\label{area}For every irreducible model with $M$ states, $0<f^+<1$, and every $g\in[-1,1]^M$ in place of $w$, $\bigl|\int_0^\infty S_g(t)\,dt\bigr|\le M-1$. Consequently, for all $t>0$ and every model,
+\[\Bigl|\frac1t\int_0^tS(s)\,ds\Bigr|\le\min\Bigl\{\frac1{\sqrt t},\frac{2(M-1)}t\Bigr\},\]
+and $S(t)\le\min\{1/\sqrt t,(M-1)/t\}$ if $S$ is nonincreasing.\end{theorem}
+\begin{proof}Write $f=f^+$ and let $p=p(f)$ be the stationary distribution of $K(f)=f\Pp+(1-f)\Dd$. Differentiating $pW=0$ gives $\partial_fp=p(\Pp-\Dd)(-W)^{-1}$, where the inverse acts on row vectors of total mass zero. Hence $v:=\int_0^\infty 2f(1-f)\,p(\Pp-\Dd)e^{tW}dt=2f(1-f)\,\partial_fp$. By the Markov chain tree theorem $p_i$ is proportional to the sum, over spanning trees directed to $i$, of the product of the $M-1$ entries of $K(f)$ along the tree. Each entry has the form $f\alpha+(1-f)\beta$ with $\alpha,\beta\ge0$, so its logarithmic derivative lies in $[-\frac1{1-f},\frac1f]$. Hence all $u_i=\partial_f\ln p_i$ lie in one interval of length $R=\frac{M-1}{f(1-f)}$. Since $\sum p_iu_i=0$, $\sum p_i|u_i|\le R/2$. Therefore $\|v\|_1\le2f(1-f)R/2=M-1$. This is the first claim.
+
+Next, $\int_0^tS=v\,(w-e^{tW}w)$ and $\|w-e^{tW}w\|_\infty\le2$. The bound $1/\sqrt t$ is the Cauchy--Schwarz inequality with $\int S^2\le1$. If $S$ is nonincreasing then $S\ge0$ and $tS(t)\le\int_0^tS\le\min\{\sqrt t,M-1\}$. For a reducible model $p$ is a mixture of the stationary laws of its recurrent classes, so $S$ is a convex combination of curves of irreducible models with at most $M$ states. For $f^+\in\{0,1\}$, $S=0$.\end{proof}
+The average bound has the right order for all $t\ge1$ and $M\ge2$. For $M\ge4$ and $t\le M^2/8$ one uses the chain of Theorem \ref{mono} when it fits. For the other cases one slows a model down: replacing $\Pp,\Dd$ by $\alpha\Pp+(1-\alpha)I$, $\alpha\Dd+(1-\alpha)I$ turns $S(t)$ into $\alpha S(\alpha t)$. So the factor $\sqrt{\ln M}$ in Theorem \ref{info} concerns only curves with a peak.
+The order of this average bound is attained. Put \(n=\lfloor M/2\rfloor\). For \(n\ge2\) take the reflecting chain with \(2n\) states and set \(s=\min(t,n^2/2)\). The eigenfunction estimate above gives \(S(s)\ge 1/(2n)\). When \(t\le n^2/2\), the shorter chain in Theorem~\ref{mono} gives the sharper order \(t^{-1/2}\). For later times retain each update independently with probability \(s/t\). The signal at age \(t\) becomes \((s/t)S(s)\), of order \(M/t\) from below. Each of these curves is nonincreasing, so its average is at least its endpoint. For \(M=2,3\) the last-input device slowed by \(1/t\) suffices for all \(t\ge1\).
+\clearpage

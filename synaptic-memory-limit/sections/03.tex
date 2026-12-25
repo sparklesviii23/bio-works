@@ -1,0 +1,96 @@
+\section{Exact first transition with three states}\label{exact-first-transition-with-three-states}
+
+The best short-history rule can require four distinguishable states. With three states, assigning the same state to different histories forces errors on at least one of their continuations. The proof quantifies this loss and compares it with a reflecting walk.
+
+Use event units and the hypotheses of Section~2. The proof allows arbitrary stochastic updates. For \(u=f(1-f)\) and \(q=1-f\) define
+
+\[R(t,f)=\frac{4u}{1-u}\big[q\cosh(t\sqrt u)+\sqrt u\sinh(t\sqrt u)\big].\]
+
+\textbf{Theorem.} For every \(0\le t\le0.730\), \[\mathcal E_3(t)=e^{-t}\max\{1,\max_{0\le f\le1/2}R(t,f)\}.\] The crossing satisfies \(0.65666116015<t_3<0.65666116016\). The curve \(e^{-t}\) is optimal through \(t_3\), and strictly suboptimal for \textbf{every} \(t>t_3\). The continuations below extend the formula to 0.785 and add the two-bit OR rule through 0.815.
+
+\subsection{Realization and crossing}\label{realization-and-crossing}
+
+Use a reflecting serial walk on states 0,1,2. A 1 advances by one, a 0 retreats by one, and an attempt to cross an endpoint stays there. The output signs are \((-1,+1,+1)\). Its stationary law is \((q^2,u,f^2)/(1-u)\). If the two adjacent differences of a column are \((g,h)\), application of the mean transition matrix sends these differences to \((fh,qg)\). Exponentiating this two-by-two matrix on initial differences \((2,0)\) and multiplying by the signed update row yields \(e^t S=R(t,f)\). Equivalently the signed row applied to any column is \(2u(qg+fh)/(1-u)\). The two-state last-bit machine at fair input realizes \(e^{-t}\).
+
+Each \(R(t,f)\) for \(0<f\le1/2\) increases strictly in t, and the maximum is continuous and attained away from zero frequency. The script thresholds.py bounds the maximum at the lower time by a polynomial certificate in f.~After expanding the hyperbolic functions, keep indices \(j=0,\ldots,6\) in the two series with time powers \(2j,2j+1\). Doubling the terms at \(j=6\) bounds the tails since successive ratios are below one half. Multiplying the comparison with 1 by \(1-u\) gives a polynomial of degree at most 16. The checker bisects the frequency interval until all Bernstein coefficients have strict sign. At the upper time the undoubled partial sum at \(f=0.39815473\) is greater than 1. The same script encloses the earlier crossing for unrestricted state counts by the degree-four polynomial in Section~2.
+
+\subsection{Four probabilities of error}\label{four-probabilities-of-error}
+
+By Section~2 it suffices to cover \([0.632,0.730]\). Put \(P(t)=\max(1,R(t,2/5))\) and assume \(e^t S>P(t)\) since otherwise the desired bound already holds. The positive-part certificate of Section~2 excludes outer frequency strips as specified below. Thus it suffices to consider frequencies inside \([0.37,0.48]\) satisfying the positive lower bound on B used below. Only machines with both signs need consideration.
+
+Write histories with latest bit first. For a history \(h\) put \[J(h)=\sum_{i\ge0}t^i h_i/i! - f e^t.\] The machine's positive-output indicator is \(Y\), so \(e^t S/4=\mathbb E[JY]\). A prefix in a probability denotes a cylinder of histories. Define \[x=\Pr(1,Y=0),\quad y=\Pr(00,Y=1),\quad
+ z=\Pr(011,Y=0),\quad v=\Pr(010,Y=1).\] These are the four disagreements with rule 2 of Section~2. Set \[\begin{aligned} A&=t+t^2/2-fe^t,\quad B=1+t^2/2-q e^t,\quad
+ C=1-fe^t,\\ D&=1+t-qe^t,\quad
+ L=t^4/24,\quad K=t^3/6-L,\quad \delta=(G(t,f)-P(t))/4.\end{aligned}\] Here \(B,C,D,K,L>0\), while A may have either sign. Let \(z_3=\Pr(0111,Y=0)\). Directly comparing to rule 2 yields \[Cx+Dy+Bv+Az+L(z-q^3 f^2)_+ + K z_3 < \delta,
+ \qquad z_3\ge (z-u^2)_+. \tag{1}\] Indeed on 1, 00 and 010 the corresponding bounds on \(J,-J,-J\) are \(C,D,B\). On 011 the margin is at least \(A+L\mathbf1_{h_3\lor h_4}+K\mathbf1_{h_3}\). The 01100 and 0110 cylinders have masses \(q^3 f^2\) and \(u^2\). This argument does not require rule 2 to agree with the sign of J.
+
+\subsection{Constraints from the state count}\label{constraints-from-the-state-count}
+
+There are at most two positive states. For any state i let \(d_i\) be the conditional probability of positive output after the input 0 and \(r_i\) after chronological inputs 1 then 0. Number the positive states 1 and 2 with \(d_1\le d_2\), using a dummy unreachable state 1 with \(d_1=0\) if needed. Let \(\rho_i=\Pr(1,\mathrm{state}=i)\) and \(\eta_i=\Pr(0,\mathrm{state}=i)\) for these states. Independence of new bits and stationarity imply \[d_2\ge\max\left(1-\frac{z/q+x}{f^2},1-\frac{z_3/q+x}{f^3}\right). \tag{2}\] To see this, condition on histories beginning 11 or 111 before a new 0. At most mass x has a negative state, and the remaining response probability is at most \(d_2\). Similarly, when \(d_2>0\), \[\rho_1\ge\max\left(u-x-\frac{v}{qd_2},
+ f-x-\frac{f^2+(v-z)/q}{d_2}\right),\qquad
+ \eta_2\le\frac y{qd_2},\qquad
+ \eta_1\ge uf-z+v+y-\frac y{qd_2}. \tag{3}\] For the first bound, a history beginning 10 in state 2 contributes to v on a subsequent 0 with probability \(qd_2\). All histories beginning 1 in state 2 together contribute to \(\Pr(01,Y=1)=uf-z+v\) with this same probability. For the second bound use 0 followed by 0. For the third, add the masses of positive output on 00, 010, and 011.
+
+The two-step probabilities satisfy \(z\ge u\rho_1(1-r_1)\) and \(v\ge u\eta_1r_1\). Consequently if the denominators are positive, then \[1\le \frac{z}{u\rho_1}+\frac{v}{u\eta_1}. \tag{4}\] Most possible parameter boxes contradict (1) or (4). The next comparison treats the boxes near the optimal serial machine.
+
+\subsection{A renewal comparison}\label{a-renewal-comparison}
+
+The serial output \(F\) as a function of history is 1 on 1, 0 on 00, and \(F(01h)=F(h)\). This recursion terminates almost surely because \(u<1\). Put \[W(h)=\sum_{k\ge0}u^k J((01)^k h).\] All series converge absolutely. The identity \(J(h)=W(h)-uW(01h)\), stationarity, and conditioning on the next two inputs give \[\mathbb E[J(F-Y)]
+ =\mathbb E[W(F-Y);\ h\text{ begins with 1 or 00}]
+   +u\mathbb E[W(01h)(Y-r_{\mathrm{state}})]. \tag{5}\] In particular this identity uses no independence assumption about the state and its history.
+
+Let \(H=(fe^t-t-t^3/6)/(1-u)\). On histories beginning 0, \(W(01h)\le0\), since 010 has margin at most \(-B\). For histories beginning 1, \[W(01h)\ge A-uH+uL=:L_1.\] For histories beginning 01, \(-W(01h)\le H\), improved to \(H-L\) on 011. Indeed a prefix 0101 contributes at least \(t+t^3/6-fe^t\), and 01011 adds at least L. In the first bound the second term of the series has prefix 01011.
+
+Suppose \(L_1\ge0\), \(H\ge L\). When \(h\) starts 1 and \(Y=0\), the combined integrand in (5) is at least J. On 00 with \(Y=1\) it is at least \(-J\). All histories starting 0 with \(Y=0\) have nonnegative contribution. For positive states on 1 and 01, group by state i and factor out \(u(1-r_i)\). For state 1 the remaining contribution is at least \(\rho_1L_1-(uf-z)(H-L)-vH\). For state 2 it is at least \(-\eta_2 H\). By (3), a sufficient condition for (5) to be nonnegative is therefore \[\rho_1 L_1\ge (uf-z)(H-L)+vH,\qquad Dqd_2\ge uH. \tag{6}\] This proves \(e^t S\le R(t,f)\) wherever these comparisons hold. There is also a useful refinement. If only the second inequality of (6) holds, still with \(L_1\ge0\), \(H\ge L\), put \[E=\big[(uf-z)(H-L)+vH-\rho_1 L_1\big]_+.\] The contribution from state 1 is at least \(-u(1-r_1)E\ge -zE/\rho_1\) for \(\rho_1>0\). Therefore \[\frac{z E}{\rho_1}\le\frac{P(t)-R(t,f)}{4} \tag{7}\] suffices to prove \(e^t S\le P(t)\).
+
+\subsection{Complete interval verification}\label{complete-interval-verification}
+
+Run these commands from the proofs directory.
+
+\begingroup\small
+\begin{verbatim}
+cd early
+python3 certify.py
+python3 cross.py
+python3 thresholds.py
+\end{verbatim}
+\endgroup
+
+The script cross.py tests a complete cover of \((t,f,z)\) over the stated ranges, using \(0\le z\le uf\le1/8\). On \([0.632,0.6568]\) the outer strips outside \([0.37,0.48]\) are covered by the certificate in Section~2 using rule 0 alone, tail index 5 and right endpoint 0.657. Continuing from 0.6568, the time cells end at \(T=0.660,0.665,\dots,0.730\). On each such cell take the inner frequency interval to run from the first thousandth strictly above \(1-(1+T^2/2)/e^T\), calculated using the upper exponential bound below, through 0.480. This ensures B is positive. For the two outer strips the same positive-part check uses tail index 8. Alongside rule 0, the lower witnesses now include the degree-seven Taylor sum of \(R(t,2/5)/4\), whose terms are positive. As with the rule witnesses it is checked at every time coefficient simultaneously. All bounds use integer arithmetic scaled by \(10^{12}\) or exact fractions. The exponential lies between its degree-15 Taylor sum and that sum plus twice the next term. Through 0.6568 the upper bound on \(\delta\) uses the degree-four Bernstein coefficients of \(G/4\) in f at the right time endpoint minus \(1/4\), since G increases in t. Thereafter use the left endpoint for \(G/4\) minus the degree-seven serial witness. Their difference decreases in time. Indeed \(\partial_t G/4=u^2(1+t)\le1.73/16\), whereas the derivative of the witness is at least \[\frac{u_0^2}{1-u_0}\big(1+0.6t+u_0t^2/2\big)>1.73/16,\qquad u_0=6/25,\] throughout \([0.6568,0.730]\). On these ranges A increases in t, B decreases, and H decreases in t and increases in f.~These facts follow by differentiating and using \(fe^t<1\) and \(qe^t>t\). For (7), the upper bound on \(R(t,f)/4\) uses the doubled final terms as in the crossing certificate, evaluating all positive factors at their upper bounds. The lower bound on \(P(t)/4\) is the larger of \(1/4\) and the degree-seven serial witness at the left endpoint. The bounds on all other factors follow by interval arithmetic.
+
+Specifically, the variable r bounds \(\delta-Az-L(z-q^3f^2)_+\) above, so \(z_3\le r/K\) by (1). The variable s further subtracts a lower bound for \(K(z-u^2)_+\). A negative s rules out the cell. Otherwise the script bounds \(x,y,v\) by \(s/C,s/D,s/B\), then bounds \(d_2,\rho_1\) below by (2) and (3). In (4) it uses a lower bound for \(\eta_1-v\), only when this lower bound is positive, and the fact that \(v/(e+v)\) increases with v for positive e. Where needed the test subdivides \(B_{\rm low} v\in[0,s]\) into eight equal intervals. On each one the lower endpoint can be subtracted from r when bounding \(z_3\), and from s when bounding x and y. Each surviving cell either contradicts (4) or satisfies the renewal comparison (6) or its refinement (7). Every split checks all children. Limits on recursion raise an error instead of accepting any unproved cell. There are 10,514 leaves excluded by (1), 2,665 by (4), 166 outside the range of z, 330 certified by (6), 1,557 by (7), and 3,525 using the additional eight-way split.
+
+\subsection{Continuation through 0.785 with three states}\label{continuation-through-0.785-with-three-states}
+
+\textbf{Extension.} The same formula \(e^{-t}\max(1,\max_f R(t,f))\) holds on \([0.730,0.785]\). The auxiliary certificate is more.py. Its time cells have width 0.005 with right endpoint T. Write g for \(e^{-T}\) rounded down to a thousandth using the upper bound on the exponential. On \([0,0.390]\) and \([g,1/2]\) use the positive-part test with rule 0 and the degree-seven serial witness. On \([0.406,g]\) use (1)--(7) exactly as before. In both of the latter computations the derivative bound on the serial witness continues to hold with \(1.785/16\) in place of \(1.73/16\), since \(t\ge0.730\).
+
+On the remaining strip \([0.390,0.406]\), the coefficient B in (1) can become negative. Write \[k=t^3/6,\qquad b=(-B)_+,\qquad J_+=b/(1-u),\qquad H_+=\max(H,0).\] The prefix 0100 gives an additional margin of at least k over B on 010, and 0101 has mass \(u^2\). Hence a machine exceeding \(P(t)\) in rescaled score must satisfy \[Cx+Dy+Az+(k-b)(v-u^2)_+ < \delta+b u^2.\] Here \(A,C,D,k-b\) are positive. This bounds all four variables separately. Use the first terms of (2) and (3) to bound \(d_2\) and \(\rho_1\) below. Both are positive. In particular a machine with just one positive state is impossible since that would have used a dummy state 1. There is only one negative state, and its response probability \(r_0\) is the same on every history with negative output.
+
+In (5), for histories starting 1, \(W(01h)\ge A-uH_+\). For histories starting 01, \(W(01h)\ge-H_+\). For all histories starting 0, \(W(01h)\le J_+\), improved to \(J_+-k\) on 00. These follow term by term as for (6). The checker verifies \[qJ_+\le(q^2-y)k,\qquad
+ D-uJ_+\ge\frac{uH_+}{qd_2},\qquad
+ \rho_1(A-uH_+)\ge(uf+v)H_+ .\] The first shows that \(\mathbb E[W(01h);\ h\text{ begins with 0},Y=0]\le0\). Multiplication by the common coefficient \(-u r_0\) gives a nonnegative contribution. The second uses the contributions at 00 with positive output to cover the possible negative contribution of state 2 on 01, using \(\eta_2\le y/(qd_2)\). The third handles state 1, using that positive output on 01 has mass at most \(uf+v\). The terms at 1 with negative output are nonnegative as before. Thus (5) is again nonnegative.
+
+The strip calculation uses rational frequency cells of width 0.001, evaluating factors at the appropriate enclosing endpoints and bounding \(\delta\) by the same Bernstein test as before. Replay after the preceding checks with the following command.
+
+\begingroup\small
+\begin{verbatim}
+python3 more.py
+\end{verbatim}
+\endgroup
+
+\subsection{The three-state handover to the two-bit OR rule}\label{the-three-state-handover-to-the-two-bit-or-rule}
+
+\textbf{Theorem.} For \(0.785\le t\le0.815\), \[\mathcal E_3(t)=e^{-t}\max\left(1,\max_{0\le f\le1/2} R(t,f),\frac{16(1+t)}{27}\right).\] The last expression inside the maximum is the two-bit OR rule at \(f=1/3\). It takes over from the serial machine at a unique time in \((0.7922838934,0.7922838936)\).
+
+The interval from 0.812 to 0.815 already follows from the unrestricted certificate. Through 0.812 the previous argument continues with three modifications. The replay command from the early directory is \texttt{python3\ bridge.py}. Use the same notation as the preceding continuation and suppose a machine beats the displayed maximum.
+
+First, the outer frequency strips now allow OR as another lower witness in the positive-part test. The tail index is 7, and the estimate uses the degree-six Taylor sum of the serial witness for that test. Divide time at 0.785, 0.790, 0.795, 0.800, 0.805, 0.810 and 0.812. Retain the definition of g for each time cell. Apply the outer test on \([0,0.38]\) and \([g,1/2]\). For \([0.416,g]\) use the previous count and renewal comparison (1)--(7). Throughout this continuation the derivative of the degree-seven serial witness divided by four exceeds \(1.812/16\), by evaluating the earlier derivative lower bound at 0.785.
+
+Second, divide the remaining time range into cells of width 0.001 and frequency into cells of width 0.0001. The outer test extends from frequency 0.38 to \(f_0=0.3845\) up to time 0.794 and to \(f_0=0.394\) thereafter. Use the preceding argument for a possibly negative B on \([f_0,0.416]\), with the following improvement to its first sign test.
+
+Set \(N=t^5/120\) and let \(E_0\) denote histories beginning 0 with negative output. The required inequality is \[qJ_+\le(q^2-y)(k+uN)+(q^3-y)(L+N)+(q-uf-v-y)uL. \tag{8}\] To see why (8) suffices, bound \(W(01h)\) above by \(J_+\) on histories beginning 0 and retain the following reductions on \(E_0\). For \(J(01h)\) the missing age-three term gives a reduction k on \(h_0=h_1=0\), of mass \(q^2-y\). The missing age-four term gives L on \(h_0=h_1=h_2=0\). The missing age-five term gives N on the \textbf{nonconsecutive} conditions \(h_0=h_1=h_3=0\), with \(h_2\) free. Each of the latter two sets has mass at least \(q^3-y\) on \(E_0\), since both start with 00. They may overlap since they charge different coefficients. For the second summand \(uJ(0101h)\) the missing age-four term gives \(uL\) everywhere on \(E_0\), of mass \(q-uf+z-v-y\), and the missing age-five term gives \(uN\) on \(h_0=h_1=0\). All later terms retain the original upper bound. Thus (8) implies \(\mathbb E[W(01h);E_0]\le0\).
+
+The checker verifies that all mass lower bounds in (8) are nonnegative. It also checks the previous two inequalities for positive states, including \(A-uH_+\ge0\) via the strictly positive lower bound for \(\rho_1\). This forces two positive state labels. Indeed the dummy positive state would have \(\rho_1=0\), and since there are at most three states the negative output comes from only one state. Hence the coefficient of the entire expectation on \(E_0\) is the same nonpositive number \(-u r_0\). The proof does not assume a common sign of \(W(01h)\) on those histories.
+
+Finally the transition is unique. Throughout \(0\le t\le0.815\), both \(\cosh(t\sqrt u)\) and \(\sinh(t\sqrt u)/(t\sqrt u)\) are at most 1.1 by their positive series, interpreting the quotient continuously. Hence \[\partial_t R(t,f)\le\frac{4u^2}{1-u}\,1.1(1+qt)<16/27.\] Use \(u\le2/9\) when \(f\le1/3\) and \(q\le2/3,\ u\le1/4\) otherwise. The derivative gap is uniform. At the left endpoint of the crossing bracket the serial positive series through index 6 at \(f=0.40396011\) beats OR. At the right endpoint the checker uses degree-20 Bernstein positivity for \((1-u)\big[16(1+t)/27-R(t,f)\big]\), bounding R above by the positive series through index 8 with its final terms doubled. These two strict comparisons give the stated enclosure.
+\clearpage

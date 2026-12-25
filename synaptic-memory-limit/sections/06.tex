@@ -1,0 +1,25 @@
+\section{The short-time branch for all state counts}\label{the-short-time-branch-for-all-state-counts}
+
+The first branch of the proposed bound ends at \(M-1\). The proof combines a direct estimate near zero with bounds on pairs of consecutive outputs. This retains a constraint that is lost when the outputs are optimized separately.
+
+Since \(e^{u(K-I)}w\in[-1,1]^M\) for \(u\ge0\), maximizing the linear readout over the cube proves that \(\mathrm{Env}_M\) is nonincreasing. For \(0\le t\le1\) the Bessel estimate in Section 1 gives \[S(t)\le e^{-t}\sqrt{\sum_{k\ge0}t^{2k}/(k!)^2}
+\le e^{-t+t^2/2}\le e^{-t/2}.\] This covers \(M\ge3\) on that interval. The two-state calculation in Section 5 covers \(M=2\) at every age.
+
+For the other intervals use the following certificate. In stationary event time let \(b_k\in\{0,1\}\) be the bit \(k\) events before the present (including \(b_0\)), and \(b'\) the next bit. Put \(m_k=e^{-t}t^k/k!\), \(U=\sum m_k(b_k-f)\) and \(V=m_0(b'-f)+\sum_{k\ge1}m_k(b_{k-1}-f)\). For present and next weights \(w,w'\), \[S(t)=2\mathbb E[w U]=\mathbb E[wU+w' V].\] By exchanging bit labels and reversing weight signs it suffices to take \(0\le f\le1/2\). Retain the first eight masses rounded down as in the script. If \(R\) is the missing mass, the error is at most \(R\) since \(\mathbb E|b-f|=2f(1-f)\le1/2\). Below \(U,V\) denote their truncations.
+
+For three states, state \(i\) supplies a triple \((w_i,(Dw)_i,(Pw)_i)\) in \([-1,1]^3\). Conditional on the bit history and current state, the two-horizon score is the dot product of this triple with \[(U,(1-f)V|_{b'=0}, f V|_{b'=1}).\] Maximize over the three triples for each history, then average. The resulting bound is convex as a function of the full list of triples. It is therefore enough to use cube vertices, and it suffices to enumerate all \(\binom83=56\) subsets of three distinct vertices since duplicates can only decrease coverage. For unrestricted state counts simply maximize \(2wU\) over \(w=\pm1\).
+
+The script uses \(G=50\) and cells \(f=(i+u)/G\), \(0\le u\le1\). For each word and fixed subset, each candidate score is quadratic in \(f\) with absolute quadratic coefficient at most two. The chord of the maximum at cell endpoints plus \(1/(2G^2)\) bounds the maximum throughout the cell. Multiply each chord by the word probability \(f^q(1-f)^{8-q}\) where \(q\) is the number of ones. Sum these products, then take the largest Bernstein coefficient of degree nine, an upper bound since the Bernstein polynomials are nonnegative and sum to one. The code computes the coefficients by multiplying the endpoint forms of the factors in \((1-u),u\) and dividing by \(\binom9j\) at index \(j\). Add the uniform chord error and \(R\) once. A Taylor polynomial through degree 17 lower bounds each required exponential of negative argument.
+
+From the repo root, replay with
+
+\begingroup\small
+\begin{verbatim}
+python3 small/early_lg.py
+\end{verbatim}
+\endgroup
+
+For each pair of successive nodes \(l,r\) in \((1,1.5,1.8,1.95,2)\) the three-state bound at \(l\) lies below \(e^{-r/2}\). The all-state bound at each left node of \((1,1.5,2.4,3)\) lies below \(e^{-r/3}\). Thus for \(M\ge4\) and \(t\ge3\) the all-state bound stays below \(1/e\) by monotonicity. This covers the remaining part of \(t\le M-1\).
+
+The subsequent graph estimates and certificates address the late branch separately.
+\clearpage

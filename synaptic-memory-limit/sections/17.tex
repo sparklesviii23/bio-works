@@ -1,0 +1,38 @@
+\section{A second angle forced by the first}\label{a-second-angle-forced-by-the-first}
+
+At seven states a single angular bound is insufficient. A large rotation in one plane forces another rotation. A quadratic function of the first eigenvector detects the second plane.
+
+Keep the notation of Section~7 for the real balanced flow Laplacian \(L\). Let \(S=(L+L^T)/2,\ J=(L-L^T)/2\) and use the quotient by constants, so \(S\) is positive definite. Order the positive angles \(\theta_1\ge\theta_2\ge\cdots\) from the eigenvalues \(i\tan\theta_j\) of \(S^{-1/2}JS^{-1/2}\).
+
+\textbf{Lemma.} If \(\theta_1>\pi/4\) there is a second positive angle and \[\theta_2\ge 2\theta_1-\pi/2.\] Thus for \(u=\sin^2\theta_1>1/2\) the trace factor in the graph bound is at most \(M-1-4u-4(2u-1)^2\).
+
+\textbf{Proof.} Write \(\kappa=\tan\theta_1>1\) and choose a nonconstant complex function \(f\) with \(Jf=i\kappa Sf\). It is possible to subtract a constant from \(f\) to make its pointwise square \(f^2\) orthogonal to \(f\) under \(S\). Indeed, replacing \(f\) by \(f-a\) changes \(f^*Sf^2\) by \(-2a f^*Sf\). The square is nonconstant since otherwise all entries are two opposite numbers, making \(f^*Jf=0\).
+
+For each directed edge of weight \(F_{ij}\), write \[m=(f_i+f_j)/2,\quad D=f_i-f_j,\quad d=|D|^2,\quad
+ X+iY=\overline m D.\] Below each summation sign includes the edge weights. For any test \(g\), the eigenvector identity and balance give \[0=\sum\left[\frac{\overline{g_i}+\overline{g_j}}2
+  -i\kappa\frac{\overline{g_i}-\overline{g_j}}2\right]D.\] Taking \(g=f|f|^2\) pointwise and extracting imaginary parts yields \[\sum Y(|m|^2+d/4)
+    =\kappa\sum\left[\tfrac d2(|m|^2+d/4)+X^2\right].\] For \(B=(f^2)^*L f^2\) direct expansion gives \[\Re B=2\sum |m|^2d,\qquad
+ \Im B=2\sum Y(|m|^2-d/4).\] Using \(X^2+Y^2=|m|^2d\) and the preceding identity, \[\Im B-\frac{\kappa-\kappa^{-1}}2\Re B
+ =\sum\left[\frac{(\kappa d/2-Y)^2}{\kappa}
+     +(2\kappa+\kappa^{-1})X^2\right]\ge0 .\] The left ratio \(\Im B/\Re B\) is the Rayleigh quotient of the Hermitian matrix \(-i S^{-1/2} J S^{-1/2}\) on \(S^{1/2} f^2\). This vector is nonzero and orthogonal to a top eigenvector. The second eigenvalue is therefore at least \((\kappa-\kappa^{-1})/2=\tan(2\theta_1-\pi/2)>0\). Taking squared sines gives the assertion.
+
+Directed simple cycles with at least five vertices attain the angle inequality. The lemma alone does not settle the seven-state envelope.
+
+\subsection{The seven-state bound at large angles}\label{the-seven-state-bound-at-large-angles}
+
+Suppose \(M=7\) and \(u\ge 13/20\). The angle bound from Section~8 gives \(u\le \cos^2(\pi/7)<82/100\), since \(\sin(\pi/7)>\sin(3.1/7)\ge 3.1/7-(3.1/7)^3/6>\sqrt{0.18}\). Set \[K(u)=1-\tfrac23\big[u+(2u-1)^2\big].\] The graph estimate just proved has trace at most \(6K(u)\), and \(K(u)>0\) on this interval. It suffices to show \(\|Ae^{-A}\|\le e^{-1}/K(u)\).
+
+Apply the energy estimate from Section~8 with \(u=(65+17y)/100\), \(0\le y\le1\), and \[b=s B(s,y),\qquad c=s^2 G(s,y).\] Here \(B,G\) are the degree-seven polynomials in parameters7.txt, under the same coefficient convention as parameters.txt, now with eight rows each. Write \(B_p=B+sB_s,\ F=(2G+sG_s)/4\). Then \(b'=B_p,\ c'/4=sF\). The three sufficient inequalities are \[\begin{aligned}
+ G&>0,\\
+ (1-u)[G(1-B_p)-(B-F)^2]-uF^2&>0,\\
+ [G-B^2-e^2 K(u)^2]_{s=1}&>0.
+ \end{aligned}\] The first two imply (1) of Section~8 by multiplication by \(s^2/(1-u)\) in the second. The last ensures \(c(1)-b(1)^2\ge e^2K(u)^2\). The final part of energy\_cert.py checks these three conditions using exactly the rational Bernstein method from Section~8 with the upper approximation to \(e^2\) in the last condition. The minimum Bernstein coefficients rounded down to nine decimal places are \(0.494779310,\ 0.000073028,\ 0.002998444\). Thus \(|t S(t)|\le 6/e\) on the stated angle range.
+
+Replay from the proofs directory with
+
+\begingroup\small
+\begin{verbatim}
+python3 peaks/energy_cert.py
+\end{verbatim}
+\endgroup
+\clearpage

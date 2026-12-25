@@ -1,0 +1,50 @@
+\section{General restrictions on an eight-state violation}\label{general-restrictions-on-an-eight-state-violation}
+
+The eight-state counterexample leaves a separate question when signs on weight-changing edges are prescribed. The next estimates first restrict the possible dynamics without using that extra condition.
+
+These bounds hold even without weight monotonicity. For all stationary binary synapses with \(M\le8\), \[e|t S(t)|\le 7\cdot 1.081 .\] Moreover, if the proposed late-time bound fails then a recurrent class of size eight is necessary. For that class, write \(u,u_2,u_3\) for the squared sines of the three sector angles in decreasing order, padding zero angles if needed. Count a skew pair only once. The necessary conditions include \[0.095<u<0.7,\qquad
+ u_2+u_3<
+ \begin{cases}
+ u/6,&0<u\le1/2,\\
+ \dfrac{7-(7-4u-4(2u-1)^2)/1.081}{4}-u,&1/2<u<0.7 .
+ \end{cases}\] The angles obey \(u_2\ge(2u-1)_+^2\) by Section~17. These restrictions alone do not decide existence under weight monotonicity.
+
+\subsection{Proof}\label{proof-1}
+
+Smaller recurrent classes satisfy the stronger result of Section~20. Thus work with the eight-state irreducible model on \(L^2(p)\) and put \(A=t(I-K)\), \(F(z)=ze^{1-z}\). The trace estimate of Section~7 gives \[T=7-4(u+u_2+u_3)\le 7k(u),\qquad
+ k(u)=1-\tfrac47(u+(2u-1)_+^2).\] Since half the range of the graph potential is at most \(T\), the argument in Section~20 reduces the claim to an upper bound on \(T\langle g,F(A)w\rangle\) for binary \(g,w\).
+
+For \(u\le1/2\), the estimates of Section~18 and Section~20 give \(\langle g,F(A)w\rangle\le1/(1-2u/3)\). This applies in dimension eight because only the sector angle and the binary Markov inequality are used after the trace reduction. Thus the quotient by seven is at most \((1-4u/7)/(1-2u/3)\le15/14<1.081\). The lower cutoff of \(0.095\) uses Sections 23 and 24. The necessary condition on \(u_2+u_3\) follows by keeping the exact \(T\).
+
+For \(1/2\le u\le0.81\) the following table supplies certified inequalities \(\kappa\langle g,F(A)w\rangle\le1\). The proof uses the same block matrices and sign inequality as Section~20 with that note's coefficient \(k\) replaced by \(\kappa\). All coefficients are rational, including the terminating decimals below.
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\renewcommand{\arraystretch}{0.96}
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+Name & Range of \(u\) & \(\kappa\) & Sector slope & Both scalar errors \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+a & \([0.5,0.7]\) & \(k(u)/1.081\) & \(8/5\) & \(1/2500\) \\
+b & \([0.7,0.715]\) & \(k(u)\) & \(8/5\) & \(1/2500\) \\
+c & \([0.715,0.81]\) & \(k(u)\) & \(21/10\) & \(1/400\) \\
+\end{longtable}\endgroup
+}
+
+The multipliers \(\lambda\) are interpolated linearly in \(u\) along with \(P,V\). Every endpoint lies in \([0,0.42]\), so \((1+\sqrt2)(\kappa+2\lambda)<5\). The matrices still have degree at most two on each interval. There are 13 nodes and 16 certified pieces. The complex approximation check is the argument of Section~19 with sector slope up to \(2.1\), scaled radius bound \(24\sqrt{1+2.1^2}<56\), Taylor degree 200 and prefactor bound \(e\cdot56<160\). Winding and modulus checks are exact. Consequently the bound follows in this range from \(T\le7k(u)\), and the necessary condition follows from \(T>7\kappa\).
+
+For the remaining range, \(u\le\cos^2(\pi/8)<0.86\) by the cycle estimate. Write \(H=(A+A^*)/2\). By the definition of the sector angle, \(|\langle y,Ax\rangle|\le(1-u)^{-1/2}\sqrt{\langle y,Hy\rangle\langle x,Hx\rangle}\). This follows by factoring \(H^{1/2}\) on the mean-zero subspace and noting that the constants give zero. Substitute \(e^{-(1-s)A^*}y\) and \(e^{-sA}x\) for \(y,x\), integrate in \(s\in[0,1]\) and use Cauchy--Schwarz. The left side becomes \(|\langle y,A e^{-A}x\rangle|\) and each integrated energy is at most half the respective squared norm by differentiation. Hence \[k(u)\|F(A)\|\le \frac{e k(u)}{2\sqrt{1-u}}<1,\quad 0.81\le u\le0.86 .\] The right side decreases because \(2(1-u)k'(u)+k(u)<0\) there, and the inequality holds at \(0.81\) even with \(e\) replaced by \(2.72\).
+
+Replay from proofs/refine/eight using Python 3 with assertions enabled.
+
+\begingroup\small
+\begin{verbatim}
+python3 scalar_cert.py
+python3 angular_cert.py --complete nodes/*.json
+\end{verbatim}
+\endgroup
+
+The graph restrictions are independent of the separate limiting construction exclusion in Section~25.
+\clearpage

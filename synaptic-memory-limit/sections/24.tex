@@ -1,0 +1,42 @@
+\section{\texorpdfstring{Extension of the eight-state bound to \(u\le19/200\)}{Extension of the eight-state bound to u\textbackslash le19/200}}\label{extension-of-the-eight-state-bound-to-ule19200}
+
+A sharper estimate retains the sign of each increment across the ordered cuts. It improves the lower bound on the second eigenvalue and extends the interval on which the proposed inequality holds.
+
+Assume an eight-state violation of \(e|tS(t)|\le7\). The proof in Section~23 already excludes \(u\le1/50\). The following argument excludes \(1/50\le u\le19/200\) here. No restriction on the direction of weight changes is used.
+
+\subsection{A sharper operator inequality}\label{a-sharper-operator-inequality}
+
+Put \[c_0=4/7,\qquad k=321/500,\qquad q=(1-c_0u)^{-1},\qquad n=(1-ku)^{-1}.\] For every finite real matrix \(A\) whose numerical range is in the sector of half-angle \(\arcsin\sqrt{u}\), \[\|F(A)\|\le n,\qquad F(z)=ze^{1-z}.\] Use the proof of Section~20 for the same block form with multiplier \(1-ku\) in place of its \(k\) and \(\lambda=0\). The certificate in gap\_cert.py and gapnodes uses ../../small/approx\_low.json. Its angle covers all these sectors since \(\sqrt{u/(1-u)}\le1/2\). Only the sector condition enters the matrix proof, which uses the same \(5\epsilon\) rational approximation reserve as Section~20. With zero auxiliary multiplier, positivity on \(((g+w)/2,(g-w)/2)\) reads \[(1-ku)\langle g,F(A)w\rangle\le (\|g\|^2+\|w\|^2)/2\] for arbitrary real \(g,w\). Taking both to be unit vectors proves the claim. It applies also to orthogonal compressions, positive multiples and shifts \(A+aI\) for \(a\ge0\), with the same \(u\) as an upper bound.
+
+\subsection{Weighted cuts}\label{weighted-cuts}
+
+Use \(v,R,g,x=F(A)w,s_i,d_i,N,Q_i,H,J\) as in Section~23. In particular \[\langle g,x\rangle>7/R\ge q,\quad \|x\|\le n,\quad
+ 4u\le\delta=7-R<d=7ku,\quad
+ \sum_{i\ne j} d_iN_{ij}/Q_j\le1-d_j.\] Write \(y\) for a nonzero column vanishing at both end states. Partition the seven cuts into two classes by the sign of \(y_{i+1}-y_i\), assigning zero increments arbitrarily. Call the two sums of \(1-d_i\) over these classes \(t\delta\) and \((1-t)\delta\), ordering them so \(1/2\le t\le1\). Then \[|g_j|\le v_*=1-\frac{2(1-td)}{7-4u}\quad(2\le j\le7).\] Indeed each individual deficit is at most \(t\delta\). In particular the stationary mass \(m\) of the interior states satisfies \[m\le M=\frac{1-(q/n)^2}{1-v_*^2}\] by \(G=\|g\|^2\ge(q/n)^2\).
+
+For every sign cut \(s=2s_i-1\) the estimate is \[\langle s,x\rangle\ge S_*=q-\frac{M(1+v_*)^2n^2}{2q}.\] To see this, project \(x\) onto \(g\), with coefficient at most \(n/\sqrt G\le n^2/q\). Its orthogonal remainder has squared norm at most \[n^2-q^2/G\le(n^4/q^2)(1-v_*^2)(M-m).\] Use \(\langle s-g,g\rangle\ge-mv_*(1+v_*)\) and \(\|s-g\|\le(1+v_*)\sqrt m\). The resulting loss involves \(v_*m+\sqrt{(1-v_*^2)m(M-m)}\le M(1+v_*)/2\) by Cauchy--Schwarz on the unit vector \((2m/M-1,2\sqrt{m(M-m)}/M)\).
+
+Let \(P,W\) be the nonnegative vectors of absolute increments in the two classes, zero elsewhere. They have equal sums at least \(\max_j|y_j|\). For \(U_{ij}=N_{ij}/\sqrt{Q_iQ_j}\), the sum of squares in the block with column class of deficit \(t\delta\) and opposite row class is at most \[\sum_{\text{block}}N_{ij}/Q_j\le \frac{td}{1-(1-t)d}.\] This follows from \(N_{ij}\le Q_i\) and the weighted column inequalities. Exchange \(t\) and \(1-t\) for the other block. Thus the cross term satisfies \[P^T(N+N^T)W\le2\rho\sqrt{(P^TNP)(W^TNW)},\qquad
+ \rho=\tfrac12\left(\sqrt{\frac{td}{1-(1-t)d}}+\sqrt{\frac{(1-t)d}{1-td}}\right).\] Here the two diagonal-block quadratic forms dominate their diagonal contributions by nonnegativity. Consequently the column \(Y\) with increments \(P+W\) satisfies \[\langle Y,HY\rangle\le\frac{1+\rho}{1-\rho}\langle y,Hy\rangle .\] Since \(x\) has mean zero, \(\langle Y,x\rangle\ge S_*\max_j|y_j|\) by the cut bounds. All inner products in state coordinates use \(p\).
+
+\subsection{Energy and separation}\label{energy-and-separation}
+
+Write \(h=e^{-A}w\) and take \(\gamma=14/5\). The shift identity \[h+\gamma x=\gamma C F(A+I/(\gamma e))w,\qquad C=\exp(1/(\gamma e))\] gives \(\langle h,x\rangle\le \gamma\|x\|(Cn-\|x\|)\le\gamma q(Cn-q)=X\) since \(2q>Cn\). As in Section~23, \(\langle x,H^{-1}x\rangle\le eX/(1-u)\) on the mean-zero subspace. By duality, \(\|y\|^2\le m\max_j |y_j|^2\), and the min--max principle, the second nonconstant eigenvalue of \(H\) is bounded below by the minimum over \(t\in[1/2,1]\) of \[L(t)=\frac{S_*^2(1-u)(1-\rho)}{eMX(1+\rho)}.\]
+
+Use a uniform lower bound \(L\) on this minimum. Put \(\lambda_*=3/2\), \(\nu_*=9/5\) and \(T=u\lambda_* /(1-u)\). The replay proves \[L>\nu_*,\quad nF(\lambda_*)<1,\quad \lambda_*+\frac T{1-\nu_*/L}<\nu_*.\] The isolated-eigenvalue argument in Section~23 therefore gives \(\lambda<\lambda_*\) and a real right eigenvector of \(A\) with eigenvalue \(0<\nu<\nu_*\). Its lower component in that proof, when the first coordinate equals one, has squared norm at most \(T/[L(1-\nu_*/L)^2]\). On the orthogonal complement the symmetric part of the compression \(B\) is bounded below by \[H_0=\frac L{1+T/[L(1-\nu_*/L)^2]}>\nu_*.\] Indeed the projection onto the original fast subspace has squared norm at least \(H_0/L\) for unit vectors there. Splitting the exponential as before gives \(\|F(B)\|\le b=nF(H_0)<1\). In the triangular form, the row of \(F(A)\) above \(F(B)\) satisfies \[\|r\|^2\le u\,\frac{4\nu H_0(F(\nu)+b)^2}{(H_0-\nu)^2}.\] The final scalar inequality verified is \[\frac{4\nu H_0(F(\nu)+b)^2}{(H_0-\nu)^2(1-b^2)}
+ \le\frac{1-F(\nu)^2}{u}+\frac{q^2-1}{u}.\] Hence \(F(\nu)^2+\|r\|^2/(1-b^2)\le q^2\). Weighted Cauchy--Schwarz bounds the upper output coordinate squared by \(q^2(|a|^2+(1-b^2)\|z\|^2)\) on an input \((a,z)\). Adding \(b^2\|z\|^2\) gives \(\|F(A)\|\le q\), contradicting the assumed violation.
+
+\subsection{Exact checks}\label{exact-checks}
+
+Run from proofs/refine/eight with assertions enabled.
+
+\begingroup\small
+\begin{verbatim}
+python3 ../../sector.py ../../small/approx_low.json
+python3 gap_cert.py --complete gapnodes/*.json
+python3 gap_numeric.py
+\end{verbatim}
+\endgroup
+
+The last script covers 75 intervals of \(u\) of width \(1/1000\). It bounds \(q/n\) at the upper endpoint since this ratio decreases, and \((q^2-1)/u\) at the lower endpoint since this quotient increases. For each of 100 subdivisions of \(t\), each radical in \(\rho\) is bounded at the endpoint with larger numerator by monotonicity. The final inequality uses 360 subintervals of \(\nu\), bounding \(F\) at the point nearest one. All other bounds use direct interval inequalities. The exponential bounds use Taylor sums on nonnegative arguments and reciprocals for negative arguments. The constants \(2.71828<e<2.71829\) follow from the same sums.
+\clearpage

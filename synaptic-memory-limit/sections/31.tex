@@ -1,0 +1,64 @@
+\section{Conditional variance of the return time}\label{the-contribution-forced-by-the-states-that-carry-the-clock}
+
+An excursion can return close to a preferred phase and still have random duration. Even after the first update and the number of turns are revealed, a finite number of states imposes a minimum prediction error.
+
+A conditional and localized variance bound. Time is rescaled so a frequency of interest has a nonzero finite limit. No upper bound on the event rates is imposed.
+
+\subsection{Statement}\label{statement-1}
+
+For each \(M\), start an excursion just after a prescribed departure. The first state is \(J\), the departure may also carry a mark \(E\), and the rest of the excursion is a finite-state continuous-time Markov chain up to absorption at time \(T\). Conditional on \(J\), the future is independent of \(E\). Assume \(0<\mu=\mathbb E T<\infty\), and at most \(M\) nonabsorbing states. This includes the return cycle from a uniformized chain. In that convention, after the departing update one holds in its destination, each subsequent holding time follows its own update, and the next event at the original state absorbs just before its update. The stationary mass \(\pi_j\) is the expected occupation time of \(j\) in the cycle divided by \(\mu\).
+
+Take any subset \(H_M\) of \(q_M\) states with \(q_M/M\to a\in[0,1]\) and \[\mu^{-1}\mathbb E\int_0^T \mathbf 1_{\{X_s\notin H_M\}}\,ds\ \longrightarrow\ 0 .\] Let \(\omega_M\to\omega>0\), \(L=2\pi/\omega\), and put \(Z=e^{-i\omega_M T}\). Suppose \[\frac M\mu\mathbb E[|Z-1|^2\,;\,T\le B]\le C_B \qquad\text{for every fixed } B<\infty .
+ \tag{1}\] The global estimate needed below is only \(\mathbb E|Z-1|^2=o(\mu)\), since the part of its ratio to \(\mu\) above \(B\) is at most \(4/B\). Fix a positive integer \(n\), and \(0<\eta<\pi\), and write \(I_n=\{|\omega_M T-2\pi n|<\eta\}\). Along a subsequence with \(\beta_n=\lim \mathbb E[T\,;\,I_n]/\mu\), one has for \textbf{any} complex functions \(c_n(J,E)\) depending on \(M\), \[\boxed{\quad\liminf\frac M\mu
+ \mathbb E\left[|Z-c_n(J,E)|^2\,;\,I_n\right]
+ \ \ge\ \frac{\omega^2 L}{a}\,\beta_n .\quad}
+ \tag{2}\] The right side is infinite if \(a=0<\beta_n\), and zero if \(\beta_n=0\). There is no assumption of tightness of the duration-weighted measures. In particular summation over any number of separate positive lattice bands is valid by nonnegativity. The same lower bound divided by \(\omega^2\) holds for a real squared error of \(T\) about any real estimate from \(J,E,n\), by the Lipschitz bound on the complex exponential. For a fixed \(n\), the hypothesis on the retained states need only hold after restricting the occupation expectation to \(I_n\), since that is the only band used in the tilted proof. The constants are sharp for one traversal of equal-rate exponential phases, as checked below.
+
+\subsection{Two conditional predictions}\label{two-conditional-predictions}
+
+Assume \(\beta_n>0\). Suppress subscripts on \(\omega_M\) and use \(L_M=2\pi/\omega_M\) in time intervals. Choose a smooth \(0\le g\le1\) supported in \((-\eta,\eta)\), equal to 1 on \([-\eta/2,\eta/2]\), and use \(U=g(\omega_M T-2\pi n)\). Then \[b_M=\mu^{-1}\mathbb E U\longrightarrow b=\beta_n/(nL)>0.\] Indeed the mass divided by \(\mu\) in the band stays bounded by its positive lower time endpoint, and the mass separated from its center by any fixed distance is \(O(M^{-1})\) by (1).
+
+Let \(\mathbb P_*\) have density \(U/\mathbb E U\) with respect to the original law. Use the filtration containing \(J,E\) at zero and the path revealed through time \(s\), stopped at \(T\). Under the original and the tilted laws respectively, the martingales predicting \(Z\) before absorption are \[Y^0_s=e^{-i\omega_M s}h^0_{X_s},\qquad
+ Y_s=e^{-i\omega_M s}h_{X_s}(s),\] where \(\tau\) denotes the residual absorption time starting from the indicated state and \[h^0_j=\mathbb E_j e^{-i\omega_M \tau},\quad
+ h_j(s)=\frac{\mathbb E_j[e^{-i\omega_M\tau}g(\omega_M(s+\tau)-2\pi n)]}
+ {\mathbb E_j g(\omega_M(s+\tau)-2\pi n)}.\] After absorption both martingales equal \(Z\). These identities follow from the Markov property. In particular \(Y_0=\mathbb E_*[Z\mid J,E]\), and conditioning on the mark causes no further difficulty. The claim follows by bounding below \[b_M M\,\mathbb E_*|Z-Y_0|^2
+ \le \frac M\mu\,\mathbb E[|Z-c_n(J,E)|^2\,;\,I_n].
+ \tag{3}\] The tilted martingale has smooth pieces away from its finitely many jumps and no continuous martingale part. Indeed the denominator is the posterior \(m_s=\mathbb E[U\mid\mathcal F_s]\) before absorption. On tilted almost every path it is bounded away from zero through absorption, by the stopping inequality for this posterior given below, even starting at zero for each fixed model. Thus the usual martingale isometry gives expected sum of squared jumps \(\mathbb E_*|Z-Y_0|^2\).
+
+\subsection{Keeping useful paths and localizing the phase of each state}\label{keeping-useful-paths-and-localizing-the-phase-of-each-state}
+
+Trim each lap to the deterministic interval \[I_\ell'=[\ell L_M+\gamma,(\ell+1)L_M-\gamma],\quad \ell=0,\ldots,n-1,\] where \(0<\gamma<L/8\) is fixed. Fix positive constants \(K,c,\delta\), taking \(K\) large, \(c\) small and then \(\delta\) small. A path is good when it survives through the last trimmed interval and the following conditions hold on all trimmed intervals, including the limits from within each interval. 1. Both martingales are within \(\delta\) of 1. 2. The posterior \(m_s\) is at least \(c\). 3. The original posterior of the event \(\{|Z-1|>d_0,\ T\le B_n\}\) does not exceed \(K/M\), with a fixed sufficiently small \(d_0>0\) depending only on \(\eta\) and a fixed \(B_n>2(n+1)L\).
+
+For each fixed choice of these parameters, \[\liminf\mathbb P_*(\text{good})\ge
+ 1-\frac{c}{\gamma b}-\frac{C_{B_n}}{K b d_0^2}.
+ \tag{4}\] The survival error tends to zero by concentration on the band center under \(\mathbb P_*\). The first condition fails with probability \(o(1)/\delta^2\) by Doob's inequality and (1), applied separately under the respective measures, using \(U\le1\) for the original martingale. For the second, stop \(m_s\) at its first approach below \(c\) after \(\gamma\) on paths alive at \(\gamma\). The expectation of \(U\) there is at most \(c\Pr(T\ge\gamma)\le c\mu/\gamma\) by optional sampling. Approximating the threshold from above also covers left limits. The same reasoning starting at zero gives probability at most \(c/\mathbb E U\) for a fixed tilted law. For the third, apply the maximal inequality to the nonnegative original posterior, whose mean is at most \(C_{B_n}\mu/(M d_0^2)\), and use \(U\le1\).
+
+Fix a lap. For a state \(j\), consider all times within that trimmed lap at which good paths visit \(j\), also allowing the value just before a jump. These times differ by at most \(C_1\delta\). Indeed \(h_j^0\) is within \(\delta\) of \(e^{i\omega_M s}\) at every such visit and trimming precludes nearly a full turn when \(\delta\) is small relative to \(\gamma\). At two such times \(s,s'\), the two weights \(g(\omega_M(s+\tau)-2\pi n)\) and \(g(\omega_M(s'+\tau)-2\pi n)\) differ by at most \(C_2|s-s'|\), and agree unless \(|e^{-i\omega_M(s+\tau)}-1|>d_0\) and \(s+\tau\le B_n\). This follows because the support of \(g'\) is separated from zero and all other multiples of \(2\pi\). Their expected absolute difference is therefore at most \(C_2|s-s'|K/M\) by condition 3. Condition 2 gives \[|h_j(s)-h_j(s')|\le C_3\delta K/(c M).\] Consequently the possible arguments of \(h_j(s)\), lifted near \(\omega_M s\), lie in one interval of length at most \(C_4\delta K/(cM)\) within this lap. Here \(|h_j(s)|\ge1-\delta\) and condition 1 provides a unique nearby lift. The constants can be fixed independently of \(M,K,c,\delta\) for sufficiently small \(\delta\).
+
+\subsection{Counting angular gaps}\label{counting-angular-gaps}
+
+In each lap enclose the possible lifted arguments from the \(q_M\) retained states by the intervals just obtained, of total length at most \(C_4\delta K/c\). On the trimmed angular interval further delete \(3\delta\) from each end, and remove those enclosing intervals. The remaining gaps have lengths \(g_j\), at most \(q_M+1\) in number. Define a nonnegative function \(D\) on the real line, equal to \(\min(g_j,R/M)\) on each such gap and zero elsewhere, with \(R>0\) fixed. Its total integral \(A_\ell\) satisfies \[M A_\ell\ge
+ \frac{(2\pi-2\omega_M\gamma-6\delta-C_4\delta K/c)_+^2}
+ {(q_M+1)/M+2\pi/R}.
+ \tag{5}\] This follows from Cauchy--Schwarz applied to the gap lengths with weights \(g_j\min(g_j,R/M)\), since \(\sum g_j/\min(g_j,R/M)\le q_M+1+2\pi M/R\).
+
+On a good path lift each observed angle \(\theta_s=\arg h_{X_s}(s)\) within \(2\delta\) of \(\omega_M s\). Let \(F(\theta)=\int_{-\infty}^\theta D(v)dv\). From the start to the end of the trimmed lap \(F\) increases in total by \(A_\ell\). During sojourns in retained states the change is zero, because their angle intervals have been removed. For each jump out of a retained state at time \(s\), pair the value immediately before the jump with the value at the first return to any retained state, at time \(s'\), with \(s'=s\) for direct jumps between retained states. Ignore incomplete pairs at the lap boundaries. The loss of progress in these boundary fragments is at most \(R/M\) times \(\omega_M\) times the time spent outside retained states there, plus \(8R\delta/M\), by the lift bound. This remains true if there is no retained visit at all.
+
+For a complete pair put \(d=\theta_{s'}-\theta_{s-}\). Negative progress need not be paid for in an upper bound on net progress. For \(0\le d\le\sqrt\delta\), every gap met between the two endpoints is crossed in full because both angles come from retained states. Thus the progress is at most \[d\min(d,R/M).\] This is at most \(1+O(\delta)\) times the clipped squared chord length \[C_R(|h_{X_{s'}}(s')-h_{X_{s-}}(s)|),\qquad
+ C_R(x)=
+ \begin{cases}
+ x^2,&x\le R/M,\\
+ 2Rx/M-(R/M)^2,&x\ge R/M .
+ \end{cases}\] Indeed the chord length is at least \(2(1-\delta)\sin(d/2)\). The clip is \(2R/M\)-Lipschitz and \(C_R(x)\le x^2\), so this term is bounded above by \[|Y_{s'}-Y_{s-}|^2+(2R/M)\omega_M(s'-s).\] If \(d>\sqrt\delta\), then \(d\le\omega_M(s'-s)+4\delta\le2\omega_M(s'-s)\) for small enough \(\delta\), and the progress is at most \(2(R/M)\omega_M(s'-s)\). Every positive time spent inside a complete pair is outside the retained set.
+
+\subsection{Taking expectations}\label{taking-expectations}
+
+The expected sum of \(|Y_{s'}-Y_{s-}|^2\) over complete pairs on good paths, over all trimmed laps, is at most \(\mathbb E_*|Z-Y_0|^2\). Include all paths and unfinished pairs stopped at the interval end or absorption. Each departure time \(s\) is a stopping time. Its jump \(\Delta Y_s\) is orthogonal in expectation to \(Y_{s'}-Y_s\) by optional sampling. The expected square of the latter increment equals the expected sum of squared jumps in \((s,s']\) by martingale isometry. The resulting jump sets are disjoint. Truncate the number of pairs first and pass to the limit by nonnegativity.
+
+Under the tilted law the expected duration outside retained states up to absorption is at most its original expectation divided by \(\mathbb E U\), hence \(o(1)\). The preceding progress estimates imply \[M\mathbb P_*(\text{good})\sum_{\ell=0}^{n-1} A_\ell
+ \ \le\ (1+O(\delta))M\mathbb E_*|Z-Y_0|^2+O(nR\delta)+o(1).\] Use (3)--(5). First let \(M\) grow with all auxiliary parameters fixed. Then send \(\delta\) to zero, \(K\) to infinity, \(c\) to zero, \(\gamma\) to zero, and finally \(R\) to infinity. The lower bound obtained is \[bn(2\pi)^2/a=\omega^2 L\beta_n/a ,\] which proves (2). All constants depend only on fixed band and frequency parameters unless displayed.
+
+\subsection{Sharpness for one lap}\label{sharpness-for-one-lap}
+
+For a single deterministic path through \(q_M\) independent exponential holding times of mean \(L/q_M\), with \(\omega_M=\omega\), one has \(\mu=L,\ \beta_1=1\). Its characteristic function is \((1+2\pi i/q_M)^{-q_M}\). Thus the conditional complex variance is \(1-(1+4\pi^2/q_M^2)^{-q_M}\sim 4\pi^2/q_M\), with exponentially small tails outside any fixed band by the elementary exponential moment bound. This attains (2) for \(a>0\), with no choice depending on the first update needed.
+\clearpage

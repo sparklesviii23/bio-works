@@ -1,0 +1,36 @@
+\begingroup\setlength{\parskip}{3pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\section{Certified scalar bounds for the seven-state test}\label{certified-scalar-bounds-for-the-seven-state-test}
+
+Replacing exponentials by rational functions requires a uniform error bound over a complex sector.
+
+The intermediate-angle matrix calculation uses two analytic functions \[F(z)=ze^{1-z},\qquad R(z)=1-e^{-3z/20}.\] Each data file in the next table gives three integer coefficient lists \(f,r,q\), in ascending powers of \(x=(10-z)/(10+z)\). A common denominator \(10^{13}\) cancels from the ratios. On the entire closed sector \(|\Im z|\le b\Re z\), with the point at infinity included by limits, \(q(x)\ne0\) and \[|F(z)-f(x)/q(x)|\le\epsilon,\qquad
+ |R(z)-r(x)/q(x)|\le\epsilon .\]
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\renewcommand{\arraystretch}{0.96}
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+File in small & \(b\) & \(\epsilon\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+approx\_low.json & \(1/2\) & \(1/250000\) \\
+approx\_mid.json & \(11/10\) & \(1/6500\) \\
+approx\_high.json & \(4/3\) & \(1/1100\) \\
+approx\_top.json & \(8/5\) & \(1/450\) \\
+\end{longtable}\endgroup
+}
+
+\textbf{Certificate.} Run sector.py with Python 3. All real and imaginary parts are integers after clearing positive denominators. By conjugation it suffices to check scalar errors on the upper boundary, once the denominator is known to have no zeros. In the compact circular lens in the \(x\)-plane the rational functions then have no poles, and the target functions extend continuously to the boundary including \(x=-1\). Apply the maximum modulus principle.
+
+To count zeros, parameterize the upper ray by \(z=(1+ib)t\), \(0\le t\le\infty\), and trace the lower ray in reverse. On each ray multiply \(q(x)\) by the positive weight \(|10+z|^{2n}\), where \(n\) is the degree bound, and normalize by \((1+t)^{2n}\). In the checker a positive constant is also suppressed. The resulting complex homogeneous polynomial curve is subdivided until either its real or imaginary coefficients are strictly of one sign throughout each piece. A piece therefore lies in a single open half-plane through whose boundary the origin passes. Replacing that piece by its chord preserves the winding about zero. The code counts signed crossings of the positive real ray by the polygon, using the usual half-open endpoint convention. The winding is zero and there are no boundary zeros, proving the assertion by the argument principle for the polynomial \(q\) on the lens.
+
+For the errors let \(c=1\) or \(3/20\) respectively. Use \(cz=24(1+ib)t/(1+t)\) for the finite segment. The Taylor polynomial for \(\exp(-cz)\) through degree 166 has error at most \(46^{167}/167!\) by the integral remainder, since \(\Re(cz)\ge0\) and \(|cz|\le46\). For \(F\) use the positive exponential series at one through degree 32 for the prefactor \(e\). The combined error is below \(10^{-8}\), using \(e|z|<140\) in this case. On the tail \(cz=24(1+ib)(1+t)\), replace the functions by zero and one respectively. The error is at most \(140e^{-24}<10^{-8}\), since \(v e^{-v}\) decreases for \(v\ge24\).
+
+For each rational comparison the code checks strict positivity of \[(\epsilon-10^{-8})^2|\mathrm{denominator}|^2-|\mathrm{error\ numerator}|^2\] after clearing denominators. On \(0\le t\le\infty\) nonnegative coefficients and strictly positive endpoint coefficients suffice. When this fails, substitute \(t=1+s\) or \(t=1/(1+s)\), clearing the latter denominator by the homogeneous degree. These two substitutions cover the full half-line. The recursion must certify both pieces. A depth cap raises an exception, so a failed cover cannot produce a pass.
+
+Finally the \href{https://arxiv.org/abs/1702.00668}{Crouzeix--Palencia spectral-set theorem} bounds the operator-norm error for either function by \((1+\sqrt2)\epsilon\) when the numerical range is contained in the sector. The rational denominators are then invertible by spectral mapping. This transfer holds for nonnormal matrices as well.
+\clearpage
+
+\endgroup

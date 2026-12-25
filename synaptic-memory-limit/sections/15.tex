@@ -1,0 +1,43 @@
+\section{\texorpdfstring{All times at and beyond \(M^2\)}{All times at and beyond M\^{}2}}\label{all-times-at-and-beyond-m2}
+
+The competition between timing and storage changes again above \(M^2\). The upper bound separates states by stationary mass. The construction uses a walk for the response and a sequence of stages for the delay.
+
+The peak argument extends further. This section uses the upper bound \(\Lambda_M=O(M^{3/2})\) from the separate late-time argument \textbf{only} for the cap when \(t>M^{7/2}\). All other upper and lower bounds in this section are independent of that argument.
+
+\textbf{Theorem.} Uniformly for \(M\ge2,\ t\ge M^2\), \[t\,\mathcal E_M(t)\asymp
+   \min\{(Mt)^{1/3},M^{3/2}\}.\] The lower bound holds even if potentiation must never lower the weight and depression must never raise it. This extends the pointwise order through both transitions, \(t\asymp M^2\) and \(t\asymp M^{7/2}\). No optimal multiplicative constant is asserted.
+
+\subsection{Refined upper estimate}\label{refined-upper-estimate}
+
+Keep the notation and quantile proof from Section~9. Integrating with the weight \(1+u^{-1/2}\) in place of \(u^{-1/2}\) yields \[\int_0^t\sum_{kij}\pi_k q_{ij}\,\pi_i(1+\sqrt{h_i})|h_i-h_j|\,ds\le 6.\] Let \(X=(Mt)^{1/3}\). Edges with \(\pi_i(1+\sqrt{h_i})\ge1/X\) therefore cost at most \(6X\). On the remaining edges with \(x=h_i\le1\), use the low-height dissipation from Section~9 with \(A=1\). Possible sources have \(\pi_i<1/X\), of total mass at most \(M/X\). This reduces \(\int (1+x+y)\,d\mu\) to at most \(3tM/X\) and bounds this part by \(\sqrt{18\log(3)}X\). For \(H=2^r\) on \(H<x\le2H\), possible sources have total mass at most \(M/(X\sqrt H)\). The same high-height estimate bounds each part by \(4X\,2^{-r/4}\). In particular \[t V(t)\le \int_0^tV(s)\,ds\le C X,\qquad
+ C=6+\sqrt{18\log(3)}+\frac4{1-2^{-1/4}} .\] This holds for the averaged Markov matrix \(K\) alone. For any fixed subset \(B\) of sources with \(\pi_i\ge b>0\), restricting the sum in \(V(s)\) to \(i\in B\) still gives a nonincreasing function \(V_B\). Using the same quantile argument with weight 1 gives \(t V_B(t)\le 2/b\).
+
+\subsection{A finite-rate family below saturation}\label{a-finite-rate-family-below-saturation}
+
+Let \(n\ge q\ge 4\) and take \(n+q\) states. All asymptotic estimates below hold uniformly in \(n\ge q\) as \(q\to\infty\). Use fair input bits. The states \(1,\ldots,n\) form a simple random walk, moving up on potentiation and down on depression, with reflection by holding at \(n\). A down step from 1 exits to \(s_1\). The \(q\) stages \(s_1,\ldots,s_q\) advance in order, with the last returning to \(n\). Their per-event advance probability, initially independent of the bit, is \(1/d\), where \[\mu=n(n+1),\qquad d=\mu/\sqrt q,\qquad
+ J=(\mu+qd)^{-1}.\] All unspecified probabilities are holds. Direct balance gives stationary probabilities \(\pi_i=2Ji\) on the walk and \(\pi_{s_j}=Jd\) at each stage. Indeed the net flux in the downward direction and along the stages is \(J\), and the displayed probabilities sum to one.
+
+Use a complex right eigenvector \(h\) of \(K-I\) with eigenvalue \(\lambda=z/(\mu\sqrt q)\). Write \(h_0=h_{s_1}\) and \(h_{n+1}=h_n=1\) for the reflecting boundary. The walk equations, summed from \(n\) backwards, and the stage equations are \[h_{i-1}-h_i=2\lambda\sum_{j=i}^n h_j,\qquad
+ h_{s_{j+1}}=(1+z/q)h_{s_j},\qquad s_{q+1}=n .\] They close exactly when \(h_0(1+z/q)^q=1\).
+
+For bounded \(z\), the first recursion implies \[\max_{0\le i\le n}|h_i-1|\le \mu|\lambda|\max_{0\le i\le n}|h_i|=O(q^{-1/2})\] by moving the small multiple of the maximum to the left. Summing once more gives \(h_0=1+z/\sqrt q+O(q^{-1})\). These functions are polynomials in \(z\), and the errors are uniform on each fixed disk. On \(|z-2\pi i|\le1\) take the analytic logarithms near 1. Then \[\log h_0+q\log(1+z/q)-2\pi i
+    = z(1+q^{-1/2})-2\pi i+O(q^{-1}).\] Rouché's theorem on the boundary against \(z-2\pi i\) supplies a zero inside for all sufficiently large \(q\). Thus \(z=2\pi i/(1+q^{-1/2})+O(q^{-1})\), in particular \(\Re z=O(q^{-1})\). The stage entries have bounded modulus, by the product formula. At age \(T=\mu q^{3/2}\) one has \(|e^{T\lambda}|=e^{q\Re z}\ge c_0>0\) with an absolute constant.
+
+Let \(\ell=\pi(P-D)/2\) be the marked row. In the initial model only the walk contributes. The displayed recursion gives \[\begin{aligned}
+ \ell h &= J\sum_{i=1}^n i(h_{i+1}-h_{i-1})\\
+ &= -2J\lambda\sum_{i=1}^n i(2(n-i)+1)\,(1+O(q^{-1/2}))\\
+ &= -J\lambda\,\frac{\mu(2n+1)}{3}\,(1+O(q^{-1/2})).
+\end{aligned}\] The error estimate follows by summing absolute errors in the approximations \(h_j=1+O(q^{-1/2})\), since all coefficients in the double sum are nonnegative apart from a single common complex factor. Hence \(T|\ell e^{T(K-I)}h|\ge c_1 n\sqrt q\). Rotating by one complex phase, taking real parts and dividing by \(\|h\|_\infty\) gives a readout in the real cube with the same lower order. A linear functional on this cube attains its maximum at a binary sign vector.
+
+\subsection{Imposing the weight restriction}\label{imposing-the-weight-restriction}
+
+In the real cube readout just constructed, flatten the entries on \(1,\ldots,n,s_1\) to their common value at \(n\). The change in sup norm is \(O(q^{-1/2})\). Its cost in \(T S(T)\) is at most \(O(q^{-1/2})T V(T)=O(n)\) by the refined upper estimate with \(M=n+q\), since \(((n+q)T)^{1/3}=O(n\sqrt q)\) and for fair inputs \(|(P-D)_{ij}|/2\le K_{ij}\). Now maximize the initial linear functional over the cube with these equalities. There is a binary maximizer, with a single sign throughout the walk and at \(s_1\).
+
+For each stage with a sign-changing outgoing edge, let only the input of matching sign advance, with probability \(2/d\le1\). At edges with equal signs leave the rule unchanged. This enforces the weight restriction and preserves \(K\). The resulting change of \(T S(T)\) in absolute value is at most \(T V_B(T)\) for \(B=\{s_1,\ldots,s_q\}\), since the initial marked stage contribution vanishes. It is at most \[2/(Jd)=2(q+\sqrt q)=o(n\sqrt q)\] uniformly in \(n\ge q\). Thus an admissible weight-monotone model still attains \(T S(T)\ge c_2n\sqrt q\) for all sufficiently large \(q\).
+
+\subsection{Tuning the age and state count}\label{tuning-the-age-and-state-count}
+
+For large \(M\), let \(n=\lfloor M/2\rfloor\) and \[q=\min\{n,\lfloor(t/\mu)^{2/3}\rfloor\}.\] When this exceeds the absolute threshold in the construction, \(T=\mu q^{3/2}\le t\). Thinning both updates by \(T/t\), holding otherwise, preserves weight monotonicity and gives \(tS_{\rm thin}(t)=TS(T)\). The quantity \(n\sqrt q\) is then comparable to \(\min\{M^{3/2},(Mt)^{1/3}\}\).
+
+If \(q\) is below that threshold, either \(M\) is bounded or \(t/M^2\) is bounded by an absolute constant. In both cases the desired minimum is \(O(M)\). The reflecting chain on \(2\lfloor M/2\rfloor\) states at age \(M^2\), thinned to \(t\), attains a constant times \(M\) for \(tS(t)\) by the baseline calculation in Section~9. This includes \(M=2,3\) by using the two-state rule, and completes the lower bound.
+\clearpage

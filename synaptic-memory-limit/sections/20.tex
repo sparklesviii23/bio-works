@@ -1,0 +1,67 @@
+\section{The seven-state bound at intermediate angles}\label{the-seven-state-bound-at-intermediate-angles}
+
+Both the propagated test and the readout arise from bounded real columns. Markov averaging imposes an inequality on a pair of sign vectors that is unavailable for arbitrary vectors of the same Euclidean norm.
+
+\subsection{Why the binary readout matters}\label{why-the-binary-readout-matters}
+
+Use the graph notation of Section~7 and the second-angle bound of Section~17. Let \(A=t(I-K)\), considered on the \textbf{whole} real space \(L^2(p)\) with its complexification when needed. Constants are in its kernel and that of its adjoint. Let \(u=\sin^2\theta\), where \(\theta\) is the largest absolute sector angle on mean-zero vectors. For seven states and \(1/1000\le u\le13/20\), set \[k=1-\tfrac23\big[u+(2u-1)_+^2\big],\qquad F(z)=z e^{1-z}.\] The graph estimate gives \(\max v-\min v\le 2T\) with \(T\le6k\). Subtract the midpoint of the range from \(v\) and divide by \(6k\), obtaining \(g\) with \(|g_i|\le1\). Then \[e\,|tS(t)|\le 6k\langle g,F(A)w\rangle_p .\] By linearity it suffices to show \(k\langle g,F(A)w\rangle_p\le1\) for every \textbf{pair of sign vectors} \(g,w\).
+
+Take \(R(z)=1-e^{-3z/20}\). The matrix \(I-R(A)=e^{-3A/20}\) is stochastic and preserves \(p\). For signs, \[\langle w,R(A)g\rangle_p
+  \le \frac{\langle g,R(A)g\rangle_p+\langle w,R(A)w\rangle_p}{2}.\] In fact the left side is bounded by the first term before averaging since \(w_i(g_i-g_j)\le g_i(g_i-g_j)\). Use the stationary reverse transition for the second bound.
+
+Let \(x=(g+w)/2\), \(y=(g-w)/2\); then \(\|x\|^2+\|y\|^2=1\). Fix \(\lambda=43/100\). For an operator-valued block matrix below, its quadratic form is tested at \((x,y)\) with the real inner product. The form of \[\mathcal B=\begin{pmatrix}
+ I-kF(A) & kF(A)+\lambda R(A)\\
+ -kF(A)-\lambda R(A)&I+kF(A)-2\lambda R(A)
+ \end{pmatrix}\] equals \[1-k\langle g,F(A)w\rangle_p+
+ \lambda\big[\langle w,R(A)g\rangle_p-
+ (\langle g,R(A)g\rangle_p+\langle w,R(A)w\rangle_p)/2\big].\] The square bracket is nonpositive, so a nonnegative form proves the claim. The auxiliary term is the point where sign vectors and stationarity are used together. A norm bound on \(F(A)\) alone would discard this constraint.
+
+\subsection{From scalar approximations to an operator inequality}\label{from-scalar-approximations-to-an-operator-inequality}
+
+The four files approx\_*.json encode polynomials \(f,r,q\) in increasing powers of \(\tau=(10-z)/(10+z)\) with coefficients divided by \(10^{13}\). Each approximant applies on the sector \(|\arg z|\le\arctan b\), including zero, with \(b\) the file's `tan' value. The scalar certificates establish \(q(\tau)\ne0\) there and \[\left|F(z)-f(\tau)/q(\tau)\right|,
+ \quad\left|R(z)-r(\tau)/q(\tau)\right|\ \le\epsilon\] for the corresponding `eps'. \par\bigskip The intervals and parameters are
+
+{\def\LTcaptype{none} % do not increment counter
+\begingroup\small\renewcommand{\arraystretch}{0.96}
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+File suffix & Range of \(u\) & \(b\) & \(\epsilon\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+low & \([1/1000,1/5]\) & \(1/2\) & \(1/250000\) \\
+mid & \([1/5,109/200]\) & \(11/10\) & \(1/6500\) \\
+high & \([109/200,16/25]\) & \(4/3\) & \(1/1100\) \\
+top & \([16/25,13/20]\) & \(8/5\) & \(1/450\) \\
+\end{longtable}\endgroup
+}
+
+For each range \(\sqrt{u/(1-u)}\le b\). The numerical range of \(A\) lies in the corresponding sector since constants give a reducing zero block. By the Crouzeix--Palencia numerical-range theorem, the operator-norm errors of the two rational approximants are each at most \((1+\sqrt2)\epsilon\). The scalar errors are holomorphic in a neighborhood of the compact numerical range by the nonvanishing denominator. The displayed quadratic form on sign pairs therefore has error at most \[(1+\sqrt2)(k+2\lambda)\epsilon <5\epsilon\] using its expression in \(g,w\), both of norm one. The coefficient \(2\) comes from one cross term and two half-weighted diagonal terms. Hence it suffices to certify the rational version of \(\mathcal B\) with both identity terms replaced by \((1-\delta)I\), \(\delta=5\epsilon\).
+
+\subsection{Exact positivity certificate}\label{exact-positivity-certificate}
+
+Write \(D=(10I-A)(10I+A)^{-1}\). Let \(n\) be the degree bound of the file, with \(q,f,r\) now the coefficient columns. Given two arbitrary real vectors \(a_1,a_2\), form the row-indexed family of vectors \[z_{i,j}=D^j a_i,\qquad i=1,2,\quad j=0,\ldots,n,\] in this order. A scalar coefficient matrix \(U\) is evaluated by \(\sum U_{ij}\langle z_i,z_j\rangle_p\) using the combined indices. Set \(N=qq^T\), \(E=k q f^T\), \(G=\lambda q r^T\) and \[B=\begin{pmatrix}(1-\delta)N-E & E+G\\ -E-G &(1-\delta)N+E-2G\end{pmatrix}.\] This form equals the desired rational block form tested at \(x=q(D)a_1,\ y=q(D)a_2\). Invertibility of \(q(D)\) covers all \(x,y\).
+
+Let \(X\) select the indices \(0,\ldots,n-1\) of each family and \(Y\) select \(1,\ldots,n\) of each. Thus \(Yz=D Xz\) componentwise. The certificate supplies a symmetric \(2n\times2n\) matrix \(P\) and a skew-symmetric \(V\) such that \[M=\begin{pmatrix}(1-u)P&u V\\-u V&u P\end{pmatrix}\succeq0,\qquad
+ Q=\tfrac12(B+B^T)-X^T P X+Y^T P Y-Y^T V X+X^T V Y\succeq0 .\]
+
+To see sufficiency, set \(h=\sqrt{u/(1-u)}\). Congruence by the inverse square roots of the two scalar diagonal factors of \(M\) gives \(P+i h V\succeq0\) by the real block representation and complex conjugation. Write \(a_i'=(Xz)_i\) and \(b_i'=(Yz)_i=D a_i'\). Define \[S_{ij}=\langle a_i',a_j'\rangle-\langle b_i',b_j'\rangle,
+ \qquad W_{ij}=\langle b_i',a_j'\rangle-\langle a_i',b_j'\rangle .\] Then \(S+iW/h\succeq0\), since \[I-D^*D\ \pm\ i(D^*-D)/h
+ =20(10I+A)^{-*}\left[A+A^*\ \pm\ i(A-A^*)/h\right](10I+A)^{-1}
+ \succeq0.\] Here the final inequalities are exactly the sector conditions for \(A\). The trace of the product of the positive semidefinite matrices \(P+i hV\) and \(S+i W/h\) is nonnegative. It equals \(\sum_{ij}(P_{ij}S_{ij}+V_{ij}W_{ij})\). This is precisely the form evaluated from \(X^T P X-Y^T P Y+Y^T V X-X^T V Y\). Adding the nonnegative form of \(Q\) proves the required positivity.
+
+\subsection{Continuous parameter verification}\label{continuous-parameter-verification}
+
+Within each of the four ranges interpolate \(P,V\) linearly in \(u\) between consecutive JSON nodes. The matrices \(M,Q\) are quadratic in the interpolation parameter on either side of \(u=1/2\). For a quadratic matrix \(H\) on a unit interval, the three Bernstein control matrices are \(H(0),\,2H(1/2)-(H(0)+H(1))/2,\,H(1)\). Their positive definiteness suffices by convexity. The verifier subdivides intervals at the kink and further bisects as needed. Its integer positive-definiteness routine rounds each Schur complement entry upward by less than one unit and subtracts the dimension of that step on the diagonal, bounding the error by its maximum absolute row sum. Positive pivots then imply positive definiteness of the original matrix.
+
+From the directory proofs/small, replay with
+
+\begingroup\small
+\begin{verbatim}
+python3 markov_verify.py --complete nodes/*.json
+\end{verbatim}
+\endgroup
+
+There are 22 stored nodes and 55 certified pieces. The floating-point search used to find the nodes is unnecessary for verification. The scalar approximation checker must also pass. Together with the small- and large-angle arguments in Section~18 and Section~17, this establishes \(|t S(t)|\le6/e\) for seven states. The path construction in Section~7 gives limiting equality, including under the weight-monotonicity restriction.
+\clearpage
