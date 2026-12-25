@@ -4,6 +4,14 @@
 
 Paper: [`paper.pdf`](paper.pdf), source [`paper.tex`](paper.tex). The proofs are written out in full. They have not been refereed or formalised.
 
+## Video
+
+[![Watch the video: Three questions in the physics of blood](video/poster.jpg)](https://github.com/sparklesviii23/bio-works/raw/main/blood-physics-open-questions/video/three-questions-in-the-physics-of-blood.mp4)
+
+[Watch or download the video](https://github.com/sparklesviii23/bio-works/raw/main/blood-physics-open-questions/video/three-questions-in-the-physics-of-blood.mp4) (5 minutes, 1080p, narrated, 98 MB). It explains the three results, their limits and the questions left unsolved.
+
+The network, clotting and delay curves are computed from the models in the paper. The two proof animations marked "schematic" are drawings, cell speeds are compressed, and the clot fibres are illustrative.
+
 ## Results
 
 | Question | Source | Result |
