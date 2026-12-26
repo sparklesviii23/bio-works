@@ -125,7 +125,7 @@ Figure~\ref{fig:dep} maps the logical dependencies linking the seven formal flui
   \draw[arr] (t1.south) -- (t5.north west);
   \draw[arr] (t2.south) -- (t5.north);
   \draw[arr] (t2.south west) -- (t7.north);
-  \draw[arr] (t3.east) to[out=-18, in=18, looseness=0.65] (uhvi.east);
+  \draw[arr] (t3.east) to[out=-10, in=10, looseness=1.1] (uhvi.east);
   \draw[arr] (t4.south) -- (t7.north west);
   \draw[arr] (t5.south east) -- (uhvi.north west);
   \draw[arr] (t6.south) -- (uhvi.north);
@@ -222,17 +222,24 @@ Subtracting yields $2r_2(1-r_2) - 2r_1(1-r_1) = 2(r_2 - r_1)(1 - r_1 - r_2) > 0$
 
 \begin{theorem}[Theorem 3A \& 3B: Eccentric jet over-correction and Doppler angle bias]
 \label{thm:3}
+\mbox{}
 \begin{enumerate}
   \item If an eccentric or bicuspid jet loses axial recovery momentum with efficiency $\kappa < 1$, true recovery $2\kappa r(1-r)\dP_{\mathrm{SB}}$ is strictly less than concentric Borda--Carnot recovery $2r(1-r)\dP_{\mathrm{SB}}$, so concentric Garcia $\ELCo$ strictly underestimates true irreversible energy loss.
   \item If continuous-wave Doppler is misaligned by angle $\phi$ with $0 < c = \cos\phi < 1$, measured gradient $c^2 \dP_{\mathrm{true}} < \dP_{\mathrm{true}}$ strictly underestimates true gradient while continuity $\mathrm{AVA} = Q / (c v_{\mathrm{true}}) > Q / v_{\mathrm{true}}$ strictly overestimates true orifice area.
 \end{enumerate}
 \end{theorem}
 
+\begin{proof}
+For~(1), $r \in (0, 1)$ gives $2r(1-r) > 0$; multiplying $\kappa < 1$ by $2r(1-r)\dP_{\mathrm{SB}} > 0$ yields strict inequality. For~(2), $0 < c < 1$ implies $c^2 < c < 1$, so $c^2\dP_{\mathrm{true}} < \dP_{\mathrm{true}}$ and $c v_{\mathrm{true}} < v_{\mathrm{true}}$, reversing the fraction $Q/(cv_{\mathrm{true}}) > Q/v_{\mathrm{true}}$.
+\end{proof}
+
+In plain language, an eccentric bicuspid jet slams sideways into the aortic wall instead of slowing smoothly down the center of the vessel, so much less pressure recovers; applying a straight-pipe formula over-corrects the gradient and can hide severe disease. Conversely, aiming an ultrasound beam off-axis misses part of the true jet speed and makes a tight valve appear wider than it is.
+
 \subsection{Validation on Ha et al.\ (in-vitro) and Abbas et al.\ ($N=808$ paired cath--echo)}
 Figure~\ref{fig:fig1}c--d tests Theorems~\ref{thm:1a}--\ref{thm:2b} with zero fitted parameters on real experimental and human data:
 \begin{itemize}
   \item \textbf{Ha et al.\ 2017 (\code{PMC5397859}, 7 flow rates, $r = 0.191$):} Simplified Bernoulli ($4v^2$) yields MAE $= 6.75$\,mmHg (RMSE $8.46$\,mmHg, bias $+6.75$\,mmHg) and misclassifies the $Q=6.53\,\mathrm{L/min}$ moderate stenosis (measured 28.0\,mmHg) as severe (42.6\,mmHg). Zero-parameter Borda--Carnot static net $(1 - 2r(1-r))$ cuts MAE \textbf{6.6-fold} to \textbf{1.03\,mmHg} (RMSE 1.63\,mmHg, bias $-0.15$\,mmHg), even outperforming 4D-Flow MRI turbulence production (MAE 1.60\,mmHg).
-  \item \textbf{Abbas et al.\ 2021 (\code{PMC8649128}, $N=808$ simultaneous cath--echo):} Pre-TAVR ($\mathrm{AVA}=0.70\,\mathrm{cm}^2$, $r\approx 0.11$), pressure recovery is ~20\%, predicting invasive gradient 32.0\,mmHg (observed 36 vs.\ echo 41\,mmHg, ratio $1.14\times$). Post-TAVR ($\mathrm{AVA}=1.95\,\mathrm{cm}^2$, $r\approx 0.32$--$0.37$), $r$ climbs directly toward Theorem~\ref{thm:2b}'s $r=0.5$ ceiling, doubling pressure recovery to 43--47\% and predicting invasive gradient 2.20--2.47\,mmHg (observed 2.0 vs.\ echo 5.0\,mmHg; predicted echo/cath ratio $2.14$--$2.27\times$ vs.\ observed $2.50\times$). This single theorem explains why 17\% of post-TAVR patients appear to have severe prosthesis--patient mismatch on discharge echo despite minimal invasive gradients.
+  \item \textbf{Abbas et al.\ 2021 (\code{PMC8649128}, $N=808$ simultaneous cath--echo):} Pre-TAVR ($\mathrm{AVA}=0.70\,\mathrm{cm}^2$, $r\approx 0.11$), pressure recovery is $\approx 20\%$, predicting invasive gradient 32.0\,mmHg (observed 36 vs.\ echo 41\,mmHg, ratio $1.14\times$). Post-TAVR ($\mathrm{AVA}=1.95\,\mathrm{cm}^2$, $r\approx 0.32$--$0.37$), $r$ climbs directly toward Theorem~\ref{thm:2b}'s $r=0.5$ ceiling, doubling pressure recovery to 43--47\% and predicting invasive gradient 2.20--2.47\,mmHg (observed 2.0 vs.\ echo 5.0\,mmHg; predicted echo/cath ratio $2.14$--$2.27\times$ vs.\ observed $2.50\times$). This single theorem explains why 17\% of post-TAVR patients appear to have severe prosthesis--patient mismatch on discharge echo despite minimal invasive gradients.
 \end{itemize}
 
 \begin{figure}[htbp]
@@ -249,11 +256,18 @@ Figure~\ref{fig:fig1}c--d tests Theorems~\ref{thm:1a}--\ref{thm:2b} with zero fi
 
 \begin{theorem}[Theorem 4A \& 4B: Circular LVOT underestimation and $>2\times$ error amplification]
 \label{thm:4}
+\mbox{}
 \begin{enumerate}
   \item For an elliptical LVOT with aspect ratio $\varepsilon = d_{\mathrm{LA}}/d_{\mathrm{SA}} > 1$ and 2D circular area $A_{\mathrm{2D}} > 0$, 2D continuity strictly underestimates true AVA by factor $1/\varepsilon$: $A_{\mathrm{2D}}\,\DI < (\varepsilon A_{\mathrm{2D}})\,\DI$.
   \item Any positive relative LVOT diameter error $\delta > 0$ produces relative area error $(1 + \delta)^2 - 1 = 2\delta + \delta^2 > 2\delta$, strictly exceeding twice the diameter error, whereas $\DI = \mathrm{VTI}_{\mathrm{LVOT}}/\mathrm{VTI}_{\mathrm{AV}}$ has zero sensitivity to $D_{\mathrm{LVOT}}$.
 \end{enumerate}
 \end{theorem}
+
+\begin{proof}
+For~(1), $\varepsilon > 1$ and $A_{\mathrm{2D}}, \DI > 0$ give $A_{\mathrm{2D}} < \varepsilon A_{\mathrm{2D}}$, hence $A_{\mathrm{2D}}\,\DI < (\varepsilon A_{\mathrm{2D}})\,\DI$. For~(2), $(1+\delta)^2 - 1 = 2\delta + \delta^2 > 2\delta$ because $\delta^2 > 0$.
+\end{proof}
+
+In plain language, standard 2D ultrasound measures the narrow side of an oval heart tunnel and treats it as a perfect circle. That geometric shortcut shrinks the calculated tunnel area, which in turn makes both the patient's blood flow and valve opening look artificially smaller than they really are.
 
 Analyzing all 229 clean paired short-axis/long-axis pre-TAVI CT patients in \code{ValveValid} (Zenodo 11616538; Figure~\ref{fig:fig2}a--b) directly confirms Theorem~\ref{thm:4}:
 \begin{itemize}
@@ -269,11 +283,16 @@ Analyzing all 229 clean paired short-axis/long-axis pre-TAVI CT patients in \cod
 
 \begin{theorem}[Theorem 5A \& 5B: Mandatory discordant wedge and pulsatility Cauchy--Schwarz bias]
 \label{thm:5}
+\mbox{}
 \begin{enumerate}
   \item Under $\dP_{\mathrm{mean}}(A) = C_Q / A^2$, whenever physiological flow satisfies $C_Q < P_{\mathrm{cut}} A_{\mathrm{cut}}^2$, every valve in the open interval $\sqrt{C_Q/P_{\mathrm{cut}}} < A < A_{\mathrm{cut}}$ simultaneously satisfies $A < A_{\mathrm{cut}}$ (severe area) and $\dP_{\mathrm{mean}}(A) < P_{\mathrm{cut}}$ (non-severe gradient).
   \item For any non-constant systolic flow pulse ($q_1 < q_2$), mean-square flow strictly exceeds the square of mean flow: $((q_1+q_2)/2)^2 < (q_1^2+q_2^2)/2$, generating exact pulsatility shape factor $k_{\mathrm{shape}} = \overline{Q^2}/\overline{Q}^2 > 1$ ($k_{\mathrm{sine}} = \pi^2/8 = 1.234$ for a half-sine ejection wave).
 \end{enumerate}
 \end{theorem}
+
+\begin{proof}
+For~(1), dividing $C_Q < P_{\mathrm{cut}} A^2$ by $A^2 > 0$ yields $C_Q/A^2 < P_{\mathrm{cut}}$ while $A < A_{\mathrm{cut}}$ holds by hypothesis. For~(2), $(q_1+q_2)^2 + (q_2-q_1)^2 = 2(q_1^2+q_2^2)$; since $(q_2-q_1)^2 > 0$, dividing by $4 > 0$ gives $((q_1+q_2)/2)^2 < (q_1^2+q_2^2)/2$.
+\end{proof}
 
 At normal adult systolic flow $Q_{\mathrm{mean}} = 250\,\mathrm{mL/s}$ ($\mathrm{SV}=75\,\mathrm{mL}$, $T_e=0.30\,\mathrm{s}$), an orifice of $A = 1.00\,\mathrm{cm}^2$ generates a Doppler mean gradient of only \textbf{30.8\,mmHg}---not 40\,mmHg (Figure~\ref{fig:fig2}d). Achieving 40\,mmHg at normal flow requires $\EOA = 0.878\,\mathrm{cm}^2$ (or $0.81\,\mathrm{cm}^2$ after pressure recovery). Thus the clinical interval $[0.88, 1.00]\,\mathrm{cm}^2$ is \emph{algebraically guaranteed} to be discordant!
 
@@ -298,11 +317,18 @@ Testing Theorem~\ref{thm:5} directly on NEDA ($N=8{,}162$ severe AS patients, \c
 
 \begin{theorem}[Theorem 6A \& 6B: Hypertension gradient blunting and LF-LG resting unidentifiability]
 \label{thm:6}
+\mbox{}
 \begin{enumerate}
   \item For ventricular driving pressure $P_{\mathrm{LV}} > 0$ coupled in series to valve resistance $R_v > 0$ and systemic vascular resistance $R_s$, raising systemic resistance ($0 < R_{s1} < R_{s2}$) strictly reduces transvalvular flow $Q = P_{\mathrm{LV}}/(R_v + R_s)$ and quadratically blunts transvalvular gradient $kQ^2$.
   \item Compare a rigid calcified valve ($\EOA_{\mathrm{rigid}}(Q) = A_0$) against a compliant pseudo-severe valve ($\EOA_{\mathrm{flex}}(Q) = A_0 + \alpha(Q - Q_0)$, $\alpha > 0$). At resting flow $Q = Q_0$, both valves yield identical orifice area ($A_0$), velocity, and gradient (algebraically indistinguishable); under flow augmentation $Q_1 > Q_0$, the compliant valve strictly opens wider ($A_0 < \EOA_{\mathrm{flex}}(Q_1)$).
 \end{enumerate}
 \end{theorem}
+
+\begin{proof}
+For~(1), $0 < R_v + R_{s1} < R_v + R_{s2}$ implies $0 < Q_2 < Q_1$, whence $Q_2^2 < Q_1^2$ and $kQ_2^2 < kQ_1^2$. For~(2), setting $Q = Q_0$ annihilates $\alpha(Q - Q_0) = 0$, whereas $Q_1 > Q_0$ and $\alpha > 0$ give $\alpha(Q_1 - Q_0) > 0$.
+\end{proof}
+
+In plain language, high blood pressure forces the heart to push against a tighter downstream pipe, reducing blood flow; because pressure drop across the valve scales with flow squared, even a small drop in flow dramatically hides a severely narrowed valve. Likewise, at a single weak resting flow, a truly rigid door and a flexible door that simply lacks push look identical until extra flow (such as dobutamine) tests whether the door opens further.
 
 Solving the coupled time-varying elastance LV + unsteady Navier--Stokes valve + 3-element Windkessel ODE (\code{Radau} integration to limit cycle; Figure~\ref{fig:fig3}) maps all four failure regimes quantitatively:
 \begin{enumerate}
@@ -329,6 +355,10 @@ Solving the coupled time-varying elastance LV + unsteady Navier--Stokes valve + 
 \label{thm:7}
 For naive $\ELCo = \EOA / (1 - r)$, relative sensitivity to $\EOA$ measurement error is $S(r) = 1/(1 - r)$, which strictly exceeds 1 for all $r \in (0, 1)$ and strictly increases with $r$ (diverging as $r \to 1$). Applying eccentricity damping $0 \le \kappa < 1$ strictly reduces noise amplification: $S(\kappa r) < S(r)$.
 \end{theorem}
+
+\begin{proof}
+For $0 < r_1 < r_2 < 1$, we have $0 < 1 - r_2 < 1 - r_1 < 1$, so taking reciprocals gives $1 < (1-r_1)^{-1} < (1-r_2)^{-1}$. Because $\kappa < 1$ and $r > 0$, $\kappa r < r$, hence $1 - r < 1 - \kappa r$ and $(1 - \kappa r)^{-1} < (1 - r)^{-1}$.
+\end{proof}
 
 Guided by Theorems~1--7, the \textbf{Unified Hydraulic Valve Index (UHVI)} replaces ad-hoc cutpoint patches with four closed-form physical estimators computable from routine echo plus (when available) 3D/CT LVOT and aortic root dimensions:
 \begin{align}
