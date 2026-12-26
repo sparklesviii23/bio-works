@@ -1,0 +1,533 @@
+{
+  "consort_reconciliation": {
+    "total_core7": 11093,
+    "p_lp": 910,
+    "b_lb_clinvar": 131,
+    "strict_vus": 8542,
+    "conflicting": 1276,
+    "vus_plus_conflicting": 9818,
+    "other": 234,
+    "bs1_from_vus": 50,
+    "bs1_from_conflicting": 196,
+    "bs1_added_controls": 246,
+    "bench_b_total": 1287,
+    "bench_b_benign_total": 377
+  },
+  "zero_circularity_ablation": {
+    "Expert_Panel_Only": {
+      "n_pos": 58,
+      "n_neg": 15,
+      "freq_free_comp_v2_auc": [
+        0.8287,
+        0.7202,
+        0.9265,
+        73
+      ],
+      "alphamissense_auc": [
+        0.7862,
+        0.6484,
+        0.9081,
+        73
+      ],
+      "mode1_with_freq_auc": [
+        0.9632,
+        0.9116,
+        0.996,
+        73
+      ],
+      "mode2_with_ext_auc": [
+        0.9874,
+        0.9645,
+        1.0,
+        73
+      ]
+    },
+    "ClinVar_2star_Only_NoBS1": {
+      "n_pos": 417,
+      "n_neg": 66,
+      "freq_free_comp_v2_auc": [
+        0.953,
+        0.9275,
+        0.9736,
+        483
+      ],
+      "alphamissense_auc": [
+        0.9318,
+        0.8988,
+        0.9604,
+        472
+      ],
+      "mode1_with_freq_auc": [
+        0.9947,
+        0.9882,
+        0.9987,
+        483
+      ],
+      "mode2_with_ext_auc": [
+        0.9977,
+        0.9941,
+        0.9997,
+        483
+      ]
+    },
+    "ClinVar_All_PLP_vs_BLB_NoBS1": {
+      "n_pos": 910,
+      "n_neg": 131,
+      "freq_free_comp_v2_auc": [
+        0.9539,
+        0.9349,
+        0.9714,
+        1041
+      ],
+      "alphamissense_auc": [
+        0.9381,
+        0.914,
+        0.9577,
+        1006
+      ],
+      "mode1_with_freq_auc": [
+        0.9801,
+        0.9664,
+        0.9904,
+        1041
+      ],
+      "mode2_with_ext_auc": [
+        0.9851,
+        0.973,
+        0.9936,
+        1041
+      ]
+    },
+    "PopBS1_Benign_Only": {
+      "n_pos": 910,
+      "n_neg": 246,
+      "freq_free_comp_v2_auc": [
+        0.9332,
+        0.913,
+        0.949,
+        1156
+      ],
+      "alphamissense_auc": [
+        0.9316,
+        0.9142,
+        0.9474,
+        1115
+      ],
+      "mode1_with_freq_auc": [
+        0.9973,
+        0.9956,
+        0.9986,
+        1156
+      ],
+      "mode2_with_ext_auc": [
+        0.9979,
+        0.9964,
+        0.9991,
+        1156
+      ]
+    },
+    "Full_BenchB": {
+      "n_pos": 910,
+      "n_neg": 377,
+      "freq_free_comp_v2_auc": [
+        0.9404,
+        0.926,
+        0.9536,
+        1287
+      ],
+      "alphamissense_auc": [
+        0.9339,
+        0.9197,
+        0.9469,
+        1245
+      ],
+      "mode1_with_freq_auc": [
+        0.9913,
+        0.9865,
+        0.995,
+        1287
+      ],
+      "mode2_with_ext_auc": [
+        0.9935,
+        0.9893,
+        0.9966,
+        1287
+      ]
+    }
+  },
+  "mode1_vs_mode2_oof_precision": {
+    "Mode1_OOF_BenchB": {
+      "benchb_ppv": {
+        "k": 454,
+        "n": 455,
+        "ci": [
+          0.9978,
+          0.9877,
+          0.9996
+        ]
+      },
+      "benchb_npv": {
+        "k": 350,
+        "n": 356,
+        "ci": [
+          0.9831,
+          0.9637,
+          0.9923
+        ]
+      },
+      "clinvar2star_ppv": {
+        "k": 166,
+        "n": 166,
+        "ci": [
+          1.0,
+          0.9774,
+          1.0
+        ]
+      },
+      "clinvar2star_npv": {
+        "k": 60,
+        "n": 63,
+        "ci": [
+          0.9524,
+          0.8691,
+          0.9837
+        ]
+      }
+    },
+    "Mode2_OOF_BenchB": {
+      "benchb_ppv": {
+        "k": 466,
+        "n": 467,
+        "ci": [
+          0.9979,
+          0.988,
+          0.9996
+        ]
+      },
+      "benchb_npv": {
+        "k": 350,
+        "n": 354,
+        "ci": [
+          0.9887,
+          0.9713,
+          0.9956
+        ]
+      },
+      "clinvar2star_ppv": {
+        "k": 175,
+        "n": 175,
+        "ci": [
+          1.0,
+          0.9785,
+          1.0
+        ]
+      },
+      "clinvar2star_npv": {
+        "k": 60,
+        "n": 61,
+        "ci": [
+          0.9836,
+          0.9128,
+          0.9971
+        ]
+      }
+    }
+  },
+  "temporal_validation_2021_2026": {
+    "train_2021_n": 753,
+    "train_2021_plp": 654,
+    "train_2021_blb": 99,
+    "reclassified_from_2021_vus_conf": {
+      "n": 122,
+      "n_plp": 103,
+      "n_blb": 19,
+      "auc_freq_free": [
+        0.9484,
+        0.9023,
+        0.9818,
+        122
+      ],
+      "auc_alphamissense": [
+        0.904,
+        0.8264,
+        0.9619,
+        121
+      ],
+      "auc_revel": [
+        0.8643,
+        0.77,
+        0.9374,
+        122
+      ],
+      "auc_mode1": [
+        0.9816,
+        0.9582,
+        0.9965,
+        122
+      ],
+      "auc_mode1_pm5": [
+        0.9867,
+        0.9688,
+        0.998,
+        122
+      ],
+      "mode1_metrics": {
+        "ppv_k": 52,
+        "ppv_n": 52,
+        "ppv_ci": [
+          1.0,
+          0.9312,
+          1.0
+        ],
+        "npv_k": 12,
+        "npv_n": 13,
+        "npv_ci": [
+          0.9231,
+          0.6669,
+          0.9863
+        ],
+        "coverage_pct": 53.3
+      },
+      "mode1_pm5_metrics": {
+        "ppv_k": 58,
+        "ppv_n": 58,
+        "ppv_ci": [
+          1.0,
+          0.9379,
+          1.0
+        ],
+        "npv_k": 12,
+        "npv_n": 13,
+        "npv_ci": [
+          0.9231,
+          0.6669,
+          0.9863
+        ],
+        "coverage_pct": 58.2
+      }
+    },
+    "all_post2021_newly_classified": {
+      "n": 497,
+      "n_plp": 432,
+      "n_blb": 65,
+      "auc_freq_free": [
+        0.9825,
+        0.9712,
+        0.9916,
+        497
+      ],
+      "auc_alphamissense": [
+        0.9557,
+        0.9323,
+        0.9764,
+        482
+      ],
+      "auc_revel": [
+        0.9584,
+        0.9291,
+        0.9805,
+        491
+      ],
+      "auc_mode1": [
+        0.9898,
+        0.9818,
+        0.9957,
+        497
+      ],
+      "auc_mode1_pm5": [
+        0.9915,
+        0.9844,
+        0.9969,
+        497
+      ],
+      "mode1_metrics": {
+        "ppv_k": 216,
+        "ppv_n": 216,
+        "ppv_ci": [
+          1.0,
+          0.9825,
+          1.0
+        ],
+        "npv_k": 43,
+        "npv_n": 44,
+        "npv_ci": [
+          0.9773,
+          0.8819,
+          0.996
+        ],
+        "coverage_pct": 52.3
+      },
+      "mode1_pm5_metrics": {
+        "ppv_k": 257,
+        "ppv_n": 257,
+        "ppv_ci": [
+          1.0,
+          0.9853,
+          1.0
+        ],
+        "npv_k": 43,
+        "npv_n": 44,
+        "npv_ci": [
+          0.9773,
+          0.8819,
+          0.996
+        ],
+        "coverage_pct": 60.6
+      }
+    }
+  },
+  "pm5_reinforcement": {
+    "benchb_oof_ppv": {
+      "k": 489,
+      "n": 490,
+      "ci": [
+        0.998,
+        0.9885,
+        0.9996
+      ]
+    },
+    "hvol_pos_m1": 1,
+    "hvol_pos_m2_pm5": 1,
+    "hvol_pm5_hits": 7,
+    "vus_conf_m2_resolved": 3270,
+    "vus_conf_m2_pm5_resolved": 3304,
+    "newly_promoted_by_pm5": 36,
+    "promoted_from_hot_leaning": 36,
+    "strict_vus_m2_counts": {
+      "Residual_Uncertain_VUS": 5906,
+      "Likely_Pathogenic_Bayes": 1110,
+      "Likely_Benign_Bayes": 792,
+      "Benign_Bayes": 667,
+      "Benign_BS1_BA1": 50,
+      "Pathogenic_Bayes": 17
+    },
+    "strict_vus_m2_pm5_counts": {
+      "Residual_Uncertain_VUS": 5887,
+      "Likely_Pathogenic_Bayes": 1129,
+      "Likely_Benign_Bayes": 791,
+      "Benign_Bayes": 667,
+      "Benign_BS1_BA1": 50,
+      "Pathogenic_Bayes": 18
+    },
+    "conflicting_m2_counts": {
+      "Residual_Uncertain_VUS": 642,
+      "Benign_BS1_BA1": 196,
+      "Likely_Pathogenic_Bayes": 188,
+      "Benign_Bayes": 183,
+      "Likely_Benign_Bayes": 62,
+      "Pathogenic_Bayes": 5
+    },
+    "conflicting_m2_pm5_counts": {
+      "Residual_Uncertain_VUS": 627,
+      "Likely_Pathogenic_Bayes": 200,
+      "Benign_BS1_BA1": 196,
+      "Benign_Bayes": 183,
+      "Likely_Benign_Bayes": 61,
+      "Pathogenic_Bayes": 9
+    },
+    "all_vc_m2_pm5_counts": {
+      "Residual_Uncertain_VUS": 6514,
+      "Likely_Pathogenic_Bayes": 1329,
+      "Likely_Benign_Bayes": 852,
+      "Benign_Bayes": 850,
+      "Benign_BS1_BA1": 246,
+      "Pathogenic_Bayes": 27
+    }
+  },
+  "healthy_volunteers_matched": {
+    "n_total": 192,
+    "mode1_pos": 1,
+    "mode1_benign": 120,
+    "mode1_uncalled": 71,
+    "am_pos_all": 31,
+    "exact_fold_reduction": 31.0,
+    "matched_coverage_n": 121,
+    "am_pos_matched_coverage": 9,
+    "am_pos_in_uncalled": 22,
+    "matched_sens_2star_pct": 39.8,
+    "am_thr_matched_sens": 0.9749,
+    "am_pos_matched_sens": 3,
+    "matched_sens_fold_reduction": 3.0,
+    "mode1_pos_100pct_cov_p50": 8,
+    "mode1_pos_ci": [
+      0.0052,
+      0.0009,
+      0.0289
+    ],
+    "am_pos_ci": [
+      0.1615,
+      0.1161,
+      0.2201
+    ]
+  },
+  "cardioboost_wilson": {
+    "n": 151,
+    "auc_ci": [
+      0.9429,
+      0.8979,
+      0.9796,
+      151
+    ],
+    "ppv_k": 21,
+    "ppv_n": 22,
+    "ppv_ci": [
+      0.9545,
+      0.782,
+      0.9919
+    ],
+    "npv_k": 42,
+    "npv_n": 42,
+    "npv_ci": [
+      1.0,
+      0.9162,
+      1.0
+    ]
+  },
+  "equal_duration_hysteresis": {
+    "untreated_pct": 92.1,
+    "pulse_15yr_early_20_35_pct": 82.9,
+    "pulse_15yr_mid_35_50_pct": 79.8,
+    "pulse_15yr_late_55_70_pct": 78.5,
+    "pulse_early_arr_pp": 9.2,
+    "pulse_late_arr_pp": 13.6,
+    "pulse_arr_ratio": 0.68,
+    "continuous_early_20_80_pct": 17.1,
+    "continuous_late_55_80_pct": 57.9,
+    "continuous_residual_ratio": 3.39,
+    "continuous_arr_ratio": 2.19
+  },
+  "twin_null_comparison": {
+    "rho_0.0": {
+      "rho": 0.0,
+      "marginal_p_pct": 52.1,
+      "observed_discordance_pct": 49.3,
+      "bernoulli_null_2p1mp_pct": 49.9,
+      "sarle_bimodality_coeff": 0.854,
+      "saddle_valley_density_pct": 2.68
+    },
+    "rho_0.3": {
+      "rho": 0.3,
+      "marginal_p_pct": 52.2,
+      "observed_discordance_pct": 44.5,
+      "bernoulli_null_2p1mp_pct": 49.9,
+      "sarle_bimodality_coeff": 0.852,
+      "saddle_valley_density_pct": 2.56
+    },
+    "rho_0.5": {
+      "rho": 0.5,
+      "marginal_p_pct": 51.6,
+      "observed_discordance_pct": 40.6,
+      "bernoulli_null_2p1mp_pct": 49.9,
+      "sarle_bimodality_coeff": 0.851,
+      "saddle_valley_density_pct": 2.48
+    },
+    "rho_0.7": {
+      "rho": 0.7,
+      "marginal_p_pct": 52.1,
+      "observed_discordance_pct": 32.2,
+      "bernoulli_null_2p1mp_pct": 49.9,
+      "sarle_bimodality_coeff": 0.852,
+      "saddle_valley_density_pct": 2.48
+    }
+  }
+}

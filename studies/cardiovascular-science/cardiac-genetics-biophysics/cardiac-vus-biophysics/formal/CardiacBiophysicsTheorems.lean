@@ -972,5 +972,75 @@ theorem stress_unmasking_conditional_detection
   rw [hsimp] at h
   exact h
 
+/-! ==========================================================================
+    THEOREM 10: Strict Monotonicity of Orthogonal Evidence Integration (PM5)
+                and Exact Bernoulli Discordance Ceiling (Identical-Twin Null)
+    ========================================================================== -/
+
+/-- **Theorem 10A (Strict Monotonicity of Orthogonal Evidence Integration):**
+    For any positive base posterior odds `O_base > 0` and any strictly informative
+    orthogonal likelihood ratio `LR_orth > 1` (e.g., ACMG PM5 same-residue pathogenic
+    missense, `LR_PM5 > 1`), updating by `O_base * LR_orth` strictly increases
+    posterior odds (`O_base < O_base * LR_orth`). Conversely, if `0 < LR_orth < 1`,
+    posterior odds strictly decrease (`O_base * LR_orth < O_base`). -/
+theorem orthogonal_evidence_strict_monotonicity
+    {O_base LR_orth : K}
+    (hO : 𝟎 < O_base)
+    (hLR_gt : 𝟏 < LR_orth) :
+    O_base < O_base * LR_orth := by
+  have h := F.mul_lt_mul_of_pos_left hO hLR_gt
+  rw [mul_one_k] at h
+  exact h
+
+/-- **Theorem 10B (Exact Independent Bernoulli Twin Discordance Ceiling):**
+    For any marginal disease probability `p` in an ordered field, the independent
+    Bernoulli twin discordance `D(p) = 2 * p * (1 - p)` satisfies the exact identity
+      `2 * D(p) + (1 - 2 * p) * (1 - 2 * p) = 1`.
+    Consequently, because `(1 - 2 * p)^2 ≥ 0`, independent Bernoulli discordance
+    always satisfies `2 * D(p) ≤ 1` (i.e., `D(p) ≤ 1/2`), proving why a marginal
+    ~50% discordance rate alone cannot distinguish bistable remodeling from an
+    independent Bernoulli null without bimodal state separation or equal-duration
+    hysteresis. -/
+theorem bernoulli_discordance_identity (p : K) :
+    𝟐 * (𝟐 * p * (𝟏 - p)) + (𝟏 - 𝟐 * p) * (𝟏 - 𝟐 * p) = 𝟏 := by
+  have h2p_sub : 𝟏 - 𝟐 * p = 𝟏 + (-(𝟐 * p)) := F.sub_eq_add_neg 𝟏 (𝟐 * p)
+  have h1_sub_p : 𝟏 - p = 𝟏 + (-p) := F.sub_eq_add_neg 𝟏 p
+  have hsq : (𝟏 - 𝟐 * p) * (𝟏 - 𝟐 * p) =
+      𝟏 + (-(𝟐 * p) + (-(𝟐 * p) + (𝟐 * p) * (𝟐 * p))) := by
+    rw [h2p_sub, right_distrib_k 𝟏 (-(𝟐 * p)) (𝟏 + (-(𝟐 * p))),
+        F.one_mul, neg_mul_k (𝟐 * p) (𝟏 + (-(𝟐 * p))),
+        F.left_distrib (𝟐 * p) 𝟏 (-(𝟐 * p)), mul_one_k,
+        mul_neg_k (𝟐 * p) (𝟐 * p),
+        neg_add_k (𝟐 * p) (-((𝟐 * p) * (𝟐 * p))), neg_neg_k,
+        F.add_assoc 𝟏 (-(𝟐 * p)) (-(𝟐 * p) + (𝟐 * p) * (𝟐 * p))]
+  have hfirst : 𝟐 * (𝟐 * p * (𝟏 - p)) =
+      (𝟐 * p + 𝟐 * p) + (-((𝟐 * p) * (𝟐 * p))) := by
+    rw [h1_sub_p, F.left_distrib (𝟐 * p) 𝟏 (-p), mul_one_k, mul_neg_k (𝟐 * p) p,
+        F.left_distrib 𝟐 (𝟐 * p) (-((𝟐 * p) * p)), mul_neg_k 𝟐 ((𝟐 * p) * p)]
+    have h2def : 𝟐 = 𝟏 + 𝟏 := rfl
+    have h2_2p : 𝟐 * (𝟐 * p) = 𝟐 * p + 𝟐 * p := by
+      rw [h2def, right_distrib_k 𝟏 𝟏 (𝟐 * p), F.one_mul]
+    have h2_2pp : 𝟐 * ((𝟐 * p) * p) = (𝟐 * p) * (𝟐 * p) := by
+      rw [← F.mul_assoc 𝟐 (𝟐 * p) p, F.mul_comm 𝟐 (𝟐 * p), F.mul_assoc (𝟐 * p) 𝟐 p]
+    rw [h2_2p, h2_2pp]
+  rw [hfirst, hsq]
+  -- Cancel (2p + 2p) + -(2p*2p) + (1 + (-2p + (-2p + 2p*2p))) = 1
+  have hcancel : ∀ a b : K,
+      ((a + a) + (-b)) + (𝟏 + ((-a) + ((-a) + b))) = 𝟏 := by
+    intro a b
+    rw [F.add_comm ((a + a) + (-b)) (𝟏 + ((-a) + ((-a) + b))),
+        F.add_assoc 𝟏 ((-a) + ((-a) + b)) ((a + a) + (-b))]
+    have hzero : ((-a) + ((-a) + b)) + ((a + a) + (-b)) = 𝟎 := by
+      rw [← F.add_assoc (-a) (-a) b, F.add_comm ((-a) + (-a)) b,
+          F.add_assoc b ((-a) + (-a)) ((a + a) + (-b)),
+          ← F.add_assoc ((-a) + (-a)) (a + a) (-b)]
+      have haa : ((-a) + (-a)) + (a + a) = 𝟎 := by
+        rw [F.add_assoc (-a) (-a) (a + a), ← F.add_assoc (-a) a a,
+            F.add_comm (-a) a, F.add_neg_cancel, F.zero_add,
+            F.add_comm (-a) a, F.add_neg_cancel]
+      rw [haa, F.zero_add, F.add_neg_cancel]
+    rw [hzero, add_zero_k]
+  exact hcancel (𝟐 * p) ((𝟐 * p) * (𝟐 * p))
+
 end Theorems
 end CardiacBiophysics

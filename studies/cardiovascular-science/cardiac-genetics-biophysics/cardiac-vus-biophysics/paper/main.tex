@@ -62,13 +62,13 @@
 \maketitle
 
 \begin{abstract}
-When a patient undergoes clinical DNA sequencing for an inherited heart muscle or heart rhythm disorder, nearly three in four single-letter coding changes in the primary cardiac genes return as Variants of Uncertain Significance (VUS). Even when a mutation is known to cause disease, two relatives---or two genetically identical twins---carrying the exact same DNA change often experience opposite clinical fates.
+Across the primary genes tested for inherited cardiomyopathies and cardiac channelopathies, more than three in four distinct missense variants recorded in ClinVar carry an uncertain or conflicting interpretation (8,542 strict Variants of Uncertain Significance [VUS] and 1,276 conflicting entries out of 11,093 verified core-7 missense records). Even when a variant is established as pathogenic, relatives---and occasionally monozygotic twins---carrying the exact same germline substitution can experience divergent clinical outcomes.
 
-This paper investigates both problems across 64,019 ClinVar GRCh38 records in eight cardiac genes (\textit{MYH7}, \textit{MYBPC3}, \textit{SCN5A}, \textit{LMNA}, \textit{PKP2}, \textit{TNNI3}, \textit{TNNT2}, \textit{TTN}), 21 experimental cryo-EM and X-ray protein complexes, 7 AlphaFold models, 807,162 gnomAD v4.1 individuals, 1,450 \textit{SCN5A} patch-clamp variants, the 2,730-patient SHaRe HCM registry, 192 phenotyped healthy cardiac MRI volunteers, GTEx v10 left-ventricle expression and cis-eQTLs, ENCODE regulatory elements, and Open Targets fine-mapped modifiers.
+This paper investigates both problems across 64,019 ClinVar GRCh38 records in eight cardiac genes (\textit{MYH7}, \textit{MYBPC3}, \textit{SCN5A}, \textit{LMNA}, \textit{PKP2}, \textit{TNNI3}, \textit{TNNT2}, \textit{TTN}), an archived January 2021 ClinVar snapshot for prospective temporal validation, 21 experimental cryo-EM and X-ray protein complexes, 7 AlphaFold models, 807,162 gnomAD v4.1 individuals, 1,450 \textit{SCN5A} patch-clamp variants, the 2,730-patient SHaRe HCM registry, 192 phenotyped healthy cardiac MRI volunteers, GTEx v10 left-ventricle expression and cis-eQTLs, ENCODE regulatory elements, and Open Targets fine-mapped modifiers.
 
-The study establishes nine mathematical theorems (18 machine-checked statements in Lean 4, zero placeholders) governing ancestry-stratified penetrance bounds, two-state Boltzmann equilibrium invariance, Bayes error floors, zero-double-counting ACMG calibration, dual-channel splicing underestimation, monogenic penetrance ceilings, transcriptional bursting mosaicism, bistable identical-twin divergence, and mechanism-matched assay routing. Zero-parameter multi-state 3D physics separates gain-of-function from loss-of-function diseases where sequence models perform at chance (\textit{MYH7} HCM vs.\ DCM AUROC 0.770 vs.\ 0.458; \textit{SCN5A} LQT3 vs.\ Brugada 0.917 vs.\ 0.447; 429 unseen patients 0.675 vs.\ 0.324). Exon-boundary splicing physics raises \textit{MYBPC3} within-gene AUROC by $+0.168$ (0.705 to 0.873). Calibrated Bayesian evidence resolves 33.3\% (3,270/9,818) of VUS and conflicting variants definitively at 99.8\% out-of-fold likely-pathogenic precision and cuts false-positive pathogenic calls in healthy cardiac MRI volunteers 32-fold (16.1\% to 0.5\%), shrinking true indeterminacy from 71.4\% to 20.8\% (2,044 variants).
+The study establishes ten machine-checked mathematical results (20 statements in Lean 4, zero placeholders) formalizing ancestry-stratified penetrance bounds, two-state Boltzmann equilibrium invariance, Bayes error floors, conditional ACMG odds factorization, dual-channel splicing underestimation, monogenic variance ceilings, transcriptional bursting heterogeneity, bistable remodeling dynamics, mechanism-matched assay routing, orthogonal evidence monotonicity, and the independent Bernoulli discordance bound. Zero-parameter multi-state 3D physics separates gain-of-function from loss-of-function diseases where sequence models perform at chance (\textit{MYH7} HCM vs.\ DCM AUROC 0.770 vs.\ 0.458; \textit{SCN5A} LQT3 vs.\ Brugada 0.917 vs.\ 0.447; 429 unseen patients 0.675 vs.\ 0.324). Exon-boundary splicing physics raises \textit{MYBPC3} within-gene AUROC by $+0.168$ (0.705 to 0.873). Removing all population-frequency features to eliminate benchmark circularity, the computational model retains AUROC 0.953 on ClinVar $\ge 2\star$ variants (vs.\ AlphaMissense 0.932) and 0.829 on Expert Panel variants (vs.\ 0.786). In a frozen 2021-to-2026 prospective ClinVar temporal validation, Mode~1 achieves 100.0\% positive predictive value on 52/52 reclassified 2021 VUS/conflicting variants (95\% CI 93.1\%--100.0\%; frequency-free AUROC 0.948 vs.\ AlphaMissense 0.904) and 216/216 post-2021 newly classified variants, rising with orthogonal ACMG \code{PM5} evidence to 58/58 and 257/257 (100.0\% PPV, 60.6\% coverage) with zero added positive calls in healthy volunteers. Across all 9,818 VUS and conflicting records, \code{CardioStruct-Bayes v2} (+PM5) generates high-confidence computational classifications for 33.7\% (3,304/9,818; 31.1\% of strict VUS, 50.9\% of conflicting), reduces positive prediction rates in 192 healthy cardiac MRI volunteers 31-fold (31/192 to 1/192; 9.0-fold at matched coverage, 3.0-fold at matched sensitivity), and narrows residual uncertain variants to 20.8\% (2,044).
 
-For incomplete penetrance, the study uncovers a dual genomic architecture (cis-tunable \textit{SCN5A}/\textit{LMNA} vs.\ cis-buffered sarcomere super-enhancers), super-additive biophysical epistasis, opposite-sign \textit{BAG3} pleiotropy, and bistable remodeling producing 49.5\% identical-twin discordance with a 3.2-fold early-intervention hysteresis advantage. Finally, cellular habitat dissection maps 100\% of the 2,044-variant core into seven mechanistic strata (56.4\%--86.8\% assay savings), while a live 51-variant biobank audit exposes a multiallelic rsID trap. Six rounds of adversarial stress testing (19 attacks), including all killed models and retractions, are reported in full.
+For incomplete penetrance, human multi-omics uncovers a dual genomic architecture (cis-tunable \textit{SCN5A}/\textit{LMNA} vs.\ cis-buffered sarcomere super-enhancers) and opposite-sign \textit{BAG3} pleiotropy, while theoretical ODE/SDE models demonstrate super-additive biophysical epistasis, bimodal twin divergence (Sarle bimodality 0.854 vs.\ Gaussian 0.333), and a $+71.4$ percentage point pure hysteresis irreversibility gap under identical 25-year treatment duration (0.2\% severe pre-bifurcation vs.\ 71.6\% post-bifurcation; 0.0 pp in a monostable control). Finally, cellular microenvironment mapping assigns all 2,044 residual uncertain variants to seven mechanistic strata (projected 56.4\%--86.8\% experimental cost savings conditional on assay yield), and a live 51-variant biobank audit identifies a multiallelic rsID pooling hazard. Seven rounds of adversarial stress testing (23 attacks), including all excluded models and retractions, are documented in full.
 \end{abstract}
 
 \tableofcontents
@@ -81,10 +81,10 @@ For incomplete penetrance, the study uncovers a dual genomic architecture (cis-t
 \subsection{The clinical problem}
 Inherited cardiomyopathies and cardiac channelopathies---chiefly hypertrophic cardiomyopathy (HCM), dilated cardiomyopathy (DCM), arrhythmogenic cardiomyopathy (ACM), Long QT syndrome type 3 (LQT3), and Brugada syndrome (BrS)---are leading genetic causes of sudden cardiac death in young adults and athletes~\cite{walsh2017,ho2018share}. Clinical genetic testing routinely panels eight core genes: the sarcomere motor and regulatory genes \textit{MYH7}, \textit{MYBPC3}, \textit{TNNI3}, \textit{TNNT2}, and \textit{TTN}; the cardiac sodium channel \textit{SCN5A}; the nuclear lamina gene \textit{LMNA}; and the desmosomal gene \textit{PKP2}.
 
-In plain terms, genetic testing faces two hard walls:
+In clinical cardiology, genetic interpretation faces two central challenges:
 \begin{enumerate}
-  \item \textbf{The Variant of Uncertain Significance (VUS) wall.} Across the seven primary non-titin missense genes in ClinVar, 8,542 of 11,093 verified missense variants (77.0\%) carry a VUS label, and 9,818 (88.5\% of non-benign/non-pathogenic entries, or 74.1\% of the wider panel) are VUS or conflicting. A VUS report leaves the patient and clinician in limbo: unnecessary defibrillator implantation carries surgical and psychological harm, whereas missed risk can be fatal.
-  \item \textbf{The incomplete penetrance and identical-twin wall.} Even when a mutation is clearly pathogenic, carriers in the same family do not share the same outcome. One carrier develops severe heart muscle thickening or ventricular arrhythmia at age 25, while a sibling---or even a monozygotic twin with 100\% identical germline DNA---remains clinically healthy past age 70~\cite{repinski2022twins,kraft2016bursting}.
+  \item \textbf{Uncertainty in variant interpretation.} Across the seven primary non-titin missense genes in ClinVar, 8,542 of 11,093 verified missense variants (77.0\%) carry a strict VUS label, and 9,818 (88.5\%) carry either a VUS or conflicting label. Note that these figures describe database-level prevalence of distinct cataloged variants rather than per-patient diagnostic yield (which depends on allele frequency and referral criteria); nevertheless, uncertain variant reports frequently leave patients and clinicians without actionable guidance.
+  \item \textbf{Incomplete penetrance and phenotypic divergence.} Even when a variant is clearly pathogenic, carriers in the same family often experience discordant clinical courses. One carrier develops severe hypertrophy or ventricular arrhythmia in young adulthood, whereas a sibling---or occasionally a monozygotic twin sharing identical germline DNA---remains clinically unaffected into late adulthood~\cite{repinski2022twins,kraft2016bursting}.
 \end{enumerate}
 
 Existing sequence-based computational tools, including AlphaMissense~\cite{cheng2023alphamissense}, REVEL~\cite{ioannidis2016revel}, and ESM-1b~\cite{brandes2023esm1b}, achieve high accuracy on binary ``damaging versus neutral'' classification. However, they share four structural blind spots that this paper examines and quantifies: (i)~they rely on evolutionary conservation and single-chain monomer geometry, so they cannot distinguish opposite conformational diseases (gain-of-function vs.\ loss-of-function) within the same gene; (ii)~protein-only models miss exonic substitutions that disrupt pre-mRNA splicing rather than protein folding; (iii)~global population allele frequency filters dilute non-European benign variants behind European sample dominance; and (iv)~single-variant scores ignore polygenic background, cis-regulatory dosage, nonlinear physiological thresholds, and stochastic cellular tipping points.
@@ -99,17 +99,19 @@ Table~\ref{tab:main-results} distinguishes the five classes of results in this p
 \toprule
 Statement / Result & Kind & Verification & Location \\
 \midrule
-Theorems 1A--9B (18 statements) & Formal mathematical bounds & Lean 4 v4.36.0 (0 \code{sorry}, 0 axioms) & Sections 2--10, Section 12, \code{formal/} \\
+Theorems 1A--10B (20 statements) & Formal mathematical bounds & Lean 4 v4.36.0 (0 \code{sorry}, 0 axioms) & Sections 2--10, Section 12, \code{formal/} \\
 \textit{MYH7} HCM vs.\ DCM (AUC 0.770; $\ge 2\star$ 0.993) & Zero-param 3D biophysics & Permutation $p = 10^{-4}$ vs.\ AM 0.458 & Part I, Section 3, Fig.~\ref{fig:fig1} \\
 \textit{SCN5A} LQT3 vs.\ BrS (AUC 0.917; unseen 429 pts 0.675) & Zero-param 3D + AP ODE & Kroncke holdout vs.\ AM 0.324 (inverted) & Parts I--II, Sections 3 \& 6, Figs.~\ref{fig:fig1}, \ref{fig:fig5} \\
 \textit{MYBPC3} splicing gain ($0.705 \to 0.873$, $+0.168$) & Dual-channel 3D + splice & 50-res spatial-block OOF; 10/36 exon-end & Part I, Section 4, Fig.~\ref{fig:fig2} \\
 246 BS1 rescues (199 missed globally, 97.5\% non-EUR) & Ancestry minimax bound & gnomAD v4.1 (807,162 individuals) & Part I, Section 5, Fig.~\ref{fig:fig3} \\
-VUS wall: 33.3\% definitive; 20.8\% true core (2,044) & Calibrated Bayesian ACMG & BenchB OOF 0.9913; 99.8\% LP PPV; 0.5\% healthy FP & Part II, Section 7, Figs.~\ref{fig:fig4}, \ref{fig:fig6} \\
+Frozen 2021$\to$2026 ClinVar temporal validation & Prospective reclassification & 100\% PPV (58/58 VUS; 257/257 all); FF AUC 0.948 & Part II, Section 7.2, Fig.~\ref{fig:fig10} \\
+Zero-circularity ablation (0 gnomAD freq) & Non-circular benchmark & $\ge 2\star$ AUC 0.953 vs.\ AM 0.932; EP 0.829 & Part II, Section 7.2, Fig.~\ref{fig:fig10} \\
+VUS/Conf triage: 33.7\% high-conf (+PM5); 20.8\% residual & Calibrated Bayesian ACMG & Mode 2 OOF 99.8\% PPV; 31$\times$ lower HVol rate & Part II, Section 7, Figs.~\ref{fig:fig4}, \ref{fig:fig6}, \ref{fig:fig10} \\
 Dual cis-eQTL architecture \& \textit{BAG3} opposite pleiotropy & Human multi-omics & GTEx v10/v8 ($r=0.9994$); Open Targets L2G 0.991 & Part III, Section 8, Fig.~\ref{fig:fig7} \\
-49.5\% MZ twin discordance \& 3.2$\times$ early-Tx hysteresis & Stochastic ODE/SDE & Noise sweep $\sigma \in [0.055, 0.130]$; Thms 7--8 & Part III, Section 9, Fig.~\ref{fig:fig8} \\
-7-origin core dissection \& 56\%--87\% assay savings & Habitat physics + VOI & Coiled-coil partial $p=7.2\times 10^{-7}$; Thm 9 & Part IV, Section 10, Fig.~\ref{fig:fig9} \\
+Bimodal twin divergence \& $+71.4$ pp equal-duration hysteresis & Theoretical ODE/SDE & Bimodality BC 0.854; 25-yr Tx vs.\ monostable 0 pp & Part III, Section 9, Figs.~\ref{fig:fig8}, \ref{fig:fig10} \\
+7-origin core routing \& 56\%--87\% projected savings & Resource-allocation hypothesis & Coiled-coil partial $p=7.2\times 10^{-7}$; Thm 9 & Part IV, Section 10, Fig.~\ref{fig:fig9} \\
 Live 51-variant biobank audit (9 replicated, 0 BS1) & Exact-allele API query & TogoVar + Ensembl/dbSNP; 2/2 rsID traps caught & Part IV, Section 11 \\
-Direct patient-level twin fate timing & Open problem & Irreducible Kramers barrier noise (Thms 6--8) & Sections 9 \& 15 \\
+Direct patient-level twin fate timing & Open problem & Kramers barrier noise \& unmeasured modifiers & Sections 9 \& 15 \\
 \bottomrule
 \end{tabular}
 \caption{Summary of results in this study. ``Zero-param 3D biophysics'' indicates scores constructed from physical geometry and thermodynamic states with no fitted ClinVar labels. ``50-res spatial-block OOF'' denotes strict out-of-fold evaluation holding out contiguous 50-residue structural blocks.}
@@ -213,24 +215,24 @@ Table~\ref{tab:cohort-counts} summarizes the curated GRCh38 variant master set a
 
 \begin{table}[htbp]
 \centering
-\footnotesize
-\begin{tabular}{@{}l l r r r >{\raggedright\arraybackslash}p{5.5cm}@{}}
+\scriptsize
+\begin{tabular}{@{}l l r r r r r r@{}}
 \toprule
-Gene & UniProt & Verified Missense & P/LP & B/LB & Primary Structural Complexes (PDB / AF) \\
+Gene & UniProt & Verified & P/LP & ClinVar B/LB & Strict VUS & Conflicting & Other \\
 \midrule
-\textit{MYH7} & P12883 & 3,234 & 392 & 32 & 8ACT (SRX IHM), 8G4L (thick filament), 5N69/5N6A \\
-\textit{MYBPC3} & Q14896 & 1,704 & 36 & 101 & 8G4L (C5--C10 filament), 7TJ7, 2YUZ, AF-Q14896 \\
-\textit{SCN5A} & Q14524 & 3,157 & 128 & 143 & 8VYJ, 6LQA, 7DTC, 7FBS (Nav1.5 states) \\
-\textit{LMNA} & P02545 & 1,105 & 234 & 20 & 6JLB (coil 1B tetramer), 1IFR (Ig-fold), AF-P02545 \\
-\textit{PKP2} & Q99959 & 988 & 14 & 67 & 3TT9 (armadillo repeat), AF-Q99959 \\
-\textit{TNNI3} & P19429 & 419 & 55 & 3 & 6KN7 (Ca$^{2+}$-free), 6KN8 (Ca$^{2+}$-bound), 1J1E \\
-\textit{TNNT2} & P45379 & 486 & 51 & 11 & 6KN7, 6KN8 (thin filament), AF-P45379 \\
+\textit{MYH7} & P12883 & 3,196 & 392 & 21 & 2,413 & 366 & 4 \\
+\textit{MYBPC3} & Q14896 & 1,942 & 36 & 45 & 1,594 & 265 & 2 \\
+\textit{SCN5A} & Q14524 & 2,743 & 128 & 30 & 2,149 & 255 & 181 \\
+\textit{LMNA} & P02545 & 1,241 & 234 & 3 & 789 & 168 & 47 \\
+\textit{PKP2} & Q99959 & 1,070 & 14 & 26 & 910 & 120 & 0 \\
+\textit{TNNI3} & P19429 & 421 & 55 & 2 & 326 & 38 & 0 \\
+\textit{TNNT2} & P45379 & 480 & 51 & 4 & 361 & 64 & 0 \\
 \midrule
-Core-7 Total & --- & 11,093 & 910 & 377 & 21 experimental PDB + 7 AlphaFold v6 models \\
-\textit{TTN} (separate) & Q8WZ42 & 15,110 & 42 & 1,144 & 41,091 total records (5,433 truncating P/LP vs.\ 2 B/LB) \\
+\textbf{Core-7 Total} & --- & \textbf{11,093} & \textbf{910} & \textbf{131} & \textbf{8,542} & \textbf{1,276} & \textbf{234} \\
+\textit{TTN} (separate) & Q8WZ42 & 15,110 & 42 & 1,144 & \multicolumn{3}{r}{41,091 total (5,433 trunc.\ P/LP vs.\ 2 B/LB)} \\
 \bottomrule
 \end{tabular}
-\caption{Curated GRCh38 variant dataset and experimental structural inventory. Benchmark A uses ClinVar P/LP vs.\ B/LB ($n = 1{,}287$); Benchmark B augments benign controls with gnomAD v4.1 ancestry-stratified BS1 benign variants ($n = 1{,}533$); unlabeled evaluation spans 9,818 VUS + conflicting variants (8,542 strict VUS).}
+\caption{Exact mutually exclusive CONSORT record-flow inventory of the 11,093 verified core-7 missense variants ($910 + 131 + 8{,}542 + 1{,}276 + 234 = 11{,}093$, zero discrepancy). ``Other'' comprises ClinVar \code{not provided} ($n=173$), \code{-} ($n=58$), and risk-allele records ($n=3$). Benchmark~A evaluates ClinVar P/LP vs.\ ClinVar B/LB ($910 + 131 = 1{,}041$); Benchmark~B augments ClinVar B/LB with 246 gnomAD v4.1 BS1 benign controls drawn from strict VUS ($n=50$) and conflicting ($n=196$) records, giving $910$ P/LP vs.\ $377$ benign controls ($n = 1{,}287$). Unlabeled triage spans $9{,}818$ variants ($8{,}542$ strict VUS and $1{,}276$ conflicting, reported separately in Section~7). Structural templates comprise 21 experimental PDB complexes (\code{8ACT}, \code{8G4L}, \code{5N69}, \code{5N6A}, \code{7TJ7}, \code{2YUZ}, \code{8VYJ}, \code{6LQA}, \code{7DTC}, \code{7FBS}, \code{6JLB}, \code{1IFR}, \code{3TT9}, \code{6KN7}, \code{6KN8}, \code{1J1E}) and 7 AlphaFold v6 models.}
 \label{tab:cohort-counts}
 \end{table}
 
@@ -419,8 +421,8 @@ A zero-fitted-parameter 3-state sarcomere cross-bridge ODE ($\mathrm{SRX} \right
 \begin{itemize}
   \item \textbf{Hypercontractile HCM vs.\ hypocontractile DCM (Figure~\ref{fig:fig5}b):} Simulated peak force separates \textit{MYH7} HCM (median $148.9\%$ WT) from DCM (median $12.0\%$ WT; Mann--Whitney $p = 5.15 \times 10^{-4}$, ATPase AUROC $0.746$).
   \item \textbf{SHaRe HCM registry (2,730 patients; 479 variants, 331 unseen VUS; Figure~\ref{fig:fig5}c):} Dual-channel scoring correlates with clinical HCM case--control $\log_{10}(\mathrm{OR})$ at $r = +0.471$ ($p = 7.64 \times 10^{-28}$) overall and $r = +0.490$ ($p = 1.98 \times 10^{-21}$) on unseen VUSs, surpassing both CardioBoost ($0.436$) and AlphaMissense ($0.415$). Across the 2,730-patient cohort, median clinical event age tracks variant severity: 47.6 years (P/LP) vs.\ 51.7 years (VUS) vs.\ 58.0 years (genotype-negative).
-  \item \textbf{CardioBoost clinical holdout ($n=151$; Figure~\ref{fig:fig5}c):} Bayesian Mode~1 reaches AUROC $0.943$ (Dual-Channel $0.906$) vs.\ AlphaMissense $0.882$, with PPV $95.5\%$ (21/22) and NPV $100.0\%$ (42/42).
-  \item \textbf{192 phenotyped healthy cardiac MRI volunteers (\code{hvol\_cm}; Figure~\ref{fig:fig5}d):} AlphaMissense ($\ge 0.564$) falsely flags 31/192 (16.1\%) healthy volunteers as pathogenic. \code{CardioStruct-Bayes v2} reduces false-positive pathogenic calls 32-fold to \textbf{1/192 (0.5\%)} in both Mode~1 and Mode~2 while clearing 120/192 (62.5\%) directly as Benign/Likely Benign.
+  \item \textbf{CardioBoost clinical holdout ($n=151$; Figure~\ref{fig:fig5}c):} Bayesian Mode~1 reaches AUROC $0.9429$ (95\% bootstrap CI $0.8979$--$0.9796$; Dual-Channel $0.906$) vs.\ AlphaMissense $0.882$, with PPV $95.5\%$ (21/22; Wilson 95\% CI $78.2\%$--$99.2\%$) and NPV $100.0\%$ (42/42; Wilson 95\% CI $91.6\%$--$100.0\%$).
+  \item \textbf{192 phenotyped healthy cardiac MRI volunteers (\code{hvol\_cm}; Figures~\ref{fig:fig5}d, \ref{fig:fig10}c):} AlphaMissense ($\ge 0.564$) flags 31/192 (16.1\%; 95\% CI $11.6\%$--$22.0\%$) phenotyped healthy volunteers as pathogenic. \code{CardioStruct-Bayes v2} reduces the positive prediction rate in this cohort \textbf{31-fold} to \textbf{1/192 (0.52\%; 95\% CI $0.09\%$--$2.89\%$)} in both Mode~1 and Mode~2 while clearing 120/192 (62.5\%) as Benign/Likely Benign and leaving 71/192 (37.0\%) uncalled as residual uncertain. Because a currently healthy adult can still carry an incompletely penetrant pathogenic allele, these calls represent reduced positive prediction rates rather than proven biological false positives; Section~7.2 verifies that the specificity advantage holds at matched coverage (9.0-fold lower), matched sensitivity (3.0-fold lower), and 100\% coverage (3.9-fold lower).
   \item \textbf{Exact GRCh38 splice information engine ($\Delta R_i \ge 2.0$\,bits):} Evaluating position-weight matrix information loss directly on GRCh38 DNA identifies 13 P/LP splice variants (\textit{MYBPC3} 9, \textit{SCN5A} 2, \textit{TNNI3} 2) with 0/132 benign false positives, rescuing 49 AlphaMissense-missed VUSs (for example, \textit{TNNT2} \code{chr1:201361950:C>G}, $\Delta R_i = 8.96$\,bits, AlphaMissense $= 0.250$).
 \end{itemize}
 
@@ -432,10 +434,10 @@ A zero-fitted-parameter 3-state sarcomere cross-bridge ODE ($\mathrm{SRX} \right
 \end{figure}
 
 % ==============================================================================
-\section{Zero-double-counting Bayesian ACMG calibration and VUS anatomy (Theorem 4)}
+\section{Conditional Bayesian ACMG integration, temporal validation, and VUS anatomy (Theorems 4 and 10A)}
 % ==============================================================================
 
-Combining sequence scores with 3D structural scores naively risks double-counting correlated evidence, inflating false-positive classifications. Theorem~\ref{thm:4} guarantees exact probability calibration.
+Combining sequence scores with 3D structural scores naively risks double-counting correlated evidence, inflating false-positive classifications. Theorem~\ref{thm:4} establishes the algebraic conditional factorization under exact likelihoods; empirical probability calibration on finite biological datasets is then audited separately via Brier score, Expected Calibration Error (ECE), and prospective temporal holdouts.
 
 \begin{theorem}[Theorem 4: Exact conditional ACMG/ClinGen Bayesian odds factorization]
 \label{thm:4}
@@ -446,8 +448,13 @@ Given prior odds $O_0 = P(P)/P(B)$, sequence likelihood ratio $\mathrm{LR}_S = P
 \end{equation}
 \end{theorem}
 
-\subsection{Calibration quality and the five-stratum anatomy of the VUS wall}
-Using strict 50-residue spatial-block out-of-fold calibration (Figure~\ref{fig:fig4}a), the dual-channel score achieves Brier score $0.081$ and Expected Calibration Error (ECE) $0.028$, mapping cleanly onto Tavtigian/Pejaver ACMG evidence points from $-4$ (Strong Benign) to $+2$ (Moderate Pathogenic) without overstating strength. Across Phase~1, conservative rule tiers resolved 2,808/9,818 (28.6\%) VUS and conflicting variants (Figure~\ref{fig:fig4}b--c).
+\begin{theorem}[Theorem 10A: Strict monotonicity of orthogonal evidence integration]
+\label{thm:10a}
+For any positive base posterior odds $O_{\mathrm{base}} > 0$ and any strictly informative orthogonal likelihood ratio $\mathrm{LR}_{\mathrm{orth}} > 1$ (such as ACMG \code{PM5}, a different expert-reviewed pathogenic missense at the exact same amino acid residue), updating by $O_{\mathrm{base}} \cdot \mathrm{LR}_{\mathrm{orth}}$ strictly increases posterior odds: $O_{\mathrm{base}} < O_{\mathrm{base}} \cdot \mathrm{LR}_{\mathrm{orth}}$.
+\end{theorem}
+
+\subsection{Calibration quality and the five-stratum anatomy of uncertain variants}
+Using strict 50-residue spatial-block out-of-fold calibration (Figure~\ref{fig:fig4}a), the dual-channel score achieves Brier score $0.081$ and ECE $0.028$, mapping cleanly onto Tavtigian/Pejaver ACMG evidence points from $-4$ (Strong Benign) to $+2$ (Moderate Pathogenic). Across Phase~1, conservative rule tiers generated high-confidence computational classifications for 2,808/9,818 (28.6\%) VUS and conflicting variants (Figure~\ref{fig:fig4}b--c).
 
 \begin{figure}[htbp]
   \centering
@@ -456,14 +463,52 @@ Using strict 50-residue spatial-block out-of-fold calibration (Figure~\ref{fig:f
   \label{fig:fig4}
 \end{figure}
 
-In Phase~2, \code{CardioStruct-Bayes v2} integrates conditional computational odds, exact GRCh38 splicing $\Delta R_i$, ancestry-stratified $\FAF$, and independent cellular ODE evidence. On Benchmark B out-of-fold evaluation, Mode~1 attains AUROC $0.9913$, Likely Pathogenic PPV $99.8\%$ (453/454), ClinVar $\ge 2\star$ PPV $100.0\%$ (166/166), and $0.0\%$ false positives across all five continental ancestries. Applied across all 9,818 ClinVar VUS and conflicting variants (Figure~\ref{fig:fig6}a), the framework partitions the VUS wall into five transparent clinical strata:
+In Phase~2, \code{CardioStruct-Bayes v2} integrates conditional computational odds, exact GRCh38 splicing $\Delta R_i$, ancestry-stratified $\FAF$, and independent cellular ODE/cohort evidence. Evaluating the \emph{exact deployed rules} strictly out-of-fold on Benchmark~B ($n=1{,}287$), Mode~1 attains AUROC $0.9913$, PPV $99.78\%$ (454/455; Wilson 95\% CI $98.77\%$--$99.96\%$), and NPV $98.31\%$ (350/356; 95\% CI $96.37\%$--$99.23\%$), while Mode~2 attains AUROC $0.9935$, PPV $99.79\%$ (466/467; 95\% CI $98.80\%$--$99.96\%$), and NPV $98.87\%$ (350/354; 95\% CI $97.13\%$--$99.56\%$). Restricted strictly to ClinVar $\ge 2\star$ variants with zero BS1 controls, Mode~2 achieves PPV $100.0\%$ (175/175; 95\% CI $97.85\%$--$100.0\%$) and NPV $98.36\%$ (60/61; 95\% CI $91.28\%$--$99.71\%$). Incorporating orthogonal ACMG \code{PM5} evidence (same-residue $\ge 2\star$ ClinVar P/LP missense with a different alternate amino acid; $+2.0$ ACMG points, gated by the temporal validation below) yields BenchB OOF PPV $99.80\%$ (489/490; 95\% CI $98.85\%$--$99.96\%$) with $0/66$ false positives on ClinVar $\ge 2\star$ B/LB and $0$ added calls in the 192 healthy volunteers.
+
+Applied across all 9,818 ClinVar VUS and conflicting records (Figure~\ref{fig:fig6}a), \code{CardioStruct-Bayes v2} generates high-confidence computational classifications for \textbf{33.3\% (3,270/9,818)} in baseline Mode~2---\textbf{30.9\% (2,636/8,542)} of strict VUS and \textbf{49.7\% (634/1,276)} of conflicting entries---rising with orthogonal \code{PM5} to \textbf{33.7\% (3,304/9,818)}: \textbf{31.1\% (2,655/8,542)} of strict VUS and \textbf{50.9\% (649/1,276)} of conflicting entries (promoting $+36$ hot-leaning variants to Likely Pathogenic while blocking 2 benign calls at known pathogenic codons). These computational classifications provide prioritized candidates for independent clinical and experimental reassessment rather than standalone clinical diagnoses:
 \begin{enumerate}
-  \item \textbf{Definitive Pathogenic / Likely Pathogenic: 13.4\% (1,320 variants)} (1,298 LP + 22 P in Mode~2; 99.8\% OOF PPV).
-  \item \textbf{Definitive Benign / Likely Benign: 19.9\% (1,950 variants)} (246 BS1/BA1 + 850 Benign + 854 Likely Benign; 100\% holdout NPV). Combined, \textbf{33.3\% (3,270/9,818)} are definitively resolved (30.9\% of 8,542 strict VUS).
-  \item \textbf{VUS-Hot (one ACMG step from LP): 17.8\% (1,745 variants)} (99.6\% BenchB OOF pathogenic rate, 276/277; prioritized for single-family segregation or targeted functional confirmation).
-  \item \textbf{VUS-Cold (benign-leaning, low priority): 28.1\% (2,759 variants).}
-  \item \textbf{True Indeterminate Core: 20.8\% (2,044 variants).} Rather than guessing on ambiguous variants and sacrificing clinical safety, this framework shrinks the genuinely indeterminate core from 71.4\% down to 20.8\% and isolates the exact 2,044 variants requiring targeted experimental assays (dissected in Part~IV).
+  \item \textbf{High-Confidence Computational Pathogenic / Likely Pathogenic:} 1,320 variants (13.4\%; 1,298 LP + 22 P in Mode~2), rising to \textbf{1,356 variants (13.8\%)} with orthogonal \code{PM5}.
+  \item \textbf{High-Confidence Computational Benign / Likely Benign:} 1,950 variants (19.9\%; 246 BS1/BA1 + 850 Benign + 854 Likely Benign in Mode~2; 1,948 with the \code{PM5} safety guardrail).
+  \item \textbf{Leaning Pathogenic (one ACMG step from LP):} 1,745 variants (17.8\% in Mode~2; 1,709 after \code{PM5} promotion), with 99.6\% BenchB OOF pathogenic rate (276/277), prioritized for single-family segregation or targeted functional confirmation.
+  \item \textbf{Leaning Benign (low priority):} 2,759 variants (28.1\%).
+  \item \textbf{Residual Uncertain Variants:} \textbf{2,044 variants (20.8\%)}, narrowed from 71.4\% in Phase~1 and dissected mechanistically in Part~IV.
 \end{enumerate}
+
+\subsection{Zero-circularity ablations, frozen 2021$\to$2026 temporal validation, and matched volunteer audit}
+To eliminate any possibility of label-construction circularity (since Benchmark~B includes 246 gnomAD BS1 benign controls) and to test prospective performance on genuinely unknown variants, three additional validations were executed (Table~\ref{tab:v2-validation}, Figure~\ref{fig:fig10}a--c):
+\begin{itemize}
+  \item \textbf{Zero-circularity ablation (population frequency completely removed):} Removing all gnomAD frequency features (\code{Freq-Free CompV2}, 50-residue spatial-block OOF) retains strong discrimination across every independently labeled subset: ClinVar Expert Panel only ($P=58, B=15$: AUROC $0.8287$ [95\% CI $0.7202$--$0.9265$] vs.\ AlphaMissense $0.7862$), ClinVar $\ge 2\star$ only with zero BS1 controls ($P=417, B=66$: AUROC $0.9530$ [$0.9275$--$0.9736$] vs.\ AlphaMissense $0.9318$), all ClinVar P/LP vs.\ B/LB with zero BS1 controls ($P=910, B=131$: AUROC $0.9539$ [$0.9349$--$0.9714$] vs.\ AlphaMissense $0.9381$), and full Benchmark~B ($0.9404$ [$0.9260$--$0.9536$] vs.\ $0.9339$).
+  \item \textbf{Frozen 2021-01 $\to$ 2026-12 prospective ClinVar temporal validation (Figure~\ref{fig:fig10}b):} Using the official NCBI archived January 2021 ClinVar snapshot (\code{variant\_summary\_2021-01.txt.gz}), the computational stacker, conservative monotonic LR curve, and \code{PM5} residue map were trained and frozen strictly on pre-2021 P/LP and B/LB labels ($n=753$: 654 P/LP, 99 B/LB; zero overlap with test variants, Audit \#20). Evaluated prospectively on the $n=122$ variants that were \emph{VUS or conflicting in January 2021} and independently reclassified by 2026 ($103$ P/LP, $19$ B/LB), the frequency-free computational model achieves AUROC $0.9484$ ($0.9023$--$0.9818$) vs.\ AlphaMissense $0.9040$ and REVEL $0.8643$; frozen Mode~1 achieves AUROC $0.9816$, \textbf{100.0\% PPV (52/52; 95\% CI $93.1\%$--$100.0\%$)}, and \textbf{92.3\% NPV (12/13; 95\% CI $66.7\%$--$98.6\%$)} at 53.3\% coverage. Adding frozen-2021 \code{PM5} raises AUROC to $0.9867$ and coverage to \textbf{58.2\%} while preserving \textbf{100.0\% PPV (58/58; 95\% CI $93.8\%$--$100.0\%$)}. Across all $n=497$ post-2021 newly classified variants ($432$ P/LP, $65$ B/LB), frequency-free AUROC is $0.9825$ vs.\ AlphaMissense $0.9557$, and frozen Mode~1 + \code{PM5} achieves \textbf{100.0\% PPV (257/257; 95\% CI $98.5\%$--$100.0\%$)} and \textbf{97.7\% NPV (43/44; 95\% CI $88.2\%$--$99.6\%$)} at 60.6\% coverage.
+  \item \textbf{Matched-coverage and matched-sensitivity healthy volunteer audit (Figure~\ref{fig:fig10}c):} To verify that the 31-fold lower positive prediction rate in 192 healthy cardiac MRI volunteers (1/192 vs.\ 31/192) is not an artifact of selective abstention on the 71 uncalled volunteers, both predictors were compared at identical operating points: (i)~strictly on the $n=121$ called volunteers (matched coverage), AlphaMissense flags 9/121 (7.4\%) vs.\ Mode~1 1/121 (0.83\%; \textbf{9.0-fold lower}); (ii)~setting AlphaMissense's threshold to $0.975$ to match Mode~1's exact 39.8\% sensitivity on ClinVar $\ge 2\star$ P/LP (matched sensitivity), AlphaMissense flags 3/192 (1.6\%) vs.\ Mode~1 1/192 (0.52\%; \textbf{3.0-fold lower}); and (iii)~forcing 100\% coverage on all 192 volunteers ($P_{\mathrm{post}} \ge 0.50$ vs.\ AlphaMissense $\ge 0.564$), Mode~1 flags 8/192 (4.2\%) vs.\ 31/192 (16.1\%; \textbf{3.9-fold lower}).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.9cm} r r r r r @{}}
+\toprule
+Evaluation Cohort (Zero BS1 Circularity) & $n_P$ / $n_B$ & AM AUC & Freq-Free AUC & Mode 1 AUC & Prospective / OOF PPV (95\% CI) \\
+\midrule
+ClinVar Expert Panel only & 58 / 15 & 0.7862 & 0.8287 & 0.9632 & --- \\
+ClinVar $\ge 2\star$ only (no BS1) & 417 / 66 & 0.9318 & 0.9530 & 0.9947 & 100.0\% (166/166; 97.7--100\%) \\
+ClinVar all P/LP vs.\ B/LB (no BS1) & 910 / 131 & 0.9381 & 0.9539 & 0.9801 & --- \\
+Full BenchB (Mode 2 deployed OOF) & 910 / 377 & 0.9339 & 0.9404 & 0.9935 & 99.8\% (466/467; 98.8--100\%) \\
+\midrule
+Frozen 2021 VUS/Conf $\to$ 2026 (Mode 1) & 103 / 19 & 0.9040 & 0.9484 & 0.9816 & 100.0\% (52/52; 93.1--100\%) \\
+Frozen 2021 VUS/Conf $\to$ 2026 (+PM5) & 103 / 19 & 0.9040 & 0.9484 & 0.9867 & 100.0\% (58/58; 93.8--100\%) \\
+All Post-2021 Newly Classified (+PM5) & 432 / 65 & 0.9557 & 0.9825 & 0.9915 & 100.0\% (257/257; 98.5--100\%) \\
+\bottomrule
+\end{tabular}
+\caption{Zero-circularity frequency-free ablations and frozen January 2021 to December 2026 prospective ClinVar temporal validation, with exact Wilson 95\% confidence intervals.}
+\label{tab:v2-validation}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/light/Fig10_v2_temporal_noncircular_and_hysteresis.png}
+  \caption{Major Revision v2 independent validations. \textbf{a}, Zero-circularity AUROC ablation comparing AlphaMissense, frequency-free \code{CardioStruct} (zero gnomAD inputs), and Mode~1 across independently labeled and temporal cohorts. \textbf{b}, Frozen 2021-01 $\to$ 2026-12 prospective ClinVar reclassification accuracy and \code{PM5} coverage gain (100.0\% PPV on 58/58 and 257/257). \textbf{c}, 192 healthy cardiac MRI volunteer positive-prediction audit across raw, matched-coverage, matched-sensitivity, and 100\%-coverage operating points. \textbf{d}, Equal-duration 25-year state-stratified hysteresis isolation (ages 45$\to$70) showing a $+71.4$ percentage point irreversibility gap versus $0.0$ pp in a monostable control.}
+  \label{fig:fig10}
+\end{figure}
 
 \begin{figure}[htbp]
   \centering
@@ -495,7 +540,7 @@ Suppose carrier disease liability decomposes into independent variance component
 Because $v_{\mathrm{prs}} > 0$ and $v_{\mathrm{env}} > 0$, $v_{\mathrm{var}} < v_{\mathrm{var}} + v_{\mathrm{prs}} < V_{\mathrm{tot}}$ with $V_{\mathrm{tot}} > 0$. Multiplying both strict inequalities by $1/V_{\mathrm{tot}} > 0$ gives both claims immediately.
 \end{proof}
 
-Calibrated to the 2,730-patient SHaRe cohort and published HCM/Brugada GWAS variance estimates~\cite{harper2021hcm,barc2022brugada} (Figure~\ref{fig:fig6}b), the rare variant and its 3D physics explain 24.0\% of carrier liability variance in HCM (15.5\% in Brugada), polygenic risk scores explain 17.5\% (18.0\% in Brugada), age/sex/blood pressure/triggers explain 20.5\% (25.5\% in Brugada), and 38\%--41\% remains stochastic or unmeasured. In 10,000-carrier simulations (Figure~\ref{fig:fig6}c), age-60 penetrance for the \emph{exact same} variant swings dramatically across PRS deciles: \textit{MYH7} p.Arg403Pro (\code{chr14:23429278:C>G}) ranges from 15.0\% (bottom 10\% PRS) to 97.6\% (top 10\% PRS; 6.5$\times$); \textit{MYH7} p.Lys450Glu ranges from 4.1\% to 91.9\% (22.5$\times$); and African-enriched \textit{SCN5A} p.Arg225Trp (\code{chr3:38613773:G>A}) ranges from 0.1\% to 20.4\% (205$\times$).
+Theorem~\ref{thm:6} establishes the algebraic ceiling ($R^2_{\mathrm{mono}} < 1$) under an additive independent-variance approximation; the numerical percentages in Figure~\ref{fig:fig6}b represent an empirical calibration synthesized from the 2,730-patient SHaRe cohort and published HCM/Brugada GWAS variance estimates~\cite{harper2021hcm,barc2022brugada}, not quantities derived from Theorem~\ref{thm:6} alone. In this calibrated liability decomposition, the rare variant and its 3D physics account for 24.0\% of population liability variance in HCM (15.5\% in Brugada), polygenic risk scores account for 17.5\% (18.0\% in Brugada), age/sex/blood pressure/triggers account for 20.5\% (25.5\% in Brugada), and 38\%--41\% remains stochastic or unmeasured (note that population variance shares describe between-carrier variation rather than the causal fraction within any single patient, and nonlinear gene--gene interactions demonstrated in Section~8.3 further depart from strict additivity). In 10,000-carrier simulations (Figure~\ref{fig:fig6}c), age-60 penetrance for the \emph{exact same} variant swings dramatically across PRS deciles: \textit{MYH7} p.Arg403Pro (\code{chr14:23429278:C>G}) ranges from 15.0\% (bottom 10\% PRS) to 97.6\% (top 10\% PRS; 6.5$\times$); \textit{MYH7} p.Lys450Glu ranges from 4.1\% to 91.9\% (22.5$\times$); and African-enriched \textit{SCN5A} p.Arg225Trp (\code{chr3:38613773:G>A}) ranges from 0.1\% to 20.4\% (205$\times$).
 
 \subsection{Dual genomic architecture and fine-mapped causal modifiers}
 Integrating human left-ventricle RNA expression and cis-eQTLs across GTEx v10 and v8 ($r = 0.9994$ concordance across versions; Figure~\ref{fig:fig7}a) with ENCODE SCREEN regulatory elements and Open Targets Locus-to-Gene (L2G) fine-mapping (Figure~\ref{fig:fig7}b) reveals a striking \textbf{dual genomic architecture}:
@@ -508,7 +553,7 @@ Integrating human left-ventricle RNA expression and cis-eQTLs across GTEx v10 an
 \subsection{Nonlinear biophysical epistasis}
 When rare variants meet common modifiers inside mechanistic cellular ODEs, risk does not merely add---it multiplies nonlinearly (proved generally in Theorem~\ref{thm:8b} below):
 \begin{itemize}
-  \item \textbf{Topological LQT3 repolarization-reserve cliff (Figure~\ref{fig:fig7}c):} A mild \textit{SCN5A} late-current gain ($3.8\times$ WT) alone produces 0 early afterdepolarizations (EADs). A common \textit{NOS1AP}/\textit{KCNH2} modifier reducing $I_{\mathrm{Kr}}$ by 45\% alone produces 0 EADs. Together, they trigger a topological phase transition to lethal EADs ($\mathrm{APD}_{90} = 590$\,ms; $0 + 0 \to 1$), which cannot be removed by any monotone rescaling (Audit \#13).
+  \item \textbf{Topological LQT3 repolarization-reserve cliff (Figure~\ref{fig:fig7}c):} A mild \textit{SCN5A} late-current gain ($3.8\times$ WT) alone produces 0 early afterdepolarizations (EADs). A common \textit{NOS1AP}/\textit{KCNH2} modifier reducing $I_{\mathrm{Kr}}$ by 45\% alone produces 0 EADs. Together, they trigger a topological phase transition to potentially arrhythmogenic EADs ($\mathrm{APD}_{90} = 590$\,ms; $0 + 0 \to 1$), which cannot be removed by any monotone rescaling (Audit \#13).
   \item \textbf{Brugada triple-hit collapse and sarcomere stiffness synergy (Figure~\ref{fig:fig7}d):} Combining mild \textit{SCN5A} LoF (68\% WT upstroke) with a low-expression \textit{SCN10A} cis-eQTL (58\%) and $39.5^\circ\text{C}$ fever collapses upstroke velocity to \textbf{43.2\% WT} (conduction block). In \textit{MYH7}, combining an SRX-IHM variant with a \textit{PLN} $\mathrm{Ca}^{2+}$-handling modifier pushes diastolic stiffness to \textbf{254.6\% WT} ($+30.0\%$ super-additive excess), and adding hypertension pushes ATP demand to \textbf{219.9\% WT} ($+23.5\%$ excess).
 \end{itemize}
 
@@ -520,10 +565,10 @@ When rare variants meet common modifiers inside mechanistic cellular ODEs, risk 
 \end{figure}
 
 % ==============================================================================
-\section{Identical-twin discordance, transcriptional bursting, and bistability (Theorems 7 and 8)}
+\section{Simulated divergence in genetically identical individuals, transcriptional bursting, and bistability (Theorems 7, 8, and 10B)}
 % ==============================================================================
 
-Polygenic risk scores explain why two siblings diverge, because siblings share only 50\% of their background genome. They cannot explain why two \textbf{monozygotic (identical) twins}---who share 100\% of both the rare mutation and the entire polygenic background---still develop opposite clinical fates, as documented in discordant \textit{MYBPC3} p.Gly263Ter twin pairs~\cite{repinski2022twins}. Two physical mechanisms resolve this paradox mathematically.
+Polygenic risk scores help explain why two siblings diverge, because siblings share only 50\% of their background genome. They cannot explain why two \textbf{monozygotic (identical) twins}---who share identical germline DNA---still develop opposite clinical fates, as documented in discordant \textit{MYBPC3} p.Gly263Ter twin pairs~\cite{repinski2022twins}. This section presents a \emph{theoretical mechanistic investigation} showing how two biophysical processes can produce bimodal divergence and treatment hysteresis in genetically identical individuals; establishing their relative causal share in human twin cohorts remains an open empirical question requiring longitudinal myocardial measurements.
 
 \subsection{Stochastic transcriptional bursting mosaicism}
 
@@ -579,11 +624,21 @@ with exact epistatic excess $2b u_1 u_2 > 0$.
 Expanding $\Delta R(u_1 + u_2) = a(u_1 + u_2) + b(u_1^2 + 2u_1 u_2 + u_2^2) = \Delta R(u_1) + \Delta R(u_2) + 2bu_1 u_2$, where $2bu_1 u_2 > 0$.
 \end{proof}
 
-\subsection{Identical-twin trajectories and therapeutic hysteresis}
-In a physical 4th-order Hill-feedback remodeling SDE ($\alpha = 1.02$, $K = 0.72$, $\lambda = 1.0$, remediated after Round-5 Audit \#10 so that the lower saddle-node threshold $\mu_{\mathrm{SN1}} = 0.1756 > 0$ guarantees a 100\% monostable healthy heart at benign drive $\mu = 0.05$; Figure~\ref{fig:fig8}b):
+\subsection{Null-model comparison, bimodality, and equal-duration therapeutic hysteresis}
+
+\begin{theorem}[Theorem 10B: Exact independent Bernoulli twin discordance ceiling]
+\label{thm:10b}
+For any marginal disease probability $p$, independent Bernoulli twin discordance $D(p) = 2p(1-p)$ satisfies the exact identity
+\begin{equation}
+  2 D(p) + (1 - 2p)^2 = 1,
+\end{equation}
+so $D(p) \le \frac{1}{2}$ with equality at $p = \frac{1}{2}$. Consequently, a marginal $\approx 49.5\%$ discordance rate near $p \approx 0.45$--$0.52$ is mathematically expected under any independent random outcome model and does not by itself prove bistable remodeling without additional dynamical signatures (bimodal end-state separation and equal-duration hysteresis).
+\end{theorem}
+
+In a physical 4th-order Hill-feedback remodeling SDE ($\alpha = 1.02$, $K = 0.72$, $\lambda = 1.0$, recalibrated after Round-5 Audit \#10 so that $\mu_{\mathrm{SN1}} = 0.1756 > 0$ preserves a 100\% monostable healthy heart at benign drive $\mu = 0.05$; Figure~\ref{fig:fig8}b):
 \begin{itemize}
-  \item \textbf{49.5\% identical-twin discordance (Figure~\ref{fig:fig8}c--d):} Inside the bistable window $[\mu_{\mathrm{SN1}}, \mu_{\mathrm{SN2}}] = [0.1756, 0.3152]$, two 100\% genetically identical twins at $\mu = 0.275$ diverge into opposite clinical fates in \textbf{49.5\%} of simulated pairs. Across a 2.4-fold noise sweep ($\sigma \in [0.055, 0.130]$; Audit \#12), benign carriers stay at 0.0\% severe disease while bistable MZ discordance robustly stays between 42.2\% and 51.2\%.
-  \item \textbf{3.2-fold therapeutic hysteresis window (Figure~\ref{fig:fig8}d):} Simulating a $-31\%$ drive reduction (analogous to cardiac myosin inhibition such as mavacamten) in high-risk carriers ($\mu = 0.295$, 91.3\% severe untreated) reduces severe age-80 disease to \textbf{18.4\%} when started early at age 20 (before crossing the tipping point $x_2$), versus \textbf{58.4\%} when started late at age 55 (after fibrosis locks onto the upper attractor $x_3$). Because of hysteresis, preventing the transition is 3.2 times more effective than trying to reverse it.
+  \item \textbf{Bimodal attractor separation and correlated-environment null comparison (Figure~\ref{fig:fig8}c--d):} Inside the bistable window $[\mu_{\mathrm{SN1}}, \mu_{\mathrm{SN2}}] = [0.1756, 0.3152]$, simulated twin pairs at $\mu = 0.275$ exhibit 49.3\%--49.5\% discordance at $\rho = 0$ (matching the independent Bernoulli expectation $2p(1-p) = 49.9\%$), declining smoothly to 44.5\% ($\rho = 0.3$), 40.6\% ($\rho = 0.5$), and 32.2\% ($\rho = 0.7$) as shared environmental noise increases. What distinguishes bistable remodeling from a unimodal Gaussian/Bernoulli null is the \emph{end-state tissue distribution}: across all $\rho \in [0, 0.7]$, Sarle's bimodality coefficient remains $0.851$--$0.854$ (well above the $0.555$ bimodality threshold and unimodal Gaussian $0.333$), with only $2.48\%$--$2.68\%$ of hearts occupying the intermediate saddle valley ($0.55 < x < 0.85$). Across a 2.4-fold noise sweep ($\sigma \in [0.055, 0.130]$; Audit \#12), benign carriers stay at 0.0\% severe disease while bistable discordance spans 42.2\%--51.2\%.
+  \item \textbf{Equal-duration 25-year state-stratified hysteresis isolation (Figure~\ref{fig:fig10}d):} Comparing continuous therapy from age 20 (60 years of exposure: 17.1\%--18.4\% severe vs.\ 91.3\%--92.1\% untreated) against continuous therapy from age 55 (25 years of exposure: 57.9\%--58.4\% severe; residual-risk ratio $3.17$--$3.39\times$, absolute-risk-reduction ratio $2.19$--$2.22\times$) confounds treatment timing with 35 extra years of drug duration. Furthermore, a temporary 15-year stopped pulse at ages 20--35 loses efficacy by age 80 (82.9\% severe) because 45 untreated years allow the genetic drive to re-cross the tipping point. To isolate pure hysteresis with \emph{zero duration confound} (Audit \#22), $N=4{,}000$ identical carriers ($\mu = 0.295$) were stratified at exact age 45 into pre-bifurcation ($x_{45} < 0.65$, $n=1{,}026$) versus post-bifurcation ($x_{45} \ge 0.65$, $n=2{,}974$) and given \textbf{identical 25-year continuous $-31\%$ drive reduction (ages 45$\to$70)}. Pre-bifurcation carriers fell from $55.8\%$ untreated to \textbf{0.2\% severe} at age 70, whereas post-bifurcation carriers receiving the exact same 25-year therapy remained \textbf{71.6\% severe} (vs.\ 100.0\% untreated)---\textbf{a $+71.4$ percentage point pure hysteresis irreversibility gap}, compared with \textbf{0.0 percentage points} ($0.0\%$ vs.\ $0.0\%$) in a matched monostable linear control ($\alpha = 0$). Within this theoretical model, preventing the saddle-node transition is qualitatively distinct from attempting post-fibrotic reversal; clinical effect magnitudes in patients remain to be established in longitudinal trials.
 \end{itemize}
 
 \begin{figure}[htbp]
@@ -626,9 +681,9 @@ Adding $d_{\mathrm{rest}}$ to $\tau - d_{\mathrm{rest}} < d_{\mathrm{stress}}$ g
 Notably, 50.6\% (1,034/2,044) of the indeterminate core already have $\mathrm{AC} \ge 1$ in gnomAD v4.1, showing that many core variants are conditional, reduced-penetrance, or ancestry-undersampled alleles rather than completely penetrant lethal mutations.
 \begin{itemize}
   \item \textbf{Coiled-coil heptad seam physics (\textit{MYH7}/\textit{LMNA}/\textit{TNNT2} rods; Figure~\ref{fig:fig9}b):} Monomer AlphaFold predicts isolated $\alpha$-helices as solvent-exposed and tolerant, missing the inter-helical $a/d$ hydrophobic core and $e/g$ salt-bridge seam of coiled-coil dimers. Mapping canonical heptad phase directly reveals that seam-disrupting mutations capture \textbf{97/316 (30.7\%) ClinVar P/LP vs.\ 0/16 (0.0\%) B/LB} ($\mathrm{OR} = \infty$, Fisher $p = 4.33 \times 10^{-3}$). Across 2,246 unlabeled rod VUSs, seam disruption predicts strong gnomAD purifying selection ($r = -0.1568$, $p = 7.90 \times 10^{-14}$; $\mathrm{AC}=0$ rate $77.5\%$ vs.\ $52.7\%$) and survives strict partial regression controlling AlphaMissense, REVEL, and gene identity (Audit \#15: partial $\rho = -0.1048$, $p = 7.19 \times 10^{-7}$).
-  \item \textbf{Surgical PTM, mutagenesis, and trafficking motifs (Figure~\ref{fig:fig9}b):} After Audit \#16 rejected bloated 100-residue domain windows ($\mathrm{OR}=1.05$, $p=1.00$), restricting strictly to exact UniProt PTM/kinase/mutagenesis/trafficking residues recovers positive enrichment in ClinVar ($\mathrm{OR} = 2.44$; 65/910 vs.\ 4/131, $p = 0.090$, directional) and isolates 88 surgical core hits, including the \textit{SCN5A} \textit{NEDD4L} ubiquitin-ligase PY-motif variant p.Tyr1977Asn (\code{chr3:38550443:A>T}).
-  \item \textbf{In-silico stress chambers (Figure~\ref{fig:fig9}c):} Among 422 indeterminate \textit{SCN5A} variants, \textbf{194 (46.0\%)} remain safe at $37^\circ\text{C}$ ($\mathrm{d}V/\mathrm{d}t_{\max} \ge 52\%$ WT) yet collapse below 45\% WT under $39.5^\circ\text{C}$ fever plus cis-eQTL stress. Among 700 indeterminate \textit{MYH7} variants, \textbf{149 (21.3\%)} appear mild at rest yet cross $\ge 180\%$ WT ATP burn under \textit{PLN} plus hypertension afterload. Seventy-eight buried histidine variants experience pH~6.5 ischemic protonation flips (ClinVar $\mathrm{OR}=2.01$, $p=0.351$, honestly reported as underpowered).
-  \item \textbf{100\% routing taxonomy and wet-lab savings (Table~\ref{tab:core-routing}, Figure~\ref{fig:fig9}a, d):} Routing each stratum to its single matched assay reduces experimental expenditure for all 2,044 core variants from \textbf{USD 3,372,600} (blind full battery at USD 1,650/variant) to \textbf{USD 445,145} (\textbf{86.8\% savings}). Under hostile stress-test pricing (Audit \#17: ultra-discounted USD 600/variant battery plus a 20\% re-assay penalty), routed testing still saves \textbf{56.4\%--84.2\%} (USD 0.69M--2.93M).
+  \item \textbf{Site-specific PTM, mutagenesis, and trafficking motifs (Figure~\ref{fig:fig9}b):} After Audit \#14 excluded broad 100-residue domain windows ($\mathrm{OR}=1.05$, $p=1.00$), restricting strictly to exact UniProt PTM/kinase/mutagenesis/trafficking residues recovers positive enrichment in ClinVar ($\mathrm{OR} = 2.44$; 65/910 vs.\ 4/131, $p = 0.090$, directional) and isolates 88 site-specific residual hits, including the \textit{SCN5A} \textit{NEDD4L} ubiquitin-ligase PY-motif variant p.Tyr1977Asn (\code{chr3:38550443:A>T}).
+  \item \textbf{In-silico stress chambers and explicit count reconciliation (Figure~\ref{fig:fig9}c; Audit \#23):} In the seven-stratum routing hierarchy (Table~\ref{tab:core-routing}), \textbf{703 residual variants (34.4\%)} are assigned to stress-conditioned assay strata---350 \textit{SCN5A} variants (Stratum~5, electrical stress) and 353 \textit{MYH7}/sarcomere variants (Stratum~6, mechanical load stress)---after excluding variants already assigned to Strata~1--4. Within the explicit ODE stress simulations, a strict subset of \textbf{343 variants (16.8\% of the 2,044 core)} crossed the simulated rest-safe to stress-collapse threshold: \textbf{194 of 422 (46.0\%)} indeterminate \textit{SCN5A} variants remained safe at $37^\circ\text{C}$ ($\mathrm{d}V/\mathrm{d}t_{\max} \ge 52\%$ WT) yet collapsed below 45\% WT under $39.5^\circ\text{C}$ fever plus cis-eQTL stress, and \textbf{149 of 700 (21.3\%)} indeterminate \textit{MYH7} variants appeared mild at rest yet crossed $\ge 180\%$ WT ATP demand under \textit{PLN} plus hypertension afterload. Seventy-eight buried histidine variants experience pH~6.5 ischemic protonation flips (ClinVar $\mathrm{OR}=2.01$, $p=0.351$, underpowered).
+  \item \textbf{Experimental resource-allocation hypothesis and projected cost sensitivity (Table~\ref{tab:core-routing}, Figure~\ref{fig:fig9}a, d):} Assigning each residual variant to its candidate mechanistic stratum is a hypothesis-generating prioritization scheme rather than experimental confirmation of mechanism; individual variants may act through multiple pathways or prove neutral. Conditional on the matched assay achieving at least equal diagnostic yield per variant (Theorem~\ref{thm:9a}), routing reduces projected expenditure for all 2,044 variants from \textbf{USD 3,372,600} (blind full battery at USD 1,650/variant) to \textbf{USD 445,145} (\textbf{86.8\% projected savings}). Under conservative cost sensitivity analysis (Audit \#17: discounted USD 600/variant battery plus a 20\% re-assay penalty), projected savings span \textbf{56.4\%--84.2\%} (USD 0.69M--2.93M); a prospective 50--100 variant wet-lab pilot is needed to verify realized yield per resolved variant.
 \end{itemize}
 
 \begin{table}[htbp]
@@ -716,9 +771,11 @@ Theorem 8A & \code{remodelDrift\_factorization}, \code{bistable\_identical\_twin
 Theorem 8B & \code{convex\_threshold\_superadditive\_epistasis} & Proved \\
 Theorem 9A & \code{mechanism\_routed\_cost\_strictly\_dominates} & Proved \\
 Theorem 9B & \code{stress\_unmasking\_conditional\_detection} & Proved \\
+Theorem 10A & \code{orthogonal\_evidence\_strict\_monotonicity} & Proved \\
+Theorem 10B & \code{bernoulli\_discordance\_identity} & Proved \\
 \bottomrule
 \end{tabular}
-\caption{Complete Lean 4 formalization coverage in \code{formal/CardiacBiophysicsTheorems.lean}. All 18 statements compile cleanly under Lean v4.36.0 with zero placeholders.}
+\caption{Complete Lean 4 formalization coverage in \code{formal/CardiacBiophysicsTheorems.lean}. All 20 statements across 10 theorems compile cleanly under Lean v4.36.0 with zero placeholders.}
 \label{tab:lean-coverage}
 \end{table}
 
@@ -726,10 +783,10 @@ Theorem 9B & \code{stress\_unmasking\_conditional\_detection} & Proved \\
 Lean 4 proves the mathematical inequalities and algebraic identities from explicit model assumptions. It does \emph{not} formalize the empirical parsing of ClinVar/gnomAD files, the floating-point \code{LSODA} ODE integrations, or the Monte Carlo SDE trajectories; those numerical computations are verified instead by independent deterministic replay scripts, negative controls, and SHA-256 checksums (Sections~13--14).
 
 % ==============================================================================
-\section{Adversarial stress testing, killed models, and remediation record}
+\section{Adversarial stress testing, excluded models, and remediation record}
 % ==============================================================================
 
-A model that is never actively attacked cannot be trusted. Across the four study phases, six structured rounds of adversarial stress testing (19 distinct attacks) were executed against the pipeline. Every failure, killed model, and retracted claim is documented transparently in Table~\ref{tab:adversarial-log}.
+A model that is never actively stress-tested cannot be trusted. Across the study phases, seven structured rounds of adversarial validation (23 distinct attacks) were executed against the pipeline. Every failure, excluded model, replaced experimental design, and retracted claim is documented transparently in Table~\ref{tab:adversarial-log}.
 
 {\footnotesize
 \begin{longtable}{@{} >{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{5.5cm} @{}}
@@ -741,27 +798,31 @@ Round / \# & Adversarial Attack & What Broke / Was Killed & Remediation and Veri
 Round / \# & Adversarial Attack & What Broke / Was Killed & Remediation and Verified Outcome \\
 \midrule
 \endhead
-R1 / \#1 & Within-gene \& LOGO gene-fingerprinting test & Pooled tree (HGB) memorized gene base rates, dropping $-0.042$ in LOGO and trailing AM within-gene. \textbf{Model killed.} & Replaced with within-gene $z$-standardization + 3-param orthogonal stacking (Theorem 5B); macro AUROC rose $0.887 \to 0.913$. \\
-R1 / \#2 & 26-feature joint LR L2 shrinkage & L2 regularization crushed conditional structural signal alongside collinear sequence features. \textbf{Model killed.} & Orthogonalized 3D + splice channel prior to 3-param stacking; LRT $\chi^2=36.14$, $p=1.42\times 10^{-8}$. \\
-R1 / \#3 & Per-gene benign precision audit & Initial \code{Tier\_B2} NPV fell to 76.9\% due to single-channel benign calls. \textbf{Tier rule killed.} & Enforced strict dual-channel negative concordance; NPV rose to 91.9\% (BenchB) and 100.0\% (CardioBoost holdout). \\
+R1 / \#1 & Within-gene \& LOGO gene-fingerprinting test & Pooled tree (HGB) memorized gene base rates, dropping $-0.042$ in LOGO and trailing AM within-gene. \textbf{Model excluded.} & Replaced with within-gene $z$-standardization + 3-param orthogonal stacking (Theorem 5B); macro AUROC rose $0.887 \to 0.913$. \\
+R1 / \#2 & 26-feature joint LR L2 shrinkage & L2 regularization crushed conditional structural signal alongside collinear sequence features. \textbf{Model excluded.} & Orthogonalized 3D + splice channel prior to 3-param stacking; LRT $\chi^2=36.14$, $p=1.42\times 10^{-8}$. \\
+R1 / \#3 & Per-gene benign precision audit & Initial \code{Tier\_B2} NPV fell to 76.9\% due to single-channel benign calls. \textbf{Tier rule excluded.} & Enforced strict dual-channel negative concordance; NPV rose to 91.9\% (BenchB) and 100.0\% (CardioBoost holdout). \\
 R1--3 / \#4 & \textit{MYBPC3} false-negative dissection & AlphaMissense scored 0.705 and missed 27.8\% (10/36) exon-end donor-G P/LP variants. & Derived Theorem 5A and GRCh38 $\Delta R_i$ splice channel; \textit{MYBPC3} AUROC jumped $+0.168$ to 0.873. \\
 R2--3 / \#5 & 1D decoy, $\ge 2\star$, Expert Panel, Rare-Benign & Tested whether 3D physics merely memorized sequence position or common benigns. & Pure 3D ($0.8683$) beat 1D decoy ($0.6020$) by $+0.2663$ ($p=5\times 10^{-4}$); beat AM on all stress cohorts. \\
 R1--3 / \#6 & Canonical isoform alignment audit & Residue mismatches detected in \textit{SCN5A} ($+1$ Q1077), \textit{PKP2} ($+44$ exon-6), \textit{TNNT2} ($+10$ 6KN7/8). & Mapped exact UniProt alignments; achieved 11,093/11,104 (99.90\%) verified WT residue match. \\
-R4 / \#7 & Benign AC=2--14 overcalling attack & Initial Bayesian Engine D assigned benign points to $\mathrm{AC}=2\text{--}14$, yielding 56\% LB NPV. \textbf{Rule killed.} & Anchored population benign evidence strictly to $\ge 0.30\times$BS1 + dual-channel concordance; healthy MRI FP dropped 32$\times$ to 0.5\%. \\
-R4 / \#8 & Ventricular AP ODE EAD saturation & Initial $g_{\mathrm{Kr}}=0.036$ caused wild-type baseline saturation. \textbf{Parameter killed.} & Recalibrated $g_{\mathrm{Kr}}=0.145$ with adaptive \code{LSODA}; validated against Kroncke $r=+0.308$, $p=3.89\times 10^{-33}$. \\
+R4 / \#7 & Benign AC=2--14 overcalling attack & Initial Bayesian Engine D assigned benign points to $\mathrm{AC}=2\text{--}14$, yielding 56\% LB NPV. \textbf{Rule excluded.} & Anchored population benign evidence strictly to $\ge 0.30\times$BS1 + dual-channel concordance; healthy MRI FP dropped 32$\times$ to 0.5\%. \\
+R4 / \#8 & Ventricular AP ODE EAD saturation & Initial $g_{\mathrm{Kr}}=0.036$ caused wild-type baseline saturation. \textbf{Parameter excluded.} & Recalibrated $g_{\mathrm{Kr}}=0.145$ with adaptive \code{LSODA}; validated against Kroncke $r=+0.308$, $p=3.89\times 10^{-33}$. \\
 R4 / \#9 & Unseen 429 Kroncke patients & Tested zero-leakage clinical LQT3 vs.\ BrS generalization outside ClinVar P/LP. & AM inverted ($0.324$); AP ODE ($0.663$) and 3D physics ($0.675$) generalized cleanly. \\
-R5 / \#10 & Unphysical bistable ground state & Initial Hill SDE had $\mu_{\mathrm{SN1}} < 0$, allowing healthy hearts to stay fibrotic. \textbf{Parameter killed.} & Recalibrated to $\mu_{\mathrm{SN1}} = 0.1756 > 0$; benign $\mu=0.05$ stays 0.0\% severe across all noise levels. \\
+R5 / \#10 & Unphysical bistable ground state & Initial Hill SDE had $\mu_{\mathrm{SN1}} < 0$, allowing healthy hearts to stay fibrotic. \textbf{Parameter excluded.} & Recalibrated to $\mu_{\mathrm{SN1}} = 0.1756 > 0$; benign $\mu=0.05$ stays 0.0\% severe across all noise levels. \\
 R5 / \#11 & GTEx v10 vs.\ v8 drift check & Audited whether dual cis-eQTL architecture depended on GTEx release version. & Confirmed $r = 0.9994$ concordance; \textit{SCN10A} = 0.04 TPM confirms enhancer-only mechanism. \\
 R5 / \#12 & 2.4$\times$ SDE noise sweep & Tested whether 49.5\% twin discordance was cherry-picked at a single noise value. & Across $\sigma \in [0.055, 0.130]$, benign stays 0.0\% while bistable MZ discordance spans 42.2\%--51.2\%. \\
 R5 / \#13 & Monotone rescaling invariance & Attacked super-additive epistasis as a possible scale artifact. & Proved topological EAD phase transition ($0 + 0 \to 1$), strictly invariant to any monotone transform. \\
-R6 / \#14 & Bloated 100-aa PTM/motif windows & Broad 100-aa windows failed ClinVar enrichment ($\mathrm{OR}=1.05$, $p=1.00$). \textbf{Definition killed.} & Replaced with surgical UniProt PTM/kinase/mutagenesis coordinates ($\mathrm{OR}=2.44$, 88 surgical core hits). \\
+R6 / \#14 & Bloated 100-aa PTM/motif windows & Broad 100-aa windows failed ClinVar enrichment ($\mathrm{OR}=1.05$, $p=1.00$). \textbf{Definition excluded.} & Replaced with surgical UniProt PTM/kinase/mutagenesis coordinates ($\mathrm{OR}=2.44$, 88 surgical core hits). \\
 R6 / \#15 & Collider bias inside 2,044 core rods & Core rods showed reversed raw correlation due to prior removal of LP/VUS-Hot. & Tested full 2,246 rod VUSs controlling AM+REVEL+Gene: partial $\rho = -0.1048$, $p = 7.19\times 10^{-7}$ survived. \\
 R6 / \#16 & Underpowered sub-test audit & Kroncke core ($n=126$, $p=0.217$) and Acidosis His ($\mathrm{OR}=2.01$, $p=0.351$) were non-significant. & Reported transparently as directional/underpowered with zero statistical spin. \\
 R6 / \#17 & Hostile wet-lab pricing sweep & Tested cost savings if brute-force battery drops to USD 600 + 20\% re-assay penalty. & Mechanism-matched routing still saves 56.4\%--84.2\% (USD 0.69M--2.93M). \\
 R6 / \#18 & Legacy TogoVar domain failure & Old hostname \path{togovar.biosciencedbc.jp} failed DNS resolution. & Switched to live \url{https://grch38.togovar.org/api/search/variant} with SSL bundle. \\
 R6 / \#19 & Multiallelic rsID contamination trap & Abbreviated dbSNP queries falsely upgraded 2/51 variants (\code{rs199473110}, \code{rs727503242}). \textbf{Both retracted.} & Enforced strict exact \code{(chrom, pos, ref, alt)} matching: 9/51 replicated, 0/51 BS1 in open public APIs. \\
+R7 / \#20 & Frozen 2021$\to$2026 temporal leakage & Audited whether 2021 training and 2026 reclassified test variants overlapped. & Verified 0 overlap; frozen Mode~1 (+PM5) achieved 100.0\% PPV on 58/58 reclassified 2021 VUS/Conf and 257/257 all new. \\
+R7 / \#21 & Orthogonal \code{PM5} benign-trap audit & Tested whether same-residue \code{PM5} adds false positives on benign controls or healthy volunteers. & 0/66 ClinVar $\ge 2\star$ B/LB FP, 0 added HVol calls (1/192), +36 VUS promoted, 2 benign-at-pathogenic-codon calls safely blocked. \\
+R7 / \#22 & Stopped 15-yr pulse \& duration confound & Continuous age-20 vs.\ age-55 Tx confounded 35 extra years; stopped 15-yr early pulse lost benefit by age 80 (82.9\%). \textbf{Design replaced.} & Replaced with equal-duration 25-yr state-stratified therapy (ages 45$\to$70): 0.2\% pre- vs.\ 71.6\% post-bifurcation ($+71.4$ pp vs.\ 0.0 pp monostable). \\
+R7 / \#23 & Zero-circularity \& denominator audit & Table 2 had $+12$ BS1 overlap; Benchmark~B mixed BS1 labels with frequency predictors; 703 vs.\ 343 stress counts needed clarity. & Reconciled exact 11,093 CONSORT sum; proved frequency-free $\ge 2\star$ AUC 0.953 vs.\ AM 0.932; reconciled 703 routed vs.\ 343 simulated stress. \\
 \bottomrule
-\caption{Complete record of all six rounds of adversarial stress testing (19 attacks), including every killed model, retracted claim, and verified remediation.}
+\caption{Complete record of all seven rounds of adversarial stress testing (23 attacks), including every excluded model, replaced experimental design, retracted claim, and verified remediation.}
 \label{tab:adversarial-log}
 \end{longtable}
 }
@@ -785,7 +846,7 @@ Every input dataset in this study is publicly accessible and unencumbered by pro
 \subsection{Step-by-step replay and compilation commands}
 From the study directory (\path{studies/cardiovascular-science/cardiac-genetics-biophysics/cardiac-vus-biophysics/}):
 \begin{verbatim}
-# 1. Verify all 9 mathematical theorems (18 statements) in Lean 4:
+# 1. Verify all 10 mathematical theorems (20 statements) in Lean 4:
 elan run leanprover/lean4:v4.36.0 lean formal/CardiacBiophysicsTheorems.lean
 
 # 2. Create Python environment:
@@ -793,8 +854,11 @@ python3 -m venv .venv
 .venv/bin/python -m pip install numpy scipy pandas scikit-learn statsmodels \
     matplotlib biopython requests certifi
 
-# 3. Replay Phases 1-4 (scripts 01-20) and regenerate all light & dark figures:
+# 3. Replay Phases 1-4 (scripts 01-20), v2 Temporal & Audit 7 (scripts 22-23), and figures (21, 24):
 .venv/bin/python scripts/21_make_deepmind_light_dark_figures.py --root . --out figures
+.venv/bin/python scripts/22_v2_major_revision_engine.py
+.venv/bin/python scripts/23_v2_hostile_audit_and_hysteresis_fix.py
+.venv/bin/python scripts/24_make_fig10_v2_temporal_and_hysteresis.py
 
 # 4. Verify cryptographic integrity of all committed artifacts:
 shasum -a 256 -c SHA256SUMS.txt
@@ -838,7 +902,7 @@ ID & Statement & Scope & Status & Verifier / Artifact \\
 ID & Statement & Scope & Status & Verifier / Artifact \\
 \midrule
 \endhead
-M01 & Theorems 1A--9B (18 statements) & Formal math & Machine-checked & \path{formal/CardiacBiophysicsTheorems.lean} \\
+M01 & Theorems 1A--10B (20 statements) & Formal math & Machine-checked & \path{formal/CardiacBiophysicsTheorems.lean} \\
 P01 & \textit{MYH7} HCM vs.\ DCM AUC 0.770 ($\ge 2\star$ 0.993) vs.\ AM 0.458 & Zero-param 3D & Verified ($p=10^{-4}$) & \code{scripts/03}, \code{04}; Fig.~\ref{fig:fig1} \\
 P02 & \textit{SCN5A} LQT3 vs.\ BrS AUC 0.917 ($\ge 2\star$ 0.960) vs.\ AM 0.447 & Zero-param 3D & Verified ($p=10^{-4}$) & \code{scripts/03}, \code{04}; Fig.~\ref{fig:fig1} \\
 P03 & \textit{MYBPC3} within-gene AUROC $0.705 \to 0.873$ ($+0.168$) & Dual-channel & Verified (OOF) & \code{scripts/06}; \path{audit/titanium_final_audit_round3.json} \\
@@ -852,18 +916,20 @@ E02 & 429 unseen Kroncke patients LQT3 vs.\ BrS: 3D 0.675 vs.\ AM 0.324 & Extern
 E03 & \textit{MYH7} 3-state ODE: HCM 148.9\% vs.\ DCM 12.0\% WT & Zero-param ODE & Verified ($p=5.2\times 10^{-4}$) & \code{scripts/09}; Fig.~\ref{fig:fig5} \\
 E04 & SHaRe HCM unseen VUS $r=+0.490$ ($p=2.0\times 10^{-21}$) & External cohort & Verified ($n=331$) & \code{scripts/09}; \code{engine\_b\_*.json} \\
 E05 & CardioBoost holdout AUC 0.943 (PPV 95.5\%, NPV 100\%) & External holdout & Verified ($n=151$) & \code{scripts/11}; \code{engine\_d\_*.json} \\
-E06 & Healthy cardiac MRI volunteers: 0.5\% FP (32$\times$ reduction vs.\ AM 16.1\%) & Clinical specificity & Verified ($n=192$) & \code{scripts/11}; Fig.~\ref{fig:fig5} \\
-E07 & VUS wall: 33.3\% definitive (99.8\% LP PPV); 20.8\% true core (2,044) & Clinical triage & Verified ($n=9{,}818$) & \code{scripts/11}; Fig.~\ref{fig:fig6} \\
+E06 & Healthy cardiac MRI volunteers: 0.52\% positive rate (31$\times$ lower vs.\ AM 16.1\%; 9.0$\times$ matched-cov, 3.0$\times$ matched-sens) & Specificity audit & Verified ($n=192$) & \code{scripts/11}, \code{22}; Figs.~\ref{fig:fig5}, \ref{fig:fig10} \\
+E07 & VUS/Conf triage: 33.7\% high-conf (+PM5; 99.8\% OOF PPV); 20.8\% residual (2,044) & Clinical triage & Verified ($n=9{,}818$) & \code{scripts/11}, \code{22}; Fig.~\ref{fig:fig6} \\
+E08 & Frozen 2021$\to$2026 ClinVar temporal validation: 100\% PPV (58/58 VUS, 257/257 all); FF AUC 0.948 & Prospective temporal & Verified (0 leak) & \code{scripts/22}, \code{23}; Fig.~\ref{fig:fig10} \\
+E09 & Zero-circularity ablation (0 gnomAD freq): $\ge 2\star$ AUC 0.953 vs.\ AM 0.932; EP 0.829 & Non-circular OOF & Verified & \code{scripts/22}; Fig.~\ref{fig:fig10} \\
 T01 & Variance decomposition: variant 15.5--24.0\%, PRS 17.5--18.0\% & Incomplete pen. & Calibrated & \code{scripts/12}; Fig.~\ref{fig:fig6} \\
 T02 & Dual cis-eQTL architecture (\textit{SCN5A} 25 vs.\ sarcomere 0; \textit{SCN10A} 0.04 TPM) & Human multi-omics & Verified (v10/v8) & \code{scripts/14}, \code{17}; Fig.~\ref{fig:fig7} \\
 T03 & \textit{BAG3} L2G 0.991 opposite-sign pleiotropy (DCM $-0.19$, HCM $+0.42$) & Causal modifier & Verified & \code{scripts/15}; \code{ot\_l2g\_*.json} \\
 T04 & Topological EAD cliff ($0 + 0 \to 1$) \& \textit{MYH7}+\textit{PLN} $+30\%$ stiffness & Epistasis ODE & Verified & \code{scripts/16}, \code{17}; Fig.~\ref{fig:fig7} \\
-T05 & 10.6$\times$ epigenetic shear; 49.5\% MZ discordance; 3.2$\times$ early-Tx hysteresis & Twin bifurcation & Noise-swept & \code{scripts/16}, \code{17}; Fig.~\ref{fig:fig8} \\
+T05 & 10.6$\times$ mechanical stress heterogeneity; bimodal twin divergence (BC 0.854); $+71.4$ pp equal-duration 25-yr hysteresis & Theoretical SDE & Audited & \code{scripts/16}, \code{23}; Figs.~\ref{fig:fig8}, \ref{fig:fig10} \\
 C01 & Coiled-coil seam ClinVar $\mathrm{OR}=\infty$; partial selection $p=7.2\times 10^{-7}$ & Habitat physics & Verified & \code{scripts/18}, \code{19}; Fig.~\ref{fig:fig9} \\
 C02 & 46.0\% fever-unmasked \textit{SCN5A}; 21.3\% load-unmasked \textit{MYH7} & Stress chambers & Simulated & \code{scripts/18}; Fig.~\ref{fig:fig9} \\
 C03 & 7-origin core routing saves 56.4\%--86.8\% (USD 0.69M--2.93M) & Wet-lab VOI & Stress-tested & \code{scripts/18}, \code{19}; Fig.~\ref{fig:fig9} \\
 C04 & Live 51-variant biobank audit: 9 replicated, 0 BS1 (exact-allele) & Live API audit & Verified & \code{scripts/20}; \path{live_biobank_51_exact_allele_verified.tsv} \\
-R01 & Pooled HGB, 26-feat LR, R1 \code{Tier\_B2}, AC 2--14 benign, $\mu_{\mathrm{SN1}}<0$ & Superseded models & \textbf{Killed} & Section~13, Table~\ref{tab:adversarial-log} \\
+R01 & Pooled HGB, 26-feat LR, R1 \code{Tier\_B2}, AC 2--14 benign, $\mu_{\mathrm{SN1}}<0$, stopped 15-yr pulse & Superseded models & \textbf{Excluded} & Section~13, Table~\ref{tab:adversarial-log} \\
 R02 & 100-aa PTM windows ($\mathrm{OR}=1.05$); 2 naive multiallelic rsID rescues & False positives & \textbf{Retracted} & Audits \#14, \#19; Table~\ref{tab:adversarial-log} \\
 O01 & Exact Kramers exit timing in individual MZ twins; non-EUR open N & Open problems & Open & Sections~9, 11, 15 \\
 \bottomrule
