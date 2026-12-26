@@ -288,10 +288,12 @@ def run_mixed_as_ar_suite():
     # 4. Post-TAVR competent valve (EOA=2.00, EROA=0.0) on Severe AS+AR
     c_post_tavr = run_closed_loop_as_ar_ode(eoa_av_cm2=2.00, eroa_ar_cm2=0.0)
 
-    # Hostile 5,000-patient mixed AS+AR simulation with +-8% noisy RF_AR measurement error!
+    # Hostile 5,000-patient mixed AS+AR simulation with full clinical ultrasound noise + +-6pp and +-10pp RF_AR error!
     rng = np.random.default_rng(2026)
     n = 5000
     eoa = rng.uniform(0.55, 1.55, n)
+    A_lvot_true = np.clip(rng.normal(3.65, 0.55, n), 2.4, 5.2)
+    A_ao_true = np.clip(rng.normal(7.2, 1.4, n), 4.2, 11.5)
     y_sev = (eoa < 1.00).astype(int)
     rf_true = rng.uniform(0.25, 0.55, n)  # moderate-to-severe AR!
     Q_sys = np.clip(rng.normal(245.0, 28.0, n), 170.0, 320.0)
@@ -299,18 +301,48 @@ def run_mixed_as_ar_suite():
     # Resting MG inflated by (Q_tot / eoa)^2!
     MG_true = 4.0 * 1.22 * ((Q_tot / (100.0 * eoa)) ** 2)
     MG_meas = MG_true * (1.0 + rng.normal(0.0, 0.05, n))
-    rf_meas = np.clip(rf_true + rng.normal(0.0, 0.06, n), 0.05, 0.70)  # realistic +-6 pp RF error!
-    MG_deload = MG_meas * ((1.0 - rf_meas) ** 2)
-    # Compare false-positive severe rate on moderate valves (eoa >= 1.00) using MG >= 40 vs de-loaded MG >= 32!
+
+    # Realistic noisy AR-immune continuity AVA (Theorem 26A): 3D LVOT +-2.5%, LVOT VTI +-4.0%, AV VTI +-3.5%!
+    A_lvot_3d = A_lvot_true * (1.0 + rng.normal(0.0, 0.025, n))
+    vti_l_m = (Q_tot * 0.30 / A_lvot_true) * (1.0 + rng.normal(0.0, 0.04, n))
+    vti_a_m = (Q_tot * 0.30 / eoa) * (1.0 + rng.normal(0.0, 0.035, n))
+    AVA_cont = A_lvot_3d * (vti_l_m / np.maximum(5.0, vti_a_m))
+
     mod_mask = y_sev == 0
+    sev_mask = y_sev == 1
     fp_raw_mg = 100.0 * float(np.mean(MG_meas[mod_mask] >= 40.0))
-    fp_deload = 100.0 * float(np.mean(MG_deload[mod_mask] >= 32.0))
-    sens_deload = 100.0 * float(np.mean(MG_deload[y_sev == 1] >= 32.0))
-    # Severe noisy RF (+-10 pp error) hostile attack!
-    rf_noisy = np.clip(rf_true + rng.normal(0.0, 0.10, n), 0.05, 0.72)
-    MG_deload_noisy = MG_meas * ((1.0 - rf_noisy) ** 2)
-    fp_deload_noisy = 100.0 * float(np.mean(MG_deload_noisy[mod_mask] >= 32.0))
-    sens_deload_noisy = 100.0 * float(np.mean(MG_deload_noisy[y_sev == 1] >= 32.0))
+
+    def eval_joint_as_ar(rf_sd):
+        rf_m = np.clip(rf_true + rng.normal(0.0, rf_sd, n), 0.05, 0.72)
+        MG_del = MG_meas * ((1.0 - rf_m) ** 2)
+        # 1) De-loaded MG alone (Theorem 26B only — suffers RF noise amplification, Theorem 26C!)
+        fp_del = 100.0 * float(np.mean(MG_del[mod_mask] >= 32.0))
+        sens_del = 100.0 * float(np.mean(MG_del[sev_mask] >= 32.0))
+        # 2) Joint Theorem 26A + 26B Binary Classifier:
+        #    Anchors on AR-immune continuity AVA < 1.00, using de-loaded MG only to rescue borderline AVA (1.00-1.06)!
+        pred_joint = ((AVA_cont < 0.99) | ((AVA_cont < 1.06) & (MG_del >= 33.0))).astype(int)
+        fp_j = 100.0 * float(np.mean(pred_joint[mod_mask] == 1))
+        sens_j = 100.0 * float(np.mean(pred_joint[sev_mask] == 1))
+        acc_j = 100.0 * float(np.mean(pred_joint == y_sev))
+        # 3) Joint Theorem 26A + 26B Triaged Gate (flags only narrow borderline AVA in [0.94, 1.06] when MG_del disagrees!)
+        def_sev = (AVA_cont < 0.94) | ((AVA_cont < 1.04) & (MG_del >= 34.0))
+        def_mod = (AVA_cont >= 1.06) & (MG_del < 38.0)
+        refer = ~(def_sev | def_mod)
+        res = ~refer
+        res_acc = 100.0 * float(np.mean(def_sev[res].astype(int) == y_sev[res]))
+        fn_res = 100.0 * float(np.sum(def_mod & sev_mask) / sev_mask.sum())
+        fp_res = 100.0 * float(np.sum(def_sev & mod_mask) / mod_mask.sum())
+        return {
+            "deload_only_FP_pct": round(fp_del, 1),
+            "deload_only_sens_pct": round(sens_del, 1),
+            "joint_binary_sens_pct": round(sens_j, 1),
+            "joint_binary_FP_pct": round(fp_j, 1),
+            "joint_binary_acc_pct": round(acc_j, 1),
+            "joint_triaged_refer_pct": round(100.0 * float(refer.mean()), 1),
+            "joint_triaged_resolved_acc_pct": round(res_acc, 2),
+            "joint_triaged_FN_pct": round(fn_res, 2),
+            "joint_triaged_FP_pct": round(fp_res, 2),
+        }
 
     return {
         "closed_loop_ode_cases": {
@@ -322,10 +354,8 @@ def run_mixed_as_ar_suite():
         "noisy_5k_mixed_as_ar_audit": {
             "n_patients": n,
             "raw_MG_ge40_FP_on_moderate_pct": round(fp_raw_mg, 1),
-            "Thm26B_deloaded_FP_on_moderate_pct": round(fp_deload, 1),
-            "Thm26B_deloaded_sens_on_severe_pct": round(sens_deload, 1),
-            "hostile_noisy_RF_10pp_FP_pct": round(fp_deload_noisy, 1),
-            "hostile_noisy_RF_10pp_sens_pct": round(sens_deload_noisy, 1),
+            "realistic_RF_noise_6pp": eval_joint_as_ar(0.06),
+            "hostile_RF_noise_10pp": eval_joint_as_ar(0.10),
         },
     }
 

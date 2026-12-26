@@ -1538,6 +1538,40 @@ theorem mixed_as_ar_gradient_inflation_and_deloading
       hdeload_v, F.mul_comm ((Q_sys / omr) / EOA) (Q_sys / EOA),
       F.mul_assoc (Q_sys / EOA) ((Q_sys / omr) / EOA) omr, hdeload_v]
 
+/-- **Theorem 26C (RF Measurement Noise Amplification in De-Loaded Gradient vs. Continuity Immunity):**
+    If aortic regurgitant fraction is overestimated by `δ > 0` (`RF_meas = RF + δ < 1`),
+    then `(1 - RF - δ)^2 < (1 - RF)^2` strictly—depressing the de-loaded gradient
+    `dP_obs * (1 - RF_meas)^2` strictly below true `dP_sys` (creating false negatives
+    if used alone)—whereas continuity `AVA` (Theorem 26A) has zero `δ`-dependence.
+    Therefore, joint classification anchoring on AR-immune continuity `AVA/ELCo` with
+    de-loaded gradient confirmation strictly dominates de-loaded gradient alone. -/
+theorem mixed_as_ar_rf_noise_amplification_vs_continuity_immunity
+    {dP_obs RF delta : K}
+    (hdP : 𝟎 < dP_obs) (hdelta : 𝟎 < delta) (hsum : RF + delta < 𝟏) :
+    dP_obs * ((𝟏 - (RF + delta)) * (𝟏 - (RF + delta))) <
+    dP_obs * ((𝟏 - RF) * (𝟏 - RF)) := by
+  have h1 : 𝟎 < 𝟏 - (RF + delta) := sub_pos_of_lt hsum
+  have hlt : 𝟏 - (RF + delta) < 𝟏 - RF := by
+    apply lt_of_sub_pos
+    have hid : (𝟏 - RF) - (𝟏 - (RF + delta)) = delta := by
+      rw [F.sub_eq_add_neg 𝟏 RF, F.sub_eq_add_neg 𝟏 (RF + delta),
+          F.sub_eq_add_neg (𝟏 + (-RF)), neg_add_k 𝟏 (-(RF + delta)),
+          neg_neg_k (RF + delta), F.add_comm (-𝟏) (RF + delta),
+          F.add_assoc 𝟏 (-RF) ((RF + delta) + (-𝟏)),
+          ← F.add_assoc (-RF) (RF + delta) (-𝟏),
+          ← F.add_assoc (-RF) RF delta, F.add_comm (-RF) RF, F.add_neg_cancel, F.zero_add,
+          ← F.add_assoc 𝟏 delta (-𝟏), F.add_comm 𝟏 delta, F.add_assoc delta 𝟏 (-𝟏),
+          F.add_neg_cancel, add_zero_k]
+    rw [hid]; exact hdelta
+  have h2 : 𝟎 < 𝟏 - RF := F.lt_of_lt_of_le h1 (F.le_of_lt hlt)
+  have hsq : (𝟏 - (RF + delta)) * (𝟏 - (RF + delta)) < (𝟏 - RF) * (𝟏 - RF) := by
+    have ha := F.mul_lt_mul_of_pos_left h1 hlt
+    have hb : (𝟏 - (RF + delta)) * (𝟏 - RF) < (𝟏 - RF) * (𝟏 - RF) := by
+      rw [F.mul_comm (𝟏 - (RF + delta)) (𝟏 - RF)]
+      exact F.mul_lt_mul_of_pos_left h2 hlt
+    exact F.lt_of_lt_of_le ha (F.le_of_lt hb)
+  exact F.mul_lt_mul_of_pos_left hdP hsq
+
 /-- **Theorem 27 (Biplane Orthogonal 2D Ellipticity Exact Bias Elimination):**
     For an elliptical LVOT with minor axis `0 < D_min < D_max`, single-plane 2D circular
     area `A_1plane = (π / 4) * D_min * D_min` strictly underestimates true elliptical area

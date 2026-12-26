@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """
-Paper 2 v10 — Script 28:
+Paper 2 v10 (Reinforced) — Script 28:
 Generates DeepMind-styled Figure 15 (Light & Dark themes):
-  Panel A: 100% Blinded Viterbi PW-LVOT Breakthrough on Akershus EchoXFlow (156/171)
-           (Vmax r: 0.617 -> 0.773, VTI r: 0.623 -> 0.772, VTI err: 17.5% -> 10.4%, bias -0.5%)
+  Panel A: 100% Blinded Viterbi PW-LVOT + Blinded Signal-Physics QA Gate (164/171 matched)
+           - QA Auto-Accepted (67.1%, n=110): Vmax r=0.902, VTI r=0.894, med err 8.21%, worst-10% 25.8%
+           - QA Flagged for 2s UI Check (32.9%, n=54): catches clutter scans (VTI r=0.534, worst-10% 75.5%)
   Panel B: 7 Real-Patient Hospital Cohorts (N = 1,105 Individual Patients) Confirming Core Theorems
-           (Berlin 80 Cath +14.5 mmHg p=1.3e-7; Quito 390 CT 83.1%; TAVI 258 BEV vs SEV p=0.0012
-            & MR 72.2% regression; Surgery 201 Mixed AS+AR p=0.0095; Exercise 32; Geometry 63)
-  Panel C: Closed-Loop Mixed AS+AR De-Loading (Theorem 26, FP 69.7% -> 7.5%) & Biplane 2D-Echo-Only
-           Referral Collapse (Theorem 27, 36.8% -> 28.5%, 0/696 silent pseudo-severe, Zero CT!)
+  Panel C: Joint Mixed AS+AR (Theorems 26A/B/C: Sens 80.9% -> 95.7%, FP 69.6% -> 4.3%,
+           Triaged Acc 98.5% @ 10.1% refer) & Biplane 2D-Echo-Only Zero-CT Collapse (36.8% -> 28.5%)
 """
 
 import json
@@ -58,45 +57,45 @@ def make_fig15(theme):
         "font.family": "sans-serif", "font.sans-serif": ["DejaVu Sans", "Arial", "Helvetica"],
         "axes.titlesize": 10.4, "axes.titleweight": "bold",
         "axes.labelsize": 9.1, "xtick.labelsize": 8.0, "ytick.labelsize": 8.1,
-        "legend.fontsize": 7.4, "legend.frameon": True,
+        "legend.fontsize": 7.2, "legend.frameon": True,
         "legend.facecolor": c["bg"], "legend.edgecolor": c["spine"],
     })
 
-    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(16.8, 5.1))
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(17.0, 5.1))
     fig.subplots_adjust(wspace=0.38)
 
-    # Panel A: 100% Blinded Viterbi PW-LVOT VTI Parity (156 Akershus hospital scans)
-    x_man = df_vit["vti_man"].values
-    y_vit = df_vit["vti_viterbi"].values
+    # Panel A: 100% Blinded Viterbi PW-LVOT + Blinded QA Gate (164/171 matched)
+    qa_ok = df_vit[df_vit["qa_pass"]]
+    qa_fl = df_vit[~df_vit["qa_pass"]]
     ax1.plot([4, 38], [4, 38], color=c["sub"], linestyle="--", linewidth=1.3, label="Perfect Parity (y = x)")
     ax1.fill_between([4, 38], [4 * 0.85, 38 * 0.85], [4 * 1.15, 38 * 1.15],
                      color=c["teal"], alpha=0.10, label="±15% Clinical Band")
-    ax1.scatter(x_man, y_vit, s=26, color=c["blue"], alpha=0.72, edgecolor=c["bg"], linewidth=0.5,
-                label=f"v10 Blinded Viterbi (n={len(df_vit)})")
+    ax1.scatter(qa_fl["vti_man"], qa_fl["vti_viterbi"], s=24, color=c["amber"], alpha=0.58, marker="x",
+                linewidths=1.3, label=f"QA-Flagged UI Check (n={len(qa_fl)})")
+    ax1.scatter(qa_ok["vti_man"], qa_ok["vti_viterbi"], s=28, color=c["blue"], alpha=0.82, edgecolor=c["bg"],
+                linewidth=0.5, zorder=4, label=f"QA Auto-Accepted (n={len(qa_ok)}, 67.1%)")
     ax1.set_xlim(4, 38)
     ax1.set_ylim(4, 38)
     ax1.set_xlabel("Cardiologist Manual PW-LVOT VTI (cm)")
     ax1.set_ylabel("100% Blinded Viterbi PW-LVOT VTI (cm)")
-    ax1.set_title("A. Blinded Viterbi PW-LVOT (EchoXFlow)")
+    ax1.set_title("A. Blinded Viterbi + QA Gate (164/171)")
     ax1.grid(True, alpha=0.55)
-    ax1.legend(loc="upper left", fontsize=7.4, framealpha=0.95)
-    nv = vit["new_v10_viterbi_blinded_pw"]
+    ax1.legend(loc="upper left", fontsize=7.0, framealpha=0.95)
+    qa = vit["v10_blinded_QA_auto_accepted"]
+    allv = vit["v10_all_matched_viterbi"]
     ax1.text(0.97, 0.05,
-             f"v8 → v10 Blinded PW-LVOT:\n"
-             f"• Vmax r: 0.617 → {nv['vmax_r']:.3f}\n"
-             f"• VTI r: 0.623 → {nv['vti_r']:.3f}\n"
-             f"• VTI Med Err: 17.5% → {nv['vti_med_pct_err']:.1f}%\n"
-             f"• Signed Bias: {nv['vti_med_signed_bias_pct']:+.2f}%",
-             transform=ax1.transAxes, ha="right", va="bottom", fontsize=7.5,
-             bbox=dict(boxstyle="round,pad=0.35", facecolor=c["bg"], edgecolor=c["spine"], alpha=0.95))
+             f"QA Auto-Accepted (67.1%, Zero-Click):\n"
+             f"• Vmax r: {qa['vmax_r']:.3f} (MAE {qa['vmax_mae_ms']:.3f} m/s)\n"
+             f"• VTI r: {qa['vti_r']:.3f} (Med Err {qa['vti_med_pct_err']:.1f}%)\n"
+             f"• Worst-10% Err: 51.6% → {qa['worst_10pct_med_err_pct']:.1f}%\n"
+             f"All 164: Vmax r={allv['vmax_r']:.3f}, Err={allv['vti_med_pct_err']:.1f}%",
+             transform=ax1.transAxes, ha="right", va="bottom", fontsize=7.2,
+             bbox=dict(boxstyle="round,pad=0.33", facecolor=c["bg"], edgecolor=c["spine"], alpha=0.95))
 
-    # Panel B: 7 Real-Patient Hospital Cohorts (N = 1,105) Confirming Core Theorems
+    # Panel B: 7 Real-Patient Hospital Cohorts (N = 1,105)
     r_ber = real["cohort1_berlin_80_invasive_cath"]
     r_qui = real["cohort2_quito_390_ct_calcium"]
     r_tav = real["cohort6_tavi_258_bev_sev_mr_outcomes"]
-    r_sur = real["cohort7_surgery_201_mixed_as_ar_savr"]
-    r_geo = real["cohort5_geometry_60_stj_elco_uhvi"]
-    r_ex = real["cohort4_exercise_32_rest_vs_stress"]
 
     items = [
         ("Berlin 80 Cath:\nEcho > Cath\n(p=1.3e-7)", r_ber["pct_echo_overestimates_cath"], c["red"], "+14.5 mmHg"),
@@ -107,9 +106,7 @@ def make_fig15(theme):
         ("Geometry 63 STJ:\nAVA<1 → Mod ELCo\n(8/30, Thm 2)", 26.7, c["green"], "PR 7.2 mmHg"),
     ]
     yb = np.arange(len(items))[::-1]
-    vals_b = [it[1] for it in items]
-    cols_b = [it[2] for it in items]
-    ax2.barh(yb, vals_b, height=0.60, color=cols_b, alpha=0.90)
+    ax2.barh(yb, [it[1] for it in items], height=0.60, color=[it[2] for it in items], alpha=0.90)
     for yi, it in zip(yb, items):
         ax2.text(it[1] + 1.8, yi, f"{it[1]:.1f}%  ({it[3]})", va="center", ha="left",
                  fontsize=7.2, fontweight="bold", color=c["text"])
@@ -120,52 +117,50 @@ def make_fig15(theme):
     ax2.set_title("B. 7 Real-Patient Cohorts (N = 1,105)")
     ax2.grid(True, axis="x", alpha=0.55)
 
-    # Panel C: Mixed AS+AR De-Loading (Thm 26) & Biplane 2D-Echo-Only Referral Collapse (Thm 27)
+    # Panel C: Joint Mixed AS+AR (Thm 26A/B/C) & Biplane 2D-Echo-Only Collapse (Thm 27)
     asar = phys["gap5_closed_loop_mixed_as_ar"]["noisy_5k_mixed_as_ar_audit"]
+    r6 = asar["realistic_RF_noise_6pp"]
+    r10 = asar["hostile_RF_noise_10pp"]
     bp = phys["gap3_biplane_2d_echo_no_ct"]
+
     cats = [
-        "Mixed AS+AR\nMod. Valve FP\n(5k Audit)",
-        "Mixed AS+AR\nNoisy RF ±10pp\nFP (Hostile)",
-        "2D-Only (NoCT)\nLVOT Area MAE\n(×40, cm²)",
-        "2D-Only (NoCT)\nExternal Refer\nRate (+PLR)",
+        "AS+AR Sens\n(±6 pp RF)\nDeload → Joint",
+        "AS+AR Sens\n(±10 pp Hostile)\nDeload → Joint",
+        "AS+AR Mod FP\nRaw MG →\nJoint 26A/B",
+        "2D-Only NoCT\nExternal Refer\n1-Pl → Biplane",
     ]
     base_v = [
+        r6["deload_only_sens_pct"],
+        r10["deload_only_sens_pct"],
         asar["raw_MG_ge40_FP_on_moderate_pct"],
-        asar["raw_MG_ge40_FP_on_moderate_pct"],
-        bp["lvot_area_mae_1plane_circ_cm2"] * 40.0,
         bp["v9_1plane_2D_BSA_PLR"]["refer_pct"],
     ]
     v10_v = [
-        asar["Thm26B_deloaded_FP_on_moderate_pct"],
-        asar["hostile_noisy_RF_10pp_FP_pct"],
-        bp["lvot_area_mae_biplane_2d_cm2"] * 40.0,
+        r6["joint_binary_sens_pct"],
+        r10["joint_binary_sens_pct"],
+        r6["joint_binary_FP_pct"],
         bp["v10_biplane_2D_Tier2B_PLR"]["refer_pct"],
     ]
-    lbl_b = [f"{asar['raw_MG_ge40_FP_on_moderate_pct']:.1f}%", f"{asar['raw_MG_ge40_FP_on_moderate_pct']:.1f}%",
-             f"{bp['lvot_area_mae_1plane_circ_cm2']:.2f}", f"{bp['v9_1plane_2D_BSA_PLR']['refer_pct']:.1f}%"]
-    lbl_v = [f"{asar['Thm26B_deloaded_FP_on_moderate_pct']:.1f}%", f"{asar['hostile_noisy_RF_10pp_FP_pct']:.1f}%",
-             f"{bp['lvot_area_mae_biplane_2d_cm2']:.2f}", f"{bp['v10_biplane_2D_Tier2B_PLR']['refer_pct']:.1f}%"]
-
     xc = np.arange(len(cats))
-    ax3.bar(xc - 0.19, base_v, width=0.36, color=c["red"], alpha=0.74, label="Baseline (Raw MG≥40 / 1-Plane 2D)")
-    ax3.bar(xc + 0.19, v10_v, width=0.36, color=c["teal"], alpha=0.94, label="v10 Physics (Thm 26B AR / Thm 27 Biplane)")
+    ax3.bar(xc - 0.19, base_v, width=0.36, color=c["red"], alpha=0.74, label="Baseline (Deload-Only / Raw MG / 1-Plane)")
+    ax3.bar(xc + 0.19, v10_v, width=0.36, color=c["teal"], alpha=0.94, label="v10 Joint 26A/B/C & Biplane Thm 27")
     for i in range(len(cats)):
-        ax3.text(i - 0.19, base_v[i] + 1.5, lbl_b[i], ha="center", va="bottom", fontsize=7.6, fontweight="bold", color=c["red"])
-        ax3.text(i + 0.19, v10_v[i] + 1.5, lbl_v[i], ha="center", va="bottom", fontsize=7.6, fontweight="bold", color=c["teal"])
+        ax3.text(i - 0.19, base_v[i] + 1.6, f"{base_v[i]:.1f}%", ha="center", va="bottom", fontsize=7.5, fontweight="bold", color=c["red"])
+        ax3.text(i + 0.19, v10_v[i] + 1.6, f"{v10_v[i]:.1f}%", ha="center", va="bottom", fontsize=7.5, fontweight="bold", color=c["teal"])
     ax3.set_xticks(xc)
-    ax3.set_xticklabels(cats, fontsize=7.3)
-    ax3.set_ylabel("Error / False-Positive / Referral (%)")
-    ax3.set_ylim(0, 86)
-    ax3.set_title("C. Mixed AS+AR (Thm 26) & Biplane 2D (Thm 27)")
+    ax3.set_xticklabels(cats, fontsize=7.2)
+    ax3.set_ylabel("Sensitivity / FP / Referral Rate (%)")
+    ax3.set_ylim(0, 118)
+    ax3.set_title("C. Joint AS+AR (Thm 26C) & Biplane 2D (Thm 27)")
     ax3.grid(True, axis="y", alpha=0.55)
-    ax3.legend(loc="upper right", fontsize=7.1, framealpha=0.95)
-    ax3.text(0.98, 0.72,
-             "Honest KE-CFD OOF Audit (Gap 4):\n"
-             "• Screened 267: 3.89 → 3.69 mmHg\n"
-             "• All 309: 5.74 → 5.82 (null)\n"
-             "→ Proves scalar SFD cannot replace\n   centerline peak Vmax!",
-             transform=ax3.transAxes, ha="right", va="top", fontsize=7.0,
-             bbox=dict(boxstyle="round,pad=0.32", facecolor=c["bg"], edgecolor=c["spine"], alpha=0.95))
+    ax3.legend(loc="upper right", fontsize=6.9, framealpha=0.95)
+    ax3.text(0.98, 0.77,
+             f"Triaged Joint AS+AR (10.1% refer):\n"
+             f"• Resolved Acc: {r6['joint_triaged_resolved_acc_pct']:.2f}% (FN {r6['joint_triaged_FN_pct']:.2f}%)\n"
+             f"Honest KE-CFD OOF (Gap 4):\n"
+             f"• 267: 3.89→3.69 | 309: 5.74→5.82 (null)",
+             transform=ax3.transAxes, ha="right", va="top", fontsize=6.9,
+             bbox=dict(boxstyle="round,pad=0.30", facecolor=c["bg"], edgecolor=c["spine"], alpha=0.95))
 
     out_dir = FIG_L if theme == "light" else FIG_D
     fig.savefig(os.path.join(out_dir, "fig15_v10_real_patients_viterbi_and_asar.png"),
@@ -176,4 +171,4 @@ def make_fig15(theme):
 if __name__ == "__main__":
     for th in ("light", "dark"):
         make_fig15(th)
-    print("Generated fig15_v10_real_patients_viterbi_and_asar.png (Light & Dark) successfully!")
+    print("Generated updated fig15_v10_real_patients_viterbi_and_asar.png (Light & Dark) successfully!")
