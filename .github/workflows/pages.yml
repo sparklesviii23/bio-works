@@ -10,7 +10,7 @@ on:
     branches: [main]
     paths:
       - 'site/**'
-      - 'rna-designability/companion-app/**'
+      - 'studies/molecular-biology/rna-design/rna-designability/companion-app/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -35,7 +35,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Solver, CLI agreement and bundle freshness
-        working-directory: rna-designability/companion-app
+        working-directory: studies/molecular-biology/rna-design/rna-designability/companion-app
         run: node test_solver.mjs
 
   deploy:
@@ -52,7 +52,7 @@ jobs:
           mkdir -p _site
           cp -R site/. _site/
           mkdir -p _site/rna-designability
-          cp -R rna-designability/companion-app/. _site/rna-designability/
+          cp -R studies/molecular-biology/rna-design/rna-designability/companion-app/. _site/rna-designability/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

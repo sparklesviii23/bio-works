@@ -1,0 +1,225 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{153D50}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={Memory limits of complex synapses at early and late times},pdfauthor={Pomirleanu Vlad-Andrei}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Synaptic memory\quad Finite-state models}\fancyhead[R]{\small Technical report}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\newcommand{\exact}{\textsf{\textbf{exact}}}
+\newcommand{\order}{\textsf{\textbf{order}}}
+\newcommand{\open}{\textsf{\textbf{open}}}
+\newcommand{\env}{\mathcal E}
+\newcommand{\proofs}[1]{\textnormal{[Proofs, \S#1]}}
+\newcommand{\repo}[2]{\href{https://github.com/sparklesviii23/bio-works/blob/main/studies/neuroscience/synaptic-plasticity/synaptic-memory-limit/#1}{#2}}
+\begin{document}
+{\small\sffamily\color{ink} COMPUTATIONAL NEUROSCIENCE\hfill 25 December 2026}\par
+{\LARGE\bfseries\raggedright Memory limits of complex synapses\\ at early and late times\par}
+\vspace{3pt}
+\textbf{Pomirleanu Vlad-Andrei}\hfill{\small Research draft}
+
+\textbf{Abstract.} A synapse receives a sequence of independent signals. Its measured weight has two values, but several internal states can have the same weight. How much evidence of one past signal can those states retain?
+At short delays the best two-state rule simply copies the last signal. A fourth state changes the first delay at which that rule loses optimality. At a delay of order \(M^2\) events, a synapse with \(M\) states can retain a signal of order \(1/M\), even if the response is concentrated in a brief peak. At much longer delays, the optimal coefficient grows as \(0.05740650897\ldots\,M^{3/2}\). The proposed late bound of Lahiri and Ganguli holds through seven states. An eight-state cycle exceeds it. [1,2]
+
+\section*{1\quad Model and status}
+An input \(\xi=+1\) initiates potentiation with probability \(f\). An input \(\xi=-1\) initiates depression with probability \(1-f\). The corresponding transition matrices \(P,D\) have nonnegative entries and unit row sums. Put \(K=fP+(1-f)D\). Immediately before the tracked input, the state has a stationary law \(\pi K=\pi\). The column \(w\) assigns weight \(+1\) or \(-1\) to each state.
+
+Let \(t\) be the mean number of subsequent events. For a Poisson process of rate \(r\) and a physical delay \(\tau\), \(t=r\tau\). If \(X_t\) denotes the state at observation, the signal is
+\[
+ S(t)=\operatorname{Cov}(\xi_0,w(X_t))
+     =2f(1-f)\pi(P-D)e^{t(K-I)}w,\qquad
+ \env_M(t)=\sup_{\text{at most }M\text{ states}} S(t).
+\]
+The supremum ranges over the input probability, the two updates, the binary weights and the stationary law. Each age can have a different maximizing model. The normalization is the signal per \(\sqrt N\) for \(N\) synapses under equation (47) of [2].
+
+The two branches of [1] refer to ages up to and beyond \(M-1\) events. Section 4 gives their formulas. A failure in the table means that for every sufficiently large target age there is an admissible model exceeding the proposed bound.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule
+States & Unrestricted updates & Weight-monotone updates\\\midrule
+\(2\) through \(7\)& Both branches of [1] hold & Both branches hold\\
+\(8\)& Late branch fails & Late branch remains \open\\
+\(9\) or more & Late branch fails & Late branch fails\\\bottomrule
+\end{tabularx}\end{center}
+Weight monotonicity means that potentiation cannot lower the weight and depression cannot raise it. This restriction concerns an individual update. The memory curve itself can rise.
+
+\newpage
+\section*{2\quad When an older input first helps}
+A fair two-state device sets its weight equal to the latest input. The tracked input survives precisely when no further event occurs. That event has probability \(e^{-t}\). After any later event the output is independent of the tracked input. Hence \(S(t)=e^{-t}\).
+
+\textbf{The first competing rule.}
+Write \(b_j=1\) for a potentiating input \(j\) events before the present, with \(b_0\) the newest. One four-state rule gives a positive weight if
+\[
+ b_0=1\qquad\text{or}\qquad b_1=b_2=1 .
+\]
+A single depression after two potentiations therefore leaves the weight positive. The rule sometimes loses information about the newest input. In exchange it retains information about two older ones.
+
+\textbf{Calculation.} Let \(c_j\) be the covariance of the current weight with the input sign \(j\) events ago. Independence of the Poisson count gives
+\[
+ S(t)=e^{-t}\sum_{j\ge0}\frac{t^j}{j!}c_j .
+\]
+For \(q=1-f\) and \(u=fq\), the four-state rule has \(c_0=4u(1-f^2)\), \(c_1=c_2=4u^2\) and all other \(c_j=0\). For instance, the newest bit decides the output unless the previous two are both positive. Its probability of deciding is \(1-f^2\). The second bit decides only when \(b_0=0\) and \(b_2=1\), an event of probability \(qf\). The third bit has the same influence.
+
+\textbf{Short-delay optimum (\exact).}
+Define three competing scores after removal of the common factor \(e^{-t}\).
+\[
+ \begin{aligned}
+ G(t,f)&=4u[1-f^2+u(t+t^2/2)],\\
+ R(t,f)&=\frac{4u}{1-u}\,[q\cosh(t\sqrt u)+\sqrt u\sinh(t\sqrt u)],\\
+ O(t)&=\frac{16}{27}(1+t).
+ \end{aligned}
+\]
+Here \(G\) is the rule above. The three-state rule \(R\) steps right on a positive input and left on a negative input, staying put at a blocked endpoint. Only its leftmost state has negative weight. The score \(O\) requires at least one of the newest two bits to be positive.
+For \(0\le t\le0.815\), the unrestricted optimum is
+\[
+ e^t\env_M(t)=
+ \begin{cases}
+  1 & M=2,\\
+  \max\{1,\max_f R(t,f),O(t)\}& M=3,\\
+  \max\{1,\max_f G(t,f),O(t)\}&M\ge4 .
+ \end{cases}
+\]
+All maxima in \(f\) use \([0,1/2]\) by sign symmetry. The first crossings are \(0.65666116015\ldots\) for three states and \(0.632065586\ldots\) for four or more. At \(t=0.64\), a fourth state already improves the optimum. A third state alone gives no improvement. \proofs{2--3}
+
+\textbf{Other ages.} The companion volume gives an error-controlled series and a finite implicit formula using isolated roots. Both cover every finite \(M,t\). The root systems may be large. \proofs{4--5}
+
+\newpage
+\section*{3\quad The height of a brief peak}
+A bound on the area under a response curve leaves open the height of a narrow peak. For example, decreasing the width of a rectangular pulse by a factor of ten allows its height to increase tenfold at fixed area. A pointwise memory bound needs information about the evolution of the internal states.
+
+\textbf{Two ways to lose a memory.} The Poisson count makes the position of the tracked input uncertain. Even a machine with a long record has to decide which input to report. A second loss occurs when different histories arrive at the same internal state. No future update can distinguish those histories from that state alone.
+
+\textbf{A decreasing quantity.}
+Set \(T_s=e^{s(K-I)}\) and \(q_{ij}=\pi_iK_{ij}\). Compare two copies starting at the ends of a transition. The quantity
+\[
+ V(s)=\sum_{ij}q_{ij}\|T_s(i,\cdot)-T_s(j,\cdot)\|_1
+\]
+averages their remaining distinguishability. Stationarity permits subtraction of the propagated weight at the source of each transition. Taking absolute values then gives \(|S(s)|\le V(s)\). A stochastic matrix contracts the \(\ell^1\) distance between probability rows. Applying \(T_a\) to both rows proves \(V(s+a)\le V(s)\). Consequently
+\[
+             t|S(t)|\le tV(t)\le\int_0^t V(s)\,ds .
+\]
+This argument allows \(S\) to increase. The proof bounds the integral by sorting the state probabilities relative to their stationary masses and estimating how quickly their differences decay. \proofs{9}
+
+\textbf{Uniform estimates (\order).}
+The notation \(A\asymp B\) means that \(A/B\) lies between two positive constants independent of both \(M\) and \(t\). For all \(M\ge2\),
+\[
+ \env_M(t)\asymp
+ \begin{cases}
+ 1 & 0\le t\le1,\\
+ \min\{t^{-1/4},\sqrt{(1+\log(M/\sqrt t))/t}\}
+     &1\le t\le M^2,\\
+ M^{1/3}t^{-2/3} & M^2\le t\le M^{7/2},\\
+ M^{3/2}/t & t\ge M^{7/2}.
+ \end{cases}
+\]
+At \(t=M^2\) the logarithm vanishes and both adjacent estimates give \(1/M\). For \(t\) between any two fixed positive multiples of \(M^2\), the same order holds. The constants can then depend on the two multiples.
+
+\textbf{Attainment.} A reflecting chain retains the required signal near \(M^2\). At greater ages, timing stages delay the return to a reflecting walk. Varying the number of stages gives the middle power \(t^{-2/3}\). The two late orders also hold with weight-monotone updates. \proofs{9, 13--15}
+
+\newpage
+\section*{4\quad The first violation of the proposed bound}
+Lahiri and Ganguli [1] proposed the upper envelope
+\[
+ L_M(t)=
+ \begin{cases}
+ e^{-t/(M-1)}&0\le t\le M-1,\\
+ (M-1)/(et)&t\ge M-1 .
+ \end{cases}
+\]
+The first branch holds for every state count. For \(2\le M\le7\), the late coefficient \((M-1)/e\) is also sharp. \proofs{6--8, 17--20}
+
+\textbf{What the area estimate implies.}
+If \(S(t)=\sum_a c_a e^{-t/\tau_a}\) with \(c_a\ge0\) and \(\tau_a>0\), then each term satisfies \(t e^{-t/\tau_a}\le\tau_a/e\). Thus
+\[
+  tS(t)\le e^{-1}\sum_a c_a\tau_a
+        =e^{-1}\int_0^\infty S(s)\,ds .
+\]
+The signed area is at most \(M-1\) in the full model. It equals the response of the stationary mean weight to a change in \(f\), multiplied by \(2f(1-f)\). The stationary tree formula bounds that derivative. \proofs{1} A stochastic update can nevertheless have complex decay modes or signed amplitudes. The termwise comparison needs the positivity assumptions just stated.
+
+\textbf{A directed cycle (\exact).}
+Consider three states \(A,B,C\) with weights \((1,1,-1)\). They advance in that order with rates \(a,b,c\). Let \(G\) be their continuous-time generator, \(J=(a^{-1}+b^{-1}+c^{-1})^{-1}\) the stationary flux, and \(H=e^G(1,1,-1)^{\mathsf T}\).
+Insert \(M-3\) states on the leg from \(A\) to \(B\). Each has small stationary mass. Large opposing flows on the inserted links leave a net forward flow \(J\). Their propagated weights are almost equal. Multiplication by the large flows leaves a finite contribution from each difference.
+
+With \(n=M-2\), the limiting value of \(tS(t)\) is
+\[
+      2nJ(H_A-H_B)-2\chi J(H_C-H_B).
+\]
+The choice \(\chi=0\) assigns the move \(B\to C\) to potentiation. The choice \(\chi=1\) assigns it to depression and respects the weight rule. \proofs{16}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lXcc@{}}\toprule
+Updates & Rates \((a,b,c)\) & \(M\) & Limiting ratio, lower bound\\\midrule
+Unrestricted & \((.606,3.174,.605)\)&8&1.00624753\\
+Weight-monotone & \((.601,3.114,.582)\)&9&1.00958295\\\bottomrule
+\end{tabularx}\end{center}
+The ratio is \(etS(t)/(M-1)\). Both lower bounds exceed one. Each survives at finite rates and sufficiently large target age. For any one fixed mixing model the signal eventually decays exponentially. The violation is a statement about the optimum over models at each age.
+
+\newpage
+\section*{5\quad The optimal coefficient at long delays}
+Fix the number of states and define the late coefficient by
+\[
+             \Lambda_M=\lim_{t\to\infty}t\env_M(t).
+\]
+Replacing each update by a mixture of itself and the identity slows the chain. Retaining an update with probability \(s/t\) reproduces the signal at age \(s\) at the later age \(t\), multiplied by \(s/t\). Hence \(t\env_M(t)\) is nondecreasing. A uniform estimate of order \(M^{3/2}\) makes its limit finite. \proofs{14, 21}
+
+\textbf{The allocation of states.}
+A directed cycle serves as a clock. Random holding times accumulate an error in the recorded phase. Additional timing stages reduce this error. A second group of states increases the contribution of the tracked input by carrying large opposing flows. Allocating a state to either group leaves fewer states for the other.
+
+\textbf{Upper bound.}
+Write \(a\) for the limiting fraction of states whose stationary masses are at least \(M^{-5/4}\) in a recurrent class. The remaining states have total stationary mass at most \(M^{-1/4}\), yet their combined signal can be decisive. The proof follows the successive returns to one such state. A nonzero leading response requires the return times to concentrate near multiples of a common period. Conditional variance bounds limit the accuracy with which the process can keep that period. \proofs{30--34}
+
+A binary readout of the phase leads to the sum over positive odd harmonics
+\[
+ D(v)=\sum_{k=1,3,5,\ldots}e^{-k^2v},\qquad D_*=\max_{v>0}vD(v).
+\]
+The parameter \(v\) measures the attenuation of the fundamental harmonic. A time error produces \(k\) times the angular error at frequency \(k\). Gaussian smoothing therefore multiplies this harmonic by \(e^{-k^2v}\). The square wave that maximizes the derivative changes sign after half a period. Its even harmonics vanish. The proof also charges the time spent on unusually long excursions. With this contribution included, the upper bound for the normalized coefficient is
+\[
+ \frac4{\pi^2}(1-a)\sqrt a\,D_* .
+\]
+The factor \((1-a)\sqrt a\) is largest at \(a=1/3\). A cycle with approximately \(M/3\) regular timing stages, one longer holding time and an inserted path attains the bound in the limit. The construction permits weight-monotone updates. \proofs{28--29, 35--36}
+
+\textbf{Sharp asymptotic coefficient (\exact).}
+Let \(\Lambda_M^{\rm mon}\) impose the weight rule. Then
+\[
+ \lim_{M\to\infty}\frac{\Lambda_M}{M^{3/2}}
+ =\lim_{M\to\infty}\frac{\Lambda_M^{\rm mon}}{M^{3/2}}
+ =\frac{8D_*}{3\sqrt3\,\pi^2}
+ =0.0574065089777849514\ldots .
+\]
+The same constant applies to \(t\env_M(t)/M^{3/2}\) under either update rule along every sequence with \(M\to\infty\) and \(t/M^{7/2}\to\infty\). At a fixed positive multiple of \(M^{7/2}\), the order estimate in Section 3 applies.
+
+\newpage
+\section*{6\quad The eight-state question and verification}
+\textbf{Weight-monotone updates (\open).}
+The unrestricted eight-state example uses a potentiating event to lower a weight. Changing its assignment removes that violation. The remaining question is whether any weight-monotone eight-state network can exceed \(7/(et)\) at a late age. The current bounds are
+\[
+                 1\le \frac{e\Lambda^{\rm mon}_8}{7}\le1.081 .
+\]
+A reversible path gives the lower endpoint in the limit. The upper endpoint allows an excess of at most \(8.1\%\). It provides no example of a positive excess.
+
+\textbf{Which networks remain?}
+Let \(A=t(I-K)\). On the mean-zero subspace of \(L^2(\pi)\) in an irreducible class, write \(A=H+J\) for its symmetric and skew parts. Define
+\[
+ \kappa=\|H^{-1/2}JH^{-1/2}\|,\qquad
+ u=\frac{\kappa^2}{1+\kappa^2}.
+\]
+Reversible dynamics give \(u=0\). A violation needs an eight-state recurrent class with \(0.095<u<0.7\). The proof also excludes limiting constructions in which the hidden states have vanishing total stationary mass and the reduced flow tends to a simple directed cycle with finite positive flux and positive limiting visible masses. General networks can have several competing exits. \proofs{22--27}
+
+\textbf{Evidence.}
+The label \exact\ identifies exact identities, inequalities or limits. Displayed decimal expansions are rounded or truncated. The label \order\ indicates bounds up to multiplicative constants. The archive separates finite arithmetic checks from the analytical arguments that justify the reductions. It includes a test of the symbolic generator. That test does not enumerate every possible network.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Source & Scope of the check\\\midrule
+\repo{proofs/early/thresholds.py}{Early thresholds} & Rational enclosures for the first two changes of rule.\\
+\repo{proofs/ring.py}{Directed cycles} & Poisson series and tail estimates for both rate triples.\\
+\repo{proofs/refine/eight/gap_numeric.py}{Eight-state bounds} & Interval bounds for 75 bands of the sector parameter.\\
+\repo{proofs/refine/lower/constant.py}{Late coefficient} & Rational bounds for the maximizing \(v\) and the coefficient.\\\bottomrule
+\end{tabularx}\end{center}
+
+\section*{References and archived evidence}
+\textbf{[1]} S. Lahiri and S. Ganguli. \href{https://ganguli-gang.stanford.edu/pdf/Synapse.NIPS14.pdf}{A memory frontier for complex synapses}. \emph{Advances in Neural Information Processing Systems} 26 (2013), equations (3)--(6) and (17)--(19).
+
+\textbf{[2]} S. Lahiri and S. Ganguli. \href{https://ganguli-gang.stanford.edu/pdf/Synapse.NIPS14.Supp.pdf}{Supplementary material}, equations (46), (47) and (54).
+
+\textbf{[3]} Pomirleanu Vlad-Andrei. \repo{supplement.pdf}{Mathematical proofs and certificates}. \repo{README.md}{Reproduction instructions} and \repo{proofs/replay.py}{verification program}. The reports have not undergone independent peer review or formal proof verification.
+\end{document}

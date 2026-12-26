@@ -1,0 +1,96 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.93in,top=0.86in,bottom=0.88in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{153D50}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdftitle={Finite-state synapses. Mathematical proofs and certificates},pdfauthor={Pomirleanu Vlad-Andrei}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Synaptic memory\quad Finite-state models}\fancyhead[R]{\small Proofs and certificates}\fancyfoot[R]{\thepage}\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\newcommand{\exact}{\textsf{\textbf{exact}}}
+\newcommand{\order}{\textsf{\textbf{order}}}
+\newcommand{\open}{\textsf{\textbf{open}}}
+\newcommand{\env}{\mathcal E}
+\newcommand{\proofs}[1]{\textnormal{[Proofs, \S#1]}}
+\newcommand{\repo}[2]{\href{https://github.com/sparklesviii23/bio-works/blob/main/studies/neuroscience/synaptic-plasticity/synaptic-memory-limit/#1}{#2}}
+
+\usepackage{longtable,amsthm,mathtools,calc}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newcommand{\Cov}{\operatorname{Cov}}\newcommand{\Var}{\operatorname{Var}}\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Pp}{P}\newcommand{\Dd}{D}\newcommand{\Env}{\mathcal E}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}
+\setcounter{tocdepth}{1}\setcounter{secnumdepth}{1}
+\setlength{\emergencystretch}{2em}
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{5pt}\setlength{\tabcolsep}{5pt}
+\allowdisplaybreaks[1]
+\clubpenalty=10000 \widowpenalty=10000
+\begin{document}
+{\small\sffamily\color{ink} COMPUTATIONAL NEUROSCIENCE\hfill 25 December 2026}\par
+{\LARGE\bfseries\raggedright Memory limits of complex synapses\\ Mathematical proofs and certificates\par}
+\vspace{3pt}
+\textbf{Pomirleanu Vlad-Andrei}\hfill{\small Companion volume to the technical report}
+
+\textbf{Abstract.} A memory signal is the covariance of a past input with the weight observed after a random number of updates. This representation yields exact short-delay formulas. A second representation, in terms of the distances between transition probabilities, bounds peaks even when the signal increases. At long delays, stationary flows determine the first counterexamples to the proposed envelope. The sharp coefficient follows by comparing phase uncertainty in a directed cycle with the uncertainty forced by returns to a state in a general chain.
+
+\section*{Proof guide}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lXl@{}}\toprule
+Question & Main step & Sections\\\midrule
+What does an input contribute? & Condition on its position in the event sequence. & 1\\
+When does copying cease to be optimal? & Compare Boolean rules and bound the omitted histories. & 2--3\\
+What about other ages? & Use finite approximations or isolated roots. & 4--5\\
+Which small chains obey the proposed bound? & Combine stationary flows, angle estimates and positivity. & 6--8, 17--20\\
+Can the signal peak briefly? & Bound a decreasing average of row distances. & 9--15\\
+Why does the bound fail? & Put large opposing flows on a directed cycle. & 16\\
+What remains at eight states? & Restrict the angles and the reduced flow. & 21--27\\
+What sets the sharp constant? & Match a construction to a variance bound for return times. & 28--36\\\bottomrule
+\end{tabularx}\end{center}
+
+\textbf{Reading the evidence.} A mathematical identity, a finite arithmetic check and a numerical search have different roles. Each certificate below specifies a finite inequality and a domain. A successful check establishes that inequality on the stated domain. Its use in an infinite family or a limit requires the accompanying argument. The full sequence of checks is listed in \repo{proofs/replay.py}{the verification program}. Section 37 lists the sources.
+
+\textbf{Status.} These are research results awaiting independent review. The case of eight states with weight-monotone updates remains open for general networks.
+\clearpage
+\begingroup\small\setlength{\parskip}{0pt}
+\makeatletter
+\renewcommand*\l@section[2]{\addvspace{.22em}\@dottedtocline{1}{0pt}{2em}{\bfseries #1}{#2}}
+\makeatother
+\tableofcontents
+\endgroup
+\clearpage
+\input{sections/01}
+\input{sections/02}
+\input{sections/03}
+\input{sections/04}
+\input{sections/05}
+\input{sections/06}
+\input{sections/07}
+\input{sections/08}
+\input{sections/09}
+\input{sections/10}
+\input{sections/11}
+\input{sections/12}
+\input{sections/13}
+\input{sections/14}
+\input{sections/15}
+\input{sections/16}
+\input{sections/17}
+\input{sections/18}
+\input{sections/19}
+\input{sections/20}
+\input{sections/21}
+\input{sections/22}
+\input{sections/23}
+\input{sections/24}
+\input{sections/25}
+\input{sections/26}
+\input{sections/27}
+\input{sections/28}
+\input{sections/29}
+\input{sections/30}
+\input{sections/31}
+\input{sections/32}
+\input{sections/33}
+\input{sections/34}
+\input{sections/35}
+\input{sections/36}
+\input{sections/37}
+\end{document}
