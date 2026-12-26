@@ -1,0 +1,312 @@
+{
+  "attack22_double_envelope_cw": {
+    "status": "EXCLUDED (spectral broadening smears inner LVOT ridge: MAE 0.615 m/s, r=0.206)",
+    "n_as_patients": 7,
+    "mae_mps": 0.615,
+    "pearson_r": 0.206,
+    "cases": [
+      {
+        "exam_id": "exam_0d49427639960dc7",
+        "cw_vmax": 3.445,
+        "true_pw_vmax": 0.732,
+        "cw_inner_ridge_vmax": 0.963,
+        "abs_err_mps": 0.231
+      },
+      {
+        "exam_id": "exam_318aed29ac1eea01",
+        "cw_vmax": 3.268,
+        "true_pw_vmax": 0.952,
+        "cw_inner_ridge_vmax": 2.906,
+        "abs_err_mps": 1.954
+      },
+      {
+        "exam_id": "exam_5b2353429e590608",
+        "cw_vmax": 3.373,
+        "true_pw_vmax": 0.874,
+        "cw_inner_ridge_vmax": 1.41,
+        "abs_err_mps": 0.536
+      },
+      {
+        "exam_id": "exam_6c1bf184904a8d06",
+        "cw_vmax": 3.077,
+        "true_pw_vmax": 0.992,
+        "cw_inner_ridge_vmax": 1.076,
+        "abs_err_mps": 0.085
+      },
+      {
+        "exam_id": "exam_8a3dea2bf93666c9",
+        "cw_vmax": 3.22,
+        "true_pw_vmax": 1.092,
+        "cw_inner_ridge_vmax": 1.933,
+        "abs_err_mps": 0.842
+      },
+      {
+        "exam_id": "exam_c5df14c3218c0ef2",
+        "cw_vmax": 2.746,
+        "true_pw_vmax": 1.137,
+        "cw_inner_ridge_vmax": 1.144,
+        "abs_err_mps": 0.007
+      },
+      {
+        "exam_id": "exam_dc4a557d7c596bcc",
+        "cw_vmax": 5.347,
+        "true_pw_vmax": 1.113,
+        "cw_inner_ridge_vmax": 1.762,
+        "abs_err_mps": 0.649
+      }
+    ]
+  },
+  "attack23_afib_nonsimul_stress": {
+    "AFib_3Beat_FreeBreathing_NonSimul": {
+      "Sym_IB_OCI_Legacy_AUROC": 0.738,
+      "Q_OCI_AFib_AUROC": 0.898,
+      "MPR_OCI_Core_AFib_AUROC": 0.9271,
+      "MPR_OCI_Core_Rigid_SD_pct": 3.01
+    },
+    "AFib_5Beat_FreeBreathing_NonSimul": {
+      "Sym_IB_OCI_Legacy_AUROC": 0.7941,
+      "Q_OCI_AFib_AUROC": 0.9618,
+      "MPR_OCI_Core_AFib_AUROC": 0.9501,
+      "MPR_OCI_Core_Rigid_SD_pct": 2.24
+    }
+  },
+  "attack24_real_209_fill_factor_stability": {
+    "n_pw_recordings": 176,
+    "n_cw_recordings": 291,
+    "pw_fill_factor_cv_median_pct": 3.97,
+    "pw_vti_cv_median_pct": 4.68,
+    "cw_fill_factor_cv_median_pct": 3.96,
+    "cw_vti_cv_median_pct": 4.59
+  },
+  "phase_invariant_summary": {
+    "part1_fsi_ode_invariance": {
+      "Rigid Calcified (k=1500, c=0.15)": {
+        "A_range_cm2": [
+          0.75,
+          0.766
+        ],
+        "clean": {
+          "sym_iboci": 0.28,
+          "q_oci": 0.33,
+          "mpr_core": 0.02,
+          "mpr_report": 0.45
+        },
+        "brutal_distorted_65ms_18pctET_12pctSV_0p12ATET": {
+          "sym_iboci_clock": -7.04,
+          "q_oci_exact_warp": 0.33,
+          "q_oci_500Hz_uniform": 0.3,
+          "mpr_core_500Hz": -0.23,
+          "mpr_report_500Hz": -0.34
+        }
+      },
+      "Flexible Moderate (k=75, c=0.45)": {
+        "A_range_cm2": [
+          0.58,
+          0.861
+        ],
+        "clean": {
+          "sym_iboci": 3.44,
+          "q_oci": 7.23,
+          "mpr_core": 5.87,
+          "mpr_report": 7.48
+        },
+        "brutal_distorted_65ms_18pctET_12pctSV_0p12ATET": {
+          "sym_iboci_clock": -7.64,
+          "q_oci_exact_warp": 7.23,
+          "q_oci_500Hz_uniform": 7.02,
+          "mpr_core_500Hz": 5.44,
+          "mpr_report_500Hz": 6.55
+        }
+      },
+      "Flexible Heavy Viscous Lag (k=65, c=2.80)": {
+        "A_range_cm2": [
+          0.594,
+          0.887
+        ],
+        "clean": {
+          "sym_iboci": 6.65,
+          "q_oci": 7.09,
+          "mpr_core": 5.41,
+          "mpr_report": 7.54
+        },
+        "brutal_distorted_65ms_18pctET_12pctSV_0p12ATET": {
+          "sym_iboci_clock": -6.68,
+          "q_oci_exact_warp": 7.09,
+          "q_oci_500Hz_uniform": 7.1,
+          "mpr_core_500Hz": 4.85,
+          "mpr_report_500Hz": 6.96
+        }
+      }
+    },
+    "part2_echoxflow_36_confounder_audit": {
+      "sym_old_h": {
+        "confounder_rho_vs_atet_diff": -0.5362,
+        "confounder_p": 0.00075,
+        "all_sd_pct": 11.27,
+        "all_iqr_pct": 14.09,
+        "as_median_pct": -1.87,
+        "norm_median_pct": 4.21
+      },
+      "q_oci_h": {
+        "confounder_rho_vs_atet_diff": 0.0612,
+        "confounder_p": 0.72298,
+        "all_sd_pct": 8.74,
+        "all_iqr_pct": 9.07,
+        "as_median_pct": -3.02,
+        "norm_median_pct": 0.11
+      },
+      "mpr_core_h": {
+        "confounder_rho_vs_atet_diff": -0.0745,
+        "confounder_p": 0.66608,
+        "all_sd_pct": 5.61,
+        "all_iqr_pct": 4.52,
+        "as_median_pct": 1.11,
+        "norm_median_pct": 0.56
+      },
+      "mpr_rep_h": {
+        "confounder_rho_vs_atet_diff": -0.1483,
+        "confounder_p": 0.38817,
+        "all_sd_pct": 7.5,
+        "all_iqr_pct": 8.62,
+        "as_median_pct": -1.36,
+        "norm_median_pct": 1.27
+      },
+      "q_oci_a": {
+        "confounder_rho_vs_atet_diff": -0.0222,
+        "confounder_p": 0.89795,
+        "all_sd_pct": 9.17,
+        "all_iqr_pct": 12.32,
+        "as_median_pct": -0.43,
+        "norm_median_pct": -1.02
+      },
+      "mpr_core_a": {
+        "confounder_rho_vs_atet_diff": 0.2559,
+        "confounder_p": 0.13189,
+        "all_sd_pct": 6.48,
+        "all_iqr_pct": 7.58,
+        "as_median_pct": -1.56,
+        "norm_median_pct": -1.61
+      },
+      "mpr_rep_a": {
+        "confounder_rho_vs_atet_diff": 0.0286,
+        "confounder_p": 0.86851,
+        "all_sd_pct": 9.25,
+        "all_iqr_pct": 8.56,
+        "as_median_pct": 0.6,
+        "norm_median_pct": 2.69
+      }
+    },
+    "part3_double_envelope_cw_audit": {
+      "n_as_patients": 7,
+      "mae_mps": 0.615,
+      "pearson_r": 0.206,
+      "cases": [
+        {
+          "exam_id": "exam_0d49427639960dc7",
+          "cw_vmax": 3.445,
+          "true_pw_vmax": 0.732,
+          "cw_inner_ridge_vmax": 0.963,
+          "abs_err_mps": 0.231
+        },
+        {
+          "exam_id": "exam_318aed29ac1eea01",
+          "cw_vmax": 3.268,
+          "true_pw_vmax": 0.952,
+          "cw_inner_ridge_vmax": 2.906,
+          "abs_err_mps": 1.954
+        },
+        {
+          "exam_id": "exam_5b2353429e590608",
+          "cw_vmax": 3.373,
+          "true_pw_vmax": 0.874,
+          "cw_inner_ridge_vmax": 1.41,
+          "abs_err_mps": 0.536
+        },
+        {
+          "exam_id": "exam_6c1bf184904a8d06",
+          "cw_vmax": 3.077,
+          "true_pw_vmax": 0.992,
+          "cw_inner_ridge_vmax": 1.076,
+          "abs_err_mps": 0.085
+        },
+        {
+          "exam_id": "exam_8a3dea2bf93666c9",
+          "cw_vmax": 3.22,
+          "true_pw_vmax": 1.092,
+          "cw_inner_ridge_vmax": 1.933,
+          "abs_err_mps": 0.842
+        },
+        {
+          "exam_id": "exam_c5df14c3218c0ef2",
+          "cw_vmax": 2.746,
+          "true_pw_vmax": 1.137,
+          "cw_inner_ridge_vmax": 1.144,
+          "abs_err_mps": 0.007
+        },
+        {
+          "exam_id": "exam_dc4a557d7c596bcc",
+          "cw_vmax": 5.347,
+          "true_pw_vmax": 1.113,
+          "cw_inner_ridge_vmax": 1.762,
+          "abs_err_mps": 0.649
+        }
+      ]
+    },
+    "part4_nonsimul_real_hospital_bootstrap": {
+      "Routine_1Beat_NonSimul_RealHospital": {
+        "Sym_IB_OCI_Legacy": {
+          "auroc": 0.7108,
+          "rigid_sd": 9.96
+        },
+        "Q_OCI_QuantileOT": {
+          "auroc": 0.8029,
+          "rigid_sd": 6.28
+        },
+        "MPR_OCI_FillFactor_Core": {
+          "auroc": 0.8062,
+          "rigid_sd": 4.59
+        },
+        "MPR_OCI_Report_VTI_Vmax_ET": {
+          "auroc": 0.7337,
+          "rigid_sd": 11.0
+        }
+      },
+      "EchoXFlow_3Beat_FreeBreathing_NonSimul": {
+        "Sym_IB_OCI_Legacy": {
+          "auroc": 0.7424,
+          "rigid_sd": 7.24
+        },
+        "Q_OCI_QuantileOT": {
+          "auroc": 0.9226,
+          "rigid_sd": 3.57
+        },
+        "MPR_OCI_FillFactor_Core": {
+          "auroc": 0.9228,
+          "rigid_sd": 3.0
+        },
+        "MPR_OCI_Report_VTI_Vmax_ET": {
+          "auroc": 0.8229,
+          "rigid_sd": 7.0
+        }
+      },
+      "5Beat_Averaged_NonSimul": {
+        "Sym_IB_OCI_Legacy": {
+          "auroc": 0.7944,
+          "rigid_sd": 5.38
+        },
+        "Q_OCI_QuantileOT": {
+          "auroc": 0.9561,
+          "rigid_sd": 2.62
+        },
+        "MPR_OCI_FillFactor_Core": {
+          "auroc": 0.9593,
+          "rigid_sd": 2.33
+        },
+        "MPR_OCI_Report_VTI_Vmax_ET": {
+          "auroc": 0.8746,
+          "rigid_sd": 4.83
+        }
+      }
+    }
+  }
+}

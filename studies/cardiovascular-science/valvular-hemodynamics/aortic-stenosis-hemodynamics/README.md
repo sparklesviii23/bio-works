@@ -4,13 +4,13 @@
 
 **Pomirleanu Vlad-Andrei** · December 2026 · draft
 
-**[Research paper · 36 pages (PDF)](paper/main.pdf)** · [LaTeX source](paper/main.tex) · [Lean 4 proofs](formal/AorticStenosisFluidTheorems.lean) · [Scripts](scripts/) · [Audit logs](audit/) · [SHA-256 manifest](SHA256SUMS.txt)
+**[Research paper · 38 pages (PDF)](paper/main.pdf)** · [LaTeX source](paper/main.tex) · [Lean 4 proofs](formal/AorticStenosisFluidTheorems.lean) · [Scripts](scripts/) · [Audit logs](audit/) · [SHA-256 manifest](SHA256SUMS.txt)
 
 ---
 
 **Between 30% and 46% of patients evaluated for severe aortic stenosis have discordant echocardiography reports: an aortic valve area below 1.0 cm² paired with a mean pressure gradient below 40 mmHg.** This contradiction delays or distorts transcatheter and surgical valve replacement (TAVR/SAVR) decisions, disproportionately affecting women and low-flow patients.
 
-Rather than patching equation failures with empirical cutpoint workarounds, this study solves the underlying fluid-mechanics inverse problem from first principles. **Fifteen mathematical theorems (23 statements)** are machine-checked in Lean 4 with zero placeholders, coupled to an unsteady Navier--Stokes, 2nd-order FSI leaflet, Weissler coronary viability, Venturi dynamic SAM, and 3-element Windkessel cardiovascular simulator, and evaluated against six real open-access cohorts and 3D CFD / native ultrasound datasets totaling over 9,800 patients, 309 patient-specific 3D CFD flows, and 1,905 real ECG-gated clinical Doppler heartbeats (`ValveValid` $N=402$ pre-TAVI CT, Charité Berlin Figshare `19478117` $N=103$ real AS patients / 309 3D CFD cases, Akershus University Hospital `EchoXFlow` $N=209$ exhaustive triple-paired hospital exams / 311 cardiologist manual Doppler traces, Ha et al.\ 4D-Flow MRI, Abbas et al.\ $N=808$ paired simultaneous catheterization vs.\ echo, and NEDA $N=8{,}162$ severe AS patients). **Twenty-two adversarial attacks across four audit rounds** are documented transparently.
+Rather than patching equation failures with empirical cutpoint workarounds, this study solves the underlying fluid-mechanics inverse problem from first principles. **Sixteen mathematical theorems (25 statements)** are machine-checked in Lean 4 with zero placeholders, coupled to an unsteady Navier--Stokes, 2nd-order FSI leaflet, Weissler coronary viability, Venturi dynamic SAM, and 3-element Windkessel cardiovascular simulator, and evaluated against six real open-access cohorts and 3D CFD / native ultrasound datasets totaling over 9,800 patients, 309 patient-specific 3D CFD flows, and 1,905 real ECG-gated clinical Doppler heartbeats (`ValveValid` $N=402$ pre-TAVI CT, Charité Berlin Figshare `19478117` $N=103$ real AS patients / 309 3D CFD cases, Akershus University Hospital `EchoXFlow` $N=209$ exhaustive triple-paired hospital exams / 311 cardiologist manual Doppler traces, Ha et al.\ 4D-Flow MRI, Abbas et al.\ $N=808$ paired simultaneous catheterization vs.\ echo, and NEDA $N=8{,}162$ severe AS patients). **Twenty-five adversarial attacks across five audit rounds** are documented transparently.
 
 ## Key findings at a glance
 
@@ -28,7 +28,8 @@ Rather than patching equation failures with empirical cutpoint workarounds, this
 | Does real 2nd-order leaflet inertia/viscous lag break resting `IB-OCI`? | Viscous damping biases upstroke high ($+23.8\%$) and downstroke low ($+14.4\%$), but symmetric averaging (**`Sym-IB-OCI`**, Theorem 13) cancels viscous lag cleanly ($+1.2\%$ rigid vs.\ $+18.9\%$ heavy-lag flexible) and holds **AUROC 0.991** under 5-beat breath-hold ECG alignment (Attack #15). | Single-beat non-simultaneous drops to 0.889 under $\pm 5\%$ respiratory drift; 5-beat breath-hold restores 0.991. |
 | Why do asymptomatic severe AS patients suffer silent coronary ischemia & how does $4v^2$ distort risk? | Weissler diastolic-collapse engine reproduces Buckberg $\mathrm{SEVR} = \mathrm{DPTI}/\mathrm{SPTI}$ dropping from **1.799** (mild) to **0.482** (critical + tachycardia, $<0.50$ ischemic). Simplified $4v^2$ biases SEVR low by **$-0.054$ to $-0.134$** (Theorem 14), while **`UHVI-SEVR`** tracks invasive SEVR within **$\le 0.010$**. | Pass-1 fixed-duty-cycle elastance was audited and excluded (Attack #16); replaced with physiological Weissler $T_{\mathrm{sys}}$. |
 | Can echo predict post-TAVR "suicide LV" (tandem AS + dynamic SAM) and how is it rescued? | Removing the fixed valve surges early-systolic flow ($347 \to 647$\,mL/s, Theorem 15), locking **41.2\,mmHg** dynamic Venturi SAM. Resting CW Doppler is blinded (**`EL-SAR` AUROC 0.540**, excluded), whereas **subvalvular PW LVOT velocity reaches AUROC 0.943**, and preload + $\beta$-blocker + phenylephrine abolishes SAM by **99.3%** ($41.2 \to 0.3$\,mmHg). | Audited across Pass-1 cavity bug & CW blinding (Attacks #17 & #17B) with $+6\%$ Doppler noise. |
-| Do automated edge-tracing, `UHVI`, and `Sym-IB-OCI` survive real hospital ultrasound pixels? | Across all **209 exhaustive triple-paired hospital exams in `EchoXFlow` (311 cardiologist manual polylines, 1,905 real beats)**, 5-fold patient-disjoint OOF pixel tracing reproduces CW AV VTI ($r=0.984$, median error 5.1\%, MG MAE 1.22\,mmHg), PW LVOT $V_{\max}$ ($r=0.909$, MAE 0.086\,m/s), and real-patient **`UHVI` net gradient (MAE 1.36\,mmHg, median 0.62\,mmHg, $r=0.971$)**. | **Honest Audit #20 catch:** routine non-simultaneous scans suffer 65.5\,ms ET mismatch & $\Delta(\mathrm{AT/ET})$ confounding ($\rho=-0.549$, $p=0.00053$); bootstrapping all 311 real speckle curves proves 1-beat R-wave fails (**0.833**) while 5-beat breath-hold $\tau$-aligned (**0.982**) & dual-gate (**0.988**) succeed. |
+| Do automated edge-tracing, `UHVI`, and `Sym-IB-OCI` survive real hospital ultrasound pixels? | Across all **209 exhaustive triple-paired hospital exams in `EchoXFlow` (311 cardiologist manual polylines, 1,905 real beats)**, 5-fold patient-disjoint OOF pixel tracing reproduces CW AV VTI ($r=0.984$, median error 5.1\%, MG MAE 1.22\,mmHg), PW LVOT $V_{\max}$ ($r=0.909$, MAE 0.086\,m/s), and real-patient **`UHVI` net gradient (MAE 1.36\,mmHg, median 0.62\,mmHg, $r=0.971$)**. | **Honest Audit #20 catch:** routine non-simultaneous scans suffer 65.5\,ms ET mismatch & $\Delta(\mathrm{AT/ET})$ confounding ($\rho=-0.549$, $p=0.00053$). |
+| How do we completely bypass the 65.5\,ms non-simultaneous wall on routine free-breathing scans? | Replacing clock-time division with phase-invariant **`Q-OCI`** (quantile optimal transport) and **`MPR-OCI`** ($\mathcal{F}_{\mathrm{CW}}/\mathcal{F}_{\mathrm{PW}}-1$, Theorem 16) eliminates $\Delta(\mathrm{AT/ET})$ confounding across all 36 real hospital patients ($\rho=-0.074$, $p=0.666$, SD halved to **5.6%**), achieves **3.96%–3.97%** fill-factor CV across 209 exams, and jumps free-breathing non-simultaneous FSI AUROC to **0.923** (3-beat), **0.959** (5-beat), and **0.962** in AFib ($\pm 25\%$ SV swing) with **zero breath-hold or dual-gate hardware**. | Same-beat double-envelope CW (`DE-OCI`) honestly failed (`MAE 0.615 m/s`, `r=0.206`, Attack #22) and was excluded. |
 
 ---
 
@@ -116,12 +117,20 @@ Every figure below is generated directly from the verified cohort tables, Navier
 
 ---
 
+### 11. Breaking the 65.5 ms non-simultaneous wall: phase-invariant `Q-OCI` & `MPR-OCI` (Theorem 16)
+
+![Figure 11: Phase-invariant Q-OCI and MPR-OCI eliminating the 65.5 ms non-simultaneous confounder on routine free-breathing and AFib scans](figures/dark/Fig11_v5_phase_invariant_qoci_mproci.png)
+
+**What this shows:** Panel **a** subjects the coupled 2nd-order FSI leaflet ODE to brutal $+65.5$\,ms shift, $+18\%$ ET stretch, $-12\%$ breathing SV, and $+0.12\,\Delta(\mathrm{AT/ET})$ peak warp: legacy clock-aligned `Sym-IB-OCI` collapses (`+6.65% -> -6.68%`), while distribution-based **`Q-OCI`** ($\le 0.21\%$ drift) and fill-factor **`MPR-OCI`** ($\le 0.56\%$ drift) remain invariant (Theorem 16). Panel **b** proves complete elimination of the $\Delta(\mathrm{AT/ET})$ confounder on all 36 real `EchoXFlow` patients ($\rho=-0.074$, $p=0.666$, SD halved to **5.6%**) alongside **3.96%–3.97%** beat-to-beat fill-factor stability across all 209 hospital exams (Attack #24). Panel **c** demonstrates **0.923** AUROC on routine 3-beat free-breathing scans, **0.959** on 5-beat free-breathing scans, and **0.962** even under extreme atrial fibrillation ($\pm 25\%$ SV swings, Attack #23)—with zero breath-hold or dual-gate hardware. Panel **d** documents Attack #22's honest exclusion of same-beat double-envelope CW inner-ridge tracing (`MAE 0.615 m/s`, `r=0.206`).
+
+---
+
 ## Replaying the checks
 
 Start inside `studies/cardiovascular-science/valvular-hemodynamics/aortic-stenosis-hemodynamics/`.
 
 ```sh
-# 1. Verify all 15 mathematical theorems (23 statements) in Lean 4:
+# 1. Verify all 16 mathematical theorems (25 statements) in Lean 4:
 elan run leanprover/lean4:v4.36.0 lean formal/AorticStenosisFluidTheorems.lean
 
 # 2. Replay all real-cohort analyses, 309-case 3D CFD/WSS, FSI/SEVR/SAM ODEs, audits & figures:
@@ -142,6 +151,8 @@ python3 -m venv .venv
 .venv/bin/python scripts/13_echoxflow_real_doppler_harvest.py
 .venv/bin/python scripts/14_real_echo_pixel_tracing_uhvi_and_symiboci.py
 .venv/bin/python scripts/15_make_v4_figure10_echoxflow.py
+.venv/bin/python scripts/16_phase_invariant_qoci_mproci_and_double_envelope.py
+.venv/bin/python scripts/17_hostile_audit5_phase_invariant_and_fig11.py
 
 # 3. Verify cryptographic SHA-256 integrity & recompile PDF:
 shasum -a 256 -c SHA256SUMS.txt

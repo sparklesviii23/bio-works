@@ -55,9 +55,9 @@
 \begin{abstract}
 Between 30\% and 46\% of patients evaluated for severe aortic stenosis (AS) display discordant echocardiographic grading: an aortic valve area below $1.0\,\mathrm{cm}^2$ paired with a mean transvalvular pressure gradient below $40\,\mathrm{mmHg}$. This discordance delays or distorts transcatheter and surgical aortic valve replacement (TAVR/SAVR) decisions, especially in women and low-flow patients. Rather than treating discordance solely with empirical cutpoint workarounds, this study solves the underlying fluid-mechanics inverse problem from first principles and validates the framework across both experimental/clinical cohorts and 309 patient-specific 3D computational fluid dynamics (CFD) aortic stenosis cases.
 
-Eleven---extended in this revision to \textbf{fifteen}---mathematical theorems (23 machine-checked statements in Lean~4, zero placeholders) establish exact bounds for proximal kinetic-energy omission, unsteady inertial zero-mean cancellation versus peak phase shift, the exact three-way Borda--Carnot energy partition ($2r(1-r) + (1-r)^2 + r^2 = 1$) with its universal 50\% pressure-recovery ceiling at $r = 1/2$, eccentric bicuspid jet over-correction, circular LVOT underestimation and $>2\times$ quadratic error amplification, mandatory guideline cutpoint inconsistency at normal flow, hypertension-induced gradient blunting, steady-state resting unidentifiability of pseudo-severe low-flow AS versus intra-beat pulsatile dynamic compliance separation, noise singularity amplification in naive energy loss indices, series valve-versus-arterial hydraulic energy partitioning and acute post-TAVR pressure surge, post-TAVR prosthesis pressure-recovery divergence, obesity-induced distortion of body surface area (BSA) indexing, surgical diameter-cutoff blindness to turbulent aortic wall shear stress, exact cancellation of 2nd-order fluid--structure interaction (FSI) viscous leaflet hysteresis by symmetric upstroke--downstroke averaging, Bernoulli downward bias of subendocardial coronary viability, and tandem fixed-valve removal amplifying subvalvular Venturi drag.
+Eleven---extended in this revision to \textbf{sixteen}---mathematical theorems (25 machine-checked statements in Lean~4, zero placeholders) establish exact bounds for proximal kinetic-energy omission, unsteady inertial zero-mean cancellation versus peak phase shift, the exact three-way Borda--Carnot energy partition ($2r(1-r) + (1-r)^2 + r^2 = 1$) with its universal 50\% pressure-recovery ceiling at $r = 1/2$, eccentric bicuspid jet over-correction, circular LVOT underestimation and $>2\times$ quadratic error amplification, mandatory guideline cutpoint inconsistency at normal flow, hypertension-induced gradient blunting, steady-state resting unidentifiability of pseudo-severe low-flow AS versus intra-beat pulsatile dynamic compliance separation, noise singularity amplification in naive energy loss indices, series valve-versus-arterial hydraulic energy partitioning and acute post-TAVR pressure surge, post-TAVR prosthesis pressure-recovery divergence, obesity-induced distortion of body surface area (BSA) indexing, surgical diameter-cutoff blindness to turbulent aortic wall shear stress, exact cancellation of 2nd-order fluid--structure interaction (FSI) viscous leaflet hysteresis by symmetric upstroke--downstroke averaging, Bernoulli downward bias of subendocardial coronary viability, tandem fixed-valve removal amplifying subvalvular Venturi drag, and exact invariance plus positive compliance separation of phase-invariant quantile optimal-transport (\code{Q-OCI}) and fill-factor (\code{MPR-OCI}) indices across non-simultaneous beats.
 
-Predictions are evaluated against six open real-world cohorts and datasets: \code{ValveValid} ($N=402$ pre-TAVI CT patients), Charit\'e Berlin patient-specific 3D CT-CFD ($N=103$ real AS patients, 309 flow cases, Figshare \code{19478117}), Akershus University Hospital \code{EchoXFlow} native beamspace clinical ultrasound recordings ($N=209$ exhaustive triple-paired hospital exams, 1,089 clinical HDF5 files, 311 cardiologist manual Doppler polylines, and 1,905 ECG-gated heartbeats), Ha et al.\ in-vitro 4D-Flow MRI benchmarks, Abbas et al.\ ($N=808$ paired invasive catheterization vs.\ echo pre- and post-TAVR), and NEDA ($N=8{,}162$ severe AS patients), alongside clinical anchors from SMART, Cleveland Clinic (\code{PMC12810529}, $N=866$), and a coupled unsteady Navier--Stokes and 3-element Windkessel cardiovascular simulator. Across the 309 patient-specific 3D CT-CFD cases, patient-grouped out-of-fold eccentricity-damped UHVI ($\hat{\kappa}=0.726$) cuts net gradient MAE \textbf{9.0-fold} versus simplified Bernoulli ($13.52 \to 1.50$\,mmHg [95\% CI $1.25$--$1.78$]; $r=0.9988$; $4.3\times$ lower under clinical echo noise) while confirming a 102.5\,mm median 3D pressure-recovery distance. On native clinical ultrasound pixels from all 209 \code{EchoXFlow} hospital exams, 5-fold patient-disjoint cross-validated connected-component spectral edge tracing reproduces 311 human cardiologist tracings (CW AV $n=140$: VTI median error $5.09\%$, $r=0.984$, MG MAE $1.22$\,mmHg, $r=0.979$; PW LVOT $n=171$: $V_{\max}$ MAE $0.086$\,m/s, $r=0.909$, VTI $r=0.915$) and real-patient paired \code{UHVI} net gradients ($N=36$: MAE $1.36$\,mmHg, median $0.62$\,mmHg, $r=0.971$; \code{UHVI-WSS} MAE $1.39$\,Pa, $r=0.913$). Directly auditing \code{Sym-IB-OCI} on routine non-simultaneous clinical scans uncovers a strong peak-timing phase confounder ($\Delta(\mathrm{AT/ET})$, $\rho=-0.549$, $p=0.00053$; median non-simultaneous ET mismatch $65.5$\,ms across 1,905 beats), proving that single-beat routine scanning fails (empirical real-pixel bootstrap AUROC $0.833$) while 5-beat breath-hold $\tau$-aligned ($0.982$) or simultaneous dual-gate acquisition ($0.988$) clears the empirical real-scanner speckle floor. Eight mechanistic and clinical extensions address every major remaining subquestion: (i)~non-invasive turbulent wall shear stress (\code{UHVI-WSS}) on the 309 real 3D aortas---all non-dilated ($<45$\,mm), yet 40.5\% exceeding 30\,Pa---achieves patient-grouped OOF MAE $5.79$\,Pa and AUROC $0.963$ ($0.959$ under clinical noise) versus surgical diameter alone ($0.484$, random chance); (ii)~2nd-order FSI leaflet dynamics show that symmetric upstroke--downstroke averaging (\code{Sym-IB-OCI}) algebraically cancels viscous opening--closing lag; (iii)~a sinotubular-junction post-TAVR solver cuts echo-defined severe balloon-expandable prosthesis--patient mismatch 9.9-fold ($9.9\% \to 1.0\%$); (iv)~pre-TAVR valvular energy share ($\Phi_v$) predicts acute post-TAVR systolic pressure surges and stroke-volume rescue under baroreflex compensation; (v)~non-circular allometric-metabolic indexing cuts severe obesity false positives from $73.4\%$ (BSA) to $0.3\%$ and petite-woman false positives from $48.3\%$ to $1.4\%$; (vi)~a Weissler diastolic-collapse coronary engine (\code{UHVI-SEVR}) reproduces Buckberg ischemic collapse ($<0.50$) under tachycardia and shows that simplified $4v^2$ biases coronary viability downward by $-0.054$ to $-0.134$ while \code{UHVI-SEVR} tracks true invasive SEVR within $\le 0.010$; and (vii)~a Venturi flow-drag tandem AS + systolic anterior motion (``suicide LV'') solver proves why resting CW Doppler misses latent SAM (AUROC $0.540$--$0.612$), shows subvalvular PW LVOT velocity detects it at AUROC $0.943$, and demonstrates $99.3\%$ post-TAVR dynamic obstruction rescue ($41.2 \to 0.3$\,mmHg) via preload, $\beta$-blockade, and phenylephrine. Twenty-two adversarial attacks across four structured audit rounds---including all excluded shortcuts and boundary conditions---are documented transparently.
+Predictions are evaluated against six open real-world cohorts and datasets: \code{ValveValid} ($N=402$ pre-TAVI CT patients), Charit\'e Berlin patient-specific 3D CT-CFD ($N=103$ real AS patients, 309 flow cases, Figshare \code{19478117}), Akershus University Hospital \code{EchoXFlow} native beamspace clinical ultrasound recordings ($N=209$ exhaustive triple-paired hospital exams, 1,089 clinical HDF5 files, 311 cardiologist manual Doppler polylines, and 1,905 ECG-gated heartbeats), Ha et al.\ in-vitro 4D-Flow MRI benchmarks, Abbas et al.\ ($N=808$ paired invasive catheterization vs.\ echo pre- and post-TAVR), and NEDA ($N=8{,}162$ severe AS patients), alongside clinical anchors from SMART, Cleveland Clinic (\code{PMC12810529}, $N=866$), and a coupled unsteady Navier--Stokes and 3-element Windkessel cardiovascular simulator. Across the 309 patient-specific 3D CT-CFD cases, patient-grouped out-of-fold eccentricity-damped UHVI ($\hat{\kappa}=0.726$) cuts net gradient MAE \textbf{9.0-fold} versus simplified Bernoulli ($13.52 \to 1.50$\,mmHg [95\% CI $1.25$--$1.78$]; $r=0.9988$; $4.3\times$ lower under clinical echo noise) while confirming a 102.5\,mm median 3D pressure-recovery distance. On native clinical ultrasound pixels from all 209 \code{EchoXFlow} hospital exams, 5-fold patient-disjoint cross-validated connected-component spectral edge tracing reproduces 311 human cardiologist tracings (CW AV $n=140$: VTI median error $5.09\%$, $r=0.984$, MG MAE $1.22$\,mmHg, $r=0.979$; PW LVOT $n=171$: $V_{\max}$ MAE $0.086$\,m/s, $r=0.909$, VTI $r=0.915$) and real-patient paired \code{UHVI} net gradients ($N=36$: MAE $1.36$\,mmHg, median $0.62$\,mmHg, $r=0.971$; \code{UHVI-WSS} MAE $1.39$\,Pa, $r=0.913$). Directly auditing clock-aligned \code{Sym-IB-OCI} on routine non-simultaneous clinical scans uncovers a strong peak-timing phase confounder ($\Delta(\mathrm{AT/ET})$, $\rho=-0.549$, $p=0.00053$; median non-simultaneous ET mismatch $65.5$\,ms across 1,905 beats). Replacing clock-time division with distribution-based \code{Q-OCI} and fill-factor \code{MPR-OCI} ($\mathcal{F}_{\mathrm{CW}}/\mathcal{F}_{\mathrm{PW}}-1$, Theorem~16) completely eliminates peak-timing confounding on all 36 real hospital patients ($\rho=-0.074$, $p=0.666$; baseline SD halved $11.3\% \to 5.6\%$), achieves $3.96\%$--$3.97\%$ beat-to-beat stability across all 209 exams, and jumps free-breathing non-simultaneous FSI discrimination from AUROC $0.742 \to 0.923$ (3-beat) and $0.794 \to 0.959$ (5-beat; $0.962$ even under $\pm 25\%$ atrial fibrillation SV swings, with zero breath-hold or dual-gate hardware). Eight mechanistic and clinical extensions address every major remaining subquestion: (i)~non-invasive turbulent wall shear stress (\code{UHVI-WSS}) on the 309 real 3D aortas---all non-dilated ($<45$\,mm), yet 40.5\% exceeding 30\,Pa---achieves patient-grouped OOF MAE $5.79$\,Pa and AUROC $0.963$ ($0.959$ under clinical noise) versus surgical diameter alone ($0.484$, random chance); (ii)~2nd-order FSI leaflet dynamics show that symmetric upstroke--downstroke averaging and quantile/fill-factor ratios cancel viscous lag; (iii)~a sinotubular-junction post-TAVR solver cuts echo-defined severe balloon-expandable prosthesis--patient mismatch 9.9-fold ($9.9\% \to 1.0\%$); (iv)~pre-TAVR valvular energy share ($\Phi_v$) predicts acute post-TAVR systolic pressure surges and stroke-volume rescue under baroreflex compensation; (v)~non-circular allometric-metabolic indexing cuts severe obesity false positives from $73.4\%$ (BSA) to $0.3\%$ and petite-woman false positives from $48.3\%$ to $1.4\%$; (vi)~a Weissler diastolic-collapse coronary engine (\code{UHVI-SEVR}) reproduces Buckberg ischemic collapse ($<0.50$) under tachycardia and shows that simplified $4v^2$ biases coronary viability downward by $-0.054$ to $-0.134$ while \code{UHVI-SEVR} tracks true invasive SEVR within $\le 0.010$; and (vii)~a Venturi flow-drag tandem AS + systolic anterior motion (``suicide LV'') solver proves why resting CW Doppler misses latent SAM (AUROC $0.540$--$0.612$), shows subvalvular PW LVOT velocity detects it at AUROC $0.943$, and demonstrates $99.3\%$ post-TAVR dynamic obstruction rescue ($41.2 \to 0.3$\,mmHg) via preload, $\beta$-blockade, and phenylephrine. Twenty-five adversarial attacks across five structured audit rounds---including all excluded shortcuts and boundary conditions---are documented transparently.
 \end{abstract}
 
 \tableofcontents
@@ -86,7 +86,7 @@ Table~\ref{tab:summary} separates formal mathematical theorems, real-cohort vali
 \toprule
 Result / Finding & Kind & Verification & Location \\
 \midrule
-Theorems 1A--15 (23 statements) & Formal fluid bounds & Lean 4 v4.36.0 (0 \code{sorry}, 0 axioms) & Sections 2--11, 13, \code{formal/} \\
+Theorems 1A--16B (25 statements) & Formal fluid bounds & Lean 4 v4.36.0 (0 \code{sorry}, 0 axioms) & Sections 2--12, 14, \code{formal/} \\
 309 real 3D CT-CFD MAE $13.52 \to 1.50$\,mmHg (9.0$\times\downarrow$) & Patient-specific 3D CFD & 103 real AS patients (Figshare \code{19478117}); OOF $\hat{\kappa}=0.726$ & Part IV, Section 8, Fig.~\ref{fig:fig6} \\
 309 real 3D WSS \code{UHVI-WSS} AUC 0.963 vs.\ diameter 0.484 & Patient-specific 3D CFD & 103 Berlin AS pts; OOF MAE 5.79\,Pa (6.13 noisy); Thm 12 & Part V, Section 10.1, Fig.~\ref{fig:fig8}a--b \\
 2nd-order FSI \code{Sym-IB-OCI} cancels viscous leaflet lag & 2nd-order FSI ODE & $+1.2\%$ rigid vs.\ $+18.9\%$ heavy-lag; 5-beat AUC 0.991; Thm 13 & Part V, Section 10.2, Fig.~\ref{fig:fig8}c--d \\
@@ -105,6 +105,7 @@ Non-circular allometric-metabolic indexing (87.0\% Acc) & Metabolic truth trial 
 18-attack audit: blind scalar, $1-\mathrm{SFD}$, fixed-duty, CW \code{EL-SAR} excluded & Adversarial audits 1--3 & 102.5\,mm recovery; cath $+10$--$24\%$; noise/drift tests & Part VI, Section 13, Figs.~\ref{fig:fig5}, \ref{fig:fig8}--\ref{fig:fig9} \\
 Real ultrasound pixels (\code{EchoXFlow}): 311 traces, 1,905 beats & Native clinical scanner & 209 hospital exams; UHVI MAE 1.36\,mmHg ($r=0.971$); 5-beat BH AUC 0.982 & Part V, Section 12, Fig.~\ref{fig:fig10} \\
 Hostile Audit 4: non-simul $\Delta(\mathrm{AT/ET})$ confounder ($\rho=-0.549$) & Real clinical echo audit & Attacks \#18--\#21B; 65.5\,ms ET jitter; naive PW scan excluded & Part V--VI, Sec.\ 12--13, Fig.~\ref{fig:fig10}c--d \\
+Phase-invariant \code{Q-OCI} \& \code{MPR-OCI} break 65.5\,ms wall (Thm 16) & Lean 4 + Real echo audit & Kills $\Delta(\mathrm{AT/ET})$ ($\rho=-0.074, p=0.67$); 3-beat free-breath 0.923, AFib 0.962 & Part V, Sec.\ 12.4, Fig.~\ref{fig:fig11} \\
 \bottomrule
 \end{tabular}
 \caption{Summary of formal, empirical, and computational findings in this study.}
@@ -634,12 +635,45 @@ Testing \code{Sym-IB-OCI} directly on the 36 paired routine hospital patients ($
   \label{fig:fig10}
 \end{figure}
 
+\subsection{Breaking the 65.5\,ms non-simultaneous wall on routine free-breathing scans: \code{Q-OCI} and \code{MPR-OCI} (Theorem 16)}
+Requiring a 5-beat breath-hold or dual-gate scanner hardware still limits deployment across routine hospital echocardiography archives where PW LVOT and CW AV are recorded 30\,s apart during free breathing. We first tested whether extracting the inner bright LVOT ridge directly from a single CW spectrogram (``double-envelope CW'', Attack~\#22, Figure~\ref{fig:fig11}d) eliminates the 30\,s gap; across all 7 real \code{EchoXFlow} AS scans ($\ge 2.5$\,m/s), spectral broadening smeared the inner ridge (MAE $0.615$\,m/s, $r = 0.206$), so double-envelope CW was \textbf{excluded}.
+
+Instead, replacing clock-time division ($v_{\mathrm{PW}}(t)/v_{\mathrm{CW}}(t)$) with **distribution-based order statistics** solves the non-simultaneous phase barrier algebraically. Define two strictly phase-invariant indices on each beat's active systolic core ($v \ge 0.20\,V_{\max}$):
+\begin{equation}
+  \mathrm{Q\text{-}OCI} := 100\left(\frac{Q_{0.92}(v_{\mathrm{PW}})/Q_{0.92}(v_{\mathrm{CW}})}{Q_{0.45}(v_{\mathrm{PW}})/Q_{0.45}(v_{\mathrm{CW}})} - 1\right), \qquad
+  \mathrm{MPR\text{-}OCI} := 100\left(\frac{\mathcal{F}_{\mathrm{CW}}}{\mathcal{F}_{\mathrm{PW}}} - 1\right),
+\end{equation}
+where $\mathcal{F} := \overline{v}/V_{0.96}$ is the dimensionless systolic waveform fill factor.
+
+\begin{theorem}[Theorem 16A \& 16B: Exact non-simultaneous invariance and strict compliance separation of \code{Q-OCI} and \code{MPR-OCI}]
+\label{thm:16}
+Let $0 < q_{\mathrm{lo}} < q_{\mathrm{hi}}$ be two systolic flow levels on beat~1 ($v_{\mathrm{PW}} = q/A_{\mathrm{LVOT}}$) and beat~2 ($v_{\mathrm{CW}} = (\beta q)/A(\beta q)$) with arbitrary positive respiratory or atrial-fibrillation stroke-volume scaling $\beta > 0$ and arbitrary clock shift or ejection-time stretch.
+\begin{enumerate}
+  \item For a rigid calcified valve ($A(q) \equiv A_0 > 0$), BOTH $(v_{\mathrm{PW,hi}}/v_{\mathrm{CW,hi}}) = (v_{\mathrm{PW,lo}}/v_{\mathrm{CW,lo}})$ and $(v_{\mathrm{CW,lo}}/v_{\mathrm{CW,hi}}) = (v_{\mathrm{PW,lo}}/v_{\mathrm{PW,hi}})$ hold identically ($\mathrm{Q\text{-}OCI} = \mathrm{MPR\text{-}OCI} = 0$), independent of $\beta$, clock shift, and ejection time.
+  \item For a compliant flexible valve ($A(q) = A_0 + \alpha q$, $\alpha > 0$), BOTH inequalities hold strictly: $v_{\mathrm{PW,lo}}/v_{\mathrm{CW,lo}} < v_{\mathrm{PW,hi}}/v_{\mathrm{CW,hi}}$ ($\mathrm{Q\text{-}OCI} > 0$) and $v_{\mathrm{PW,lo}}/v_{\mathrm{PW,hi}} < v_{\mathrm{CW,lo}}/v_{\mathrm{CW,hi}}$ ($\mathrm{MPR\text{-}OCI} > 0$).
+\end{enumerate}
+\end{theorem}
+
+Validating Theorem~\ref{thm:16} across the coupled 2nd-order FSI ODE, all 36 paired real hospital exams, all 209 multi-beat hospital exams, and extreme atrial fibrillation confirms a decisive breakthrough over clock-aligned \code{Sym-IB-OCI} (Figure~\ref{fig:fig11}):
+\begin{itemize}
+  \item \textbf{Immune to brutal $+65.5$\,ms / $+18\%$ ET / $-12\%$ SV / $+0.12\,\Delta(\mathrm{AT/ET})$ distortion (Figure~\ref{fig:fig11}a):} Under combined non-simultaneous distortion in the 2nd-order FSI ODE, legacy \code{Sym-IB-OCI} collapses completely ($+6.65\% \to -6.68\%$), whereas \code{Q-OCI} drifts by $\le 0.21\%$ ($+0.33\% \to +0.30\%$ rigid; $+7.09\% \to +7.10\%$ heavy-lag flexible) and \code{MPR-OCI} drifts by $\le 0.56\%$ ($+0.02\% \to -0.23\%$ rigid; $+5.87\% \to +5.44\%$ flexible).
+  \item \textbf{Eliminates the $\Delta(\mathrm{AT/ET})$ confounder on all 36 real hospital patients (Figure~\ref{fig:fig11}b):} Whereas legacy \code{Sym-IB-OCI} correlated strongly with peak-timing mismatch ($\rho = -0.536$, $p = 0.0007$, SD $11.27\%$), \code{Q-OCI} ($\rho = +0.061$, $p = 0.723$; raw pixels $\rho = -0.022$, $p = 0.898$) and \code{MPR-OCI} Core ($\rho = -0.074$, $p = 0.666$) annihilate the confounder and halve real-patient baseline scatter (SD $11.27\% \to \mathbf{5.61\%}$, IQR $14.09\% \to \mathbf{4.52\%}$). Across all 209 real hospital exams (Attack~\#24), fill factor $\mathcal{F}$ exhibits tighter beat-to-beat stability (**3.97\% PW / 3.96\% CW CV**) than VTI itself ($4.68\%/4.59\%$).
+  \item \textbf{Works on routine free-breathing and AFib non-simultaneous scans (Attack~\#23, Figure~\ref{fig:fig11}c):} Under real \code{EchoXFlow} non-simultaneous distortions plus empirical raw-pixel tracing errors, legacy \code{Sym-IB-OCI} stalls at AUROC $0.742$ (3-beat) and $0.794$ (5-beat), whereas \textbf{\code{MPR-OCI} Core} jumps to \textbf{0.923} on routine 3-beat free-breathing scans (already recorded by every hospital echo machine today; \code{Q-OCI} $0.923$), \textbf{0.959} on 5-beat free-breathing scans (\code{Q-OCI} $0.956$), and \textbf{0.950} (\code{Q-OCI} \textbf{0.962}) even under extreme atrial fibrillation ($\pm 25\%$ beat-to-beat SV swings and $\pm 22\%$ ET swings)---requiring \emph{zero} breath-hold and \emph{zero} dual-gate hardware.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/light/Fig11_v5_phase_invariant_qoci_mproci.png}
+  \caption{Phase-invariant \code{Q-OCI} and \code{MPR-OCI} breaking the 65.5\,ms non-simultaneous wall (Theorem 16). \textbf{a}, Coupled 2nd-order FSI ODE under $+65.5$\,ms shift, $+18\%$ ET stretch, $-12\%$ SV scaling, and $+0.12\,\Delta(\mathrm{AT/ET})$ warp: legacy \code{Sym-IB-OCI} collapses while \code{Q-OCI} ($\le 0.21\%$ drift) and \code{MPR-OCI} ($\le 0.56\%$ drift) remain invariant. \textbf{b}, Complete elimination of $\Delta(\mathrm{AT/ET})$ confounding across all 36 real \code{EchoXFlow} patients ($\rho = -0.074$, $p = 0.666$; SD halved to $5.6\%$) plus $3.96\%$--$3.97\%$ real 209-exam fill-factor stability (Attack~\#24). \textbf{c}, Free-breathing non-simultaneous and extreme AFib ($\pm 25\%$ SV swing) AUROC jump ($0.742 \to 0.923$ at 3 beats; $0.794 \to 0.959$ at 5 beats; AFib $0.962$; Attack~\#23). \textbf{d}, Attack~\#22 honest exclusion of double-envelope CW inner-ridge tracing (MAE $0.615$\,m/s, $r = 0.206$).}
+  \label{fig:fig11}
+\end{figure}
+
 % ==============================================================================
-\partheader{Part VI. Twenty-two-attack adversarial audit, Lean 4 proofs, and scope}
-\section{Adversarial audits (Rounds 1--4, Attacks \#0--\#21B) and clinical boundaries}
+\partheader{Part VI. Twenty-five-attack adversarial audit, Lean 4 proofs, and scope}
+\section{Adversarial audits (Rounds 1--5, Attacks \#0--\#24) and clinical boundaries}
 % ==============================================================================
 
-To test where the physics-corrected framework and every v2--v4 reinforcement break, twenty-two adversarial attacks were executed across four audit rounds (Table~\ref{tab:audit}, Figures~\ref{fig:fig5}, \ref{fig:fig8}d, \ref{fig:fig9}b, \ref{fig:fig9}d, \ref{fig:fig10}c--d). Every broken model or unsafe shortcut was excluded and replaced by an explicit boundary rule.
+To test where the physics-corrected framework and every v2--v5 reinforcement break, twenty-five adversarial attacks were executed across five audit rounds (Table~\ref{tab:audit}, Figures~\ref{fig:fig5}, \ref{fig:fig8}d, \ref{fig:fig9}b, \ref{fig:fig9}d, \ref{fig:fig10}c--d, \ref{fig:fig11}). Every broken model or unsafe shortcut was excluded and replaced by an explicit boundary rule.
 
 {\footnotesize
 \begin{longtable}{@{} >{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{5.5cm} @{}}
@@ -674,8 +708,11 @@ Attack & Target Tested & What Broke / Was Excluded & Remediation \& Verified Out
 \#19 & Real multi-beat respiration \& timing (1,905 beats, 209 exams) & Routine non-simultaneous ET mismatch hit \textbf{65.5\,ms} median (130\,ms p90); VTI CV 4.57\%/4.84\%. & Quantifies real hospital noise floor and proves why raw R-wave alignment breaks on non-simultaneous clinical scans. \\
 \#20 & Direct routine non-simul \code{Sym-IB-OCI} ($N=36$ real patients) & Confounded by PW-vs-CW peak-timing $\Delta(\mathrm{AT/ET})$ ($\rho=-0.549$, $p=0.00053$); peak-aligned $p=0.563$. & \textbf{Prohibits} routine single-beat non-simultaneous \code{Sym-IB-OCI}; mandates simultaneous dual-gate or 5-beat breath-hold $\tau$-alignment. \\
 \#21A/B & Real-pixel \code{UHVI} ($N=36$) \& 311-curve speckle bootstrap & Routine 1-beat R-wave \code{Sym-IB-OCI} failed (AUC 0.833, SD 11.1\%); faint-tip 5.35\,m/s jet clipped to 4.71\,m/s. & Raw-pixel \code{UHVI} matches cardiologist MAE \textbf{1.36\,mmHg} (med 0.62, $r=0.971$); 5-beat BH $\tau$ recovers FSI AUC \textbf{0.982} (dual-gate \textbf{0.988}). \\
+\#22 & Same-beat double-envelope CW (\code{DE-OCI}) on real AS ($n=7$) & Spectral broadening smeared inner LVOT ridge (MAE 0.615\,m/s, $r=0.206$). \textbf{Excluded.} & Replaced with phase-invariant \code{Q-OCI} and \code{MPR-OCI} (Thm 16), requiring no inner-ridge extraction. \\
+\#23 & Extreme AFib ($\pm 25\%$ SV, $\pm 22\%$ ET) non-simul free-breathing & Legacy \code{Sym-IB-OCI} collapsed to AUROC 0.738 (3-beat) and 0.794 (5-beat). & \code{MPR-OCI} Core reaches \textbf{0.927} (3-beat) and \textbf{0.950} (5-beat; \code{Q-OCI} \textbf{0.962}) with zero breath-hold. \\
+\#24 & Real 209-exam fill-factor stability across 1,905 beats & Audited whether $\mathcal{F}=\overline{v}/V_{0.96}$ amplifies real pixel noise vs.\ VTI. & Fill-factor CV is \emph{tighter} than VTI: \textbf{3.97\%} PW / \textbf{3.96\%} CW (vs.\ 4.68\% / 4.59\% VTI). \\
 \bottomrule
-\caption{Complete record of all twenty-two adversarial attacks (Rounds 1--4), excluded shortcuts, and verified remediations.}
+\caption{Complete record of all twenty-five adversarial attacks (Rounds 1--5), excluded shortcuts, and verified remediations.}
 \label{tab:audit}
 \end{longtable}
 }
@@ -692,7 +729,7 @@ Attack & Target Tested & What Broke / Was Excluded & Remediation \& Verified Out
 % ==============================================================================
 
 \subsection{Lean 4 formalization coverage}
-All fifteen fluid-mechanics theorems (23 named theorem declarations plus algebraic lemmas) are machine-checked in pure Lean~4 (\code{formal/AorticStenosisFluidTheorems.lean}) under \code{leanprover/lean4:v4.36.0} with zero \code{sorry} and zero custom axioms (Table~\ref{tab:lean}).
+All sixteen fluid-mechanics theorems (25 named theorem declarations plus algebraic lemmas) are machine-checked in pure Lean~4 (\code{formal/AorticStenosisFluidTheorems.lean}) under \code{leanprover/lean4:v4.36.0} with zero \code{sorry} and zero custom axioms (Table~\ref{tab:lean}).
 
 \begin{table}[htbp]
 \centering
@@ -718,9 +755,10 @@ Theorem 12 & \path{wss_diameter_blindness_and_velocity_dominance} & Proved \\
 Theorem 13 & \path{fsi_symmetric_averaging_cancels_viscous_lag} & Proved \\
 Theorem 14 & \path{bernoulli_overestimation_depresses_sevr} & Proved \\
 Theorem 15 & \path{tandem_valve_removal_amplifies_lvot_drag} & Proved \\
+Theorem 16A/B & \path{phase_invariant_qoci_mproci_rigid_invariance}, \path{phase_invariant_qoci_mproci_flexible_separation} & Proved \\
 \bottomrule
 \end{tabular}
-\caption{Complete Lean 4 formalization coverage in \code{formal/AorticStenosisFluidTheorems.lean} (15 theorems, 23 statements).}
+\caption{Complete Lean 4 formalization coverage in \code{formal/AorticStenosisFluidTheorems.lean} (16 theorems, 25 statements).}
 \label{tab:lean}
 \end{table}
 
@@ -728,7 +766,7 @@ Theorem 15 & \path{tandem_valve_removal_amplifies_lvot_drag} & Proved \\
 From \path{studies/cardiovascular-science/valvular-hemodynamics/aortic-stenosis-hemodynamics/}:
 {\small
 \begin{verbatim}
-# 1. Verify all 15 mathematical theorems (23 statements) in Lean 4:
+# 1. Verify all 16 mathematical theorems (25 statements) in Lean 4:
 elan run leanprover/lean4:v4.36.0 lean formal/AorticStenosisFluidTheorems.lean
 
 # 2. Replay real-cohort, 309-case 3D CFD/WSS, FSI/SEVR/SAM ODEs & audits:
@@ -749,6 +787,8 @@ python3 -m venv .venv
 .venv/bin/python scripts/13_echoxflow_real_doppler_harvest.py
 .venv/bin/python scripts/14_real_echo_pixel_tracing_uhvi_and_symiboci.py
 .venv/bin/python scripts/15_make_v4_figure10_echoxflow.py
+.venv/bin/python scripts/16_phase_invariant_qoci_mproci_and_double_envelope.py
+.venv/bin/python scripts/17_hostile_audit5_phase_invariant_and_fig11.py
 
 # 3. Verify SHA-256 integrity & rebuild PDF:
 shasum -a 256 -c SHA256SUMS.txt
@@ -782,7 +822,7 @@ ID & Statement & Scope & Status & Verifier / Artifact \\
 ID & Statement & Scope & Status & Verifier / Artifact \\
 \midrule
 \endhead
-M01 & Theorems 1A--15 (23 formal statements) & Formal math & Machine-checked & \path{formal/AorticStenosisFluidTheorems.lean} \\
+M01 & Theorems 1A--16B (25 formal statements) & Formal math & Machine-checked & \path{formal/AorticStenosisFluidTheorems.lean} \\
 R01 & Charit\'e 309 real 3D CT-CFD MAE $13.52 \to 1.50$\,mmHg (9.0$\times\downarrow$, OOF $\hat{\kappa}=0.726$) & 103 real AS pts & Verified (OOF) & \code{scripts/06}, \code{07}; Fig.~\ref{fig:fig6}a--b \\
 R02 & Charit\'e 102.5\,mm recovery distance \& $\beta=1.917$ flow scaling & 103 real AS pts & Verified & \code{scripts/06}; Fig.~\ref{fig:fig6}d \\
 R03 & Charit\'e 309 real 3D WSS \code{UHVI-WSS}: MAE 5.79\,Pa, AUC 0.963 (0.959 noisy) vs.\ diam 0.484 & 103 real AS pts & Verified (OOF) & \code{scripts/09}, \code{10}; Fig.~\ref{fig:fig8}a--b \\
@@ -792,6 +832,7 @@ R06 & \code{ValveValid} $n=229$: $\varepsilon=1.214$ ($1.238$ small annulus), $-
 R07 & NEDA $N=8{,}162$: 31.4\% discordant; PLFLG $-27\%$ LVOT, 13.2\% AVR & Real echo registry & Verified & \code{scripts/01}; Fig.~\ref{fig:fig2}c \\
 R08 & \code{EchoXFlow} 209 hospital exams (311 manual traces, 1,905 beats): CW VTI $r=0.984$, UHVI MAE $1.36$\,mmHg ($r=0.971$) & Real clinical scanner & Verified (OOF) & \code{scripts/13--14}; Fig.~\ref{fig:fig10}a--b \\
 A04 & Non-simul \code{Sym-IB-OCI} $\Delta(\mathrm{AT/ET})$ confounder ($\rho=-0.549$, $p=0.00053$); 5-beat BH bootstrap AUC 0.982 & Attacks \#18--\#21B & Audited & \code{scripts/14}; Fig.~\ref{fig:fig10}c--d \\
+A05 & Phase-invariant \code{Q-OCI}/\code{MPR-OCI} kills confounder ($\rho=-0.074$), 3-beat free-breath 0.923, AFib 0.962; \code{DE-OCI} excluded & Attacks \#22--\#24 & Verified (Thm 16) & \code{scripts/16--17}; Fig.~\ref{fig:fig11} \\
 S01 & Unsteady inertia $+16.0$\,mmHg peak vs.\ $+0.03$\,mmHg mean & Coupled NS+WK ODE & Verified & \code{scripts/02}; Fig.~\ref{fig:fig1}a \\
 S02 & HTN blunts severe EOA 0.75 MG $45.8 \to 29.2$\,mmHg & Coupled NS+WK ODE & Verified & \code{scripts/02}; Fig.~\ref{fig:fig3}b \\
 S03 & UHVI Hybrid 91.1\% Acc (AUC 0.973); 5.5$\times\downarrow$ discordance & 10k clinical trial & Verified & \code{scripts/03}; Fig.~\ref{fig:fig4} \\

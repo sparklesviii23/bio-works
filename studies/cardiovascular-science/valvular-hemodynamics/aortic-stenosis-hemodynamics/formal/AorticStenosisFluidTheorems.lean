@@ -834,5 +834,169 @@ theorem tandem_valve_removal_amplifies_lvot_drag
   have hQ : Q_pre < Q_post := F.div_lt_div_of_pos_left hP hden_post hden_lt
   exact ⟨hQ, div_lt_div_of_pos_right_k hA hQ⟩
 
+/-! ==========================================================================
+    THEOREM 16: Phase-Invariant Quantile Optimal-Transport (Q-OCI) &
+                Fill-Factor (MPR-OCI) Invariance and Compliance Separation
+    ========================================================================== -/
+
+/-- **Theorem 16A (Exact Invariance of Q-OCI & MPR-OCI on a Rigid Valve Under
+    Arbitrary Amplitude Scaling, ET Stretch, and Non-Simultaneous Separation):**
+    Let `q_lo, q_hi > 0` be two positive systolic flow quantiles (or mean & peak)
+    on beat 1 (`v_pw = q / A_lvot`) and beat 2 (`v_cw = (beta * q) / A0`), where
+    `beta > 0` captures arbitrary respiratory/AFib stroke-volume scaling between
+    non-simultaneous beats and `A0 > 0` is a rigid valve area. Then the quantile
+    continuity ratio `(v_pw_hi / v_cw_hi) / (v_pw_lo / v_cw_lo)` AND the fill-factor
+    ratio `(v_cw_lo / v_cw_hi) / (v_pw_lo / v_pw_hi)` BOTH equal `1` identically
+    (yielding `Q-OCI = 0` and `MPR-OCI = 0`, with zero dependence on `beta` or clock shift). -/
+theorem phase_invariant_qoci_mproci_rigid_invariance
+    {q_lo q_hi A_lvot A0 beta : K}
+    (hqlo : 𝟎 < q_lo) (hqhi : 𝟎 < q_hi)
+    (hAl : 𝟎 < A_lvot) (hA0 : 𝟎 < A0) (hb : 𝟎 < beta) :
+    let v_pw_lo := q_lo / A_lvot
+    let v_pw_hi := q_hi / A_lvot
+    let v_cw_lo := (beta * q_lo) / A0
+    let v_cw_hi := (beta * q_hi) / A0
+    ((v_pw_hi / v_cw_hi) = (v_pw_lo / v_cw_lo)) ∧
+    ((v_cw_lo / v_cw_hi) = (v_pw_lo / v_pw_hi)) := by
+  intro v_pw_lo v_pw_hi v_cw_lo v_cw_hi
+  have hAl_ne : A_lvot ≠ 𝟎 := F.ne_of_gt hAl
+  have hA0_ne : A0 ≠ 𝟎 := F.ne_of_gt hA0
+  have hb_ne : beta ≠ 𝟎 := F.ne_of_gt hb
+  have hqlo_ne : q_lo ≠ 𝟎 := F.ne_of_gt hqlo
+  have hqhi_ne : q_hi ≠ 𝟎 := F.ne_of_gt hqhi
+  have hbqlo_ne : beta * q_lo ≠ 𝟎 := F.ne_of_gt (F.mul_pos hb hqlo)
+  have hbqhi_ne : beta * q_hi ≠ 𝟎 := F.ne_of_gt (F.mul_pos hb hqhi)
+  have hcancel_div : ∀ a b c : K, 𝟎 < b → 𝟎 < c → (a / c) / (b / c) = a / b := by
+    intro a b c hb0 hc0
+    have hb_ne0 : b ≠ 𝟎 := F.ne_of_gt hb0
+    have hc_ne0 : c ≠ 𝟎 := F.ne_of_gt hc0
+    have hbc_ne : b / c ≠ 𝟎 := F.ne_of_gt (F.div_pos hb0 hc0)
+    have hcb_ne : c * b ≠ 𝟎 := F.ne_of_gt (F.mul_pos hc0 hb0)
+    have h1 : (a / c) * (c / b) = a / b := by
+      rw [F.div_mul_div a c c b hc_ne0 hb_ne0, F.mul_comm a c]
+      have h2 : (c * a) / (c * b) = (c / c) * (a / b) := by
+        rw [F.div_mul_div c c a b hc_ne0 hb_ne0]
+      rw [h2, div_self_k hc_ne0, F.one_mul]
+    have hmul : ((a / c) * (c / b)) * (b / c) = a / c := by
+      rw [F.mul_assoc (a / c) (c / b) (b / c),
+          F.div_mul_div c b b c hb_ne0 hc_ne0, F.mul_comm b c,
+          div_self_k hcb_ne, mul_one_k]
+    have hdiv := congrArg (fun x => x / (b / c)) hmul
+    rw [mul_div_right_k hbc_ne] at hdiv
+    rw [← hdiv, h1]
+  have hcw_ratio : v_cw_lo / v_cw_hi = q_lo / q_hi := by
+    dsimp [v_cw_lo, v_cw_hi]
+    rw [hcancel_div (beta * q_lo) (beta * q_hi) A0 (F.mul_pos hb hqhi) hA0]
+    have h2 : (beta * q_lo) / (beta * q_hi) = (beta / beta) * (q_lo / q_hi) := by
+      rw [F.div_mul_div beta beta q_lo q_hi hb_ne hqhi_ne]
+    rw [h2, div_self_k hb_ne, F.one_mul]
+  have hpw_ratio : v_pw_lo / v_pw_hi = q_lo / q_hi := by
+    dsimp [v_pw_lo, v_pw_hi]
+    exact hcancel_div q_lo q_hi A_lvot hqhi hAl
+  have hpart2 : v_cw_lo / v_cw_hi = v_pw_lo / v_pw_hi := by
+    rw [hcw_ratio, hpw_ratio]
+  refine ⟨?_, hpart2⟩
+  have hcw_hi_ne : v_cw_hi ≠ 𝟎 := F.ne_of_gt (F.div_pos (F.mul_pos hb hqhi) hA0)
+  have hcw_lo_ne : v_cw_lo ≠ 𝟎 := F.ne_of_gt (F.div_pos (F.mul_pos hb hqlo) hA0)
+  have hpw_hi_ne : v_pw_hi ≠ 𝟎 := F.ne_of_gt (F.div_pos hqhi hAl)
+  have hcross : v_cw_lo * v_pw_hi = v_pw_lo * v_cw_hi := by
+    have h1 := congrArg (fun x => x * (v_cw_hi * v_pw_hi)) hpart2
+    rw [← F.mul_assoc (v_cw_lo / v_cw_hi) v_cw_hi v_pw_hi,
+        F.mul_div_cancel v_cw_lo v_cw_hi hcw_hi_ne,
+        F.mul_comm v_cw_hi v_pw_hi,
+        ← F.mul_assoc (v_pw_lo / v_pw_hi) v_pw_hi v_cw_hi,
+        F.mul_div_cancel v_pw_lo v_pw_hi hpw_hi_ne] at h1
+    exact h1
+  have hdiv := congrArg (fun x => x / (v_cw_lo * v_cw_hi)) hcross
+  have hl : (v_cw_lo * v_pw_hi) / (v_cw_lo * v_cw_hi) = v_pw_hi / v_cw_hi := by
+    have h2 : (v_cw_lo * v_pw_hi) / (v_cw_lo * v_cw_hi) = (v_cw_lo / v_cw_lo) * (v_pw_hi / v_cw_hi) := by
+      rw [F.div_mul_div v_cw_lo v_cw_lo v_pw_hi v_cw_hi hcw_lo_ne hcw_hi_ne]
+    rw [h2, div_self_k hcw_lo_ne, F.one_mul]
+  have hr : (v_pw_lo * v_cw_hi) / (v_cw_lo * v_cw_hi) = v_pw_lo / v_cw_lo := by
+    have h2 : (v_pw_lo * v_cw_hi) / (v_cw_lo * v_cw_hi) = (v_pw_lo / v_cw_lo) * (v_cw_hi / v_cw_hi) := by
+      rw [F.div_mul_div v_pw_lo v_cw_lo v_cw_hi v_cw_hi hcw_lo_ne hcw_hi_ne]
+    rw [h2, div_self_k hcw_hi_ne, mul_one_k]
+  rw [hl, hr] at hdiv
+  exact hdiv
+
+/-- **Theorem 16B (Strict Positive Phase-Invariant Separation for Flexible Valves):**
+    For a compliant valve `A(q) = A0 + alpha * q` (`A0 > 0, alpha > 0`) evaluated
+    at any two distinct systolic flow levels `0 < q_lo < q_hi` (even with arbitrary
+    non-simultaneous beat-to-beat respiratory scaling `beta > 0` on beat 2):
+    (1) High-quantile continuity strictly exceeds low-quantile continuity:
+        `v_pw_lo / v_cw_lo < v_pw_hi / v_cw_hi` (`Q-OCI > 0` strictly);
+    (2) The aortic fill factor strictly exceeds the LVOT fill factor:
+        `v_pw_lo / v_pw_hi < v_cw_lo / v_cw_hi` (`MPR-OCI > 0` strictly). -/
+theorem phase_invariant_qoci_mproci_flexible_separation
+    {q_lo q_hi A_lvot A0 alpha beta : K}
+    (hqlo : 𝟎 < q_lo) (hqlt : q_lo < q_hi)
+    (hAl : 𝟎 < A_lvot) (hA0 : 𝟎 < A0) (halpha : 𝟎 < alpha) (hb : 𝟎 < beta) :
+    let v_pw_lo := q_lo / A_lvot
+    let v_pw_hi := q_hi / A_lvot
+    let v_cw_lo := (beta * q_lo) / (A0 + alpha * (beta * q_lo))
+    let v_cw_hi := (beta * q_hi) / (A0 + alpha * (beta * q_hi))
+    (v_pw_lo / v_cw_lo < v_pw_hi / v_cw_hi) ∧
+    (v_pw_lo / v_pw_hi < v_cw_lo / v_cw_hi) := by
+  intro v_pw_lo v_pw_hi v_cw_lo v_cw_hi
+  have hqhi : 𝟎 < q_hi := F.lt_of_lt_of_le hqlo (F.le_of_lt hqlt)
+  have hbqlo : 𝟎 < beta * q_lo := F.mul_pos hb hqlo
+  have hbqhi : 𝟎 < beta * q_hi := F.mul_pos hb hqhi
+  have hA_lo : 𝟎 < A0 + alpha * (beta * q_lo) := add_pos_k hA0 (F.mul_pos halpha hbqlo)
+  have hA_hi : 𝟎 < A0 + alpha * (beta * q_hi) := add_pos_k hA0 (F.mul_pos halpha hbqhi)
+  have hA_lt : A0 + alpha * (beta * q_lo) < A0 + alpha * (beta * q_hi) := by
+    have h1 : beta * q_lo < beta * q_hi := F.mul_lt_mul_of_pos_left hb hqlt
+    have h2 : alpha * (beta * q_lo) < alpha * (beta * q_hi) := F.mul_lt_mul_of_pos_left halpha h1
+    exact F.add_lt_add_left h2 A0
+  -- Exact identity: (q / A_lvot) / ((beta * q) / A_q) = A_q / (beta * A_lvot)
+  have h_di : ∀ q Aq : K, 𝟎 < q → 𝟎 < Aq →
+      (q / A_lvot) / ((beta * q) / Aq) = Aq / (beta * A_lvot) := by
+    intro q Aq hq hAq
+    have hAl_ne := F.ne_of_gt hAl
+    have hAq_ne := F.ne_of_gt hAq
+    have hb_ne := F.ne_of_gt hb
+    have hq_ne := F.ne_of_gt hq
+    have hbq_ne := F.ne_of_gt (F.mul_pos hb hq)
+    have hcw_ne := F.ne_of_gt (F.div_pos (F.mul_pos hb hq) hAq)
+    have hmul : (Aq / (beta * A_lvot)) * ((beta * q) / Aq) = q / A_lvot := by
+      rw [F.div_mul_div Aq (beta * A_lvot) (beta * q) Aq (F.ne_of_gt (F.mul_pos hb hAl)) hAq_ne]
+      have hnum : Aq * (beta * q) = (Aq * beta) * q := (F.mul_assoc Aq beta q).symm
+      have hden : (beta * A_lvot) * Aq = (Aq * beta) * A_lvot := by
+        rw [F.mul_comm (beta * A_lvot) Aq, ← F.mul_assoc Aq beta A_lvot]
+      rw [hnum, hden]
+      have hAb_ne := F.ne_of_gt (F.mul_pos hAq hb)
+      have hsplit : ((Aq * beta) * q) / ((Aq * beta) * A_lvot) =
+                    ((Aq * beta) / (Aq * beta)) * (q / A_lvot) := by
+        rw [F.div_mul_div (Aq * beta) (Aq * beta) q A_lvot hAb_ne hAl_ne]
+      rw [hsplit, div_self_k hAb_ne, F.one_mul]
+    have hdiv := congrArg (fun x => x / ((beta * q) / Aq)) hmul
+    rw [mul_div_right_k hcw_ne] at hdiv
+    exact hdiv.symm
+  have h1 : v_pw_lo / v_cw_lo < v_pw_hi / v_cw_hi := by
+    dsimp [v_pw_lo, v_cw_lo, v_pw_hi, v_cw_hi]
+    rw [h_di q_lo (A0 + alpha * (beta * q_lo)) hqlo hA_lo,
+        h_di q_hi (A0 + alpha * (beta * q_hi)) hqhi hA_hi]
+    exact div_lt_div_of_pos_right_k (F.mul_pos hb hAl) hA_lt
+  refine ⟨h1, ?_⟩
+  -- Part 2 follows algebraically by multiplying h1 by (v_cw_lo / v_pw_hi) > 0!
+  have hcw_lo_pos : 𝟎 < v_cw_lo := F.div_pos hbqlo hA_lo
+  have hcw_hi_pos : 𝟎 < v_cw_hi := F.div_pos hbqhi hA_hi
+  have hpw_hi_pos : 𝟎 < v_pw_hi := F.div_pos hqhi hAl
+  have hfac : 𝟎 < v_cw_lo / v_pw_hi := F.div_pos hcw_lo_pos hpw_hi_pos
+  have h2 := F.mul_lt_mul_of_pos_left hfac h1
+  have hl : (v_cw_lo / v_pw_hi) * (v_pw_lo / v_cw_lo) = v_pw_lo / v_pw_hi := by
+    rw [F.div_mul_div v_cw_lo v_pw_hi v_pw_lo v_cw_lo (F.ne_of_gt hpw_hi_pos) (F.ne_of_gt hcw_lo_pos),
+        F.mul_comm v_pw_hi v_cw_lo]
+    have hsp : (v_cw_lo * v_pw_lo) / (v_cw_lo * v_pw_hi) = (v_cw_lo / v_cw_lo) * (v_pw_lo / v_pw_hi) := by
+      rw [F.div_mul_div v_cw_lo v_cw_lo v_pw_lo v_pw_hi (F.ne_of_gt hcw_lo_pos) (F.ne_of_gt hpw_hi_pos)]
+    rw [hsp, div_self_k (F.ne_of_gt hcw_lo_pos), F.one_mul]
+  have hr : (v_cw_lo / v_pw_hi) * (v_pw_hi / v_cw_hi) = v_cw_lo / v_cw_hi := by
+    rw [F.div_mul_div v_cw_lo v_pw_hi v_pw_hi v_cw_hi (F.ne_of_gt hpw_hi_pos) (F.ne_of_gt hcw_hi_pos),
+        F.mul_comm v_cw_lo v_pw_hi]
+    have hsp : (v_pw_hi * v_cw_lo) / (v_pw_hi * v_cw_hi) = (v_pw_hi / v_pw_hi) * (v_cw_lo / v_cw_hi) := by
+      rw [F.div_mul_div v_pw_hi v_pw_hi v_cw_lo v_cw_hi (F.ne_of_gt hpw_hi_pos) (F.ne_of_gt hcw_hi_pos)]
+    rw [hsp, div_self_k (F.ne_of_gt hpw_hi_pos), F.one_mul]
+  rw [hl, hr] at h2
+  exact h2
+
 end Theorems
 end AorticStenosisHemodynamics
