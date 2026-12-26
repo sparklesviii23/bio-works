@@ -22,7 +22,7 @@ from sklearn.metrics import roc_auc_score
 
 warnings.filterwarnings("ignore")
 
-ROOT = "/Users/vii/Documents/papers/project 1/aortic-stenosis-hemodynamics"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AUDIT = f"{ROOT}/audit"
 V3 = f"{ROOT}/results/v3_frontiers"
 

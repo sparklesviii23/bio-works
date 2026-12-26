@@ -41,7 +41,7 @@ from sklearn.model_selection import GroupKFold
 
 warnings.filterwarnings("ignore")
 
-ROOT = "/Users/vii/Documents/papers/project 1/aortic-stenosis-hemodynamics"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = f"{ROOT}/results"
 V2 = f"{RES}/v2_revision"
 AUDIT = f"{ROOT}/audit"
@@ -59,6 +59,23 @@ def bootstrap_ci(arr, stat_fn=np.mean, n_boot=1000, seed=42):
     rng = np.random.default_rng(seed)
     val = float(stat_fn(arr))
     boots = [float(stat_fn(arr[rng.integers(0, len(arr), len(arr))])) for _ in range(n_boot)]
+    lo, hi = np.percentile(boots, [2.5, 97.5])
+    return [round(val, 3), round(float(lo), 3), round(float(hi), 3)]
+
+
+def cluster_bootstrap_ci(arr, groups, stat_fn=np.mean, n_boot=2000, seed=42):
+    """Patient-cluster bootstrap (resamples unique patient IDs, not correlated flow rows)."""
+    arr = np.asarray(arr, dtype=float)
+    groups = np.asarray(groups)
+    uniq = np.unique(groups)
+    rng = np.random.default_rng(seed)
+    val = float(stat_fn(arr))
+    by_g = [arr[groups == g] for g in uniq]
+    boots = []
+    for _ in range(n_boot):
+        idx = rng.integers(0, len(uniq), len(uniq))
+        sample = np.concatenate([by_g[i] for i in idx])
+        boots.append(float(stat_fn(sample)))
     lo, hi = np.percentile(boots, [2.5, 97.5])
     return [round(val, 3), round(float(lo), 3), round(float(hi), 3)]
 
@@ -83,53 +100,79 @@ def main():
     print(f"  Empirical 3D recovery efficiency kappa_emp: median={cfd['kappa_emp'].median():.3f} (IQR {cfd['kappa_emp'].quantile(0.25):.3f}-{cfd['kappa_emp'].quantile(0.75):.3f})")
     print(f"  Naive 1-SFD median={(1.0 - cfd['SFD_jet']).median():.3f} (underestimated kappa by ~0.18 -> +4.80 mmHg bias! KILLED!)")
 
-    # Patient-grouped 5-fold OOF calibration of scalar kappa_hat (zero patient leakage across 103 patients!)
+    # Patient-grouped 5-fold OOF calibration:
+    # (A) Original R/(B*T) estimator (kappa~0.726) AND (B) Consistent R/(B*S) estimator (kappa~0.6605, v7 fix!)
+    cfd["kappa_emp_S"] = np.clip(
+        cfd["pr_true_mmHg"] / np.maximum(0.02, bc_theo * cfd["pred_SB"]), 0.0, 1.2
+    )
     oof_pred_k = np.zeros(len(cfd))
-    k_folds = []
+    oof_pred_kS = np.zeros(len(cfd))
+    k_folds, kS_folds = [], []
     for tr, te in GroupKFold(n_splits=5).split(cfd, groups=cfd["patient_id"]):
         k_tr = float(np.median(cfd["kappa_emp"].values[tr]))
+        kS_tr = float(np.median(cfd["kappa_emp_S"].values[tr]))
         k_folds.append(k_tr)
+        kS_folds.append(kS_tr)
         r_te = cfd["r_eff"].values[te]
         oof_pred_k[te] = np.maximum(0.0, cfd["pred_SB"].values[te] * (1.0 - 2.0 * k_tr * r_te * (1.0 - r_te)) - ke_in.values[te])
+        oof_pred_kS[te] = np.maximum(0.0, cfd["pred_SB"].values[te] * (1.0 - 2.0 * kS_tr * r_te * (1.0 - r_te)) - ke_in.values[te])
+    cfd["oof_pred_kT"] = np.round(oof_pred_k, 3)
+    cfd["oof_pred_kS"] = np.round(oof_pred_kS, 3)
+    cfd.to_csv(f"{V2}/fig19478117_309_patient_cfd_oof.tsv", sep="\t", index=False)
 
-    mae_sb = bootstrap_ci(np.abs(cfd["pred_SB"] - cfd["dP_net_true"]))
-    mae_bc1 = bootstrap_ci(np.abs(cfd["pred_BC_conc"] - cfd["dP_net_true"]))
-    mae_oof_k = bootstrap_ci(np.abs(oof_pred_k - cfd["dP_net_true"]))
-    bias_oof_k = bootstrap_ci(oof_pred_k - cfd["dP_net_true"])
+    pats = cfd["patient_id"].values
+    mae_sb = cluster_bootstrap_ci(np.abs(cfd["pred_SB"] - cfd["dP_net_true"]), pats)
+    mae_bc1 = cluster_bootstrap_ci(np.abs(cfd["pred_BC_conc"] - cfd["dP_net_true"]), pats)
+    mae_oof_k = cluster_bootstrap_ci(np.abs(oof_pred_k - cfd["dP_net_true"]), pats)
+    mae_oof_kS = cluster_bootstrap_ci(np.abs(oof_pred_kS - cfd["dP_net_true"]), pats)
+    bias_oof_k = cluster_bootstrap_ci(oof_pred_k - cfd["dP_net_true"], pats)
+    bias_oof_kS = cluster_bootstrap_ci(oof_pred_kS - cfd["dP_net_true"], pats)
+    acc30_oof = float(((oof_pred_k >= 30.0) == (cfd["dP_net_true"].values >= 30.0)).mean() * 100.0)
     # Check small-root (A_ao < 7.07 cm^2, D_AA < 3.0 cm) OOF MAE!
     sr_m = cfd["A_ao_dist_cm2"] < 7.07
     sr_sb = float(np.mean(np.abs(cfd.loc[sr_m, "pred_SB"] - cfd.loc[sr_m, "dP_net_true"])))
     sr_oof = float(np.mean(np.abs(oof_pred_k[sr_m] - cfd.loc[sr_m, "dP_net_true"])))
+    sr_oof_S = float(np.mean(np.abs(oof_pred_kS[sr_m] - cfd.loc[sr_m, "dP_net_true"])))
 
-    # Attack 13: Add realistic clinical echo noise (6.5 deg Doppler angle + 4.5% AAo diameter + 4% velocity) on top of 309 REAL CFD patients!
+    # Attack 13 (v7 FIX): Square the 4% velocity noise factor ((1 + e)^2) on pressure!
     rng = np.random.default_rng(2026)
     n_mc = 200
-    mae_sb_noisy, mae_uhvi_noisy = [], []
+    mae_sb_noisy, mae_uhvi_noisy, mae_uhvi_S_noisy = [], [], []
     for _ in range(n_mc):
         cos_phi = np.cos(np.deg2rad(np.abs(rng.normal(0, 6.5, len(cfd)))))
-        dP_sb_m = cfd["pred_SB"].values * (cos_phi ** 2) * (1.0 + rng.normal(0, 0.04, len(cfd)))
+        vel_mult = 1.0 + rng.normal(0, 0.04, len(cfd))
+        dP_sb_m = cfd["pred_SB"].values * (cos_phi ** 2) * (vel_mult ** 2)
         r_m = np.clip(cfd["r_eff"].values * (1.0 + rng.normal(0, 0.08, len(cfd))), 0.02, 0.72)
         k_use = float(np.mean(k_folds))
+        kS_use = float(np.mean(kS_folds))
         pred_u = np.maximum(0.0, dP_sb_m * (1.0 - 2.0 * k_use * r_m * (1.0 - r_m)) - ke_in.values)
+        pred_uS = np.maximum(0.0, dP_sb_m * (1.0 - 2.0 * kS_use * r_m * (1.0 - r_m)) - ke_in.values)
         mae_sb_noisy.append(float(np.mean(np.abs(dP_sb_m - cfd["dP_net_true"].values))))
         mae_uhvi_noisy.append(float(np.mean(np.abs(pred_u - cfd["dP_net_true"].values))))
+        mae_uhvi_S_noisy.append(float(np.mean(np.abs(pred_uS - cfd["dP_net_true"].values))))
 
-    print(f"  Patient-Grouped 5-Fold OOF kappa_hat = {np.mean(k_folds):.3f} (fold range {min(k_folds):.3f}-{max(k_folds):.3f}):")
-    print(f"    Clean 309 CFD:  SB MAE={mae_sb[0]:.2f} | Concentric BC MAE={mae_bc1[0]:.2f} | OOF UHVI MAE={mae_oof_k[0]:.2f} [{mae_oof_k[1]:.2f},{mae_oof_k[2]:.2f}] mmHg (Bias={bias_oof_k[0]:+.2f}) -> {mae_sb[0]/mae_oof_k[0]:.1f}x reduction!")
-    print(f"    Small-Root (n={int(sr_m.sum())}): SB MAE={sr_sb:.2f} -> OOF UHVI MAE={sr_oof:.2f} mmHg ({sr_sb/sr_oof:.1f}x reduction!)")
-    print(f"  [ATTACK 13] With Realistic Clinical Echo Noise on 309 Real CFD Patients: SB MAE={np.mean(mae_sb_noisy):.2f} -> UHVI MAE={np.mean(mae_uhvi_noisy):.2f} mmHg ({np.mean(mae_sb_noisy)/np.mean(mae_uhvi_noisy):.1f}x reduction!)")
+    print(f"  Patient-Grouped 5-Fold OOF kappa_T = {np.mean(k_folds):.3f} | Consistent kappa_S = {np.mean(kS_folds):.4f}:")
+    print(f"    Clean 309 CFD (Cluster 95% CI): SB={mae_sb} | BC1={mae_bc1} | OOF_kT={mae_oof_k} | OOF_kS={mae_oof_kS} mmHg | 30mmHg Acc={acc30_oof:.1f}%")
+    print(f"    Small-Root (n={int(sr_m.sum())}): SB={sr_sb:.2f} -> OOF_kT={sr_oof:.2f} | OOF_kS={sr_oof_S:.2f} mmHg")
+    print(f"  [ATTACK 13 v7 FIXED Squared 4% Vel Noise]: SB={np.mean(mae_sb_noisy):.2f} -> UHVI_kT={np.mean(mae_uhvi_noisy):.2f} ({np.mean(mae_sb_noisy)/np.mean(mae_uhvi_noisy):.2f}x) | UHVI_kS={np.mean(mae_uhvi_S_noisy):.2f} mmHg")
 
     out["attack7_13_real_309_cfd"] = {
         "naive_1_minus_sfd_status": "EXCLUDED (underestimated kappa=0.58 vs true 0.76, MAE 4.80 mmHg)",
         "empirical_kappa_median": round(float(cfd["kappa_emp"].median()), 3),
         "empirical_kappa_iqr": [round(float(cfd["kappa_emp"].quantile(0.25)), 3), round(float(cfd["kappa_emp"].quantile(0.75)), 3)],
-        "oof_kappa_mean": round(float(np.mean(k_folds)), 3),
-        "clean_sb_mae_ci": mae_sb, "clean_bc1_mae_ci": mae_bc1,
+        "oof_kappa_mean": round(float(np.mean(k_folds)), 4),
+        "oof_kappa_consistent_S_mean": round(float(np.mean(kS_folds)), 4),
+        "clean_sb_mae_cluster_ci": mae_sb, "clean_bc1_mae_cluster_ci": mae_bc1,
         "clean_uhvi_oof_mae_ci": mae_oof_k, "clean_uhvi_oof_bias_ci": bias_oof_k,
+        "clean_uhvi_consistent_S_oof_mae_ci": mae_oof_kS, "clean_uhvi_consistent_S_oof_bias_ci": bias_oof_kS,
+        "oof_30mmHg_classification_accuracy_pct": round(acc30_oof, 2),
         "clean_fold_reduction": round(mae_sb[0] / mae_oof_k[0], 2),
+        "clean_consistent_S_fold_reduction": round(mae_sb[0] / mae_oof_kS[0], 2),
         "small_root_sb_mae": round(sr_sb, 2), "small_root_uhvi_oof_mae": round(sr_oof, 2),
+        "small_root_uhvi_consistent_S_oof_mae": round(sr_oof_S, 2),
         "noisy_clinical_sb_mae": round(float(np.mean(mae_sb_noisy)), 2),
         "noisy_clinical_uhvi_mae": round(float(np.mean(mae_uhvi_noisy)), 2),
+        "noisy_clinical_uhvi_consistent_S_mae": round(float(np.mean(mae_uhvi_S_noisy)), 2),
         "noisy_fold_reduction": round(float(np.mean(mae_sb_noisy) / np.mean(mae_uhvi_noisy)), 2),
     }
 

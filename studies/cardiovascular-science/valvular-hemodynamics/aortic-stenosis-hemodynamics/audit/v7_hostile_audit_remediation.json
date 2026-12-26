@@ -1,0 +1,223 @@
+{
+  "trial_10k_remediation": {
+    "ablations": [
+      {
+        "method": "Standard 2D AVA < 1.00",
+        "auroc": 0.9205,
+        "ordinary_acc_pct": 58.52,
+        "balanced_acc_pct": 64.24,
+        "sens_pct": 99.74,
+        "spec_pct": 28.75
+      },
+      {
+        "method": "Guideline AND (binary score)",
+        "auroc": 0.7585,
+        "ordinary_acc_pct": 78.64,
+        "balanced_acc_pct": 75.85,
+        "sens_pct": 58.56,
+        "spec_pct": 93.15
+      },
+      {
+        "method": "Guideline AND (continuous margin)",
+        "auroc": 0.8455,
+        "ordinary_acc_pct": 78.64,
+        "balanced_acc_pct": 75.85,
+        "sens_pct": 58.56,
+        "spec_pct": 93.15
+      },
+      {
+        "method": "UHVI 2D-Only (BSA prior)",
+        "auroc": 0.9297,
+        "ordinary_acc_pct": 83.93,
+        "balanced_acc_pct": 84.18,
+        "sens_pct": 85.77,
+        "spec_pct": 82.6
+      },
+      {
+        "method": "Plain 3D AVA < 0.90",
+        "auroc": 0.9629,
+        "ordinary_acc_pct": 89.02,
+        "balanced_acc_pct": 89.17,
+        "sens_pct": 90.1,
+        "spec_pct": 88.24
+      },
+      {
+        "method": "3D AVA + Fixed kappa=0.90",
+        "auroc": 0.97,
+        "ordinary_acc_pct": 90.76,
+        "balanced_acc_pct": 90.55,
+        "sens_pct": 89.25,
+        "spec_pct": 91.85
+      },
+      {
+        "method": "UHVI Hybrid (3D + Eccentric kappa)",
+        "auroc": 0.9732,
+        "ordinary_acc_pct": 91.11,
+        "balanced_acc_pct": 91.15,
+        "sens_pct": 91.39,
+        "spec_pct": 90.91
+      }
+    ],
+    "overall_gain_over_fixed_k90_pp": 0.35,
+    "bicuspid_subgroup_n": 2222,
+    "bicuspid_fixed_k90_acc_pct": 87.98,
+    "bicuspid_uhvi_acc_pct": 89.56,
+    "bicuspid_gain_pp": 1.58,
+    "bicuspid_fixed_k90_fn_pct": 18.76,
+    "bicuspid_uhvi_fn_pct": 10.76,
+    "bsa_permuted_2d_only_median_auroc": 0.8646,
+    "mandatory_safety_gate": {
+      "n_pseudo_severe": 696,
+      "pseudo_silent_without_gate": 165,
+      "pseudo_silent_with_gate": 0,
+      "pct_referred_to_stage2": 78.77,
+      "unreferred_stage1_acc_pct": 95.76,
+      "complete_two_stage_acc_pct": 92.85,
+      "complete_two_stage_pseudo_fp_pct": 7.9
+    }
+  },
+  "theorem16c_counterexamples_and_survivor": {
+    "ce1_separate_20pct_trim": {
+      "q_oci_pct": -57.33,
+      "core_mpr_pct": -27.39,
+      "full_beat_mpr_pct": 8.11
+    },
+    "ce2_same_mask_96th_pct": {
+      "core_mpr_pct": -0.538,
+      "full_beat_mpr_pct": 10.25
+    },
+    "rigid_clock_shift_stretch_scale_full_mpr_pct": -0.0,
+    "rigid_nonuniform_peak_warp_plus012": {
+      "core_mpr_pct": 2.8,
+      "full_beat_mpr_pct": 10.85
+    }
+  },
+  "charite_cfd_309_vs_267": {
+    "n_excluded_by_orig_120mmHg_screen": 42,
+    "n_recovery_peak_within_2mm_of_110mm_boundary": 127,
+    "pooled_median_pr_dist_mm": 102.5,
+    "patient_median_pr_dist_mm": 103.9,
+    "oof_kS_267_screened_mae_cluster_ci": [
+      0.9812,
+      0.8029,
+      1.2009
+    ],
+    "wss_all_309": {
+      "n": 309,
+      "n_wss_ge30": 125,
+      "pct_wss_ge30": 40.5,
+      "auroc_speed_only": 0.949,
+      "auroc_uhvi_wss": 0.963,
+      "wss_mae_Pa": 5.79
+    },
+    "wss_screened_267": {
+      "n": 267,
+      "n_wss_ge30": 85,
+      "pct_wss_ge30": 31.8,
+      "auroc_speed_only": 0.937,
+      "auroc_uhvi_wss": 0.954,
+      "wss_mae_Pa": 4.45
+    },
+    "wss_screened_middle_flow_90": {
+      "n": 103,
+      "n_wss_ge30": 15,
+      "pct_wss_ge30": 14.6,
+      "auroc_speed_only": 0.942,
+      "auroc_uhvi_wss": 0.94,
+      "wss_mae_Pa": 3.31
+    }
+  },
+  "echoxflow_audit_remediation": {
+    "n_cw_traces": 140,
+    "n_cw_exams": 63,
+    "n_pw_traces": 171,
+    "n_pw_exams": 79,
+    "n_union_annotated_exams": 106,
+    "n_paired_exams": 36,
+    "strict_oof_paired_mae_mmHg": 1.368,
+    "strict_oof_paired_r": 0.975,
+    "high_vel_ge3_n": 0,
+    "high_vel_ge3_mae_mmHg": 4.31,
+    "high_vel_ge4_n": 0,
+    "high_vel_ge4_err_mmHg": 17.62,
+    "spearman_mpr_vs_pkshift_95ci": [
+      -0.074,
+      -0.439,
+      0.307
+    ],
+    "persistent_within_exam_error_sensitivity": {
+      "routine_3beat_mpr_indep_vs_persistent": [
+        0.923,
+        0.826
+      ],
+      "routine_5beat_mpr_indep_vs_persistent": [
+        0.959,
+        0.798
+      ],
+      "afib_5beat_qoci_indep_vs_persistent": [
+        0.962,
+        0.819
+      ]
+    }
+  },
+  "halt_error_covariance_sensitivity": {
+    "within_visit_log_corr_rho": -0.6483,
+    "independent_lognormal_200draws": {
+      "comb_auroc": 0.978,
+      "di_alone_auroc": 0.941,
+      "sens_at_95pct_spec": 89.2,
+      "matched95_hf_fp_dmg_pct": 20.29,
+      "matched95_hf_fp_ddi_pct": 5.07,
+      "matched95_hf_fp_comb_pct": 5.02
+    },
+    "shared_trace_lognormal_200draws": {
+      "comb_auroc": 0.94,
+      "di_alone_auroc": 0.94,
+      "sens_at_95pct_spec": 73.2,
+      "matched95_hf_fp_dmg_pct": 20.19,
+      "matched95_hf_fp_ddi_pct": 4.85,
+      "matched95_hf_fp_comb_pct": 4.85
+    }
+  },
+  "valvevalid_and_cohort_controls": {
+    "valvevalid_n_pairs": 229,
+    "hypothetical_ava115_by_chord_angle": {
+      "deg_0": {
+        "n_lt_1cm2": 177,
+        "n_total": 229,
+        "pct": 77.3
+      },
+      "deg_30": {
+        "n_lt_1cm2": 59,
+        "n_total": 229,
+        "pct": 25.8
+      },
+      "deg_45": {
+        "n_lt_1cm2": 0,
+        "n_total": 229,
+        "pct": 0.0
+      }
+    },
+    "hypothetical_svi40_exact_decimal_lt35": {
+      "n": 181,
+      "pct": 79.0
+    },
+    "ha_phantom_equal_pipe_1_minus_r_sq_mae_mmHg": 1.239,
+    "ha_phantom_fold_reduction_equal_pipe": 5.45,
+    "abbas_subtractive_sweep_mmHg": [
+      1.79,
+      2.28
+    ],
+    "neda_exact_denominators": {
+      "total_severe": 12013,
+      "total_lg": 6412,
+      "classified_set": 8162,
+      "classified_lg": 2561,
+      "adjusted_hr_clflg": 1.37
+    },
+    "neda_nflg_et_sensitivity_027_to_031s_mmHg": [
+      42.98,
+      32.6
+    ]
+  }
+}

@@ -34,7 +34,7 @@ from scipy.signal import savgol_filter
 from scipy.stats import spearmanr, mannwhitneyu
 from sklearn.metrics import roc_auc_score
 
-ROOT = "/Users/vii/Documents/papers/project 1/aortic-stenosis-hemodynamics"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 H5_DIR = os.path.join(ROOT, "data", "echoxflow", "cohort_h5")
 OUT_DIR = os.path.join(ROOT, "results", "real_echo_echoxflow")
 AUDIT_DIR = os.path.join(ROOT, "audit")

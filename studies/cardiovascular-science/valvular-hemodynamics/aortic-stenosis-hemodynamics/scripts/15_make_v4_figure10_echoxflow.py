@@ -17,8 +17,8 @@ import matplotlib.pyplot as plt
 from scipy.ndimage import gaussian_filter, median_filter, label
 from scipy.signal import savgol_filter
 
-ROOT = "/Users/vii/Documents/papers/project 1/aortic-stenosis-hemodynamics"
-REPO = "/Users/vii/Projects/bio/bio-works/studies/cardiovascular-science/valvular-hemodynamics/aortic-stenosis-hemodynamics"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO = os.environ.get("AS_REPO_SYNC_DIR", "")
 H5_DIR = os.path.join(ROOT, "data", "echoxflow", "cohort_h5")
 RES_DIR = os.path.join(ROOT, "results", "real_echo_echoxflow")
 
@@ -273,7 +273,7 @@ def make_figure(theme="light"):
     ax.legend(loc="lower right", fontsize=8.0, frameon=True, facecolor=bg, edgecolor=grid)
 
     plt.tight_layout(rect=[0, 0, 1, 0.945])
-    for base in [ROOT, REPO]:
+    for base in [d for d in [d for d in (ROOT, REPO) if d] if d]:
         out_dir = os.path.join(base, "figures", theme)
         os.makedirs(out_dir, exist_ok=True)
         out_fp = os.path.join(out_dir, "Fig10_v4_echoxflow_real_ultrasound_validation.png")

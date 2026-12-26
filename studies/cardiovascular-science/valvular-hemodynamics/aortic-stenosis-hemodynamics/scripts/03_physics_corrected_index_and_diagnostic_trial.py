@@ -87,8 +87,8 @@ def run_diagnostic_trial(seed=2026, n=10000):
     di_true = eoa_rest_true / A_lvot_true
     v_vc_mean_ms = Q_true / (100.0 * eoa_rest_true)
     dP_SB_true = 4.0 * k_shape * (v_vc_mean_ms ** 2)
-    # TRUE INVASIVE CATHETER MEAN GRADIENT (static net drop with proximal KE + eccentric Borda-Carnot PR!)
-    dP_cath_true = dP_SB_true * np.maximum(0.15, (1.0 - di_true ** 2) * (1.0 - 2.0 * kappa_true * r_rest * (1.0 - r_rest)))
+    # TRUE INVASIVE CATHETER MEAN GRADIENT (unified subtractive net drop matching Script 02: 1 - DI^2 - 2*kappa*r*(1-r))
+    dP_cath_true = dP_SB_true * np.maximum(0.15, 1.0 - di_true ** 2 - 2.0 * kappa_true * r_rest * (1.0 - r_rest))
 
     # REALISTIC CLINICAL ECHO MEASUREMENT NOISE (Non-Invasive Observations!)
     # 1. 2D LVOT diameter measures minor axis with 4.5% clinical noise!
@@ -137,19 +137,25 @@ def run_diagnostic_trial(seed=2026, n=10000):
     r_3d = np.clip(AVA_3d / A_ao_meas, 0.02, 0.72)
     # Singularity-guarded eccentricity-damped ELCo (Theorem 7B!)
     ELCo_uhvi_hybrid = AVA_3d / np.maximum(0.35, 1.0 - kappa_hat * r_3d)
-    # Physics-corrected net gradient directly predicting invasive catheter mean gradient!
-    dP_net_corr_hybrid = dP_SB_meas * np.maximum(0.20, (1.0 - DI_meas ** 2) * (1.0 - 2.0 * kappa_hat * r_3d * (1.0 - r_3d)))
-    # Flow-normalized net gradient projected to normal flow Q_ref = 250 mL/s (removes low-flow masking!)
+    # Physics-corrected net gradient directly predicting invasive catheter mean gradient (unified subtractive form 1 - DI^2 - 2*kappa*r*(1-r))
+    dP_net_corr_hybrid = dP_SB_meas * np.maximum(0.20, 1.0 - DI_meas ** 2 - 2.0 * kappa_hat * r_3d * (1.0 - r_3d))
+    # Flow-normalized net gradient projected to normal flow Q_ref = 250 mL/s (NOT algebraically equivalent to ELCo_uhvi < 1.0 per Theorem 19!)
     dP_norm250_hybrid = dP_net_corr_hybrid * np.clip((250.0 / np.maximum(90.0, Q_3d)) ** 2, 0.45, 3.8)
-    # Consistent physics score combining damped ELCo & flow-normalized net gradient!
-    # Check discordance between ELCo_uhvi_hybrid < 1.0 and dP_norm250_hybrid >= 31.0 (Theorem 5A consistent pair!)
+    # Matched discordance definitions (both any-disagreement among either positive AND low-gradient given severe area!)
     uhvi_elco_sev = ELCo_uhvi_hybrid < 1.00
     uhvi_grad_sev = dP_norm250_hybrid >= 31.0
+    std_discordant_any_either_pct = 100.0 * float(np.sum(ava2d_sev ^ grad_sev) / max(1, np.sum(ava2d_sev | grad_sev)))
     uhvi_discordant_pct = 100.0 * float(np.sum(uhvi_elco_sev ^ uhvi_grad_sev) / max(1, np.sum(uhvi_elco_sev | uhvi_grad_sev)))
+    uhvi_discordant_given_area_pct = 100.0 * float(np.sum(uhvi_elco_sev & (~uhvi_grad_sev)) / max(1, np.sum(uhvi_elco_sev)))
+    # Mandatory Safety Referral Gate (v7 Remediation): NEVER silence low-flow or low resting gradient!
+    SVI_3d = SV_3d / bsa
+    safety_refer_gate = (SVI_3d <= 35.0) | (dP_net_corr_hybrid < 31.0) | (uhvi_elco_sev ^ uhvi_grad_sev)
+    pseudo_silent_without_gate = int(np.sum(is_pseudo_lf & uhvi_elco_sev & uhvi_grad_sev))
+    pseudo_silent_with_gate = int(np.sum(is_pseudo_lf & uhvi_elco_sev & uhvi_grad_sev & (~safety_refer_gate)))
 
     # (B) 2D-Echo-Only Physics-Corrected (NO CT required! Uses DI + variance-stabilized PR net gradient!)
     r_2d = np.clip(AVA_2d / A_ao_meas, 0.02, 0.72)
-    dP_net_corr_2d = dP_SB_meas * np.maximum(0.20, (1.0 - DI_meas ** 2) * (1.0 - 2.0 * kappa_hat * r_2d * (1.0 - r_2d)))
+    dP_net_corr_2d = dP_SB_meas * np.maximum(0.20, 1.0 - DI_meas ** 2 - 2.0 * kappa_hat * r_2d * (1.0 - r_2d))
     # Note: DI is immune to LVOT diameter error (Theorem 4B); combining -log(DI) + log(dP_net_corr_2d) + log(A_ao) gives zero-CT severity score!
     # Derive analytic physics composite: A_lvot_prior ~ 2.75 * BSA -> Q_prior ~ 2.75*BSA*VTI_lvot / T_e
     A_lvot_bsa_prior = 2.68 * bsa
@@ -187,16 +193,23 @@ def run_diagnostic_trial(seed=2026, n=10000):
             "fn_rate_pct": round(100 * fn / max(1, fn + tp), 1),
         }
 
-    # Evaluate across ALL 10,000 patients (excluding pseudo-severe LF which is mathematically unidentifiable at rest per Thm 6B — we evaluate BOTH with and without pseudo-severe!)
+    # Honest ablation comparators (v7 Audit Remediation):
+    # - True binary AND guideline rule + continuous minimum margin (replacing ad-hoc -AVA + 0.01*MG)
+    # - Plain 3D AVA < 0.90 cm^2 and 3D AVA with fixed kappa=0.90 to isolate exact incremental physics gain!
+    guideline_and_bin = (ava2d_sev & grad_sev).astype(int)
+    guideline_margin = np.minimum((1.0 - AVA_2d) / 0.25, (dP_SB_meas - 40.0) / 15.0)
+    ELCo_3d_fixed_k90 = AVA_3d / np.maximum(0.35, 1.0 - 0.90 * r_3d)
     non_pseudo = ~is_pseudo_lf
     methods_all = [
         eval_classifier("Standard 2D AVA < 1.0 cm²", -AVA_2d, (AVA_2d < 1.0).astype(int), y_severe_elco),
         eval_classifier("Simplified Bernoulli MG ≥ 40 mmHg", dP_SB_meas, (dP_SB_meas >= 40.0).astype(int), y_severe_elco),
-        eval_classifier("Guideline Concordant (AVA<1 & MG≥40)", -AVA_2d + 0.01 * dP_SB_meas, (ava2d_sev & grad_sev).astype(int), y_severe_elco),
+        eval_classifier("Guideline Concordant AND (binary / margin)", guideline_margin, guideline_and_bin, y_severe_elco),
         eval_classifier("Concentric Garcia ELI < 0.60 cm²/m²", -ELI_garcia_2d, (ELI_garcia_2d < 0.60).astype(int), y_severe_elco),
         eval_classifier("Dimensionless Index (DI < 0.25)", -DI_meas, (DI_meas < 0.25).astype(int), y_severe_elco),
-        eval_classifier("UHVI 2D-Echo-Only (No CT)", -ELCo_uhvi_2d_only, (ELCo_uhvi_2d_only < 1.00).astype(int), y_severe_elco),
-        eval_classifier("UHVI Hybrid (3D/CT + Eccentric PR + Flow)", -ELCo_uhvi_hybrid, (ELCo_uhvi_hybrid < 1.00).astype(int), y_severe_elco),
+        eval_classifier("UHVI 2D-Echo-Only (BSA prior, No CT)", -ELCo_uhvi_2d_only, (ELCo_uhvi_2d_only < 1.00).astype(int), y_severe_elco),
+        eval_classifier("Plain 3D AVA < 0.90 cm² (Ablation)", -AVA_3d, (AVA_3d < 0.90).astype(int), y_severe_elco),
+        eval_classifier("3D AVA + Fixed κ=0.90 PR (Ablation)", -ELCo_3d_fixed_k90, (ELCo_3d_fixed_k90 < 1.00).astype(int), y_severe_elco),
+        eval_classifier("UHVI Hybrid (3D/CT + Eccentric κ)", -ELCo_uhvi_hybrid, (ELCo_uhvi_hybrid < 1.00).astype(int), y_severe_elco),
     ]
     methods_eoa90 = [
         eval_classifier("Standard 2D AVA < 1.0 cm²", -AVA_2d, (AVA_2d < 1.0).astype(int), y_severe_eoa90),
@@ -235,7 +248,16 @@ def run_diagnostic_trial(seed=2026, n=10000):
     out = {
         "n_patients": n,
         "std_discordance_pct_among_ava_lt1": round(std_discordance_pct_among_ava_lt1, 1),
-        "uhvi_discordance_pct": round(uhvi_discordant_pct, 1),
+        "std_discordance_any_either_pct": round(std_discordant_any_either_pct, 2),
+        "uhvi_discordance_pct": round(uhvi_discordant_pct, 2),
+        "uhvi_discordance_given_area_pct": round(uhvi_discordant_given_area_pct, 2),
+        "safety_referral_gate": {
+            "n_pseudo_severe_total": int(np.sum(is_pseudo_lf)),
+            "pseudo_silent_without_gate": pseudo_silent_without_gate,
+            "pseudo_silent_with_gate": pseudo_silent_with_gate,
+            "n_referred_by_safety_gate": int(np.sum(safety_refer_gate)),
+            "pct_referred_by_safety_gate": round(100.0 * float(np.mean(safety_refer_gate)), 2),
+        },
         "cath_gradient_estimation": {
             "all_sb_mae_mmHg": round(mae_sb_vs_cath, 2),
             "all_sb_bias_mmHg": round(bias_sb_vs_cath, 2),

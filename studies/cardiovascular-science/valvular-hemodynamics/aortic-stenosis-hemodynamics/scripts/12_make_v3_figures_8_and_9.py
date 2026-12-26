@@ -13,8 +13,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-ROOT = "/Users/vii/Documents/papers/project 1/aortic-stenosis-hemodynamics"
-REPO = "/Users/vii/Projects/bio/bio-works/studies/cardiovascular-science/valvular-hemodynamics/aortic-stenosis-hemodynamics"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO = os.environ.get("AS_REPO_SYNC_DIR", "")
 V3 = f"{ROOT}/results/v3_frontiers"
 AUDIT = f"{ROOT}/audit"
 
@@ -136,7 +136,7 @@ def make_fig8(theme="light"):
 
     plt.tight_layout(rect=[0, 0, 1, 0.95])
     fn = "Fig8_v3_real309_wss_and_fsi_hysteresis.png"
-    for base_dir in (ROOT, REPO):
+    for base_dir in [d for d in (ROOT, REPO) if d]:
         outp = f"{base_dir}/figures/{theme}/{fn}"
         os.makedirs(os.path.dirname(outp), exist_ok=True)
         fig.savefig(outp, dpi=300, facecolor=p["bg"])
@@ -177,7 +177,7 @@ def make_fig9(theme="light"):
     ax.set_ylabel("Valve EOA (cm²) [Stiff Aorta, LVEDP 20]", fontsize=8.6, fontweight="bold")
     ax.set_title("A. Buckberg Subendocardial Viability Ratio SEVR (Thm 14)", fontsize=10, fontweight="bold", loc="left", pad=8)
     cb = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
-    cb.set_label("SEVR = DPTI / SPTI (<0.50 Ischemic)", fontsize=7.8, color=p["fg"])
+    cb.set_label("SEVR = DPTI / SPTI (<0.45 Ischemic)", fontsize=7.8, color=p["fg"])
 
     # Panel B: Simplified Bernoulli (4v^2) SEVR Bias vs UHVI-SEVR Accuracy
     ax = axes[0, 1]
@@ -191,7 +191,7 @@ def make_fig9(theme="light"):
     ax.bar(x2 - w2, s_true, w2, label="True Invasive SEVR", color=p["blue"])
     ax.bar(x2, s_uh, w2, label="UHVI-SEVR (Error ≤ 0.010)", color=p["teal"])
     ax.bar(x2 + w2, s_sb, w2, label="Simplified 4v² SEVR (Biased Low)", color=p["coral"])
-    ax.axhline(0.50, color=p["amber"], linestyle="--", lw=1.4, label="Buckberg Ischemia Zone (<0.50)")
+    ax.axhline(0.45, color=p["amber"], linestyle="--", lw=1.4, label="Buckberg Ischemia Zone (<0.45)")
     for i in range(len(c_lbls)):
         ax.text(x2[i] + w2, s_sb[i] + 0.03, f"{cases[i]['sb_bias']:+.2f}", ha="center", va="bottom", fontsize=7.2, color=p["coral"], fontweight="bold")
     ax.set_ylim(0, 2.08)
@@ -250,7 +250,7 @@ def make_fig9(theme="light"):
 
     plt.tight_layout(rect=[0, 0, 1, 0.95])
     fn = "Fig9_v3_coronary_sevr_and_suicide_lv.png"
-    for base_dir in (ROOT, REPO):
+    for base_dir in [d for d in (ROOT, REPO) if d]:
         outp = f"{base_dir}/figures/{theme}/{fn}"
         os.makedirs(os.path.dirname(outp), exist_ok=True)
         fig.savefig(outp, dpi=300, facecolor=p["bg"])

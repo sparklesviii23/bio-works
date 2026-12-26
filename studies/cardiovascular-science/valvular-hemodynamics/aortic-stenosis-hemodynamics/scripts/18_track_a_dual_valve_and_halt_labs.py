@@ -27,7 +27,7 @@ import numpy as np
 from scipy.integrate import solve_ivp
 from sklearn.metrics import roc_auc_score
 
-ROOT = "/Users/vii/Documents/papers/project 1/aortic-stenosis-hemodynamics"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(ROOT, "results", "v6_track_a")
 AUDIT_DIR = os.path.join(ROOT, "audit")
 os.makedirs(OUT_DIR, exist_ok=True)
@@ -152,27 +152,35 @@ def run_track_a1_dual_valve_as_mr():
     pure_as = simulate_dual_valve_as_mr(eoa_av=0.65, eroa_struct=0.0, eroa_func_k=0.0, E_max=4.6, R_s=1.22, P_pv=16.0)
 
     # 2. Phenotype A: Functional / Secondary MR (normotensive, compensated LV) -> Pre vs Post TAVR
+    #    v7 AUDIT FIX: Separate ISOLATED TAVR unloading (fixed P_pv=20.0 mmHg -> 36.1 mL!) from
+    #    COMBINED TAVR + preload reduction (P_pv 20.0 -> 17.5 mmHg -> 28.8 mL)!
     func_pre = simulate_dual_valve_as_mr(eoa_av=0.65, eroa_struct=0.03, eroa_func_k=0.26, E_max=5.2, R_s=1.22, P_pv=20.0)
+    func_post_isolated = simulate_dual_valve_as_mr(eoa_av=2.00, eroa_struct=0.03, eroa_func_k=0.26, E_max=5.2, R_s=1.22, P_pv=20.0)
     func_post = simulate_dual_valve_as_mr(eoa_av=2.00, eroa_struct=0.03, eroa_func_k=0.26, E_max=5.2, R_s=1.22, P_pv=17.5)
 
     # 3. Phenotype B: Structural Organic MR (MAC/flail, fixed EROA=0.36) -> Pre vs Post TAVR (Thm 17A Square-Root Ceiling!)
     org_pre = simulate_dual_valve_as_mr(eoa_av=0.65, eroa_struct=0.36, eroa_func_k=0.0, E_max=5.8, R_s=1.22, P_pv=23.0)
-    org_post = simulate_dual_valve_as_mr(eoa_av=2.00, eroa_struct=0.36, eroa_func_k=0.0, E_max=5.8, R_s=1.22, P_pv=22.0)
+    org_post = simulate_dual_valve_as_mr(eoa_av=2.00, eroa_struct=0.36, eroa_func_k=0.0, E_max=5.8, R_s=1.22, P_pv=23.0)
 
-    # 4. Phenotype C: Functional MR + Stiff Hypertensive Aorta (R_s=2.10, C_a=0.55) -> Pre vs Post Uncontrolled vs Post BP-Rescued!
+    # 4. Phenotype C: Functional MR + Stiff Hypertensive Aorta (R_s=2.10, C_a=0.55) -> Stepwise Isolation!
     htn_pre = simulate_dual_valve_as_mr(eoa_av=0.65, eroa_struct=0.03, eroa_func_k=0.26, E_max=5.6, R_s=2.10, C_a=0.55, P_pv=21.0)
-    htn_post_uncontrolled = simulate_dual_valve_as_mr(eoa_av=2.00, eroa_struct=0.03, eroa_func_k=0.26, E_max=5.6, R_s=2.10, C_a=0.55, P_pv=20.5)
+    htn_post_uncontrolled = simulate_dual_valve_as_mr(eoa_av=2.00, eroa_struct=0.03, eroa_func_k=0.26, E_max=5.6, R_s=2.10, C_a=0.55, P_pv=21.0)
+    htn_post_rs_only = simulate_dual_valve_as_mr(eoa_av=2.00, eroa_struct=0.03, eroa_func_k=0.26, E_max=5.6, R_s=1.22, C_a=0.55, P_pv=21.0)
+    htn_post_rs_ca = simulate_dual_valve_as_mr(eoa_av=2.00, eroa_struct=0.03, eroa_func_k=0.26, E_max=5.6, R_s=1.22, C_a=0.90, P_pv=21.0)
     htn_post_bp_treated = simulate_dual_valve_as_mr(eoa_av=2.00, eroa_struct=0.03, eroa_func_k=0.26, E_max=5.6, R_s=1.22, C_a=0.90, P_pv=17.5)
 
     cases = {
         "pure_as_no_mr": pure_as,
         "functional_mr_pre": func_pre,
-        "functional_mr_post_tavr": func_post,
+        "functional_mr_post_tavr_isolated_fixed_ppv": func_post_isolated,
+        "functional_mr_post_tavr_plus_preload_drop": func_post,
         "organic_mr_pre": org_pre,
         "organic_mr_post_tavr": org_post,
         "functional_mr_htn_pre": htn_pre,
         "functional_mr_htn_post_uncontrolled": htn_post_uncontrolled,
-        "functional_mr_htn_post_bp_treated": htn_post_bp_treated,
+        "functional_mr_htn_post_rs_only": htn_post_rs_only,
+        "functional_mr_htn_post_rs_ca_fixed_ppv": htn_post_rs_ca,
+        "functional_mr_htn_post_bp_and_preload": htn_post_bp_treated,
     }
     for k, v in cases.items():
         print(f"  {k:36s} | PLV={v['P_lv_peak_mmHg']:5.1f} SBP={v['SBP_mmHg']:5.1f} LA_v={v['LA_vwave_mmHg']:4.1f} | "
@@ -384,6 +392,10 @@ def run_track_a2_halt_and_audits():
         leaflet_k=(12, 12, 12), leaflet_c=(0.08, 0.08, 0.08),
         leaflet_amax=(0.66, 0.66, 0.66), leaflet_amin=(0.14, 0.14, 0.14), kappa_pr=0.90,
     )
+    s1_1leaf_halt_fixed_k = simulate_3leaflet_tavr_halt(
+        leaflet_k=(260, 12, 12), leaflet_c=(0.60, 0.08, 0.08),
+        leaflet_amax=(0.30, 0.66, 0.66), leaflet_amin=(0.12, 0.14, 0.14), kappa_pr=0.90,
+    )
     s1_1leaf_halt = simulate_3leaflet_tavr_halt(
         leaflet_k=(260, 12, 12), leaflet_c=(0.60, 0.08, 0.08),
         leaflet_amax=(0.30, 0.66, 0.66), leaflet_amin=(0.12, 0.14, 0.14), kappa_pr=0.62,
@@ -405,6 +417,7 @@ def run_track_a2_halt_and_audits():
 
     stages = {
         "Stage0_Healthy_3of3": s0_healthy,
+        "Stage1_Silent_1Leaflet_HALT_Fixed_k90": s1_1leaf_halt_fixed_k,
         "Stage1_Silent_1Leaflet_HALT": s1_1leaf_halt,
         "Stage2_1p5Leaflet_Restricted_HALT": s2_1leaf_frozen,
         "Stage3_2Leaflet_Severe_HALT": s3_2leaf_severe,
@@ -415,7 +428,8 @@ def run_track_a2_halt_and_audits():
               f"MG_net={v['MG_cath_net_mmHg']:5.2f} | WSS={v['UHVI_WSS_Pa']:5.2f} Pa | MPR-OCI={v['MPR_OCI_pct']:+5.2f}% | SV={v['SV_mL']:4.1f}")
 
     # ---- ATTACKS #26, #27, #28: N=2,000 POST-TAVR PATIENTS WITH REAL ECHOXFLOW PIXEL NOISE ----
-    # Anchored to Vollema (12.5% HALT, AVA 1.78->1.49, 1/16 MG>=20) & Pache (10.3% HALT, MG 11.6->14.9)
+    # Note (v7 citation fix): Vollema et al. (EHJ 2017) reported 1/16 abnormal echo using COMBINED
+    # criteria (MG >= 20 mmHg AND AVA <= 1.1 cm^2) across CT-positive HALT/RLM, not MG alone.
     rng = np.random.default_rng(2026)
     N = 2000
     # 15% silent HALT (mix of Stage 1 [70%] & Stage 2 [30%]); 85% clot-free (of whom 20% have +22% high-flow/anemia confounder!)

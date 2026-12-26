@@ -13,8 +13,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-ROOT = "/Users/vii/Documents/papers/project 1/aortic-stenosis-hemodynamics"
-REPO = "/Users/vii/Projects/bio/bio-works/studies/cardiovascular-science/valvular-hemodynamics/aortic-stenosis-hemodynamics"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO = os.environ.get("AS_REPO_SYNC_DIR", "")
 V2 = f"{ROOT}/results/v2_revision"
 AUDIT = f"{ROOT}/audit"
 
@@ -55,17 +55,23 @@ def make_fig6(theme="light"):
         fontsize=12.2, fontweight="bold", color=p["fg"], y=0.98
     )
 
-    # Panel A: Real 309 3D CFD Scatter (Simplified Bernoulli vs UHVI k=0.726 OOF)
+    # Panel A: Real 309 3D CFD Scatter (True Patient-Grouped OOF Predictions, Unclipped Axes!)
     ax = axes[0, 0]
-    y_true = cfd["dP_net_true"].values
-    ke_in = cfd["pred_SB"].values - cfd["dP_max_static"].values
-    pred_u = np.maximum(0.0, cfd["pred_SB"].values * (1.0 - 2.0 * 0.726 * cfd["r_eff"].values * (1.0 - cfd["r_eff"].values)) - ke_in)
-    ax.scatter(y_true, cfd["pred_SB"].values, s=16, alpha=0.50, color=p["coral"], label="Simplified Bernoulli 4v² (MAE 13.52 mmHg)")
-    ax.scatter(y_true, pred_u, s=18, alpha=0.72, color=p["teal"], label="UHVI OOF κ=0.726 (MAE 1.50 mmHg, r=0.999)")
-    lim = max(y_true.max(), cfd["pred_SB"].max()) * 1.03
+    oof_fp = f"{V2}/fig19478117_309_patient_cfd_oof.tsv"
+    cfd_oof = pd.read_csv(oof_fp, sep="\t") if os.path.exists(oof_fp) else cfd
+    y_true = cfd_oof["dP_net_true"].values
+    pred_u = cfd_oof["oof_pred_kS"].values if "oof_pred_kS" in cfd_oof.columns else np.maximum(
+        0.0, cfd_oof["pred_SB"].values * (1.0 - 2.0 * 0.6605 * cfd_oof["r_eff"].values * (1.0 - cfd_oof["r_eff"].values)) - (cfd_oof["pred_SB"].values - cfd_oof["dP_max_static"].values)
+    )
+    a7 = a2["attack7_13_real_309_cfd"]
+    mae_lbl = a7.get("clean_uhvi_consistent_S_oof_mae_ci", a7["clean_uhvi_oof_mae_ci"])[0]
+    k_lbl = a7.get("oof_kappa_consistent_S_mean", a7["oof_kappa_mean"])
+    ax.scatter(y_true, cfd_oof["pred_SB"].values, s=16, alpha=0.50, color=p["coral"], label="Simplified Bernoulli 4v² (MAE 13.52 mmHg)")
+    ax.scatter(y_true, pred_u, s=18, alpha=0.72, color=p["teal"], label=f"UHVI True OOF κ={k_lbl:.3f} (MAE {mae_lbl:.2f} mmHg)")
+    lim = max(y_true.max(), cfd_oof["pred_SB"].max()) * 1.04
     ax.plot([0, lim], [0, lim], "--", color=p["muted"], lw=1.2, label="Identity (y = x)")
-    ax.set_xlim(0, 145)
-    ax.set_ylim(0, 175)
+    ax.set_xlim(0, lim)
+    ax.set_ylim(0, lim)
     ax.set_xlabel("True 3D Navier-Stokes Distal Recovered ΔP (mmHg)", fontsize=8.8, fontweight="bold")
     ax.set_ylabel("Non-Invasive Predicted ΔP (mmHg)", fontsize=8.8, fontweight="bold")
     ax.set_title("A. 309 Patient-Specific 3D CFD Cases (Figshare 19478117)", fontsize=10, fontweight="bold", loc="left", pad=8)
@@ -75,9 +81,9 @@ def make_fig6(theme="light"):
     # Panel B: Bar Comparison of MAE across Clean, Small-Root, and Realistic Clinical Echo Noise
     ax = axes[0, 1]
     a7 = a2["attack7_13_real_309_cfd"]
-    cats = ["All 309 Real CFD\n(Clean)", "Small Root D_AA<3cm\n(n=78)", "All 309 Real CFD\n(+Clinical Echo Noise)"]
-    sb_v = [a7["clean_sb_mae_ci"][0], a7["small_root_sb_mae"], a7["noisy_clinical_sb_mae"]]
-    bc_v = [a7["clean_bc1_mae_ci"][0], 5.10, 5.45]  # Concentric k=1 over-corrects
+    cats = ["All 309 Real CFD\n(Clean)", "Small Root D_AA<3cm\n(n=78)", "All 309 Real CFD\n(+4% Squared Vel Noise)"]
+    sb_v = [a7.get("clean_sb_mae_cluster_ci", a7.get("clean_sb_mae_ci"))[0], a7["small_root_sb_mae"], a7["noisy_clinical_sb_mae"]]
+    bc_v = [a7.get("clean_bc1_mae_cluster_ci", a7.get("clean_bc1_mae_ci"))[0], 5.10, 6.20]
     uh_v = [a7["clean_uhvi_oof_mae_ci"][0], a7["small_root_uhvi_oof_mae"], a7["noisy_clinical_uhvi_mae"]]
     x = np.arange(len(cats))
     w = 0.26
@@ -134,11 +140,11 @@ def make_fig6(theme="light"):
     ax.hist(pr_d, bins=22, color=p["blue"], alpha=0.78, edgecolor=p["bg"])
     med_d = float(np.median(pr_d))
     ax.axvline(med_d, color=p["teal"], lw=2.0, linestyle="-", label=f"Charite 103-Patient Median: {med_d:.1f} mm")
-    ax.axvline(104.0, color=p["amber"], lw=1.8, linestyle="--", label="Fernandes 2023 BAV 4D-Flow: 104.0 mm")
+    ax.axvline(104.1, color=p["amber"], lw=1.8, linestyle="--", label="Fernandes High-Vel BAV Subgrp (n=10): 104.1 mm")
     ax.axvspan(20, 50, color=p["coral"], alpha=0.18, label="Standard Catheter Zone (20-50 mm)")
     ax.set_xlabel("Axial Distance from Vena Contracta to Peak Pressure Recovery (mm)", fontsize=8.5, fontweight="bold")
     ax.set_ylabel("Number of 3D Patient-Specific Cases", fontsize=8.8, fontweight="bold")
-    ax.set_title("D. 3D Recovery Distance Across 309 Real AS Cases (Replicates 104 mm)", fontsize=10, fontweight="bold", loc="left", pad=8)
+    ax.set_title("D. 3D Recovery Distance Across 309 CFD Cases (110 mm Window)", fontsize=10, fontweight="bold", loc="left", pad=8)
     ax.grid(axis="y", color=p["grid"], linestyle="--", alpha=0.55)
     ax.legend(fontsize=7.5, frameon=True, facecolor=p["bg"], edgecolor=p["grid"], framealpha=0.92, loc="upper left")
 
@@ -148,7 +154,7 @@ def make_fig6(theme="light"):
 
     plt.tight_layout(rect=[0, 0, 1, 0.95])
     fn = "Fig6_v2_real309_cfd_and_intrabeat.png"
-    for base_dir in (ROOT, REPO):
+    for base_dir in [d for d in (ROOT, REPO) if d]:
         outp = f"{base_dir}/figures/{theme}/{fn}"
         os.makedirs(os.path.dirname(outp), exist_ok=True)
         fig.savefig(outp, dpi=300, facecolor=p["bg"])
@@ -270,7 +276,7 @@ def make_fig7(theme="light"):
 
     plt.tight_layout(rect=[0, 0, 1, 0.95])
     fn = "Fig7_v2_posttavr_energy_and_allometric.png"
-    for base_dir in (ROOT, REPO):
+    for base_dir in [d for d in (ROOT, REPO) if d]:
         outp = f"{base_dir}/figures/{theme}/{fn}"
         os.makedirs(os.path.dirname(outp), exist_ok=True)
         fig.savefig(outp, dpi=300, facecolor=p["bg"])

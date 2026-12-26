@@ -1,15 +1,24 @@
 {
   "n_patients": 10000,
   "std_discordance_pct_among_ava_lt1": 65.7,
-  "uhvi_discordance_pct": 12.0,
+  "std_discordance_any_either_pct": 65.78,
+  "uhvi_discordance_pct": 12.12,
+  "uhvi_discordance_given_area_pct": 9.52,
+  "safety_referral_gate": {
+    "n_pseudo_severe_total": 696,
+    "pseudo_silent_without_gate": 178,
+    "pseudo_silent_with_gate": 0,
+    "n_referred_by_safety_gate": 7762,
+    "pct_referred_by_safety_gate": 77.62
+  },
   "cath_gradient_estimation": {
-    "all_sb_mae_mmHg": 6.39,
-    "all_sb_bias_mmHg": 6.21,
-    "all_uhvi_mae_mmHg": 1.57,
-    "all_uhvi_bias_mmHg": -0.62,
+    "all_sb_mae_mmHg": 6.6,
+    "all_sb_bias_mmHg": 6.42,
+    "all_uhvi_mae_mmHg": 1.58,
+    "all_uhvi_bias_mmHg": -0.63,
     "small_root_n": 2817,
-    "small_root_sb_mae_mmHg": 8.42,
-    "small_root_uhvi_mae_mmHg": 1.46
+    "small_root_sb_mae_mmHg": 8.7,
+    "small_root_uhvi_mae_mmHg": 1.48
   },
   "primary_elco_benchmark": [
     {
@@ -31,8 +40,8 @@
       "fn_rate_pct": 41.4
     },
     {
-      "method": "Guideline Concordant (AVA<1 & MG\u226540)",
-      "auroc": 0.9336,
+      "method": "Guideline Concordant AND (binary / margin)",
+      "auroc": 0.8455,
       "accuracy_pct": 78.6,
       "sensitivity_pct": 58.6,
       "specificity_pct": 93.1,
@@ -58,7 +67,7 @@
       "fn_rate_pct": 1.1
     },
     {
-      "method": "UHVI 2D-Echo-Only (No CT)",
+      "method": "UHVI 2D-Echo-Only (BSA prior, No CT)",
       "auroc": 0.9297,
       "accuracy_pct": 83.9,
       "sensitivity_pct": 85.8,
@@ -67,7 +76,25 @@
       "fn_rate_pct": 14.2
     },
     {
-      "method": "UHVI Hybrid (3D/CT + Eccentric PR + Flow)",
+      "method": "Plain 3D AVA < 0.90 cm\u00b2 (Ablation)",
+      "auroc": 0.9629,
+      "accuracy_pct": 89.0,
+      "sensitivity_pct": 90.1,
+      "specificity_pct": 88.2,
+      "fp_rate_pct": 11.8,
+      "fn_rate_pct": 9.9
+    },
+    {
+      "method": "3D AVA + Fixed \u03ba=0.90 PR (Ablation)",
+      "auroc": 0.97,
+      "accuracy_pct": 90.8,
+      "sensitivity_pct": 89.2,
+      "specificity_pct": 91.9,
+      "fp_rate_pct": 8.1,
+      "fn_rate_pct": 10.8
+    },
+    {
+      "method": "UHVI Hybrid (3D/CT + Eccentric \u03ba)",
       "auroc": 0.9732,
       "accuracy_pct": 91.1,
       "sensitivity_pct": 91.4,

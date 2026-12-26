@@ -28,8 +28,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from sklearn.metrics import roc_auc_score
 
-ROOT = "/Users/vii/Documents/papers/project 1/aortic-stenosis-hemodynamics"
-REPO = "/Users/vii/Projects/bio/bio-works/studies/cardiovascular-science/valvular-hemodynamics/aortic-stenosis-hemodynamics"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO = os.environ.get("AS_REPO_SYNC_DIR", "")
 H5_DIR = os.path.join(ROOT, "data", "echoxflow", "cohort_h5")
 V5_DIR = os.path.join(ROOT, "results", "v5_phase_invariant")
 AUDIT_DIR = os.path.join(ROOT, "audit")
@@ -287,7 +287,7 @@ def make_fig11(summ, afib_res, stab_res, theme="light"):
             bbox=dict(boxstyle="round,pad=0.38", facecolor=bg, edgecolor=c_orange, alpha=0.92))
 
     plt.tight_layout(rect=[0, 0, 1, 0.945])
-    for base in [ROOT, REPO]:
+    for base in [d for d in [d for d in (ROOT, REPO) if d] if d]:
         out_dir = os.path.join(base, "figures", theme)
         os.makedirs(out_dir, exist_ok=True)
         fp = os.path.join(out_dir, "Fig11_v5_phase_invariant_qoci_mproci.png")

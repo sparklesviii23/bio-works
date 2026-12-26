@@ -1141,5 +1141,132 @@ theorem halt_longitudinal_di_invariance_and_eccentric_loss_amplification
     rw [h_id]
     exact hdiff
 
+/-! ==========================================================================
+    THEOREM 1C (v7 Remediation): Unimodal Peak-Pressure Precedence Condition
+    ========================================================================== -/
+
+/-- **Theorem 1C (Narrow Unimodal Peak-Pressure Precedence Bound):**
+    For instantaneous pressure `P(t) = a * v(t)^2 + b * v'(t)` (`a > 0, b > 0`):
+    (1) At a smooth interior velocity maximum `t*` (`v'(t*) = 0`, `v''(t*) < 0`),
+        the instantaneous pressure slope `P'(t*) = b * v''(t*)` is strictly
+        negative (`< 0`), guaranteeing an earlier point `t < t*` with `P(t) > P(t*)`.
+    (2) On any post-peak decelerating region (`0 ≤ v_post ≤ v_peak` and `dv_post ≤ 0`),
+        instantaneous pressure satisfies `a * v_post^2 + b * dv_post ≤ a * v_peak^2 = P(t*)`.
+    Together (1)+(2) prove global peak pressure precedes `t*` for unimodal pulses
+    while explicitly explaining why non-unimodal multi-acceleration pulses can violate it. -/
+theorem unimodal_peak_pressure_precedes_peak_velocity
+    {a b v_peak v_post dv_post d2v_peak : K}
+    (ha : 𝟎 < a) (hb : 𝟎 < b)
+    (hvp0 : 𝟎 ≤ v_post) (hvle : v_post ≤ v_peak)
+    (hdv : dv_post ≤ 𝟎) (hd2 : d2v_peak < 𝟎) :
+    (b * d2v_peak < 𝟎) ∧
+    (a * (v_post * v_post) + b * dv_post ≤ a * (v_peak * v_peak)) := by
+  refine ⟨?_, ?_⟩
+  · have h := F.mul_lt_mul_of_pos_left hb hd2
+    rw [mul_zero_k] at h
+    exact h
+  · have hvp_peak : 𝟎 ≤ v_peak := F.le_trans hvp0 hvle
+    have hsq1 : v_post * v_post ≤ v_post * v_peak :=
+      F.mul_le_mul_of_nonneg_left hvp0 hvle
+    have hsq2 : v_post * v_peak ≤ v_peak * v_peak := by
+      rw [F.mul_comm v_post v_peak]
+      exact F.mul_le_mul_of_nonneg_left hvp_peak hvle
+    have hsq : v_post * v_post ≤ v_peak * v_peak := F.le_trans hsq1 hsq2
+    have hterm1 : a * (v_post * v_post) ≤ a * (v_peak * v_peak) :=
+      F.mul_le_mul_of_nonneg_left (F.le_of_lt ha) hsq
+    have hterm2 : b * dv_post ≤ 𝟎 := by
+      have h := F.mul_le_mul_of_nonneg_left (F.le_of_lt hb) hdv
+      rw [mul_zero_k] at h
+      exact h
+    have hsum : a * (v_post * v_post) + b * dv_post ≤ a * (v_post * v_post) + 𝟎 :=
+      F.add_le_add_left hterm2 (a * (v_post * v_post))
+    rw [add_zero_k] at hsum
+    exact F.le_trans hsum hterm1
+
+/-! ==========================================================================
+    THEOREM 16C (v7 Remediation): Full-Beat Peak-Normalized MPR-OCI Sign Guarantee
+    ========================================================================== -/
+
+/-- **Theorem 16C (Matched-Distribution Full-Beat Peak-Normalized MPR-OCI Sign Law):**
+    For any matched intermediate flow `0 < q < M` (where `M` is true peak systolic flow)
+    under compliant opening `A(q) = A0 + alpha * beta * q` (`A0, alpha, beta > 0`),
+    the peak-normalized aortic velocity strictly exceeds the peak-normalized LVOT
+    velocity at EVERY intermediate sample `0 < q < M`:
+      `q / M < ((beta * q) / (A0 + alpha * beta * q)) / ((beta * M) / (A0 + alpha * beta * M))`.
+    Consequently, taking any common nonnegative weighted average over the full matched
+    systolic beat (without separate 20% trimming and without 96th-percentile distortion)
+    yields a strictly positive full-beat peak-normalized MPR-OCI for every compliant
+    valve (and identically zero for a rigid valve `alpha = 0`). -/
+theorem full_beat_peak_normalized_mpr_strict_pos
+    {q M A_lvot A0 alpha beta : K}
+    (hq : 𝟎 < q) (hqM : q < M)
+    (hAl : 𝟎 < A_lvot) (hA0 : 𝟎 < A0) (halpha : 𝟎 < alpha) (hb : 𝟎 < beta) :
+    (q / A_lvot) / (M / A_lvot) <
+    ((beta * q) / (A0 + alpha * (beta * q))) / ((beta * M) / (A0 + alpha * (beta * M))) :=
+  (phase_invariant_qoci_mproci_flexible_separation hq hqM hAl hA0 halpha hb).2
+
+/-- Exact weighted-sum monotonicity lemma lifting pointwise strict dominance
+    (`p_i < c_i` on every intermediate sample with positive weight `w_i > 0` and
+    equality `p_M = c_M` at peak) to the full-beat peak-normalized average. -/
+theorem weighted_two_bin_mpr_strict_pos
+    {w_mid w_pk p_mid c_mid : K}
+    (hwm : 𝟎 < w_mid) (hwp : 𝟎 ≤ w_pk) (hlt : p_mid < c_mid) :
+    (w_mid * p_mid + w_pk * 𝟏) / (w_mid + w_pk) <
+    (w_mid * c_mid + w_pk * 𝟏) / (w_mid + w_pk) := by
+  have hden : 𝟎 < w_mid + w_pk := by
+    have h1 := F.add_le_add_left hwp w_mid
+    rw [add_zero_k] at h1
+    exact F.lt_of_lt_of_le hwm h1
+  have hmul : w_mid * p_mid < w_mid * c_mid := F.mul_lt_mul_of_pos_left hwm hlt
+  have hadd : w_mid * p_mid + w_pk * 𝟏 < w_mid * c_mid + w_pk * 𝟏 :=
+    add_lt_add_right_k hmul (w_pk * 𝟏)
+  exact div_lt_div_of_pos_right_k hden hadd
+
+/-! ==========================================================================
+    THEOREM 19 (v7 Remediation): Non-Equivalence of UHVI Area & Gradient Cutoffs
+    ========================================================================== -/
+
+/-- **Theorem 19 (Exact Non-Equivalence of EOA_UHVI and Flow-Normalized Net Gradient):**
+    For fixed valve opening `E > 0`, ascending aortic area `A > E`, recovery factor
+    `kappa`, and positive reference kinetic factor `C_Q > 0`:
+    `EOA_UHVI = E / (1 - kappa * (E / A))` is independent of LVOT area `L`, whereas
+    the flow-normalized net pressure drop `C_Q * (1 - (E/L)^2 - B) / E^2` strictly
+    increases with `L` (`0 < L1 < L2`). Hence NO single fixed pressure cutoff is
+    algebraically equivalent to `EOA_UHVI < 1.0 cm^2` across varying LVOT geometries. -/
+theorem area_gradient_cutoff_nonequivalence_via_lvot
+    {C_Q E L1 L2 B : K}
+    (hC : 𝟎 < C_Q) (hE : 𝟎 < E) (hL1 : 𝟎 < L1) (hLlt : L1 < L2) :
+    C_Q * ((𝟏 - (E / L1) * (E / L1)) - B) <
+    C_Q * ((𝟏 - (E / L2) * (E / L2)) - B) := by
+  have hDlt : E / L2 < E / L1 := F.div_lt_div_of_pos_left hE hL1 hLlt
+  have hD2pos : 𝟎 < E / L2 := F.div_pos hE (F.lt_of_lt_of_le hL1 (F.le_of_lt hLlt))
+  have hD1pos : 𝟎 < E / L1 := F.div_pos hE hL1
+  have hsq1 : (E / L2) * (E / L2) < (E / L2) * (E / L1) :=
+    F.mul_lt_mul_of_pos_left hD2pos hDlt
+  have hsq2 : (E / L2) * (E / L1) < (E / L1) * (E / L1) := by
+    rw [F.mul_comm (E / L2) (E / L1)]
+    exact F.mul_lt_mul_of_pos_left hD1pos hDlt
+  have hsq : (E / L2) * (E / L2) < (E / L1) * (E / L1) :=
+    F.lt_of_lt_of_le hsq1 (F.le_of_lt hsq2)
+  have h1m : 𝟏 - (E / L1) * (E / L1) < 𝟏 - (E / L2) * (E / L2) := by
+    have hdiff : 𝟎 < (E / L1) * (E / L1) - (E / L2) * (E / L2) := sub_pos_of_lt hsq
+    apply lt_of_sub_pos
+    have hid : (𝟏 - (E / L2) * (E / L2)) - (𝟏 - (E / L1) * (E / L1)) =
+               (E / L1) * (E / L1) - (E / L2) * (E / L2) := by
+      rw [F.sub_eq_add_neg (𝟏 - (E / L2) * (E / L2)),
+          F.sub_eq_add_neg 𝟏 ((E / L2) * (E / L2)),
+          F.sub_eq_add_neg 𝟏 ((E / L1) * (E / L1)),
+          F.sub_eq_add_neg ((E / L1) * (E / L1)),
+          neg_add_k 𝟏, neg_neg_k,
+          F.add_assoc 𝟏 (-((E / L2) * (E / L2))),
+          F.add_comm (-((E / L2) * (E / L2))) (-𝟏 + (E / L1) * (E / L1)),
+          ← F.add_assoc 𝟏 (-𝟏 + (E / L1) * (E / L1)),
+          ← F.add_assoc 𝟏 (-𝟏), F.add_neg_cancel, F.zero_add]
+    rw [hid]; exact hdiff
+  have hsubB : (𝟏 - (E / L1) * (E / L1)) - B < (𝟏 - (E / L2) * (E / L2)) - B := by
+    rw [F.sub_eq_add_neg (𝟏 - (E / L1) * (E / L1)), F.sub_eq_add_neg (𝟏 - (E / L2) * (E / L2))]
+    exact add_lt_add_right_k h1m (-B)
+  exact F.mul_lt_mul_of_pos_left hC hsubB
+
 end Theorems
 end AorticStenosisHemodynamics

@@ -12,8 +12,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-ROOT = "/Users/vii/Documents/papers/project 1/aortic-stenosis-hemodynamics"
-REPO = "/Users/vii/Projects/bio/bio-works/studies/cardiovascular-science/valvular-hemodynamics/aortic-stenosis-hemodynamics"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO = os.environ.get("AS_REPO_SYNC_DIR", "")
 V6_DIR = os.path.join(ROOT, "results", "v6_track_a")
 
 
@@ -42,18 +42,17 @@ def make_fig12(theme="light"):
     ax.set_facecolor(panel_bg)
     ax.grid(True, axis="y", color=grid, lw=0.6, ls="--", alpha=0.7)
     oc = a1["ode_cases"]
-    groups = ["Functional MR\n(Normotensive)", "Organic / MAC MR\n(Thm 17A √-Ceiling)", "Functional MR +\nStiff Aorta (No Rx)", "Functional MR +\nPost-TAVR BP Rx"]
-    pre_v = [oc["functional_mr_pre"]["RVol_MR_mL"], oc["organic_mr_pre"]["RVol_MR_mL"],
-             oc["functional_mr_htn_pre"]["RVol_MR_mL"], oc["functional_mr_htn_pre"]["RVol_MR_mL"]]
-    post_v = [oc["functional_mr_post_tavr"]["RVol_MR_mL"], oc["organic_mr_post_tavr"]["RVol_MR_mL"],
-              oc["functional_mr_htn_post_uncontrolled"]["RVol_MR_mL"], oc["functional_mr_htn_post_bp_treated"]["RVol_MR_mL"]]
-    drops = [a1["rvol_drops_pct"]["functional_normotensive"], a1["rvol_drops_pct"]["organic_structural_thm17a"],
-             a1["rvol_drops_pct"]["functional_stiff_aorta_uncontrolled"], a1["rvol_drops_pct"]["functional_stiff_aorta_bp_rescued"]]
+    groups = ["Functional MR\n(Isolated TAVR,\nFixed P_pv)", "Functional MR\n(TAVR + Preload\nDrop)", "Organic / MAC MR\n(Thm 17A √-Ceiling)", "Functional MR +\nStiff Aorta (No Rx)"]
+    pre_v = [oc["functional_mr_pre"]["RVol_MR_mL"], oc["functional_mr_pre"]["RVol_MR_mL"],
+             oc["organic_mr_pre"]["RVol_MR_mL"], oc["functional_mr_htn_pre"]["RVol_MR_mL"]]
+    post_v = [oc["functional_mr_post_tavr_isolated_fixed_ppv"]["RVol_MR_mL"], oc["functional_mr_post_tavr_plus_preload_drop"]["RVol_MR_mL"],
+              oc["organic_mr_post_tavr"]["RVol_MR_mL"], oc["functional_mr_htn_post_uncontrolled"]["RVol_MR_mL"]]
+    drops = [100.0 * (pre_v[i] - post_v[i]) / pre_v[i] for i in range(4)]
     x = np.arange(4)
     w = 0.34
     ax.bar(x - w / 2, pre_v, w, color=c_blue, alpha=0.88, label="Pre-TAVR MR Regurgitant Volume (mL)")
-    p_cols = [c_teal, c_red, c_orange, c_teal]
-    bars_p = ax.bar(x + w / 2, post_v, w, color=p_cols, alpha=0.92, label="Post-TAVR RVol (Teal = Regressed, Red/Orange = Persists)")
+    p_cols = [c_orange, c_teal, c_red, c_orange]
+    bars_p = ax.bar(x + w / 2, post_v, w, color=p_cols, alpha=0.92, label="Post-TAVR RVol (Teal = <30 mL, Orange/Red = ≥30 mL)")
     for i, (pv, dr) in enumerate(zip(post_v, drops)):
         ax.text(x[i] + w / 2, pv + 1.4, f"{pv:.1f} mL\n(−{dr:.1f}%)", ha="center", va="bottom", fontsize=7.6, fontweight="bold", color=fg)
     ax.axhline(30.0, color=c_red, lw=1.1, ls="--", alpha=0.8, label="Significant Residual MR Threshold (30 mL)")
@@ -99,7 +98,7 @@ def make_fig12(theme="light"):
     x_s = np.arange(4)
     w_s = 0.26
     b_e = ax.bar(x_s - w_s, mg_e, w_s, color=c_blue, label="Echo MG (4v², mmHg)")
-    b_n = ax.bar(x_s, mg_n, w_s, color=c_red, label="True Net Energy Loss MG (mmHg)")
+    b_n = ax.bar(x_s, mg_n, w_s, color=c_red, label="Mean Net Static ΔP (mmHg)")
     b_d = ax.bar(x_s + w_s, dis, w_s, color=c_teal, label="Dimensionless Index DI × 100 (Flow-Immune)")
     for i in range(4):
         ax.text(x_s[i] - w_s, mg_e[i] + 0.8, f"{mg_e[i]:.1f}", ha="center", va="bottom", fontsize=7.4, fontweight="bold", color=fg)
@@ -110,7 +109,7 @@ def make_fig12(theme="light"):
     ax.set_xticklabels(s_lbls, fontsize=7.9, color=fg)
     ax.set_ylim(0, 62)
     ax.set_ylabel("Gradient (mmHg) or DI × 100", fontsize=9.1, color=fg)
-    ax.set_title("C. 3-Leaflet FSI HALT: Eccentric Loss Doubles While MG Stays <20 mmHg", fontsize=10.2, fontweight="bold", color=fg, pad=8)
+    ax.set_title("C. 3-Leaflet FSI HALT: Mean Net ΔP Doubles While MG Stays <20 mmHg", fontsize=10.2, fontweight="bold", color=fg, pad=8)
     ax.legend(loc="upper left", fontsize=7.2, frameon=True, facecolor=bg, edgecolor=grid)
 
     # Panel D: Attacks #26-#28 — N=2,000 Silent HALT Screening Under Hostile Inter-Visit Noise
@@ -137,7 +136,7 @@ def make_fig12(theme="light"):
     ax.set_title("D. Attacks #26–#28: Hostile Inter-Visit Noise & High-Flow Audit (Thm 18)", fontsize=10.2, fontweight="bold", color=fg, pad=8)
 
     plt.tight_layout(rect=[0, 0, 1, 0.945])
-    for base in [ROOT, REPO]:
+    for base in [d for d in [d for d in (ROOT, REPO) if d] if d]:
         out_dir = os.path.join(base, "figures", theme)
         os.makedirs(out_dir, exist_ok=True)
         fp = os.path.join(out_dir, "Fig12_v6_track_a_dual_valve_and_halt.png")

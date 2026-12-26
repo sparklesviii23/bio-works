@@ -18,7 +18,7 @@ import pandas as pd
 import hdf5plugin  # noqa: F401
 import h5py
 
-ROOT = "/Users/vii/Documents/papers/project 1/aortic-stenosis-hemodynamics"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT, "data", "echoxflow")
 H5_DIR = os.path.join(DATA_DIR, "cohort_h5")
 OUT_DIR = os.path.join(ROOT, "results", "real_echo_echoxflow")

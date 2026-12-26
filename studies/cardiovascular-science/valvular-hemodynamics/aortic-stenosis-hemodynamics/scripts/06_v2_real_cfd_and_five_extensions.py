@@ -37,7 +37,7 @@ from sklearn.metrics import roc_auc_score
 
 warnings.filterwarnings("ignore")
 
-ROOT = "/Users/vii/Documents/papers/project 1/aortic-stenosis-hemodynamics"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = f"{ROOT}/data"
 RES = f"{ROOT}/results"
 V2 = f"{RES}/v2_revision"
@@ -71,116 +71,108 @@ def run_extension1_real_309_cfd():
     print("=" * 92)
 
     data_files = sorted(glob.glob(f"{DATA}/fig19478117_seq/*_Data.csv"))
-    rows = []
-    for df_path in data_files:
-        prefix = df_path.replace("_Data.csv", "")
-        base = os.path.basename(prefix)
-        m_id = re.match(r"(Case\d+)_(\d+)", base)
-        if not m_id:
-            continue
-        pat_id, flow_idx = m_id.group(1), int(m_id.group(2))
-        flow_path = f"{prefix}_Flow.csv"
-        if not os.path.exists(flow_path):
-            continue
-        d = pd.read_csv(df_path, skipinitialspace=True)
-        d.columns = [c.strip() for c in d.columns]
-        with open(flow_path) as ff:
-            lines = [ln.strip() for ln in ff if ln.strip()]
-        Q_mLs = float(lines[-1])
+    out_tsv = f"{V2}/fig19478117_309_patient_cfd_validation.tsv"
+    if len(data_files) == 0:
+        if os.path.exists(out_tsv) and os.path.getsize(out_tsv) > 1000:
+            print(f"  [BUNDLED REPLAY] Raw fig19478117_seq CSVs absent; loading verified bundled table: {out_tsv}")
+            df_cfd = pd.read_csv(out_tsv, sep="\t")
+        else:
+            raise FileNotFoundError(
+                f"Missing raw CFD directory '{DATA}/fig19478117_seq' and bundled TSV '{out_tsv}'. "
+                "Download Figshare 19478117 or run against a complete release checkout."
+            )
+    else:
+        rows = []
+        for df_path in data_files:
+            prefix = df_path.replace("_Data.csv", "")
+            base = os.path.basename(prefix)
+            m_id = re.match(r"(Case\d+)_(\d+)", base)
+            if not m_id:
+                continue
+            pat_id, flow_idx = m_id.group(1), int(m_id.group(2))
+            flow_path = f"{prefix}_Flow.csv"
+            if not os.path.exists(flow_path):
+                continue
+            d = pd.read_csv(df_path, skipinitialspace=True)
+            d.columns = [c.strip() for c in d.columns]
+            with open(flow_path) as ff:
+                lines = [ln.strip() for ln in ff if ln.strip()]
+            Q_mLs = float(lines[-1])
 
-        pos = d["Position[mm]"].values
-        area_cm2 = d["Area[mm²]"].values / 100.0
-        P = d["P[mmHg]"].values
-        wss = d["WSS[Pa]"].values
-        sfd = d["SFD[]"].values
-        ke = d["KE[J/m^3]"].values  # J/m^3 == Pa; 1 mmHg = 133.322 Pa!
+            pos = d["Position[mm]"].values
+            area_cm2 = d["Area[mm²]"].values / 100.0
+            P = d["P[mmHg]"].values
+            wss = d["WSS[Pa]"].values
+            sfd = d["SFD[]"].values
+            ke = d["KE[J/m^3]"].values
 
-        # Locate stenosis throat (minimum pressure / maximum KE in proximal 45 mm)
-        prox_m = pos <= 45.0
-        if prox_m.sum() < 5:
-            continue
-        idx_vc = int(np.argmin(P[prox_m]))
-        pos_vc = float(pos[idx_vc])
-        P_inlet = float(P[0])
-        P_min = float(P[idx_vc])
-        A_inlet = float(area_cm2[0])
-        A_min_geom = float(area_cm2[idx_vc])
+            prox_m = pos <= 45.0
+            if prox_m.sum() < 5:
+                continue
+            idx_vc = int(np.argmin(P[prox_m]))
+            pos_vc = float(pos[idx_vc])
+            P_inlet = float(P[0])
+            P_min = float(P[idx_vc])
+            A_inlet = float(area_cm2[0])
+            A_min_geom = float(area_cm2[idx_vc])
 
-        # Distal ascending aorta recovery window (pos_vc + 25 mm to pos_vc + 95 mm, or distal half)
-        dist_m = (pos >= pos_vc + 25.0) & (pos <= pos_vc + 110.0)
-        if dist_m.sum() < 5:
-            dist_m = pos >= pos_vc + 15.0
-        if dist_m.sum() < 3:
-            continue
-        dist_indices = np.where(dist_m)[0]
-        idx_rec = int(dist_indices[np.argmax(P[dist_indices])])
-        pos_rec = float(pos[idx_rec])
-        pr_dist_mm = pos_rec - pos_vc
-        P_dist_rec = float(P[idx_rec])
-        A_ao_dist = float(np.median(area_cm2[dist_m]))
-        SFD_jet = float(np.mean(sfd[idx_vc:min(len(sfd), idx_rec + 1)]))
-        WSS_peak = float(np.max(wss[idx_vc:min(len(wss), idx_rec + 1)]))
+            dist_m = (pos >= pos_vc + 25.0) & (pos <= pos_vc + 110.0)
+            if dist_m.sum() < 5:
+                dist_m = pos >= pos_vc + 15.0
+            if dist_m.sum() < 3:
+                continue
+            dist_indices = np.where(dist_m)[0]
+            idx_rec = int(dist_indices[np.argmax(P[dist_indices])])
+            pos_rec = float(pos[idx_rec])
+            pr_dist_mm = pos_rec - pos_vc
+            P_dist_rec = float(P[idx_rec])
+            A_ao_dist = float(np.median(area_cm2[dist_m]))
+            SFD_jet = float(np.mean(sfd[idx_vc:min(len(sfd), idx_rec + 1)]))
+            WSS_peak = float(np.max(wss[idx_vc:min(len(wss), idx_rec + 1)]))
 
-        # TRUE 3D NAVIER-STOKES PRESSURE DROPS (mmHg):
-        # 1. Peak-to-throat static drop (= what ideal vena-contracta catheter sees before recovery)
-        dP_max_static = P_inlet - P_min
-        # 2. TRUE NET RECOVERED INVASIVE CATHETER DROP (inlet to distal recovered ascending aorta!)
-        dP_net_true = P_inlet - P_dist_rec
-        # 3. Actual 3D CFD pressure recovery (mmHg and % of dP_max_static)
-        pr_true_mmHg = P_dist_rec - P_min
-        pr_true_frac = pr_true_mmHg / max(0.5, dP_max_static)
+            dP_max_static = P_inlet - P_min
+            dP_net_true = P_inlet - P_dist_rec
+            pr_true_mmHg = P_dist_rec - P_min
+            pr_true_frac = pr_true_mmHg / max(0.5, dP_max_static)
 
-        # DOPPLER VELOCITY EQUIVALENT FROM 3D CFD PEAK KINETIC ENERGY (1 mmHg = 133.322 J/m^3):
-        # Peak centerline/cross-sectional velocity v_vc from KE (and continuity EOA_eff = Q / v_vc):
-        # Note: mean cross-sectional KE = 0.5*rho*<v^2> in J/m^3 -> dynamic head in mmHg = KE / 133.322!
-        # In real Doppler, CW measures peak jet velocity (v_max >= v_mean), closely matching dP_max_static + KE_inlet!
-        ke_inlet_mmHg = float(ke[0]) / 133.322
-        ke_vc_mmHg = float(np.max(ke[max(0, idx_vc - 2):min(len(ke), idx_vc + 3)])) / 133.322
-        ke_dist_mmHg = float(ke[idx_rec]) / 133.322
+            ke_inlet_mmHg = float(ke[0]) / 133.322
+            dP_SB_doppler = dP_max_static + ke_inlet_mmHg
+            v_vc_ms = math.sqrt(max(0.01, dP_SB_doppler / 3.9753))
+            EOA_eff_cm2 = Q_mLs / (100.0 * v_vc_ms)
+            DI_eff = min(0.92, EOA_eff_cm2 / max(0.5, A_inlet))
+            r_eff = min(0.85, EOA_eff_cm2 / max(0.5, A_ao_dist))
 
-        # Effective vena contracta velocity & EOA directly from Bernoulli conservation (P_inlet + KE_inlet = P_min + 0.5*rho*v_vc^2):
-        dP_SB_doppler = dP_max_static + ke_inlet_mmHg  # Exact simplified Bernoulli 4*v_vc^2!
-        v_vc_ms = math.sqrt(max(0.01, dP_SB_doppler / 3.9753))
-        EOA_eff_cm2 = Q_mLs / (100.0 * v_vc_ms)
-        DI_eff = min(0.92, EOA_eff_cm2 / max(0.5, A_inlet))
-        r_eff = min(0.85, EOA_eff_cm2 / max(0.5, A_ao_dist))
+            pred_SB = dP_SB_doppler
+            pred_FB = dP_SB_doppler * (1.0 - DI_eff ** 2)
+            pred_BC_conc = max(0.0, dP_SB_doppler * (1.0 - 2.0 * r_eff * (1.0 - r_eff)) - ke_inlet_mmHg)
+            kappa_sfd = float(np.clip(1.0 - SFD_jet, 0.25, 0.95))
+            pred_UHVI_sfd = max(0.0, dP_SB_doppler * (1.0 - 2.0 * kappa_sfd * r_eff * (1.0 - r_eff)) - ke_inlet_mmHg)
+            pred_UHVI_k75 = max(0.0, dP_SB_doppler * (1.0 - 2.0 * 0.75 * r_eff * (1.0 - r_eff)) - ke_inlet_mmHg)
 
-        # ZERO-PARAMETER MODEL PREDICTIONS OF TRUE NET INVASIVE DROP (dP_net_true):
-        # M1: Simplified Bernoulli (4v^2)
-        pred_SB = dP_SB_doppler
-        # M2: Full Bernoulli (4*(v_vc^2 - v_lvot^2))
-        pred_FB = dP_SB_doppler * (1.0 - DI_eff ** 2)
-        # M3: Concentric Borda-Carnot static net drop (kappa = 1.0): dP_SB * (1 - DI^2) * (1 - 2*r*(1-r))
-        # Wait: exact static recovery from VC to distal AAo is dP_SB*(1 - 2*r*(1-r)) - KE_inlet!
-        pred_BC_conc = max(0.0, dP_SB_doppler * (1.0 - 2.0 * r_eff * (1.0 - r_eff)) - ke_inlet_mmHg)
-        # M4: UHVI Eccentricity-Damped Borda-Carnot using observed 3D Secondary Flow Degree (SFD) swirl damping!
-        # Physics: high SFD = strong helical/eccentric wall-impinging flow -> lower pressure recovery efficiency kappa!
-        # Zero-fitted physical mapping: kappa_sfd = clip(1.0 - SFD_jet, 0.25, 0.95)
-        kappa_sfd = float(np.clip(1.0 - SFD_jet, 0.25, 0.95))
-        pred_UHVI_sfd = max(0.0, dP_SB_doppler * (1.0 - 2.0 * kappa_sfd * r_eff * (1.0 - r_eff)) - ke_inlet_mmHg)
-        # Also test constant morphology-average kappa=0.75 (for echo without 4D-Flow SFD)
-        pred_UHVI_k75 = max(0.0, dP_SB_doppler * (1.0 - 2.0 * 0.75 * r_eff * (1.0 - r_eff)) - ke_inlet_mmHg)
+            rows.append({
+                "patient_id": pat_id, "flow_idx": flow_idx, "Q_mLs": Q_mLs,
+                "A_inlet_cm2": round(A_inlet, 3), "A_min_geom_cm2": round(A_min_geom, 3),
+                "EOA_eff_cm2": round(EOA_eff_cm2, 3), "A_ao_dist_cm2": round(A_ao_dist, 3),
+                "r_eff": round(r_eff, 4), "DI_eff": round(DI_eff, 4),
+                "SFD_jet": round(SFD_jet, 4), "WSS_peak_Pa": round(WSS_peak, 2),
+                "pr_dist_mm": round(pr_dist_mm, 1),
+                "dP_max_static": round(dP_max_static, 2),
+                "dP_net_true": round(dP_net_true, 2),
+                "pr_true_mmHg": round(pr_true_mmHg, 2),
+                "pr_true_frac": round(pr_true_frac, 4),
+                "pred_SB": round(pred_SB, 2),
+                "pred_FB": round(pred_FB, 2),
+                "pred_BC_conc": round(pred_BC_conc, 2),
+                "pred_UHVI_sfd": round(pred_UHVI_sfd, 2),
+                "pred_UHVI_k75": round(pred_UHVI_k75, 2),
+            })
 
-        rows.append({
-            "patient_id": pat_id, "flow_idx": flow_idx, "Q_mLs": Q_mLs,
-            "A_inlet_cm2": round(A_inlet, 3), "A_min_geom_cm2": round(A_min_geom, 3),
-            "EOA_eff_cm2": round(EOA_eff_cm2, 3), "A_ao_dist_cm2": round(A_ao_dist, 3),
-            "r_eff": round(r_eff, 4), "DI_eff": round(DI_eff, 4),
-            "SFD_jet": round(SFD_jet, 4), "WSS_peak_Pa": round(WSS_peak, 2),
-            "pr_dist_mm": round(pr_dist_mm, 1),
-            "dP_max_static": round(dP_max_static, 2),
-            "dP_net_true": round(dP_net_true, 2),
-            "pr_true_mmHg": round(pr_true_mmHg, 2),
-            "pr_true_frac": round(pr_true_frac, 4),
-            "pred_SB": round(pred_SB, 2),
-            "pred_FB": round(pred_FB, 2),
-            "pred_BC_conc": round(pred_BC_conc, 2),
-            "pred_UHVI_sfd": round(pred_UHVI_sfd, 2),
-            "pred_UHVI_k75": round(pred_UHVI_k75, 2),
-        })
-
-    df_cfd = pd.DataFrame(rows)
-    df_cfd.to_csv(f"{V2}/fig19478117_309_patient_cfd_validation.tsv", sep="\t", index=False)
+        if len(rows) == 0:
+            raise RuntimeError("Parsed 0 valid CFD rows; refusing to overwrite bundled output.")
+        df_cfd = pd.DataFrame(rows)
+        tmp_tsv = out_tsv + ".tmp"
+        df_cfd.to_csv(tmp_tsv, sep="\t", index=False)
+        os.replace(tmp_tsv, out_tsv)
 
     # Filter realistic stenotic cases (dP_net_true >= 1.0 mmHg)
     valid = df_cfd[df_cfd["dP_net_true"] >= 1.0].copy()

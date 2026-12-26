@@ -31,7 +31,7 @@ from scipy.signal import savgol_filter
 from scipy.stats import spearmanr, mannwhitneyu
 from sklearn.metrics import roc_auc_score
 
-ROOT = "/Users/vii/Documents/papers/project 1/aortic-stenosis-hemodynamics"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 H5_DIR = os.path.join(ROOT, "data", "echoxflow", "cohort_h5")
 RES_DIR = os.path.join(ROOT, "results", "real_echo_echoxflow")
 AUDIT_DIR = os.path.join(ROOT, "audit")
@@ -92,17 +92,14 @@ def run_fsi_ode(A_min, k_leaf, c_visc, A_max=1.40, m_eff=0.0025, gamma_f=1.0,
 # ==============================================================================
 def compute_q_oci(v_pw, v_cw, q_lo=0.45, q_hi=0.92, v_frac_cut=0.20):
     """
-    Quantile Optimal-Transport Orifice Compliance Index (Q-OCI):
-    1. Restricts each systolic trace strictly to its active ejection core (v >= v_frac_cut * Vmax)
-       so baseline-clutter start/end tails never distort quantiles.
+    Quantile Optimal-Transport Orifice Compliance Index (Q-OCI — empirical heuristic):
+    1. Restricts each systolic trace to its active core (v >= v_frac_cut * Vmax).
     2. Computes sorted velocity quantiles q_lo and q_hi independently for PW and CW.
-    3. DI_q(p) = Q_p(v_pw) / Q_p(v_cw).
-    4. Q-OCI = 100 * (DI_q(q_hi) / DI_q(q_lo) - 1).
-    EXACTLY invariant to:
-      - Arbitrary clock shift Delta_t (30 s, 65 ms, 500 ms)
-      - Arbitrary uniform ET stretch (HR change)
-      - Arbitrary multiplicative amplitude scaling (breathing SV change!)
-      - Arbitrary peak-timing warp (measure-preserving or piecewise-linear AT/ET shift!)
+    3. DI_q(p) = Q_p(v_pw) / Q_p(v_cw); Q-OCI = 100 * (DI_q(q_hi) / DI_q(q_lo) - 1).
+    Invariant to clock shift, uniform ET stretch, and uniform amplitude scaling;
+    NOT universally sign-guaranteed under separate peak-fraction trimming or
+    non-uniform piecewise-linear peak-time warps (use full-beat peak-normalized
+    MPR-OCI for the Theorem 16C sign guarantee).
     """
     pw_core = v_pw[v_pw >= v_frac_cut * np.max(v_pw)]
     cw_core = v_cw[v_cw >= v_frac_cut * np.max(v_cw)]
@@ -118,10 +115,13 @@ def compute_q_oci(v_pw, v_cw, q_lo=0.45, q_hi=0.92, v_frac_cut=0.20):
 def compute_mpr_oci(t_pw, v_pw, t_cw, v_cw, v_frac_cut=0.20):
     """
     Fill-Factor Compliance Index (MPR-OCI):
-    F = mean(v) / Vmax (computed on active systolic core or full ejection).
-    MPR-OCI = 100 * (F_cw / F_pw - 1) = 100 * ((DI_Vmax / DI_Vmean) - 1).
-    EXACTLY invariant to time shift, ET stretch, breathing SV scaling, AND
-    piecewise-linear AT/ET peak-timing shift!
+    - Full-beat peak-normalized MPR-OCI (`mpr_rep`): F = mean(v) / max(v) over
+      the complete matched systolic beat. Strictly sign-preserving (>0 for compliant
+      valves, 0 for rigid valves) on matched flow distributions (Theorem 16C), and
+      invariant to clock shift, uniform ET stretch, and uniform amplitude scaling.
+    - Trimmed core MPR-OCI (`mpr_core`): empirical core heuristic using separate
+      20% thresholds and 96th-percentile normalization (no universal sign guarantee
+      or non-uniform peak-warp invariance).
     """
     # Use core above 20% Vmax for noise robustness (also compute report-level full VTI/ET/Vmax)
     m_p = v_pw >= v_frac_cut * np.max(v_pw)
