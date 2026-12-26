@@ -2,32 +2,36 @@
 
 [Bio Works](../../../../README.md#study-index)　✦　[Run the checks](#read-the-argument-or-check-the-calculations)　✦　[Credit and reuse](#credit-and-reuse)
 
-Pomirleanu Vlad-Andrei · Research draft · 25 December 2026
+Pomirleanu Vlad-Andrei · Research report (revised) · 26 December 2026
 
-[Technical report, 6 pages](paper.pdf) · [Mathematical proofs and certificates, 110 pages](supplement.pdf) · [Verification guide](proofs/README.md) · [Replay log](proofs/replay.log)
+[Technical report, 7 pages](paper.pdf) · [Mathematical proofs and certificates, 0 pages](supplement.pdf) · [Verification guide](proofs/README.md) · [Extension certificates](proofs/extensions/README.md) · [Original replay log](proofs/replay.log) · [Extension replay log](logs/extensions_replay.log)
 
 A model synapse receives a series of signals. Its measured strength can take just two values, but several internal states can give the same reading. Two synapses that look identical now can therefore react differently to the next signal.
 
-**When does an extra state help?** At a delay of 0.64 later inputs on average, the best three-state rule remembers the chosen input just as well as a rule that copies the most recent signal. A fourth state already does better. Page 2 of the report works through the example.
+**When does an extra state help?** At a delay of 0.64 later inputs on average, the best three-state rule remembers the chosen input just as well as a rule that copies the most recent signal. A fourth state already does better (crossing at $0.632065586\ldots$ under Eq. (47) and strictly earlier at $0.6320141216\ldots$ under the noise-corrected Eq. (46) normalization). Page 2 of the report works through the example.
 
-At much longer delays, the paper examines a proposed limit on memory. The bound holds for up to seven states under the stated assumptions. An eight-state cycle exceeds it. These are results about a mathematical model of a synapse.
+**What are the long-delay, information, and energetic limits?** At long delays, the optimal memory coefficient grows as $C_* M^{3/2}$ ($C_* = 0.05740650897\ldots$) for binary or bounded continuous weights under both Eqs. (47) and (46), whereas variance-normalized $L^2(\pi)$ continuous weights strictly beat binary weights by at least $11.64\%$. Sustaining memory across a simultaneous window $[t_1, t_2]$ with a single fixed synapse collapses to $\Theta(M/\ln(t_2/t_1))$. Across **every** finite-state Markov chain with total entropy production $\Sigma_{\mathrm{tot}}$ over $[0, t]$, memory obeys the sharp universal thermodynamic law $t|S(t)| \le (C_{\mathrm{thermo}} + o(1)) M \Sigma_{\mathrm{tot}}^{1/4}$ with $C_{\mathrm{thermo}} = 0.340220916555\ldots$, and reaching $M^{3/2}/t$ requires $\Sigma_{\mathrm{tot}} = \Omega(M^2)$ nats of dissipation and $\mathcal A = \Omega(M^3)$ internal transitions.
+
+**What happens at eight states?** The 2013 Lahiri–Ganguli late bound holds through seven states and breaks at eight unrestricted states. Under weight monotonicity, we certify all 6-edge multi-exit 3-visible + 5-hidden eight-state limits ($5.79\times 10^9$ strict IEEE-754 outward-rounded boxes) and unconditionally close two of the three general endpoint classes (anti-aligned for $u \le 3/7$, same-weight for $u \le 3/14$), and prove an exact 30-digit structural obstruction showing why no dimension-free operator or KYP-SDP relaxation can close the final remaining aligned regime on $0.095 < u < 0.70$.
 
 ## Read the argument or check the calculations
 
-The short report gives the example and the main results. The [supplement](supplement.pdf) contains the arguments, with source files in [sections](sections/). The [proofs folder](proofs/) contains finite checks, their input files and a recorded run.
+The 7-page [technical report](paper.pdf) summarizes all results. The [companion volume](supplement.pdf) contains the complete proofs (Sections 1–43), with LaTeX sources in [sections](sections/). The [proofs folder](proofs/) contains all finite checks, their input files, the [extension certificates](proofs/extensions/), and recorded replay logs.
 
-Start in `synaptic-memory-limit/`. The first run skips two expensive checks. The second runs the complete set. Keep Python assertions enabled.
+Start in `studies/neuroscience/synaptic-plasticity/synaptic-memory-limit/`. Keep Python assertions enabled.
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install numpy sympy
-.venv/bin/python proofs/replay.py
-.venv/bin/python proofs/replay.py --full
+.venv/bin/python -m pip install numpy scipy sympy mpmath
+.venv/bin/python proofs/replay.py              # 25 core pure-Python checks
+.venv/bin/python proofs/replay.py --full       # 27 original checks
+.venv/bin/python proofs/replay.py --extensions # 9 Python extension certificates (§§38-43)
+.venv/bin/python proofs/replay.py --all        # all 36 Python checks
 ```
 
-The short run should report `ALL 25 FINITE CHECKS PASSED`. The full run should report `ALL 27 FINITE CHECKS PASSED`.
+The standalone strict IEEE-754 C certificates (`proofs/extensions/cert_3vis_m8.c` and `cert_3vis_m8_partC.c`, covering Section 41 across $5.79\times 10^9$ boxes) compile with `clang -O3 -fno-fast-math -pthread ... -lm`; see [`proofs/extensions/README.md`](proofs/extensions/README.md) for exact commands.
 
-The [recorded run](proofs/replay.log) shows the output for each finite inequality and implementation test. The analytic proofs still require independent review. Neither manuscript has been formally verified or peer reviewed.
+The [original replay log](proofs/replay.log) and [extension replay log](logs/extensions_replay.log) record the complete outputs. Neither manuscript has been formally verified in a proof assistant or independently peer reviewed.
 
 ## Rebuild the papers
 
@@ -41,36 +45,34 @@ tectonic supplement.tex
 The [previous manuscript](https://github.com/sparklesviii23/bio-works/blob/2adfef5f6c365f2e6bdadd4e78955dea9caeacfb/synaptic-memory-limit/paper.pdf), [original code](code/), [logs](logs/) and [figure](figure.pdf) remain available for comparison. Section 37 of the companion discusses the original paper and its supplementary assumptions.
 
 <details>
-<summary><b>Model, proof locations and the scope of the 2013 bound</b></summary>
+<summary><b>Model, complete results table, and scope of the 2013 bound</b></summary>
 
 ## Model
 
-Independent input signs drive two stochastic update matrices. The internal state has a stationary distribution before the tracked input. Subsequent events form a Poisson process with mean count $t$. The signal $S(t)$ is the covariance of the tracked sign with the observed binary weight. The envelope $\mathcal E_M(t)$ maximizes this signal over models with at most $M$ states. The maximizing model can depend on $t$.
-
-The normalization follows equation (47) of the [2013 supplement](https://ganguli-gang.stanford.edu/pdf/Synapse.NIPS14.Supp.pdf). The bias-dependent formulas use that convention. The counterexamples have fair inputs, for which the correction in equation (46) leaves the signal unchanged.
+Independent input signs drive two stochastic update matrices $P, D$ with stationary law $\pi K = \pi$ ($K = fP + (1-f)D$). Subsequent events form a Poisson process with mean count $t$. The Equation (47) signal is $S(t) = \operatorname{Cov}(\xi_0, w(X_t)) = 2f(1-f)\pi(P-D)e^{t(K-I)}w$, with envelope $\mathcal E_M(t) = \sup_{\le M\text{ states}} S(t)$; Equation (46) divides by $\sqrt{1 - (2f-1)^2(\mathbb E_\pi[w])^2}$.
 
 ## Results and proof locations
 
-| Question | Result in the draft | Proof sections |
+| Question | Result | Proof sections |
 | --- | --- | --- |
-| When does copying the newest input cease to be optimal? | The first crossing occurs at $0.65666116015\ldots$ for three states and $0.632065586\ldots$ for four or more. Explicit formulas cover every state count through $t=0.815$. | 1–3 |
-| How can the optimum be specified at other ages? | A convergent series with an error bound and a finite implicit characterization cover all finite ages. The implicit equations can be large. | 4–5 |
-| Can a brief peak exceed the order predicted near $M^2$? | At $t=M^2$ the optimal height is of order $1/M$ pointwise. No averaging or monotonicity of the curve is required. | 9–15 |
-| How fast does the optimal late coefficient grow? | For $\Lambda_M=\lim_{t\to\infty}t\mathcal E_M(t)$, the ratio $\Lambda_M/M^{3/2}$ tends to $0.0574065089777849514\ldots$. The same limit holds with weight-monotone updates. | 21, 28–36 |
+| When does copying the newest input cease to be optimal? | First crossing at $0.65666116015\ldots$ ($M=3$) and $0.632065586\ldots$ ($M\ge 4$) under Eq. (47); shifts earlier to $0.6320141216\ldots$ ($M\ge 4$), $0.6565539553\ldots$ ($M=3$ serial), and $0.6863039799\ldots$ ($M=3$ OR) under Eq. (46). | 1–5, 38 |
+| Do multi-level or continuous weights help? | Bounded weights $w \in [-1,1]^M$ give no improvement ($\mathcal E_M^{\mathrm{cont}} = \mathcal E_M$, $\mathcal E_M^{\mathrm{mon,cont}} = \mathcal E_M^{\mathrm{mon}}$). Variance-normalized $L^2(\pi)$ weights strictly beat binary weights at early ($\sqrt{e^{-2t}I_0(2t)}$) and late ($\ge C_*^{L^2} M^{3/2}$, $C_*^{L^2} = 0.06408948\ldots > 1.11641\,C_*$) times, while obeying $(M-1)/(et)$ for $M \le 5$. | 38 |
+| Can a brief peak exceed $1/M$ near $t=M^2$, or last across $[t_1,t_2]$? | Pointwise optimum near $t=M^2$ is $\Theta(1/M)$. A single fixed synapse sustained over $[t_1,t_2]$ collapses to $\Theta(M/\ln(t_2/t_1))$ (matched by a reversible geometric serial chain), while oscillating clocks reach unsigned area $\int_0^\infty |S(t)|\,dt = \Omega(M^{3/2})$. | 9–15, 39 |
+| What is the mutual information capacity $\mathcal I_M(t) = \sup I(\xi_0; w(X_t))$? | Rare inputs achieve $\frac12\ln M - O(\ln\ln M) \le \liminf t\,\mathcal I_M(t) \le \ln M$. Fair inputs obey $\lim_{t\to\infty} t^2 \mathcal I_M^{\mathrm{fair}}(t) = \frac12(\Lambda_M^{(46)})^2 \sim \frac12 C_*^2 M^3$. | 39 |
+| How fast does the unconstrained late coefficient grow? | $\Lambda_M / M^{3/2} \to C_* = \frac{8D_*}{3\sqrt3\,\pi^2} = 0.0574065089777849514\ldots$ under both Eqs. (47) and (46) and both unrestricted and weight-monotone updates. | 21, 28–36, 38 |
+| What is the thermodynamic & kinetic cost of memory? | Sharp universal law $\limsup_{\Sigma_{\mathrm{tot}}\to\infty}\sup_{M\ge 2}\frac{t|S(t)|}{M\Sigma_{\mathrm{tot}}^{1/4}} = C_{\mathrm{thermo}} = 0.34022091655493979884\ldots$ across all finite Markov chains; reaching $M^{3/2}/t$ requires $\Sigma_{\mathrm{tot}} = \Omega(M^2)$ and $\mathcal A = \Omega(M^3)$. | 40 |
 
 ## Scope of the 2013 bound
 
-The first branch of the [Lahiri–Ganguli bound](https://ganguli-gang.stanford.edu/pdf/Synapse.NIPS14.pdf) holds for every $M\ge2$. The second branch proposes $S(t)\le (M-1)/(et)$ for $t\ge M-1$. A weight-monotone update allows potentiation only to preserve or raise the weight and depression only to preserve or lower it.
+The first branch of the [Lahiri–Ganguli bound](https://ganguli-gang.stanford.edu/pdf/Synapse.NIPS14.pdf) holds for every $M\ge 2$. The second branch proposes $S(t)\le (M-1)/(et)$ for $t\ge M-1$.
 
 | States | Unrestricted updates | Weight-monotone updates |
 | --- | --- | --- |
 | 2–7 | Holds | Holds |
-| 8 | Fails | **Open** |
-| 9 or more | Fails | Fails |
+| 8 | Fails ($1.00624753 \times 7/e$) | **Partially closed / Open** for general 4–8 active states on $0.095 < u < 0.70$ |
+| 9 or more | Fails | Fails ($1.00958295 \times 8/e$) |
 
-A failure means that for every sufficiently large target age some admissible model exceeds the bound. Sections 6–8 and 16–20 give the small-state bounds and the counterexamples.
-
-For eight states with weight-monotone updates, Sections 22–27 give $1\le e\Lambda_8^{\mathrm{mon}}/7\le1.081$. The upper endpoint allows an excess of 8.1%. Whether any positive excess is attainable remains unresolved.
+For eight states with weight-monotone updates ($1 \le e\Lambda_8^{\mathrm{mon}}/7 \le 1.081$): Sections 22–24 close $u \le 0.095$ and $u \ge 0.70$; Section 41 certifies **all** 6-edge multi-exit 3-visible + 5-hidden limits; Section 42 proves the 5-line Universal Endpoint Potential Theorem closing general Anti-aligned graphs on $0 < u \le 3/7$ and Same-weight graphs on $0 < u \le 3/14$; and Section 43 proves via an explicit 30-digit 4-state obstruction (`1.006000643 > 1`) that no dimension-free operator or KYP-SDP relaxation can close the final aligned regime on $0.095 < u < 0.70$.
 
 </details>
 

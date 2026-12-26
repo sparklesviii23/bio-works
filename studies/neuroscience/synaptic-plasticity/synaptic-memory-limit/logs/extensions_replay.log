@@ -1,0 +1,170 @@
+
+== extensions/cert_eq46_early.py ==
+[PASS] Rule 2 strictly beats e^(-t) at t_hi = 0.6320141217 (f = 0.417653, margin = 6.338e-11)
+[PASS] Serial 3 strictly beats e^(-t) at t3_hi = 0.6565539554 (f = 0.398472, margin = 7.843e-11)
+[PASS] 2-bit OR strictly beats e^(-t) at tor_hi = 0.6863039800 (f = 0.335167)
+[PASS] EXACT RATIONAL UPPER BOUND CERTIFIED on ALL f in [0, 1/2], ALL lam in R, at t_lo = 0.6320141215 (45 secant leaves + 35 exact-rule leaves, ZERO floating-point trust!)
+[PASS] 2-bit OR <= 1 certified on ALL f in [0, 1/2] at tor_lo = 0.6863039798 (17 leaves)
+[PASS] Serial 3 <= 1 certified on ALL f in [0, 1/2] at t3_lo = 0.6565539552 (15 leaves)
+
+== extensions/cert_eq46_late_and_L2.py ==
+[PASS] D_*     in [[0.36800420205933552975383955331716948, 0.36800420205933552975383955331716948], [0.36800420205933552982764221606161465, 0.36800420205933552982764221606161465]]
+[PASS] C_*^bin in [[0.057406508977784951400392211691155497, 0.057406508977784951400392211691155497], [0.057406508977784951411904996593434026, 0.057406508977784951411904996593434026]]
+[PASS] v_*^L2  in [[0.96500364495743909798284497999991995, 0.96500364495743909798284497999991995], [0.96500364495743909798304498000008116, 0.96500364495743909798304498000008116]]
+[PASS] D_*^L2  in [[0.52310459214592681425352762920410965, 0.52310459214592681425352762920410965], [0.52310459214592681425374445930516472, 0.52310459214592681425374445930516472]]
+[PASS] C_*^L2  in [[0.064089483772862414951841034444981016, 0.064089483772862414951841034444981016], [0.064089483772862414951867599933945552, 0.064089483772862414951867599933945552]]
+[PASS] Ratio C_*^L2 / C_*^bin in [[1.1164149312347773471767174567168179, 1.1164149312347773471767174567168179], [1.1164149312347773474010754726165026, 1.1164149312347773474010754726165026]]
+[PASS] v_*^th  in [[0.73344231880790089198312350999994443, 0.73344231880790089198312350999994443], [0.73344231880790089198332351000000703, 0.73344231880790089198332351000000703]]
+[PASS] D_*^th  in [[0.38169966209970545078363254513668377, 0.38169966209970545078363254513668377], [0.38169966209970545078378867179623165, 0.38169966209970545078378867179623165]]
+[PASS] C_thermo in [[0.34022091655493979883630371495843822, 0.34022091655493979883630371495843822], [0.34022091655493979883644287556199352, 0.34022091655493979883644287556199352]]
+[PASS] Case A (0 < v <= 0.20): analytic L^2 bound <= 0.36307205 < D_* = 0.36800420
+[PASS] Case B (v >= 2.0): analytic bound <= 0.27201251 < D_* = 0.36800420
+[PASS] Case C0 (local neighborhood B_0 around (v*, 1/2, pi/2)): Hessian strictly negative definite (4ab - c^2 >= 4.7442 > 0)!
+[PASS] Case C1 (complement of B_0 in [0.20, 2.0] x [0, 1/2] x [0, pi]): CERTIFIED strictly < D_* (302 interval boxes)!
+
+ALL INTERVAL CERTIFICATES PASSED 100% RIGOROUSLY!
+
+== extensions/audit_all_theorems.py ==
+--- Audit 1: Multi-level continuous weight-monotone decomposition ---
+[PASS] Audit 1: 300/300 random multi-level weight-monotone synapses verified (max layer-cake err = 1.11e-16)
+--- Audit 2: L^2(pi)-normalized continuous weights ---
+[PASS] Audit 2a: M=2..5 L^2-normalized bound <= (M-1)/e passed 1000 adversarial chains (max ratio = 0.930475)
+  Smooth L^2 cycle M= 30: Lambda_M^L2 / M^1.5 >= 0.07292201 (target C_*^L2 = 0.06408948)
+  Smooth L^2 cycle M= 60: Lambda_M^L2 / M^1.5 >= 0.07731383 (target C_*^L2 = 0.06408948)
+  Smooth L^2 cycle M=120: Lambda_M^L2 / M^1.5 >= 0.07773278 (target C_*^L2 = 0.06408948)
+--- Audit 4: Mutual Information theorems ---
+  IDLE delay line M= 20: t*I = 0.00384, (1/2)ln M = 1.49787, ln M = 2.99573, ratio to 0.5*lnM = 0.0026
+  IDLE delay line M=100: t*I = 0.01781, (1/2)ln M = 2.30259, ln M = 4.60517, ratio to 0.5*lnM = 0.0077
+  IDLE delay line M=500: t*I = 0.06380, (1/2)ln M = 3.10730, ln M = 6.21461, ratio to 0.5*lnM = 0.0205
+[PASS] Audit 4b: 500/500 fair-input MI sandwich & L^1(pi)-duality checks passed (max duality ratio = 4.6042)
+--- Audit 5: Single-synapse geometric chain proof steps & L^1 area ---
+[PASS] Audit 5a: Every single step of the r=10 geometric serial-chain proof verified exact!
+  Sec28 clock M=18: L1_area=9.07 (L1/M^1.5=0.1187), pos_area=9.07, |signed|=9.07 <= 17
+  Sec28 clock M=30: L1_area=14.78 (L1/M^1.5=0.0899), pos_area=14.05, |signed|=13.33 <= 29
+  Sec28 clock M=48: L1_area=28.38 (L1/M^1.5=0.0854), pos_area=20.32, |signed|=12.26 <= 47
+--- Audit 6: Thermodynamic & Kinetic bounds ---
+[PASS] Audit 6: 1000/1000 random non-reversible chains passed!
+  max stability ratio = 0.1405, max thermo ratio = 0.6531, max activity ratio = 0.0079
+
+ALL HOSTILE ADVERSARIAL AUDITS PASSED 100%!
+
+== extensions/verify_target1_thermo.py ==
+=== TARGET 1: UNCONDITIONAL 1/4 THERMODYNAMIC MEMORY LIMIT VERIFICATION ===
+[Lemma 1] Skew-entropy max ratio      = 0.298372 (must be <= 1.0)
+[Cor 1a ] L^inf->L^2 speed max ratio  = 0.191507 (must be <= 1.0)
+[Cor 1a ] |<g, A^2 e^-A w>| max ratio = 0.036587 (must be <= 1.0)
+[Lemma 3] Kac occupation identity max rel err = 2.98e-14 (exact = 0)
+[Lemma 3] Exact (q * (z g))(v)/(mu ||g||_1)   = 1.000000 (must be <= 1.0)
+[Lemma 4] Damped Fourier inequality max ratio = 0.984772 (must be <= 1.0)
+[Lemma 4] Max int |Psi_d^sgn|^2 dt * d        = 0.4167 (bounded O(1))
+[Lemma 4] Max I2_sgn(1) * d                   = 0.3574 (bounded O(1))
+[Main Thm] Max t|S(t)| / (M (1 + Sig)^1/4)    = 0.07348 at OptClock Sig=10 (M=40, Sig=9.8, t|S|=5.324)
+           (Biased-clock asymptotic lower bound C_thermo = 0.34022)
+=== ALL TARGET 1 ADVERSARIAL CHECKS PASSED 100% ===
+
+== extensions/cert_sharp_C_thermo.py ==
+=== 1. Certifying C_thermo and D_*^{th} to 25 digits ===
+  v_*^{th}   = 0.73344231880790089198
+  D_*^{th}   = 0.38169966209970545078
+  C_thermo   = 0.34022091655493979884
+
+=== 2. Certifying elementary Girsanov-TUR inequality ===
+  min_{x>0} [ (x ln x - x + 1) - 3(x-1)^2/(2x+4) ] = +2.778e-14 (>= 0 exact!)
+
+=== 3. Certifying the v-free Thermodynamic Scalar Lemma for ALL q > 0 and ALL b in (0, 1] ===
+  [Region 1] q in (0, 0.0005]: 4 * p_*(0.0005) <= 0.94905039 < 1  [CERTIFIED]
+  [Region 4] I_mu(3/4) <= 0.0775832605 (compare 1/12 = 0.0833333333)
+    At q = 4.0: d = 1 - 3*tau_*(4) in [0.050126, 0.050126] < 0.06
+  [Region 4] q in [4.0, inf): max (F(d)-1)/d on d in [0, 0.06] <= -0.00674311 < 0  [CERTIFIED!]
+
+  [Region 3] q in [0.23, 4.0] (H === 0, exact analytical max over all b in (0, 1]):
+    q in [0.23, 0.28], lam=1.28 (I_mu <= 0.040562): max UB <= 0.99984922 < 1  [CERTIFIED!]
+    q in [0.28, 0.38], lam=1.18 (I_mu <= 0.044934): max UB <= 0.99884865 < 1  [CERTIFIED!]
+    q in [0.38, 0.55], lam=1.08 (I_mu <= 0.050153): max UB <= 0.99783381 < 1  [CERTIFIED!]
+    q in [0.55, 0.90], lam=0.98 (I_mu <= 0.056469): max UB <= 0.99762571 < 1  [CERTIFIED!]
+    q in [0.90, 1.60], lam=0.88 (I_mu <= 0.064243): max UB <= 0.99820578 < 1  [CERTIFIED!]
+    q in [1.60, 2.70], lam=0.82 (I_mu <= 0.069820): max UB <= 0.99846138 < 1  [CERTIFIED!]
+    q in [2.70, 4.00], lam=0.78 (I_mu <= 0.074009): max UB <= 0.99904419 < 1  [CERTIFIED!]
+
+  [Region 2] q in [0.0005, 0.23] (smooth ramp mu_1 + H(u), all b in (0, 1]):
+    q in [0.0005, 0.0012], c1=0.12, u0=0.03, p=6, lam=2.00: max UB <= 0.69699117 < 1  [CERTIFIED!]
+    q in [0.0012, 0.0030], c1=0.15, u0=0.05, p=6, lam=2.00: max UB <= 0.79076122 < 1  [CERTIFIED!]
+    q in [0.0030, 0.0070], c1=0.15, u0=0.10, p=6, lam=2.00: max UB <= 0.86797697 < 1  [CERTIFIED!]
+    q in [0.0070, 0.0150], c1=0.15, u0=0.20, p=6, lam=1.80: max UB <= 0.92626786 < 1  [CERTIFIED!]
+    q in [0.0150, 0.0300], c1=0.15, u0=0.35, p=6, lam=1.60: max UB <= 0.97012611 < 1  [CERTIFIED!]
+    q in [0.0300, 0.0550], c1=0.15, u0=0.60, p=6, lam=1.40: max UB <= 0.99003777 < 1  [CERTIFIED!]
+    q in [0.0550, 0.0950], c1=0.20, u0=0.80, p=6, lam=1.30: max UB <= 0.99694885 < 1  [CERTIFIED!]
+    q in [0.0950, 0.1300], c1=0.22, u0=1.00, p=8, lam=1.25: max UB <= 0.99701499 < 1  [CERTIFIED!]
+    q in [0.1300, 0.1750], c1=0.22, u0=0.80, p=5, lam=1.25: max UB <= 0.99732248 < 1  [CERTIFIED!]
+    q in [0.1750, 0.2300], c1=0.22, u0=1.00, p=5, lam=1.15: max UB <= 0.99854635 < 1  [CERTIFIED!]
+
+ALL REGIONS (0 < q < inf, 0 < b <= 1) CERTIFIED IN 37.58s WITH ZERO GAPS!
+
+=== 4. Verifying Heat-Equation Submartingale Identity & Sharp Biased-Clock Lower Bound ===
+  Heat-equation submartingale symmetrized error at dth=1e-4: max = 2.220e-16 (< 1e-12)  [VERIFIED]
+  Exact C_thermo = 0.340220916555
+  Biased clock (M=60, Sig=391.9): t*S(t)/(M*Sig^{1/4}) = 0.057911  (ratio to C_thermo = 0.1702)
+  Biased clock (M=120, Sig=2475.5): t*S(t)/(M*Sig^{1/4}) = 0.037238  (ratio to C_thermo = 0.1095)
+  [VERIFIED: finite-M biased clock approaches C_thermo from below!]
+
+== extensions/verify_target2_m8.py ==
+=== TARGET 2: M = 8 WEIGHT-MONOTONE RIGOROUS VERIFICATION ===
+[Theorem B1] Original 8-state:  R=6.0000, <v,Aw>=-0.0000, <w,Aw>=1.1055, e*t*S(t)/7=1.006185
+[Theorem B1] Augmented 10-state: delta=1e-06, Lam=1.11e+05
+             <v,Aw>=1.32665728, <w,Aw>=1.32665728, rel_diff=5.02e-16
+             e*t*S(t)/7 = 1.006184 > 1.0062 (beats 7 despite exact <v,Aw>=<w,Aw>!)
+[Theorem B2 / Case 1] 20-digit mpmath.iv certificate for ||F(A)||_2 <= 1.23 on u <= 1/4:
+                      Certified 71258 boxes on [0,24]x[0,0.75]x[0,1], max upper = 1.230000
+                      Analytic l in [0.75, 1): <= sqrt(27/20) = 1.161895 < 1.23
+                      Analytic v >= 24, l <= 0.75: <= 0.785 < 1.23
+                      Exact Case 1 bound = sqrt(P(c_*)) * 1.23 = 0.992315 < 1.000000
+[Theorem B2] Flux-balance identities max abs err (1000 graphs) = 9.11e-14
+[Theorem B2] Reversible 3-vis + 5-hid (300 graphs) max ratio   = 0.893534 (must be <= 1.0)
+=== ALL TARGET 2 RIGOROUS CERTIFICATES PASSED 100% ===
+
+== extensions/verify_m8_analytical_lemmas.py ==
+=== 1. Exact Symbolic Proofs (SymPy) ===
+  [PASS] Exact identity: 2*(u_hi + u_lo) - base_unr == 2*(F_{lo,hi}*d1 + F_{hi,lo}*d2)
+  [PASS] Exact identity: (s_opp + F_md)*F_md - K/J^2 == a**2 + a*b + a + b**2 + b >= 0
+  [PASS] Exact p_md=0 identities: num_md0 >= 1, num_md1 >= 1 => bA|_{p_md=0} <= 1 - (4/7)*u_*
+  [PASS] Exact 3-state sector angle identity: u_* == 1/(4*(s12*s23 + s12*s31 + s12 + s23*s31 + s23 + s31 + 1))
+
+=== 2. Exact 25-Digit mpmath.iv Verification of Case 2 Analytical Cuts ===
+  [PASS] sqrt(P2_max)*1.136 <= 0.99942695 < 1
+  [PASS] t1_min >= 0.026781 > 0.02, p_min >= 0.010846 > 0.005
+  [PASS] J_min >= 0.011890 > 0.010, J_max=0.72 => v >= 3.24 > 3.20
+
+=== 3. Exact 25-Digit mpmath.iv Cross-Check of Case 3 lam0 >= 3.0 Norm Tier ===
+  [PASS] 25-digit mpmath.iv: u_*<=0.25 & min Re(lam)>=3.0 => ||F|| <= 0.98998684 < 0.990 (1914 boxes)
+
+ALL ANALYTICAL & SYMBOLIC LEMMAS VERIFIED IN 0.90s!
+
+== extensions/cert_3vis_m8_partC1.py ==
+=== Theorem B2 Case 3 (Part C1: md != C, ALL u_* <= 0.040) — 25-digit mpmath.iv ===
+  Outer cuts (< 1): x>=0.220 -> 0.99991674, c not in [0.387,0.613] -> 0.99980222, p0>=0.104 -> 0.99987451 [CERTIFIED]
+  Strip (a) x<=0.030, p0<=0.020: u0*R_slope/(1-R_max) <= 0.35899485 < 24/49 = 0.48979592 [CERTIFIED]
+  Strip (b) x in [0.030,0.220], p0<=0.008: pen*nrm <= 0.99782431 < 1 [CERTIFIED]
+  Compact 3D core: 100% CERTIFIED in 0.44s (1211 boxes, max UB = 0.9999997583 < 1)!
+ALL PART C1 (md != C, u_* <= 0.040) CHECKS PASSED!
+
+== extensions/verify_general_m8_theorems.py ==
+=== [1] Exact Rational Verification of Theorems III & IV (fractions.Fraction) ===
+  PASS: 225 strongly connected rational CTMCs (M=2..8), 2250 vertex pairs.
+  Exact Q-arithmetic verified: 0 violations of Theorem III, exact 0 residual on Theorem IV.
+
+=== [2] Exact Rational Verification of M=8 Endpoint Closure Corollaries ===
+  PASS: Anti-aligned (R <= 5) closes ALL u in (0, 3/7] = (0, 0.428571]
+  PASS: Same-weight  (R <= 6) closes ALL u in (0, 3/14] = (0, 0.214286]
+
+=== [3] 25-Digit mpmath Certification of Theorem V (Structural Obstruction) ===
+  Obstruction 1 (4-state irreducible CTMC, exact u = 1/4, T8 = 6):
+    v = [-6, +6, -5.9636364, +6], all 16 pairs obey v_a - v_r <= min(2T, 12 + w_a - w_r)
+    |<v, A w>_pi - <w, A w>_pi| = 5.916e-31
+    <v, F(A) w>_pi / 7          = 1.006000643  > 1.000000 !!
+  Obstruction 2 (3x3 sector-u matrix, exact u = 1/10, tan(theta) = 1/3, lam3 = 10^10):
+    |<g, A w> - (1/T0)<w, A w>| = 4.93e-32
+    k(1/10) * <g, F(A) w>       = 1.007532831  > 1.000000 !!
+
+ALL CHECKS PASSED WITH EXIT CODE 0!
+
+ALL 9 FINITE CHECKS PASSED

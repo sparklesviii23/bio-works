@@ -24,12 +24,12 @@
 \allowdisplaybreaks[1]
 \clubpenalty=10000 \widowpenalty=10000
 \begin{document}
-{\small\sffamily\color{ink} COMPUTATIONAL NEUROSCIENCE\hfill 25 December 2026}\par
+{\small\sffamily\color{ink} COMPUTATIONAL NEUROSCIENCE\hfill 26 December 2026}\par
 {\LARGE\bfseries\raggedright Memory limits of complex synapses\\ Mathematical proofs and certificates\par}
 \vspace{3pt}
 \textbf{Pomirleanu Vlad-Andrei}\hfill{\small Companion volume to the technical report}
 
-\textbf{Abstract.} A memory signal is the covariance of a past input with the weight observed after a random number of updates. This representation yields exact short-delay formulas. A second representation, in terms of the distances between transition probabilities, bounds peaks even when the signal increases. At long delays, stationary flows determine the first counterexamples to the proposed envelope. The sharp coefficient follows by comparing phase uncertainty in a directed cycle with the uncertainty forced by returns to a state in a general chain.
+\textbf{Abstract.} A memory signal is the covariance of a past input with the weight observed after a random number of updates. This representation yields exact short-delay formulas under both Equations~(47) and~(46) of the 2013 supplement. A second representation, in terms of distances between transition probabilities, bounds peaks even when the signal increases and yields kinetic and multi-timescale frontiers. At long delays, stationary flows determine the first counterexamples to the proposed envelope, while combining return-time variance bounds with Girsanov--TUR tilting yields both the sharp unconstrained constant \(C_*=0.05740650897\ldots\) and the sharp universal thermodynamic constant \(C_{\mathrm{thermo}}=0.34022091655\ldots\) across all finite-state Markov chains. For eight-state weight-monotone synapses, new certificates close all 6-edge multi-exit 3-visible + 5-hidden limits and two of the three general endpoint classes, while an explicit 30-digit obstruction rules out dimension-free operator proofs for the final remaining aligned regime.
 
 \section*{Proof guide}
 \begin{center}\small
@@ -41,13 +41,16 @@ What about other ages? & Use finite approximations or isolated roots. & 4--5\\
 Which small chains obey the proposed bound? & Combine stationary flows, angle estimates and positivity. & 6--8, 17--20\\
 Can the signal peak briefly? & Bound a decreasing average of row distances. & 9--15\\
 Why does the bound fail? & Put large opposing flows on a directed cycle. & 16\\
-What remains at eight states? & Restrict the angles and the reduced flow. & 21--27\\
-What sets the sharp constant? & Match a construction to a variance bound for return times. & 28--36\\\bottomrule
+What remains at eight states? & Restrict angles, reduced flows, endpoint classes, and obstructions. & 21--27, 41--43\\
+What sets the sharp unconstrained constant? & Match a construction to a variance bound for return times. & 28--36\\
+What about Eq.~(46), continuous/\(L^2\) weights? & Layer-cake reduction, Legendre duality, heat-kernel bathtub. & 38\\
+What about mutual information \& multi-timescale? & IDLE delay line, \(L^1\) duality, geometric serial chain. & 39\\
+How much entropy or activity does memory cost? & Bandpass renewal--Plancherel and certified escape lemma. & 40\\\bottomrule
 \end{tabularx}\end{center}
 
 \textbf{Reading the evidence.} A mathematical identity, a finite arithmetic check and a numerical search have different roles. Each certificate below specifies a finite inequality and a domain. A successful check establishes that inequality on the stated domain. Its use in an infinite family or a limit requires the accompanying argument. The full sequence of checks is listed in \repo{proofs/replay.py}{the verification program}. Section 37 lists the sources.
 
-\textbf{Status.} These are research results awaiting independent review. The case of eight states with weight-monotone updates remains open for general networks.
+\textbf{Status.} These are research results awaiting independent review. Every extension question (Equation~(46), continuous and \(L^2\) weights, mutual information, multi-timescale frontier, kinetic activity, and the sharp thermodynamic constant \(C_{\mathrm{thermo}}\)) is proved, together with all multi-exit 3-visible + 5-hidden eight-state weight-monotone limits and the general anti-aligned (\(u\le3/7\)) and same-weight (\(u\le3/14\)) endpoint classes; only the residual general 4--8-active-state eight-state weight-monotone band remains open.
 \clearpage
 \begingroup\small\setlength{\parskip}{0pt}
 \makeatletter
@@ -93,4 +96,10 @@ What sets the sharp constant? & Match a construction to a variance bound for ret
 \input{sections/35}
 \input{sections/36}
 \input{sections/37}
+\input{sections/38}
+\input{sections/39}
+\input{sections/40}
+\input{sections/41}
+\input{sections/42}
+\input{sections/43}
 \end{document}

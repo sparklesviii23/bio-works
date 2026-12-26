@@ -1,25 +1,22 @@
-# Checking the synaptic memory calculations
+# Verification guide
 
-[Short report](../paper.pdf) · [Proofs](../supplement.pdf) · [Recorded run](replay.log)
+The [companion volume](../supplement.pdf) contains the proofs (Sections 1–43). The [driver](replay.py) runs each finite check in a separate Python process and stops at the first error. From the directory containing the two papers, run:
 
-A proof can depend on a finite calculation, such as checking an inequality throughout an interval. This folder keeps those calculations beside the arguments they support. The [driver](replay.py) starts each check in a separate process and stops at the first error.
+~~~sh
+python3 proofs/replay.py --all
+~~~
 
-## Run the checks
-
-Start in `synaptic-memory-limit/proofs/` with Python 3, NumPy and SymPy. The [study guide](../README.md) includes environment setup. Keep assertions enabled.
-
-```sh
-python3 replay.py
-python3 replay.py --full
-```
-
-The first command omits the five-stage tensor calculation and the symbolic generator demonstration. The second runs all 27 checks. If a check fails, compare its name and output with [replay.log](replay.log). The checks cover finite steps in the proofs. The mathematical arguments still need independent review.
+Use Python 3 with assertions enabled and NumPy, SciPy, SymPy, and `mpmath` installed.
+- `python3 proofs/replay.py` runs the 25 core pure-Python checks.
+- `python3 proofs/replay.py --full` runs all 27 original checks (transcript in [replay.log](replay.log)).
+- `python3 proofs/replay.py --extensions` runs the 9 Python extension certificates covering Sections 38–43 (transcript in [`../logs/extensions_replay.log`](../logs/extensions_replay.log)).
+- `python3 proofs/replay.py --all` runs all 36 Python checks.
 
 ## Reading the checks
 
 | Files | Role | Companion sections |
 | --- | --- | --- |
-| [early](early/) | Enclose the short-time optima and locate crossings | 2–3 |
+| [early](early/) | Enclose the Eq. (47) short-time optima and locate crossings | 2–3 |
 | [series.py](series.py) and [refine/finite](refine/finite/) | Test the series and finite equations on specific examples | 4–5 |
 | [small/early_lg.py](small/early_lg.py) | Check the first branch of the proposed bound | 6 |
 | [peaks](peaks/) | Bound scalar terms in the small-state estimates | 8, 17–18 |
@@ -27,23 +24,7 @@ The first command omits the five-stage tensor calculation and the symbolic gener
 | [sector.py](sector.py) and [small](small/) | Check rational approximations and seven-state inequalities | 19–20 |
 | [refine/late](refine/late/) | Test the fixed-state late coefficient calculation | 21 |
 | [refine/eight](refine/eight/) | Bound admissible angles and test directed-cycle reductions | 22–26 |
-| [refine/lower](refine/lower/) and [refine/scalar](refine/scalar/) | Enclose the limiting constant and verify the occupation inequality | 28, 35 |
+| [refine/lower](refine/lower/) and [refine/scalar](refine/scalar/) | Enclose the limiting constant $C_*$ and verify the occupation inequality | 28, 35 |
+| [extensions](extensions/) | Exact rational, 25–30-digit `mpmath.iv`, and strict IEEE-754 C certificates for Eq. (46), continuous/$L^2$ weights, mutual info, multi-timescale, sharp $C_{\mathrm{thermo}}$, all multi-exit 3-visible + 5-hidden $M=8$ limits, general $M=8$ endpoint closures, and structural obstructions | 38–43 |
 
-The [clipping check](refine/clip/check.py) is an additional near-reversibility test. Sections 23–24 give the stronger small-angle result used in the paper. The JSON files supply rational approximations and certificate data. The driver passes the complete lists to the corresponding verifiers.
-
-Some script comments retain the names of working notes. The corresponding derivations are now in Section 4 (`series.md`), Section 6 (`proof.md`), Section 18 (`tiny.md`), Sections 19 and 22 (`sector.md`), Section 24 (`gap2.md`) and Section 25 (`cycle.md`). No external notes are needed to run the checks.
-
-## Interpretation
-
-An interval certificate bounds the whole interval specified in its derivation. A test of a symbolic construction checks only the example supplied. In particular, the finite runs do not decide the eight-state question for arbitrary weight-monotone networks. The limiting arguments and the reductions to the finite inequalities are mathematical arguments in the companion volume.
-
-## Credit and reuse
-
-If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Bio Works · Study index](../../../../../README.md#study-index)
+See [`extensions/README.md`](extensions/README.md) for compilation and replay instructions for the two standalone strict IEEE-754 C certificates (`cert_3vis_m8.c` and `cert_3vis_m8_partC.c`).

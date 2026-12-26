@@ -1,0 +1,56 @@
+\section{Mutual information capacity and the multi-timescale frontier}\label{mutual-info-and-multitimescale}
+
+\subsection{Mutual information capacity \(\mathcal I_M(t)=\sup I(\xi_0;w(X_t))\)}
+
+Let \(\mathcal I_M(t)\) maximize the mutual information (in nats) between the tracked input \(\xi_0\) and the binary readout \(w(X_t)\) over all \(M\)-state models, and let \(\mathcal I_M^{\mathrm{fair}}(t)\) restrict to fair inputs \(f=1/2\).
+
+\textbf{Universal bounds.} Data processing and Section~1 give \(\mathcal I_M(t)\le(\ln M)/t\) for all \(t>0\). By convexity of mutual information in the Poisson-mixed channel \(p(w\mid\xi_0)=\sum_{k\ge0}a_k(u)p_k(w\mid\xi_0)\) and independence of past inputs,
+\[
+ \int_0^\infty I(\xi_0;w(X_u))\,du
+ \le \sum_{k=0}^\infty I(\xi_{-k};w(X))
+ \le H(w(X))\le \ln 2.
+\]
+
+\textbf{Rare-input \(\Theta((\ln M)/t)\) breakthrough.} Allowing biased inputs \(f\in(0,1)\) improves the late-time decay by a full factor of \(t\) over fair inputs:
+\[
+ \frac12\ln M - O(\ln\ln M)\le \liminf_{t\to\infty}t\,\mathcal I_M(t)
+ \le \limsup_{t\to\infty}t\,\mathcal I_M(t)\le \ln M.
+\]
+To achieve the lower bound, set \(a=\ln M\), \(z=\sqrt{\ln M}\), \(L_w=\lfloor2z\sqrt M\rfloor\), \(b=(M-1)-\frac12 L_w\), and \(f=a/t\). On states \(\{0,\ldots,M-2,\mathrm{IDLE}\}\), put \(w=+1\) on \(W=\{M-1-L_w,\ldots,M-2\}\) and \(-1\) elsewhere. From \(\mathrm{IDLE}\), potentiation jumps deterministically to \(0\) while depression holds; on every delay state \(i\in\{0,\ldots,M-2\}\), both inputs advance \(i\to i+1\) (with \(M-1\equiv\mathrm{IDLE}\)) at probability \(b/t\). As \(t\to\infty\), \(\pi_{\mathrm{IDLE}}=(1+a)^{-1}(1+o(1))\), \(p_+=\frac{a}{1+a}\frac{2z}{\sqrt M}(1+o(1))\), Chernoff bounds give \(h_0=\PP_0(X_1\in W)=1-o(1)\) and \(h_{\mathrm{IDLE}}=o(1)\), so \(q_+=\PP(w(X_t)=1\mid\xi_0=1)\to(1+a)^{-1}\) and \(tI(\xi_0;w(X_t))\to a D_{\mathrm{KL}}(q_+\|p_+)=\frac12\ln M-O(\ln\ln M)\).
+
+\textbf{Exact fair-input asymptotics.} Put \(p_+=\pi(w=+1)\in(0,1)\) and assume WLOG \(p_+\le1/2\). Writing \(w=2\mathbf1_+-\mathbf1\) and using the time-reversed generator \(-\hat A\) with Section~7 and the speed lemma of Section~14 yields the uniform relative-density bound
+\[
+ t|S(t)|=2|\langle v-\bar v,Ae^{-A}\mathbf1_+\rangle_\pi|
+ \le 2(M-1)\|\hat Ae^{-\hat A}\|_{\infty\to\infty}\,p_+
+ \le 2C_0 M(M-1)\min(p_+,1-p_+).
+\]
+At \(f=1/2\), expanding \(I(\xi_0;w(X_t))=p_+\Psi(r)+(1-p_+)\Psi(s)\) where \(\Psi(x)=\frac12[(1+x)\ln(1+x)+(1-x)\ln(1-x)]=\sum_{k\ge1}\frac{x^{2k}}{2k(2k-1)}\), \(r=(q_+-p_+)/p_+\), and \(s=(p_+-q_+)/(1-p_+)\) gives the global sandwich
+\[
+ \frac12\,\frac{S(t)^2}{\Var_\pi(w)}\le I(\xi_0;w(X_t))\le (\ln 2)\,\frac{S(t)^2}{\Var_\pi(w)}.
+\]
+By the relative-density bound, \(\max(|r|,|s|)=|S(t)|/(2\min(p_+,1-p_+))\le C_0M(M-1)/t\to0\) uniformly over all \(M\)-state models and all \(p_+\). Since \(\Psi(x)/x^2\to1/2\) as \(x\to0\), combining with Section~38 yields
+\[
+ \lim_{t\to\infty}t^2\,\mathcal I_M^{\mathrm{fair}}(t)=\frac12\big(\Lambda_M^{(46)}\big)^2\quad(\forall M\ge2),\qquad
+ \lim_{M\to\infty}\frac1{M^3}\lim_{t\to\infty}t^2\,\mathcal I_M^{\mathrm{fair}}(t)=\frac12 C_*^2\approx 0.0016477536.
+\]
+In particular, \(\lim_{t\to\infty}t^2\mathcal I_M^{\mathrm{fair}}(t)=(M-1)^2/(2e^2)\) for \(2\le M\le5\).
+
+\subsection{Single fixed synapse multi-timescale frontier and \(L^1\) area separation}
+
+\textbf{Universal simultaneous multi-timescale bound.} By Section~1, \(v:=\int_0^\infty 2f(1-f)\pi(P-D)e^{s(K-I)}\,ds\) satisfies \(\|v\|_1\le M-1\). Integrating \(S(s)\) over any interval \([t_1,t_2]\subset(0,\infty)\) yields \(|\int_{t_1}^{t_2}S(s)\,ds|=|v(e^{t_1(K-I)}w-e^{t_2(K-I)}w)|\le 2(M-1)\). Hence every single fixed \(M\)-state synapse satisfies
+\[
+ \inf_{t\in[t_1,t_2]}tS(t)\le\min\!\left\{\frac{2(M-1)}{\ln(t_2/t_1)},\;\sqrt{\frac{t_1t_2}{t_2-t_1}}\right\},
+\]
+using \(\int_{t_1}^{t_2}S(t)^2\,dt\le1\) for the second term. Sustaining \(S(t)\ge\alpha M^{3/2}/t\) is therefore impossible across any window wider than \(t_2/t_1=\exp(2(M-1)/(\alpha M^{3/2}))=1+O(\alpha^{-1}M^{-1/2})\).
+
+\textbf{Matching reversible weight-monotone construction.} Let \(M\ge16\) and \(1\le\ln(t_2/t_1)\le\frac{\ln10}{16}M\). Set \(K_0=\lceil\log_{10}(t_2/t_1)\rceil+1\), \(K=2K_0\), \(m=\lfloor M/(2K)\rfloor\ge1\). Build a symmetric reversible serial macro-chain on \(\{-K,\ldots,-1,+1,\ldots,+K\}\) with \(f=1/2\), \(w_i=\sgn(i)\), uniform \(\pi_i=1/(2K)\), potentiation stepping right and depression stepping left, and geometric edge fluxes \(F_d=F_0\cdot10^{-d}\) (\(0\le d\le K-1\)).
+By antisymmetry, \(h_i(t)=(e^{tQ}w)_i\) on \(\{1,\ldots,K\}\) satisfies \(h_i'(t)\le0\) and exact current monotonicity \(J_0(t)\ge J_1(t)\ge\cdots\ge J_{K-1}(t)\ge0\), where \(J_0=2F_0h_1\) and \(J_i=F_i(h_{i+1}-h_i)\). Thus \(S_{\mathrm{macro}}(t)=2J_0(t)+4\sum_{i=1}^{K-1}J_i(t)\) is nonincreasing and satisfies \(9tS_{\mathrm{macro}}(t)\ge\int_t^{10t}S_{\mathrm{macro}}(s)\,ds\ge(4k-2)\pi_k(h_k(t)-h_k(10t))\).
+For every outer index \(k\in\{K_0+1,\ldots,K\}\) (so \((4k-2)\pi_k\ge1\)) and \(t_k=(2KF_{k-1})^{-1}\):
+\begin{itemize}\tightlist
+\item The exit rate across \((k,k-1)\) is bounded by \(2KF_{k-1}\), so \(h_k(t_k)\ge e^{-1}\).
+\item By 1D effective resistance, \(\PP_k(\tau_{k+1}<\tau_0)\le1/9\), and on \(\{\tau_0<\tau_{k+1}\}\) the reflected hitting time has mean \(\E_k[\tilde\tau_0]<\frac{100}{81}t_k\), giving \(h_k(10t_k)\le\frac19+\frac{10}{81}=\frac{19}{81}\).
+\end{itemize}
+Hence \(t_k S_{\mathrm{macro}}(t_k)\ge\frac19(e^{-1}-\frac{19}{81})>0.0148\), and monotonicity of \(S_{\mathrm{macro}}\) gives \(tS_{\mathrm{macro}}(t)\ge0.00148\) throughout \([t_1,t_2]\). Subdividing each macro-edge into \(m\) series sub-edges with vanishing interior mass multiplies the signal by \(m=\Omega(M/\ln(t_2/t_1))\), establishing the sharp simultaneous multi-timescale envelope \(\Theta(M/\ln(t_2/t_1))\).
+
+\textbf{Unsigned \(L^1\) area separation.} While \(|\int_0^\infty S(t)\,dt|\le M-1\), the Section~28 weight-monotone clock oscillates over \(\Theta(M)\) periods with amplitude \(\Omega(M^{1/2})\) in rescaled clock time, giving \(\int_0^\infty|S(t)|\,dt=\Omega(M^{3/2})\) and \(\int_0^\infty S_+(t)\,dt=\Omega(M^{3/2})\). Numerical checks appear in \texttt{proofs/extensions/\allowbreak audit\_all\_theorems.py}.
+\clearpage

@@ -9,11 +9,11 @@
 \textbf{Earlier version.} The \href{https://github.com/sparklesviii23/bio-works/blob/2adfef5f6c365f2e6bdadd4e78955dea9caeacfb/synaptic-memory-limit/paper.pdf}{earlier manuscript} contains the covariance calculation, the counting construction, the reflecting chain and the original rates. Section 1 includes the arguments used here. The original simulations remain available in the repository. The early-time comparisons here use rational bounds on full intervals.
 
 \subsection{Reproducing the finite checks}
-From the \texttt{synaptic-memory-limit} directory, with Python 3, NumPy and SymPy available, run
+From the \texttt{synaptic-memory-limit} directory, with Python 3, NumPy, SciPy, SymPy and \texttt{mpmath} available, run
 \begin{verbatim}
-python3 proofs/replay.py --full
+python3 proofs/replay.py --all
 \end{verbatim}
-The program runs 27 entries. These include interval certificates, algebraic examples and implementation tests. The program stops on the first failure. The shorter default mode omits the five-state tensor check and the symbolic example. The calculations in the proofs use integers and rationals. The five-state implementation uses bounded signed integer arrays. Section 26 gives the overflow estimate.
+The program runs all 27 original entries (\texttt{--full}) plus the 9 Python extension certificates (\texttt{--extensions}) covering Sections~38--43, stopping on the first failure. The shorter default mode runs the 25 pure-Python core checks. The two multi-billion-box strict IEEE-754 C certificates of Section~41 (\texttt{proofs/extensions/cert\_3vis\_m8.c} and \texttt{cert\_3vis\_m8\_partC.c}) are compiled separately with \texttt{clang -O3 -fno-fast-math -pthread ... -lm} as documented in \texttt{proofs/extensions/README.md}. The freshly recorded Python extension run is archived in \texttt{logs/extensions\_replay.log}.
 
-\textbf{Scope of verification.} The finite checks establish numerical comparisons and polynomial inequalities used in the arguments. The analytic proofs, including all passages to subsequences and the limiting variance estimates, require mathematical review. Neither report has been formally verified or independently refereed.
+\textbf{Scope of verification.} The finite checks establish numerical comparisons, interval enclosures and polynomial inequalities used in the arguments. The analytic proofs, including all passages to subsequences and limiting variance estimates, require independent mathematical review. Neither report has been formally verified in a proof assistant or independently refereed.
 \clearpage

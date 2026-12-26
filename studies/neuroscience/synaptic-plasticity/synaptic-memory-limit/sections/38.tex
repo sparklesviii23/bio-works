@@ -1,0 +1,86 @@
+\section{Continuous weights, \(L^2\)-normalized readouts, and Equation~(46)}\label{continuous-weights-and-eq46}
+
+The main report uses binary weights \(w\in\{-1,1\}^M\) and the Equation~(47) covariance normalization \(S(t)=2f(1-f)\pi(P-D)e^{t(K-I)}w\). This section settles three immediate structural extensions: bounded continuous or multi-level weights, variance-normalized \(L^2(\pi)\) continuous weights, and the corrected noise denominator of Equation~(46) of the 2013 supplement.
+
+\subsection{Bounded multi-level and continuous weights}
+
+Let \(\Env_M^{\mathrm{cont}}(t)\) and \(\Env_M^{\mathrm{mon,cont}}(t)\) relax \(w\in\{-1,1\}^M\) to arbitrary bounded weights \(w\in[-1,1]^M\). For every \(M\ge2\) and \(t\ge0\),
+\[
+ \Env_M^{\mathrm{cont}}(t)=\Env_M(t),\qquad
+ \Env_M^{\mathrm{mon,cont}}(t)=\Env_M^{\mathrm{mon}}(t).
+\]
+In the unrestricted model, \(w\mapsto S_w(t)\) is linear on the compact cube \([-1,1]^M\) and attains its maximum at an extreme point in \(\{-1,1\}^M\). In the weight-monotone model, for every threshold \(\theta\in(-1,1)\) define \(\tilde w_i^{(\theta)}=+1\) if \(w_i>\theta\) and \(-1\) if \(w_i\le\theta\). Direct integration gives the exact layer-cake identity
+\[
+ w_i = \frac12\int_{-1}^{1}\tilde w_i^{(\theta)}\,d\theta \qquad (1\le i\le M).
+\]
+If \(P_{ij}>0\) then \(w_j\ge w_i\), so \(w_i>\theta\Rightarrow w_j>\theta\) and \(\tilde w_j^{(\theta)}\ge\tilde w_i^{(\theta)}\); similarly \(D_{ij}>0\) implies \(\tilde w_j^{(\theta)}\le\tilde w_i^{(\theta)}\). Thus \((P,D)\) is weight-monotone with respect to every threshold readout \(\tilde w^{(\theta)}\), and linearity yields \(S_w(t)=\frac12\int_{-1}^1 S_{\tilde w^{(\theta)}}(t)\,d\theta\le\Env_M^{\mathrm{mon}}(t)\).
+
+\subsection{Variance-normalized \(L^2(\pi)\) continuous weights}
+
+Define the stationary-variance-normalized signal
+\[
+ \mathrm{SNR}_{L^2}(t)=\frac{2f(1-f)\pi(P-D)e^{t(K-I)}w}{\sqrt{\Var_\pi(w)}},\qquad
+ \Env_M^{L^2}(t)=\sup_{\le M\text{ states},\,\Var_\pi(w)>0}\mathrm{SNR}_{L^2}(t),
+\]
+and \(\Lambda_M^{L^2}=\lim_{t\to\infty}t\Env_M^{L^2}(t)\). Unlike bounded weights, \(L^2(\pi)\) weights strictly beat binary weights at both early and late times while obeying the Lahiri--Ganguli bound through \(M=5\):
+\begin{enumerate}\tightlist
+\item \textbf{Early limit:} For every \(t\ge0\), \(\sup_{M\ge2}\Env_M^{L^2}(t)=\sqrt{e^{-2t}I_0(2t)}\sim(4\pi t)^{-1/4}\), strictly exceeding the binary limit \(\pi^{-3/4}t^{-1/4}\) by \(\sqrt{\pi/2}\approx1.25331\). Indeed, with \(a_k(t)=e^{-t}t^k/k!\) and \(X_t=\sum_{k\ge0}a_k(t)(\xi_{-k}-(2f-1))\), Cauchy--Schwarz gives
+\[
+ \frac{|S_w(t)|}{\sqrt{\Var_\pi(w)}}\le\|X_t\|_2=\sqrt{4f(1-f)e^{-2t}I_0(2t)}\le\sqrt{e^{-2t}I_0(2t)},
+\]
+attained by linear shift-register readouts \(w(b)=\sum_{k=0}^{n-1}a_k(t)(2b_k-1)\) at \(f=1/2\).
+\item \textbf{Small-state late bound (\(2\le M\le5\)):} On an irreducible class, Section~7 gives
+\[
+ |tS_w(t)|=|\langle v-\E_\pi v,Ae^{-A}(w-\E_\pi w)\rangle_\pi|
+ \le T\,\|Ae^{-A}\|_{L^2(\pi)}\sqrt{\Var_\pi(w)},
+\]
+with \(T\le M-1-4u\) and \(\|eAe^{-A}\|\le(1-u)^{-1}\), yielding \(e\Lambda_M^{L^2}=M-1\) for \(2\le M\le5\).
+\item \textbf{Late-time separation (\(M\to\infty\)):} Putting \(D_*^{L^2}=\max_{v>0}v\sqrt{2\sum_{n=1}^\infty n^2e^{-2n^2v}}\) and \(C_*^{L^2}=2D_*^{L^2}/(3\sqrt3\,\pi)\), the Section~28 cycle with smooth harmonic readout \(b_j=-\sum_{k=1}^R ke^{-k^2v}\Im(e^{-i\omega_k M}\phi_k(j))\) gives
+\[
+ \liminf_{M\to\infty}\frac{\Lambda_M^{L^2}}{M^{3/2}}\ge C_*^{L^2}
+ \in (0.06408948377286241495,\;0.06408948377286241496)
+ > 1.1164149\,C_*.
+\]
+Here \(v_*^{L^2}\in(0.96500364495743909798,0.96500364495743909799)\), certified in 30-digit interval arithmetic by \texttt{proofs/extensions/cert\_eq46\_late\_and\_L2.py}.
+\end{enumerate}
+
+\subsection{Exact early crossings and late invariance under Equation~(46)}
+
+Equation~(46) of the 2013 supplement normalizes the binary signal by
+\[
+ \mathrm{SNR}_{46}(t)=\frac{S(t)}{\sqrt{1-(2f-1)^2(\E_\pi[w])^2}},\qquad
+ \Env_M^{(46)}(t)=\sup_{\le M\text{ states}}\mathrm{SNR}_{46}(t).
+\]
+\textbf{Early duality and exact crossings.} Set \(Z_t=\sum_{i\ge0}\frac{t^i}{i!}(b_i-f)\) for i.i.d.\ \(b_i\sim\mathrm{Bernoulli}(f)\), \(c=1-2f\in[0,1]\), \(Y=(w+1)/2\), and \(x=2\E[Y]-1\). Since \(e^tS(t)=4\E[YZ_t]\) and \(\min_{\lambda\in\mathbb R}(\sqrt{1+4\lambda^2/c^2}+2\lambda x)=\sqrt{1-c^2x^2}\), exact Legendre duality gives
+\[
+ \sup_{M\ge2}\Env_M^{(46)}(t)\le e^{-t}\iff
+ \forall f\in[0,1/2],\,\forall\lambda\in\mathbb R:\quad
+ 4\E_f[(Z_t-\lambda)_+]+2\lambda\le\sqrt{1+\frac{4\lambda^2}{(1-2f)^2}}.
+\]
+By convexity of \(a\mapsto\E[\phi(U+aV)]\) for mean-zero independent \(V\), the left side is nondecreasing in \(t\). Using the six-bit mean-preserving tail spread of Section~2 and exact rational Bernstein polynomials across 80 leaves, \texttt{proofs/extensions/cert\_eq46\_early.py} certifies the unique Equation~(46) crossings:
+\begin{multline*}
+ t_{\ge4}^{(46)}\in(0.6320141215,\;0.6320141217),\qquad
+ t_{\mathrm{serial},3}^{(46)}\in(0.6565539552,\;0.6565539554),\\
+ t_{\mathrm{OR}}^{(46)}\in(0.6863039798,\;0.6863039800).
+\end{multline*}
+Thus copying the newest bit loses optimality strictly earlier under Equation~(46) than under Equation~(47) (\(0.632065586\ldots\)), by \(5.146\times10^{-5}\).
+
+\textbf{Late-time variance reduction and invariance of \(C_*\).} Since \(1-(2f-1)^2(\E_\pi[w])^2=\Var_\pi(w)+4f(1-f)(1-\Var_\pi(w))\ge\Var_\pi(w)\), we have \(t\mathrm{SNR}_{46}(t)\le tS(t)/\sqrt{\Var_\pi(w)}\). Conversely, for any fixed irreducible generator \(Q\), binary \(w\), and edge signs \(\tilde s_{ij}\in[-1,1]\) (respecting weight monotonicity if imposed), setting \(P_{ij}=\frac{1+\tilde s_{ij}}{2ft}Q_{ij}\) and \(D_{ij}=\frac{1-\tilde s_{ij}}{2(1-f)t}Q_{ij}\) yields \(tS(t)=\sum_{i\ne j}\pi_iQ_{ij}\tilde s_{ij}(h_j-h_i)\) independent of \(f\) by flux balance; sending \(t\to\infty\) then \(f\downarrow0\) yields exact equality
+\[
+ \Lambda_M^{(46)}:=\lim_{t\to\infty}t\Env_M^{(46)}(t)
+ =\sup_{\Var_\pi(w)>0}\frac{\Phi(Q,\pi,w)}{\sqrt{\Var_\pi(w)}},
+\]
+and analogously for \(\Lambda_M^{(46),\mathrm{mon}}\). In particular \(\Lambda_M^{(46)}=(M-1)/e\) for \(2\le M\le5\).
+
+For \(M\to\infty\), by the periodic heat-kernel bathtub principle on binary readouts with \(\Pr(w=+1)=p\in(0,1/2]\), maximizing \(|(e^{v\partial_\theta^2}w)'(0)|/\sqrt{4p(1-p)}\) reduces to certifying
+\[
+ \sup_{v>0,\,p\in(0,1/2],\,c\in[0,\pi]}
+ \frac{v\sum_{n=1}^\infty e^{-n^2v}\sin(nc)\sin(n\pi p)}{\sqrt{4p(1-p)}}=D_*.
+\]
+The script \texttt{proofs/extensions/cert\_eq46\_late\_and\_L2.py} certifies this identity via Parseval on \(v\le0.20\) (\(<0.3631<D_*\)), termwise bounds on \(v\ge2.0\) (\(<0.2721<D_*\)), exact negative-definite Hessian on a box around \((v_*,1/2,\pi/2)\), and 302 thirty-digit interval boxes on the complement. Substituting into Section~36 proves
+\[
+ \lim_{M\to\infty}\frac{\Lambda_M^{(46)}}{M^{3/2}}
+ =\lim_{M\to\infty}\frac{\Lambda_M^{(46),\mathrm{mon}}}{M^{3/2}}
+ =C_*=0.0574065089777849514\ldots .
+\]
+\clearpage

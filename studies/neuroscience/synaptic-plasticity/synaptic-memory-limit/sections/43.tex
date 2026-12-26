@@ -1,0 +1,37 @@
+\section{Exact structural obstruction to dimension-free operator proofs at eight states}\label{m8-structural-obstruction}
+
+Sections~18--22 proved the seven-state bound by decoupling the problem into a graph potential range bound \(R\le T\) and a dimension-free Markov operator inequality (KYP--SDP) on \((g,w,A)\). Section~27 noted that resolvent regularization of the weight-monotone identity \(\langle v,Aw\rangle_\pi=\langle w,Aw\rangle_\pi\) fails to stay nonnegative. This section proves rigorously that the obstruction is intrinsic: \textbf{no} dimension-free operator or Markov-semigroup inequality---even armed simultaneously with the full Section~42 endpoint polytope and the exact Dirichlet identity---can close \(M=8\).
+
+\begin{theorem}[Structural obstruction to decoupled operator proofs at \(M=8\)]
+\leavevmode
+\begin{enumerate}\tightlist
+\item \textbf{Full Markov + endpoint-polytope + Dirichlet-identity obstruction at \(u=1/4\):} There exists an explicit irreducible 4-state continuous-time Markov chain with exact largest squared sector sine \(u=1/4\) (\(u_2=0\), \(T_8=7-4u=6\)), binary readout \(w=(-1,-1,-1,+1)\), and potential vector \(v=(-6,+6,v_2,+6)\) satisfying simultaneously:
+\begin{itemize}\tightlist
+\item exact Markov positivity of the full semigroup \(e^{-\tau A}\) for all \(\tau\ge0\),
+\item all 16 pairwise constraints of the Section~42 polytope \(v_a-v_r\le\min(2T_8,\,12+w_a-w_r)\),
+\item the exact weight-monotone Dirichlet identity \(\langle v,Aw\rangle_\pi=\langle w,Aw\rangle_\pi\),
+\end{itemize}
+yet strictly violating the eight-state bound:
+\[
+ \frac{\langle v,F(A)w\rangle_\pi}{7}\;=\;1.006000643\ldots \;>\; 1.
+\]
+\item \textbf{Dimension-free sector-\(u\) + Dirichlet-identity obstruction at every \(u>0\):} Appending an uncoupled fast mode \(\lambda_3\to\infty\) with \(w_3=\lambda_3^{-1/2}\), \(g_3=O(\lambda_3^{-1/2})\) to the optimal \(2\times2\) sector-\(u\) matrix enforces \(\langle g,Aw\rangle=\frac{1}{7k(u)}\langle w,Aw\rangle\) identically while recovering the full unconstrained operator norm \(\|F(A)\|_2>1/k(u)\). Explicitly at \(u=1/10\) (\(\tan\theta=1/3\), \(\lambda_3=10^{10}\)), \(k(1/10)\langle g,F(A)w\rangle=1.007532831\ldots>1\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), set stationary distribution \(\pi=(0.4563,\,0.08647,\,0.00005,\,0.45718)\), directed 3-cycle \(0\to1\to3\to0\) with stationary flux \(J_0=0.274\), and reversible dead-end leaf \(3\leftrightarrow2\) with balanced flux \(f_{\mathrm{leaf}}=0.055\). Because the reversible leaf contributes zero skew, the exact sector sines are \(u=1/4\) and \(u_2=0\), so \(T_8=6\). For \(w=(-1,-1,-1,+1)\), direct calculation gives \(w^TLw=4(J_0+f_{\mathrm{leaf}})\) and, for \(v=(-6,+6,v_2,+6)\), \(v^TLw=2f_{\mathrm{leaf}}(6-v_2)\). Setting
+\[
+ v_2:=4-\frac{2J_0}{f_{\mathrm{leaf}}}=-\frac{328}{55}=-5.963636\ldots\in[-6,+6]
+\]
+makes \(v^TLw=w^TLw\) exact while satisfying \(v_a-v_r\le\min(12,12+w_a-w_r)\) for all \(16\) ordered pairs \((a,r)\). Because \(\pi_2=5\times10^{-5}\ll1\), the fast leaf leaves \(F(A)w\) on \(\{0,1,3\}\) nearly unchanged from the unrestricted 3-cycle violation of Section~16. Direct 30-digit evaluation in \texttt{proofs/extensions/verify\_general\_m8\_theorems.py} certifies \(|\langle v,Aw\rangle_\pi-\langle w,Aw\rangle_\pi|<6\times10^{-31}\) and \(\langle v,F(A)w\rangle_\pi/7=1.006000643\ldots>1\).
+
+Part~(2) follows by taking \(a_2=98/100\), \(b_2=275/100\), \(c_2=\frac13\sqrt{a_2b_2}\), leading singular vectors \((g_2,w_2)\) of \(F(A_2)\), and solving the unit-sphere equation for \((w_3,g_3)\) at \(\lambda_3=10^{10}\); certified to residual \(<5\times10^{-32}\) in the same script. (A 10-state direct-sum variant of the same mechanism is also verified in \texttt{proofs/extensions/verify\_target2\_m8.py}.)
+\end{proof}
+
+\subsection{Why an actual eight-state graph cannot realize the obstruction}
+
+Realizing \(v_1-v_0=12\) on leg \(0\to1\) requires five hidden states, while realizing \(v_3-v_2=11.96\) on the parallel leaf \(3\leftrightarrow2\) requires another five hidden states---totaling at least \(14\) states rather than \(8\). On a genuine eight-state graph, spending even one vertex on a dead-end leaf \(2\) drops the available drop on \(0\to1\) to at most \(10\) (since \(y_2=y_3\) on a dead-end leaf when \(Ly=e_1-e_0\), contributing \(0\) to \(v_1-v_0\) despite contributing \(+1\) to \(T=\operatorname{tr}(L^TZ)\)), and moreover on a fast leaf \(h_2-h_3\to0\), so the leaf contributes zero to \(b_{\mathrm{mon}}^Th\).
+
+Thus closing the final remaining eight-state weight-monotone regime---general graphs with 4--8 simultaneously active states in the Aligned class on \(0.095<u<0.70\) (and Same-weight on \(3/14<u<0.70\), Anti-aligned on \(3/7<u<0.70\))---genuinely requires a \textbf{finite-vertex (\(M=8\)) graph-level proof} that couples the exact vertex budget directly to the matrix exponential \(e^{-A}w\), rather than any dimension-free spectral or KYP relaxation.
+\clearpage

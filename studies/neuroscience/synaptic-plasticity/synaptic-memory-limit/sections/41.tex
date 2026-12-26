@@ -1,0 +1,59 @@
+\section{All multi-exit three-visible, five-hidden eight-state weight-monotone synapses}\label{multi-exit-3vis-m8}
+
+Sections~25 and~26 excluded eight-state weight-monotone violations in singular limits whose reduced visible dynamics converge to a simple directed cycle. This section removes the simple-cycle restriction completely for three visible and five hidden states.
+
+\begin{theorem}[All 6-edge multi-exit 3-visible + 5-hidden \(M=8\) weight-monotone synapses]
+Let \((Q^{(n)},\pi^{(n)},w)\) be any sequence of eight-state weight-monotone continuous-time Markov synapses converging to a 3-visible, 5-hidden limit (\(|V|=3\), \(|H|=5\), \(\pi_H^{(n)}\to0\), \(\pi_V^{(n)}\to(p_1,p_2,p_3)\in(0,1)^3\)) with an \textbf{arbitrary} limiting 6-edge trace Laplacian \(L_*\) on \(V\) and an \textbf{arbitrary} 5-state hidden network \(H\). Then
+\[
+ \limsup_{n\to\infty}\,e\,t\,S^{(n)}(t)\;\le\;7.
+\]
+\end{theorem}
+
+\subsection{Exact 6-parameter trace reduction and harmonic telescoping}
+
+By Section~26.1 (which uses no cycle hypothesis), \(h_V(1)\to h^*=e^{-A_*}w_V\) and replacing \(h(1)\) by its harmonic extension \(z\) (\((Lz)_H=0\)) changes the signal by \(o(1)\). If \(w_V\) is constant then \(\limsup\Phi=0\). By sign symmetry and relabeling \(V=\{0,1,2\}\), assume \(w_V=(+1,+1,-1)\) with singleton state \(C=2\).
+
+Every balanced 3-state trace flux matrix \(F_{ij}=-L_{*,ij}\ge0\) (\(i\ne j\)) has a single signed circulation \(J_{\mathrm{signed}}:=F_{01}-F_{10}=F_{12}-F_{21}=F_{20}-F_{02}\).
+
+\textbf{Case 1: Reversible or reducible trace (\(J_{\mathrm{signed}}=0\)).} Then \(A_*=H_*\) is self-adjoint on \(L^2(\pi_V)\), so \(\|A_*e^{-A_*}\|_{L^2(\pi_V)}\le1/e\), giving \(u_{\mathrm{hi}},u_{\mathrm{lo}}\le1/(2e)\) and \(\limsup\Phi_{\mathrm{unr}}\le\mathrm{base}_{\mathrm{unr}}+10\max(u_{\mathrm{hi}},u_{\mathrm{lo}})\le14/(2e)=7/e\) even without weight monotonicity.
+
+\textbf{Non-reversible traces (\(J_{\mathrm{signed}}\ne0\)).} Swapping \(0\leftrightarrow1\) preserves \(w_V\) and negates \(J_{\mathrm{signed}}\), so assume \(J:=J_{\mathrm{signed}}>0\) and parametrize all 6 trace fluxes by \((s_{12},s_{23},s_{31})\in[0,\infty)^3\):
+\[
+ F_{01}=J(1+s_{12}),\; F_{10}=Js_{12},\quad
+ F_{12}=J(1+s_{23}),\; F_{21}=Js_{23},\quad
+ F_{20}=J(1+s_{31}),\; F_{02}=Js_{31},
+\]
+with \(p_3\in(0,1)\), \(t_1\in(0,1)\), \(p_1=(1-p_3)t_1\), and \(p_2=(1-p_3)(1-t_1)\). Setting \(\sigma=s_{12}+s_{23}+s_{31}\) and \(ps=s_{12}s_{23}+s_{23}s_{31}+s_{31}s_{12}\), symbolic algebra (\texttt{proofs/extensions/verify\_m8\_analytical\_lemmas.py}) gives the exact sector sine
+\[
+ u_*=\sin^2\theta(A_*)=\frac{1}{4(1+\sigma+ps)}\in\left(0,\tfrac14\right],
+\]
+and for sorted readouts \(h_{\mathrm{hi}}\ge h_{\mathrm{md}}\ge h_{\mathrm{lo}}\), exact flux balance yields
+\[
+ 2(u_{\mathrm{hi}}+u_{\mathrm{lo}})-\mathrm{base}_{\mathrm{unr}}
+ =2\big(F_{\mathrm{lo},\mathrm{hi}}(h_{\mathrm{hi}}-h_{\mathrm{md}})+F_{\mathrm{hi},\mathrm{lo}}(h_{\mathrm{md}}-h_{\mathrm{lo}})\big)\ge0,
+\]
+where \(u_{\mathrm{hi}}=(L_*h)_{\mathrm{hi}}\ge0\) and \(u_{\mathrm{lo}}=-(L_*h)_{\mathrm{lo}}\ge0\). Consequently, Bound~A holds universally:
+\[
+ \frac{e}{7}\limsup\Phi_{\mathrm{unr}}
+ \le b_A:=\frac{e}{7}\big(\mathrm{base}_{\mathrm{unr}}+10\max(u_{\mathrm{hi}},u_{\mathrm{lo}})\big)
+ \le\sqrt{4p_3(1-p_3)\left(1-\tfrac{24}{49}p_{\mathrm{md}}\right)}\,\|F(A_*)\|_{L^2_0(\pi_V)}.
+\]
+
+\subsection{Case 2: Singleton state is the middle readout (\texttt{md == 2})}
+
+\textbf{Subcase 2a (at least one hidden state on the weaker side of \(h_2\)).} Then harmonic telescoping splits the 5 hidden states at most 4 on the stronger side and 1 on the weaker side, and \texttt{proofs/extensions/verify\_target2\_m8.py} certifies in 20-digit \texttt{mpmath.iv} (71,258 boxes) that \(\frac{e}{7}\limsup\Phi_{\mathrm{unr}}\le0.992315<1\) unconditionally.
+
+\textbf{Subcase 2b (all 5 hidden states on the stronger side of \(h_2\)).}
+Putting \(P_2(c)=4c(1-c)(1-\frac{24}{49}c)\), we have \(\max_{c\in[0,1]}\sqrt{P_2(c)}\cdot1.1360=0.999427<1\). Step~0 of \texttt{proofs/extensions/cert\_3vis\_m8.c} and \texttt{verify\_m8\_analytical\_lemmas.py} certify \(\|F(A_*)\|\le1.1360\) for all \(u_*\le0.183\), all \(v\le0.80\), and all \(v\ge3.20\), and \(\|F(A_*)\|\le1.2000\) for all \(u_*\le0.250\). This closes analytically all \(\sigma+ps>0.36613\), all \(p_3\notin[0.265,0.595]\), all \(J\ge0.72\), all \(t_1\notin[0.02,0.98]\), and all \(J\le0.010\).
+
+On the remaining compact 6D box, \texttt{proofs/extensions/cert\_3vis\_m8.c} (compiled with \texttt{clang -O3 -fno-fast-math -pthread}, explicit outward rounding margins \texttt{EPS\_A = 4e-15}, \texttt{EPS\_T = 1e-13}) certifies \(\min(b_A,b_B)<1\) using first-order interval automatic differentiation (Mean-Value Theorem) with \(p\)-cancelled \(L_*h\) and the coupled-MVT weight-monotone Bound~B. Across \textbf{556,014,254} boxes (0 failures), the certified global upper bound is \(0.999999999987930<1\).
+
+\subsection{Case 3: Singleton state is an extreme readout (\texttt{md != 2})}
+
+Here Bound~A alone satisfies \(b_A<1\) across all \(u_*\in(0,1/4]\):
+\begin{itemize}\tightlist
+\item \textbf{Subcase 3a (\(u_*\le0.040\)):} Setting \(x=s_{\mathrm{opp}}/F_{t,\mathrm{md}}\ge0\) and \(p_0=p_{\mathrm{md}}\), exact flux-balance identities (verified symbolically in \texttt{verify\_m8\_analytical\_lemmas.py}) bound \(b_A\) monotonically in \(u_*\le0.040\). Analytical cuts close \(x\ge0.220\), \(p_3\notin[0.387,0.613]\), \(p_0\ge0.104\), and the boundary strips \(p_0\le0.020\) (\(x\le0.030\)) and \(p_0\le0.008\) (\(x\in[0.030,0.220]\)). On the compact 3D core, \texttt{proofs/extensions/cert\_3vis\_m8\_partC1.py} certifies in 1,211 25-digit \texttt{mpmath.iv} boxes a global upper bound \(0.9999997583<1\).
+\item \textbf{Subcase 3b (\(u_*\in[0.040,0.250]\)):} Analytical cuts (\texttt{verify\_m8\_analytical\_lemmas.py}) close \(\sigma+ps>5.25\), \(p_3\notin[0.223,0.777]\), \(J\le0.014\) (\(\le0.9514\)), and \(J\ge1.00\) (since \(\min\Re\lambda(A_*)\ge3J\ge3.0\Rightarrow\|F(A_*)\|\le0.989987<1\), certified in 1,914 25-digit boxes). At \(p_{\mathrm{md}}=0\), \(b_A\le1-\frac47 u_*\le0.9772\). On the full 6D domain including \(t_1\in[0,0.0002]\) and \([0.9998,1]\) via singularity-free \(p_1\)/\(p_2\)-cancelled eigenmodes, \texttt{proofs/extensions/cert\_3vis\_m8\_partC.c} evaluates \textbf{5,232,999,180} strict outward-rounded boxes (0 failures) with global certified upper bound \(0.999999999968763<1\).
+\end{itemize}
+Combining Cases~1--3 completes the proof.
+\clearpage

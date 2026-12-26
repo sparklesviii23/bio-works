@@ -1,0 +1,73 @@
+\section{Universal weight-monotone potential bounds and general eight-state endpoint closures}\label{general-m8-endpoint-bounds}
+
+Unlike Sections~25, 26, and~41 (which assume vanishing mass on five hidden states), the results in this section hold for \textbf{every} irreducible \(M\)-state weight-monotone Markov synapse with arbitrary topology and arbitrary positive stationary distribution \(\pi>0\).
+
+\subsection{Universal endpoint potential theorem}
+
+Let \(L=\operatorname{diag}(\pi)A\) be the balanced graph Laplacian with off-diagonal fluxes \(F_{ij}=-L_{ij}\ge0\), \(w\in\{-1,1\}^M\) nonconstant (\(V_\pm=\{i:w_i=\pm1\}\)), and \(v\) the graph potential solving \(v^TL=b_{\mathrm{mon}}^T\), where \(b_{\mathrm{mon}}^Tx=\sum_{i,j}F_{ij}s_{ij}(x_j-x_i)\) with weight-monotone signs \(s_{ij}\).
+
+\begin{theorem}[Universal weight-monotone endpoint potential bound]
+For every strongly connected \(M\)-state Markov chain (\(M\ge2\)), every nonconstant \(w\in\{-1,1\}^M\), every weight-monotone sign assignment \(s_{ij}\), and every ordered pair \((a,r)\in\{1,\ldots,M\}^2\),
+\begin{align*}
+ \frac{v_a-v_r}{2}
+ &\le M-2+\frac{w_a-w_r}{2}-\Delta_+(a,r)-\Delta_-(a,r)\\
+ &\le\begin{cases}
+  M-1 & \text{if }(w_r,w_a)=(-1,+1)\;\text{(Aligned)},\\
+  M-2 & \text{if }w_r=w_a\;\text{(Same-weight)},\\
+  M-3 & \text{if }(w_r,w_a)=(+1,-1)\;\text{(Anti-aligned)},
+ \end{cases}
+\end{align*}
+with explicit nonnegative boundary-crossing deficits \(\Delta_\pm(a,r)\ge0\). All three bounds are sharp for every \(M\ge2\) (\(M\ge3\) for Same-weight).
+\end{theorem}
+
+\begin{proof}
+The case \(a=r\) is trivial. For \(a\ne r\), let \(y\in\mathbb R^M\) solve \(Ly=e_a-e_r\).
+\begin{enumerate}\tightlist
+\item \emph{Exact cancellation of weight-changing edges:} Since \((Ly)_i=\sum_j F_{ij}(y_i-y_j)\), we have \(w^TLy=-\sum_{i,j}F_{ij}w_i(y_j-y_i)=w_a-w_r\). Subtracting from \(v_a-v_r=v^TLy=b_{\mathrm{mon}}^Ty\) yields
+\[
+ v_a-v_r-(w_a-w_r)=\sum_{i,j}F_{ij}(s_{ij}+w_i)(y_j-y_i).
+\]
+By weight monotonicity, \(s_{ij}+w_i=0\) on every weight-changing edge, \(s_{ij}+w_i=1+s_{ij}\in[0,2]\) on \(V_+\times V_+\), and \(s_{ij}+w_i=-(1-s_{ij})\in[-2,0]\) on \(V_-\times V_-\). Hence
+\[
+ v_a-v_r-(w_a-w_r)\le 2\sum_{i,j\in V_+}F_{ij}(y_j-y_i)_+ + 2\sum_{i,j\in V_-}F_{ij}(y_i-y_j)_+.
+\]
+\item \emph{Grounded-inverse bound on \(V_+\):} Let \(Z^{(a)}\) be the inverse of \(L\) grounded at \(a\) (\(LZ^{(a)}=I-e_a\mathbf1^T\)), so \(y=-Z^{(a)}e_r+y_a\mathbf1\). For any \((i,j)\), \(u=(Z^{(a)})^T(e_j-e_i)\) solves \(L^Tu=e_j-e_i\) with \(u_a=0\); by the discrete minimum principle for the strongly connected balanced Laplacian \(L^T\), \(u\) attains its minimum at \(i\), giving \(y_j-y_i=-u_r\le-u_i=Z_{ii}^{(a)}-Z_{ji}^{(a)}\ge0\). Pick \(m_+\in\arg\max_{k\in V_+}y_k\). Row \(i=m_+\) contributes \(0\) since \(y_j-y_{m_+}\le0\) on \(V_+\). For each \(i\in V_+\setminus\{m_+\}\),
+\[
+ \sum_{j\in V_+}F_{ij}(y_j-y_i)_+\le (LZ^{(a)})_{ii}-\sum_{j\in V_-}F_{ij}(Z_{ii}^{(a)}-Z_{ji}^{(a)})
+ \le 1-\sum_{j\in V_-}F_{ij}(Z_{ii}^{(a)}-Z_{ji}^{(a)}).
+\]
+Summing gives \(\sum_{i,j\in V_+}F_{ij}(y_j-y_i)_+\le(|V_+|-1)-\Delta_+(a,r)\) with \(\Delta_+(a,r)\ge0\).
+\item \emph{Grounded-inverse bound on \(V_-\):} Symmetrically, using \(Z^{(r)}\) grounded at \(r\) (\(y=Z^{(r)}e_a+y_r\mathbf1\), \(y_i-y_j\le Z_{ii}^{(r)}-Z_{ji}^{(r)}\ge0\)) and dropping \(m_-\in\arg\min_{k\in V_-}y_k\) yields \(\sum_{i,j\in V_-}F_{ij}(y_i-y_j)_+\le(|V_-|-1)-\Delta_-(a,r)\) with \(\Delta_-(a,r)\ge0\).
+\end{enumerate}
+Since \(|V_+|+|V_-|=M\), adding the two bounds and dividing by \(2\) proves the theorem.
+\end{proof}
+
+\subsection{Immediate unconditional closure of two general eight-state endpoint classes}
+
+Sort \(v_1\le v_2\le\cdots\le v_8\) for any irreducible eight-state weight-monotone chain (with 4 to 8 active states simultaneously) and put \(R=(v_8-v_1)/2\). Combining the theorem above with Section~20's integer-certified binary Markov bound \(\langle g,F(A)w\rangle_\pi\le(1-2u/3)^{-1}\) for \(u\in(0,1/2]\) immediately closes two of the three exhaustive endpoint classes:
+\begin{itemize}\tightlist
+\item \textbf{Class 1 (Anti-aligned, \(w_1=+1,w_8=-1\)):} \(R\le5\), hence \(e|tS_{\mathrm{mon}}(t)|\le 5/(1-2u/3)\le7\) for \textbf{all} \(u\in(0,3/7]\approx(0,0.428571]\).
+\item \textbf{Class 3 (Same-weight, \(w_1=w_8\)):} \(R\le6\), hence \(e|tS_{\mathrm{mon}}(t)|\le 6/(1-2u/3)\le7\) for \textbf{all} \(u\in(0,3/14]\approx(0,0.214286]\).
+\end{itemize}
+Only Class~2 (Aligned, \(w_1=-1,w_8=+1\)) on \(0.095<u<0.70\), Class~3 on \(3/14<u<0.70\), and Class~1 on \(3/7<u<0.70\) remain open.
+
+\subsection{Exact Dirichlet identity, orthogonal decomposition, cut penalty, and covariance floor}
+
+For every strongly connected \(M\)-state weight-monotone Markov synapse:
+\begin{enumerate}\tightlist
+\item \textbf{Exact Dirichlet identity:} \(\langle v,Aw\rangle_\pi=v^TLw=b_{\mathrm{mon}}^Tw=\sum_{w_i\ne w_j}2F_{ij}=w^TLw=\langle w,Aw\rangle_\pi\).
+\item \textbf{Universal decomposition:} Writing \(\tilde v=v-w\), one has \(e\,tS_{\mathrm{mon}}(t)=\langle w,F(A)w\rangle_\pi+\langle\tilde v,F(A)w\rangle_\pi\), with \(\frac12(\max\tilde v-\min\tilde v)\le M-2\) (by the endpoint theorem) and \(\langle\tilde v,Aw\rangle_\pi=0\).
+\item \textbf{Cut-inversion deficit penalty:} For every level-set cut \(s_j=\mathbf1_{\{j+1,\ldots,M\}}\) in sorted \(v\)-order with total flux \(Q_j=s_j^TLs_j\),
+\[
+ b_{\mathrm{mon}}^Ts_j\le 2Q_j-2F_{\mathrm{inv}}(j),\qquad
+ F_{\mathrm{inv}}(j):=\sum_{\substack{k\le j<\ell\\w_k=+1,\,w_\ell=-1}}F_{k\ell}
+ +\sum_{\substack{\ell\le j<k\\w_k=-1,\,w_\ell=+1}}F_{k\ell}.
+\]
+\item \textbf{Universal covariance / integrated-SNR floor:} Writing \(\Cov_\pi(v,w)=2\sum_{i\in V_+,j\in V_-}\pi_i\pi_j(v_i-v_j)\) and applying the anti-aligned bound \(v_j-v_i\le 2(M-3)\) to every pair \((i,j)\in V_+\times V_-\) yields
+\[
+ \Cov_\pi(v,w)=\int_0^\infty S_{\mathrm{mon}}(\tau)\,d\tau
+ \;\ge\; -(M-3)\Var_\pi(w)\;\ge\;-\max(0,M-3).
+\]
+\end{enumerate}
+All assertions in this section are verified in exact rational arithmetic (\texttt{fractions.Fraction}) across 225 strongly connected rational chains (\(M=2,\ldots,8\); 2,250 vertex pairs) by the script \texttt{proofs/extensions/\allowbreak verify\_general\_m8\_theorems.py}.
+\clearpage

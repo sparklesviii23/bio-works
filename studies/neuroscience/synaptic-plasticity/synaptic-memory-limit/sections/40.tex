@@ -1,0 +1,88 @@
+\section{Thermodynamic entropy-production and kinetic activity frontiers}\label{thermodynamic-and-kinetic-frontiers}
+
+For an irreducible \(M\)-state synapse at observation time \(t>0\) with rescaled edge fluxes \(F_{ij}=t\pi_iK_{ij}\) (\(i\ne j\)), define the total entropy production and dynamical activity (frenesy) over \([0,t]\) by
+\[
+ \Sigma_{\mathrm{tot}}:=\frac12\sum_{i\ne j}(F_{ij}-F_{ji})\ln\frac{F_{ij}}{F_{ji}}\in[0,\infty],\qquad
+ \mathcal A:=\sum_{i\ne j}F_{ij}=t\sum_{i=1}^M\pi_i(1-K_{ii}).
+\]
+Reversible chains have \(\Sigma_{\mathrm{tot}}=0\) and satisfy \(e|tS(t)|\le M-1\), whereas strongly irreversible chains reach \(C_* M^{3/2}\). This section determines both the exact kinetic scaling and the exact sharp thermodynamic constant across all finite-state Markov chains.
+
+\subsection{Skew-entropy inequality, near-equilibrium continuity, and kinetic bound}
+
+Put \(s_{ij}=(F_{ij}+F_{ji})/2\) and \(a_{ij}=(F_{ij}-F_{ji})/2\). By \((a-b)\ln(a/b)\ge 2(a-b)^2/(a+b)\), \(\sum_{i\ne j}a_{ij}^2/s_{ij}\le\Sigma_{\mathrm{tot}}/2\). For any complex \(x,y\in\mathbb C^M\), flux balance and Cauchy--Schwarz give the exact skew-entropy inequality
+\[
+ |\langle y,Jx\rangle_\pi|
+ =\left|\sum_{i\ne j}a_{ij}x_i(\bar y_j-\bar y_i)\right|
+ \le\sqrt{\Sigma_{\mathrm{tot}}\langle y,Hy\rangle_\pi}\,\|x\|_\infty,
+\]
+and symmetrically \(|\langle y,Jx\rangle_\pi|\le\frac12\sqrt{\Sigma_{\mathrm{tot}}}(\sqrt{\langle x,Hx\rangle_\pi}+\sqrt{\langle y,Hy\rangle_\pi})\) for \(x,y\in[-1,1]^M\). Applying Duhamel's formula to \(e^{-sA}-e^{-sH}\) gives the exact semigroup stability bound
+\[
+ |\langle g,(e^{-sA}-e^{-sH})w\rangle_\pi|\le\sqrt{\frac{s\,\Sigma_{\mathrm{tot}}}{2}}\qquad (g,w\in[-1,1]^M,\;s>0).
+\]
+Integrating \(\langle g,Ae^{-A}w\rangle_\pi=\langle e^{-(1-u)A^*}g,(H+J)e^{-uA}w\rangle_\pi\) over \(u\in[0,1]\) gives \(|tS(t)|\le(M-1)(\frac12+\sqrt{\Sigma_{\mathrm{tot}}/2})\), and combining the stability bound with the midpoint Landau--Kolmogorov inequality on \(\phi(s)=\langle g,(e^{-sA}-e^{-sH})w\rangle_\pi\) gives \(e|tS(t)|\le(M-1)(1+C_1 M\Sigma_{\mathrm{tot}}^{1/4})\), continuously recovering \((M-1)/e\) as \(\Sigma_{\mathrm{tot}}\to0^+\).
+
+\textbf{Kinetic activity (frenesy) bound.} Running the quantile--dissipation argument of Section~9 in rescaled time \(s\in[0,1]\) with measure \(d\mu=ds\,\pi_kF_{ij}\) (total mass \(\mathcal A\)) and quantile cutoff \(\pi_i\sqrt{h_i}\ge\mathcal A^{-1/2}\), \(A_{\mathrm{cut}}=\max(1,M^2/\mathcal A)\), yields unconditionally for every \(M\ge2\) and \(t>0\):
+\[
+ t|S(t)|\le 2\left(4+\sqrt{18\ln\!\left(1+2\max\!\left(1,\frac{M^2}{\mathcal A}\right)\right)}+\frac{4}{1-2^{-1/4}}\right)\sqrt{\mathcal A}.
+\]
+Achieving \(M^{3/2}/t\) therefore requires \(\mathcal A=\Omega(M^3)\) expected internal transitions over \([0,t]\).
+
+\subsection{Biased-clock lower bound and exact exponent \(\Sigma_{\mathrm{tot}}^{1/4}\)}
+
+Define
+\begin{align*}
+ D_*^{\mathrm{th}}&:=\max_{v>0}v^{3/4}D(v)
+  =0.38169966209970545078\ldots,\\
+ C_{\mathrm{thermo}}&:=\frac{8\sqrt2}{3^{3/4}\pi^{3/2}}\,D_*^{\mathrm{th}}
+  \in (0.34022091655493979883,\;0.34022091655493979885),
+\end{align*}
+attained uniquely at \(v_*^{\mathrm{th}}\in(0.73344231880790089198,\;0.73344231880790089199)\).
+
+\textbf{Lower bound.} Modify the Section~28 weight-monotone clock by giving the \(q=\lfloor\varepsilon_M M\rfloor\) ordinary cycle edges biased reversible fluxes \(F_+=J_{\mathrm{net}}/(1-e^{-A_0})\), \(F_-=F_+e^{-A_0}\), and the slow exit \(F\to B\) (holding fraction \(\alpha\)) affinity \(A_F=\ln\Sigma_{\mathrm{tot}}\), with \(n=M-q-1\) opposing-flux inserted states at \(F\) (whose entropy contribution \(nJ_{\mathrm{net}}\ln(1+J_{\mathrm{net}}/X)\to0\) as \(X\to\infty\)). Along any sequence with \(1\ll\Sigma_{\mathrm{tot}}\ll M^2\), taking \(\varepsilon_M=(\Sigma_{\mathrm{tot}}/M^2)^{1/4}\), \(J_{\mathrm{net}}=\sqrt{x\Sigma_{\mathrm{tot}}}/(2\pi)\) (\(x=\frac13 v_*^{\mathrm{th}}\)), \(\alpha=\sqrt{y/(2\pi^2J_{\mathrm{net}})}\) (\(y=\frac23 v_*^{\mathrm{th}}\)), and \(A_0=(\Sigma_{\mathrm{tot}}-J_{\mathrm{net}}A_F)/(qJ_{\mathrm{net}})\to0\) yields harmonic damping \(-\Re\lambda_k=k^2(x+y)(1+o(1))=k^2 v_*^{\mathrm{th}}(1+o(1))\) and
+\[
+ \Lambda_M^{\mathrm{mon}}(\Sigma_{\mathrm{tot}})\ge (C_{\mathrm{thermo}}-o(1))\,M\,\Sigma_{\mathrm{tot}}^{1/4}.
+\]
+In particular, reaching the full \(C_* M^{3/2}\) limit requires \(\Sigma_{\mathrm{tot}}=\Omega(M^2)\) nats of dissipation.
+
+\textbf{Unconditional \(\Sigma_{\mathrm{tot}}^{1/4}\) upper bound (all \(M,\Sigma_{\mathrm{tot}}\)).} For every \(M\ge2\) and every bounded readout \(\|w\|_\infty\le1\), there is a universal constant \(C_{\mathrm{univ}}>0\) such that \(t|S(t)|\le C_{\mathrm{univ}}M\min((1+\Sigma_{\mathrm{tot}})^{1/4},M^{1/2})\). On an irreducible class, decompose \(S_{\mathrm{res}}(1)=(\phi_{d_0}*S_{\mathrm{res}})(1)+\sum_{r\ge0}(\psi_r*S_{\mathrm{res}})(1)\) with \(d_0=\frac18(1+\Sigma_{\mathrm{tot}})^{-1/2}\) and \(\omega_r=2^r/d_0\). Section~14 bounds the low-frequency piece by \(O(M(1+\Sigma_{\mathrm{tot}})^{1/4})\). For each high-frequency dyadic piece \(f_r(s)=\int\tilde\psi_r^+(u)e^{-(s-u)A}w\,du\):
+\begin{enumerate}\tightlist
+\item \emph{Bandpass energy--entropy lemma:} Applying the skew-entropy inequality to \(\Im\int\langle\eta f_r,(\eta f_r)'\rangle_\pi\,ds\) and comparing with Plancherel on \([1/16,1/8]\) and \([1/8,1/4]\) yields \(\|f_r(s)\|_{L^2(\pi)}\le C_1\Sigma_{\mathrm{tot}}^{3/8}\omega_r^{-3/4}+C_2\omega_r^{-5}\) for \(s\ge1/4\).
+\item \emph{Exact \(L^1(\pi)\) renewal primitive:} By \((q*U)\equiv1\) and Kac's identity, \(\mu_i^{-1}\int_0^v q(v-s)z(s)g\,ds\le\|g\|_{L^1(\pi)}\).
+\item \emph{Damped renewal--Plancherel lemma:} For the signed renewal measure \(\nu_{\mathrm{ren}}=\rho_\xi*U\) with \(\E[\xi_1]=0\) and \(\E[\xi_1^2]\le4p\), damping by \(e^{-\gamma r}\) and partitioning \([0,\infty)\) into intervals of width \(d\) cancels \(p\) identically and gives \(\int_{\mathbb R}|\kappa_d*\nu_{\mathrm{ren}}|^2\,dt\le16C_\Phi/d\).
+\end{enumerate}
+Factoring \(J_{i,r}=(\phi_d*y_i)(T)\cdot f_r(1-T)+O(\omega_r^{-N})\) and averaging over \(T\in[1/2,3/4]\) yields \(|J_{i,r}|\le C_3\Sigma_{\mathrm{tot}}^{3/8}\omega_r^{-1/4}+C_5\omega_r^{-9/2}\); summing over \(i\) and \(r\ge0\) proves \(t|S(t)|\le C_{\mathrm{univ}}M(1+\Sigma_{\mathrm{tot}})^{1/4}\) (verified numerically in \texttt{proofs/extensions/verify\_target1\_thermo.py}).
+
+\subsection{Exact sharp universal constant \(C_{\mathrm{thermo}}\)}
+
+\begin{theorem}[Sharp universal thermodynamic memory limit]
+Over all finite-state continuous-time Markov synapses (\(M\ge2\), arbitrary topology, bounded weights \(w\in[-1,1]^M\), unrestricted or weight-monotone),
+\[
+ \limsup_{\Sigma_{\mathrm{tot}}\to\infty}\,\sup_{M\ge2}\frac{t|S(t)|}{M\,\Sigma_{\mathrm{tot}}^{1/4}}
+ \;=\; C_{\mathrm{thermo}}
+ \;=\; 0.34022091655493979884\ldots .
+\]
+\end{theorem}
+
+\begin{proof}
+The matching lower bound is established above. For the sharp upper bound, five steps refine Sections~30--36 without losing any constant:
+\begin{enumerate}\tightlist
+\item \emph{Constant-1 class reduction:} Across recurrent classes \(\{C_r\}\) with weights \(p_r\), sizes \(M_r\le M\), and weighted entropy \(\Sigma_r\) (\(\sum\Sigma_r=\Sigma_{\mathrm{tot}}\)), H\"older's inequality with exponents \((4/3,4)\) gives \(\sum p_r M_r(\Sigma_r/p_r)^{1/4}\le(\sum p_r M_r^{4/3})^{3/4}(\sum\Sigma_r)^{1/4}\le M\Sigma_{\mathrm{tot}}^{1/4}\). Thus assume irreducibility.
+\item \emph{Readout mollification:} Replacing \(w\) by \(w_\varphi=\int_0^\delta\varphi(u)P_u w\,du\) at time \(1-\delta\) incurs factor \((1-\delta)^{-1}\to1\) while making the renewal boundary derivative uniformly \(O(\delta^{-1})\), eliminating any \(O(M)\) speed-lemma loss.
+\item \emph{Symmetric-good forward/backward Girsanov--TUR:} Using the exact convex inequality \(x\ln x-x+1\ge\frac{3(x-1)^2}{2x+4}\ge\frac{3(x-1)^2}{4(x+1)}\) (\(x>0\), second derivative \(\frac{(x-1)^2(x+8)}{x(x+2)^3}\ge0\)) on forward and time-reversed excursion counts yields, for the phase-normalized excursion duration \(U\in[0,1]\), active fraction \(b\in(0,1]\), and normalized excursion entropy \(E'\ge0\):
+\[
+ \E[U]\ge b,\qquad
+ b\,\PP(U\le u)\le(1-b)\frac{u}{1-u}\;\;(\forall u\in[0,1)),\qquad
+ \E[E'\mathbf1_{U\le u}]\le u\;\;(\forall u\in[0,1]).
+\]
+\item \emph{Heat-equation submartingale and uniform-shift reversal:} For any periodic profile \(F:\mathbb R/2\pi\mathbb Z\to[-1,1]\) and heat semigroup \(H_t\), at any maximizer \(\theta_1\) of \((H_tF)'\) we have \((H_tF)''(\theta_1)=0\) and \((H_tF)'''(\theta_1)=\partial_t(H_tF)'(\theta_1)\le0\), so symmetrizing \(\pm\Delta\theta\) cancels \(O(|\Delta\theta|^3)\) to \(O(|\Delta\theta|^4)\). Combined with uniform-shift crossing-excursion reversal (KL cost \(O(\ln N)=o(N)\)) and the exact 3-line martingale phase-variance TUR (\(\E[Q_\Delta]\ge 2(\E[J_\Delta])^2/\Sigma_{\mathrm{tot}}\), giving exact coefficient \(4\pi^2\)), the renewal slope satisfies
+\[
+ |z_0'(0)|\le\frac8L\,\E\!\left[D\!\left(vU+\frac{4\pi^2}{L^2}\frac{(1-U)^2}{E}\right)\right](1+o(1)).
+\]
+\item \emph{\(v\)-free Heterogeneous Escape Scalar Lemma (25-digit certified):} Applying \(D(z)\le D_*^{\mathrm{th}}z^{-3/4}\) pulls \(v^{-3/4}\) out of the expectation and reduces the theorem to proving, for every \(q>0\), \(b\in(0,1]\), and every \((U,E')\) obeying the three constraints in Step~3,
+\[
+ p_*(q)\,b^{3/4}\,\E\!\left[\left(U+q\frac{(1-U)^2}{E'}\right)^{-3/4}\right]\le1,
+\]
+where \(\tau_*(q)=\frac{-3q+\sqrt{9q^2+8q}}{4}\) and \(p_*(q)=\frac{3^{3/4}}{\sqrt2}(\frac{q\tau_*}{q+\tau_*})^{1/4}\sqrt{1-\tau_*}\). By Lagrangian duality over the three constraints, \texttt{proofs/extensions/cert\_sharp\_C\_thermo.py} certifies this inequality in 25-digit \texttt{mpmath.iv} arithmetic across four exhaustive regions covering \(q\in(0,\infty)\): \(q\le0.0005\) (\(\le0.949051\)), \(q\in[0.0005,0.23]\) (10 ramp duals, \(\le0.998547\)), \(q\in[0.23,4.0]\) (7 \(H\equiv0\) duals, \(\le0.999850\)), and \(q\ge4.0\) (universal \(\lambda=3/4\) dual via \(\delta=1-3\tau_*(q)\in(0,0.06]\), certified \(<1\)). \qedhere
+\end{enumerate}
+\end{proof}
+\clearpage
