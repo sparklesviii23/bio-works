@@ -1,0 +1,154 @@
+{
+  "A01_obese_ivc_dropout": {
+    "n": 2732,
+    "Ee_gt14_sens_pct": 31.8,
+    "DFPI_v2_sens_pct": 70.8,
+    "DFPI_v2_severe_ivc_noise_sens_pct": 68.8,
+    "DFPI_v2_severe_ivc_noise_MAE": 2.58,
+    "verdict": "PASS"
+  },
+  "A02_mac_tethering": {
+    "n": 1398,
+    "classic_Ee_FP_pct": 71.5,
+    "DFPI_v2_FP_pct": 0.6,
+    "MAE_Nagueh": 13.46,
+    "MAE_DFPI_v2": 1.54,
+    "verdict": "PASS_89X_REDUCTION"
+  },
+  "A03_afib_la_singularity": {
+    "n_sev_la_lt12": 1428,
+    "unguarded_MAE_lt12": 4.23,
+    "guarded_DFPI_v2_MAE_lt12": 2.11,
+    "verdict": "PASS_SINGULARITY_GUARDED"
+  },
+  "A04_euvolemic_rest_vs_intrabeat_vs_plr_vs_20w": {
+    "n_rest_lt15": 7968,
+    "AUROC_invasive_rest_PCWP": 0.793,
+    "AUROC_rest_Ee": 0.8848,
+    "AUROC_rest_DFPI_v2": 0.8917,
+    "AUROC_Tier1_Rest_IntraBeat_TE_DCI": 0.9748,
+    "AUROC_Tier2_1min_PLR_NoBike": 0.968,
+    "AUROC_Tier3_20W_Exercise": 0.9599,
+    "verdict": "CEILING_BROKEN_BY_INTRABEAT_AND_1MIN_PLR"
+  },
+  "A05_primary_severe_mr_deloading": {
+    "n_mr": 1618,
+    "classic_Ee_FP_pct": 61.0,
+    "DFPI_v1_FP_pct": 60.9,
+    "DFPI_v2_MR_FP_pct": 1.5,
+    "DFPI_v2_MR_MAE": 1.66,
+    "DFPI_v2_MR_severe_PISA_noise_FP_pct": 2.5,
+    "DFPI_v2_MR_severe_PISA_noise_MAE": 1.9,
+    "verdict": "PRIMARY_MR_SOLVED_VIA_THEOREM_9"
+  },
+  "A06_precapillary_pah_gate": {
+    "n_pah": 1634,
+    "DFPI_v1_ungated_FP_pct": 45.3,
+    "DFPI_v2_gated_FP_pct": 12.0,
+    "DFPI_v2_PLR_FP_pct": 5.4,
+    "DFPI_v1_MAE": 6.63,
+    "DFPI_v2_MAE": 3.04,
+    "extreme_PAH_RAP18_TR4p6_v1": 17.96,
+    "extreme_PAH_RAP18_TR4p6_v2": 9.97,
+    "extreme_PAH_gamma_LA": 0.42,
+    "verdict": "PRE_CAPILLARY_PAH_REMEDIATED_VIA_THEOREM_14"
+  },
+  "A07_tachycardia_fusion": {
+    "raw_FP_pct": 41.3,
+    "fusion_safe_FP_pct": 0.4,
+    "verdict": "PASS"
+  },
+  "A08_constrictive_pericarditis_gate": {
+    "n_constrictive": 500,
+    "annulus_reversus_plus_resp_gate_detection_pct": 72.4,
+    "remediation": "Explicit Constrictive Pericarditis Safety Gate: e'_septal > 1.10*e'_lateral + >25% respiratory E variation routes directly to CMR/CT pericardiectomy workup (annulus paradoxus).",
+    "verdict": "EXPLICIT_SAFETY_GATE"
+  },
+  "A09_ood_constitutive_misspecification_powerlaw_fung": {
+    "n_ood": 5000,
+    "Nagueh_OOD_MAE": 2.64,
+    "DFPI_v2_OOD_MAE": 1.71,
+    "Nagueh_OOD_AUROC": 0.8805,
+    "DFPI_v2_OOD_AUROC": 0.9588,
+    "verdict": "PASS_ROBUST_UNDER_OOD_PHYSICS"
+  },
+  "A10_mitral_stenosis_exclusion": {
+    "stenotic_orifice_A_1p4cm2_DFPI": 25.73,
+    "remediation": "Explicit Mitral Stenosis exclusion (MVA < 2.0 cm^2 or mean MV gradient >= 5 mmHg): direct transmitral gradient dominates kinetic term.",
+    "verdict": "EXCLUDED_BY_DESIGN_SAFETY_GATE"
+  },
+  "A11_pure_non_mayo_external_cohorts": {
+    "n_groups": 7,
+    "N_patients": 1077,
+    "Nagueh_MAE_non_Mayo": 1.86,
+    "DFPI_v2_MAE_non_Mayo": 1.39,
+    "verdict": "PASS_EXTERNAL_GENERALIZATION"
+  },
+  "A12_real_echoxflow_v2_benchmark": {
+    "n_real_hospital_exams": 21,
+    "total_mv_beats": 64,
+    "total_tdi_beats": 119,
+    "manual_vs_pixel_E": {
+      "n": 25,
+      "MAE_cms": 11.4,
+      "r": 0.874
+    },
+    "manual_vs_pixel_eprime": {
+      "n": 22,
+      "MAE_cms": 3.13,
+      "r": 0.798
+    },
+    "Ee_median": 4.72,
+    "pct_in_gray_8_14": 9.5,
+    "pct_gt_14": 9.5,
+    "pct_single_beat_crosses_8": 19.0,
+    "pct_single_beat_crosses_14": 0.0,
+    "median_all_beat_Ee_range": 2.21,
+    "median_ep_septal_lateral_div_pct": 21.9,
+    "pct_ep_div_gt_45pct": 27.3,
+    "median_DCI_intrabeat_curvature": 1.188,
+    "median_T_E_ep_ms": -14.2,
+    "theorem12_rr_matching": {
+      "n_exams_with_rr_matched": 21,
+      "median_all_pair_range": 2.21,
+      "median_rr_matched_range": 1.74,
+      "median_all_pair_sd": 0.68,
+      "median_rr_matched_sd": 0.53
+    },
+    "pct_delta_hr_gt_5bpm": 14.3
+  },
+  "A13_triple_confounder_obese_afib_mr": {
+    "n": 500,
+    "true_PCWP_mean": 18.53,
+    "Nagueh_MAE": 5.86,
+    "DFPI_v2_MAE": 2.42,
+    "DFPI_v2_sensitivity_pct": 97.2,
+    "verdict": "PASS_TRIPLE_CONFOUNDER"
+  },
+  "A14_full_20k_ablation": {
+    "Classic_Ee": {
+      "MAE": 5.9,
+      "AUROC": 0.7395
+    },
+    "DFPI_v1_no_PAH_no_MR": {
+      "MAE": 2.63,
+      "AUROC": 0.9118
+    },
+    "DFPI_v2_Full_Theorems1_14": {
+      "MAE": 1.99,
+      "AUROC": 0.9609
+    }
+  },
+  "A15_A16_calibration_and_fixed_sensitivity": {
+    "Brier_Classic_Ee": 0.2244,
+    "Brier_DFPI_v2": 0.079,
+    "ECE_DFPI_v2": 0.0728,
+    "Spec_at_85pct_Sens_Classic_Ee_Rest15": 52.6,
+    "Spec_at_85pct_Sens_DFPI_v1_Rest15": 83.1,
+    "Spec_at_85pct_Sens_DFPI_v2_Rest15": 92.3,
+    "Spec_at_90pct_Sens_Classic_Ee_AllHFpEF": 48.8,
+    "Spec_at_90pct_Sens_Tier2_1min_PLR_AllHFpEF": 93.3,
+    "Spec_at_90pct_Sens_Tier3_20W_AllHFpEF": 94.8,
+    "verdict": "PASS_CALIBRATED_AND_DOMINANT"
+  }
+}

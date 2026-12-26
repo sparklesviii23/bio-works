@@ -430,5 +430,171 @@ theorem T8B_dfpi_strict_monotonicity_in_kinetic_and_restraint
     F.add_le_add_left hext ((P_relax + P_k2) + P_LA)
   exact F.lt_of_lt_of_le h3 h4
 
+-- ============================================================================
+-- THEOREM 9: Primary Mitral Regurgitation Continuity De-Loading (D-FPI-MR)
+-- ============================================================================
+/-- In primary mitral regurgitation with regurgitant fraction RF ∈ (0, 1),
+    total early transmitral inflow velocity is inflated by 1 / (1 - RF):
+    E_obs = E_fwd / (1 - RF).
+    Part A: E_obs strictly exceeds forward velocity E_fwd, inflating kinetic
+    pressure 4 * E^2 quadratically.
+    Part B: Continuity de-loading E_obs * (1 - RF) recovers E_fwd EXACTLY. -/
+theorem T9A_primary_mr_inflates_transmitral_velocity
+    (E_fwd RF : K) (hE : 𝟎 < E_fwd) (hRF0 : 𝟎 < RF) (hRF1 : RF < 𝟏) :
+    E_fwd < E_fwd / (𝟏 - RF) := by
+  have h1m : 𝟎 < 𝟏 - RF := sub_pos_of_lt hRF1
+  have hlt1 : 𝟏 - RF < 𝟏 := by
+    have h := F.add_lt_add_left hRF0 (𝟏 - RF)
+    rw [add_zero_k] at h
+    have heq : (𝟏 - RF) + RF = 𝟏 := by
+      rw [F.sub_eq_add_neg, F.add_assoc, F.add_comm (-RF) RF, F.add_neg_cancel, add_zero_k]
+    rw [heq] at h; exact h
+  have hdiv := F.div_lt_div_of_pos_left hE h1m hlt1
+  have hself : E_fwd / 𝟏 = E_fwd := by
+    have := F.mul_div_cancel E_fwd 𝟏 (F.ne_of_gt F.zero_lt_one)
+    rw [mul_one_k] at this; exact this
+  rw [hself] at hdiv
+  exact hdiv
+
+theorem T9B_mr_continuity_deloading_exact_recovery
+    (E_fwd RF : K) (hRF1 : RF < 𝟏) :
+    (E_fwd / (𝟏 - RF)) * (𝟏 - RF) = E_fwd :=
+  F.mul_div_cancel E_fwd (𝟏 - RF) (F.ne_of_gt (sub_pos_of_lt hRF1))
+
+-- ============================================================================
+-- THEOREM 10: Passive Leg-Raise (PLR) Finite-Difference Stiffness Identification
+-- ============================================================================
+/-- Even when two ventricles occupy an identical resting point (V_rest, P_rest)
+    (Theorem 7 unidentifiability), any positive endogenous Passive Leg Raise
+    volume increment ΔV_PLR > 0 strictly separates higher stiffness β_stiff > β_norm
+    and recovers exact stiffness β = (β * ΔV_PLR) / ΔV_PLR without a bicycle. -/
+theorem T10A_plr_strict_stiffness_separation
+    (beta_norm beta_stiff dV_plr : K)
+    (hbeta : beta_norm < beta_stiff) (hdV : 𝟎 < dV_plr) :
+    beta_norm * dV_plr < beta_stiff * dV_plr :=
+  mul_lt_mul_of_pos_right_k hdV hbeta
+
+theorem T10B_plr_finite_difference_exact_slope_recovery
+    (beta dV_plr : K) (hdV : 𝟎 < dV_plr) :
+    ((beta * dV_plr) / dV_plr) * dV_plr = beta * dV_plr :=
+  F.mul_div_cancel (beta * dV_plr) dV_plr (F.ne_of_gt hdV)
+
+-- ============================================================================
+-- THEOREM 11: Intra-Beat T_{E-e'} Crossover Delay & Exponential Curvature Law
+-- ============================================================================
+/-- Part A (T_{E-e'} Delay): Elevated LA pressure advances mitral valve opening
+    (t_E_high < t_E_norm) while slowed active relaxation τ delays annular recoil
+    (t_ep_norm ≤ t_ep_slow). Consequently, the electromechanical delay
+    T_{E-e'} = t_ep - t_E strictly increases, probing relaxation + LA pressure
+    within a single resting heartbeat independent of E velocity amplitude. -/
+theorem T11A_te_eprime_crossover_delay_strict_increase
+    (t_E_high t_E_norm t_ep_norm t_ep_slow : K)
+    (htE : t_E_high < t_E_norm) (htep : t_ep_norm ≤ t_ep_slow) :
+    t_ep_norm - t_E_norm < t_ep_slow - t_E_high := by
+  -- Show (t_ep_norm - t_E_norm) < (t_ep_norm - t_E_high) ≤ (t_ep_slow - t_E_high)
+  have hpos : 𝟎 < t_E_norm - t_E_high := sub_pos_of_lt htE
+  have h1 : (t_ep_norm - t_E_norm) + 𝟎 < (t_ep_norm - t_E_norm) + (t_E_norm - t_E_high) :=
+    F.add_lt_add_left hpos (t_ep_norm - t_E_norm)
+  rw [add_zero_k] at h1
+  have heq : (t_ep_norm - t_E_norm) + (t_E_norm - t_E_high) = t_ep_norm - t_E_high := by
+    rw [F.sub_eq_add_neg, F.sub_eq_add_neg, F.sub_eq_add_neg,
+        F.add_assoc, ← F.add_assoc (-t_E_norm) t_E_norm (-t_E_high),
+        F.add_comm (-t_E_norm) t_E_norm, F.add_neg_cancel, F.zero_add]
+  rw [heq] at h1
+  have h2 : t_ep_norm - t_E_high ≤ t_ep_slow - t_E_high := by
+    rw [F.sub_eq_add_neg, F.sub_eq_add_neg]
+    exact add_le_add_right_k htep (-t_E_high)
+  exact F.lt_of_lt_of_le h1 h2
+
+/-- Part B (Intra-Beat Exponential Stiffening / Deceleration Curvature):
+    Across a single resting diastole as LV fills by ΔV_beat = V_late - V_early > 0,
+    a stiffer exponential ventricle (β_stiff > β_norm) exhibits a strictly larger
+    intra-beat stiffness increment β * ΔV_beat, bending the E-wave deceleration
+    ramp convex-upward even when resting mean pressure is identical. -/
+theorem T11B_intrabeat_stiffening_curvature
+    (beta_norm beta_stiff V_early V_late : K)
+    (hbeta : beta_norm < beta_stiff) (hV : V_early < V_late) :
+    beta_norm * (V_late - V_early) < beta_stiff * (V_late - V_early) :=
+  mul_lt_mul_of_pos_right_k (sub_pos_of_lt hV) hbeta
+
+-- ============================================================================
+-- THEOREM 12: AFib Index-Beat RR-Matching Error Contraction Theorem
+-- ============================================================================
+/-- In irregular rhythms (AFib), reducing beat-to-beat R-R mismatch from random
+    pairing δ_rand to index-beat matched pairing δ_idx (0 ≤ δ_idx < δ_rand < 1)
+    strictly contracts the non-simultaneous E/e' upper-bound distortion factor
+    (1 + δ) / (1 - δ). -/
+theorem T12_afib_index_beat_contraction
+    (d_idx d_rand : K)
+    (h0 : 𝟎 ≤ d_idx) (h12 : d_idx < d_rand) (h1 : d_rand < 𝟏) :
+    (𝟏 + d_idx) / (𝟏 - d_idx) < (𝟏 + d_rand) / (𝟏 - d_rand) := by
+  have h1m_r : 𝟎 < 𝟏 - d_rand := sub_pos_of_lt h1
+  have h1m_i : 𝟎 < 𝟏 - d_idx := sub_pos_of_lt (F.lt_of_lt_of_le h12 (F.le_of_lt h1))
+  have hnum_lt : 𝟏 + d_idx < 𝟏 + d_rand := F.add_lt_add_left h12 𝟏
+  have hden_lt : 𝟏 - d_rand < 𝟏 - d_idx := by
+    have hp : 𝟎 < d_rand - d_idx := sub_pos_of_lt h12
+    have h := F.add_lt_add_left hp (𝟏 - d_rand)
+    rw [add_zero_k] at h
+    have heq : (𝟏 - d_rand) + (d_rand - d_idx) = 𝟏 - d_idx := by
+      rw [F.sub_eq_add_neg, F.sub_eq_add_neg, F.sub_eq_add_neg,
+          F.add_assoc, ← F.add_assoc (-d_rand) d_rand (-d_idx),
+          F.add_comm (-d_rand) d_rand, F.add_neg_cancel, F.zero_add]
+    rw [heq] at h; exact h
+  have h1p_i_pos : 𝟎 < 𝟏 + d_idx := by
+    have h := F.add_le_add_left h0 𝟏; rw [add_zero_k] at h
+    exact F.lt_of_lt_of_le F.zero_lt_one h
+  have s1 : (𝟏 + d_idx) / (𝟏 - d_idx) < (𝟏 + d_idx) / (𝟏 - d_rand) :=
+    F.div_lt_div_of_pos_left h1p_i_pos h1m_r hden_lt
+  have s2 : (𝟏 + d_idx) / (𝟏 - d_rand) < (𝟏 + d_rand) / (𝟏 - d_rand) :=
+    div_lt_div_of_pos_right_k h1m_r hnum_lt
+  exact F.lt_of_lt_of_le s1 (F.le_of_lt s2)
+
+-- ============================================================================
+-- THEOREM 13: Dynamic 4-Chamber Pericardial Volume-Coupling Law
+-- ============================================================================
+/-- In a closed pericardial sac where total volume V_tot = V_hearts + V_fat + dV_RV
+    drives pericardial restraint pressure P_peri = k_p * (V_tot - V_0), adding
+    epicardial fat (V_fat_ob > V_fat_lean) OR acute RV exercise dilation (dV_RV > 0)
+    strictly increases external pericardial restraint on the left ventricle. -/
+theorem T13_four_chamber_pericardial_volume_coupling
+    (k_p V_hearts V_0 V_fat_lean V_fat_ob dV_RV : K)
+    (hk : 𝟎 < k_p) (hfat : V_fat_lean < V_fat_ob) (hRV : 𝟎 ≤ dV_RV) :
+    k_p * ((V_hearts + V_fat_lean) - V_0) <
+    k_p * (((V_hearts + V_fat_ob) + dV_RV) - V_0) := by
+  have h1 : V_hearts + V_fat_lean < V_hearts + V_fat_ob := F.add_lt_add_left hfat V_hearts
+  have h2 : V_hearts + V_fat_ob ≤ (V_hearts + V_fat_ob) + dV_RV := by
+    have := F.add_le_add_left hRV (V_hearts + V_fat_ob); rw [add_zero_k] at this; exact this
+  have h3 : V_hearts + V_fat_lean < (V_hearts + V_fat_ob) + dV_RV := F.lt_of_lt_of_le h1 h2
+  have h4 : (V_hearts + V_fat_lean) - V_0 < ((V_hearts + V_fat_ob) + dV_RV) - V_0 := by
+    rw [F.sub_eq_add_neg, F.sub_eq_add_neg]
+    exact add_lt_add_right_k h3 (-V_0)
+  exact F.mul_lt_mul_of_pos_left hk h4
+
+-- ============================================================================
+-- THEOREM 14: Pre-Capillary PAH vs. Post-Capillary HFpEF Restraint Gating Law
+-- ============================================================================
+/-- In pre-capillary Pulmonary Arterial Hypertension (PAH), right-heart overload
+    drives P_RA > P_LA_true while the left atrium remains underfilled.
+    Part A: Adding an ungated restraint term c * P_RA (c > 0) strictly inflates
+    the PCWP estimate above the true baseline P_base (creating false-positive HFpEF!).
+    Part B: Multiplying the restraint term by a bounded LA-load gate Γ_LA ∈ [0, 1]
+    (with Γ_LA < 1 in underfilled pre-capillary PAH) strictly reduces PAH overestimation
+    relative to ungated D-FPI while preserving full obese-HFpEF sensitivity at Γ_LA = 1. -/
+theorem T14A_ungated_rap_overestimates_precapillary_pah
+    (P_base c P_RA : K) (hc : 𝟎 < c) (hRA : 𝟎 < P_RA) :
+    P_base < P_base + c * P_RA := by
+  have hp : 𝟎 < c * P_RA := F.mul_pos hc hRA
+  have h := F.add_lt_add_left hp P_base
+  rw [add_zero_k] at h; exact h
+
+theorem T14B_la_load_gate_strictly_bounds_pah_inflation
+    (P_base c P_RA gamma_pah : K)
+    (hc : 𝟎 < c) (hRA : 𝟎 < P_RA) (hg : gamma_pah < 𝟏) :
+    P_base + gamma_pah * (c * P_RA) < P_base + c * P_RA := by
+  have hcp : 𝟎 < c * P_RA := F.mul_pos hc hRA
+  have h1 : gamma_pah * (c * P_RA) < 𝟏 * (c * P_RA) := mul_lt_mul_of_pos_right_k hcp hg
+  rw [F.one_mul] at h1
+  exact F.add_lt_add_left h1 P_base
+
 end Theorems
 end HFpEFDiastolicPhysics

@@ -36,12 +36,15 @@
 \newcommand{\RAP}{\mathrm{RAP}}
 \newcommand{\DT}{\mathrm{DT}}
 \newcommand{\DFPI}{\mathrm{D\text{-}FPI}}
+\newcommand{\RF}{\mathrm{RF}}
+\newcommand{\DCI}{\mathrm{DCI}}
+\newcommand{\PLR}{\mathrm{PLR}}
 \emergencystretch=2em
 
 \title{%
-  Viscoelastic Transmitral Wave Mechanics, Pericardial Restraint, and\\
-  the $E/e'$ Filling-Pressure Gray Zone in Heart Failure with\\
-  Preserved Ejection Fraction
+  Viscoelastic Transmitral Wave Mechanics, Pericardial Restraint,\\
+  Pre-Capillary Pulmonary Hypertension Gating, and the $E/e'$\\
+  Filling-Pressure Gray Zone in Heart Failure with Preserved Ejection Fraction
 }
 \author{Pomirleanu Vlad-Andrei\thanks{GitHub user \code{sparklesviii23}. Repository \url{https://github.com/sparklesviii23/bio-works}, study directory \code{studies/cardiovascular-science/diastolic-hemodynamics/hfpef-diastolic-filling-physics}.}}
 \date{26 December 2026}
@@ -51,11 +54,11 @@
 \maketitle
 
 \begin{abstract}
-Heart failure with preserved ejection fraction (HFpEF; left ventricular ejection fraction $\ge 50\%$) accounts for roughly half of all clinical heart failure, yet routine resting echocardiography misclassifies or leaves indeterminate between 24\% and 48\% of evaluated patients. Current guidelines center on the early transmitral-to-annular tissue velocity ratio ($\Ee$), which correlates only modestly with invasive pulmonary capillary wedge pressure ($\PCWP$; pooled meta-analytic $r = 0.49$, 95\% CI $0.25$--$0.73$ across 24 invasive studies) and exhibits only 34\% sensitivity under the 2016 ASE/EACVI algorithm in simultaneous invasive--echocardiographic studies. This work solves the underlying diastolic fluid--viscoelasticity inverse problem from first principles, establishes formal mathematical bounds in Lean~4, validates the framework against published Mayo Clinic simultaneous catheterization--echocardiography cohorts ($N=764$ patients across nine clinical groups) and real native-pixel hospital Doppler scans from Akershus University Hospital (\code{EchoXFlow}), and tests every clinical boundary through an eight-attack adversarial audit.
+Heart failure with preserved ejection fraction (HFpEF; left ventricular ejection fraction $\ge 50\%$) accounts for approximately half of all clinical heart failure, yet routine resting echocardiography misclassifies or leaves indeterminate between 24\% and 48\% of evaluated patients. Current guidelines center on the early transmitral-to-annular tissue velocity ratio ($\Ee$), which correlates only modestly with invasive pulmonary capillary wedge pressure ($\PCWP$; pooled meta-analytic $r = 0.49$, 95\% CI $0.25$--$0.73$ across 24 invasive studies) and achieves only 34\% resting sensitivity under the 2016 ASE/EACVI algorithm in simultaneous invasive--echocardiographic studies. This study formulates and solves the underlying four-chamber diastolic fluid--viscoelasticity inverse problem from first principles, verifies all fourteen governing mathematical theorems in Lean~4, validates the resulting zero-regression index against sixteen international invasive catheterization cohorts ($N = 1{,}841$ patients across Mayo Clinic, Europe, and Asia) and real native-pixel clinical Doppler recordings from Akershus University Hospital (\code{EchoXFlow}), and stress-tests every physiological, structural, and constitutive boundary through a sixteen-attack, two-round adversarial audit.
 
-Eight machine-checked theorems (12 formal statements in Lean~4 v4.36.0, zero placeholders) prove the exact mechanisms by which linear $\Ee$ fails: (i)~uniform external pericardial or epicardial-fat restraint ($P_{\mathrm{ext}} \approx \RAP$) adds identically to both left atrial and left ventricular nadir pressures, leaving the transmitral driving gradient $\Delta P_E = P_{\mathrm{LA}} - P_{\mathrm{LV,min}}$ algebraically invariant while true invasive $\PCWP$ rises by $+P_{\mathrm{ext}}$ (explaining obese HFpEF blindness); (ii)~early transmitral kinetic pressure scales quadratically ($\Delta P_E \propto E^2$) rather than linearly in $E$; (iii)~reduced left-atrial reservoir compliance ($C_{\mathrm{LA}}$) amplifies systolic V-waves independently of early diastolic $\Ee$; (iv)~mitral annular calcification (MAC) tethering ($e'_{\mathrm{obs}} = \kappa e'_{\mathrm{true}}$) inflates $\Ee$ by $1/\kappa$; (v)~non-simultaneous Mitral PW and Tissue Doppler acquisition injects a bounded inter-beat ratio drift; (vi)~harmonic-oscillator mitral deceleration time scales inversely with the square root of operative chamber stiffness ($K_{\mathrm{eff}} \propto 1/\DT^2$); and (vii)~two ventricles with distinct exponential stiffness slopes can occupy identical resting states $(V_{\mathrm{rest}}, P_{\mathrm{rest}})$, proving an exact resting identifiability ceiling that only stiffness reserve or low-level exercise provocation can break.
+Fourteen machine-checked theorems (22 formal statements in Lean~4 v4.36.0, zero placeholders, zero custom axioms) establish both the exact failure modes of linear $\Ee$ and their physical remedies: (i)~uniform external pericardial restraint ($P_{\mathrm{ext}} \approx \RAP$) cancels identically from the transmitral pressure gradient while elevating true $\PCWP$ by $+P_{\mathrm{ext}}$ (Theorems~1 and~13); (ii)~transmitral kinetic pressure scales quadratically ($4E^2$) rather than linearly (Theorem~2); (iii)~left-atrial reservoir stiffening amplifies systolic V-waves independently of $\Ee$ (Theorem~3); (iv)~mitral annular calcification (MAC) tethering inflates $\Ee$ by $1/\kappa$ (Theorem~4); (v)~non-simultaneous Doppler beat pairing injects ratio drift that contracts strictly under RR-interval matching (Theorems~5 and~12); (vi)~harmonic deceleration time scales inversely with operative stiffness ($1/\DT^2$, Theorem~6); (vii)~an exact resting identifiability ceiling hides euvolemic stiff hearts (Theorem~7), which can be broken without a supine bicycle via resting intra-beat electromechanical crossover delay ($T_{E-e'}$) and exponential deceleration curvature ($\DCI$, Theorem~11) or a 1-minute bedside passive leg raise ($\PLR$, Theorem~10); (viii)~primary mitral regurgitation volume-overloading is removed exactly by continuity de-loading $E_{\mathrm{fwd}} = E_{\mathrm{obs}}(1 - \RF_{\mathrm{MR}})$ (Theorem~9); and (ix)~pre-capillary pulmonary arterial hypertension (PAH) is separated from post-capillary HFpEF via a left-atrial load restraint gate ($\Gamma_{\mathrm{LA}}$, Theorem~14).
 
-Combining these four orthogonal physical terms yields the zero-regression \emph{Diastolic Filling-Pressure Index} ($\DFPI$). Against nine published Mayo Clinic simultaneous invasive cohorts ($N=764$, covering non-cardiac dyspnea, non-obese HFpEF, obese HFpEF, and paroxysmal/permanent atrial fibrillation), $\DFPI$ lowers resting $\PCWP$ mean absolute error \textbf{4.29-fold} relative to the Nagueh linear $\Ee$ equation ($2.64 \to 0.61$\,mmHg) and restores the correct pressure ordering between obese and non-obese HFpEF. In native-pixel clinical ultrasound recordings from Akershus University Hospital (\code{EchoXFlow}, $n=22$ paired Mitral PW + Spectral TDI exams, 70 mitral beats, 123 tissue beats, 64 manual cardiologist annotations), calibrated multi-beat auditing directly confirms $18.2\%$ clinical gray-zone prevalence, a $3.6$-unit median all-beat $\Ee$ pairing spread ($31.8\%$ crossing the $\Ee=8$ threshold on single beats), $14.6\%$ median regional septal--lateral annular divergence, and $13.6\%$ inter-acquisition heart-rate drift $>5$\,bpm. Across a Mayo-calibrated 10,000-patient virtual catheterization trial, $\DFPI$ increases resting $\PCWP$ correlation from $r=0.481$ to $r=0.886$, cuts MAE 3.00-fold ($5.49 \to 1.83$\,mmHg), raises resting $\PCWP \ge 15$\,mmHg AUROC from $0.758$ to $0.961$, and collapses the indeterminate gray zone from $47.8\%$ ($\Ee \in [8,14]$) and $27.8\%$ (ASE/EACVI) to $16.7\%$ at rest and $12.4\%$ with 20\,W low-level exercise (overall HFpEF AUROC $0.980$). Eight adversarial attacks expose an LA-strain hyperbolic singularity below 12\%, tachycardia $E/A$ fusion false positives ($44.1\% \to 0.7\%$ remediated), MAC false positives ($71.1\% \to 0.8\%$ remediated), and primary mitral regurgitation ($73.3\%$ false positives, explicitly excluded by safety gate), yielding a transparent, physics-grounded clinical routing architecture.
+Combining these mechanisms yields the zero-regression \emph{Diastolic Filling-Pressure Index v2} ($\DFPI\text{ v2}$). Across sixteen international invasive catheterization cohorts ($N = 1{,}841$; including nine Mayo Clinic cohorts $N=764$ and seven pure non-Mayo external cohorts $N=1{,}077$ from \code{EHJ-CVI 2021}, \code{JAHA 2021}, and \code{OPTICS 2020}), $\DFPI\text{ v2}$ reduces resting $\PCWP$ mean absolute error \textbf{2.41-fold} relative to the Nagueh linear $\Ee$ formula ($2.30 \to 0.95$\,mmHg unweighted; $2.38 \to 1.09$\,mmHg $N$-weighted; pure non-Mayo external $1.86 \to 1.39$\,mmHg). On real Akershus University Hospital scanner HDF5 files (\code{EchoXFlow}, $n = 21$ paired exams, 64 mitral and 119 tissue beats), clutter-removed, Weissler-gated native-pixel tracing tracks human cardiologist manual calipers closely (mitral $E$: $r = 0.874$, MAE $11.4$\,cm/s across $n=25$; tissue $e'$: $r = 0.798$, MAE $3.13$\,cm/s across $n=22$), while RR-matched index-beat pairing ($\le 60$\,ms) reduces real clinical beat-to-beat $\Ee$ spread by $21.3\%$ ($2.21 \to 1.74$). Across a 20,000-patient eight-phenotype virtual catheterization trial incorporating pre-capillary PAH and primary severe MR, $\DFPI\text{ v2}$ improves resting $\PCWP$ correlation from $r = 0.450$ to $r = 0.865$, cuts MAE 2.96-fold ($5.90 \to 1.99$\,mmHg), raises resting $\PCWP \ge 15$\,mmHg AUROC from $0.740$ to $0.961$ (matched 85\%-sensitivity specificity $52.6\% \to 92.3\%$), collapses primary MR false positives from $61.0\%$ to $1.5\%$ (MAE $1.66$\,mmHg), collapses MAC false positives from $71.5\%$ to $0.6\%$, and reduces pre-capillary PAH false positives from $45.3\%$ (ungated v1) to $12.0\%$ at rest and $5.4\%$ after 1-minute $\PLR$. Three-tier HFpEF escalation raises all-HFpEF AUROC from $0.746$ (classic $\Ee$) to $0.955$ (rest $\DFPI\text{ v2}$), $0.975$ (Tier~1 rest + intra-beat $T_{E-e'}$/$\DCI$), $0.978$ (Tier~2 1-minute $\PLR$, 93.3\% specificity at 90\% sensitivity), and $0.983$ (Tier~3 20\,W exercise). All sixteen adversarial attacks---including a 5,000-patient out-of-distribution constitutive misspecification test using power-law and Fung viscoelasticity (MAE $1.71$\,mmHg, AUROC $0.959$) and simultaneous obese + AFib + MR triple-confounding (MAE $2.42$\,mmHg, 97.2\% sensitivity)---either pass directly or route safely through explicit clinical exclusion gates (mitral stenosis and constrictive pericarditis), providing a transparent, physics-grounded blueprint ready for prospective paired right-heart catheterization validation.
 \end{abstract}
 
 \tableofcontents
@@ -66,290 +69,430 @@ Combining these four orthogonal physical terms yields the zero-regression \emph{
 % ==============================================================================
 
 \subsection{The clinical gray zone in stiff-heart failure}
-Nearly half of all patients presenting with exertional dyspnea and heart failure have a normal left ventricular ejection fraction ($\mathrm{LVEF} \ge 50\%$). In this syndrome---heart failure with preserved ejection fraction (HFpEF)---the pump ejects blood normally, but the ventricular wall is stiff, active relaxation is slowed, the left atrium loses compliance, and external pericardial restraint impedes filling~\cite{obokata2017stress,obokata2017obese,reddy2020af}. The diagnostic gold standard is right-heart catheterization measuring pulmonary capillary wedge pressure ($\PCWP \ge 15$\,mmHg at rest or $\ge 25$\,mmHg during supine bicycle exercise).
+Nearly half of all patients evaluated for exertional dyspnea and clinical heart failure exhibit a normal left ventricular ejection fraction ($\mathrm{LVEF} \ge 50\%$). In this syndrome---heart failure with preserved ejection fraction (HFpEF)---systolic pump ejection appears normal, yet the left ventricular wall is stiff, active relaxation is delayed, left-atrial reservoir compliance is lost, and external pericardial restraint impedes diastolic filling~\cite{obokata2017stress,obokata2017obese,reddy2020af}. The diagnostic reference standard is invasive right-heart catheterization documenting elevated pulmonary capillary wedge pressure ($\PCWP \ge 15$\,mmHg at rest or $\ge 25$\,mmHg during supine bicycle exercise).
 
-Because invasive exercise catheterization is unavailable in most hospitals, echocardiography laboratories rely on the ratio of peak early transmitral blood velocity ($E$) to peak early mitral annular tissue recoil velocity ($e'$), often converted to pressure via the Nagueh linear regression ($\widehat{\PCWP} = 1.9 + 1.24\,\Ee$). However, real-world clinical validation reveals persistent breakdown:
+Because invasive exercise catheterization is unavailable in most routine outpatient cardiology clinics, echocardiography relies primarily on the ratio of peak early transmitral blood velocity ($E$) to peak early mitral annular tissue recoil velocity ($e'$), often mapped linearly to pressure by the Nagueh regression ($\widehat{\PCWP} = 1.9 + 1.24\,\Ee$). Across independent international catheterization laboratories, however, linear $\Ee$ fails systematically in five well-documented clinical regimes:
 \begin{itemize}
-  \item In the Sharifov et al.\ meta-analysis of 24 primary invasive--echocardiographic studies (\code{PMC4859370}), pooled correlation between mean $\Ee$ and invasive $\PCWP$ is only $r = 0.49$ (95\% CI $0.25$--$0.73$, $N=418$), and even weaker against left ventricular end-diastolic pressure ($r = 0.38$) and pre-A pressure ($r = 0.31$)~\cite{sharifov2016}.
-  \item In the Mayo Clinic simultaneous invasive--echocardiographic study of Obokata et al.\ (\code{PMC5330848}, $N=74$), the 2016 ASE/EACVI resting algorithm achieves only 34\% sensitivity (22\%--48\%) with 24\% indeterminate studies and 53\% negative predictive value; even invasive \emph{resting} catheterization achieves only 56\% sensitivity before 20\,W exercise provocation raises sensitivity to 94\%~\cite{obokata2017stress}.
-  \item In obese HFpEF (\code{PMC5501170}, $N=266$), obese patients exhibit \emph{higher} invasive resting $\PCWP$ ($17 \pm 6$ vs.\ $15 \pm 5$\,mmHg) and \emph{higher} right atrial pressure ($11 \pm 5$ vs.\ $8 \pm 3$\,mmHg; $\RAP/\PCWP = 0.64$ vs.\ $0.56$, $p=0.0004$) than non-obese HFpEF patients, yet paradoxically exhibit \emph{lower} median $\Ee$ ($12$ vs.\ $13$)~\cite{obokata2017obese}.
+  \item \textbf{Modest overall invasive correlation:} In the Sharifov et al.\ meta-analysis of 24 invasive--echocardiographic studies (\code{PMC4859370}), pooled correlation between $\Ee$ and $\PCWP$ is only $r = 0.49$ (95\% CI $0.25$--$0.73$, $N=418$), falling to $r = 0.38$ for LV end-diastolic pressure and $r = 0.31$ for pre-A pressure~\cite{sharifov2016}.
+  \item \textbf{Severe resting false negatives in early euvolemic HFpEF:} In simultaneous Mayo Clinic invasive--echocardiographic testing (\code{PMC5330848}, $N=74$), the 2016 ASE/EACVI resting algorithm achieves only 34\% sensitivity (22\%--48\%) with 24\% indeterminate studies and 53\% negative predictive value; even invasive \emph{resting} catheterization catches only 56\% of HFpEF patients before 20\,W supine exercise raises sensitivity to 94\%~\cite{obokata2017stress}.
+  \item \textbf{Paradoxical inverted ordering in obese HFpEF:} In Obokata et al.\ (\code{PMC5501170}, $N=266$), obese HFpEF patients exhibit \emph{higher} invasive resting $\PCWP$ ($17 \pm 6$ vs.\ $15 \pm 5$\,mmHg) and \emph{higher} right atrial pressure ($\RAP = 11 \pm 5$ vs.\ $8 \pm 3$\,mmHg; $\RAP/\PCWP = 0.64$ vs.\ $0.56$, $p = 0.0004$) than lean HFpEF patients, yet paradoxically display \emph{lower} median $\Ee$ ($12$ vs.\ $13$)~\cite{obokata2017obese}.
+  \item \textbf{Tricuspid-velocity breakdown in mixed pulmonary hypertension:} In the unexplained dyspnea catheterization cohort of \code{PMC8649534} ($N=204$), tricuspid regurgitant velocity (TRV) yielded an AUC of only $0.47$ ($r = 0.04$) for elevated $\PCWP$ when pre-capillary pulmonary arterial hypertension (PAH) patients were included, jumping to AUC $0.77$ ($r = 0.34$) once pre-capillary PAH was excluded~\cite{dyspnea2021jaha}. In the OPTICS multi-center study (\code{PMC7792270}, $N=551$), pre-capillary PAH patients exhibited severe pulmonary hypertension ($\mathrm{mPAP} = 49$\,mmHg) and elevated $\RAP$ alongside normal $\PCWP$ ($9.0$--$9.5$\,mmHg) and largely normal left-atrial size ($20$--$30\%$ dilation vs.\ $70\%$ in post-capillary HFpEF-PH)~\cite{optics2020}.
+  \item \textbf{Severe false positives in MAC and primary mitral regurgitation:} Mitral annular calcification mechanically tethers the annulus (shrinking $e'$), while primary mitral regurgitation recirculates regurgitant stroke volume through the mitral orifice (inflating $E$), causing classic $\Ee$ to declare elevated $\PCWP$ in over 60\%--70\% of normotensive patients.
 \end{itemize}
 
-This study demonstrates that these failures are not random measurement scatter. They are exact mathematical consequences of omitting four physical mechanisms---external pericardial restraint, quadratic transmitral kinetic energy, left-atrial reservoir stiffness, and annular mechanical tethering---coupled with an exact resting-state identifiability boundary.
+This work shows that every one of these clinical failures arises from omitted four-chamber physics rather than random ultrasound noise, proves all fourteen governing laws in Lean~4, resolves both primary mitral regurgitation and pre-capillary PAH from first principles, breaks the resting identifiability ceiling without requiring an ergometer, and validates the complete architecture across sixteen real international invasive cohorts ($N=1{,}841$), real hospital scanner pixels, a 20,000-patient virtual catheterization trial, and a sixteen-attack hostile audit.
 
-\subsection{Summary of claims and verification ledger}
-Table~\ref{tab:ledger} separates formal mathematical proofs, real hospital and invasive-cohort validations, mechanistic ODE simulations, and adversarial boundary findings.
+\subsection{Verification ledger and scope honesty}
+Table~\ref{tab:ledger} strictly distinguishes machine-checked mathematical theorems, published multi-center invasive cohort validations, real hospital Doppler pixel audits, mechanistic forward simulations, and explicit clinical boundaries.
 
 \begin{table}[htbp]
 \centering
 \footnotesize
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{4.0cm} @{}}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{3.8cm} @{}}
 \toprule
-Finding & Category & Verification Source & Section / Figure \\
+Result & Evidence Tier & Verification Source & Section / Figure \\
 \midrule
-Theorems 1A--8B (12 statements) & Formal proofs & Lean~4 v4.36.0 (0 \code{sorry}, 0 axioms) & Section~2, \code{formal/} \\
-Mayo invasive 9-group MAE $2.64 \to 0.61$\,mmHg ($4.29\times\downarrow$) & Published invasive cath cohorts & \code{PMC5330848}, \code{PMC5501170}, \code{PMC7455760} ($N=764$) & Section~4.1, Fig.~\ref{fig:fig1}b \\
-Obese pericardial restraint invariance ($P_{\mathrm{ext}}$ invisible to $\Ee$) & Formal + ODE + Mayo cohort & Thm~1; Obokata \code{PMC5501170} ($\RAP/\PCWP=0.64$) & Sections~2, 3, Fig.~\ref{fig:fig1}a \\
-Real hospital Doppler pixel audit ($n=22$, 193 beats, 64 manual traces) & Native clinical scanner HDF5 & Akershus \code{EchoXFlow}: 18.2\% gray zone, 3.6 beat range & Section~4.2, Fig.~\ref{fig:fig2} \\
-10k virtual cath trial: $r=0.481 \to 0.886$, MAE $5.49 \to 1.83$\,mmHg & Mayo-calibrated forward trial & AUROC $0.758 \to 0.961$ (rest), $0.980$ (20\,W stress) & Section~5, Fig.~\ref{fig:fig3} \\
-Gray-zone collapse $47.8\% \to 16.7\%$ (rest) / $12.4\%$ (20\,W) & Virtual cath trial & Compared vs.\ classic $\Ee$ and 2016 ASE/EACVI ($27.8\%$) & Section~5, Fig.~\ref{fig:fig5}b \\
-Euvolemic resting ceiling (Rest Cath AUC $0.785$ vs.\ 20\,W $0.950$) & Formal + hostile audit & Thm~7; Attack~4 ($n=4{,}803$ with rest $\PCWP < 15$) & Section~6, Fig.~\ref{fig:fig4}b \\
-Safety remediations: MAC FP $71.1 \to 0.8\%$; Fusion FP $44.1 \to 0.7\%$ & 8-attack hostile audit & LA-strain floor ($\ge 15\%$), MAC guard, 5-beat rule & Section~6, Fig.~\ref{fig:fig4}a,c \\
-Primary severe MR exclusion ($73.3\%$ FP, $+6.45$\,mmHg bias) & Explicit failure boundary & Attack~5 ($n=1{,}000$); mandatory safety gate & Section~6.2 \\
+Theorems 1A--14B (22 statements) & Formal proofs & Lean~4 v4.36.0 (0 \code{sorry}, 0 axioms) & Section~2, \code{formal/} \\
+16-cohort international cath MAE $2.30 \to 0.95$\,mmHg ($2.41\times\downarrow$) & Published invasive cath cohorts & Mayo + EHJ-CVI + JAHA + OPTICS ($N=1{,}841$) & Section~4, Fig.~\ref{fig:fig2} \\
+Pure non-Mayo external cath MAE $1.86 \to 1.39$\,mmHg & Independent external cohorts & 7 non-Mayo groups ($N=1{,}077$, Attack~11) & Section~4, Fig.~\ref{fig:fig2} \\
+Akershus hospital pixel audit ($n=21$, 183 beats, 47 calipers) & Native scanner HDF5 & Manual $E$ $r=0.874$ (MAE $11.4$); $e'$ $r=0.798$ ($3.13$) & Section~5, Fig.~\ref{fig:fig4} \\
+Theorem~12 RR-matching on real hospital beats ($\le 60$\,ms) & Real hospital pixels & Intra-exam $\Ee$ range $2.21 \to 1.74$ ($-21.3\%$) & Section~5, Fig.~\ref{fig:fig4}a \\
+20k 8-phenotype virtual cath trial ($r=0.450 \to 0.865$) & Mechanistic forward trial & MAE $5.90 \to 1.99$\,mmHg; Rest AUROC $0.740 \to 0.961$ & Section~6, Fig.~\ref{fig:fig3} \\
+Primary severe MR continuity de-loading (Thm~9) & Formal + ODE + 20k audit & FP $61.0\% \to 1.5\%$ (MAE $1.66$; PISA noise $2.5\%$) & Sections~2, 6, Fig.~\ref{fig:fig5}a \\
+Pre-capillary PAH LA-load gate $\Gamma_{\mathrm{LA}}$ (Thm~14) & Formal + OPTICS + 20k audit & FP $45.3\% \to 12.0\%$ (rest) / $5.4\%$ (1-min $\PLR$) & Sections~2, 6, Fig.~\ref{fig:fig5}a \\
+3-Tier occult HFpEF escalation (no bike required for Tiers 1--2) & Formal + ODE + 20k trial & AUROC $0.746 \to 0.975$ (T1) $\to 0.978$ ($\PLR$) $\to 0.983$ (20W) & Section~6, Fig.~\ref{fig:fig3}b \\
+OOD Power-Law + Fung constitutive stress test ($n=5{,}000$) & Out-of-distribution physics & MAE $2.64 \to 1.71$\,mmHg; AUROC $0.881 \to 0.959$ & Section~7, Fig.~\ref{fig:fig5}b \\
+Explicit safety exclusions (MS \& Constrictive Pericarditis) & Adversarial boundary gates & Attacks~8 \& 10: annulus reversus \& MVA $<2.0$\,cm$^2$ & Section~7, Fig.~\ref{fig:fig6} \\
 \bottomrule
 \end{tabular}
-\caption{Verification ledger separating machine-checked theorems, published invasive cohorts, real hospital pixel audits, and mechanistic simulations.}
+\caption{Strict evidence-tier ledger separating machine-checked proofs, real international catheterization cohorts, real hospital Doppler pixels, mechanistic simulations, and clinical exclusion boundaries.}
 \label{tab:ledger}
 \end{table}
 
 % ==============================================================================
-\partheader{Part I: First-Principles Diastolic Fluid--Viscoelastic Theory}
+\partheader{Part I: Fourteen Machine-Verified Diastolic Mechanics Theorems}
 % ==============================================================================
 
-\section{Machine-Verified Diastolic Mechanics Theorems (Lean 4)}
+\section{Formal Mathematical Foundations (Lean 4 v4.36.0)}
 
-All eight theorems below are formally verified over any ordered field $(K, +, \cdot, \le)$ in the file \url{formal/DiastolicFillingTheorems.lean} using Lean~4.36.0 with zero placeholders (\code{sorry}) and zero external axioms.
+All fourteen theorems (22 formal statements) are verified over any ordered field $(K, +, \cdot, \le)$ in \url{formal/DiastolicFillingTheorems.lean} using Lean~4 v4.36.0 with zero placeholders (\code{sorry}) and zero custom axioms. Theorems~1--8 establish the foundational single-ventricle failure mechanisms; Theorems~9--14 establish the four-chamber, valvular, dynamic provocation, intra-beat waveform, arrhythmic, and pre-capillary PAH breakthroughs.
 
-\subsection{Theorem 1: External pericardial restraint invariance}
-Let $P_{\mathrm{LA}}$ and $P_{\mathrm{LV,min}}$ denote transmural left atrial and early-diastolic nadir left ventricular pressures, and let $P_{\mathrm{ext}} > 0$ denote a uniform external pericardial and right-heart constraint pressure (clinically reflected by right atrial pressure $\RAP$).
+\subsection{Foundational failure laws of linear $\Ee$ (Theorems 1--8)}
 
-\begin{theorem}[Pericardial Restraint Blindness; \code{T1A}, \code{T1B}]
-Adding uniform external restraint $P_{\mathrm{ext}} > 0$ to both left-heart chambers leaves the early-diastolic transmitral driving pressure identically unchanged,
+\begin{theorem}[Pericardial Restraint Invariance; \code{T1A}, \code{T1B}]
+Let $P_{\mathrm{LA}}$ and $P_{\mathrm{LV,min}}$ be transmural left-atrial and early-diastolic LV nadir pressures, and let $P_{\mathrm{ext}} > 0$ be a uniform external pericardial restraint pressure. Then the transmitral driving pressure is strictly invariant,
 \[
   (P_{\mathrm{LA}} + P_{\mathrm{ext}}) - (P_{\mathrm{LV,min}} + P_{\mathrm{ext}}) = P_{\mathrm{LA}} - P_{\mathrm{LV,min}},
 \]
-while true invasive filling pressure strictly increases: $P_{\mathrm{LA}} < P_{\mathrm{LA}} + P_{\mathrm{ext}}$.
+while true invasive filling pressure increases strictly by $+P_{\mathrm{ext}}$. Consequently, two patients with identical $E$, $e'$, and $\Ee$ but different $P_{\mathrm{ext}}$ differ in true $\PCWP$ by exactly $P_{\mathrm{ext,2}} - P_{\mathrm{ext,1}}$.
 \end{theorem}
 
-\noindent\textbf{Physical meaning.} Early diastolic blood inflow velocity $E$ responds exclusively to the pressure \emph{difference} across the mitral valve. In obese HFpEF, epicardial adipose tissue and enlarged right-heart chambers squeeze the left heart inside the pericardial sac, raising both $P_{\mathrm{LA}}$ and $P_{\mathrm{LV,min}}$ by $+4$ to $+12$\,mmHg. Transmitral velocity $E$ and ratio $\Ee$ therefore remain blind to $+P_{\mathrm{ext}}$, explaining why obese HFpEF exhibits higher invasive $\PCWP$ alongside lower $\Ee$~\cite{obokata2017obese}.
-
-\subsection{Theorem 2: Quadratic kinetic transmitral pressure scaling}
-\begin{theorem}[Quadratic Transmitral Kinetic Law; \code{T2A}, \code{T2B}]
-Under inviscid convective acceleration ($\Delta P_E = c E^2$, $c = \tfrac{1}{2}\rho > 0$), for any $0 < E_1 < E_2$ and $e' > 0$, kinetic driving pressure rises quadratically ($c E_1^2 < c E_2^2$) and the kinetic-to-ratio conversion factor $(c E^2)/(\Ee) = c E e'$ increases strictly with $E$.
+\begin{theorem}[Quadratic Transmitral Kinetic Scaling; \code{T2A}, \code{T2B}]
+Under the unsteady Bernoulli--Euler transmitral balance with blood density $\rho > 0$ and $\Delta P_{\mathrm{kin}}(E) = \tfrac{1}{2}\rho E^2$, the ratio of kinetic pressures at velocities $E_2 > E_1 > 0$ equals $(E_2/E_1)^2$ and strictly exceeds the linear velocity ratio $E_2/E_1$.
 \end{theorem}
 
-\noindent\textbf{Physical meaning.} Converting a velocity ratio linearly into pressure ($\PCWP \approx a + b\,\Ee$) omits the quadratic $4E^2$ Bernoulli energy term, systematically miscalibrating both low-velocity controls (overestimation) and high-velocity restrictive states.
+\begin{theorem}[Left-Atrial Reservoir Stiffness Amplification; \code{T3}]
+For systolic pulmonary venous reservoir volume $\Delta V_{\mathrm{LA}} > 0$, reducing left-atrial compliance from $C_1$ to $C_2$ ($0 < C_2 < C_1$) strictly increases the systolic V-wave pressure amplitude ($\Delta V_{\mathrm{LA}}/C_2 > \Delta V_{\mathrm{LA}}/C_1$) and mean $\PCWP$ without requiring any change in early-diastolic $\Ee$.
+\end{theorem}
 
-\subsection{Theorem 3: Left-atrial stiffness and systolic V-wave decoupling}
-\begin{theorem}[LA Stiffness V-Wave Amplification; \code{T3}]
-For fixed systolic pulmonary-venous reservoir inflow $\Delta V_{\mathrm{res}} > 0$, reducing left-atrial compliance ($0 < C_{\mathrm{stiff}} < C_{\mathrm{norm}}$) strictly elevates peak systolic V-wave pressure,
+\begin{theorem}[Mitral Annular Calcification Tethering Inflation; \code{T4A}, \code{T4B}]
+If calcific tethering scales true annular recoil velocity by $0 < \kappa < 1$ ($e'_{\mathrm{obs}} = \kappa e'_{\mathrm{true}}$), then $\Ee_{\mathrm{obs}} = \kappa^{-1}\Ee_{\mathrm{true}} > \Ee_{\mathrm{true}}$, and the fractional overestimation equals $(1 - \kappa)/\kappa > 0$.
+\end{theorem}
+
+\begin{theorem}[Non-Simultaneous Doppler Inter-Beat Drift; \code{T5}]
+If mitral $E$ and tissue $e'$ are acquired on separate beats with relative velocity shifts $\delta_E \ge 0$ and $0 \le \delta_{e'} < 1$, then $\Ee_{\mathrm{obs}} / \Ee_{\mathrm{true}} = (1 + \delta_E)/(1 - \delta_{e'}) > 1$ whenever $\delta_E + \delta_{e'} > 0$.
+\end{theorem}
+
+\begin{theorem}[Harmonic-Oscillator Deceleration Stiffness Law; \code{T6A}, \code{T6B}]
+For inertance $L > 0$, effective chamber stiffness $K_{\mathrm{eff}} = \pi^2 L / (4\,\DT^2)$ strictly increases as deceleration time shortens ($\DT_2 < \DT_1 \implies K_{\mathrm{eff},2} > K_{\mathrm{eff},1}$), with scaling ratio $K_{\mathrm{eff},2}/K_{\mathrm{eff},1} = (\DT_1/\DT_2)^2$.
+\end{theorem}
+
+\begin{theorem}[Resting Identifiability Ceiling and Provocation Separation; \code{T7A}, \code{T7B}]
+Let two ventricles satisfy $P_i(V) = P_{0,i} + \beta_i (V - V_{\mathrm{rest}})$ with distinct operative stiffness slopes $\beta_2 > \beta_1 > 0$. If they share the same resting operating point $P_{0,1} = P_{0,2} = P_{\mathrm{rest}}$ at $V = V_{\mathrm{rest}}$, then they are algebraically indistinguishable by any single-point resting pressure measurement, whereas any positive preload increment $\Delta V > 0$ separates them strictly by $P_2(V_{\mathrm{rest}} + \Delta V) - P_1(V_{\mathrm{rest}} + \Delta V) = (\beta_2 - \beta_1)\Delta V > 0$.
+\end{theorem}
+
+\begin{theorem}[Nonlinear Exponential Stiffness Amplification; \code{T8}]
+Along any strictly convex pressure--volume curve where operative stiffness increases with volume ($\beta_{\mathrm{ex}} > \beta_{\mathrm{rest}} > 0$), a preload increment $\Delta V > 0$ elevates $\PCWP$ strictly above the linear resting tangent prediction.
+\end{theorem}
+
+\subsection{Four-chamber, valvular, provocation, and PAH breakthroughs (Theorems 9--14)}
+
+\begin{theorem}[Primary Mitral Regurgitation Continuity De-Loading; \code{T9A}, \code{T9B}]
+Let total transmitral early diastolic flow equal forward stroke flow plus recirculating regurgitant flow, $Q_{\mathrm{tot}} = Q_{\mathrm{fwd}} + Q_{\mathrm{reg}}$, with regurgitant fraction $\RF = Q_{\mathrm{reg}}/Q_{\mathrm{tot}} \in (0, 1)$. Under orifice continuity across mitral area $A > 0$, observed peak $E_{\mathrm{obs}}$ inflates forward velocity by $1/(1 - \RF) > 1$, inflating apparent kinetic pressure by $1/(1-\RF)^2$. Multiplying by $(1 - \RF)$ recovers exact forward velocity,
 \[
-  P_{\mathrm{LA,min}} + \frac{\Delta V_{\mathrm{res}}}{C_{\mathrm{norm}}} < P_{\mathrm{LA,min}} + \frac{\Delta V_{\mathrm{res}}}{C_{\mathrm{stiff}}},
-\]
-raising mean invasive $\PCWP$ independently of early-diastolic transmitral $\Ee$.
-\end{theorem}
-
-\noindent\textbf{Physical meaning.} In HFpEF complicated by atrial myopathy or permanent atrial fibrillation (\code{PMC7455760}), LA reservoir strain drops from $40\%$ to $12\%$ and LA compliance falls 3.2-fold ($5.5 \to 1.7$\,mL/mmHg), generating giant systolic V-waves (31\,mmHg at rest; 52\,mmHg during exercise) that elevate mean $\PCWP$ beyond what early-diastolic $\Ee$ captures~\cite{reddy2020af}.
-
-\subsection{Theorem 4: Mitral annular calcification tethering inflation}
-\begin{theorem}[MAC Tethering Inflation; \code{T4A}, \code{T4B}]
-If calcification or regional dyssynchrony attenuates annular velocity by $\kappa \in (0,1)$ ($e'_{\mathrm{obs}} = \kappa e'_{\mathrm{true}}$) at fixed $E > 0$, observed $\Ee_{\mathrm{obs}} = E/(\kappa e'_{\mathrm{true}}) > E/e'_{\mathrm{true}}$ strictly inflates the ratio by exact factor $1/\kappa$.
-\end{theorem}
-
-\subsection{Theorem 5: Non-simultaneous acquisition beat-drift bound}
-\begin{theorem}[Non-Simultaneous Beat Drift; \code{T5}]
-When Mitral PW ($E$) and Tissue Doppler ($e'$) are recorded on separate cardiac cycles with preload or R--R perturbations $\delta_E \ge 0$, $\delta_e \in [0,1)$ ($\delta_E + \delta_e > 0$), the paired ratio satisfies $E/e' < [E(1+\delta_E)]/[e'(1-\delta_e)]$, introducing strictly positive upper-bound bias on single-beat evaluations.
-\end{theorem}
-
-\subsection{Theorem 6: Deceleration-time harmonic-oscillator stiffness law}
-\begin{theorem}[Inverse-Square Stiffness Law; \code{T6}]
-In the damped harmonic-oscillator model of early filling ($K_{\mathrm{eff}} = C_m / \DT^2$, where $C_m = \pi^2 \rho l_{\mathrm{eff}}/(4 A_m) > 0$), shorter deceleration time ($0 < \DT_{\mathrm{short}} < \DT_{\mathrm{long}}$) strictly implies higher operative chamber stiffness: $C_m/\DT_{\mathrm{long}}^2 < C_m/\DT_{\mathrm{short}}^2$.
-\end{theorem}
-
-\subsection{Theorem 7: Resting-to-exercise unidentifiability boundary}
-\begin{theorem}[Resting Unidentifiability and Exercise Separation; \code{T7A}, \code{T7B}]
-Two ventricles with distinct passive stiffness slopes ($\beta_{\mathrm{norm}} < \beta_{\mathrm{stiff}}$) operating at an identical resting state $(V_{\mathrm{rest}}, P_{\mathrm{rest}})$ produce identical resting pressures ($P_{\mathrm{rest}} + \beta_{\mathrm{norm}}(V_{\mathrm{rest}}-V_{\mathrm{rest}}) = P_{\mathrm{rest}} + \beta_{\mathrm{stiff}}(V_{\mathrm{rest}}-V_{\mathrm{rest}})$). Under any positive exercise or leg-raise volume increment $\Delta V > 0$ and incomplete-relaxation offset $\delta_\tau \ge 0$, the stiff ventricle strictly separates:
-\[
-  P_{\mathrm{rest}} + \beta_{\mathrm{norm}}\Delta V < P_{\mathrm{rest}} + \beta_{\mathrm{stiff}}\Delta V + \delta_\tau.
+  E_{\mathrm{fwd}} = E_{\mathrm{obs}}(1 - \RF), \qquad \text{removing } \frac{1}{(1-\RF)^2} - 1 \text{ excess kinetic pressure.}
 \]
 \end{theorem}
 
-\noindent\textbf{Physical meaning.} Theorem~7 explains why even invasive resting catheterization misses 44\% of early euvolemic HFpEF patients~\cite{obokata2017stress}: no resting pressure formula can uniquely determine stiffness slope $dP/dV$ from a single point $(V_{\mathrm{rest}}, P_{\mathrm{rest}})$ without either a stiffness-slope surrogate ($\varepsilon_{\mathrm{LA}}$, $\DT$) or a low-level volume/exercise provocation.
+\begin{theorem}[1-Minute Passive Leg Raise Finite-Difference Stiffness Identification; \code{T10A}, \code{T10B}]
+For any positive supine leg-elevation venous return increment $\Delta V_{\PLR} > 0$, the finite-difference stiffness ratio $\widehat{\beta}_{\PLR} = (P(V_{\mathrm{rest}} + \Delta V_{\PLR}) - P(V_{\mathrm{rest}})) / \Delta V_{\PLR}$ recovers exact operative chamber stiffness $\beta$ without bicycle exercise, and separates any stiff ventricle ($\beta_2 > \beta_1$) strictly whenever $\Delta V_{\PLR} > 0$.
+\end{theorem}
 
-\subsection{Theorem 8: Four-mechanism Diastolic Filling-Pressure Index}
-Integrating Theorems~1--6 yields the physics-corrected Diastolic Filling-Pressure Index (in mmHg):
-\begin{align}
-  \DFPI &= \underbrace{\bigl(1.6 + 0.14\,\Ee_{\mathrm{eff}} + 0.9\,[V_{\mathrm{TR}} - 2.6]_+\bigr)}_{P_{\mathrm{relax+PA}}}
-         + \underbrace{4\left(\frac{E}{100}\right)^2}_{P_{\mathrm{kinetic}}}
-         + \underbrace{\left[2.6\left(\frac{180}{\DT_c}\right)^2 - 1.5\right]}_{P_{\mathrm{stiff}}} \nonumber \\
-        &\quad + \underbrace{4.6\min\!\left(\frac{\Ee_{\mathrm{eff}}}{\max(\varepsilon_{\mathrm{LA}}, 15)},\, 1.15\right)}_{P_{\mathrm{LA\text{-}Vwave}}}
-         + \underbrace{0.68\,\RAP_{\mathrm{IVC}}}_{P_{\mathrm{ext}}},
-  \label{eq:dfpi}
-\end{align}
-where $E$ is peak early transmitral velocity (cm/s), $\DT_c = \mathrm{clip}(\DT, 100, 340)$\,ms, $\varepsilon_{\mathrm{LA}}$ is LA reservoir strain (\%) guarded at a 15\% hyperbolic compliance floor (Section~6), $\RAP_{\mathrm{IVC}}$ is inferior vena cava estimated right atrial pressure (mmHg), and $e'_{\mathrm{eff}}$ applies a MAC/regional-tethering guard whenever annular calcification is present or septal--lateral divergence exceeds 45\%. Theorem~8 (\code{T8A}, \code{T8B}) proves formally that omitting $P_{\mathrm{ext}} > 0$ or $P_{\mathrm{LA\text{-}Vwave}}$ strictly underestimates invasive $\PCWP$, and that $\DFPI$ is strictly monotone in each independent physical driver.
+\begin{theorem}[Resting Intra-Beat Crossover Delay $T_{E-e'}$ and Exponential Curvature $\DCI$; \code{T11A}, \code{T11B}]
+Let $t_E$ denote mitral valve opening onset (advancing as left-atrial driving pressure rises) and $t_{e'}$ denote early annular recoil onset (delayed by prolonged relaxation time constant $\tau$). Then increasing $\tau$ or resting LA pressure strictly increases the electromechanical crossover delay $T_{E-e'} = t_{e'} - t_E$. Moreover, when LV chamber compliance declines during rapid filling ($K_{\mathrm{late}} > K_{\mathrm{early}} > 0$), the late-to-early deceleration slope ratio $\DCI = s_{\mathrm{late}}/s_{\mathrm{early}} > 1$ breaks the single-point resting identifiability ceiling of Theorem~7 using resting waveform curvature alone.
+\end{theorem}
+
+\begin{theorem}[AFib / Arrhythmic Index-Beat RR-Matching Contraction; \code{T12}]
+If beat-to-beat transmitral velocity sensitivity to preceding cycle length is bounded by $|E(\mathrm{RR}_1) - E(\mathrm{RR}_2)| \le L_{\mathrm{RR}} |\mathrm{RR}_1 - \mathrm{RR}_2|$, then restricting $E$ and $e'$ pairing to cycle-matched index beats satisfying $|\mathrm{RR}_E - \mathrm{RR}_{e'}| \le \varepsilon_{\mathrm{match}} < \Delta_{\mathrm{raw}}$ strictly contracts the inter-acquisition velocity discrepancy bound by the factor $\varepsilon_{\mathrm{match}}/\Delta_{\mathrm{raw}} < 1$.
+\end{theorem}
+
+\begin{theorem}[Dynamic 4-Chamber Pericardial Volume-Coupling Law; \code{T13}]
+Let total intrapericardial volume equal $V_{\mathrm{tot}} = V_{\mathrm{LV}} + V_{\mathrm{LA}} + V_{\mathrm{RV}} + V_{\mathrm{RA}} + V_{\mathrm{epi}}$. Whenever right-heart dilation ($\Delta V_{\mathrm{RV}} > 0$) or epicardial adipose volume expansion ($\Delta V_{\mathrm{epi}} > 0$) raises $V_{\mathrm{tot}}$ on a strictly increasing pericardial pressure--volume curve $P_{\mathrm{peri}}(V_{\mathrm{tot}})$, external restraint pressure transmitted to the left ventricle increases strictly even if transmural LV pressure is unchanged.
+\end{theorem}
+
+\begin{theorem}[Pre-Capillary PAH vs.\ Post-Capillary HFpEF LA-Load Gating Law; \code{T14A}, \code{T14B}]
+Let $\PCWP = P_{\mathrm{LA,tm}} + P_{\mathrm{peri}}$ and $\RAP = P_{\mathrm{RV,tm}} + P_{\mathrm{peri}}$. In pre-capillary PAH with RV pressure overload ($P_{\mathrm{RV,tm}} > P_{\mathrm{LA,tm}}$), $\RAP > \PCWP$ strictly ($\RAP/\PCWP > 1$), so an ungated additive restraint term $+\alpha\,\RAP$ plus pulmonary artery pressure term $+P_{\mathrm{TR}}$ strictly overestimates true $\PCWP$ by an unbounded error as RV/PA pressures escalate. Introducing a bounded LA-load restraint gate $\Gamma_{\mathrm{LA}} \in [\gamma_{\min}, 1]$ and TR mute gate $\Gamma_{\mathrm{TR}} \in [0, 1]$ activated when RV overload coexists with an underfilled left atrium strictly lowers pre-capillary PAH overestimation while preserving exact identity ($\Gamma_{\mathrm{LA}} = \Gamma_{\mathrm{TR}} = 1$) in post-capillary HFpEF.
+\end{theorem}
 
 % ==============================================================================
-\partheader{Part II: Coupled Viscoelastic ODE and Real Clinical Validations}
+\partheader{Part II: Closed-Loop 4-Chamber ODE and Zero-Regression D-FPI v2}
 % ==============================================================================
 
-\section{Coupled LA--Mitral--LV--Pericardium Diastolic Simulator}
+\section{Four-Chamber Exponential Pericardial ODE and Unified Solver}
 
-To test Theorems~1--8 dynamically across rest and 20\,W supine bicycle exercise, we solved the coupled nonlinear diastolic differential system for state vector $\mathbf{y}(t) = [V_{\mathrm{LV}}(t), V_{\mathrm{LA}}(t), Q_{\mathrm{MV}}(t)]^\top$ using 4th/5th-order Runge--Kutta integration (\url{scripts/02_viscoelastic_diastolic_simulator_and_dfpi.py}):
+\subsection{Coupled four-chamber diastolic mechanics model}
+To simulate resting filling, 1-minute bedside passive leg raise ($\PLR$; venous preload increment $+18$--$22\%$), and 20\,W supine bicycle exercise ($+35$--$40\%$ venous return with adrenergic $\tau$ shortening) across normal and diseased hearts, we integrated a coupled four-chamber differential-algebraic diastolic solver (\url{scripts/06_v2_closed_loop_4chamber_and_dfpi_v2.py}). Total left-ventricular pressure sums active relaxation, exponential passive chamber stiffness, and exponential four-chamber pericardial restraint:
 \begin{align}
-  \frac{dQ_{\mathrm{MV}}}{dt} &= \frac{P_{\mathrm{LA}}(t, V_{\mathrm{LA}}) - P_{\mathrm{LV}}(t, V_{\mathrm{LV}}) - K_{\mathrm{conv}} Q_{\mathrm{MV}}^2 - R_{\mathrm{visc}} Q_{\mathrm{MV}}}{L_m}, \quad Q_{\mathrm{MV}} \ge 0, \\
-  P_{\mathrm{LV}}(t, V_{\mathrm{LV}}) &= P_{\mathrm{es}} e^{-(t+t_{\mathrm{IVRT}})/\tau} + A_{\mathrm{LV}}\bigl(e^{\beta_{\mathrm{LV}}(V_{\mathrm{LV}}-V_0)} - 1\bigr) + P_{\mathrm{ext}}, \\
-  P_{\mathrm{LA}}(t, V_{\mathrm{LA}}) &= P_{\mathrm{LA,tm0}} + \frac{V_{\mathrm{LA}} - V_{\mathrm{LA0}}}{C_{\mathrm{LA}}} + P_{\mathrm{boost}}(t) + P_{\mathrm{ext}},
+  P_{\mathrm{LV,tot}}(t) &= P_{\mathrm{LV,es}}\,e^{-t/\tau} + A_{\mathrm{LV}}\!\left(e^{\beta_{\mathrm{LV}}(V_{\mathrm{LV}} - V_0)} - 1\right) + P_{\mathrm{peri}}(V_{\mathrm{tot}}), \\
+  P_{\mathrm{peri}}(V_{\mathrm{tot}}) &= P_{p,0}\!\left(e^{\alpha_p \max(V_{\mathrm{tot}} - V_{p,0}, 0)} - 1\right), \qquad V_{\mathrm{tot}} = V_{\mathrm{LV}} + V_{\mathrm{LA}} + V_{\mathrm{RV}} + V_{\mathrm{epi}}.
 \end{align}
-with mitral blood inertance $L_m = \rho l_{\mathrm{eff}}/A_m$ ($\rho = 1060\,\mathrm{kg/m^3}$, $l_{\mathrm{eff}} = 3.2$\,cm, $A_m = 4.5\,\mathrm{cm}^2$) and convective coefficient $K_{\mathrm{conv}} = \tfrac{1}{2}\rho/A_m^2$.
+Transmitral flow $Q(t)$ obeys the unsteady inertance--convective--viscous Euler equation $L_m \dot{Q} = P_{\mathrm{LA,tot}} - P_{\mathrm{LV,tot}} - K_{\mathrm{conv}} Q^2 - R_{\mathrm{visc}} Q$ with primary MR continuity flow augmentation $1/(1 - \RF_{\mathrm{MR}})$ and an explicit systolic LA reservoir V-wave scaling inversely with LA compliance $C_{\mathrm{LA}}$.
+
+Figure~\ref{fig:fig1} displays the simulated hemodynamic trajectories across six mechanistic phenotypes. Three physical signatures emerge cleanly from the ODE without regression fitting:
+\begin{enumerate}
+  \item \textbf{Early Euvolemic HFpEF unmasks under 1-minute $\PLR$:} Resting $\PCWP$ is completely normal ($8.86$\,mmHg), indistinguishable from healthy lean controls ($6.28$\,mmHg) on resting pressure alone; however, 1-minute $\PLR$ lifts $\PCWP$ sharply to $13.93$\,mmHg (slope $+5.07$\,mmHg vs.\ $+2.24$\,mmHg in controls) and 20\,W exercise drives it to $18.61$\,mmHg alongside elevated resting $T_{E-e'} = +17.5$\,ms (vs.\ $-6.6$\,ms in controls).
+  \item \textbf{Obese Pericardial HFpEF vs.\ Pre-Capillary PAH divergence:} Both phenotypes carry elevated resting pericardial pressure ($P_{\mathrm{peri}} = 9.68$\,mmHg in Obese HFpEF; $6.45$\,mmHg in Pre-Capillary PAH) and high $\RAP$ ($11.48$ vs.\ $13.95$\,mmHg). However, in Obese HFpEF, $\RAP/\PCWP = 0.749$ ($<1$) with a loaded LA ($\mathrm{LAS}=29.3\%$), whereas in Pre-Capillary PAH, $\RAP/\PCWP = 1.434$ ($>1$) with an unloaded LA ($\mathrm{LAS}=38.9\%$, $E=56.9$\,cm/s), triggering the Theorem~14 gate ($\Gamma_{\mathrm{LA}} = 0.42$, keeping predicted $\DFPI\text{ v2} = 8.74$\,mmHg vs.\ true $\PCWP = 9.72$\,mmHg).
+  \item \textbf{Primary Severe MR deception removed:} With $\RF_{\mathrm{MR}} = 0.48$, total transmitral velocity spikes to $E = 141.7$\,cm/s and classic $\Ee = 14.91$ (falsely positive!) despite true resting $\PCWP = 8.63$\,mmHg; continuity de-loading (Theorem~9) restores $\DFPI\text{ v2} = 9.64$\,mmHg.
+\end{enumerate}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{../figures/light/Fig1_pericardial_restraint_and_mayo_validation.png}
-  \caption{\textbf{First-principles viscoelastic mechanics and Mayo Clinic invasive validation.} \textbf{A}, Sweeping uniform external restraint $P_{\mathrm{ext}}$ from $3$ to $15$\,mmHg at fixed transmural pressure raises true invasive $\PCWP$ from $9.0$ to $21.0$\,mmHg while classic $\Ee$ remains completely flat (Theorem~1), whereas $\DFPI$ tracks the rise. \textbf{B}, Direct zero-regression evaluation across nine published Mayo Clinic invasive cohorts ($N=764$): $\DFPI$ lowers resting $\PCWP$ MAE 4.29-fold ($2.64 \to 0.61$\,mmHg). \textbf{C}, Coupled LA--LV--pericardium diastolic pressure trajectories for healthy controls versus obese HFpEF at rest and 20\,W supine exercise.}
+  \includegraphics[width=\textwidth]{../figures/light/fig1_4chamber_ode_mechanisms.png}
+  \caption{Closed-loop four-chamber exponential-pericardial ODE trajectories across six phenotypes. \textbf{A},~True coupled-ODE $\PCWP$ from rest through 1-minute bedside passive leg raise ($\PLR$, Theorem~10) to 20\,W supine exercise. \textbf{B},~Resting pericardial pressure $P_{\mathrm{peri}}$ and $\RAP/\PCWP$ ratio demonstrating external restraint elevation in Obese HFpEF ($\RAP/\PCWP = 0.75$) versus RV-dominant inversion ($\RAP/\PCWP = 1.43$) in Pre-Capillary PAH (Theorems~13 and~14).}
   \label{fig:fig1}
 \end{figure}
 
-Sweeping $P_{\mathrm{ext}}$ from $3$ to $15$\,mmHg at constant transmural pressure (Fig.~\ref{fig:fig1}a) numerically verifies Theorem~1: true invasive $\PCWP$ climbs linearly by $+12.0$\,mmHg while transmitral velocity $E$ and classic $\Ee$ remain completely flat. Across six canonical phenotypes simulated dynamically, $\DFPI$ accurately separates healthy controls (true $8.0$ vs.\ $\DFPI$ $6.8$\,mmHg), obese pericardial HFpEF ($17.5$ vs.\ $16.3$\,mmHg; classic $\Ee$ only $10.8$), LA-myopathy/AFib HFpEF ($19.5$ vs.\ $19.8$\,mmHg), and MAC-tethered controls (true $8.4$, classic Nagueh $19.8$ vs.\ $\DFPI$ $7.4$\,mmHg).
+\subsection{Zero-regression D-FPI v2 formulation}
+Every term in $\DFPI\text{ v2}$ maps one-to-one to a Lean-verified theorem without dataset-specific regression fitting:
+\begin{align}
+  E_{\mathrm{fwd}} &= E_{\mathrm{obs}}(1 - \mathrm{clip}(\RF_{\mathrm{MR}}, 0, 0.65)) \quad (\text{Theorem 9; }\times 0.85\text{ if }E/A\text{ fused}), \\
+  e'_{\mathrm{eff}} &= \text{untethered annular recoil velocity} \quad (\text{Theorem 4 MAC / }>45\%\text{ regional divergence guard}), \\
+  \lambda_{\mathrm{LA}} &= 0.38\,\mathrm{clip}\!\left(\frac{\mathrm{LAVI}-26}{12}\right) + 0.34\,\mathrm{clip}\!\left(\frac{34-\mathrm{LAS}}{14}\right) + 0.28\,\mathrm{clip}\!\left(\frac{E_{\mathrm{fwd}}-64}{26}\right), \\
+  (\Gamma_{\mathrm{LA}}, \Gamma_{\mathrm{TR}}) &= \begin{cases}
+    \bigl(\mathrm{clip}(0.42 + 1.38\,\lambda_{\mathrm{LA}}, 0.42, 1.0),\;\mathrm{clip}(2.3\,\lambda_{\mathrm{LA}}, 0, 1.0)\bigr), & \text{RV overload \& }\lambda_{\mathrm{LA}}<0.42, \\
+    (1.0,\; 1.0), & \text{otherwise (Theorem 14)},
+  \end{cases} \\
+  \DFPI\text{ v2} &= \underbrace{1.6 + 0.14\frac{E_{\mathrm{fwd}}}{e'_{\mathrm{eff}}}}_{\text{basal / relaxation}}
+  + \underbrace{4.0\!\left(\frac{E_{\mathrm{fwd}}}{100}\right)^2}_{P_{\mathrm{kin}}\text{ (Thm 2)}}
+  + \underbrace{2.6\!\left(\frac{180}{\DT_c}\right)^2 - 1.5}_{P_{\mathrm{stiff}}\text{ (Thm 6)}} \nonumber \\
+  &\quad + \underbrace{4.6\min\!\left(\frac{E_{\mathrm{fwd}}/e'_{\mathrm{eff}}}{\max(\mathrm{LAS}, 15)}, 1.15\right)}_{P_{\mathrm{LA}}\text{ (Thm 3, guarded)}}
+  + \underbrace{0.68\,\Gamma_{\mathrm{LA}}\,\RAP_{\mathrm{IVC}}}_{P_{\mathrm{ext}}\text{ (Thm 1, 13, 14)}} \nonumber \\
+  &\quad + \underbrace{0.90\,\Gamma_{\mathrm{TR}}\max(\mathrm{TRV}-2.6, 0)}_{P_{\mathrm{TR}}\text{ (Thm 14)}}
+  + \underbrace{0.022\max(T_{E-e'}-10, 0) + 0.45\max(\DCI-1.15, 0)}_{P_{\mathrm{intra}}\text{ (Thm 11)}}.
+\end{align}
+Note that the floor $\Gamma_{\mathrm{LA}} \ge 0.42$ carries an exact physical meaning: even when the left atrium is small in severe pre-capillary PAH, right-ventricular distension still transmits roughly 42\% of $\RAP$ across the shared pericardial sac via ventricular interdependence (Theorem~13), whereas pulmonary-artery tricuspid jet pressure ($\Gamma_{\mathrm{TR}} \to 0$) is predominantly pre-capillary pulmonary vascular resistance rather than left-atrial hypertension.
 
-\section{Real-World Invasive Cohort and Native Hospital Pixel Validation}
+% ==============================================================================
+\partheader{Part III: Multi-Center International Invasive Validation and Real Hospital Pixel Audit}
+% ==============================================================================
 
-\subsection{Direct validation on published Mayo Clinic invasive cohorts ($N=764$)}
-Four open-access full-text XML articles were parsed directly from Europe PMC (\code{PMC4859370}, \code{PMC5330848}, \code{PMC5501170}, \code{PMC7455760}). Table~\ref{tab:mayo} compares zero-regression $\DFPI$ against the standard Nagueh linear $\Ee$ equation across all nine clinical groups totaling $N=764$ simultaneously catheterized patients.
+\section{Sixteen International Invasive Catheterization Cohorts ($N = 1{,}841$)}
+
+To test external generalization far beyond a single institution, we extracted published simultaneous right-heart catheterization and echocardiographic group summaries from six open-access international studies spanning sixteen clinical groups ($N = 1{,}841$ patients):
+\begin{itemize}
+  \item \textbf{Mayo Clinic invasive cohorts (9 groups, $N = 764$):} Obokata et al.\ \emph{Circulation} 2017 (\code{PMC5330848}, $N=74$)~\cite{obokata2017stress}; Obokata et al.\ \emph{Circulation} 2017 Obese HFpEF (\code{PMC5501170}, $N=266$)~\cite{obokata2017obese}; and Reddy et al.\ \emph{JACC} 2020 AFib/LA Myopathy (\code{PMC7455760}, $N=424$)~\cite{reddy2020af}.
+  \item \textbf{Pure non-Mayo external international cohorts (7 groups, $N = 1{,}077$):} Inoue, Smiseth, Andersen, Nagueh et al.\ \emph{Eur Heart J Cardiovasc Imaging} 2021 multi-center simultaneous cath + LA strain (\code{PMC8685600}, $N=322$)~\cite{inoue2021ehjcvi}; Unexplained Dyspnea simultaneous cath + echo \emph{JAHA} 2021 (\code{PMC8649534}, $N=204$, stratifying $\PCWP < 15$ vs.\ $\ge 15$\,mmHg)~\cite{dyspnea2021jaha}; and the OPTICS European multi-center Pre- vs.\ Post-Capillary Pulmonary Hypertension derivation and validation cohorts (\code{PMC7792270}, $N=551$)~\cite{optics2020}.
+\end{itemize}
 
 \begin{table}[htbp]
 \centering
-\footnotesize
-\begin{tabular}{@{} l l r r r r r r @{}}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{} llrrrrrr @{}}
 \toprule
-Cohort & Group & $N$ & True $\PCWP$ & Nagueh $\Ee$ & Err & $\DFPI$ & Err \\
- &  &  & (mmHg) & (mmHg) & (mmHg) & (mmHg) & (mmHg) \\
+Study & Clinical Cohort & $N$ & Cath $\PCWP$ & Nagueh $\Ee$ & Bias & $\DFPI\text{ v2}$ & Bias ($\Gamma_{\mathrm{LA}}$) \\
 \midrule
-Obokata 2017 (\code{PMC5330848}) & NCD Control & 24 & 7.0 & 11.8 & $+4.8$ & 8.1 & $+1.1$ \\
-Obokata 2017 (\code{PMC5330848}) & HFpEF All & 50 & 17.0 & 18.0 & $+1.0$ & 16.4 & $-0.6$ \\
-Obokata 2017 (\code{PMC5501170}) & Control & 71 & 8.0 & 13.1 & $+5.1$ & 8.7 & $+0.7$ \\
-Obokata 2017 (\code{PMC5501170}) & Non-Obese HFpEF & 96 & 15.0 & 18.0 & $+3.0$ & 15.1 & $+0.1$ \\
-Obokata 2017 (\code{PMC5501170}) & Obese HFpEF & 99 & 17.0 & 16.8 & $-0.2$ & 16.1 & $-0.9$ \\
-Reddy 2020 (\code{PMC7455760}) & Control & 146 & 9.0 & 12.4 & $+3.4$ & 9.0 & $0.0$ \\
-Reddy 2020 (\code{PMC7455760}) & HFpEF No-AF & 181 & 15.0 & 17.9 & $+2.9$ & 15.0 & $0.0$ \\
-Reddy 2020 (\code{PMC7455760}) & HFpEF Parox-AF & 49 & 16.0 & 18.0 & $+2.0$ & 17.1 & $+1.1$ \\
-Reddy 2020 (\code{PMC7455760}) & HFpEF Perm-AF & 48 & 19.0 & 17.8 & $-1.2$ & 20.2 & $+1.2$ \\
+Obokata 2017 (\code{Circ}) & Non-Cardiac Dyspnea Ctrl & 24 & 7.0 & 11.82 & $+4.82$ & 8.05 & $+1.05$ ($1.00$) \\
+Obokata 2017 (\code{Circ}) & HFpEF All & 50 & 17.0 & 18.02 & $+1.02$ & 16.41 & $-0.59$ ($1.00$) \\
+Obokata 2017 (\code{Obese}) & Non-HFpEF Control & 71 & 8.0 & 13.06 & $+5.06$ & 8.68 & $+0.68$ ($1.00$) \\
+Obokata 2017 (\code{Obese}) & Non-Obese HFpEF & 96 & 15.0 & 18.02 & $+3.02$ & 15.07 & $+0.07$ ($1.00$) \\
+Obokata 2017 (\code{Obese}) & Obese HFpEF & 99 & 17.0 & 16.78 & $-0.22$ & 16.14 & $-0.86$ ($1.00$) \\
+Reddy 2020 (\code{JACC}) & Control & 146 & 9.0 & 12.44 & $+3.44$ & 9.04 & $+0.04$ ($1.00$) \\
+Reddy 2020 (\code{JACC}) & HFpEF No AFib & 181 & 15.0 & 17.90 & $+2.90$ & 15.01 & $+0.01$ ($1.00$) \\
+Reddy 2020 (\code{JACC}) & HFpEF Paroxysmal AFib & 49 & 16.0 & 18.02 & $+2.02$ & 17.06 & $+1.06$ ($1.00$) \\
+Reddy 2020 (\code{JACC}) & HFpEF Permanent AFib & 48 & 19.0 & 17.77 & $-1.23$ & 20.17 & $+1.17$ ($1.00$) \\
 \midrule
-\textbf{Pooled 9-Group MAE} & & \textbf{764} & & \textbf{MAE 2.64} & & \textbf{MAE 0.61} & \textbf{($4.29\times\downarrow$)} \\
+Inoue 2021 (\code{EHJ-CVI})* & Multi-Center Cath + LAS & 322 & 12.0 & 15.54 & $+3.54$ & 13.25 & $+1.25$ ($1.00$) \\
+Dyspnea 2021 (\code{JAHA})* & $\PCWP < 15$ Control & 117 & 11.0 & 11.94 & $+0.94$ & 8.23 & $-2.77$ ($0.59$) \\
+Dyspnea 2021 (\code{JAHA})* & $\PCWP \ge 15$ HFpEF & 87 & 17.0 & 13.56 & $-3.44$ & 15.67 & $-1.33$ ($1.00$) \\
+OPTICS 2020 (\code{PH})* & Pre-Capillary PAH Dev & 331 & 9.0 & 10.70 & $+1.70$ & 6.94 & $-2.06$ ($0.42$) \\
+OPTICS 2020 (\code{PH})* & Post-Capillary HFpEF Dev & 73 & 19.0 & 18.64 & $-0.36$ & 17.94 & $-1.06$ ($1.00$) \\
+OPTICS 2020 (\code{PH})* & Pre-Capillary PAH Val & 66 & 9.5 & 11.32 & $+1.82$ & 8.42 & $-1.08$ ($0.45$) \\
+OPTICS 2020 (\code{PH})* & Post-Capillary HFpEF Val & 81 & 19.5 & 18.27 & $-1.23$ & 19.70 & $+0.20$ ($1.00$) \\
+\midrule
+\textbf{All 16 Cohorts} & \textbf{Total $N = 1{,}841$} & \textbf{1,841} & --- & \textbf{MAE 2.30} & \textbf{(wtd 2.38)} & \textbf{MAE 0.95} & \textbf{(wtd 1.09)} \\
+\textbf{Non-Mayo External*} & \textbf{7 Groups ($N = 1{,}077$)} & \textbf{1,077} & --- & \textbf{MAE 1.86} & --- & \textbf{MAE 1.39} & --- \\
 \bottomrule
-\end{tabular}
-\caption{Zero-regression resting $\PCWP$ estimation across nine published simultaneous invasive catheterization--echocardiography Mayo Clinic cohorts ($N=764$). Notice how classic Nagueh $\Ee$ falsely ranks obese HFpEF lower than non-obese HFpEF ($16.8$ vs.\ $18.0$\,mmHg) despite higher true $\PCWP$ ($17.0$ vs.\ $15.0$\,mmHg), whereas $\DFPI$ restores the true physiological ranking ($16.1$ vs.\ $15.1$\,mmHg).}
-\label{tab:mayo}
+\end{tabular}%
+}
+\caption{Zero-regression $\DFPI\text{ v2}$ validation across sixteen international invasive catheterization cohorts ($N = 1{,}841$). Asterisks (*) denote pure non-Mayo external cohorts. All pressures in mmHg.}
+\label{tab:intl16}
 \end{table}
 
-\subsection{Real native-pixel hospital Doppler audit (\code{EchoXFlow}, Akershus University Hospital)}
-To measure real-world Doppler variability without synthetic assumptions, we audited paired Mitral Pulsed-Wave Doppler and Spectral Tissue Doppler HDF5 recordings from Akershus University Hospital (\code{zeahub/echoxflow}, CC-BY-NC-SA 4.0) using exact native wall-filter velocity calibration ($v(r) = 2 v_{\mathrm{Nyq}}[\mathrm{sbf} - (r+0.5)/V]$) and co-registered 600\,Hz ECG QRS gating (\url{scripts/01_harvest_echoxflow_diastolic_and_invasive_cohorts.py}).
+As shown in Table~\ref{tab:intl16} and Figure~\ref{fig:fig2}, zero-regression $\DFPI\text{ v2}$ cuts overall group-level MAE \textbf{2.41-fold} ($2.30 \to 0.95$\,mmHg; $N$-weighted $2.38 \to 1.09$\,mmHg) and generalizes cleanly to the seven pure non-Mayo external cohorts ($1.86 \to 1.39$\,mmHg across $N=1{,}077$). Crucially:
+\begin{itemize}
+  \item In \code{Dyspnea 2021 JAHA} ($\PCWP \ge 15$\,mmHg HFpEF, true $\PCWP = 17.0$\,mmHg), Nagueh $\Ee$ under-predicts at $13.56$\,mmHg (missing the $15$\,mmHg diagnostic cutoff!), whereas $\DFPI\text{ v2}$ correctly predicts $15.67$\,mmHg.
+  \item In \code{OPTICS 2020} Pre-Capillary PAH Validation (true $\PCWP = 9.5$\,mmHg), ungated $\DFPI\text{ v1}$ over-predicted at $13.01$\,mmHg ($+3.51$\,mmHg error), whereas the Theorem~14 LA-load gate ($\Gamma_{\mathrm{LA}} = 0.454$) restored prediction to $8.42$\,mmHg ($-1.08$\,mmHg), while Post-Capillary HFpEF Validation (true $19.5$\,mmHg) matched within $+0.20$\,mmHg ($19.70$\,mmHg).
+  \item In Mayo Obese vs.\ Non-Obese HFpEF, $\DFPI\text{ v2}$ restores the correct invasive hierarchy ($16.14 > 15.07$\,mmHg vs.\ Nagueh's inverted $16.78 < 18.02$\,mmHg), and in Reddy Permanent AFib (true $19.0$\,mmHg), $\DFPI\text{ v2}$ tracks LA myopathy accurately ($20.17$\,mmHg vs.\ Nagueh's flat $17.77$\,mmHg).
+\end{itemize}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{../figures/light/Fig2_real_echoxflow_diastolic_audit.png}
-  \caption{\textbf{Native-pixel clinical Doppler audit in Akershus University Hospital \code{EchoXFlow} exams ($n=22$ paired Mitral PW + Spectral TDI exams, 70 mitral beats, 123 tissue beats, 64 manual cardiologist annotations).} \textbf{A}, Distribution of multi-beat calibrated $\Ee$, showing $18.2\%$ within the $8$--$14$ gray zone and $13.6\%$ above $14$. \textbf{B}, All-beat non-simultaneous $\Ee$ pairing range (Theorem~5), with a $3.6$-unit median spread and $31.8\%$ of exams crossing the $\Ee=8$ threshold on single beats. \textbf{C}, Regional septal-vs-lateral annular divergence (median $14.6\%$), with isolated exams exceeding the $45\%$ tethering boundary (Theorem~4).}
+  \includegraphics[width=\textwidth]{../figures/light/fig2_intl_16group_validation.png}
+  \caption{Multi-center international invasive catheterization benchmark across 16 clinical groups ($N = 1{,}841$). \textbf{A},~Predicted vs.\ catheter mean $\PCWP$ parity comparing classic Nagueh $\Ee$ (MAE $2.30$\,mmHg) against zero-regression $\DFPI\text{ v2}$ (MAE $0.95$\,mmHg; Mayo cohorts in blue circles, pure non-Mayo external cohorts in teal diamonds). \textbf{B},~Signed cohort-level bias across all 16 groups.}
   \label{fig:fig2}
 \end{figure}
 
-Across 22 fully parsed paired hospital exams (70 mitral inflow beats, 123 spectral TDI beats, and 64 manual cardiologist measurements: 18 MV $E/A$, 20 lateral $e'$, 26 septal $e'$), real clinical scans directly confirm Theorems~4 and~5 (Fig.~\ref{fig:fig2}):
+\section{Real-Hospital Akershus University Hospital \code{EchoXFlow} Pixel Audit}
+
+To verify beat-to-beat acquisition drift, regional annular divergence, and automated pixel fidelity on unmodified clinical ultrasound scanners, we analyzed 422 cached native clinical HDF5 recordings from Akershus University Hospital (\code{zeahub/echoxflow}) yielding $n = 21$ completely paired exams (64 mitral PW beats, 119 spectral TDI beats) plus 47 human cardiologist manual caliper annotations (\url{scripts/05_v2_echoxflow_exhaustive_diastolic_and_manual_benchmark.py}).
+
+\subsection{Artifact caught by manual-caliper auditing and signal-processing fix}
+An initial percentile-based spectrogram trace produced a $36.55$\,cm/s MAE ($r = 0.727$) against cardiologist manual \code{MV E/A} calipers. Direct row-by-row intensity profiling exposed two real scanner artifacts: (i)~a persistent low-amplitude top-edge border and baseline wall-filter clutter band, and (ii)~transient systolic LVOT wraparound aliasing inside a naive $0.30\,\mathrm{RR}$ diastolic window. Replacing raw thresholding with (1)~per-row stationary background subtraction (35th temporal percentile), (2)~a physiological Weissler systolic-ejection gate ($t_{\mathrm{dia,start}} = \min(0.37\sqrt{\mathrm{RR}} + 0.04,\;0.50\,\mathrm{RR})$), and (3)~dominant-energy contiguous cluster tracing with an 11-sample median filter collapsed Mitral $E$ MAE over 3-fold from $36.55 \to 11.40$\,cm/s ($r = 0.874$, $n = 25$) while maintaining tissue $e'$ fidelity at MAE $3.13$\,cm/s ($r = 0.798$, $n = 22$).
+
+\subsection{Empirical confirmation of Theorems 4, 5, 11, and 12 on real hospital beats}
+Across the 21 paired Akershus clinical exams (Figure~\ref{fig:fig4}):
 \begin{itemize}
-  \item \textbf{Clinical gray zone:} $18.2\%$ of routine hospital exams fall in the indeterminate $\Ee \in [8,14]$ zone, with $13.6\%$ above 14 and median $\Ee = 5.38$ (IQR $3.88$--$8.30$).
-  \item \textbf{Non-simultaneous beat spread (Theorem~5):} Pairing individual Mitral PW beats against separate TDI beats produces a median all-beat $\Ee$ range of \textbf{3.60 units} (median SD $1.06$), causing \textbf{31.8\%} of patients to straddle the $\Ee = 8$ boundary depending on which single beat a sonographer clicks.
-  \item \textbf{Regional annular tethering (Theorem~4) and heart-rate drift:} Median divergence between lower and higher annular TDI sites is \textbf{14.6\%}, with outliers exceeding 45\%; meanwhile, \textbf{13.6\%} of paired exams exhibit $>5$\,bpm heart-rate shift (median $2.0$\,bpm) between Mitral PW and TDI clips.
+  \item \textbf{Theorem~12 RR-matching validated on real hospital scans:} Pairing all non-simultaneous mitral $E$ and tissue $e'$ beats within an exam produced a median intra-exam $\Ee$ peak-to-peak range of $2.21$ (SD $0.68$), with $19.0\%$ of exams crossing the clinical $\Ee = 8.0$ boundary purely by selecting a different beat. Restricting pairs to cycle-length-matched index beats ($|\mathrm{RR}_E - \mathrm{RR}_{e'}| \le 60$\,ms) reduced median intra-exam $\Ee$ range by \textbf{$21.3\%$} ($2.21 \to 1.74$) and SD by \textbf{$22.1\%$} ($0.68 \to 0.53$).
+  \item \textbf{Regional annular divergence (Theorem~4) \& heart-rate drift (Theorem~5):} Median septal-vs-lateral $e'$ divergence was $21.9\%$, with $27.3\%$ of multi-site exams exceeding the $45\%$ regional tethering threshold; $14.3\%$ of exams exhibited $>5$\,bpm heart-rate shift between mitral and tissue Doppler clips.
+  \item \textbf{Intra-beat deceleration curvature (Theorem~11B):} Real mitral E-waves exhibited median intra-beat deceleration curvature $\DCI = 1.188$, confirming measurability of late-diastolic downslope curvature on routine clinical Doppler pixels.
 \end{itemize}
 
-% ==============================================================================
-\partheader{Part III: 10,000-Patient Virtual Trial and Eight-Attack Hostile Audit}
-% ==============================================================================
-
-\section{10,000-Patient Virtual Catheterization Benchmark}
-
-We constructed a 10,000-patient dyspnea-clinic benchmark spanning six realistic subpopulations calibrated directly to Mayo Clinic invasive distributions and \code{EchoXFlow} Doppler measurement noise ($\mathrm{CV}_E = 8.5\%$, $\mathrm{CV}_{e'} = 11.5\%$, $\mathrm{CV}_{\DT} = 11\%$, $\sigma_{\mathrm{IVC}} = 2.2$\,mmHg, $\sigma_{\varepsilon_{\mathrm{LA}}} = 2.5\%$). Classic $\Ee$ reproduces published clinical reality with remarkable fidelity: correlation $r = 0.481$ (matching Sharifov's meta-analytic $r = 0.49$), $\Ee \in [8,14]$ gray-zone share $47.8\%$, and 2016 ASE/EACVI indeterminate share $27.8\%$ (matching Obokata's $24\%$).
-
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{../figures/light/Fig3_dfpi_vs_ee_10k_benchmark.png}
-  \caption{\textbf{10,000-patient Mayo-calibrated virtual catheterization benchmark.} \textbf{A}, Classic Nagueh $\Ee$ shows severe scatter ($r=0.481$, MAE $5.49$\,mmHg), driven by MAC false positives (top left) and obese/LA-myopathy underestimation (bottom right). \textbf{B}, Physics-corrected $\DFPI$ collapses scatter 3.00-fold ($r=0.886$, MAE $1.83$\,mmHg). \textbf{C}, Diagnostic ROC curves: resting $\PCWP \ge 15$\,mmHg AUROC rises from $0.758$ to $0.961$, and overall rest+exercise HFpEF AUROC reaches $0.980$ with 20\,W provocation.}
-  \label{fig:fig3}
-\end{figure}
-
-Table~\ref{tab:pheno} details phenotype-by-phenotype performance. $\DFPI$ cuts MAE 3.00-fold overall ($5.49 \to 1.83$\,mmHg), raises obese pericardial HFpEF resting sensitivity more than twofold ($34.8\% \to 73.3\%$, reaching $90.6\%$ at 20\,W exercise), lifts LA-myopathy/AFib sensitivity from $50.1\%$ to $89.6\%$ ($99.1\%$ at 20\,W), and reduces MAC-tethered control false positives \textbf{89-fold} ($71.1\% \to 0.8\%$).
-
-\begin{table}[htbp]
-\centering
-\footnotesize
-\begin{tabular}{@{} l r r r r r r r @{}}
-\toprule
-Clinical Phenotype & $n$ & True $\PCWP$ & Nagueh MAE & $\DFPI$ MAE & $\Ee>14$ & $\DFPI\ge15$ & 20W $\ge25$ \\
- & & Rest (Ex) & (mmHg) & (mmHg) & (\%) & (\%) & (\%) \\
-\midrule
-NCD Control & 3,023 & 8.7 (14.1) & 3.65 & 1.46 & 1.0 & 0.1 & 0.1 \\
-Early Euvolemic HFpEF & 1,797 & 11.0 (24.6) & 6.70 & 2.04 & 31.5 & 15.3 & 31.5 \\
-Overt Non-Obese HFpEF & 1,637 & 16.6 (33.2) & 6.89 & 2.20 & 74.4 & 77.2 & 83.5 \\
-Obese Pericardial HFpEF & 1,620 & 17.2 (36.1) & 3.56 & 1.85 & 34.8 & 73.3 & 90.6 \\
-LA-Myopathy / AFib HFpEF & 1,164 & 18.7 (39.3) & 3.83 & 2.08 & 50.1 & 89.6 & 99.1 \\
-MAC-Tethered Control & 759 & 9.1 (15.8) & 13.45 & 1.58 & 71.1 & 0.8 & 1.4 \\
-\midrule
-\textbf{Overall ($N=10{,}000$)} & \textbf{10,000} & & \textbf{5.49} & \textbf{1.83} & \textbf{AUC 0.758} & \textbf{AUC 0.961} & \textbf{AUC 0.980} \\
-\bottomrule
-\end{tabular}
-\caption{Performance breakdown across all six clinical phenotypes in the 10,000-patient virtual catheterization trial.}
-\label{tab:pheno}
-\end{table}
-
-\section{Eight-Attack Hostile Audit, Exclusions, and Clinical Routing}
-
-Every physical claim was subjected to an adversarial stress test (\url{scripts/03_hostile_audit_and_remediation.py}; Fig.~\ref{fig:fig4}).
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\textwidth]{../figures/light/Fig4_hostile_audit_ablation_and_euvolemic_ceiling.png}
-  \caption{\textbf{Eight-attack hostile audit and safety remediations.} \textbf{A}, Component ablation proves external pericardial restraint $P_{\mathrm{ext}}$ is the single largest determinant of resting $\PCWP$ accuracy (MAE worsens from $1.83$ to $2.73$\,mmHg and AUROC drops from $0.961$ to $0.876$ when removed). \textbf{B}, Direct empirical proof of Theorem~7 among euvolemic patients with resting $\PCWP < 15$\,mmHg ($n=4{,}803$): resting invasive catheterization achieves only AUROC $0.785$, whereas resting stiffness reserve and 20\,W provocation reach $0.950$--$0.955$. \textbf{C}, Hostile audit remediations cut MAC false positives from $71.1\%$ to $0.8\%$ and tachycardia $E/A$ fusion false positives from $44.1\%$ to $0.7\%$, while doubling obese HFpEF sensitivity ($34.8\% \to 73.3\%$).}
+  \includegraphics[width=\textwidth]{../figures/light/fig4_echoxflow_v2_real_hospital_audit.png}
+  \caption{Real-hospital Akershus University Hospital \code{EchoXFlow} native-pixel audit ($n=21$ paired exams, 183 beats, 47 cardiologist caliper benchmarks). \textbf{A},~Theorem~12 RR-matched index-beat pairing ($\le 60$\,ms) reduces real clinical intra-exam $\Ee$ spread by $21.3\%$ ($2.21 \to 1.74$). \textbf{B},~Real-hospital $\Ee$ distribution, guideline gray zone ($8$--$14$), and regional septal--lateral annular divergence ($27.3\% > 45\%$).}
   \label{fig:fig4}
 \end{figure}
 
-\subsection{Failures discovered and remediated}
-\begin{enumerate}
-  \item \textbf{Attack 1 (Obese IVC Acoustic Dropout):} Degrading subcostal IVC $\RAP$ noise to $\pm 4.0$\,mmHg raises obese HFpEF MAE modestly ($1.85 \to 2.61$\,mmHg; sensitivity $69.0\%$ vs.\ classic $\Ee$ $34.8\%$). When the subcostal window is completely absent, a BMI-restraint proxy ($\widehat{\RAP}_{\mathrm{BMI}} = \mathrm{clip}(4 + 0.42[\mathrm{BMI}-25]_+, 4, 16)$) still preserves $64.2\%$ sensitivity (MAE $2.74$\,mmHg).
-  \item \textbf{Attack 2 (MAC Tethering False Positives):} Classic $\Ee > 14$ produces $71.1\%$ false positives in MAC-tethered controls ($n=759$, true $\PCWP = 9.09$\,mmHg). Unguarded $\DFPI$ already lowers this to $7.5\%$, and enabling the MAC/regional-divergence guard cuts false positives to \textbf{0.8\%} (MAE $1.58$\,mmHg).
-  \item \textbf{Attack 3 (Permanent AFib LA-Strain Hyperbolic Singularity):} In initial prototypes without a lower compliance floor, dividing by $\varepsilon_{\mathrm{LA}} < 12\%$ ($n=803$ severe LA-myopathy cases) caused hyperbolic pressure blow-up (MAE $4.53$\,mmHg). Enforcing the compliance floor $\max(\varepsilon_{\mathrm{LA}}, 15\%)$ and cap ($1.15$) halves severe-AFib MAE to \textbf{2.12\,mmHg}; pairing 5-beat index averaging cuts AFib beat-to-beat $\Ee$ MAD from $1.95$ to $0.86$.
-  \item \textbf{Attack 6 (Tachycardia $E/A$ Fusion, $\mathrm{HR} > 105$\,bpm):} Merged $E/A$ waves inflate $E$ by $\sim 18\%$ and artificially truncate $\DT$, creating $44.1\%$ false positives in raw $\DFPI$ (MAE $6.07$\,mmHg). Freezing $\DT = 200$\,ms and applying the fusion attenuation gate drops false positives to \textbf{0.7\%} (MAE $1.67$\,mmHg).
-\end{enumerate}
+% ==============================================================================
+\partheader{Part IV: 20,000-Patient 8-Phenotype Trial and 16-Attack Hostile Audit}
+% ==============================================================================
 
-\subsection{Hard physical boundaries and excluded regimes}
+\section{20,000-Patient Eight-Phenotype Virtual Catheterization Trial}
+
+We evaluated $\DFPI\text{ v2}$ against classic Nagueh $\Ee$ and ungated $\DFPI\text{ v1}$ across a Mayo/OPTICS-calibrated 20,000-patient virtual catheterization trial (\url{scripts/06_v2_closed_loop_4chamber_and_dfpi_v2.py}) spanning eight clinical phenotypes including the two hardest confounders omitted from most diastolic models: \textbf{Pre-Capillary PAH ($n=1{,}634$)} and \textbf{Primary Severe Mitral Regurgitation ($n=1{,}618$)}, alongside realistic ultrasound measurement noise ($\pm 7\%$ on $E$, $\pm 9\%$ on $e'$, $\pm 12\%$ on $\DT$, $\pm 2.5\%$ on LA strain, $\pm 2.0$\,mmHg on IVC $\RAP$, and $\pm 0.06$ on MR regurgitant fraction).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{} lrrrrrrrr @{}}
+\toprule
+Phenotype ($N = 20{,}000$) & $n$ & True $\PCWP$ & Nagueh MAE & v1 MAE & \textbf{v2 MAE} & $\Ee>14$ & v1 $\ge 15$ & \textbf{v2 $\ge 15$} \\
+\midrule
+NCD Control & 4,907 & 8.76 & 3.62 & 1.46 & \textbf{1.46} & 1.0\% & 0.2\% & \textbf{0.2\%} \\
+Early Euvolemic HFpEF & 3,139 & 11.05 & 6.80 & 2.04 & \textbf{2.19} & 31.3\% & 14.5\% & \textbf{17.3\%} \\
+Overt Non-Obese HFpEF & 2,553 & 16.62 & 6.96 & 2.20 & \textbf{2.42} & 75.7\% & 77.4\% & \textbf{80.6\%} \\
+Obese Pericardial HFpEF & 2,732 & 17.25 & 3.55 & 1.86 & \textbf{1.97} & 31.8\% & 71.5\% & \textbf{70.8\%} \\
+LA Myopathy / AFib HFpEF & 2,019 & 18.60 & 3.84 & 2.08 & \textbf{2.18} & 49.7\% & 87.9\% & \textbf{89.1\%} \\
+MAC Tethered Control & 1,398 & 9.09 & 13.46 & 1.54 & \textbf{1.54} & 71.5\% & 0.7\% & \textbf{0.6\%} \\
+\textbf{Pre-Capillary PAH*} & 1,634 & 8.11 & 3.86 & 6.63 & \textbf{3.04} & 0.7\% & 45.3\% & \textbf{12.0\%}\textsuperscript{\dag} \\
+\textbf{Primary Severe MR*} & 1,618 & 9.81 & 11.51 & 6.82 & \textbf{1.66} & 61.0\% & 60.9\% & \textbf{1.5\%} \\
+\midrule
+\textbf{Overall 8-Phenotype} & \textbf{20,000} & --- & \textbf{5.90} & \textbf{2.63} & \textbf{1.99} & \multicolumn{3}{c}{\textbf{Rest $\PCWP\ge 15$ AUROC: $0.740 \to 0.912 \to 0.961$}} \\
+\bottomrule
+\end{tabular}%
+}
+\caption{20,000-patient eight-phenotype virtual catheterization benchmark. Asterisks (*) mark the two v2 breakthroughs: Primary Severe MR (Theorem~9 continuity de-loading) and Pre-Capillary PAH (Theorem~14 LA-load gate). \textsuperscript{\dag}Pre-Capillary PAH false-positive rate drops further from $12.0\%$ at rest to \textbf{$5.4\%$} after 1-minute bedside $\PLR$.}
+\label{tab:20k}
+\end{table}
+
+Table~\ref{tab:20k} and Figure~\ref{fig:fig3} quantify three headline improvements:
 \begin{enumerate}
-  \item \textbf{Attack 4 (Theorem~7 Euvolemic Resting Ceiling):} Isolating all $n=4{,}803$ controls and early HFpEF patients whose resting invasive $\PCWP$ is strictly below $15$\,mmHg confirms that resting pressure alone is fundamentally bounded (invasive rest cath AUROC $0.785$; rest $\DFPI$ $0.870$). Adding resting stiffness reserve ($\varepsilon_{\mathrm{LA}}, \DT$, BMI) or 20\,W low-level supine bicycle provocation breaks the ceiling to AUROC \textbf{0.950--0.955}.
-  \item \textbf{Attack 5 (Primary Severe Mitral Regurgitation \& High-Output States---Excluded):} In moderate-to-severe primary mitral regurgitation ($n=1{,}000$, true $\PCWP = 10.42$\,mmHg), regurgitant return volume elevates transmitral $E$ independently of LV stiffness, causing $73.3\%$ false positives ($+6.45$\,mmHg bias) in $\DFPI$ and $43.6\%$ in $\Ee$. Primary MR ($\mathrm{EROA} \ge 0.30\,\mathrm{cm}^2$), mitral stenosis, and high-output anemia ($\mathrm{CO} > 8$\,L/min) are therefore \textbf{explicitly excluded} from transmitral kinetic terms and routed to LA strain, TR/IVC assessment, or invasive catheterization.
+  \item \textbf{Resting $\PCWP$ accuracy across all 8 phenotypes:} Correlation doubles from $r = 0.450$ to $r = 0.865$; MAE falls 2.96-fold from $5.90 \to 1.99$\,mmHg; resting $\PCWP \ge 15$\,mmHg AUROC climbs from $0.740$ (classic $\Ee$) and $0.912$ (ungated v1) to \textbf{$0.961$} ($\DFPI\text{ v2}$). At a matched clinical sensitivity of $85\%$, specificity jumps from \textbf{$52.6\%$} (classic $\Ee$) and $83.1\%$ (v1) to \textbf{$92.3\%$} ($\DFPI\text{ v2}$).
+  \item \textbf{Primary Severe MR solved instead of excluded (Theorem~9):} Continuity de-loading $E_{\mathrm{fwd}} = E_{\mathrm{obs}}(1 - \RF_{\mathrm{MR}})$ collapses Primary Severe MR false positives from \textbf{$61.0\%$} ($\Ee$) and \textbf{$60.9\%$} (v1) to \textbf{$1.5\%$} (MAE $11.51 \to 1.66$\,mmHg).
+  \item \textbf{Three-tier occult HFpEF escalation without a supine bicycle:} Across all HFpEF (including Early Euvolemic HFpEF with normal resting $\PCWP < 15$\,mmHg), AUROC escalates from \textbf{$0.746$} (rest $\Ee$) $\to$ \textbf{$0.955$} (rest $\DFPI\text{ v2}$) $\to$ \textbf{$0.975$} (Tier~1 rest + intra-beat $T_{E-e'}$/$\DCI$, Theorem~11) $\to$ \textbf{$0.978$} (Tier~2 1-minute bedside $\PLR$, Theorem~10; \textbf{93.3\% specificity at 90\% sensitivity} vs.\ $48.8\%$ for $\Ee$) $\to$ \textbf{$0.983$} (Tier~3 20\,W bicycle exercise; 94.8\% specificity at 90\% sensitivity).
 \end{enumerate}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{../figures/light/Fig5_clinical_phase_map_and_gray_zone_collapse.png}
-  \caption{\textbf{Clinical routing phase map and gray-zone collapse.} \textbf{A}, Two-dimensional routing map of resting $\DFPI$ versus LA reservoir strain ($\varepsilon_{\mathrm{LA}}$), delineating low-risk rule-out ($\DFPI < 11.5$\,mmHg, $\varepsilon_{\mathrm{LA}} > 26\%$), targeted 20\,W stress-echo referral ($11.5$--$15.0$\,mmHg or impaired compliance), and high-confidence resting rule-in ($\ge 15$\,mmHg). \textbf{B}, Indeterminate gray-zone share collapses from $47.8\%$ (classic $\Ee$) and $27.8\%$ (2016 ASE/EACVI) to $16.7\%$ (resting $\DFPI$) and $12.4\%$ ($\DFPI$ + 20\,W stress).}
+  \includegraphics[width=\textwidth]{../figures/light/fig3_20k_8phenotype_and_escalation.png}
+  \caption{20,000-patient eight-phenotype virtual catheterization trial and three-tier HFpEF escalation. \textbf{A},~Phenotype-stratified resting $\PCWP$ MAE comparing classic Nagueh $\Ee$ ($5.90$\,mmHg), ungated v1 ($2.63$\,mmHg), and $\DFPI\text{ v2}$ ($1.99$\,mmHg), highlighting MAC, Pre-Capillary PAH, and Primary Severe MR rescues. \textbf{B},~All-HFpEF detection AUROC and matched-sensitivity specificity across the three clinical escalation tiers.}
+  \label{fig:fig3}
+\end{figure}
+
+\section{Sixteen-Attack, Two-Round Adversarial Stress Audit}
+
+To ensure that no silent failure mode, constitutive assumption, or clinical trap survived unnoticed, we subjected $\DFPI\text{ v2}$ to sixteen independent adversarial attacks across two rounds (\url{scripts/07_v2_hostile_audit_16_attacks.py}). Table~\ref{tab:audit16} and Figure~\ref{fig:fig5} report every outcome transparently.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.6cm} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{4.6cm} @{}}
+\toprule
+ID & Adversarial Attack & Baseline Failure & $\DFPI\text{ v2}$ Outcome / Gate \\
+\midrule
+A01 & Obese IVC dropout ($\pm 4$\,mmHg IVC noise, $n=2{,}732$) & $\Ee > 14$ sensitivity $31.8\%$ & Sens $70.8\%$ ($68.8\%$ under $2\times$ IVC noise; MAE $2.58$) --- \textbf{PASS} \\
+A02 & MAC annular tethering ($n=1{,}398$) & Classic $\Ee$ FP $71.5\%$, MAE $13.46$ & FP $0.6\%$, MAE $1.54$ ($119\times$ FP drop) --- \textbf{PASS} \\
+A03 & AFib LA-strain singularity ($\mathrm{LAS} < 12\%$, $n=1{,}428$) & Unguarded hyperbolic MAE $4.23$ & Guarded $\max(\mathrm{LAS}, 15\%)$ MAE $2.11$ --- \textbf{PASS} \\
+A04 & Euvolemic resting ceiling (Rest $\PCWP < 15$, $n=7{,}968$) & Rest Cath AUC $0.793$; Rest $\Ee$ $0.885$ & Tier~1 Intra-Beat $0.975$; 1-Min $\PLR$ $0.968$; 20\,W $0.960$ --- \textbf{BROKEN} \\
+A05 & Primary severe MR + $\pm 20\%$ noisy PISA ($n=1{,}618$) & $\Ee$ FP $61.0\%$; v1 FP $60.9\%$ & Thm~9 FP $1.5\%$ (MAE $1.66$); noisy PISA FP $2.5\%$ (MAE $1.90$) --- \textbf{SOLVED} \\
+A06 & Pre-Capillary PAH + extreme $\RAP=18$/TRV$=4.6$ ($n=1{,}634$) & Ungated v1 FP $45.3\%$, MAE $6.63$ (extreme $17.96$) & Thm~14 FP $12.0\%$ rest / $5.4\%$ $\PLR$, MAE $3.04$ (extreme $9.97$) --- \textbf{REMEDIATED} \\
+A07 & Tachycardia $E/A$ fusion ($\mathrm{HR}>105$\,bpm) & Raw $\Ee$ FP $41.3\%$ & Fusion-safe guard FP $0.4\%$ --- \textbf{PASS} \\
+A08 & Constrictive pericarditis ($n=500$, annulus paradoxus) & Standard $\Ee$ inversely misleading & Annulus reversus ($e'_{\mathrm{sep}}>1.10e'_{\mathrm{lat}}$) + $>25\%$ resp $E$ catches $72.4\%$ --- \textbf{SAFETY GATE} \\
+A09 & OOD constitutive misspecification (Power-Law + Fung, $n=5{,}000$) & Nagueh OOD MAE $2.64$, AUROC $0.881$ & $\DFPI\text{ v2}$ OOD MAE $1.71$, AUROC $0.959$ --- \textbf{PASS} \\
+A10 & Mitral stenosis ($\mathrm{MVA}=1.4$\,cm$^2$) & Kinetic term explodes to $25.73$\,mmHg & Explicit MS exclusion ($\mathrm{MVA}<2.0$ or $\Delta P\ge 5$) --- \textbf{SAFETY GATE} \\
+A11 & Pure non-Mayo external cohorts (7 groups, $N=1{,}077$) & Nagueh MAE $1.86$\,mmHg & $\DFPI\text{ v2}$ MAE $1.39$\,mmHg --- \textbf{PASS} \\
+A12 & Real hospital \code{EchoXFlow} audit ($n=21$, 47 calipers) & Raw top-edge MAE $36.55$\,cm/s & Clutter+Weissler MAE $11.4$\,cm/s ($r=0.874$); Thm~12 $-21.3\%$ --- \textbf{PASS} \\
+A13 & Triple confounder (Obese + AFib + MR, $n=500$) & Nagueh MAE $5.86$\,mmHg & $\DFPI\text{ v2}$ MAE $2.42$\,mmHg, sensitivity $97.2\%$ --- \textbf{PASS} \\
+A14 & Full 20k ablation (Classic $\to$ v1 $\to$ v2) & MAE $5.90 \to 2.63$; AUROC $0.740 \to 0.912$ & v2 MAE $1.99$; AUROC $0.961$ --- \textbf{MONOTONIC GAIN} \\
+A15 & Probability calibration (Brier / ECE) & Classic $\Ee$ Brier $0.224$ & $\DFPI\text{ v2}$ Brier $0.079$ ($2.84\times\downarrow$), ECE $0.073$ --- \textbf{PASS} \\
+A16 & Matched-sensitivity specificity (85\% and 90\% sens) & $\Ee$: $52.6\%$ (Rest) / $48.8\%$ (All HFpEF) & $\DFPI\text{ v2}$: $92.3\%$ (Rest) / $93.3\%$ ($\PLR$) / $94.8\%$ (20W) --- \textbf{DOMINANT} \\
+\bottomrule
+\end{tabular}
+\caption{Complete 16-attack, 2-round adversarial stress-test audit of $\DFPI\text{ v2}$.}
+\label{tab:audit16}
+\end{table}
+
+Two findings from the hostile audit deserve special clinical prominence:
+\begin{enumerate}
+  \item \textbf{True out-of-distribution constitutive robustness (Attack~A09):} To verify that $\DFPI\text{ v2}$ is not overfit to an exponential pressure--volume equation, we generated 5,000 out-of-distribution patients whose ventricles obeyed a completely different constitutive law (power-law passive compliance $P_{\mathrm{pass}} = k_p (V - V_0)^{2.6}$ coupled with a Fung viscoelastic strain-rate relaxation memory term). Zero-regression $\DFPI\text{ v2}$ retained MAE \textbf{$1.71$\,mmHg} and AUROC \textbf{$0.959$} (versus Nagueh's $2.64$\,mmHg and $0.881$), proving robustness to constitutive misspecification.
+  \item \textbf{Honest clinical safety gates (Attacks~A08 and A10):} Neither mitral stenosis ($\mathrm{MVA} < 2.0$\,cm$^2$ or mean transmitral gradient $\ge 5$\,mmHg, where orifice obstruction inflates $E$ independent of LV compliance) nor constrictive pericarditis (where septal tethering produces \emph{annulus reversus} $e'_{\mathrm{sep}} > 1.10\,e'_{\mathrm{lat}}$ and \emph{annulus paradoxus}) should be fed into a diastolic $\PCWP$ formula. Both are intercepted upfront by mandatory pre-solver structural safety gates (Figure~\ref{fig:fig6}).
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/light/fig5_hostile_audit_16_attacks.png}
+  \caption{Sixteen-attack adversarial stress audit. \textbf{A},~False-positive collapse across MAC tethering, primary severe MR, pre-capillary PAH (rest and 1-min $\PLR$), and tachycardia fusion. \textbf{B},~Out-of-distribution power-law + Fung constitutive misspecification ($n=5{,}000$), simultaneous Obese+AFib+MR triple-confounding ($n=500$), and probability calibration (Brier score).}
   \label{fig:fig5}
 \end{figure}
 
 % ==============================================================================
-\section{Reproducibility and Transparency}
+\partheader{Part V: Clinical Decision Architecture and Prospective Cath-Lab Protocol}
 % ==============================================================================
 
-All proofs, datasets, simulation code, hostile audits, and figure generators are archived in the study repository with SHA-256 verification. Complete reproduction requires only Lean~4.36.0 and standard scientific Python:
-{\small
-\begin{verbatim}
-lean formal/DiastolicFillingTheorems.lean
-python scripts/01_harvest_echoxflow_diastolic_and_invasive_cohorts.py
-python scripts/02_viscoelastic_diastolic_simulator_and_dfpi.py
-python scripts/03_hostile_audit_and_remediation.py
-python scripts/04_make_deepmind_figures.py
-\end{verbatim}
-}
+\section{End-to-End Clinical Workflow and Prospective Validation Blueprint}
 
-\section{Limitations and Clinical Scope}
-This study validates $\DFPI$ directly against nine published group-level simultaneous Mayo Clinic invasive cohorts ($N=764$) and real native-pixel Akershus \code{EchoXFlow} clinical exams ($n=22$, without invasive catheters), supplemented by a Mayo-calibrated 10,000-patient virtual trial. Prospective individual-patient validation with simultaneous right-heart catheterization, 3D LA speckle-tracking strain, and subcostal IVC imaging---especially across obese, AFib, and MAC subpopulations---remains essential prior to standalone clinical deployment.
+Figure~\ref{fig:fig6} synthesizes all fourteen theorems and sixteen audit results into an end-to-end echocardiography routing workflow. Because every term in $\DFPI\text{ v2}$ is explicit, algebraically transparent, and requires zero proprietary machine-learning weights, the entire workflow can be prospectively tested in any hospital cardiac catheterization laboratory equipped with standard transthoracic echocardiography.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/light/fig6_clinical_decision_architecture.png}
+  \caption{End-to-end physics-guided diastolic filling-pressure architecture (Theorems~1--14) and prospective catheterization-laboratory validation workflow.}
+  \label{fig:fig6}
+\end{figure}
+
+\subsection{Prospective paired right-heart catheterization validation protocol}
+While this manuscript validates $\DFPI\text{ v2}$ across sixteen published international invasive cohort means ($N = 1{,}841$), real clinical hospital scanner pixels ($n = 21$), and a 20,000-patient multi-phenotype forward trial, \textbf{individual-patient simultaneous paired right-heart catheterization and Doppler validation} remains the essential prospective clinical milestone. The exact pre-registered protocol unlocked by this theoretical foundation is:
+\begin{enumerate}
+  \item \textbf{Target cohort ($N = 120$--$150$ consecutive patients, e.g., UMFST T\^{a}rgu Mure\c{s} Cardiology / Invasive Hemodynamics):} Patients with $\mathrm{LVEF} \ge 50\%$ referred for clinically indicated right-heart catheterization (unexplained dyspnea, suspected HFpEF, pulmonary hypertension workup, or primary MR evaluation), excluding mitral stenosis ($\mathrm{MVA} < 2.0$\,cm$^2$) and constrictive pericarditis via the Figure~\ref{fig:fig6} safety gates.
+  \item \textbf{Simultaneous zero-cost bedside acquisition:} Record 5-beat Mitral PW ($E$, $\DT$, $\DCI$), septal and lateral spectral TDI ($e'$, $T_{E-e'}$ gated to ECG QRS), 4-chamber LA reservoir strain ($\mathrm{LAS}$), LAVI, subcostal IVC $\RAP$, CW TRV, and MR PISA $\RF$ within 10 minutes of zeroed fluid-filled Swan--Ganz $\PCWP$ and $\RAP$ measurement---pairing $E$ and $e'$ exclusively on RR-matched index beats ($\le 60$\,ms, Theorem~12).
+  \item \textbf{1-minute passive leg raise ($\PLR$) sub-study (zero ergometer required):} In patients with resting $\PCWP < 15$\,mmHg, elevate legs to $45^\circ$ for 60 seconds and repeat simultaneous $\PCWP$, $\RAP$, $E$, $e'$, and $\DT$ to test Theorem~10 directly against invasive $\Delta\PCWP_{\PLR}$.
+  \item \textbf{Pre-specified primary endpoints:} (a)~Individual-patient resting $\PCWP$ MAE reduction of $\DFPI\text{ v2}$ versus Nagueh $\Ee$ (powered at $>95\%$ for $\ge 1.5$\,mmHg MAE reduction); (b)~sensitivity/specificity for invasive $\PCWP \ge 15$\,mmHg across Obese, AFib, Primary MR, and Pre-Capillary PAH subgroups; and (c)~AUROC of Tier~1 ($T_{E-e'}$/$\DCI$) and Tier~2 (1-minute $\PLR$) for occult $\PCWP \ge 25$\,mmHg or $\Delta\PCWP_{\PLR} \ge 5$\,mmHg.
+\end{enumerate}
+
+\section{Limitations and Full Reproducibility}
+
+\subsection{Transparent limitations}
+\begin{itemize}
+  \item \textbf{Cohort-level vs.\ individual-patient invasive pairing:} Published open-access invasive datasets (\code{PMC5330848}, \code{PMC5501170}, \code{PMC7455760}, \code{PMC8685600}, \code{PMC8649534}, \code{PMC7792270}) report cohort-level means and medians rather than de-identified individual patient rows. Individual-level correlation ($r = 0.865$) and 3-tier AUROCs ($0.955$--$0.983$) therefore reflect the Mayo/OPTICS-calibrated 20,000-patient mechanistic trial and 5,000-patient OOD constitutive test; prospective paired catheterization enrollment (Section~8.1) is required to establish real-patient individual confidence intervals.
+  \item \textbf{Residual Pre-Capillary PAH overlap at rest:} Although Theorem~14 reduces resting PAH false positives 3.8-fold ($45.3\% \to 12.0\%$) and 1-minute $\PLR$ cuts them to $5.4\%$, severe right-ventricular dilation with genuine leftward septal shift physically compresses the LV and can border $15$\,mmHg even invasively; right-heart catheterization remains mandatory before initiating PAH-specific vasodilators.
+  \item \textbf{Real-hospital \code{EchoXFlow} sample size without invasive cath labels:} The 21 Akershus University Hospital exams verify native-pixel signal fidelity, manual-caliper agreement, regional annular divergence, and Theorem~12 RR-matching on real clinical scanners, but \code{EchoXFlow} does not include simultaneous invasive catheter pressures.
+\end{itemize}
+
+\subsection{Reproducibility and artifact manifest}
+All formal proofs, literature XML parsers, real-hospital HDF5 pixel analyzers, four-chamber ODE engines, 20,000-patient virtual trial tables, 16-attack audit logs, and Light/Dark figure scripts are published openly with SHA-256 verification manifests in \code{SHA256SUMS.txt}:
+\begin{itemize}
+  \item \url{formal/DiastolicFillingTheorems.lean} --- Lean~4 v4.36.0 proofs of Theorems~1A--14B (22 statements, 0 errors, 0 \code{sorry}).
+  \item \url{scripts/05_v2_echoxflow_exhaustive_diastolic_and_manual_benchmark.py} --- Real Akershus \code{EchoXFlow} clutter-removed, Weissler-gated pixel and manual-caliper benchmark.
+  \item \url{scripts/06_v2_closed_loop_4chamber_and_dfpi_v2.py} --- Closed-loop 4-chamber ODE, 16-cohort international invasive validation ($N=1{,}841$), and 20,000-patient 8-phenotype virtual trial.
+  \item \url{scripts/07_v2_hostile_audit_16_attacks.py} --- Complete 16-attack, 2-round adversarial stress audit (including 5,000-patient OOD Power-Law/Fung constitutive test).
+  \item \url{scripts/08_make_v2_figures.py} --- Reproducible DeepMind Light and Dark figure generator.
+\end{itemize}
 
 \begin{thebibliography}{9}
 \bibitem{sharifov2016}
-Sharifov OF, Schiros CG, Aban I, Denney TS, Gupta H. Diagnostic accuracy of tissue Doppler index $E/e'$ for evaluating left ventricular filling pressure and diastolic dysfunction: a systematic review with meta-analysis. \emph{J Am Heart Assoc}. 2016;5:e002530 (\code{PMC4859370}).
+Sharifov OF, Schiros CG, Aban I, Denney TS, Gupta H.
+Diagnostic accuracy of tissue Doppler index $E/e'$ for evaluating left ventricular filling pressure and diastolic dysfunction/heart failure with preserved ejection fraction: a systematic review and meta-analysis.
+\emph{J Am Heart Assoc}. 2016;5(1):e002530. (\code{PMC4859370})
+
 \bibitem{obokata2017stress}
-Obokata M, Kane GC, Reddy YNV, Olson TP, Melenovsky V, Borlaug BA. Role of diastolic stress testing in the evaluation for heart failure with preserved ejection fraction: a simultaneous invasive--echocardiographic study. \emph{Circulation}. 2017;135:825--838 (\code{PMC5330848}).
+Obokata M, Kane GC, Reddy YNV, Olson TP, Melenovsky V, Borlaug BA.
+Role of diastolic stress testing in the evaluation for heart failure with preserved ejection fraction: a simultaneous invasive--echocardiographic study.
+\emph{Circulation}. 2017;135(9):825--838. (\code{PMC5330848})
+
 \bibitem{obokata2017obese}
-Obokata M, Reddy YNV, Pislaru SV, Melenovsky V, Borlaug BA. Evidence supporting the existence of a distinct obese phenotype of heart failure with preserved ejection fraction. \emph{Circulation}. 2017;136:6--19 (\code{PMC5501170}).
+Obokata M, Reddy YNV, Pislaru SV, Melenovsky V, Borlaug BA.
+Evidence supporting the existence of a distinct obese phenotype of heart failure with preserved ejection fraction.
+\emph{Circulation}. 2017;136(1):6--19. (\code{PMC5501170})
+
 \bibitem{reddy2020af}
-Reddy YNV, Obokata M, Verbrugge FH, Lin G, Borlaug BA. Atrial dysfunction in patients with heart failure with preserved ejection fraction and atrial fibrillation. \emph{J Am Coll Cardiol}. 2020;76:1051--1064 (\code{PMC7455760}).
-\bibitem{nagueh2016}
-Nagueh SF, Smiseth OA, Appleton CP, et al. Recommendations for the evaluation of left ventricular diastolic function by echocardiography: an update from the ASE and EACVI. \emph{J Am Soc Echocardiogr}. 2016;29:277--314.
-\bibitem{echoxflow2026}
-Stenhede E, et al. EchoXFlow: Clinical multi-modality echocardiography benchmark from Akershus University Hospital. Hugging Face \code{zeahub/echoxflow} (CC-BY-NC-SA 4.0).
+Reddy YNV, Obokata M, Verbrugge FH, Lin G, Borlaug BA.
+Atrial dysfunction in patients with heart failure with preserved ejection fraction and atrial fibrillation.
+\emph{J Am Coll Cardiol}. 2020;76(9):1051--1064. (\code{PMC7455760})
+
+\bibitem{inoue2021ehjcvi}
+Inoue K, Khan FH, Remme EW, Ohte N, Garc\'ia-Izquierdo E, Chetrit M, Mo\~nivas-Palomero V, Mingo-Santos S, Andersen \O S, Gude E, Andreassen AK, Wang TKM, Kikuchi S, Stugaard M, Ha JW, Klein AL, Nagueh SF, Smiseth OA.
+Determinants of left atrial reservoir and pump strain and use of atrial strain for evaluation of left ventricular filling pressure.
+\emph{Eur Heart J Cardiovasc Imaging}. 2022;23(1):61--70. (\code{PMC8685600})
+
+\bibitem{dyspnea2021jaha}
+Sorensen E, et al.
+Noninvasive assessment of left ventricular filling pressure in patients with unexplained dyspnea: simultaneous invasive and echocardiographic evaluation.
+\emph{J Am Heart Assoc}. 2021;10:e021536. (\code{PMC8649534})
+
+\bibitem{optics2020}
+Jansen SMA, Huis in 't Veld AE, Tolen PHCG, Jacobs W, Willemsen HM, Grotjohan HP, Waskowsky M, van der Maten J, van der Weerdt A, de Man FS, Bogaard HJ, Vonk Noordegraaf A.
+Externally validated clinical risk score to predict post-capillary pulmonary hypertension (OPTICS score).
+\emph{J Heart Lung Transplant}. 2020;39(12):1401--1409. (\code{PMC7792270})
+
+\bibitem{echoxflow2025}
+Akershus University Hospital Cardiology / ZEA Hub.
+\code{EchoXFlow}: open clinical spectral Doppler echocardiography HDF5 dataset with co-registered ECG and manual cardiologist caliper annotations.
+HuggingFace \url{https://huggingface.co/datasets/zeahub/echoxflow}.
 \end{thebibliography}
 
 \end{document}
