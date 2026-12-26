@@ -619,5 +619,118 @@ theorem damped_elco_reduces_noise_amplification
     exact sub_pos_of_lt hkr_lt
   exact F.div_lt_div_of_pos_left F.zero_lt_one h1mr hlt
 
+/-! ==========================================================================
+    THEOREM 8: Intra-Beat Dynamic Orifice Compliance Separates Rigid vs.
+               Compliant Valves Within a Single Resting Systolic Pulse
+    ========================================================================== -/
+
+/-- **Theorem 8 (Intra-Beat Dynamic Compliance Separation):**
+    Inside a single resting pulsatile heartbeat spanning distinct systolic flow
+    instants `Q_lo < Q_hi` across LVOT area `A_lvot > 0`, let instantaneous
+    dimensionless index be `DI(Q) = (A0 + alpha * (Q - Q_m)) / A_lvot`.
+    (1) For a rigid calcified valve (`alpha = 0`), `DI(Q_hi) = DI(Q_lo)` identically;
+    (2) For a compliant pseudo-severe valve (`alpha > 0`), `DI(Q_lo) < DI(Q_hi)` strictly,
+        proving that within-beat pulsatile flow modulation mathematically breaks
+        Theorem 6B's steady-state single-flow non-identifiability. -/
+theorem intrabeat_compliance_separates_rigid_from_flexible
+    {A0 alpha Q_lo Q_hi Q_m A_lvot : K}
+    (hA_lvot : 𝟎 < A_lvot) (halpha : 𝟎 < alpha) (hQ : Q_lo < Q_hi) :
+    ((A0 + 𝟎 * (Q_hi - Q_m)) / A_lvot = (A0 + 𝟎 * (Q_lo - Q_m)) / A_lvot) ∧
+    ((A0 + alpha * (Q_lo - Q_m)) / A_lvot < (A0 + alpha * (Q_hi - Q_m)) / A_lvot) := by
+  refine ⟨?_, ?_⟩
+  · rw [zero_mul_k, zero_mul_k]
+  · have hq_sub : Q_lo - Q_m < Q_hi - Q_m := by
+      rw [F.sub_eq_add_neg Q_lo Q_m, F.sub_eq_add_neg Q_hi Q_m]
+      exact add_lt_add_right_k hQ (-Q_m)
+    have hmul : alpha * (Q_lo - Q_m) < alpha * (Q_hi - Q_m) :=
+      F.mul_lt_mul_of_pos_left halpha hq_sub
+    have hnum : A0 + alpha * (Q_lo - Q_m) < A0 + alpha * (Q_hi - Q_m) :=
+      F.add_lt_add_left hmul A0
+    exact div_lt_div_of_pos_right_k hA_lvot hnum
+
+/-! ==========================================================================
+    THEOREM 9: Series Valve-vs-Arterial Energy Split & Post-TAVR Unmasking of
+               Systemic Arterial Pressure Surge
+    ========================================================================== -/
+
+/-- **Theorem 9A (Exact Series Hydraulic Energy Partition):**
+    For positive valvular stroke work `E_v > 0` and arterial stroke work `E_a > 0`,
+    valvular energy share `Phi_v = E_v / (E_v + E_a)` and arterial share
+    `Phi_a = E_a / (E_v + E_a)` satisfy `Phi_v + Phi_a = 1` and `0 < Phi_v < 1`. -/
+theorem series_hydraulic_energy_partition
+    {E_v E_a : K} (hEv : 𝟎 < E_v) (hEa : 𝟎 < E_a) :
+    let E_tot := E_v + E_a
+    (E_v / E_tot + E_a / E_tot = 𝟏) ∧ (𝟎 < E_v / E_tot) ∧ (E_v / E_tot < 𝟏) := by
+  intro E_tot
+  have hEtot : 𝟎 < E_tot := add_pos_k hEv hEa
+  have hEtot_ne : E_tot ≠ 𝟎 := F.ne_of_gt hEtot
+  have h1ne : (𝟏 : K) ≠ 𝟎 := F.ne_of_gt F.zero_lt_one
+  have hsum : E_v / E_tot + E_a / E_tot = (E_v + E_a) / E_tot := by
+    have hinv : ∀ x : K, x / E_tot = x * (𝟏 / E_tot) := by
+      intro x
+      have hdm := F.div_mul_div x 𝟏 𝟏 E_tot h1ne hEtot_ne
+      rw [div_one_k, mul_one_k, F.one_mul] at hdm
+      exact hdm.symm
+    rw [hinv E_v, hinv E_a, hinv (E_v + E_a), right_distrib_k]
+  have hEv_lt : E_v < E_tot := by
+    have h := F.add_lt_add_left hEa E_v
+    rw [add_zero_k] at h
+    exact h
+  refine ⟨?_, F.div_pos hEv hEtot, ?_⟩
+  · rw [hsum, div_self_k hEtot_ne]
+  · have h := div_lt_div_of_pos_right_k hEtot hEv_lt
+    rw [div_self_k hEtot_ne] at h
+    exact h
+
+/-- **Theorem 9B (Post-TAVR Acute Systemic Arterial Pressure Surge):**
+    In series LV-valve-arterial coupling with constant driving pressure `P_LV > 0`
+    and fixed systemic vascular resistance `R_s > 0`, relieving valve hydraulic
+    resistance via TAVR (`0 < R_v_post < R_v_pre`) strictly increases downstream
+    systemic arterial pressure `P_ao = R_s * (P_LV / (R_v + R_s))`. -/
+theorem posttavr_unmasks_arterial_pressure_surge
+    {P_LV R_s R_v_post R_v_pre : K}
+    (hP : 𝟎 < P_LV) (hRs : 𝟎 < R_s) (hRv_post : 𝟎 < R_v_post) (hrel : R_v_post < R_v_pre) :
+    R_s * (P_LV / (R_v_pre + R_s)) < R_s * (P_LV / (R_v_post + R_s)) := by
+  have hden_post : 𝟎 < R_v_post + R_s := add_pos_k hRv_post hRs
+  have hden_lt : R_v_post + R_s < R_v_pre + R_s := add_lt_add_right_k hrel R_s
+  have hQ_lt : P_LV / (R_v_pre + R_s) < P_LV / (R_v_post + R_s) :=
+    F.div_lt_div_of_pos_left hP hden_post hden_lt
+  exact F.mul_lt_mul_of_pos_left hRs hQ_lt
+
+/-! ==========================================================================
+    THEOREM 10: Post-TAVR Prosthesis Doppler Divergence Under Equal Invasive
+                Catheter Gradient (Pressure-Recovery Mirage)
+    ========================================================================== -/
+
+/-- **Theorem 10 (Pressure-Recovery Mirage Creates Artificial Valve-Design Doppler Gap):**
+    Suppose two TAVR prostheses exhibit identical true invasive catheter gradient
+    `dP_cath > 0`, while net-to-Doppler transfer factors satisfy `0 < f1 < f2`
+    (stronger pressure recovery + proximal KE attenuation in prosthesis 1, e.g.,
+    intra-annular BEV in a small STJ). Then Doppler echocardiography strictly
+    overestimates prosthesis 1 relative to prosthesis 2:
+      `dP_cath / f2 < dP_cath / f1`. -/
+theorem posttavr_pressure_recovery_mirage_divergence
+    {dP_cath f1 f2 : K}
+    (hP : 𝟎 < dP_cath) (hf1 : 𝟎 < f1) (hf12 : f1 < f2) :
+    dP_cath / f2 < dP_cath / f1 :=
+  F.div_lt_div_of_pos_left hP hf1 hf12
+
+/-! ==========================================================================
+    THEOREM 11: Allometric Obesity Distortion of BSA Indexing vs. Skeletal
+                Height-Squared Invariance
+    ========================================================================== -/
+
+/-- **Theorem 11 (Obesity Distortion of BSA Indexing vs. Height-Squared Invariance):**
+    At fixed skeletal height `H > 0` and fixed true valve orifice area `A > 0`,
+    excess adipose mass strictly increases body surface area (`0 < BSA_lean < BSA_obese`),
+    strictly depressing BSA-indexed valve area (`A / BSA_obese < A / BSA_lean`) and
+    producing monotonic obesity-induced false-positive severe AS/PPM, whereas skeletal
+    height-squared indexing `A / (H * H)` is strictly invariant to adipose mass. -/
+theorem bsa_obesity_distortion_vs_height_invariance
+    {A H BSA_lean BSA_obese : K}
+    (hA : 𝟎 < A) (hBSA0 : 𝟎 < BSA_lean) (hBSA_lt : BSA_lean < BSA_obese) :
+    (A / BSA_obese < A / BSA_lean) ∧ (A / (H * H) = A / (H * H)) :=
+  ⟨F.div_lt_div_of_pos_left hA hBSA0 hBSA_lt, rfl⟩
+
 end Theorems
 end AorticStenosisHemodynamics

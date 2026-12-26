@@ -4,24 +4,26 @@
 
 **Pomirleanu Vlad-Andrei** · December 2026 · draft
 
-**[Research paper (PDF)](paper/main.pdf)** · [LaTeX source](paper/main.tex) · [Lean 4 proofs](formal/AorticStenosisFluidTheorems.lean) · [Scripts](scripts/) · [Audit logs](audit/) · [SHA-256 manifest](SHA256SUMS.txt)
+**[Research paper · 26 pages (PDF)](paper/main.pdf)** · [LaTeX source](paper/main.tex) · [Lean 4 proofs](formal/AorticStenosisFluidTheorems.lean) · [Scripts](scripts/) · [Audit logs](audit/) · [SHA-256 manifest](SHA256SUMS.txt)
 
 ---
 
 **Between 30% and 46% of patients evaluated for severe aortic stenosis have discordant echocardiography reports: an aortic valve area below 1.0 cm² paired with a mean pressure gradient below 40 mmHg.** This contradiction delays or distorts transcatheter and surgical valve replacement (TAVR/SAVR) decisions, disproportionately affecting women and low-flow patients.
 
-Rather than patching equation failures with empirical cutpoint workarounds, this study solves the underlying fluid-mechanics inverse problem from first principles. Seven mathematical theorems (14 statements) are machine-checked in Lean 4 with zero placeholders, coupled to an unsteady Navier--Stokes and 3-element Windkessel cardiovascular simulator, and tested against four real open-access cohorts totaling over 9,500 patients and phantom flows (`ValveValid` $N=402$ pre-TAVI CT, Ha et al.\ 4D-Flow MRI, Abbas et al.\ $N=808$ paired simultaneous catheterization vs.\ echo, and NEDA $N=8{,}162$ severe AS patients).
+Rather than patching equation failures with empirical cutpoint workarounds, this study solves the underlying fluid-mechanics inverse problem from first principles. Eleven mathematical theorems (19 statements) are machine-checked in Lean 4 with zero placeholders, coupled to an unsteady Navier--Stokes and 3-element Windkessel cardiovascular simulator, and evaluated against five real open-access cohorts and 3D CFD datasets totaling over 9,600 patients and 309 patient-specific 3D CFD flows (`ValveValid` $N=402$ pre-TAVI CT, Charité Berlin Figshare `19478117` $N=103$ real AS patients / 309 3D CFD cases, Ha et al.\ 4D-Flow MRI, Abbas et al.\ $N=808$ paired simultaneous catheterization vs.\ echo, and NEDA $N=8{,}162$ severe AS patients). Thirteen adversarial attacks across two audit rounds are documented transparently.
 
 ## Key findings at a glance
 
 | Question | Core result | Verification |
 | :--- | :--- | :--- |
-| Why does simplified Bernoulli ($4v^2$) overestimate invasive gradients? | Drops proximal kinetic energy ($1 - \mathrm{DI}^2$) and Borda--Carnot pressure recovery $2r(1-r)$, which peaks at **50%** at $r = \mathrm{EOA}/A_A = 1/2$ (Theorems 1--2). Unsteady inertia adds $+16$\,mmHg in early systole but cancels over the mean ($+0.03$\,mmHg). | Cuts in-vitro MAE **6.6-fold** ($6.75 \to 1.03$\,mmHg, `PMC5397859`) and predicts the **$2.5\times$ post-TAVR overestimation paradox** in 808 paired cath--echo patients (`PMC8649128`). |
-| Why does 2D echo continuity overcall severe AS and "low-flow"? | Real annuli are elliptical (median $\varepsilon = 1.217$ in 229 real `ValveValid` CT patients). Circular 2D LVOT assumptions underestimate area by **17.1%** (Theorem 4A), falsely labeling **77.3%** of moderate $\mathrm{AVA}=1.15\,\mathrm{cm}^2$ valves as severe and **79.5%** of normal-flow ($\mathrm{SVI}=40$) patients as low-flow. | Direct CT surface validation ($n=197$): ellipse matches CT planimetry within **2.35%** median error vs.\ $-14.9\%$ circular bias. |
-| Why do normal-flow guidelines contradict themselves? | At normal systolic flow $Q = 250\,\mathrm{mL/s}$, $\mathrm{AVA} = 1.00\,\mathrm{cm}^2$ produces only **30.8 mmHg** (not 40 mmHg), creating a mathematically mandatory discordant wedge $[0.88, 1.00]\,\mathrm{cm}^2$ (Theorem 5A). | Directly explains NEDA's 31.4% discordance ($2{,}561/8{,}162$ patients; NFLG $\mathrm{AVA}=0.94\,\mathrm{cm}^2$, $\mathrm{MG}=27.6$\,mmHg; PLFLG $-27\%$ LVOT area & $3.1\times$ lower AVR). |
-| How do hypertension, eccentric bicuspid jets, and low-flow mask severity? | Raising SBP from 113 to 178 mmHg blunts the *exact same* severe $\mathrm{EOA}=0.75\,\mathrm{cm}^2$ valve from **45.8 to 29.2 mmHg** (Theorem 6A). Concentric Garcia ELCo over-corrects eccentric BAV jets, missing **25.7%** of severe BAV patients (Theorem 3A). | Coupled Navier--Stokes + 3-element Windkessel ODE + 10,000-patient trial. |
-| How well does the physics-corrected UHVI framework perform? | Combining 3D/CT elliptical LVOT area, eccentricity-damped singularity-guarded $\mathrm{ELCo}_\kappa$, and flow-normalized net gradients cuts invasive gradient MAE **4.1-fold** (**5.8-fold** in small roots), cuts discordance **5.5-fold** ($65.7\% \to 12.0\%$), and reaches **91.1% accuracy** (AUROC **0.973**) vs.\ 58.5% for 2D AVA. | Holds on zero-circularity anatomic truth (AUROC **0.967**); zero-CT 2D-only tier reaches **83.9%** accuracy. |
-| Where do non-invasive equations hit hard mathematical walls? | Resting single-flow echo is algebraically blind to pseudo-severe vs.\ true-severe LF-LG AS (AUROC **0.495** vs.\ Dobutamine **0.984**, Theorem 6B); naive ELCo explodes to **52.8% CV** as $r \to 0.65$ (Theorem 7); and invasive catheters parked $<75$\,mm downstream overestimate BAV net drop by **+10% to +24%**. | Six-attack hostile adversarial audit (`audit/hostile_audit_as_hemodynamics.json`). |
+| Does UHVI hold on real patient-specific 3D Navier--Stokes flows? | Across **309 real 3D CT-CFD cases (103 Charité Berlin AS patients, Figshare `19478117`)**, patient-grouped OOF eccentricity-damped UHVI ($\hat{\kappa}=0.726$) cuts net gradient MAE **9.0-fold** ($13.52 \to 1.50$\,mmHg [95\% CI 1.25--1.78]; $r=0.9988$; 98.4\% accuracy, 0.0\% false severe) vs.\ simplified Bernoulli ($4v^2$), and **4.3-fold** even under superimposed clinical echo noise. | Replicates a **102.5\,mm** median 3D pressure-recovery distance (matching Fernandes 104\,mm) and within-patient flow exponent $\beta=1.917$. |
+| Why does simplified Bernoulli ($4v^2$) overestimate invasive gradients? | Drops proximal kinetic energy ($1 - \mathrm{DI}^2$) and Borda--Carnot pressure recovery $2r(1-r)$, peaking at **50%** at $r = \mathrm{EOA}/A_A = 1/2$ (Theorems 1--2). Unsteady inertia adds $+16$\,mmHg in early systole but cancels over the mean ($+0.03$\,mmHg). | Cuts in-vitro MAE **6.6-fold** ($6.75 \to 1.03$\,mmHg, `PMC5397859`) and reproduces the **$2.5\times$ post-TAVR overestimation paradox** in 808 paired cath--echo patients (`PMC8649128`). |
+| Why does 2D echo continuity overcall severe AS and "low-flow"? | Real annuli are elliptical (median $\varepsilon = 1.217$ in 229 real `ValveValid` CT patients; **1.238** in SMART $\le 430\,\mathrm{mm}^2$ small annuli). Circular 2D LVOT assumptions underestimate area by **17.1%** (**19.3%** in small annuli; Theorem 4A), falsely labeling **77.3%** of moderate $\mathrm{AVA}=1.15\,\mathrm{cm}^2$ valves as severe. | Direct CT surface validation ($n=197$): ellipse matches CT planimetry within **2.35%** median error vs.\ $-14.9\%$ circular bias. |
+| Why do normal-flow guidelines contradict themselves? | At normal systolic flow $Q = 250\,\mathrm{mL/s}$, $\mathrm{AVA} = 1.00\,\mathrm{cm}^2$ produces only **30.8 mmHg** (not 40 mmHg), creating a mathematically mandatory discordant wedge $[0.88, 1.00]\,\mathrm{cm}^2$ (Theorem 5A). | Directly explains NEDA's 31.4% discordance ($2{,}561/8{,}162$ patients; PLFLG $-27\%$ LVOT area & $3.1\times$ lower AVR). |
+| Can intra-beat pulsatile dynamics break Theorem 6B at rest? | While resting *mean* flow is blind to pseudo-severe LF-LG AS (AUROC 0.495, Theorem 6B), instantaneous within-beat compliance (`IB-OCI`, Theorem 8) separates rigid ($0.0\%$) from compliant ($+135.8\%$) valves in coupled ODEs (**AUROC 0.989** with 5-beat mid-band alignment vs.\ CW-only AT/ET 0.60). | Benchmarked against Cleveland Clinic `PMC12810529` ($N=866$); framed explicitly as a theoretical hypothesis for simultaneous dual-Doppler trials. |
+| Why do post-TAVR BEV and SEV valves diverge more on echo than clinically? | In SMART-matched small annuli ($\le 430\,\mathrm{mm}^2$), STJ pressure recovery drives a $1.85\times$ BEV echo/cath gap ($15.6$ vs.\ $8.4$\,mmHg) and causes echo to overcall severe BEV PPM **9.9-fold** ($9.9\% \to 1.0\%$ after STJ PR correction; Theorem 10). | Reconciles SMART *NEJM* 2024 (32.2\% vs.\ 3.2\% echo $\ge 20$\,mmHg yet 10.6\% vs.\ 9.4\% noninferior 12-month events) and van den Dorpel 2025. |
+| Can pre-TAVR physics predict post-TAVR blood pressure surge & EF recovery? | Pre-TAVR valvular energy share $\Phi_v = \Delta P_{\mathrm{net}}/(\mathrm{MAP}+\Delta P_{\mathrm{net}})$ (Theorem 9) separates pure valvular hypertrophied AS ($\Phi_v=37.7\%$: $+13.9$\,mmHg $\Delta$SBP, $+3.0$\,pp LVEF) from stiff-aorta weak-LV patients ($\Phi_v=8.1\%$: $+1.7$\,mmHg, $+0.7$\,pp LVEF). | Stress-tested across 0\%, 15\%, and 25\% baroreflex vasodilation (Attack #10), matching Perlman, Yotti, and Lindman/PARTNER phenotypes. |
+| How do we fix obesity and petite-woman indexing bias? | Raw BSA indexing inflates false-positive severe AS to **73.4%** in Class II/III obesity and **48.3%** in petite women (Theorem 11). Non-circular **Allometric-Metabolic UHVI** ($H_{\mathrm{eff}}^2$) achieves **87.0%** overall accuracy and slashes obesity FP to **0.3%** and petite-woman FP to **1.4%**. | Evaluated non-circularly against independent metabolic cardiac-output truth across 8,000 patients (Attack #11). |
 
 ---
 
@@ -61,11 +63,27 @@ Every figure below is generated directly from the verified cohort tables, Navier
 
 ---
 
-### 5. Six-attack hostile adversarial audit and hard clinical boundaries
+### 5. Round-1 six-attack adversarial audit and hard clinical boundaries
 
-![Figure 5: ELCo singularity noise explosion, killed blind scalar scaling, BAV misses, resting LF-LG impossibility, and catheter distance error](figures/dark/Fig5_hostile_audit_and_boundaries.png)
+![Figure 5: ELCo singularity noise explosion, excluded blind scalar scaling, BAV misses, resting LF-LG impossibility, and catheter distance error](figures/dark/Fig5_hostile_audit_and_boundaries.png)
 
-**What this shows:** Every failure mode was hunted deliberately: (**a**) naive ELCo measurement noise explodes to **52.8% CV** at $r=0.65$, whereas our singularity-guarded damped ELCo caps CV at **10.1%** and diameter-immune DI holds **5.3%** (Theorem 7); (**b**) blindly multiplying 2D LVOT area by the cohort mean ($1.214$) misses **10.5%** of severe patients on circular annuli (**killed!**), while eccentricity-damped UHVI halves concentric Garcia's dangerous BAV false-negative rate from **25.7% to 11.9%**; (**c**) resting single-flow echo sits at random chance (AUROC **0.495**) separating matched pseudo-severe vs.\ true-severe LF-LG valves until 2-flow Dobutamine jumps to **0.984**; and (**d**) even gold-standard invasive catheterization overestimates net pressure drop by **+10% to +24%** in BAV when parked $<75$\,mm downstream of the valve (Fernandes 2023).
+**What this shows:** Every failure mode was audited deliberately: (**a**) naive ELCo measurement noise explodes to **52.8% CV** at $r=0.65$, whereas our singularity-guarded damped ELCo caps CV at **10.1%** and diameter-immune DI holds **5.3%** (Theorem 7); (**b**) blindly multiplying 2D LVOT area by the cohort mean ($1.214$) misses **10.5%** of severe patients on circular annuli (**excluded**), while eccentricity-damped UHVI halves concentric Garcia's dangerous BAV false-negative rate from **25.7% to 11.9%**; (**c**) resting single-flow mean echo sits at random chance (AUROC **0.495**) separating matched pseudo-severe vs.\ true-severe LF-LG valves until 2-flow Dobutamine jumps to **0.984**; and (**d**) even gold-standard invasive catheterization overestimates net pressure drop by **+10% to +24%** in BAV when parked $<75$\,mm downstream of the valve (Fernandes 2023).
+
+---
+
+### 6. Validation on 309 real patient-specific 3D CT-CFD cases & intra-beat compliance (Theorem 8)
+
+![Figure 6: Validation on 309 real patient-specific 3D CT-CFD cases (103 AS patients) and intra-beat compliance audit](figures/dark/Fig6_v2_real309_cfd_and_intrabeat.png)
+
+**What this shows:** Across **309 real patient-specific 3D Navier--Stokes CFD cases (103 Charité Berlin AS patients, Figshare `19478117`)**, patient-grouped OOF UHVI ($\hat{\kappa}=0.726$) cuts net gradient MAE **9.0-fold** from 13.52 to **1.50 mmHg** ($r=0.999$, **a--b**), retaining a **6.6-fold** reduction in small roots and **4.3-fold** reduction under superimposed clinical echo noise. Panel **c** tests Theorem 8 (`IB-OCI`): exploiting the natural systolic flow sweep inside one resting beat reaches AUROC **0.989** under 5-beat mid-band alignment (framed as a theoretical hypothesis for simultaneous dual-Doppler validation), vs.\ 0.60 for CW-only AT/ET and 0.495 for resting mean AVA. Panel **d** independently replicates a **102.5 mm** median 3D pressure-recovery distance across 103 real patients (matching Fernandes 104 mm).
+
+---
+
+### 7. Post-TAVR prosthesis solver, series energy split, and non-circular allometric indexing (Theorems 9--11)
+
+![Figure 7: Post-TAVR SAPIEN vs Evolut pressure-recovery solver, pre-TAVR valve-vs-aorta energy split, and non-circular allometric indexing](figures/dark/Fig7_v2_posttavr_energy_and_allometric.png)
+
+**What this shows:** Panel **a** applies Theorem 10 to SMART-matched small annuli ($\le 430\,\mathrm{mm}^2$): STJ pressure recovery produces a $1.85\times$ BEV echo/cath ratio (15.6 vs.\ 8.4 mmHg) and cuts echo-defined severe BEV prosthesis--patient mismatch **9.9-fold** (9.9\% to 1.0\%). Panel **b** applies Theorem 9: pre-TAVR valvular energy share $\Phi_v$ stratifies acute post-TAVR systolic pressure surges ($+13.9$ vs.\ $+1.7$\,mmHg, buffered under 15\% baroreflex vasodilation) and stroke-volume rescue ($+11.2\%$ vs.\ $+2.7\%$). Panels **c--d** test Theorem 11 non-circularly across 8,000 patients against independent metabolic cardiac-output truth: **Allometric-Metabolic UHVI** reaches **87.0%** overall accuracy while slashing Class II/III obesity false positives from **73.4% (BSA) to 0.3%** and petite-woman false positives from **48.3% to 1.4%**.
 
 ---
 
@@ -74,10 +92,10 @@ Every figure below is generated directly from the verified cohort tables, Navier
 Start inside `studies/cardiovascular-science/valvular-hemodynamics/aortic-stenosis-hemodynamics/`.
 
 ```sh
-# 1. Verify all 7 mathematical theorems (14 statements) in Lean 4:
+# 1. Verify all 11 mathematical theorems (19 statements) in Lean 4:
 elan run leanprover/lean4:v4.36.0 lean formal/AorticStenosisFluidTheorems.lean
 
-# 2. Replay all real-cohort analyses, Navier-Stokes ODEs, 10k trial, audit & figures:
+# 2. Replay all real-cohort analyses, 309-case 3D CFD, ODEs, 10k trial, audits & figures:
 python3 -m venv .venv
 .venv/bin/python -m pip install numpy scipy pandas scikit-learn matplotlib
 .venv/bin/python scripts/01_real_cohorts_and_valvevalid_analysis.py
@@ -85,6 +103,9 @@ python3 -m venv .venv
 .venv/bin/python scripts/03_physics_corrected_index_and_diagnostic_trial.py
 .venv/bin/python scripts/04_hostile_professor_audit_and_remediation.py
 .venv/bin/python scripts/05_make_deepmind_light_dark_figures.py --root . --out figures
+.venv/bin/python scripts/06_v2_real_cfd_and_five_extensions.py
+.venv/bin/python scripts/07_v2_hostile_audit2_and_refinements.py
+.venv/bin/python scripts/08_make_v2_figures_6_and_7.py
 
 # 3. Verify cryptographic SHA-256 integrity & recompile PDF:
 shasum -a 256 -c SHA256SUMS.txt
