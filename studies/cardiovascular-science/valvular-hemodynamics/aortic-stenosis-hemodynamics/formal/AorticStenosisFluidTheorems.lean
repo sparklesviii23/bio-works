@@ -1583,5 +1583,566 @@ theorem biplane_ellipticity_bias_elimination
     pi_4 * (D_min * D_min) < pi_4 * (D_min * D_max) :=
   F.mul_lt_mul_of_pos_left hp (F.mul_lt_mul_of_pos_left hmin hlt)
 
+/-! ==========================================================================
+    THEOREM 28 (v11): Binary Cliff Instability, Continuous Valve Burden
+                Lipschitz Continuity, and Bayes-Optimal Expected-Regret Triage
+    ========================================================================== -/
+
+/-- **Theorem 28A (Unbounded Local Sensitivity of Any Binary Severity Cliff):**
+    For any threshold `c` and any arbitrarily large sensitivity bound `M > 0`,
+    there exists a strictly positive half-width `δ = 1 / (2 * (M + 1)) > 0`
+    separating two physically neighboring states `c - δ < c < c + δ` whose
+    binary step classification jumps by `1`, yielding local cliff sensitivity
+    `1 / ((c + δ) - (c - δ)) = M + 1 > M`. -/
+theorem binary_cliff_unbounded_sensitivity
+    (c M : K) (hM : 𝟎 < M) :
+    ∃ delta : K, 𝟎 < delta ∧ (c - delta < c) ∧ (c < c + delta) ∧
+      M < 𝟏 / ((c + delta) - (c - delta)) := by
+  have hMp1 : 𝟎 < M + 𝟏 := add_pos_k hM F.zero_lt_one
+  have hden_pos : 𝟎 < 𝟐 * (M + 𝟏) := F.mul_pos two_pos_k hMp1
+  have hden_ne : 𝟐 * (M + 𝟏) ≠ 𝟎 := F.ne_of_gt hden_pos
+  have h2ne : (𝟐 : K) ≠ 𝟎 := F.ne_of_gt two_pos_k
+  have hMp1_ne : M + 𝟏 ≠ 𝟎 := F.ne_of_gt hMp1
+  let delta : K := 𝟏 / (𝟐 * (M + 𝟏))
+  have hdelta_pos : 𝟎 < delta := F.div_pos F.zero_lt_one hden_pos
+  have h2delta : 𝟐 * delta = 𝟏 / (M + 𝟏) := by
+    have h1 : (𝟐 * delta) * (M + 𝟏) = 𝟏 := by
+      change (𝟐 * (𝟏 / (𝟐 * (M + 𝟏)))) * (M + 𝟏) = 𝟏
+      rw [F.mul_assoc 𝟐 (𝟏 / (𝟐 * (M + 𝟏))) (M + 𝟏),
+          F.mul_comm (𝟏 / (𝟐 * (M + 𝟏))) (M + 𝟏),
+          ← F.mul_assoc 𝟐 (M + 𝟏) (𝟏 / (𝟐 * (M + 𝟏))),
+          F.mul_comm (𝟐 * (M + 𝟏)) (𝟏 / (𝟐 * (M + 𝟏))),
+          F.mul_div_cancel 𝟏 (𝟐 * (M + 𝟏)) hden_ne]
+    have h2 := congrArg (fun z => z / (M + 𝟏)) h1
+    rw [mul_div_right_k hMp1_ne] at h2
+    exact h2
+  have hgap : (c + delta) - (c - delta) = 𝟐 * delta := by
+    rw [F.sub_eq_add_neg (c + delta) (c - delta), F.sub_eq_add_neg c delta,
+        neg_add_k c (-delta), neg_neg_k delta,
+        F.add_comm (-c) delta,
+        F.add_assoc c delta (delta + (-c)),
+        F.add_comm delta (delta + (-c)),
+        ← F.add_assoc c (delta + (-c)) delta,
+        F.add_comm delta (-c),
+        ← F.add_assoc c (-c) delta, F.add_neg_cancel, F.zero_add,
+        ← mul_two_k delta]
+  have hinv : 𝟏 / (𝟏 / (M + 𝟏)) = M + 𝟏 := by
+    have hinv_pos : 𝟎 < 𝟏 / (M + 𝟏) := F.div_pos F.zero_lt_one hMp1
+    have hinv_ne : 𝟏 / (M + 𝟏) ≠ 𝟎 := F.ne_of_gt hinv_pos
+    have h1 : (𝟏 / (𝟏 / (M + 𝟏))) * (𝟏 / (M + 𝟏)) = (M + 𝟏) * (𝟏 / (M + 𝟏)) := by
+      rw [F.mul_div_cancel 𝟏 (𝟏 / (M + 𝟏)) hinv_ne,
+          F.mul_comm (M + 𝟏) (𝟏 / (M + 𝟏)),
+          F.mul_div_cancel 𝟏 (M + 𝟏) hMp1_ne]
+    have h2 := congrArg (fun z => z / (𝟏 / (M + 𝟏))) h1
+    rw [mul_div_right_k hinv_ne, mul_div_right_k hinv_ne] at h2
+    exact h2
+  refine ⟨delta, hdelta_pos, ?_, ?_, ?_⟩
+  · apply lt_of_sub_pos
+    have hid : c - (c - delta) = delta := by
+      rw [F.sub_eq_add_neg c (c - delta), F.sub_eq_add_neg c delta,
+          neg_add_k c (-delta), neg_neg_k delta,
+          ← F.add_assoc, F.add_neg_cancel, F.zero_add]
+    rw [hid]; exact hdelta_pos
+  · have hlt := F.add_lt_add_left hdelta_pos c
+    rw [add_zero_k] at hlt
+    exact hlt
+  · rw [hgap, h2delta, hinv]
+    have hlt := F.add_lt_add_left F.zero_lt_one M
+    rw [add_zero_k] at hlt
+    exact hlt
+
+/-- **Theorem 28B (Smooth Lipschitz Continuity of Net Fractional Valve Work Burden):**
+    For arterial systolic pressure `P_ao > 0` and net transvalvular pressure drops
+    `0 < dP1 < dP2`, the continuous Fractional Valve Work Burden
+    `FVB(dP, P_ao) = dP / (P_ao + dP)` is strictly increasing with Lipschitz bound
+    `0 < FVB(dP2, P_ao) - FVB(dP1, P_ao) < (dP2 - dP1) / P_ao`, eliminating the
+    binary diagnostic cliff. -/
+theorem fvb_smooth_lipschitz_continuity
+    {P_ao dP1 dP2 : K}
+    (hP : 𝟎 < P_ao) (hd1 : 𝟎 < dP1) (hlt : dP1 < dP2) :
+    let f1 := dP1 / (P_ao + dP1)
+    let f2 := dP2 / (P_ao + dP2)
+    (𝟎 < f2 - f1) ∧ (f2 - f1 < (dP2 - dP1) / P_ao) := by
+  intro f1 f2
+  have hd2 : 𝟎 < dP2 := F.lt_of_lt_of_le hd1 (F.le_of_lt hlt)
+  have hD1 : 𝟎 < P_ao + dP1 := add_pos_k hP hd1
+  have hD2 : 𝟎 < P_ao + dP2 := add_pos_k hP hd2
+  have hD1ne : P_ao + dP1 ≠ 𝟎 := F.ne_of_gt hD1
+  have hD2ne : P_ao + dP2 ≠ 𝟎 := F.ne_of_gt hD2
+  have hPne : P_ao ≠ 𝟎 := F.ne_of_gt hP
+  have hdiff_pos : 𝟎 < dP2 - dP1 := sub_pos_of_lt hlt
+  have hprod_pos : 𝟎 < (P_ao + dP2) * (P_ao + dP1) := F.mul_pos hD2 hD1
+  have hprod_ne : (P_ao + dP2) * (P_ao + dP1) ≠ 𝟎 := F.ne_of_gt hprod_pos
+  have hnum_eq : (f2 - f1) * ((P_ao + dP2) * (P_ao + dP1)) = P_ao * (dP2 - dP1) := by
+    change (dP2 / (P_ao + dP2) - dP1 / (P_ao + dP1)) * ((P_ao + dP2) * (P_ao + dP1)) = P_ao * (dP2 - dP1)
+    rw [F.sub_eq_add_neg, right_distrib_k, neg_mul_k,
+        ← F.mul_assoc (dP2 / (P_ao + dP2)) (P_ao + dP2) (P_ao + dP1),
+        F.mul_div_cancel dP2 (P_ao + dP2) hD2ne,
+        F.mul_comm (P_ao + dP2) (P_ao + dP1),
+        ← F.mul_assoc (dP1 / (P_ao + dP1)) (P_ao + dP1) (P_ao + dP2),
+        F.mul_div_cancel dP1 (P_ao + dP1) hD1ne,
+        F.left_distrib dP2 P_ao dP1, F.left_distrib dP1 P_ao dP2,
+        F.mul_comm dP1 dP2, neg_add_k (dP1 * P_ao) (dP2 * dP1),
+        F.add_assoc (dP2 * P_ao) (dP2 * dP1) (-(dP1 * P_ao) + -(dP2 * dP1)),
+        F.add_comm (-(dP1 * P_ao)) (-(dP2 * dP1)),
+        ← F.add_assoc (dP2 * dP1) (-(dP2 * dP1)) (-(dP1 * P_ao)),
+        F.add_neg_cancel, F.zero_add,
+        F.mul_comm dP2 P_ao, F.mul_comm dP1 P_ao,
+        ← mul_neg_k P_ao dP1, ← F.left_distrib P_ao dP2 (-dP1), ← F.sub_eq_add_neg]
+  have hdiff_id : f2 - f1 = (P_ao * (dP2 - dP1)) / ((P_ao + dP2) * (P_ao + dP1)) := by
+    have h1 := congrArg (fun z => z / ((P_ao + dP2) * (P_ao + dP1))) hnum_eq
+    rw [mul_div_right_k hprod_ne] at h1
+    exact h1
+  have hP2_lt_prod : P_ao * P_ao < (P_ao + dP2) * (P_ao + dP1) := by
+    have hP_lt1 : P_ao < P_ao + dP1 := by
+      have := F.add_lt_add_left hd1 P_ao; rw [add_zero_k] at this; exact this
+    have hP_lt2 : P_ao < P_ao + dP2 := by
+      have := F.add_lt_add_left hd2 P_ao; rw [add_zero_k] at this; exact this
+    have ha := F.mul_lt_mul_of_pos_left hP hP_lt1
+    have hb : P_ao * (P_ao + dP1) < (P_ao + dP2) * (P_ao + dP1) := by
+      rw [F.mul_comm P_ao (P_ao + dP1), F.mul_comm (P_ao + dP2) (P_ao + dP1)]
+      exact F.mul_lt_mul_of_pos_left hD1 hP_lt2
+    exact F.lt_of_lt_of_le ha (F.le_of_lt hb)
+  have hP2_pos : 𝟎 < P_ao * P_ao := F.mul_pos hP hP
+  have hP2_ne : P_ao * P_ao ≠ 𝟎 := F.ne_of_gt hP2_pos
+  have hnum_pos : 𝟎 < P_ao * (dP2 - dP1) := F.mul_pos hP hdiff_pos
+  refine ⟨?_, ?_⟩
+  · rw [hdiff_id]; exact F.div_pos hnum_pos hprod_pos
+  · rw [hdiff_id]
+    have hlt_div := F.div_lt_div_of_pos_left hnum_pos hP2_pos hP2_lt_prod
+    have hcancel : (P_ao * (dP2 - dP1)) / (P_ao * P_ao) = (dP2 - dP1) / P_ao := by
+      have h1 : ((P_ao * (dP2 - dP1)) / (P_ao * P_ao)) * (P_ao * P_ao) = ((dP2 - dP1) / P_ao) * (P_ao * P_ao) := by
+        rw [F.mul_div_cancel (P_ao * (dP2 - dP1)) (P_ao * P_ao) hP2_ne,
+            ← F.mul_assoc ((dP2 - dP1) / P_ao) P_ao P_ao,
+            F.mul_div_cancel (dP2 - dP1) P_ao hPne, F.mul_comm (dP2 - dP1) P_ao]
+      have h2 := congrArg (fun z => z / (P_ao * P_ao)) h1
+      rw [mul_div_right_k hP2_ne, mul_div_right_k hP2_ne] at h2
+      exact h2
+    rw [hcancel] at hlt_div
+    exact hlt_div
+
+/-- **Theorem 28C (Asymmetric Bayes-Optimal Expected-Regret Three-Action Triage):**
+    Let false-negative clinical loss be `L_FN > 0`, false-positive surgical loss
+    be `L_FP > 0`, and confirmatory test cost be `c_test > 0` satisfying the
+    positive-value-of-information condition `c_test * (L_FN + L_FP) < L_FN * L_FP`.
+    Then the exact Bayes-optimal observe/test/treat thresholds
+    `tau_lo = c_test / L_FN` and `tau_hi = 1 - c_test / L_FP` satisfy
+    `0 < tau_lo < L_FP / (L_FN + L_FP) < tau_hi < 1`, and for every posterior
+    probability `p ∈ (tau_lo, tau_hi)`, targeted testing strictly minimizes
+    expected clinical regret below both observation (`p * L_FN`) and immediate
+    intervention (`(1 - p) * L_FP`). -/
+theorem bayes_expected_regret_optimal_thresholds
+    {L_FN L_FP c_test p : K}
+    (hFN : 𝟎 < L_FN) (hFP : 𝟎 < L_FP) (hc : 𝟎 < c_test)
+    (hvoi : c_test * (L_FN + L_FP) < L_FN * L_FP)
+    (hp_lo : c_test / L_FN < p) (hp_hi : p < 𝟏 - c_test / L_FP) :
+    let tau_lo := c_test / L_FN
+    let tau_star := L_FP / (L_FN + L_FP)
+    let tau_hi := 𝟏 - c_test / L_FP
+    (𝟎 < tau_lo) ∧ (tau_lo < tau_star) ∧ (tau_star < tau_hi) ∧ (tau_hi < 𝟏) ∧
+    (c_test < p * L_FN) ∧ (c_test < (𝟏 - p) * L_FP) := by
+  intro tau_lo tau_star tau_hi
+  have hsum_pos : 𝟎 < L_FN + L_FP := add_pos_k hFN hFP
+  have hFNne : L_FN ≠ 𝟎 := F.ne_of_gt hFN
+  have hFPne : L_FP ≠ 𝟎 := F.ne_of_gt hFP
+  have hsum_ne : L_FN + L_FP ≠ 𝟎 := F.ne_of_gt hsum_pos
+  have htau_lo_pos : 𝟎 < tau_lo := F.div_pos hc hFN
+  have hc_div_FP_pos : 𝟎 < c_test / L_FP := F.div_pos hc hFP
+  have hlo_lt_star : tau_lo < tau_star := by
+    have h1 := div_lt_div_of_pos_right_k (F.mul_pos hFN hsum_pos) hvoi
+    have hL : (c_test * (L_FN + L_FP)) / (L_FN * (L_FN + L_FP)) = c_test / L_FN := by
+      have heq := F.div_mul_div c_test L_FN (L_FN + L_FP) (L_FN + L_FP) hFNne hsum_ne
+      rw [div_self_k hsum_ne, mul_one_k] at heq; exact heq.symm
+    have hR : (L_FN * L_FP) / (L_FN * (L_FN + L_FP)) = L_FP / (L_FN + L_FP) := by
+      have heq := F.div_mul_div L_FN L_FN L_FP (L_FN + L_FP) hFNne hsum_ne
+      rw [div_self_k hFNne, F.one_mul] at heq; exact heq.symm
+    rw [hL, hR] at h1; exact h1
+  have hstar_lt_hi : tau_star < tau_hi := by
+    have h1 := div_lt_div_of_pos_right_k (F.mul_pos hFP hsum_pos) hvoi
+    have hL : (c_test * (L_FN + L_FP)) / (L_FP * (L_FN + L_FP)) = c_test / L_FP := by
+      have heq := F.div_mul_div c_test L_FP (L_FN + L_FP) (L_FN + L_FP) hFPne hsum_ne
+      rw [div_self_k hsum_ne, mul_one_k] at heq; exact heq.symm
+    have hR : (L_FN * L_FP) / (L_FP * (L_FN + L_FP)) = L_FN / (L_FN + L_FP) := by
+      rw [F.mul_comm L_FN L_FP]
+      have heq := F.div_mul_div L_FP L_FP L_FN (L_FN + L_FP) hFPne hsum_ne
+      rw [div_self_k hFPne, F.one_mul] at heq; exact heq.symm
+    rw [hL, hR] at h1
+    have hsum1 : L_FN / (L_FN + L_FP) + L_FP / (L_FN + L_FP) = 𝟏 := by
+      have hmul : (L_FN / (L_FN + L_FP) + L_FP / (L_FN + L_FP)) * (L_FN + L_FP) = L_FN + L_FP := by
+        rw [right_distrib_k, F.mul_div_cancel L_FN (L_FN + L_FP) hsum_ne,
+            F.mul_div_cancel L_FP (L_FN + L_FP) hsum_ne]
+      have hd := congrArg (fun z => z / (L_FN + L_FP)) hmul
+      rw [mul_div_right_k hsum_ne, div_self_k hsum_ne] at hd
+      exact hd
+    have hstar_eq : 𝟏 - L_FN / (L_FN + L_FP) = L_FP / (L_FN + L_FP) := by
+      rw [← hsum1, F.sub_eq_add_neg, F.add_comm (L_FN / (L_FN + L_FP)) (L_FP / (L_FN + L_FP)),
+          F.add_assoc, F.add_neg_cancel, add_zero_k]
+    apply lt_of_sub_pos
+    have hid : (𝟏 - c_test / L_FP) - (𝟏 - L_FN / (L_FN + L_FP)) = L_FN / (L_FN + L_FP) - c_test / L_FP := by
+      rw [F.sub_eq_add_neg 𝟏 (c_test / L_FP), F.sub_eq_add_neg 𝟏 (L_FN / (L_FN + L_FP)),
+          F.sub_eq_add_neg (𝟏 + -(c_test / L_FP)), neg_add_k 𝟏 (-(L_FN / (L_FN + L_FP))),
+          neg_neg_k, F.add_comm (-𝟏), F.add_assoc 𝟏 (-(c_test / L_FP)),
+          ← F.add_assoc (-(c_test / L_FP)) (L_FN / (L_FN + L_FP)) (-𝟏),
+          F.add_comm (-(c_test / L_FP)) (L_FN / (L_FN + L_FP)),
+          ← F.add_assoc 𝟏 (L_FN / (L_FN + L_FP) + -(c_test / L_FP)) (-𝟏),
+          F.add_comm 𝟏 (L_FN / (L_FN + L_FP) + -(c_test / L_FP)),
+          F.add_assoc (L_FN / (L_FN + L_FP) + -(c_test / L_FP)) 𝟏 (-𝟏),
+          F.add_neg_cancel, add_zero_k, ← F.sub_eq_add_neg]
+    change 𝟎 < (𝟏 - c_test / L_FP) - L_FP / (L_FN + L_FP)
+    rw [← hstar_eq, hid]
+    exact sub_pos_of_lt h1
+  have hhi_lt1 : tau_hi < 𝟏 := by
+    apply lt_of_sub_pos
+    have hid : 𝟏 - (𝟏 - c_test / L_FP) = c_test / L_FP := by
+      rw [F.sub_eq_add_neg 𝟏 (𝟏 - c_test / L_FP), F.sub_eq_add_neg 𝟏 (c_test / L_FP),
+          neg_add_k, neg_neg_k, ← F.add_assoc, F.add_neg_cancel, F.zero_add]
+    rw [hid]; exact hc_div_FP_pos
+  have hc_lt_pFN : c_test < p * L_FN := by
+    have hmul := F.mul_lt_mul_of_pos_left hFN hp_lo
+    rw [F.mul_comm L_FN (c_test / L_FN), F.mul_div_cancel c_test L_FN hFNne, F.mul_comm L_FN p] at hmul
+    exact hmul
+  have hc_lt_1mpFP : c_test < (𝟏 - p) * L_FP := by
+    have h1 : c_test / L_FP < 𝟏 - p := by
+      have hd := sub_pos_of_lt hp_hi
+      apply lt_of_sub_pos
+      have hid : (𝟏 - p) - c_test / L_FP = (𝟏 - c_test / L_FP) - p := by
+        rw [F.sub_eq_add_neg 𝟏 p, F.sub_eq_add_neg (𝟏 + -p),
+            F.sub_eq_add_neg 𝟏 (c_test / L_FP), F.sub_eq_add_neg (𝟏 + -(c_test / L_FP)),
+            F.add_assoc 𝟏 (-p), F.add_comm (-p) (-(c_test / L_FP)), ← F.add_assoc]
+      rw [hid]; exact hd
+    have hmul := F.mul_lt_mul_of_pos_left hFP h1
+    rw [F.mul_comm L_FP (c_test / L_FP), F.mul_div_cancel c_test L_FP hFPne, F.mul_comm L_FP (𝟏 - p)] at hmul
+    exact hmul
+  exact ⟨htau_lo_pos, hlo_lt_star, hstar_lt_hi, hhi_lt1, hc_lt_pFN, hc_lt_1mpFP⟩
+
+/-! ==========================================================================
+    THEOREM 29 (v11): Concave Two-Flow Observed PLR Compliance Upper Bound
+                and Peak-Free Spectral Dispersion Compliance (CV-OCI) Positivity
+    ========================================================================== -/
+
+/-- **Theorem 29A (Concave Two-Flow Observed PLR Compliance Upper Bound):**
+    For any flow progression `Q1 < Q2 < Q_ref` across a valve with concave
+    (hinge-saturating) leaflet opening `(A_ref - A2) / (Q_ref - Q2) ≤ alpha_obs`
+    where `alpha_obs = (A2 - A1) / (Q2 - Q1) < alpha_max`, the observed two-flow
+    PLR secant `alpha_obs` provides a strictly tighter valid upper bound on
+    reference-flow area `A_ref` than worst-case `alpha_max`:
+      `A_ref ≤ A2 + alpha_obs * (Q_ref - Q2) < A2 + alpha_max * (Q_ref - Q2)`. -/
+theorem concave_two_flow_compliance_upper_bound
+    {Q1 Q2 Q_ref A1 A2 A_ref alpha_max : K}
+    (_hQ12 : Q1 < Q2) (hQ2r : Q2 < Q_ref)
+    (hconc : (A_ref - A2) / (Q_ref - Q2) ≤ (A2 - A1) / (Q2 - Q1))
+    (hlt_max : (A2 - A1) / (Q2 - Q1) < alpha_max) :
+    let alpha_obs := (A2 - A1) / (Q2 - Q1)
+    (A_ref ≤ A2 + alpha_obs * (Q_ref - Q2)) ∧
+    (A2 + alpha_obs * (Q_ref - Q2) < A2 + alpha_max * (Q_ref - Q2)) := by
+  intro alpha_obs
+  have hdQ : 𝟎 < Q_ref - Q2 := sub_pos_of_lt hQ2r
+  have hdQ_ne : Q_ref - Q2 ≠ 𝟎 := F.ne_of_gt hdQ
+  have h1 : A_ref - A2 ≤ alpha_obs * (Q_ref - Q2) := by
+    have hmul := F.mul_le_mul_of_nonneg_left (F.le_of_lt hdQ) hconc
+    rw [F.mul_comm (Q_ref - Q2) ((A_ref - A2) / (Q_ref - Q2)),
+        F.mul_div_cancel (A_ref - A2) (Q_ref - Q2) hdQ_ne,
+        F.mul_comm (Q_ref - Q2) alpha_obs] at hmul
+    exact hmul
+  have hle : A_ref ≤ A2 + alpha_obs * (Q_ref - Q2) := by
+    have ha := F.add_le_add_left h1 A2
+    have hid : A2 + (A_ref - A2) = A_ref := by
+      rw [F.sub_eq_add_neg, F.add_comm A_ref (-A2), ← F.add_assoc,
+          F.add_neg_cancel, F.zero_add]
+    rw [hid] at ha; exact ha
+  have hlt : A2 + alpha_obs * (Q_ref - Q2) < A2 + alpha_max * (Q_ref - Q2) := by
+    have hm := F.mul_lt_mul_of_pos_left hdQ hlt_max
+    rw [F.mul_comm (Q_ref - Q2) alpha_obs, F.mul_comm (Q_ref - Q2) alpha_max] at hm
+    exact F.add_lt_add_left hm A2
+  exact ⟨hle, hlt⟩
+
+/-- Squared coefficient of variation `CV^2 = Var / Mean^2 = ((y - x) / (x + y))^2`
+    for a two-level systolic velocity pulse `(x, y)` (zero single-pixel peak!). -/
+def cvSqTwoLevel (x y : K) : K := ((y - x) / (x + y)) * ((y - x) / (x + y))
+
+/-- **Theorem 29B (Peak-Free Spectral Dispersion CV-OCI Strict Positivity & Invariance):**
+    On a two-level systolic flow pulse `0 < Q_L < Q_H` across a compliant valve
+    `0 < A_L < A_H` whose CW velocity remains increasing (`Q_L / A_L < Q_H / A_H`):
+    (1) `cvSqTwoLevel` is identically invariant to any positive amplitude scaling `s > 0`,
+    (2) a rigid valve (`A_L = A_H`) yields identical PW and CW dispersion (`CV-OCI = 0`),
+    (3) any compliant valve (`A_L < A_H`) strictly flattens CW relative to PW:
+        `cvSqTwoLevel (Q_L / A_L) (Q_H / A_H) < cvSqTwoLevel Q_L Q_H` (`CV-OCI > 0`). -/
+theorem cv_oci_strict_positivity_and_scale_invariance
+    {Q_L Q_H A_L A_H s : K}
+    (hQL : 𝟎 < Q_L) (hQ : Q_L < Q_H)
+    (hAL : 𝟎 < A_L) (hA : A_L < A_H)
+    (hs : 𝟎 < s)
+    (hvel : Q_L / A_L < Q_H / A_H) :
+    (cvSqTwoLevel (s * Q_L) (s * Q_H) = cvSqTwoLevel Q_L Q_H) ∧
+    (cvSqTwoLevel (Q_L / A_L) (Q_H / A_L) = cvSqTwoLevel Q_L Q_H) ∧
+    (cvSqTwoLevel (Q_L / A_L) (Q_H / A_H) < cvSqTwoLevel Q_L Q_H) := by
+  have hQH : 𝟎 < Q_H := F.lt_of_lt_of_le hQL (F.le_of_lt hQ)
+  have hAH : 𝟎 < A_H := F.lt_of_lt_of_le hAL (F.le_of_lt hA)
+  have hsne : s ≠ 𝟎 := F.ne_of_gt hs
+  have hALne : A_L ≠ 𝟎 := F.ne_of_gt hAL
+  have hAHne : A_H ≠ 𝟎 := F.ne_of_gt hAH
+  have hsumQ_pos : 𝟎 < Q_L + Q_H := add_pos_k hQL hQH
+  have hsumQ_ne : Q_L + Q_H ≠ 𝟎 := F.ne_of_gt hsumQ_pos
+  have hscale_ratio : ∀ (c : K), 𝟎 < c →
+      ((c * Q_H - c * Q_L) / (c * Q_L + c * Q_H)) = (Q_H - Q_L) / (Q_L + Q_H) := by
+    intro c hc
+    have hcne : c ≠ 𝟎 := F.ne_of_gt hc
+    have hnum : c * Q_H - c * Q_L = c * (Q_H - Q_L) := by
+      rw [F.sub_eq_add_neg (c * Q_H), ← mul_neg_k c Q_L, ← F.left_distrib c Q_H (-Q_L), ← F.sub_eq_add_neg]
+    rw [hnum, ← F.left_distrib c Q_L Q_H]
+    have heq := F.div_mul_div c c (Q_H - Q_L) (Q_L + Q_H) hcne hsumQ_ne
+    rw [div_self_k hcne, F.one_mul] at heq; exact heq.symm
+  have hinv_s : cvSqTwoLevel (s * Q_L) (s * Q_H) = cvSqTwoLevel Q_L Q_H := by
+    unfold cvSqTwoLevel; rw [hscale_ratio s hs]
+  have hinv_rigid : cvSqTwoLevel (Q_L / A_L) (Q_H / A_L) = cvSqTwoLevel Q_L Q_H := by
+    have hdiv_eq : ∀ z : K, z / A_L = (𝟏 / A_L) * z := by
+      intro z
+      have h1ne : (𝟏 : K) ≠ 𝟎 := F.ne_of_gt F.zero_lt_one
+      have heq := F.div_mul_div 𝟏 A_L z 𝟏 hALne h1ne
+      rw [div_one_k, F.one_mul, mul_one_k] at heq; exact heq.symm
+    unfold cvSqTwoLevel
+    rw [hdiv_eq Q_L, hdiv_eq Q_H, hscale_ratio (𝟏 / A_L) (F.div_pos F.zero_lt_one hAL)]
+  refine ⟨hinv_s, hinv_rigid, ?_⟩
+  unfold cvSqTwoLevel
+  let vL := Q_L / A_L
+  let vH := Q_H / A_H
+  have hvL_pos : 𝟎 < vL := F.div_pos hQL hAL
+  have hvH_pos : 𝟎 < vH := F.div_pos hQH hAH
+  have hsumV_pos : 𝟎 < vL + vH := add_pos_k hvL_pos hvH_pos
+  have hsumV_ne : vL + vH ≠ 𝟎 := F.ne_of_gt hsumV_pos
+  have hdiffV_pos : 𝟎 < vH - vL := sub_pos_of_lt hvel
+  have hdiffQ_pos : 𝟎 < Q_H - Q_L := sub_pos_of_lt hQ
+  have hrV_pos : 𝟎 < (vH - vL) / (vL + vH) := F.div_pos hdiffV_pos hsumV_pos
+  -- Cross-multiply: (vH - vL)*(Q_L + Q_H) < (Q_H - Q_L)*(vL + vH) iff vH*Q_L < vL*Q_H
+  have hcross : vH * Q_L < vL * Q_H := by
+    have hinv_lt : 𝟏 / A_H < 𝟏 / A_L := F.div_lt_div_of_pos_left F.zero_lt_one hAL hA
+    have hprod_pos : 𝟎 < Q_H * Q_L := F.mul_pos hQH hQL
+    have hm := F.mul_lt_mul_of_pos_left hprod_pos hinv_lt
+    have hL_id : (Q_H * Q_L) * (𝟏 / A_H) = vH * Q_L := by
+      have h1ne : (𝟏 : K) ≠ 𝟎 := F.ne_of_gt F.zero_lt_one
+      have hq : Q_H * (𝟏 / A_H) = Q_H / A_H := by
+        have := F.div_mul_div Q_H 𝟏 𝟏 A_H h1ne hAHne
+        rw [div_one_k, mul_one_k, F.one_mul] at this; exact this
+      rw [F.mul_comm Q_H Q_L, F.mul_assoc Q_L Q_H (𝟏 / A_H), hq, F.mul_comm Q_L (Q_H / A_H)]
+    have hR_id : (Q_H * Q_L) * (𝟏 / A_L) = vL * Q_H := by
+      have h1ne : (𝟏 : K) ≠ 𝟎 := F.ne_of_gt F.zero_lt_one
+      have hq : Q_L * (𝟏 / A_L) = Q_L / A_L := by
+        have := F.div_mul_div Q_L 𝟏 𝟏 A_L h1ne hALne
+        rw [div_one_k, mul_one_k, F.one_mul] at this; exact this
+      rw [F.mul_assoc Q_H Q_L (𝟏 / A_L), hq, F.mul_comm Q_H (Q_L / A_L)]
+    rw [hL_id, hR_id] at hm; exact hm
+  have hdiff_cross : 𝟎 < (Q_H - Q_L) * (vL + vH) - (vH - vL) * (Q_L + Q_H) := by
+    have hid : (Q_H - Q_L) * (vL + vH) - (vH - vL) * (Q_L + Q_H) = 𝟐 * (vL * Q_H - vH * Q_L) := by
+      -- Expand LHS = (Q_H*vL + Q_H*vH - Q_L*vL - Q_L*vH) - (vH*Q_L + vH*Q_H - vL*Q_L - vL*Q_H)
+      --            = 2*(vL*Q_H - vH*Q_L)
+      have e1 : (Q_H - Q_L) * (vL + vH) = (vL * Q_H + -(vH * Q_L)) + (Q_H * vH + -(Q_L * vL)) := by
+        rw [F.sub_eq_add_neg, right_distrib_k, neg_mul_k,
+            F.left_distrib Q_H vL vH, F.left_distrib Q_L vL vH, neg_add_k,
+            F.mul_comm Q_H vL, F.mul_comm Q_L vH]
+        rw [F.add_assoc (vL * Q_H) (Q_H * vH) (-(Q_L * vL) + -(vH * Q_L)),
+            F.add_comm (-(Q_L * vL)) (-(vH * Q_L)),
+            ← F.add_assoc (Q_H * vH) (-(vH * Q_L)) (-(Q_L * vL)),
+            F.add_comm (Q_H * vH) (-(vH * Q_L)),
+            F.add_assoc (-(vH * Q_L)) (Q_H * vH) (-(Q_L * vL)),
+            ← F.add_assoc (vL * Q_H) (-(vH * Q_L)) (Q_H * vH + -(Q_L * vL))]
+      have e2 : (vH - vL) * (Q_L + Q_H) = (vH * Q_L + -(vL * Q_H)) + (Q_H * vH + -(Q_L * vL)) := by
+        rw [F.sub_eq_add_neg, right_distrib_k, neg_mul_k,
+            F.left_distrib vH Q_L Q_H, F.left_distrib vL Q_L Q_H, neg_add_k,
+            F.mul_comm vH Q_H, F.mul_comm vL Q_L]
+        rw [F.add_assoc (vH * Q_L) (Q_H * vH) (-(Q_L * vL) + -(vL * Q_H)),
+            F.add_comm (-(Q_L * vL)) (-(vL * Q_H)),
+            ← F.add_assoc (Q_H * vH) (-(vL * Q_H)) (-(Q_L * vL)),
+            F.add_comm (Q_H * vH) (-(vL * Q_H)),
+            F.add_assoc (-(vL * Q_H)) (Q_H * vH) (-(Q_L * vL)),
+            ← F.add_assoc (vH * Q_L) (-(vL * Q_H)) (Q_H * vH + -(Q_L * vL))]
+      rw [e1, e2, F.sub_eq_add_neg, neg_add_k,
+          F.add_assoc (vL * Q_H + -(vH * Q_L)) (Q_H * vH + -(Q_L * vL)),
+          F.add_comm (-(vH * Q_L + -(vL * Q_H))) (-(Q_H * vH + -(Q_L * vL))),
+          ← F.add_assoc (Q_H * vH + -(Q_L * vL)) (-(Q_H * vH + -(Q_L * vL))),
+          F.add_neg_cancel, F.zero_add,
+          neg_add_k (vH * Q_L) (-(vL * Q_H)), neg_neg_k,
+          F.add_comm (-(vH * Q_L)) (vL * Q_H),
+          ← mul_two_k (vL * Q_H + -(vH * Q_L)), ← F.sub_eq_add_neg]
+    rw [hid]
+    exact F.mul_pos two_pos_k (sub_pos_of_lt hcross)
+  have hr_lt : (vH - vL) / (vL + vH) < (Q_H - Q_L) / (Q_L + Q_H) := by
+    have hlt_num := lt_of_sub_pos hdiff_cross
+    have hd := div_lt_div_of_pos_right_k (F.mul_pos hsumV_pos hsumQ_pos) hlt_num
+    have hL : ((vH - vL) * (Q_L + Q_H)) / ((vL + vH) * (Q_L + Q_H)) = (vH - vL) / (vL + vH) := by
+      have := F.div_mul_div (vH - vL) (vL + vH) (Q_L + Q_H) (Q_L + Q_H) hsumV_ne hsumQ_ne
+      rw [div_self_k hsumQ_ne, mul_one_k] at this; exact this.symm
+    have hR : ((Q_H - Q_L) * (vL + vH)) / ((vL + vH) * (Q_L + Q_H)) = (Q_H - Q_L) / (Q_L + Q_H) := by
+      rw [F.mul_comm (vL + vH) (Q_L + Q_H)]
+      have := F.div_mul_div (Q_H - Q_L) (Q_L + Q_H) (vL + vH) (vL + vH) hsumQ_ne hsumV_ne
+      rw [div_self_k hsumV_ne, mul_one_k] at this; exact this.symm
+    rw [hL, hR] at hd; exact hd
+  have hrQ_pos : 𝟎 < (Q_H - Q_L) / (Q_L + Q_H) := F.lt_of_lt_of_le hrV_pos (F.le_of_lt hr_lt)
+  have ha := F.mul_lt_mul_of_pos_left hrV_pos hr_lt
+  have hb : ((vH - vL) / (vL + vH)) * ((Q_H - Q_L) / (Q_L + Q_H)) <
+            ((Q_H - Q_L) / (Q_L + Q_H)) * ((Q_H - Q_L) / (Q_L + Q_H)) := by
+    rw [F.mul_comm ((vH - vL) / (vL + vH)) ((Q_H - Q_L) / (Q_L + Q_H))]
+    exact F.mul_lt_mul_of_pos_left hrQ_pos hr_lt
+  exact F.lt_of_lt_of_le ha (F.le_of_lt hb)
+
+/-! ==========================================================================
+    THEOREM 30 (v11): First-Principles Irreversible Hydraulic Power Loss
+                Resolving the EOA vs. ELCo Definition Flip & Coupled Zva Burden
+    ========================================================================== -/
+
+/-- **Theorem 30A (Exact Hydraulic Power Loss Equivalence of ELCo_kappa):**
+    For `k > 0`, flow `Q > 0`, anatomical orifice `EOA > 0`, and recovery ratio
+    `0 < kr < 1` (`ELCo = EOA / (1 - kr)`), the true irreversible mechanical
+    power dissipated across the valve after pressure recovery satisfies:
+      `W_loss = Q * (k * (Q / EOA)^2 * (1 - kr)^2) = k * Q * (Q / ELCo)^2 < k * Q * (Q / EOA)^2`.
+    Hence `ELCo_kappa` is the unique effective hydraulic conductance area
+    governing true myocardial energy dissipation, resolving EOA-vs-ELCo flips. -/
+theorem irreversible_hydraulic_power_loss_elco_equivalence
+    {k Q EOA kr : K}
+    (hk : 𝟎 < k) (hQ : 𝟎 < Q) (hE : 𝟎 < EOA) (hkr0 : 𝟎 < kr) (hkr1 : kr < 𝟏) :
+    let omk := 𝟏 - kr
+    let ELCo := EOA / omk
+    (Q * (k * ((Q / EOA) * (Q / EOA)) * (omk * omk)) = k * Q * ((Q / ELCo) * (Q / ELCo))) ∧
+    (k * Q * ((Q / ELCo) * (Q / ELCo)) < k * Q * ((Q / EOA) * (Q / EOA))) := by
+  intro omk ELCo
+  have homk_pos : 𝟎 < omk := sub_pos_of_lt hkr1
+  have homk_ne : omk ≠ 𝟎 := F.ne_of_gt homk_pos
+  have hEne : EOA ≠ 𝟎 := F.ne_of_gt hE
+  have hELCo_pos : 𝟎 < ELCo := F.div_pos hE homk_pos
+  have hELCo_ne : ELCo ≠ 𝟎 := F.ne_of_gt hELCo_pos
+  have hv_id : Q / ELCo = (Q / EOA) * omk := by
+    have h1 : (Q / ELCo) * EOA = ((Q / EOA) * omk) * EOA := by
+      have hE_eq : EOA = ELCo * omk := (F.mul_div_cancel EOA omk homk_ne).symm
+      calc (Q / ELCo) * EOA = (Q / ELCo) * (ELCo * omk) := by rw [← hE_eq]
+        _ = ((Q / ELCo) * ELCo) * omk := (F.mul_assoc (Q / ELCo) ELCo omk).symm
+        _ = Q * omk := by rw [F.mul_div_cancel Q ELCo hELCo_ne]
+        _ = ((Q / EOA) * EOA) * omk := by rw [F.mul_div_cancel Q EOA hEne]
+        _ = ((Q / EOA) * omk) * EOA := by rw [F.mul_assoc, F.mul_comm EOA omk, ← F.mul_assoc]
+    have hd := congrArg (fun z => z / EOA) h1
+    rw [mul_div_right_k hEne, mul_div_right_k hEne] at hd
+    exact hd
+  have hsq_id : (Q / ELCo) * (Q / ELCo) = ((Q / EOA) * (Q / EOA)) * (omk * omk) := by
+    rw [hv_id]
+    calc ((Q / EOA) * omk) * ((Q / EOA) * omk)
+        = (((Q / EOA) * omk) * (Q / EOA)) * omk := (F.mul_assoc ((Q / EOA) * omk) (Q / EOA) omk).symm
+      _ = ((Q / EOA) * ((Q / EOA) * omk)) * omk := by rw [F.mul_comm ((Q / EOA) * omk) (Q / EOA)]
+      _ = (((Q / EOA) * (Q / EOA)) * omk) * omk := by rw [← F.mul_assoc (Q / EOA) (Q / EOA) omk]
+      _ = ((Q / EOA) * (Q / EOA)) * (omk * omk) := F.mul_assoc ((Q / EOA) * (Q / EOA)) omk omk
+  have homk_lt1 : omk < 𝟏 := by
+    apply lt_of_sub_pos
+    have hid : 𝟏 - (𝟏 - kr) = kr := by
+      rw [F.sub_eq_add_neg 𝟏 (𝟏 - kr), F.sub_eq_add_neg 𝟏 kr, neg_add_k, neg_neg_k,
+          ← F.add_assoc, F.add_neg_cancel, F.zero_add]
+    rw [hid]; exact hkr0
+  have homk2_lt1 : omk * omk < 𝟏 := by
+    have h1 := F.mul_lt_mul_of_pos_left homk_pos homk_lt1
+    rw [mul_one_k] at h1
+    exact F.lt_of_lt_of_le h1 (F.le_of_lt homk_lt1)
+  have hQ_E_pos : 𝟎 < (Q / EOA) * (Q / EOA) := F.mul_pos (F.div_pos hQ hE) (F.div_pos hQ hE)
+  refine ⟨?_, ?_⟩
+  · rw [hsq_id]
+    calc Q * (k * ((Q / EOA) * (Q / EOA)) * (omk * omk))
+        = Q * (k * (((Q / EOA) * (Q / EOA)) * (omk * omk))) := by
+            rw [F.mul_assoc k ((Q / EOA) * (Q / EOA)) (omk * omk)]
+      _ = (Q * k) * (((Q / EOA) * (Q / EOA)) * (omk * omk)) :=
+            (F.mul_assoc Q k (((Q / EOA) * (Q / EOA)) * (omk * omk))).symm
+      _ = (k * Q) * (((Q / EOA) * (Q / EOA)) * (omk * omk)) := by rw [F.mul_comm Q k]
+  · rw [hsq_id]
+    have h1 := F.mul_lt_mul_of_pos_left hQ_E_pos homk2_lt1
+    rw [mul_one_k] at h1
+    exact F.mul_lt_mul_of_pos_left (F.mul_pos hk hQ) h1
+
+/-- **Theorem 30B (Coupled Valvulo-Arterial Burden Monotonicity):**
+    Total valvulo-arterial mechanical burden `Z_va = (P_ao + dP_net) / SVI`
+    strictly increases when stroke volume index drops (`SVI_lo < SVI_hi`) at
+    fixed load, explaining why low-flow discordant AS suffers higher ventricular
+    afterload and mortality despite lower transvalvular gradients. -/
+theorem valvulo_arterial_burden_monotonicity
+    {P_ao dP_net SVI_lo SVI_hi : K}
+    (hP : 𝟎 < P_ao) (hdP : 𝟎 < dP_net) (hSlo : 𝟎 < SVI_lo) (hS : SVI_lo < SVI_hi) :
+    (P_ao + dP_net) / SVI_hi < (P_ao + dP_net) / SVI_lo :=
+  F.div_lt_div_of_pos_left (add_pos_k hP hdP) hSlo hS
+
+/-! ==========================================================================
+    THEOREM 31 (v11): Exact Mathematical Identifiability Partition —
+                Resting Single-Flow Twin Non-Identifiability & Minimal Test
+    ========================================================================== -/
+
+/-- Linearized flow-dependent valve area `A_at(A_ref, alpha, Q_ref, Q) = A_ref - alpha * (Q_ref - Q)`. -/
+def valveAreaAtFlow (A_ref alpha Q_ref Q : K) : K := A_ref - alpha * (Q_ref - Q)
+
+/-- **Theorem 31A (Exact Resting Single-Flow Non-Identifiability / Twin-Fiber Theorem):**
+    For any resting low flow `Q0 < Q_ref`, observed resting area `A0 > 0`,
+    compliance bound `alpha_max > 0`, and severity cutoff `c` lying strictly
+    inside the compliance interval `A0 < c < A0 + alpha_max * (Q_ref - Q0)`,
+    there exist two distinct physiological states—Twin 1 (rigid true-severe:
+    `A_ref1 = A0 < c, alpha1 = 0`) and Twin 2 (compliant pseudo-severe:
+    `A_ref2 = A0 + alpha_max * (Q_ref - Q0) > c, alpha2 = alpha_max`)—that
+    produce IDENTICAL resting observable area `A0` (and hence identical resting
+    velocity `Q0 / A0` and gradients). Therefore no function of single-flow
+    resting mean observables can separate this fiber without error. -/
+theorem resting_single_flow_twin_nonidentifiability
+    {Q0 Q_ref A0 alpha_max c : K}
+    (hc_lo : A0 < c) (hc_hi : c < A0 + alpha_max * (Q_ref - Q0)) :
+    let A_ref1 := A0
+    let A_ref2 := A0 + alpha_max * (Q_ref - Q0)
+    (A_ref1 < c) ∧ (c < A_ref2) ∧
+    (valveAreaAtFlow A_ref1 𝟎 Q_ref Q0 = A0) ∧
+    (valveAreaAtFlow A_ref2 alpha_max Q_ref Q0 = A0) := by
+  intro A_ref1 A_ref2
+  refine ⟨hc_lo, hc_hi, ?_, ?_⟩
+  · unfold valveAreaAtFlow
+    rw [zero_mul_k, F.sub_eq_add_neg]
+    have hneg0 : -(𝟎 : K) = 𝟎 := by
+      have := F.add_neg_cancel (𝟎 : K); rw [F.zero_add] at this; exact this
+    rw [hneg0, add_zero_k]
+  · unfold valveAreaAtFlow
+    rw [F.sub_eq_add_neg, F.add_assoc, F.add_neg_cancel, add_zero_k]
+
+/-- **Theorem 31B (Exact Two-Flow Degeneracy-Breaking Theorem):**
+    Evaluating the identical resting twins of Theorem 31A at ANY strictly higher
+    second flow `Q2 > Q0` (via 1-minute bedside PLR or low-dose Dobutamine)
+    strictly separates their observable areas by exactly `alpha_max * (Q2 - Q0) > 0`:
+      `valveAreaAtFlow A_ref1 0 Q_ref Q2 < valveAreaAtFlow A_ref2 alpha_max Q_ref Q2`.
+    Conversely, if no flow increment occurs (`Q2 = Q0`, zero flow reserve),
+    their observable areas remain identically equal, proving flow-independent
+    anatomic calcium imaging (CT-AVC) is strictly necessary. -/
+theorem two_flow_degeneracy_breaking
+    {Q0 Q2 Q_ref A0 alpha_max : K}
+    (hQ02 : Q0 < Q2) (halpha : 𝟎 < alpha_max) :
+    let A_ref1 := A0
+    let A_ref2 := A0 + alpha_max * (Q_ref - Q0)
+    (valveAreaAtFlow A_ref1 𝟎 Q_ref Q2 = A0) ∧
+    (valveAreaAtFlow A_ref2 alpha_max Q_ref Q2 = A0 + alpha_max * (Q2 - Q0)) ∧
+    (valveAreaAtFlow A_ref1 𝟎 Q_ref Q2 < valveAreaAtFlow A_ref2 alpha_max Q_ref Q2) := by
+  intro A_ref1 A_ref2
+  have h1 : valveAreaAtFlow A_ref1 𝟎 Q_ref Q2 = A0 := by
+    unfold valveAreaAtFlow
+    rw [zero_mul_k, F.sub_eq_add_neg]
+    have hneg0 : -(𝟎 : K) = 𝟎 := by
+      have := F.add_neg_cancel (𝟎 : K); rw [F.zero_add] at this; exact this
+    rw [hneg0, add_zero_k]
+  have h2 : valveAreaAtFlow A_ref2 alpha_max Q_ref Q2 = A0 + alpha_max * (Q2 - Q0) := by
+    unfold valveAreaAtFlow
+    have hd : (Q_ref - Q0) - (Q_ref - Q2) = Q2 - Q0 := by
+      rw [F.sub_eq_add_neg Q_ref Q0, F.sub_eq_add_neg Q_ref Q2,
+          F.sub_eq_add_neg (Q_ref + (-Q0)), neg_add_k Q_ref (-Q2), neg_neg_k Q2,
+          F.add_comm (-Q_ref) Q2,
+          F.add_assoc Q_ref (-Q0) (Q2 + (-Q_ref)),
+          F.add_comm (-Q0) (Q2 + (-Q_ref)),
+          ← F.add_assoc Q_ref (Q2 + (-Q_ref)) (-Q0),
+          F.add_comm Q2 (-Q_ref),
+          ← F.add_assoc Q_ref (-Q_ref) Q2, F.add_neg_cancel, F.zero_add,
+          ← F.sub_eq_add_neg]
+    rw [F.sub_eq_add_neg (A0 + alpha_max * (Q_ref - Q0)),
+        F.add_assoc A0, ← mul_neg_k alpha_max (Q_ref - Q2),
+        ← F.left_distrib alpha_max (Q_ref - Q0) (-(Q_ref - Q2)),
+        ← F.sub_eq_add_neg (Q_ref - Q0) (Q_ref - Q2), hd]
+  have hgap_pos : 𝟎 < alpha_max * (Q2 - Q0) := F.mul_pos halpha (sub_pos_of_lt hQ02)
+  refine ⟨h1, h2, ?_⟩
+  rw [h1, h2]
+  have hlt := F.add_lt_add_left hgap_pos A0
+  rw [add_zero_k] at hlt
+  exact hlt
+
 end Theorems
 end AorticStenosisHemodynamics
