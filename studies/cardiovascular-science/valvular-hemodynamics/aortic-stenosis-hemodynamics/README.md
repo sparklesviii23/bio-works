@@ -4,13 +4,13 @@
 
 **Pomirleanu Vlad-Andrei** · December 2026 · draft
 
-**[Research paper · 26 pages (PDF)](paper/main.pdf)** · [LaTeX source](paper/main.tex) · [Lean 4 proofs](formal/AorticStenosisFluidTheorems.lean) · [Scripts](scripts/) · [Audit logs](audit/) · [SHA-256 manifest](SHA256SUMS.txt)
+**[Research paper · 32 pages (PDF)](paper/main.pdf)** · [LaTeX source](paper/main.tex) · [Lean 4 proofs](formal/AorticStenosisFluidTheorems.lean) · [Scripts](scripts/) · [Audit logs](audit/) · [SHA-256 manifest](SHA256SUMS.txt)
 
 ---
 
 **Between 30% and 46% of patients evaluated for severe aortic stenosis have discordant echocardiography reports: an aortic valve area below 1.0 cm² paired with a mean pressure gradient below 40 mmHg.** This contradiction delays or distorts transcatheter and surgical valve replacement (TAVR/SAVR) decisions, disproportionately affecting women and low-flow patients.
 
-Rather than patching equation failures with empirical cutpoint workarounds, this study solves the underlying fluid-mechanics inverse problem from first principles. Eleven mathematical theorems (19 statements) are machine-checked in Lean 4 with zero placeholders, coupled to an unsteady Navier--Stokes and 3-element Windkessel cardiovascular simulator, and evaluated against five real open-access cohorts and 3D CFD datasets totaling over 9,600 patients and 309 patient-specific 3D CFD flows (`ValveValid` $N=402$ pre-TAVI CT, Charité Berlin Figshare `19478117` $N=103$ real AS patients / 309 3D CFD cases, Ha et al.\ 4D-Flow MRI, Abbas et al.\ $N=808$ paired simultaneous catheterization vs.\ echo, and NEDA $N=8{,}162$ severe AS patients). Thirteen adversarial attacks across two audit rounds are documented transparently.
+Rather than patching equation failures with empirical cutpoint workarounds, this study solves the underlying fluid-mechanics inverse problem from first principles. **Fifteen mathematical theorems (23 statements)** are machine-checked in Lean 4 with zero placeholders, coupled to an unsteady Navier--Stokes, 2nd-order FSI leaflet, Weissler coronary viability, Venturi dynamic SAM, and 3-element Windkessel cardiovascular simulator, and evaluated against five real open-access cohorts and 3D CFD datasets totaling over 9,600 patients and 309 patient-specific 3D CFD flows (`ValveValid` $N=402$ pre-TAVI CT, Charité Berlin Figshare `19478117` $N=103$ real AS patients / 309 3D CFD cases, Ha et al.\ 4D-Flow MRI, Abbas et al.\ $N=808$ paired simultaneous catheterization vs.\ echo, and NEDA $N=8{,}162$ severe AS patients). **Eighteen adversarial attacks across three audit rounds** are documented transparently.
 
 ## Key findings at a glance
 
@@ -24,6 +24,10 @@ Rather than patching equation failures with empirical cutpoint workarounds, this
 | Why do post-TAVR BEV and SEV valves diverge more on echo than clinically? | In SMART-matched small annuli ($\le 430\,\mathrm{mm}^2$), STJ pressure recovery drives a $1.85\times$ BEV echo/cath gap ($15.6$ vs.\ $8.4$\,mmHg) and causes echo to overcall severe BEV PPM **9.9-fold** ($9.9\% \to 1.0\%$ after STJ PR correction; Theorem 10). | Reconciles SMART *NEJM* 2024 (32.2\% vs.\ 3.2\% echo $\ge 20$\,mmHg yet 10.6\% vs.\ 9.4\% noninferior 12-month events) and van den Dorpel 2025. |
 | Can pre-TAVR physics predict post-TAVR blood pressure surge & EF recovery? | Pre-TAVR valvular energy share $\Phi_v = \Delta P_{\mathrm{net}}/(\mathrm{MAP}+\Delta P_{\mathrm{net}})$ (Theorem 9) separates pure valvular hypertrophied AS ($\Phi_v=37.7\%$: $+13.9$\,mmHg $\Delta$SBP, $+3.0$\,pp LVEF) from stiff-aorta weak-LV patients ($\Phi_v=8.1\%$: $+1.7$\,mmHg, $+0.7$\,pp LVEF). | Stress-tested across 0\%, 15\%, and 25\% baroreflex vasodilation (Attack #10), matching Perlman, Yotti, and Lindman/PARTNER phenotypes. |
 | How do we fix obesity and petite-woman indexing bias? | Raw BSA indexing inflates false-positive severe AS to **73.4%** in Class II/III obesity and **48.3%** in petite women (Theorem 11). Non-circular **Allometric-Metabolic UHVI** ($H_{\mathrm{eff}}^2$) achieves **87.0%** overall accuracy and slashes obesity FP to **0.3%** and petite-woman FP to **1.4%**. | Evaluated non-circularly against independent metabolic cardiac-output truth across 8,000 patients (Attack #11). |
+| Can routine echo detect extreme 3D aortic wall shear stress in non-dilated aortas? | Across all **309 real 3D CT-CFD aortas** (100\% non-dilated $<45$\,mm, yet 40.5\% $>30$\,Pa), surgical diameter is a **0.484 coin flip** and laminar Poiseuille has 30.99\,Pa MAE. Patient-grouped OOF **`UHVI-WSS`** reaches **MAE 5.79\,Pa** ($r=0.924$, $\rho=0.938$) and **AUROC 0.963** (**0.959** under clinical noise; Theorem 12). | Directly validated out-of-fold on 103 real Charité Berlin AS patients (Figshare `19478117`; Attack #14). |
+| Does real 2nd-order leaflet inertia/viscous lag break resting `IB-OCI`? | Viscous damping biases upstroke high ($+23.8\%$) and downstroke low ($+14.4\%$), but symmetric averaging (**`Sym-IB-OCI`**, Theorem 13) cancels viscous lag cleanly ($+1.2\%$ rigid vs.\ $+18.9\%$ heavy-lag flexible) and holds **AUROC 0.991** under 5-beat breath-hold ECG alignment (Attack #15). | Single-beat non-simultaneous drops to 0.889 under $\pm 5\%$ respiratory drift; 5-beat breath-hold restores 0.991. |
+| Why do asymptomatic severe AS patients suffer silent coronary ischemia & how does $4v^2$ distort risk? | Weissler diastolic-collapse engine reproduces Buckberg $\mathrm{SEVR} = \mathrm{DPTI}/\mathrm{SPTI}$ dropping from **1.799** (mild) to **0.482** (critical + tachycardia, $<0.50$ ischemic). Simplified $4v^2$ biases SEVR low by **$-0.054$ to $-0.134$** (Theorem 14), while **`UHVI-SEVR`** tracks invasive SEVR within **$\le 0.010$**. | Pass-1 fixed-duty-cycle elastance was audited and excluded (Attack #16); replaced with physiological Weissler $T_{\mathrm{sys}}$. |
+| Can echo predict post-TAVR "suicide LV" (tandem AS + dynamic SAM) and how is it rescued? | Removing the fixed valve surges early-systolic flow ($347 \to 647$\,mL/s, Theorem 15), locking **41.2\,mmHg** dynamic Venturi SAM. Resting CW Doppler is blinded (**`EL-SAR` AUROC 0.540**, excluded), whereas **subvalvular PW LVOT velocity reaches AUROC 0.943**, and preload + $\beta$-blocker + phenylephrine abolishes SAM by **99.3%** ($41.2 \to 0.3$\,mmHg). | Audited across Pass-1 cavity bug & CW blinding (Attacks #17 & #17B) with $+6\%$ Doppler noise. |
 
 ---
 
@@ -87,15 +91,31 @@ Every figure below is generated directly from the verified cohort tables, Navier
 
 ---
 
+### 8. Real 309-case 3D wall shear stress (`UHVI-WSS`) & 2nd-order FSI leaflet hysteresis (Theorems 12--13)
+
+![Figure 8: 309 real 3D CT-CFD wall shear stress (UHVI-WSS) and 2nd-order FSI leaflet hysteresis cancellation](figures/dark/Fig8_v3_real309_wss_and_fsi_hysteresis.png)
+
+**What this shows:** Across all **309 real patient-specific 3D CT-CFD aortas (103 Charité Berlin AS patients)**—every single one below the 45 mm surgical dilation cutoff, yet 40.5\% exceeding 30 Pa—laminar Poiseuille pipe theory fails by 30.99 Pa while patient-grouped OOF **`UHVI-WSS`** tracks true 3D Navier--Stokes peak wall shear stress with **MAE 5.79 Pa** ($r=0.924$, $\rho=0.938$, **a**). Panel **b** proves surgical diameter is a **0.484 coin flip** for extreme shear, whereas `UHVI-WSS` achieves **AUROC 0.963** (**0.959** under clinical echo noise, Theorem 12). Panels **c--d** test 2nd-order FSI leaflet inertia and viscous damping (Theorem 13): symmetric upstroke--downstroke averaging (`Sym-IB-OCI`) cancels opposite-sign viscous lag cleanly ($+1.2\%$ rigid vs.\ $+18.9\%$ heavy-lag flexible) and holds **AUROC 0.991** under 5-beat breath-hold ECG alignment (Attack #15).
+
+---
+
+### 9. Weissler coronary ischemia (`UHVI-SEVR`) & tandem AS + dynamic SAM ("suicide LV") solver (Theorems 14--15)
+
+![Figure 9: Weissler diastolic-collapse coronary ischemia (UHVI-SEVR) and Venturi tandem AS + dynamic SAM suicide LV solver](figures/dark/Fig9_v3_coronary_sevr_and_suicide_lv.png)
+
+**What this shows:** Panel **a** maps Buckberg Subendocardial Viability Ratio ($\mathrm{SEVR} = \mathrm{DPTI}/\mathrm{SPTI}$) under physiological Weissler systolic-time scaling, showing monotonic diastolic compression toward ischemic collapse ($<0.50$) during tachycardia in severe AS. Panel **b** confirms Theorem 14 (Attack #16): simplified $4v^2$ artificially depresses SEVR by $-0.054$ to $-0.134$, whereas **`UHVI-SEVR`** tracks invasive SEVR within **$\le 0.010$**. Panels **c--d** solve tandem AS + dynamic SAM (Theorem 15, Attack #17B): removing the fixed valve surges early-systolic flow ($347 \to 647$\,mL/s) and locks a **41.2 mmHg** dynamic Venturi SAM gradient that preload + $\beta$-blockade + phenylephrine abolishes by **99.3%** ($0.3$\,mmHg); resting CW-only `EL-SAR` is blinded by the fixed valve (**0.540**, excluded), whereas **subvalvular PW LVOT velocity reaches AUROC 0.943**.
+
+---
+
 ## Replaying the checks
 
 Start inside `studies/cardiovascular-science/valvular-hemodynamics/aortic-stenosis-hemodynamics/`.
 
 ```sh
-# 1. Verify all 11 mathematical theorems (19 statements) in Lean 4:
+# 1. Verify all 15 mathematical theorems (23 statements) in Lean 4:
 elan run leanprover/lean4:v4.36.0 lean formal/AorticStenosisFluidTheorems.lean
 
-# 2. Replay all real-cohort analyses, 309-case 3D CFD, ODEs, 10k trial, audits & figures:
+# 2. Replay all real-cohort analyses, 309-case 3D CFD/WSS, FSI/SEVR/SAM ODEs, audits & figures:
 python3 -m venv .venv
 .venv/bin/python -m pip install numpy scipy pandas scikit-learn matplotlib
 .venv/bin/python scripts/01_real_cohorts_and_valvevalid_analysis.py
@@ -106,6 +126,10 @@ python3 -m venv .venv
 .venv/bin/python scripts/06_v2_real_cfd_and_five_extensions.py
 .venv/bin/python scripts/07_v2_hostile_audit2_and_refinements.py
 .venv/bin/python scripts/08_make_v2_figures_6_and_7.py
+.venv/bin/python scripts/09_v3_four_unsolved_frontiers.py
+.venv/bin/python scripts/10_v3_hostile_audit3_and_remediations.py
+.venv/bin/python scripts/11_v3_suicide_lv_venturi_remediation.py
+.venv/bin/python scripts/12_make_v3_figures_8_and_9.py
 
 # 3. Verify cryptographic SHA-256 integrity & recompile PDF:
 shasum -a 256 -c SHA256SUMS.txt

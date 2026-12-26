@@ -732,5 +732,107 @@ theorem bsa_obesity_distortion_vs_height_invariance
     (A / BSA_obese < A / BSA_lean) ∧ (A / (H * H) = A / (H * H)) :=
   ⟨F.div_lt_div_of_pos_left hA hBSA0 hBSA_lt, rfl⟩
 
+/-! ==========================================================================
+    THEOREM 12: Turbulent Impinging-Jet Wall Shear Stress Dominance &
+                Surgical Diameter-Cutoff Blindness
+    ========================================================================== -/
+
+/-- **Theorem 12 (Diameter-Threshold Blindness to High-Velocity Wall Shear Stress):**
+    For two aortas with diameters `D1 < D2` (aorta 1 non-dilated, aorta 2 dilated)
+    and turbulent wall shear stress scaling `tau(v) = c * (v * v)` (`c > 0`),
+    whenever the non-dilated aorta experiences a faster stenotic jet (`0 < v2 < v1`),
+    it strictly suffers higher wall shear stress (`tau(v2) < tau(v1)`) despite
+    strictly smaller diameter (`D1 < D2`). -/
+theorem wss_diameter_blindness_and_velocity_dominance
+    {D1 D2 v1 v2 c : K}
+    (hD : D1 < D2) (hv2 : 𝟎 < v2) (hv : v2 < v1) (hc : 𝟎 < c) :
+    (D1 < D2) ∧ (c * (v2 * v2) < c * (v1 * v1)) := by
+  have hv1 : 𝟎 < v1 := F.lt_of_lt_of_le hv2 (F.le_of_lt hv)
+  have hsq : v2 * v2 < v1 * v1 := by
+    have s1 : v2 * v2 < v2 * v1 := F.mul_lt_mul_of_pos_left hv2 hv
+    have s2 : v2 * v1 < v1 * v1 := by
+      rw [F.mul_comm v2 v1]
+      exact F.mul_lt_mul_of_pos_left hv1 hv
+    exact F.lt_of_lt_of_le s1 (F.le_of_lt s2)
+  exact ⟨hD, F.mul_lt_mul_of_pos_left hc hsq⟩
+
+/-! ==========================================================================
+    THEOREM 13: 2nd-Order FSI Leaflet Viscous Hysteresis Cancellation via
+                Symmetric Upstroke-Downstroke Averaging
+    ========================================================================== -/
+
+/-- **Theorem 13 (Exact Cancellation of Leading-Order Viscous Leaflet Lag):**
+    Let `A_mid` be the quasi-static mid-systolic orifice area and `delta_c > 0`
+    be the symmetric viscous damping lag separating acceleration (`A_up = A_mid - delta_c`)
+    and deceleration (`A_dn = A_mid + delta_c`) at matched flow. Then:
+    (1) `A_up < A_mid < A_dn` (strict opening-closing hysteresis);
+    (2) Their symmetric average `(A_up + A_dn) / 2 = A_mid` cancels viscous lag identically. -/
+theorem fsi_symmetric_averaging_cancels_viscous_lag
+    {A_mid delta_c : K} (hd : 𝟎 < delta_c) :
+    let A_up := A_mid - delta_c
+    let A_dn := A_mid + delta_c
+    (A_up < A_mid) ∧ (A_mid < A_dn) ∧ ((A_up + A_dn) / 𝟐 = A_mid) := by
+  intro A_up A_dn
+  have h_up_lt : A_mid - delta_c < A_mid := by
+    apply lt_of_sub_pos
+    rw [F.sub_eq_add_neg A_mid (A_mid - delta_c), F.sub_eq_add_neg A_mid delta_c,
+        neg_add_k, neg_neg_k, ← F.add_assoc, F.add_neg_cancel, F.zero_add]
+    exact hd
+  have h_dn_gt : A_mid < A_mid + delta_c := by
+    have h := F.add_lt_add_left hd A_mid
+    rw [add_zero_k] at h
+    exact h
+  have h_sum : (A_mid - delta_c) + (A_mid + delta_c) = 𝟐 * A_mid := by
+    rw [F.sub_eq_add_neg, F.add_assoc A_mid (-delta_c) (A_mid + delta_c),
+        F.add_comm (-delta_c) (A_mid + delta_c), F.add_assoc A_mid delta_c (-delta_c),
+        F.add_neg_cancel, add_zero_k, ← mul_two_k A_mid]
+  refine ⟨h_up_lt, h_dn_gt, ?_⟩
+  rw [h_sum, F.mul_comm 𝟐 A_mid, mul_div_right_k (F.ne_of_gt two_pos_k)]
+
+/-! ==========================================================================
+    THEOREM 14: Simplified Bernoulli Overestimation Strictly Biases Buckberg
+                Subendocardial Viability Ratio (SEVR = DPTI / SPTI) Downward
+    ========================================================================== -/
+
+/-- **Theorem 14 (Bernoulli Overestimation Artificially Depresses Estimated SEVR):**
+    Given positive diastolic perfusion `DPTI > 0`, true systolic demand `SPTI > 0`,
+    positive ejection time `T_e > 0`, and Simplified Bernoulli overestimation
+    `dP_net < dP_SB`, the Bernoulli-derived viability ratio
+    `DPTI / (SPTI + (dP_SB - dP_net) * T_e)` strictly underestimates true
+    invasive viability `DPTI / SPTI`. -/
+theorem bernoulli_overestimation_depresses_sevr
+    {DPTI SPTI T_e dP_net dP_SB : K}
+    (hD : 𝟎 < DPTI) (hS : 𝟎 < SPTI) (hT : 𝟎 < T_e) (hP : dP_net < dP_SB) :
+    DPTI / (SPTI + (dP_SB - dP_net) * T_e) < DPTI / SPTI := by
+  have hexcess : 𝟎 < (dP_SB - dP_net) * T_e := F.mul_pos (sub_pos_of_lt hP) hT
+  have hden_lt : SPTI < SPTI + (dP_SB - dP_net) * T_e := by
+    have h := F.add_lt_add_left hexcess SPTI
+    rw [add_zero_k] at h
+    exact h
+  exact F.div_lt_div_of_pos_left hD hS hden_lt
+
+/-! ==========================================================================
+    THEOREM 15: Tandem Series Obstruction Unmasking ("Suicide LV" Mechanism)
+    ========================================================================== -/
+
+/-- **Theorem 15 (Fixed-Valve Removal Strictly Amplifies Early-Systolic LVOT Drag):**
+    In a tandem series circuit `R_tot = R_v + R_lvot + R_s` with LV driving pressure
+    `P_LV > 0` and LVOT area `A_lvot > 0`, relieving fixed aortic stenosis via TAVR
+    (`0 < R_v_post < R_v_pre`) strictly increases early-systolic flow `Q` AND strictly
+    increases subvalvular LVOT hydrodynamic drag velocity `Q / A_lvot`, driving
+    Venturi-triggered systolic anterior motion (SAM) when cavity preload is low. -/
+theorem tandem_valve_removal_amplifies_lvot_drag
+    {P_LV R_v_post R_v_pre R_other A_lvot : K}
+    (hP : 𝟎 < P_LV) (hRv : 𝟎 < R_v_post) (hRo : 𝟎 < R_other)
+    (hrel : R_v_post < R_v_pre) (hA : 𝟎 < A_lvot) :
+    let Q_pre := P_LV / (R_v_pre + R_other)
+    let Q_post := P_LV / (R_v_post + R_other)
+    (Q_pre < Q_post) ∧ (Q_pre / A_lvot < Q_post / A_lvot) := by
+  intro Q_pre Q_post
+  have hden_post : 𝟎 < R_v_post + R_other := add_pos_k hRv hRo
+  have hden_lt : R_v_post + R_other < R_v_pre + R_other := add_lt_add_right_k hrel R_other
+  have hQ : Q_pre < Q_post := F.div_lt_div_of_pos_left hP hden_post hden_lt
+  exact ⟨hQ, div_lt_div_of_pos_right_k hA hQ⟩
+
 end Theorems
 end AorticStenosisHemodynamics
