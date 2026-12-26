@@ -68,15 +68,15 @@ Every figure below is rendered directly from the verified study tables and JSON 
 
 ![Figure 5: Real patch-clamp validation, MYH7 cross-bridge ODE, external cohorts, and 192 healthy MRI volunteers](figures/dark/Fig5_multiscale_simulators_and_external.png)
 
-**What this shows:** Independent external tests with zero overlapping training labels confirm that 3D physics captures real cellular physiology and hospital outcomes. In **a**, 3D $\mathrm{Na_v1.5}$ physics beats AlphaMissense on real wet-lab patch-clamp peak current collapse (0.796 vs.\ 0.691), persistent late current gain (0.732 vs.\ 0.702), and **429 unseen non-ClinVar-P/LP patients** (0.675 vs.\ 0.324 inverted). In **b**, a zero-parameter 3-state sarcomere cross-bridge ODE separates hypercontractile *MYH7* HCM (median 148.9% WT force) from hypocontractile DCM (12.0% WT, $p=5.2\times 10^{-4}$). Panel **c** confirms generalization to the CardioBoost holdout (AUROC 0.943, 100% NPV) and 331 unseen SHaRe HCM VUSs ($r = 0.490$, $p = 2\times 10^{-21}$). Panel **d** shows a **32-fold reduction in false-positive pathogenic overcalling** among 192 healthy cardiac MRI volunteers (0.5% vs.\ 16.1%).
+**What this shows:** Independent external tests with zero overlapping training labels confirm that 3D physics captures real cellular physiology and hospital outcomes. In **a**, 3D $\mathrm{Na_v1.5}$ physics beats AlphaMissense on real wet-lab patch-clamp peak current collapse (0.796 vs.\ 0.691), persistent late current gain (0.732 vs.\ 0.702), and **429 unseen non-ClinVar-P/LP patients** (0.675 vs.\ 0.324 inverted). In **b**, a zero-parameter 3-state sarcomere cross-bridge ODE separates hypercontractile *MYH7* HCM (median 148.9% WT force) from hypocontractile DCM (12.0% WT, $p=5.2\times 10^{-4}$). Panel **c** confirms generalization to the CardioBoost holdout (AUROC 0.943, 100% NPV) and 331 unseen SHaRe HCM VUSs ($r = 0.490$, $p = 2\times 10^{-21}$). Panel **d** shows a **31-fold lower positive prediction rate** among 192 healthy cardiac MRI volunteers (1/192 = 0.52% vs.\ 31/192 = 16.1%).
 
 ---
 
-### 6. Complete anatomy of the VUS wall and individual penetrance spread (Theorem 6)
+### 6. Five-stratum decomposition of uncertain variants and penetrance spread (Theorem 6)
 
-![Figure 6: Five-stratum Bayesian VUS wall anatomy, Theorem 6 variance decomposition, and 10,000-carrier penetrance curves](figures/dark/Fig6_bayesian_vus_anatomy_and_penetrance.png)
+![Figure 6: Five-stratum Bayesian decomposition of uncertain variants, Theorem 6 variance decomposition, and 10,000-carrier penetrance curves](figures/dark/Fig6_bayesian_vus_anatomy_and_penetrance.png)
 
-**What this shows:** Integrating calibrated Bayesian evidence, GRCh38 splicing, and ancestry $\FAF$ resolves **33.3% (3,270/9,818)** of VUS/conflicting variants definitively (**a**), triages another 45.9% into VUS-Hot (17.8%) and VUS-Cold (28.1%), and isolates a compact **20.8% (2,044-variant) true indeterminate core**. Panel **b** illustrates Theorem 6: the rare mutation accounts for 15.5%--24.0% of carrier liability variance, polygenic background adds 17.5%--18.0%, and clinical/environmental factors add 20.5%--25.5%. Consequently (**c**), age-60 disease probability for the *exact same* mutation spans 15.0%--97.6% for *MYH7* p.Arg403Pro (6.5$\times$) and 0.1%--20.4% for *SCN5A* p.Arg225Trp (205$\times$) depending on polygenic background.
+**What this shows:** Integrating calibrated Bayesian evidence, GRCh38 splicing, and ancestry $\FAF$ yields high-confidence computational classifications for **33.3% (3,270/9,818)** in baseline Mode 2 (**33.7% / 3,304** with orthogonal `PM5`) (**a**), triages another 45.9% into leaning pathogenic (17.8%) and leaning benign (28.1%), and isolates **20.8% (2,044) residual uncertain variants**. Panel **b** illustrates calibrated carrier liability variance decomposition (Theorem 6): the primary mutation accounts for 15.5%--24.0% of population liability variance, polygenic background adds 17.5%--18.0%, and clinical/environmental factors add 20.5%--25.5%. Consequently (**c**), age-60 disease probability for the *exact same* mutation spans 15.0%--97.6% for *MYH7* p.Arg403Pro (6.5$\times$) and 0.1%--20.4% for *SCN5A* p.Arg225Trp (205$\times$) depending on polygenic background.
 
 ---
 
@@ -100,6 +100,8 @@ Every figure below is rendered directly from the verified study tables and JSON 
 
 ![Figure 9: Complete 7-origin dissection of the 2,044 residual uncertain core, coiled-coil validation, stress chamber, and assay routing economics](figures/dark/Fig9_indeterminate_core_habitat_and_routing.png)
 
+**What this shows:** Rather than treating the remaining 20.8% (2,044 residual uncertain variants) as an undifferentiated black box, cellular microenvironment modeling assigns 100% into seven candidate physical strata (**a**). Panel **b** validates newly modeled structure physics on independent real data: coiled-coil heptad seam disruption in *MYH7*/*LMNA*/*TNNT2* rods hits 30.7% of ClinVar P/LP vs.\ 0.0% of B/LB ($\mathrm{OR} = \infty$, $p = 4.3\times 10^{-3}$) and survives partial gnomAD purifying selection ($p = 7.2\times 10^{-7}$) controlling AlphaMissense, REVEL, and gene identity. Panel **c** shows the in-silico stress chamber: 46.0% (194/422) of indeterminate *SCN5A* variants look safe at $37^\circ\text{C}$ yet collapse under $39.5^\circ\text{C}$ fever plus cis-eQTL stress (Theorem 9B). Routing each variant to its candidate mechanism-matched assay (**d**, Theorem 9A) projects experimental costs from USD 3.37M to USD 0.45M (**86.8% projected savings**; **56.4%--84.2%** under conservative cost sensitivity with a 20% re-assay penalty, conditional on assay yield).
+
 ---
 
 ### 10. Non-circular ablations, frozen 2021$\to$2026 temporal validation, matched volunteer audit, and equal-duration hysteresis (Theorem 10)
@@ -108,17 +110,16 @@ Every figure below is rendered directly from the verified study tables and JSON 
 
 **What this shows:** Four independent stress-tests reinforce the entire study without wet-lab expenditure. In **A**, removing all gnomAD population frequency inputs confirms non-circular discrimination above AlphaMissense across ClinVar Expert Panel (0.829 vs.\ 0.786), ClinVar $\ge 2\star$ with zero BS1 controls (0.953 vs.\ 0.932), and prospective 2021$\to$2026 temporal cohorts (0.948 vs.\ 0.904). In **B**, freezing the model strictly on January 2021 ClinVar labels yields **100.0% prospective PPV** on reclassified 2021 VUS/conflicting variants (52/52 Mode 1; **58/58** with orthogonal `PM5`) and all post-2021 newly classified variants (**257/257**, 60.6% coverage). In **C**, the lower positive prediction rate in 192 healthy cardiac MRI volunteers persists across raw (**31$\times$**), matched-coverage (**9.0$\times$**), matched-sensitivity (**3.0$\times$**), and 100\%-coverage (**3.9$\times$**) operating points. In **D**, holding active therapy duration strictly identical (25 years, ages 45$\to$70) isolates a **+71.4 percentage point pure hysteresis irreversibility gap** (0.2% severe pre-bifurcation vs.\ 71.6% post-bifurcation), compared with **0.0 pp** in a matched monostable linear control.
 
-**What this shows:** Rather than treating the remaining 20.8% (2,044 variants) as an undifferentiated black box, cellular habitat modeling classifies 100% into seven physical strata (**a**). Panel **b** validates newly modeled habitat physics on independent real data: coiled-coil heptad seam disruption in *MYH7*/*LMNA*/*TNNT2* rods hits 30.7% of ClinVar P/LP vs.\ 0.0% of B/LB ($\mathrm{OR} = \infty$, $p = 4.3\times 10^{-3}$) and survives partial gnomAD purifying selection ($p = 7.2\times 10^{-7}$) controlling AlphaMissense, REVEL, and gene identity. Panel **c** shows the in-silico stress chamber: 46.0% (194/422) of indeterminate *SCN5A* variants look safe at $37^\circ\text{C}$ yet collapse under $39.5^\circ\text{C}$ fever plus cis-eQTL stress (Theorem 9B). Routing each variant to its mechanism-matched assay (**d**, Theorem 9A) cuts projected experimental costs from USD 3.37M to USD 0.45M (**86.8% savings**; **56.4%--84.2%** even under discounted USD 600/variant batteries with a 20% re-assay penalty).
-
 ---
 
-## Adversarial stress testing (what broke, what was killed, and how it was fixed)
+## Adversarial validation (what broke, what was excluded, and how it was fixed)
 
-Every phase of this project underwent hostile stress testing (6 rounds, 19 distinct attacks). Major failures that were caught and permanently removed include:
-- **Pooled gradient-boosted trees (Round 1):** Memorized gene base rates and dropped $-0.042$ AUROC in leave-one-gene-out testing. *Killed* and replaced with within-gene standardization plus 3-parameter orthogonal stacking (Theorem 5B).
-- **Naive benign `AC = 2..14` scoring (Round 4):** Produced 56% Likely Benign NPV. *Killed* and anchored strictly to $\ge 0.30\times$BS1 plus dual-channel negative concordance, dropping healthy MRI volunteer false positives 32-fold to 0.5%.
-- **Unphysical bistable ground state $\mu_{\mathrm{SN1}} < 0$ (Round 5):** Allowed a benign heart to remain fibrotic. *Killed* and recalibrated to $\mu_{\mathrm{SN1}} = 0.1756 > 0$ (0.0% benign false positives across a 2.4$\times$ noise sweep).
-- **Bloated 100-residue PTM/motif windows (Round 6):** Failed ClinVar enrichment ($\mathrm{OR} = 1.05$, $p = 1.00$). *Killed* and replaced with surgical UniProt PTM/kinase/mutagenesis coordinates ($\mathrm{OR} = 2.44$, 88 core hits).
+Every phase of this project underwent structured adversarial stress testing (7 rounds, 23 distinct attacks). Major failures that were caught and permanently excluded or replaced include:
+- **Pooled gradient-boosted trees (Round 1):** Memorized gene base rates and dropped $-0.042$ AUROC in leave-one-gene-out testing. *Excluded* and replaced with within-gene standardization plus 3-parameter orthogonal stacking (Theorem 5B).
+- **Naive benign `AC = 2..14` scoring (Round 4):** Produced 56% Likely Benign NPV. *Excluded* and anchored strictly to $\ge 0.30\times$BS1 plus dual-channel negative concordance, reducing healthy MRI volunteer positive calls 31-fold to 0.52% (1/192).
+- **Unphysical bistable ground state $\mu_{\mathrm{SN1}} < 0$ (Round 5):** Allowed a benign heart to remain fibrotic. *Excluded* and recalibrated to $\mu_{\mathrm{SN1}} = 0.1756 > 0$ (0.0% benign severe disease across a 2.4$\times$ noise sweep).
+- **Broad 100-residue PTM/motif windows (Round 6):** Failed ClinVar enrichment ($\mathrm{OR} = 1.05$, $p = 1.00$). *Excluded* and replaced with site-specific UniProt PTM/kinase/mutagenesis coordinates ($\mathrm{OR} = 2.44$, 88 hits).
+- **Stopped 15-year pulse & duration-confounded therapy test (Round 7, Audit \#22):** Stopping a 15-year early pulse left 45 untreated years (82.9% severe by age 80). *Replaced* with an equal-duration 25-year state-stratified protocol (ages 45$\to$70), isolating a $+71.4$ pp pure hysteresis irreversibility gap versus $0.0$ pp in a monostable linear control.
 - **Multiallelic rsID contamination trap (Round 6, Audit \#19):** Abbreviated dbSNP queries initially upgraded two non-European variants (`rs199473110` and `rs727503242`). Strict exact-allele verification proved both counts belonged to alternative alleles at the same rsID. *Both upgrades were retracted*, establishing 9/51 exact-allele replications and 0/51 BS1 rescues in open public APIs.
 
 ---
@@ -127,17 +128,20 @@ Every phase of this project underwent hostile stress testing (6 rounds, 19 disti
 
 Start inside `studies/cardiovascular-science/cardiac-genetics-biophysics/cardiac-vus-biophysics/`.
 
-### 1. Verify all 9 mathematical theorems (18 statements) in Lean 4
+### 1. Verify all 10 mathematical theorems (20 statements) in Lean 4
 ```sh
 elan run leanprover/lean4:v4.36.0 lean formal/CardiacBiophysicsTheorems.lean
 ```
 Exits with status `0`, zero warnings, zero `sorry`, and zero custom axioms.
 
-### 2. Regenerate all 9 light- and dark-theme figures from committed result tables
+### 2. Regenerate all 10 light- and dark-theme figures and v2 validation audits
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install numpy scipy pandas scikit-learn statsmodels matplotlib
 .venv/bin/python scripts/21_make_deepmind_light_dark_figures.py --root . --out figures
+.venv/bin/python scripts/22_v2_major_revision_engine.py
+.venv/bin/python scripts/23_v2_hostile_audit_and_hysteresis_fix.py
+.venv/bin/python scripts/24_make_fig10_v2_temporal_and_hysteresis.py
 ```
 
 ### 3. Verify cryptographic SHA-256 integrity of all committed files

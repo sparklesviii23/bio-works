@@ -121,7 +121,7 @@ Direct patient-level twin fate timing & Open problem & Kramers barrier noise \& 
 \subsection{Relation to earlier work}
 ClinGen and ACMG/AMP established quantitative Bayesian point frameworks~\cite{richards2015acmg,tavtigian2018bayes,pejaver2022clingen} and maximum credible allele frequency rules~\cite{whiffin2017} for clinical variant interpretation. Structural studies of cardiac $\beta$-myosin defined the super-relaxed (SRX) interacting-heads motif (IHM) and myosin mesa~\cite{trivedi2018mesa,grinzato2023ihm,tamborrini2023thick}, while cryo-EM resolved the cardiac sodium channel $\mathrm{Na_v1.5}$~\cite{jiang2020nav15} and patch-clamp compendia mapped \textit{SCN5A} electrophysiology~\cite{glazer2020scn5a,kroncke2020scn5a}. Cohort studies quantified clinical penetrance and polygenic risk in HCM and Brugada syndrome~\cite{ho2018share,harper2021hcm,tadros2021hcm,barc2022brugada}, while single-cell experiments documented allelic transcriptional bursting in cardiomyocytes~\cite{kraft2016bursting,montag2018bursting} and phenotypic discordance in monozygotic twins~\cite{repinski2022twins}.
 
-This study builds directly on those open foundations and connects them into one unified, formally checked framework. It introduces machine-verified theorems explaining why sequence-only models hit hard mathematical ceilings, demonstrates how multi-state 3D complexes and pre-mRNA splicing break those ceilings, calibrates strict zero-double-counting ACMG odds, extends penetrance theory to nonlinear epistasis and bistable twin bifurcations, and audits every assumption under six rounds of adversarial testing.
+This study builds directly on those open foundations and connects them into one unified, formally checked framework. It introduces machine-verified theorems explaining why sequence-only models hit hard mathematical ceilings, demonstrates how multi-state 3D complexes and pre-mRNA splicing overcome those ceilings, calibrates conditional ACMG odds without double-counting, extends penetrance theory to nonlinear epistasis and bistable remodeling, and audits every assumption under seven rounds of adversarial validation.
 
 \subsection{Method in one paragraph}
 Each variant is mapped onto exact GRCh38 genomic coordinates and verified UniProt canonical protein positions, then evaluated through four decoupled physical channels: (1)~multi-state quaternary 3D biophysics extracted from 21 experimental PDB complexes and 7 AlphaFold structures; (2)~pre-mRNA splice-donor and splice-acceptor information change ($\Delta R_i$) directly on the GRCh38 reference genome; (3)~ancestry-stratified 95\% filtering allele frequencies ($\FAF$) across five gnomAD v4.1 continental populations; and (4)~zero-parameter cellular differential-equation simulators for ventricular action potentials (\textit{SCN5A}) and sarcomere cross-bridge mechanics (\textit{MYH7}). Strict 50-residue spatial-block cross-validation calibrates conditional Bayesian likelihood ratios without double-counting, while multi-omics (GTEx v10, ENCODE, Open Targets) and stochastic bifurcation models analyze incomplete penetrance and the remaining indeterminate core.
@@ -429,7 +429,7 @@ A zero-fitted-parameter 3-state sarcomere cross-bridge ODE ($\mathrm{SRX} \right
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{../figures/light/Fig5_multiscale_simulators_and_external.png}
-  \caption{Multiscale physiological ODEs and independent external clinical validation. \textbf{a}, Real Kroncke \textit{SCN5A} patch-clamp ($I_{\mathrm{Na,peak}}$, $I_{\mathrm{Na,late}}$) and 429 unseen patients. \textbf{b}, Zero-parameter \textit{MYH7} 3-state cross-bridge ODE separating HCM (148.9\% WT) from DCM (12.0\% WT). \textbf{c}, Generalization to the CardioBoost holdout and SHaRe HCM unseen VUSs. \textbf{d}, 32-fold false-positive collapse in 192 healthy cardiac MRI volunteers.}
+  \caption{Multiscale physiological ODEs and independent external clinical validation. \textbf{a}, Real Kroncke \textit{SCN5A} patch-clamp ($I_{\mathrm{Na,peak}}$, $I_{\mathrm{Na,late}}$) and 429 unseen patients. \textbf{b}, Zero-parameter \textit{MYH7} 3-state cross-bridge ODE separating HCM (148.9\% WT) from DCM (12.0\% WT). \textbf{c}, Generalization to the CardioBoost holdout and SHaRe HCM unseen VUSs. \textbf{d}, 31-fold lower positive prediction rate in 192 healthy cardiac MRI volunteers (1/192 vs.\ 31/192).}
   \label{fig:fig5}
 \end{figure}
 
@@ -513,7 +513,7 @@ All Post-2021 Newly Classified (+PM5) & 432 / 65 & 0.9557 & 0.9825 & 0.9915 & 10
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{../figures/light/Fig6_bayesian_vus_anatomy_and_penetrance.png}
-  \caption{Complete anatomy of the 9,818-variant VUS wall and Theorem 6 penetrance bounds. \textbf{a}, Five-stratum Bayesian decomposition leaving 20.8\% (2,044) in the true indeterminate core. \textbf{b}, Carrier liability variance decomposition for HCM and Brugada syndrome. \textbf{c}, Simulated cumulative penetrance across age (10,000 carriers per variant); vertical bars at age 60 span bottom vs.\ top 10\% polygenic risk score (PRS).}
+  \caption{Complete anatomy of the 9,818 uncertain and conflicting variants and Theorem 6 penetrance bounds. \textbf{a}, Five-stratum Bayesian decomposition leaving 20.8\% (2,044) as residual uncertain variants. \textbf{b}, Calibrated carrier liability variance decomposition for HCM and Brugada syndrome. \textbf{c}, Simulated cumulative penetrance across age (10,000 carriers per variant); vertical bars at age 60 span bottom vs.\ top 10\% polygenic risk score (PRS).}
   \label{fig:fig6}
 \end{figure}
 
@@ -572,7 +572,7 @@ Polygenic risk scores help explain why two siblings diverge, because siblings sh
 
 \subsection{Stochastic transcriptional bursting mosaicism}
 
-\begin{theorem}[Theorem 7A \& 7B: Intercellular mosaicism and epigenetic shear amplification]
+\begin{theorem}[Theorem 7A \& 7B: Intercellular mosaicism and cell-to-cell mechanical stress amplification]
 \label{thm:7}
 In a heterozygous myocardium under independent two-allele telegraph transcriptional bursting with promoter ON duty cycle $p \in (0, 1)$ and effective burst count $N_{\mathrm{eff}} > 0$ integrated over protein half-life, the cell-to-cell variance of mutant protein fraction is
 \begin{equation}
@@ -697,7 +697,7 @@ Indeterminate Core Stratum & $n$ & Share & Unit & Total & Mechanism-Matched Assa
 1. Non-EUR Ancestry Starvation & 51 & 2.5\% & 5 & 255 & Non-EUR biobank AF lookup \\
 2. Sub-Threshold Cryptic Splicing & 207 & 10.1\% & 150 & 31,050 & Minigene / RT-PCR splicing assay \\
 3. Coiled-Coil Rod Seam Blind Spot & 389 & 19.0\% & 120 & 46,680 & Dimerization / circular dichroism \\
-4. Surgical PTM / Trafficking Motif & 88 & 4.3\% & 220 & 19,360 & PKA/CaMKII / trafficking FACS \\
+4. Site-Specific PTM / Trafficking Motif & 88 & 4.3\% & 220 & 19,360 & PKA/CaMKII / trafficking FACS \\
 5. Stress-Unmasked Channelopathy & 350 & 17.1\% & 420 & 147,000 & $39.5^\circ\text{C}$ / pH 6.5 patch-clamp \\
 6. Conditional Sarcomere Mechanics & 353 & 17.3\% & 380 & 134,140 & Loaded Mant-ATP / $\mathrm{Ca}^{2+}$ motility \\
 7. Flexible Loop Thermodynamic & 606 & 29.6\% & 110 & 66,660 & VAMP-seq / stability DMS \\
@@ -705,14 +705,14 @@ Indeterminate Core Stratum & $n$ & Share & Unit & Total & Mechanism-Matched Assa
 \textbf{Total Routed Core} & \textbf{2,044} & \textbf{100.0\%} & \textbf{218 avg} & \textbf{445,145} & \textbf{vs.\ 3,372,600 blind ($-86.8\%$)} \\
 \bottomrule
 \end{tabular}
-\caption{Complete 100\% mechanistic dissection and value-of-information assay routing of the 2,044-variant true indeterminate core.}
+\caption{Complete 100\% candidate mechanistic stratification and projected assay routing of the 2,044 residual uncertain variants.}
 \label{tab:core-routing}
 \end{table}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{../figures/light/Fig9_indeterminate_core_habitat_and_routing.png}
-  \caption{Habitat dissection and optimal assay routing of the 2,044-variant indeterminate core. \textbf{a}, Complete seven-origin taxonomy covering 100\% of the core. \textbf{b}, Real-data validation of coiled-coil heptad seam physics ($\mathrm{OR}=\infty$, partial $p=7.2\times 10^{-7}$) and surgical PTM motifs. \textbf{c}, In-silico stress chamber revealing 46.0\% fever-unmasked \textit{SCN5A} core variants (Theorem 9B). \textbf{d}, Value-of-information cost savings (56\%--87\%) across four pricing regimes (Theorem 9A).}
+  \caption{Microenvironment stratification and projected assay routing of the 2,044 residual uncertain variants. \textbf{a}, Complete seven-origin taxonomy covering 100\% of the residual cohort. \textbf{b}, Real-data validation of coiled-coil heptad seam physics ($\mathrm{OR}=\infty$, partial $p=7.2\times 10^{-7}$) and site-specific regulatory motifs. \textbf{c}, In-silico stress chamber revealing 46.0\% fever-unmasked \textit{SCN5A} variants (Theorem 9B). \textbf{d}, Projected cost sensitivity (56\%--87\%) across four pricing regimes (Theorem 9A).}
   \label{fig:fig9}
 \end{figure}
 
@@ -737,7 +737,7 @@ Both naive upgrades were immediately retracted. Under strict exact-allele matchi
 % ==============================================================================
 
 \subsection{Project and verification}
-The file \code{formal/CardiacBiophysicsTheorems.lean} formalizes all nine mathematical theorems (18 named theorems plus algebraic helper lemmas) in pure Lean 4 (\code{leanprover/lean4:v4.36.0}) with zero Mathlib dependency, zero \code{sorry} placeholders, and zero custom axioms beyond the ordered-field typeclass \code{OrderedFieldExp K}. Re-verification is a single command:
+The file \code{formal/CardiacBiophysicsTheorems.lean} formalizes all ten mathematical theorems (20 named statements plus algebraic helper lemmas) in pure Lean 4 (\code{leanprover/lean4:v4.36.0}) with zero Mathlib dependency, zero \code{sorry} placeholders, and zero custom axioms beyond the ordered-field typeclass \code{OrderedFieldExp K}. Re-verification is a single command:
 \begin{verbatim}
 elan run leanprover/lean4:v4.36.0 lean formal/CardiacBiophysicsTheorems.lean
 \end{verbatim}
@@ -791,11 +791,11 @@ A model that is never actively stress-tested cannot be trusted. Across the study
 {\footnotesize
 \begin{longtable}{@{} >{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{5.5cm} @{}}
 \toprule
-Round / \# & Adversarial Attack & What Broke / Was Killed & Remediation and Verified Outcome \\
+Round / \# & Adversarial Attack & What Broke / Was Excluded & Remediation and Verified Outcome \\
 \midrule
 \endfirsthead
 \toprule
-Round / \# & Adversarial Attack & What Broke / Was Killed & Remediation and Verified Outcome \\
+Round / \# & Adversarial Attack & What Broke / Was Excluded & Remediation and Verified Outcome \\
 \midrule
 \endhead
 R1 / \#1 & Within-gene \& LOGO gene-fingerprinting test & Pooled tree (HGB) memorized gene base rates, dropping $-0.042$ in LOGO and trailing AM within-gene. \textbf{Model excluded.} & Replaced with within-gene $z$-standardization + 3-param orthogonal stacking (Theorem 5B); macro AUROC rose $0.887 \to 0.913$. \\
@@ -811,7 +811,7 @@ R5 / \#10 & Unphysical bistable ground state & Initial Hill SDE had $\mu_{\mathr
 R5 / \#11 & GTEx v10 vs.\ v8 drift check & Audited whether dual cis-eQTL architecture depended on GTEx release version. & Confirmed $r = 0.9994$ concordance; \textit{SCN10A} = 0.04 TPM confirms enhancer-only mechanism. \\
 R5 / \#12 & 2.4$\times$ SDE noise sweep & Tested whether 49.5\% twin discordance was cherry-picked at a single noise value. & Across $\sigma \in [0.055, 0.130]$, benign stays 0.0\% while bistable MZ discordance spans 42.2\%--51.2\%. \\
 R5 / \#13 & Monotone rescaling invariance & Attacked super-additive epistasis as a possible scale artifact. & Proved topological EAD phase transition ($0 + 0 \to 1$), strictly invariant to any monotone transform. \\
-R6 / \#14 & Bloated 100-aa PTM/motif windows & Broad 100-aa windows failed ClinVar enrichment ($\mathrm{OR}=1.05$, $p=1.00$). \textbf{Definition excluded.} & Replaced with surgical UniProt PTM/kinase/mutagenesis coordinates ($\mathrm{OR}=2.44$, 88 surgical core hits). \\
+R6 / \#14 & Broad 100-aa PTM/motif windows & Broad 100-aa windows failed ClinVar enrichment ($\mathrm{OR}=1.05$, $p=1.00$). \textbf{Definition excluded.} & Replaced with site-specific UniProt PTM/kinase/mutagenesis coordinates ($\mathrm{OR}=2.44$, 88 site-specific hits). \\
 R6 / \#15 & Collider bias inside 2,044 core rods & Core rods showed reversed raw correlation due to prior removal of LP/VUS-Hot. & Tested full 2,246 rod VUSs controlling AM+REVEL+Gene: partial $\rho = -0.1048$, $p = 7.19\times 10^{-7}$ survived. \\
 R6 / \#16 & Underpowered sub-test audit & Kroncke core ($n=126$, $p=0.217$) and Acidosis His ($\mathrm{OR}=2.01$, $p=0.351$) were non-significant. & Reported transparently as directional/underpowered with zero statistical spin. \\
 R6 / \#17 & Hostile wet-lab pricing sweep & Tested cost savings if brute-force battery drops to USD 600 + 20\% re-assay penalty. & Mechanism-matched routing still saves 56.4\%--84.2\% (USD 0.69M--2.93M). \\
