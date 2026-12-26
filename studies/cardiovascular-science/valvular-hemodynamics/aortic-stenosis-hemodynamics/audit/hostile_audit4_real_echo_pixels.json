@@ -1,0 +1,208 @@
+{
+  "dataset": "Akershus University Hospital EchoXFlow (zeahub/echoxflow, CC-BY-NC-SA 4.0, Stenhede et al. 2026)",
+  "cohort_scope": "100% exhaustive coverage of all 209 triple-paired (CW+PW+PLAX) hospital exams (1,089 clinical HDF5 files)",
+  "attack18_oof_pixel_tracing_vs_cardiologist": {
+    "pw": {
+      "n_traces": 171,
+      "n_unique_exams": 79,
+      "oof_alpha_folds": [
+        0.565,
+        0.565,
+        0.565,
+        0.604,
+        0.565
+      ],
+      "oof_alpha_median": 0.565,
+      "vmax_mae_mps": 0.086,
+      "vmax_mae_ci95": [
+        0.0746,
+        0.0978
+      ],
+      "vmax_med_ae_mps": 0.0704,
+      "vmax_bias_mps": 0.0668,
+      "vmax_pearson_r": 0.9087,
+      "vti_mae_cm": 1.727,
+      "vti_med_rel_err_pct": 8.7,
+      "vti_med_rel_err_ci95": [
+        7.7041,
+        10.1365
+      ],
+      "vti_bias_cm": 0.531,
+      "vti_pearson_r": 0.9145,
+      "mg_mae_mmhg": 0.28,
+      "mg_med_ae_mmhg": 0.22,
+      "mg_pearson_r": 0.9105,
+      "waveform_rmse_med_mps": 0.1366,
+      "pointwise_rel_sd_mid_pct": 16.31
+    },
+    "cw": {
+      "n_traces": 140,
+      "n_unique_exams": 63,
+      "oof_alpha_folds": [
+        0.179,
+        0.217,
+        0.217,
+        0.179,
+        0.179
+      ],
+      "oof_alpha_median": 0.179,
+      "vmax_mae_mps": 0.1559,
+      "vmax_mae_ci95": [
+        0.1245,
+        0.1916
+      ],
+      "vmax_med_ae_mps": 0.111,
+      "vmax_bias_mps": -0.0194,
+      "vmax_pearson_r": 0.952,
+      "vti_mae_cm": 2.569,
+      "vti_med_rel_err_pct": 5.09,
+      "vti_med_rel_err_ci95": [
+        4.3891,
+        6.1579
+      ],
+      "vti_bias_cm": -0.74,
+      "vti_pearson_r": 0.9838,
+      "mg_mae_mmhg": 1.22,
+      "mg_med_ae_mmhg": 0.7,
+      "mg_pearson_r": 0.9787,
+      "waveform_rmse_med_mps": 0.2003,
+      "pointwise_rel_sd_mid_pct": 8.63
+    }
+  },
+  "attack19_real_multibeat_respiratory_and_timing": {
+    "n_pw_beats_traced": 705,
+    "n_cw_beats_traced": 1200,
+    "total_real_beats_traced": 1905,
+    "n_pw_multibeat_recordings": 176,
+    "n_cw_multibeat_recordings": 291,
+    "pw_vti_beat_to_beat_cv_median_pct": 4.57,
+    "pw_vti_beat_to_beat_cv_iqr_pct": [
+      2.99,
+      8.06
+    ],
+    "pw_vmax_beat_to_beat_cv_median_pct": 3.67,
+    "cw_vti_beat_to_beat_cv_median_pct": 4.84,
+    "cw_vti_beat_to_beat_cv_iqr_pct": [
+      2.64,
+      8.12
+    ],
+    "cw_vmax_beat_to_beat_cv_median_pct": 4.69,
+    "non_simul_hr_mismatch_median_bpm": 2.0,
+    "non_simul_hr_mismatch_p90_bpm": 8.0,
+    "non_simul_et_mismatch_median_ms": 65.5,
+    "non_simul_et_mismatch_p90_ms": 130.0
+  },
+  "attack21a_real_patient_uhvi_pixel_agreement": {
+    "n_paired_patients": 36,
+    "n_with_lvot_diam": 34,
+    "n_as_ge_2p5": 7,
+    "n_mod_sev_ge_3p0": 6,
+    "n_severe_ge_4p0": 1,
+    "di_mae": 0.058,
+    "di_pearson_r": 0.9013,
+    "ava_2d_mae_cm2": 0.214,
+    "ava_2d_pearson_r": 0.9216,
+    "mg_sb_mae_mmhg": 1.58,
+    "mg_sb_pearson_r": 0.9753,
+    "mg_uhvi_mae_mmhg": 1.36,
+    "mg_uhvi_med_ae_mmhg": 0.62,
+    "mg_uhvi_pearson_r": 0.9708,
+    "uhvi_wss_mae_Pa": 1.39,
+    "uhvi_wss_pearson_r": 0.9132
+  },
+  "attack20_direct_real_human_symiboci_and_confounder_audit": {
+    "rwave_human": {
+      "as_ge_2p5_median": -0.01,
+      "norm_lt_2p0_median": 2.9,
+      "all_sd": 7.43,
+      "mannwhitney_p": 0.5948,
+      "spearman_vs_vmax_rho": -0.0829,
+      "spearman_vs_vmax_p": 0.63077,
+      "spearman_vs_di_rho": 0.294,
+      "spearman_vs_di_p": 0.08183
+    },
+    "tau_human": {
+      "as_ge_2p5_median": -1.78,
+      "norm_lt_2p0_median": 4.24,
+      "all_sd": 11.19,
+      "mannwhitney_p": 0.15271,
+      "spearman_vs_vmax_rho": -0.065,
+      "spearman_vs_vmax_p": 0.70644,
+      "spearman_vs_di_rho": 0.243,
+      "spearman_vs_di_p": 0.1533
+    },
+    "peak_aligned_human_confounder_control": {
+      "as_ge_2p5_median": -1.2,
+      "norm_lt_2p0_median": 1.78,
+      "all_sd": 12.97,
+      "mannwhitney_p": 0.56301,
+      "spearman_vs_vmax_rho": 0.1605,
+      "spearman_vs_vmax_p": 0.34971,
+      "spearman_vs_di_rho": -0.1246,
+      "spearman_vs_di_p": 0.4691
+    },
+    "tau_auto_1beat": {
+      "as_ge_2p5_median": -2.2,
+      "norm_lt_2p0_median": 1.65,
+      "all_sd": 11.16,
+      "mannwhitney_p": 0.18238,
+      "spearman_vs_vmax_rho": -0.0145,
+      "spearman_vs_vmax_p": 0.9329,
+      "spearman_vs_di_rho": 0.1992,
+      "spearman_vs_di_p": 0.24406
+    },
+    "tau_auto_multibeat": {
+      "as_ge_2p5_median": -3.67,
+      "norm_lt_2p0_median": -1.8,
+      "all_sd": 9.82,
+      "mannwhitney_p": 0.94481,
+      "spearman_vs_vmax_rho": -0.0246,
+      "spearman_vs_vmax_p": 0.88682,
+      "spearman_vs_di_rho": 0.1287,
+      "spearman_vs_di_p": 0.45442
+    },
+    "peak_aligned_auto_multibeat": {
+      "as_ge_2p5_median": -4.3,
+      "norm_lt_2p0_median": -12.13,
+      "all_sd": 23.3,
+      "mannwhitney_p": 0.29503,
+      "spearman_vs_vmax_rho": 0.0058,
+      "spearman_vs_vmax_p": 0.97325,
+      "spearman_vs_di_rho": -0.0607,
+      "spearman_vs_di_p": 0.72488
+    },
+    "confounder_check_atet_diff_cw_minus_pw": {
+      "as_median": -0.0408,
+      "norm_median": -0.0204,
+      "spearman_vs_sym_tau_h_rho": -0.5486,
+      "spearman_vs_sym_tau_h_p": 0.00053
+    }
+  },
+  "attack21b_real_pixel_residual_fsi_symiboci_bootstrap": {
+    "Routine_1Beat_Rwave_RealPixels": {
+      "auroc": 0.8334,
+      "rigid_sd_pct": 11.11
+    },
+    "Routine_1Beat_TauAligned_RealPixels": {
+      "auroc": 0.8718,
+      "rigid_sd_pct": 9.78
+    },
+    "EchoXFlow_3Beat_FreeBreathing_TauAligned": {
+      "auroc": 0.9691,
+      "rigid_sd_pct": 5.02
+    },
+    "Proposed_5Beat_BreathHold_TauAligned": {
+      "auroc": 0.9824,
+      "rigid_sd_pct": 4.21
+    },
+    "Simultaneous_5Beat_DualGate_RealPixels": {
+      "auroc": 0.988,
+      "rigid_sd_pct": 4.01
+    }
+  },
+  "excluded_shortcuts_round4": {
+    "naive_top_down_scan_pw": "EXCLUDED (hits Nyquist-aliased wrap bands at far velocity edge: PW Vmax r=0.018, MAE 0.518 m/s)",
+    "single_shared_threshold_pw_cw": "EXCLUDED (leaves +0.142 m/s / +20.7% VTI outer-fuzz bias on PW LVOT because PW requires ASE modal core 0.604 vs CW outer edge 0.217)",
+    "naive_rwave_alignment_non_simul": "EXCLUDED (blinded by real hospital 60+ ms non-simultaneous ET/pre-ejection jitter)"
+  }
+}
