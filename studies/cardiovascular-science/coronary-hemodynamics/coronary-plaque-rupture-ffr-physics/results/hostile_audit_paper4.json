@@ -1,0 +1,74 @@
+{
+  "attack1_high_imr_masking": {
+    "n_cmd_vessels": 1468,
+    "n_true_severe_epicardial": 1400,
+    "wire_FFR_false_negative_pct": 26.8,
+    "rescued_by_iFR_or_CFR_pct": 96.5,
+    "wirefree_std_IMR18_detects_epicardial_pct": 96.9,
+    "verdict": "REMEDIATED_VIA_IFR_CFR_DUAL_CHECK"
+  },
+  "attack2_diffuse_atherosclerosis_vs_focal_bernoulli": {
+    "DS_pct": 48.0,
+    "L_mm": 45.0,
+    "D_ref_mm": 2.7,
+    "true_YoungTsai_FFR": 0.6137,
+    "naive_focal_FFR_ignoring_length": 0.8533,
+    "error_of_focal_shortcut": 0.2396,
+    "focal_misses_ischemia": true,
+    "verdict": "FOCAL_SHORTCUT_EXCLUDED_USE_FULL_YOUNG_TSAI"
+  },
+  "attack3_tandem_serial_crosstalk": {
+    "n_tandem_pairs": 500,
+    "n_true_severe_proximal": 412,
+    "apparent_pre_stent_FFR_bias": 0.177,
+    "apparent_pre_stent_misses_severe_prox_pct": 54.4,
+    "CoroPhys_decoupled_MAE": 0.0504,
+    "CoroPhys_decoupled_misses_severe_prox_pct": 5.8,
+    "verdict": "REMEDIATED_VIA_SERIAL_DECOUPLING"
+  },
+  "attack4_cta_500um_resolution_wall_and_staged_oct": {
+    "AUROC_direct_CT_voxel_attenuation": 0.7056,
+    "AUROC_CRI_CTA_HRP_surrogate": 0.9483,
+    "AUROC_CRI_OCT_direct_10um": 0.9953,
+    "staged_CTA_to_OCT_referral_rate_pct": 13.1,
+    "staged_CTA_to_OCT_sensitivity_for_rupture_pct": 56.6,
+    "staged_CTA_to_OCT_AUROC": 0.9543,
+    "verdict": "HONEST_RESOLUTION_WALL_SOLVED_BY_STAGED_TRIAGE"
+  },
+  "attack5_heavy_calcium_cta_blooming": {
+    "n_calcified_mild_vessels": 500,
+    "true_FFR_le080_pct": 0.0,
+    "raw_bloomed_CTA_FFR_false_positive_pct": 46.2,
+    "calcium_flagged_debloomed_FP_pct": 2.4,
+    "remediation": "Explicit calcium-arc >180 deg blooming warning gate; defer to OCT/IVUS or de-bloomed FWHM centerline.",
+    "verdict": "EXPLICIT_CALCIUM_BLOOMING_GATE"
+  },
+  "attack6_submaximal_adenosine_vs_ifr": {
+    "true_maximal_FFR": 0.5148,
+    "caffeine_submaximal_FFR": 0.6425,
+    "FFR_false_negative_shift": 0.1277,
+    "resting_iFR_max": 0.7816,
+    "resting_iFR_caffeine": 0.7816,
+    "iFR_shift": 0.0,
+    "verdict": "IFR_IMMUNE_TO_ADENOSINE_FAILURE"
+  },
+  "attack7_hypertensive_surge_rupture_trigger": {
+    "lesion": "42% DS mild plaque, 70 um cap, 190 deg lipid arc, RI=1.18",
+    "SBP_120_kPa": 287.9,
+    "CRI_120": 0.96,
+    "SBP_150_kPa": 359.8,
+    "CRI_150": 1.199,
+    "SBP_185_kPa": 443.8,
+    "CRI_185": 1.479,
+    "crosses_300kPa_cliff_under_surge": true,
+    "verdict": "BP_MODULATES_MECHANICAL_RUPTURE_THRESHOLD"
+  },
+  "attack8_ablation_composite_risk": {
+    "Angio_DS_only_AUROC": 0.9021,
+    "Invasive_Wire_FFR_only_AUROC": 0.9168,
+    "WireFree_FFR_only_AUROC": 0.9116,
+    "CRI_CTA_only_AUROC": 0.575,
+    "DualAxis_CoroPhys_CTA_AUROC": 0.962,
+    "DualAxis_CoroPhys_OCT_AUROC": 0.9875
+  }
+}
