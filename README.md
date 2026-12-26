@@ -1,6 +1,6 @@
 <img src=".github/assets/hairpin.svg" width="100%" alt="Bio Works by Pomirleanu Vlad-Andrei. Four arcs connect eight of thirteen stars to form an RNA hairpin.">
 
-**Bio Works** is a collection of research studies in biology. It brings together papers, mathematical proofs, data and software for checking the results.
+**Bio Works** is a collection of my research studies in biology. It brings together papers, mathematical proofs, data and software for checking the results.
 
 <p align="center">
   <a href="#cardiovascular-science">Cardiovascular science</a>　✦　<a href="#molecular-biology">Molecular biology</a>　✦　<a href="#neuroscience">Neuroscience</a>　✦　<a href="#theoretical-biology">Theoretical biology</a>
