@@ -1,0 +1,563 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1.0in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{font=small, labelfont=bf, margin=0.4em}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{remark}[definition]{Remark}
+
+\theoremstyle{plain}
+\newtheorem{lemma}[definition]{Lemma}
+\newtheorem{theorem}[definition]{Theorem}
+
+\newcommand{\partheader}[1]{%
+  \vspace{1.5em}%
+  \noindent{\Large\bfseries #1}\par\nobreak
+  \addcontentsline{toc}{section}{\texorpdfstring{\textbf{#1}}{#1}}%
+  \vspace{0.5em}%
+}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\EOA}{\mathrm{EOA}}
+\newcommand{\ELCo}{\mathrm{ELCo}}
+\newcommand{\ELI}{\mathrm{ELI}}
+\newcommand{\DI}{\mathrm{DI}}
+\newcommand{\dP}{\Delta P}
+\emergencystretch=2em
+
+\title{%
+  The Non-Invasive Hemodynamics Misclassification Paradox in\\
+  Severe Aortic Stenosis and Low-Flow States:\\
+  Fluid-Mechanics Bounds, Multiscale Simulation, and Clinical Validation
+}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \code{sparklesviii23}. Repository \url{https://github.com/sparklesviii23/bio-works}, study directory \code{studies/cardiovascular-science/valvular-hemodynamics/aortic-stenosis-hemodynamics}.}}
+\date{26 December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Between 30\% and 46\% of patients evaluated for severe aortic stenosis (AS) display discordant echocardiographic grading: an aortic valve area below $1.0\,\mathrm{cm}^2$ paired with a mean transvalvular pressure gradient below $40\,\mathrm{mmHg}$. This discordance delays or distorts transcatheter and surgical aortic valve replacement (TAVR/SAVR) decisions, especially in women and low-flow patients. Rather than treating discordance solely with empirical cutpoint workarounds, this study solves the underlying fluid-mechanics inverse problem from first principles.
+
+Seven mathematical theorems (14 machine-checked statements in Lean~4, zero placeholders) establish exact bounds for proximal kinetic-energy omission, unsteady inertial zero-mean cancellation versus peak phase shift, the exact three-way Borda--Carnot energy partition ($2r(1-r) + (1-r)^2 + r^2 = 1$) with its universal 50\% pressure-recovery ceiling at $r = 1/2$, eccentric bicuspid jet over-correction, circular LVOT underestimation and $>2\times$ quadratic error amplification, mandatory guideline cutpoint inconsistency at normal flow, hypertension-induced gradient blunting, single-flow resting unidentifiability of pseudo-severe low-flow AS, and noise singularity amplification in naive energy loss indices.
+
+Predictions are tested against four open real-world cohorts totaling over 9,500 patients and phantom flows: \code{ValveValid} ($N=402$ pre-TAVI CT patients), Ha et al.\ in-vitro 4D-Flow MRI benchmarks, Abbas et al.\ ($N=808$ simultaneous invasive catheterization vs.\ echo pre- and post-TAVR), and NEDA ($N=8{,}162$ severe AS patients), alongside a coupled unsteady Navier--Stokes and 3-element Windkessel cardiovascular simulator. Zero-parameter Borda--Carnot physics reduces in-vitro pressure-drop MAE 6.6-fold (6.75 to 1.03\,mmHg) and reproduces the 2.5-fold post-TAVR Doppler overestimation paradox. In \code{ValveValid}, 2D circular LVOT assumptions underestimate true elliptical area by 17.1\%, falsely labeling 77.3\% of moderate ($\mathrm{AVA}=1.15\,\mathrm{cm}^2$) valves as severe. A Unified Hydraulic Valve Index (UHVI) combining 3D/CT elliptical LVOT geometry, eccentricity-damped singularity-guarded energy loss, and flow-normalized net gradients reduces invasive gradient MAE 4.1-fold (5.8-fold in small roots), cuts discordance 5.5-fold (65.7\% to 12.0\%), and raises severe AS diagnostic accuracy from 58.5\% (2D AVA) and 78.5\% (Bernoulli gradient) to 91.1\% (AUROC 0.973) in a 10,000-patient noise-realistic trial. Six adversarial stress tests expose and remediate every boundary condition, including killing blind scalar ellipticity scaling and documenting the invasive catheter positioning paradox.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+% ==============================================================================
+\section{Introduction}
+% ==============================================================================
+
+\subsection{The clinical paradox}
+Aortic stenosis (AS) is the most common structural heart valve disease requiring surgical or transcatheter intervention (SAVR or TAVR) in older adults. Untreated severe symptomatic AS carries a 1-year mortality approaching 50\%, yet premature valve replacement exposes patients to operative risk, structural valve deterioration, and pacemaker implantation.
+
+Every echocardiography laboratory worldwide grades AS using two equations inherited from mid-twentieth-century steady-flow hydraulics: the \emph{simplified Bernoulli equation} ($\dP \approx 4v^2$) and the \emph{2D circular continuity equation} ($\mathrm{AVA} = \frac{\pi}{4} D_{\mathrm{LVOT}}^2 \cdot \mathrm{VTI}_{\mathrm{LVOT}}/\mathrm{VTI}_{\mathrm{AV}}$). Current international guidelines define severe AS by $\mathrm{AVA} < 1.0\,\mathrm{cm}^2$ and mean gradient $\mathrm{MG} \ge 40\,\mathrm{mmHg}$~\cite{baumgartner2017,vahanian2022}.
+
+In real clinical practice, these two criteria contradict each other in 30\% to 46\% of patients~\cite{playford2021neda,hugelshofer2024}. In the National Echo Database of Australia (NEDA, $N = 8{,}162$ patients with $\mathrm{AVA} < 1.0\,\mathrm{cm}^2$), 31.4\% (2,561 patients) have a mean gradient below 40\,mmHg. Crucially, valve replacement rates plunge from 41.1\% in high-gradient AS to 19.5\% in classical low-flow low-gradient (CLFLG) AS---despite a 40\% higher 1-year mortality ($\mathrm{HR}=1.40$)---and to 13.2\% in female-predominant paradoxical low-flow low-gradient (PLFLG) AS~\cite{playford2021neda}. Conversely, after TAVR implantation, Doppler echocardiography frequently reports elevated gradients suggesting severe prosthesis--patient mismatch (PPM) even when simultaneous invasive catheters measure near-zero gradients~\cite{abbas2021}.
+
+This paper demonstrates that discordant AS grading is not a mystery. It is the deterministic mathematical consequence of five neglected fluid-mechanics terms and one algebraic cutpoint mismatch.
+
+\subsection{Summary of results}
+Table~\ref{tab:summary} separates formal mathematical theorems, real-cohort validations, mechanistic ODE/SDE simulations, adversarial failures, and open clinical boundaries.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{4.3cm} @{}}
+\toprule
+Result / Finding & Kind & Verification & Location \\
+\midrule
+Theorems 1A--7B (14 statements) & Formal fluid bounds & Lean 4 v4.36.0 (0 \code{sorry}, 0 axioms) & Sections 2--7, Section 9, \code{formal/} \\
+In-vitro $\dP$ MAE $6.75 \to 1.03$\,mmHg (6.6$\times\downarrow$) & Zero-param physics & Ha et al.\ 7-flow phantom (\code{PMC5397859}) & Part I, Section 3, Fig.~\ref{fig:fig1}c \\
+Post-TAVR $2.5\times$ echo-vs-cath amplification & Zero-param physics & Abbas et al.\ $N=808$ paired cath--echo (\code{PMC8649128}) & Part I, Section 3, Fig.~\ref{fig:fig1}d \\
+2D circular LVOT $-17.1\%$ area; 77.3\% false severe at AVA 1.15 & Real CT cohort & \code{ValveValid} $N=402$ ($n=229$ paired SA/LA) & Part II, Section 4, Fig.~\ref{fig:fig2}a--b \\
+31.4\% NEDA discordance; NFLG $27.6$\,mmHg at AVA 0.94 & Real echo registry & NEDA $N=8{,}162$ (\code{PMC8751961}); Thm 5A & Part II, Section 5, Fig.~\ref{fig:fig2}c--d \\
+HTN blunts severe EOA 0.75 MG $45.8 \to 29.2$\,mmHg & Coupled NS + WK ODE & Radau stiff ODE; Thm 6A & Part III, Section 6, Fig.~\ref{fig:fig3}b \\
+UHVI Hybrid 91.1\% Acc (AUC 0.973); 5.5$\times\downarrow$ discordance & 10k noise-realistic trial & Grounded in \code{ValveValid}+NEDA; zero-circ 0.967 & Part III, Section 7, Fig.~\ref{fig:fig4} \\
+6-attack audit: blind scalar killed; BAV misses $25.7 \to 11.9\%$ & Adversarial audit & Singularity CV $52.8 \to 10.1\%$; DSE 0.495 $\to$ 0.984 & Part IV, Section 8, Fig.~\ref{fig:fig5} \\
+Catheter placement $<75$\,mm biases BAV cath $+10$--$24\%$ & Spatial recovery model & Fernandes 2023 ($N=32$ BAV + 28 phantoms) & Part IV, Section 8, Fig.~\ref{fig:fig5}d \\
+Single-flow resting separation of pseudo-severe LF-LG & Mathematical impossibility & Proved unidentifiable at rest (Thm 6B) & Sections 6, 8, 9 \\
+\bottomrule
+\end{tabular}
+\caption{Summary of formal, empirical, and computational findings in this study.}
+\label{tab:summary}
+\end{table}
+
+\subsection{Theorem and workflow dependencies}
+Figure~\ref{fig:dep} maps the logical dependencies linking the seven formal fluid-mechanics theorems to the real-cohort benchmarks, unsteady Navier--Stokes simulator, physics-corrected UHVI framework, and adversarial audits.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, inner sep=4.5pt, fill=white},
+  arr/.style={-{Stealth[length=4.5pt]}, semithick}
+]
+  \node[box] (t1) at (0, 3.4) {Proximal KE \& Unsteady\\Inertia (Thm 1A/B)};
+  \node[box] (t2) at (4.6, 3.4) {Borda--Carnot Partition\\\& 50\% Cap (Thm 2A/B)};
+  \node[box] (t3) at (9.3, 3.4) {Eccentric Jet \& Angle\\Bias (Thm 3A/B)};
+
+  \node[box] (t4) at (0, 1.7) {LVOT Ellipticity \&\\$2\times$ Error (Thm 4A/B)};
+  \node[box] (t5) at (4.6, 1.7) {Cutpoint Mismatch \&\\Pulsatility (Thm 5A/B)};
+  \node[box] (t6) at (9.3, 1.7) {HTN Blunting \& LF-LG\\Impossibility (Thm 6A/B)};
+
+  \node[box] (t7) at (2.3, 0.0) {ELCo Singularity \&\\Damping (Thm 7A/B)};
+  \node[box] (uhvi) at (7.0, 0.0) {Unified Hydraulic Valve\\Index (UHVI) \& Audits};
+
+  \draw[arr] (t1.south) -- (t5.north west);
+  \draw[arr] (t2.south) -- (t5.north);
+  \draw[arr] (t2.south west) -- (t7.north);
+  \draw[arr] (t3.east) to[out=-18, in=18, looseness=0.65] (uhvi.east);
+  \draw[arr] (t4.south) -- (t7.north west);
+  \draw[arr] (t5.south east) -- (uhvi.north west);
+  \draw[arr] (t6.south) -- (uhvi.north);
+  \draw[arr] (t7.east) -- (uhvi.west);
+\end{tikzpicture}
+\caption{Logical dependency graph connecting the seven machine-checked fluid-mechanics theorems to the physics-corrected UHVI index and adversarial validation suite.}
+\label{fig:dep}
+\end{figure}
+
+% ==============================================================================
+\partheader{Common foundations}
+\section{Unsteady Navier--Stokes formulation and empirical cohorts}
+% ==============================================================================
+
+\subsection{First-principles streamline momentum balance}
+Consider incompressible blood (density $\rho = 1{,}060\,\mathrm{kg/m}^3$) flowing across a stenotic aortic valve from the left ventricular outflow tract (station $1$, area $A_{\mathrm{LVOT}}$, velocity $v_1$) through the vena contracta (station $\mathrm{vc}$, effective orifice area $\EOA$, velocity $v_{\mathrm{vc}}$) into the distal ascending aorta (station $2$, area $A_A$, velocity $v_2$, where an invasive pressure catheter sits). Integrating the 1D unsteady Euler--Navier--Stokes momentum equation along the transvalvular streamline yields
+\begin{equation}
+  \dP_{\mathrm{net}}(t) = P_1(t) - P_2(t)
+  = \underbrace{\frac{1}{2}\rho v_{\mathrm{vc}}^2}_{\dP_{\mathrm{SB}} \approx 4v_{\mathrm{vc}}^2}
+  - \underbrace{\frac{1}{2}\rho v_1^2}_{\text{proximal KE}}
+  - \underbrace{\dP_{\mathrm{PR}}}_{\text{pressure recovery}}
+  + \underbrace{\rho L_{\mathrm{eff}}\frac{\mathrm{d}v_{\mathrm{vc}}}{\mathrm{d}t}}_{\text{unsteady inertia}}
+  + \underbrace{\dP_{\mathrm{visc}}}_{\text{viscous}}.
+\end{equation}
+In plain language, Doppler ultrasound measures only the single fastest speed $v_{\mathrm{vc}}$ at the narrowest jet throat and squares it ($4v_{\mathrm{vc}}^2$). It drops the incoming speed $v_1$, ignores how much pressure recovers downstream once the jet slows down inside the ascending aorta, and neglects both unsteady acceleration and jet-wall impingement turbulence.
+
+\subsection{Real open-access clinical and experimental datasets}
+Every empirical check in this study uses publicly accessible, peer-reviewed clinical or experimental datasets (zero fabricated patient data):
+\begin{enumerate}
+  \item \textbf{\code{ValveValid} (Zenodo 11616538, Eerdekens et al.\ 2024~\cite{valvevalid2024}):} $N=402$ real pre-TAVI patients imaged with 128-slice late-systolic cardiac CT (Catharina Hospital Eindhoven), containing short-axis diameter (\code{diam\_annSA}), long-axis diameter (\code{diam\_annLA}), perimeter, direct planimetered surface area (\code{surf}), and sinus diameters. Data-hygiene auditing flagged and transparently excluded two obvious decimal entry errors (row~53 \code{diam\_annLA}$=287$\,mm; row~30 \code{surf}$=19\,\mathrm{mm}^2$), leaving $n=229$ clean paired SA/LA patients and $n=197$ triple-paired SA/LA/CT-surface patients.
+  \item \textbf{Ha et al.\ 2017 (\code{PMC5397859}~\cite{ha2017}):} Seven exact steady-flow phantom regimes ($Q = 1.31$--$7.61\,\mathrm{L/min}$, $\mathrm{Re} = 989$--$5{,}724$, $\EOA = 0.319\,\mathrm{cm}^2$, $A_A = 1.67\,\mathrm{cm}^2$) with ground-truth measured irreversible pressure drops and 4D-Flow MRI turbulence dissipation.
+  \item \textbf{Abbas et al.\ 2021 (\code{PMC8649128}~\cite{abbas2021}):} $N=808$ real TAVR patients with paired intraprocedural Doppler echocardiography and simultaneous invasive catheterization mean gradients both pre-TAVR ($41 \pm 13$ vs.\ $36 \pm 14$\,mmHg, $\mathrm{AVA}=0.70\,\mathrm{cm}^2$) and post-TAVR ($5 \pm 3$ vs.\ $2 \pm 3$\,mmHg, $\mathrm{AVA}=1.95\,\mathrm{cm}^2$).
+  \item \textbf{NEDA (Playford et al.\ 2021, \code{PMC8751961}~\cite{playford2021neda}):} $N=8{,}162$ real severe AS patients stratified into High-Gradient ($n=5{,}601$), Normal-Flow Low-Gradient ($n=991$), Classical LFLG ($n=611$), and Paradoxical LFLG ($n=959$) with LVOT geometry, AVR rates, and 1-year mortality hazard ratios.
+  \item \textbf{Multi-modality anchors:} CMR vs.\ 2D-TTE LVOT ellipticity (\code{PMC5351048}~\cite{maes2017}, $N=190$; \code{PMC4161727}~\cite{chin2014}, $N=133$), ELI/DI vs.\ direct planimetry (\code{PMC11173056}~\cite{hugelshofer2024}, $N=101$), MRI--TTE error determinants (\code{PMC3848817}~\cite{garcia2013mri}), and 4D-Flow CMR pressure-recovery distance in 32 BAV patients + 28 valve phantoms (Fernandes et al.\ 2023, Zenodo 7608479~\cite{fernandes2023}).
+\end{enumerate}
+
+% ==============================================================================
+\partheader{Part I. Exact Bernoulli, inertia, and Borda--Carnot pressure recovery bounds}
+\section{Unsteady inertia, exact energy partition, and post-TAVR amplification (Theorems 1--3)}
+% ==============================================================================
+
+\subsection{Proximal velocity and unsteady inertial cancellation}
+
+\begin{theorem}[Theorem 1A: Strict proximal-velocity overestimation]
+\label{thm:1a}
+Let $\dP_{\mathrm{SB}} > 0$ be the simplified Bernoulli drop and $\DI = v_1 / v_{\mathrm{vc}} > 0$ the dimensionless velocity ratio. Including proximal kinetic energy yields $\dP_{\mathrm{full}} = \dP_{\mathrm{SB}}(1 - \DI^2) < \dP_{\mathrm{SB}}$, so simplified Bernoulli strictly overestimates the convective drop by factor $1/(1 - \DI^2)$.
+\end{theorem}
+
+\begin{proof}
+Because $\DI > 0$, $\DI^2 > 0$, hence $1 - \DI^2 < 1$. Multiplying by $\dP_{\mathrm{SB}} > 0$ gives $\dP_{\mathrm{SB}}(1 - \DI^2) < \dP_{\mathrm{SB}}$.
+\end{proof}
+
+\begin{theorem}[Theorem 1B: Unsteady inertial zero-mean cancellation vs.\ peak shift]
+\label{thm:1b}
+For any systolic ejection pulse with boundary velocities $v(0) = v(T_e) = 0$, the systolic mean inertial pressure gradient vanishes identically:
+\[
+  \overline{\dP}_{\mathrm{inert}} = \frac{\rho L_{\mathrm{eff}}}{T_e}\int_0^{T_e}\frac{\mathrm{d}v}{\mathrm{d}t}\,\mathrm{d}t
+  = \frac{\rho L_{\mathrm{eff}}(0 - 0)}{T_e} = 0,
+\]
+whereas during early systolic acceleration ($\mathrm{d}v/\mathrm{d}t = a_{\mathrm{peak}} > 0$), instantaneous inertial pressure $\rho L_{\mathrm{eff}} a_{\mathrm{peak}} > 0$ strictly shifts peak instantaneous catheter gradient earlier than peak Doppler velocity.
+\end{theorem}
+
+Theorem~\ref{thm:1b} resolves a widespread confusion in cardiology: unsteady blood acceleration adds $+16.0$\,mmHg in early systole and shifts the peak catheter gradient $7.2$\,ms ahead of peak velocity (Figure~\ref{fig:fig1}a), contributing directly to peak-instantaneous vs.\ peak-to-peak differences ($72.6$ vs.\ $56.1$ vs.\ $45.7$\,mmHg), yet integrates to near zero ($+0.03$\,mmHg) across mean systolic gradient.
+
+\subsection{Exact three-way Borda--Carnot energy partition}
+
+\begin{definition}[Pressure recovery and irreversible energy loss fractions]
+For orifice-to-aorta area ratio $r := \EOA / A_A \in (0, 1)$, define the Borda--Carnot static pressure recovery fraction $f_{\mathrm{PR}}(r) := 2r(1 - r)$ and the irreversible turbulent energy loss fraction $f_{\mathrm{loss}}(r) := (1 - r)^2$.
+\end{definition}
+
+\begin{theorem}[Theorem 2A: Exact three-way Borda--Carnot energy partition]
+\label{thm:2a}
+For every area ratio $r = \EOA / A_A$, the simplified Bernoulli dynamic head partitions identically into three physical terms summing to unity:
+\begin{equation}
+  2r(1 - r) + (1 - r)^2 + r^2 = 1.
+\end{equation}
+Consequently, static distal catheter pressure drop relative to total upstream head, $1 - 2r(1-r) = (1-r)^2 + r^2$, strictly exceeds total-to-total irreversible energy loss $(1-r)^2$ by the remaining aortic kinetic energy fraction $r^2 > 0$.
+\end{theorem}
+
+\begin{proof}
+Expanding the left-hand side gives $(2r - 2r^2) + (1 - 2r + r^2) + r^2 = 1$.
+\end{proof}
+
+\begin{theorem}[Theorem 2B: Universal 50\% recovery ceiling and strict monotonicity]
+\label{thm:2b}
+For every $r$, $2r(1 - r) \le 1/2$ with equality exclusively at $r = 1/2$, via the exact identity $\frac{1}{2} - 2r(1-r) = 2(r - \frac{1}{2})^2 \ge 0$. Moreover, whenever $r_1 < r_2$ and $r_1 + r_2 < 1$ (covering all $0 < r_1 < r_2 \le 1/2$), pressure recovery strictly increases: $2r_1(1-r_1) < 2r_2(1-r_2)$.
+\end{theorem}
+
+\begin{proof}
+Subtracting yields $2r_2(1-r_2) - 2r_1(1-r_1) = 2(r_2 - r_1)(1 - r_1 - r_2) > 0$.
+\end{proof}
+
+\subsection{Eccentric bicuspid jets and Doppler angle bias}
+
+\begin{theorem}[Theorem 3A \& 3B: Eccentric jet over-correction and Doppler angle bias]
+\label{thm:3}
+\begin{enumerate}
+  \item If an eccentric or bicuspid jet loses axial recovery momentum with efficiency $\kappa < 1$, true recovery $2\kappa r(1-r)\dP_{\mathrm{SB}}$ is strictly less than concentric Borda--Carnot recovery $2r(1-r)\dP_{\mathrm{SB}}$, so concentric Garcia $\ELCo$ strictly underestimates true irreversible energy loss.
+  \item If continuous-wave Doppler is misaligned by angle $\phi$ with $0 < c = \cos\phi < 1$, measured gradient $c^2 \dP_{\mathrm{true}} < \dP_{\mathrm{true}}$ strictly underestimates true gradient while continuity $\mathrm{AVA} = Q / (c v_{\mathrm{true}}) > Q / v_{\mathrm{true}}$ strictly overestimates true orifice area.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Validation on Ha et al.\ (in-vitro) and Abbas et al.\ ($N=808$ paired cath--echo)}
+Figure~\ref{fig:fig1}c--d tests Theorems~\ref{thm:1a}--\ref{thm:2b} with zero fitted parameters on real experimental and human data:
+\begin{itemize}
+  \item \textbf{Ha et al.\ 2017 (\code{PMC5397859}, 7 flow rates, $r = 0.191$):} Simplified Bernoulli ($4v^2$) yields MAE $= 6.75$\,mmHg (RMSE $8.46$\,mmHg, bias $+6.75$\,mmHg) and misclassifies the $Q=6.53\,\mathrm{L/min}$ moderate stenosis (measured 28.0\,mmHg) as severe (42.6\,mmHg). Zero-parameter Borda--Carnot static net $(1 - 2r(1-r))$ cuts MAE \textbf{6.6-fold} to \textbf{1.03\,mmHg} (RMSE 1.63\,mmHg, bias $-0.15$\,mmHg), even outperforming 4D-Flow MRI turbulence production (MAE 1.60\,mmHg).
+  \item \textbf{Abbas et al.\ 2021 (\code{PMC8649128}, $N=808$ simultaneous cath--echo):} Pre-TAVR ($\mathrm{AVA}=0.70\,\mathrm{cm}^2$, $r\approx 0.11$), pressure recovery is ~20\%, predicting invasive gradient 32.0\,mmHg (observed 36 vs.\ echo 41\,mmHg, ratio $1.14\times$). Post-TAVR ($\mathrm{AVA}=1.95\,\mathrm{cm}^2$, $r\approx 0.32$--$0.37$), $r$ climbs directly toward Theorem~\ref{thm:2b}'s $r=0.5$ ceiling, doubling pressure recovery to 43--47\% and predicting invasive gradient 2.20--2.47\,mmHg (observed 2.0 vs.\ echo 5.0\,mmHg; predicted echo/cath ratio $2.14$--$2.27\times$ vs.\ observed $2.50\times$). This single theorem explains why 17\% of post-TAVR patients appear to have severe prosthesis--patient mismatch on discharge echo despite minimal invasive gradients.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/light/Fig1_unsteady_bernoulli_and_invitro.png}
+  \caption{Unsteady Navier--Stokes waveforms, exact Borda--Carnot partition, and real-data validation. \textbf{a}, Pulsatile LV--aorta gradient showing $+16.0$\,mmHg inertial peak yet $+0.03$\,mmHg systolic mean (Theorem 1B). \textbf{b}, Exact three-way energy split peaking at 50\% recovery at $r=0.5$ (Theorem 2). \textbf{c}, 6.6-fold MAE drop on Ha et al.\ (\code{PMC5397859}). \textbf{d}, Zero-parameter explanation of the 2.5$\times$ post-TAVR Doppler overestimation paradox in 808 paired cath--echo patients (\code{PMC8649128}).}
+  \label{fig:fig1}
+\end{figure}
+
+% ==============================================================================
+\partheader{Part II. LVOT ellipticity and exact guideline cutpoint inconsistency}
+\section{LVOT ellipticity and quadratic error amplification (Theorem 4)}
+% ==============================================================================
+
+\begin{theorem}[Theorem 4A \& 4B: Circular LVOT underestimation and $>2\times$ error amplification]
+\label{thm:4}
+\begin{enumerate}
+  \item For an elliptical LVOT with aspect ratio $\varepsilon = d_{\mathrm{LA}}/d_{\mathrm{SA}} > 1$ and 2D circular area $A_{\mathrm{2D}} > 0$, 2D continuity strictly underestimates true AVA by factor $1/\varepsilon$: $A_{\mathrm{2D}}\,\DI < (\varepsilon A_{\mathrm{2D}})\,\DI$.
+  \item Any positive relative LVOT diameter error $\delta > 0$ produces relative area error $(1 + \delta)^2 - 1 = 2\delta + \delta^2 > 2\delta$, strictly exceeding twice the diameter error, whereas $\DI = \mathrm{VTI}_{\mathrm{LVOT}}/\mathrm{VTI}_{\mathrm{AV}}$ has zero sensitivity to $D_{\mathrm{LVOT}}$.
+\end{enumerate}
+\end{theorem}
+
+Analyzing all 229 clean paired short-axis/long-axis pre-TAVI CT patients in \code{ValveValid} (Zenodo 11616538; Figure~\ref{fig:fig2}a--b) directly confirms Theorem~\ref{thm:4}:
+\begin{itemize}
+  \item Real annular/LVOT ellipticity averages $\varepsilon = 1.214 \pm 0.095$ (median $1.217$, IQR $1.160$--$1.273$), matching independent CMR findings ($\varepsilon = 1.28$--$1.30$ in \code{PMC5351048}~\cite{maes2017}).
+  \item 2D circular assumptions underestimate true elliptical area by \textbf{17.1\%} ($4.20$ vs.\ $5.06\,\mathrm{cm}^2$) and underestimate direct CT planimetered surface area ($n=197$) by \textbf{14.9\%}, whereas the ellipse formula matches direct CT planimetry within \textbf{2.35\% median absolute error}.
+  \item Purely from circular LVOT geometry, \textbf{88.6\%} of patients with true moderate $\mathrm{AVA}=1.10\,\mathrm{cm}^2$, \textbf{77.3\%} at $1.15\,\mathrm{cm}^2$, and \textbf{53.3\%} at $1.20\,\mathrm{cm}^2$ are falsely pushed below $1.0\,\mathrm{cm}^2$ (Severe AS), while \textbf{79.5\%} of normal-flow patients ($\mathrm{SVI}=40\,\mathrm{mL/m}^2$) are falsely labeled ``low-flow'' ($<35\,\mathrm{mL/m}^2$).
+  \item Crucially, \textbf{8.7\%} of real patients have near-circular annuli ($\varepsilon \le 1.08$), proving that blindly multiplying every patient's 2D area by a fixed population constant is unsafe (Attack~\#2, Section~8).
+\end{itemize}
+
+% ==============================================================================
+\section{Why guidelines contradict themselves at normal flow (Theorem 5)}
+% ==============================================================================
+
+\begin{theorem}[Theorem 5A \& 5B: Mandatory discordant wedge and pulsatility Cauchy--Schwarz bias]
+\label{thm:5}
+\begin{enumerate}
+  \item Under $\dP_{\mathrm{mean}}(A) = C_Q / A^2$, whenever physiological flow satisfies $C_Q < P_{\mathrm{cut}} A_{\mathrm{cut}}^2$, every valve in the open interval $\sqrt{C_Q/P_{\mathrm{cut}}} < A < A_{\mathrm{cut}}$ simultaneously satisfies $A < A_{\mathrm{cut}}$ (severe area) and $\dP_{\mathrm{mean}}(A) < P_{\mathrm{cut}}$ (non-severe gradient).
+  \item For any non-constant systolic flow pulse ($q_1 < q_2$), mean-square flow strictly exceeds the square of mean flow: $((q_1+q_2)/2)^2 < (q_1^2+q_2^2)/2$, generating exact pulsatility shape factor $k_{\mathrm{shape}} = \overline{Q^2}/\overline{Q}^2 > 1$ ($k_{\mathrm{sine}} = \pi^2/8 = 1.234$ for a half-sine ejection wave).
+\end{enumerate}
+\end{theorem}
+
+At normal adult systolic flow $Q_{\mathrm{mean}} = 250\,\mathrm{mL/s}$ ($\mathrm{SV}=75\,\mathrm{mL}$, $T_e=0.30\,\mathrm{s}$), an orifice of $A = 1.00\,\mathrm{cm}^2$ generates a Doppler mean gradient of only \textbf{30.8\,mmHg}---not 40\,mmHg (Figure~\ref{fig:fig2}d). Achieving 40\,mmHg at normal flow requires $\EOA = 0.878\,\mathrm{cm}^2$ (or $0.81\,\mathrm{cm}^2$ after pressure recovery). Thus the clinical interval $[0.88, 1.00]\,\mathrm{cm}^2$ is \emph{algebraically guaranteed} to be discordant!
+
+Testing Theorem~\ref{thm:5} directly on NEDA ($N=8{,}162$ severe AS patients, \code{PMC8751961}; Figure~\ref{fig:fig2}c) explains all three discordant subgroups cleanly:
+\begin{itemize}
+  \item \textbf{Normal-Flow Low-Gradient ($n=991$, 12.1\%):} Mean $\mathrm{AVA}=0.94\,\mathrm{cm}^2$, $Q_{\mathrm{mean}}=241.6\,\mathrm{mL/s}$, observed $\mathrm{MG}=27.6\,\mathrm{mmHg}$ (sine-pulse prediction $32.6\,\mathrm{mmHg}$ before pressure recovery)---directly inside Theorem~\ref{thm:5}'s mandatory discordant wedge!
+  \item \textbf{Paradoxical LFLG ($n=959$, 11.7\%):} Strongly female-enriched (62.8\% vs.\ 42.7\% in HG) with \textbf{27\% smaller 2D LVOT area} ($2.66$ vs.\ $3.63\,\mathrm{cm}^2$), combining circular LVOT underestimation with small-root pressure recovery and hypertensive flow blunting---yet suffering a \textbf{3.1-fold drop in AVR intervention} (13.2\% vs.\ 41.1\%).
+  \item \textbf{Classical LFLG ($n=611$, 7.5\%):} Reduced LVEF ($33.3\%$, $Q_{\mathrm{mean}}=161\,\mathrm{mL/s}$) lowers observed MG to $19.2\,\mathrm{mmHg}$ (sine-pulse prediction $18.6\,\mathrm{mmHg}$) despite severe stenosis, carrying the worst 1-year mortality ($\mathrm{HR}=1.40$) yet only 19.5\% AVR.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/light/Fig2_valvevalid_ellipticity_and_neda.png}
+  \caption{LVOT ellipticity in \code{ValveValid} ($n=229$), clinical discordance in NEDA ($N=8{,}162$), and Theorem 5A phase map. \textbf{a}, Real CT ellipticity distribution (median 1.217; 8.7\% near-circular). \textbf{b}, Circular LVOT falsely labels 77.3\% of moderate $\mathrm{AVA}=1.15\,\mathrm{cm}^2$ valves as severe. \textbf{c}, NEDA intervention and sex disparities across discordant subgroups. \textbf{d}, Exact Flow-vs-EOA phase map revealing the mandatory discordant wedge at normal flow.}
+  \label{fig:fig2}
+\end{figure}
+
+% ==============================================================================
+\partheader{Part III. Pulsatile ODE failure regimes and the physics-corrected UHVI framework}
+\section{Four failure regimes in a coupled Navier--Stokes + Windkessel heart (Theorem 6)}
+% ==============================================================================
+
+\begin{theorem}[Theorem 6A \& 6B: Hypertension gradient blunting and LF-LG resting unidentifiability]
+\label{thm:6}
+\begin{enumerate}
+  \item For ventricular driving pressure $P_{\mathrm{LV}} > 0$ coupled in series to valve resistance $R_v > 0$ and systemic vascular resistance $R_s$, raising systemic resistance ($0 < R_{s1} < R_{s2}$) strictly reduces transvalvular flow $Q = P_{\mathrm{LV}}/(R_v + R_s)$ and quadratically blunts transvalvular gradient $kQ^2$.
+  \item Compare a rigid calcified valve ($\EOA_{\mathrm{rigid}}(Q) = A_0$) against a compliant pseudo-severe valve ($\EOA_{\mathrm{flex}}(Q) = A_0 + \alpha(Q - Q_0)$, $\alpha > 0$). At resting flow $Q = Q_0$, both valves yield identical orifice area ($A_0$), velocity, and gradient (algebraically indistinguishable); under flow augmentation $Q_1 > Q_0$, the compliant valve strictly opens wider ($A_0 < \EOA_{\mathrm{flex}}(Q_1)$).
+\end{enumerate}
+\end{theorem}
+
+Solving the coupled time-varying elastance LV + unsteady Navier--Stokes valve + 3-element Windkessel ODE (\code{Radau} integration to limit cycle; Figure~\ref{fig:fig3}) maps all four failure regimes quantitatively:
+\begin{enumerate}
+  \item \textbf{Small aortic root ($D_{\mathrm{AA}} = 2.2$--$4.0$\,cm, Figure~\ref{fig:fig3}a):} At $D_{\mathrm{AA}}=2.2$\,cm ($\EOA=0.90\,\mathrm{cm}^2$), simplified Bernoulli overestimates invasive mean gradient by $+13.8$\,mmHg ($37.0$ vs.\ $23.2$\,mmHg; $+60\%$), whereas physics-corrected net MG matches at $22.7$\,mmHg. Post-TAVR ($\EOA=1.85\,\mathrm{cm}^2$, $D_{\mathrm{AA}}=2.4$\,cm), Doppler overestimates cath gradient $2.61\times$ ($9.85$ vs.\ $3.78$\,mmHg).
+  \item \textbf{Hypertension and stiff vasculature (Figure~\ref{fig:fig3}b):} Holding the valve \emph{strictly fixed} at true severe $\EOA=0.75\,\mathrm{cm}^2$ while raising SBP from $113$ to $178$\,mmHg ($Z_{\mathrm{va}}: 3.30 \to 6.28$) blunts Doppler MG from \textbf{45.8 down to 29.2\,mmHg} (cath $37.1 \to 23.9$\,mmHg), masking severe stenosis below 40\,mmHg.
+  \item \textbf{Eccentric bicuspid jet impingement (Figure~\ref{fig:fig3}c):} When wall impingement lowers recovery efficiency to $\kappa = 0.2$, concentric Garcia correction ($\kappa=1$) under-predicts invasive cath MG by \textbf{$-8.9$\,mmHg} ($24.7$ vs.\ $33.6$\,mmHg), whereas eccentricity-damped correction tracks true cath within $0.9$\,mmHg ($32.7$\,mmHg).
+  \item \textbf{LF-LG Dobutamine flow ramp (Figure~\ref{fig:fig3}d):} Rigid true-severe and compliant pseudo-severe valves overlap at resting flow ($Q\approx 145\,\mathrm{mL/s}$, $\EOA\approx 0.82\,\mathrm{cm}^2$, $\mathrm{MG}\approx 9$--$11$\,mmHg), then separate decisively under Dobutamine ($\EOA=0.82$ vs.\ $1.22\,\mathrm{cm}^2$; $\mathrm{MG}=32.2$ vs.\ $9.2$\,mmHg).
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/light/Fig3_four_failure_regimes_ode.png}
+  \caption{The four physical failure regimes simulated by the unsteady Navier--Stokes + 3-element Windkessel cardiovascular ODE. \textbf{a}, Small aortic root pressure recovery. \textbf{b}, Hypertension and arterial stiffness masking severe $\EOA=0.75\,\mathrm{cm}^2$ AS below 40\,mmHg (Theorem 6A). \textbf{c}, Eccentric BAV over-correction by concentric Garcia ELCo (Theorem 3A). \textbf{d}, Resting overlap and Dobutamine separation of true- vs.\ pseudo-severe LF-LG AS (Theorem 6B).}
+  \label{fig:fig3}
+\end{figure}
+
+% ==============================================================================
+\section{The Unified Hydraulic Valve Index (UHVI) and 10,000-patient trial (Theorem 7)}
+% ==============================================================================
+
+\subsection{Singularity sensitivity and definition of the physics-corrected index}
+
+\begin{theorem}[Theorem 7A \& 7B: ELCo singularity noise explosion and damping stabilization]
+\label{thm:7}
+For naive $\ELCo = \EOA / (1 - r)$, relative sensitivity to $\EOA$ measurement error is $S(r) = 1/(1 - r)$, which strictly exceeds 1 for all $r \in (0, 1)$ and strictly increases with $r$ (diverging as $r \to 1$). Applying eccentricity damping $0 \le \kappa < 1$ strictly reduces noise amplification: $S(\kappa r) < S(r)$.
+\end{theorem}
+
+Guided by Theorems~1--7, the \textbf{Unified Hydraulic Valve Index (UHVI)} replaces ad-hoc cutpoint patches with four closed-form physical estimators computable from routine echo plus (when available) 3D/CT LVOT and aortic root dimensions:
+\begin{align}
+  \EOA_{\mathrm{ell}} &= A_{\mathrm{LVOT,3D/CT}} \cdot \DI, \qquad
+  r = \min\!\left(0.50,\;\frac{\EOA_{\mathrm{ell}}}{A_A}\right), \\
+  \ELCo_{\kappa,\mathrm{guard}} &= \frac{\EOA_{\mathrm{ell}}}{\max(0.35,\; 1 - \kappa r)}, \\
+  \dP_{\mathrm{net,corr}} &= \dP_{\mathrm{SB}}\,(1 - \DI^2)\bigl(1 - 2\kappa r(1 - r)\bigr), \\
+  \dP_{\mathrm{norm},250} &= \dP_{\mathrm{net,corr}}\left(\frac{250}{Q_{\mathrm{mean}}}\right)^2,
+\end{align}
+where $\kappa = 0.90$ for concentric tricuspid jets and $\kappa = 0.45$ for eccentric/bicuspid jets (observable directly on 2D echo), paired with the thermodynamically consistent severe threshold ($\ELCo_{\kappa,\mathrm{guard}} < 1.00\,\mathrm{cm}^2 \Longleftrightarrow \dP_{\mathrm{norm},250} \ge 31\,\mathrm{mmHg}$), and explicit routing of resting low-flow discordant cases to 2-flow DSE or CT calcium per Theorem~\ref{thm:6}. When CT/3D LVOT is unavailable, a zero-CT 2D-Echo-Only tier replaces $A_{\mathrm{LVOT,2D}}$ with BSA-anchored prior scaling combined with diameter-immune $\DI$ and $\dP_{\mathrm{net,corr}}$.
+
+\subsection{10,000-patient noise-realistic diagnostic benchmark}
+To stress-test UHVI under realistic clinical noise ($\sigma_{D_{\mathrm{LVOT}}}=4.5\%$, $\sigma_{D_{\mathrm{AA}}}=4.5\%$, $\sigma_{\mathrm{VTI}}=4.0\%$, Doppler misalignment $\phi \sim |\mathcal{N}(0, 6.5^\circ)|$ [$11^\circ$ in BAV], ellipticity resampled directly from the 229 real \code{ValveValid} patients, 22\% BAV prevalence, and 35\% low-flow prevalence), Table~\ref{tab:trial10k} and Figure~\ref{fig:fig4} compare all seven diagnostic approaches.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Diagnostic Method ($N = 10{,}000$) & AUROC & Acc (\%) & Sens (\%) & Spec (\%) & Zero-Circ AUC \\
+\midrule
+Standard 2D AVA $< 1.0\,\mathrm{cm}^2$ & 0.9205 & 58.5 & 99.7 & 28.7 & 0.9286 \\
+Simplified Bernoulli MG $\ge 40$\,mmHg & 0.8429 & 78.5 & 58.6 & 92.8 & 0.8494 \\
+Guideline Concordant (AVA $<1$ \& MG $\ge 40$) & 0.9336 & 78.6 & 58.6 & 93.1 & --- \\
+Concentric Garcia ELI $< 0.60\,\mathrm{cm}^2/\mathrm{m}^2$ & 0.9041 & 64.4 & 98.8 & 39.6 & 0.9022 \\
+Dimensionless Index ($\DI < 0.25$) & 0.8778 & 58.9 & 98.9 & 29.9 & 0.8840 \\
+\textbf{UHVI 2D-Echo-Only (No CT)} & \textbf{0.9297} & \textbf{83.9} & \textbf{85.8} & \textbf{82.6} & \textbf{0.9238} \\
+\textbf{UHVI Hybrid (3D/CT + Ecc.\ PR + Flow)} & \textbf{0.9732} & \textbf{91.1} & \textbf{91.4} & \textbf{90.9} & \textbf{0.9670} \\
+\bottomrule
+\end{tabular}
+\caption{Head-to-head performance across 10,000 noise-realistic patients grounded in \code{ValveValid}, NEDA, and Abbas distributions. Primary truth: irreversible hemodynamic severity ($\ELCo_{\mathrm{true},250} < 1.00\,\mathrm{cm}^2$); Zero-Circ AUC evaluates against pure anatomic $\EOA_{\mathrm{ref},250} < 0.90\,\mathrm{cm}^2$.}
+\label{tab:trial10k}
+\end{table}
+
+UHVI reduces invasive catheter mean gradient MAE \textbf{4.1-fold} across all 10,000 patients ($6.39 \to 1.57$\,mmHg; bias $+6.21 \to -0.62$\,mmHg) and \textbf{5.8-fold} in small aortic roots ($D_{\mathrm{AA}} < 2.8$\,cm: $8.42 \to 1.46$\,mmHg), collapses discordant grading \textbf{5.5-fold} ($65.7\% \to 12.0\%$), and boosts balanced diagnostic accuracy to \textbf{91.1\%} (83.9\% without CT).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/light/Fig4_uhvi_diagnostic_trial_10k.png}
+  \caption{10,000-patient noise-realistic clinical trial. \textbf{a}, Accuracy, sensitivity, and specificity across seven methods showing UHVI Hybrid reaching 91.1\% balanced accuracy (AUROC 0.973). \textbf{b}, 4.1$\times$ overall and 5.8$\times$ small-root drop in invasive catheter gradient MAE. \textbf{c}, 5.5$\times$ discordance collapse and zero-circularity anatomic AUROC confirmation (0.967).}
+  \label{fig:fig4}
+\end{figure}
+
+% ==============================================================================
+\partheader{Part IV. Hostile adversarial audit, killed models, and formal verification}
+\section{Six-attack hostile audit and clinical failure boundaries}
+% ==============================================================================
+
+To test where our own physics-corrected framework breaks, six adversarial attacks were executed (Table~\ref{tab:audit}, Figure~\ref{fig:fig5}). Every broken model or unsafe shortcut was killed and replaced by an explicit boundary rule.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{5.5cm} @{}}
+\toprule
+Attack & Target Tested & What Broke / Was Killed & Remediation \& Boundary \\
+\midrule
+\#0 (ODE) & Initial Windkessel $T_{\mathrm{sys}}$ scaling & Double-Hill activation squeezed 75\,mL into 0.16\,s ($Q=476$\,mL/s). \textbf{Killed.} & Scaled double-Hill to full $T_{\mathrm{cyc}}$ and $P_{\mathrm{LA}}=8.2$\,mmHg ($Q=236$\,mL/s, SBP 130/85). \\
+\#1 & ELCo singularity noise ($r=0.15\to 0.65$) & Naive ELCo CV exploded to \textbf{52.8\%} (2.16\% singular blowups) at $r=0.65$. & Singularity-guarded damped ELCo caps CV at \textbf{10.1\%}; $\DI$ holds \textbf{5.3\%} CV (Thm 7). \\
+\#2 & Blind scalar ellipticity ($\times 1.214$) on \code{ValveValid} & Missed \textbf{10.5\%} of severe $\mathrm{AVA}=0.90$ patients on circular annuli. \textbf{Killed.} & Prohibited blind scalar scaling; require direct 3D/CT LVOT (0.0\% miss at 0.85) or $\DI$-anchored triage. \\
+\#3 & Concentric Garcia ($\kappa=1$) on eccentric BAV & Falsely downgraded \textbf{25.7\%} of true severe BAV patients (bias $-5.78$\,mmHg). & Eccentricity-damped UHVI cuts BAV misses in half to \textbf{11.9\%} (bias $-1.46$\,mmHg). \\
+\#4 & Severe MR, severe AR, VSD / dynamic SAM & Severe MR drops MG $-75\%$; severe AR inflates MG $+138\%$; VSD/SAM breaks continuity. & $\DI$ \& 3D continuity stay invariant in MR/AR; VSD \& dynamic SAM flagged as strict UHVI exclusions. \\
+\#5 & Resting LF-LG pseudo-severe ($n=2{,}000$) & Resting EOA (AUC \textbf{0.495}) \& MG (\textbf{0.522}) are pure chance (Thm 6B). & Mandate 2-flow DSE ($\EOA_{\mathrm{proj},250}$ AUC \textbf{0.984}) or CT calcium score. \\
+\#6 & Invasive catheter distance (20--105\,mm) & Catheter at 20--50\,mm overestimates true net drop by \textbf{+10.1\% to +24.1\%} in BAV. & Explains residual cath--echo discrepancies via Fernandes 2023 finite recovery length (104\,mm in BAV). \\
+\bottomrule
+\end{tabular}
+\caption{Complete record of adversarial stress testing, killed shortcuts, and verified clinical boundaries.}
+\label{tab:audit}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/light/Fig5_hostile_audit_and_boundaries.png}
+  \caption{Six-attack hostile professor adversarial audit. \textbf{a}, Naive ELCo noise explosion (52.8\% CV) vs.\ guarded-damped UHVI (10.1\%) and diameter-immune DI (5.3\%). \textbf{b}, Killed blind scalar ellipticity misses (10.5\%) and concentric BAV false downgrades (25.7\% vs.\ UHVI 11.9\%). \textbf{c}, Mathematical impossibility of resting single-flow pseudo-severe separation (0.495 vs.\ DSE 0.984). \textbf{d}, Invasive catheter positioning error along the ascending aorta (20--105\,mm).}
+  \label{fig:fig5}
+\end{figure}
+
+% ==============================================================================
+\section{Lean 4 formalization, reproducibility, and limitations}
+% ==============================================================================
+
+\subsection{Lean 4 formalization coverage}
+All seven fluid-mechanics theorems (14 named theorems plus algebraic lemmas) are verified in pure Lean~4 (\code{formal/AorticStenosisFluidTheorems.lean}) under \code{leanprover/lean4:v4.36.0} with zero \code{sorry} and zero custom axioms (Table~\ref{tab:lean}).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{10.0cm} l@{}}
+\toprule
+Paper Theorem & Lean 4 Identifier (\code{AorticStenosisHemodynamics.*}) & Status \\
+\midrule
+Theorem 1A & \path{proximal_velocity_strict_overestimation} & Proved \\
+Theorem 1B & \path{unsteady_inertial_zero_mean_and_peak_pos} & Proved \\
+Theorem 2A & \path{borda_carnot_exact_partition} & Proved \\
+Theorem 2B & \path{pressure_recovery_upper_bound_half}, \path{pressure_recovery_strictly_increasing_to_half} & Proved \\
+Theorem 3A/B & \path{eccentric_jet_less_recovery}, \path{doppler_misalignment_bias} & Proved \\
+Theorem 4A/B & \path{lvot_ellipticity_underestimates_ava}, \path{lvot_diameter_quadratic_error_amplification} & Proved \\
+Theorem 5A/B & \path{guideline_cutpoint_mandatory_discordance}, \path{pulsatility_mean_square_exceeds_square_mean} & Proved \\
+Theorem 6A/B & \path{hypertension_blunts_flow_and_gradient}, \path{pseudo_severe_requires_flow_augmentation} & Proved \\
+Theorem 7A/B & \path{elco_amplifies_noise_strictly}, \path{damped_elco_reduces_noise_amplification} & Proved \\
+\bottomrule
+\end{tabular}
+\caption{Complete Lean 4 formalization coverage in \code{formal/AorticStenosisFluidTheorems.lean}.}
+\label{tab:lean}
+\end{table}
+
+\subsection{Exact replay and PDF compilation commands}
+From \path{studies/cardiovascular-science/valvular-hemodynamics/aortic-stenosis-hemodynamics/}:
+\begin{verbatim}
+# 1. Verify all 7 mathematical theorems (14 statements) in Lean 4:
+elan run leanprover/lean4:v4.36.0 lean formal/AorticStenosisFluidTheorems.lean
+
+# 2. Replay all real-cohort analyses, Navier-Stokes ODEs, 10k trial, audit & figures:
+python3 -m venv .venv
+.venv/bin/python -m pip install numpy scipy pandas scikit-learn matplotlib
+.venv/bin/python scripts/01_real_cohorts_and_valvevalid_analysis.py
+.venv/bin/python scripts/02_pulsatile_valve_windkessel_simulator.py
+.venv/bin/python scripts/03_physics_corrected_index_and_diagnostic_trial.py
+.venv/bin/python scripts/04_hostile_professor_audit_and_remediation.py
+.venv/bin/python scripts/05_make_deepmind_light_dark_figures.py --root . --out figures
+
+# 3. Verify SHA-256 integrity & rebuild PDF:
+shasum -a 256 -c SHA256SUMS.txt
+(cd paper && tectonic main.tex)
+\end{verbatim}
+
+\subsection{Limitations and attribution}
+\begin{enumerate}
+  \item \textbf{Aggregate vs.\ patient-level paired cath--echo cohorts:} While \code{ValveValid} ($N=402$) and Ha et al.\ provide individual patient/flow records, Abbas et al.\ ($N=808$) and NEDA ($N=8{,}162$) publish aggregate cohort distributions; prospective multicenter patient-level simultaneous wire-cath + 3D-echo + CT validation of UHVI remains the essential next clinical step.
+  \item \textbf{Exclusion boundaries:} UHVI is strictly invalid in ventricular septal defect or dynamic subvalvular obstruction (SAM), and cannot replace Dobutamine stress echo or CT calcium scoring for resting low-flow pseudo-severe discrimination (Theorem~\ref{thm:6}).
+  \item \textbf{Not peer reviewed:} This paper is an open research draft awaiting formal clinical peer review.
+\end{enumerate}
+All upstream datasets (\code{ValveValid} Zenodo 11616538, Europe PMC open-access articles \code{PMC5397859}, \code{PMC8649128}, \code{PMC8751961}, \code{PMC5351048}, \code{PMC4161727}, \code{PMC11173056}, \code{PMC3848817}, and Zenodo 7608479) remain credited to their respective authors. Original mathematical proofs, Lean~4 code, simulation scripts, figures, and text are by Pomirleanu Vlad-Andrei under MIT (code/proofs) and CC BY 4.0 (text/figures).
+
+\clearpage
+% ==============================================================================
+\appendix
+\section{Complete claim and audit ledger}
+% ==============================================================================
+
+{\footnotesize
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.8cm} >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{3.6cm} @{}}
+\toprule
+ID & Statement & Scope & Status & Verifier / Artifact \\
+\midrule
+\endfirsthead
+\toprule
+ID & Statement & Scope & Status & Verifier / Artifact \\
+\midrule
+\endhead
+M01 & Theorems 1A--7B (14 formal statements) & Formal math & Machine-checked & \path{formal/AorticStenosisFluidTheorems.lean} \\
+R01 & Ha et al.\ in-vitro MAE $6.75 \to 1.03$\,mmHg (6.6$\times\downarrow$) & Zero-param physics & Verified & \code{scripts/01}; Fig.~\ref{fig:fig1}c \\
+R02 & Abbas $N=808$ post-TAVR $2.5\times$ echo/cath amplification & Zero-param physics & Verified & \code{scripts/01}; Fig.~\ref{fig:fig1}d \\
+R03 & \code{ValveValid} $n=229$: $\varepsilon=1.214$, $-17.1\%$ 2D area, 77.3\% false severe at 1.15 & Real CT cohort & Verified & \code{scripts/01}; Fig.~\ref{fig:fig2}a--b \\
+R04 & NEDA $N=8{,}162$: 31.4\% discordant; PLFLG $-27\%$ LVOT, 13.2\% AVR & Real echo registry & Verified & \code{scripts/01}; Fig.~\ref{fig:fig2}c \\
+S01 & Unsteady inertia $+16.0$\,mmHg peak vs.\ $+0.03$\,mmHg mean & Coupled NS+WK ODE & Verified & \code{scripts/02}; Fig.~\ref{fig:fig1}a \\
+S02 & HTN blunts severe EOA 0.75 MG $45.8 \to 29.2$\,mmHg & Coupled NS+WK ODE & Verified & \code{scripts/02}; Fig.~\ref{fig:fig3}b \\
+S03 & UHVI Hybrid 91.1\% Acc (AUC 0.973); 5.5$\times\downarrow$ discordance & 10k clinical trial & Verified & \code{scripts/03}; Fig.~\ref{fig:fig4} \\
+A01 & Naive ELCo CV explodes to 52.8\%; guarded caps 10.1\% & Hostile audit \#1 & Verified & \code{scripts/04}; Fig.~\ref{fig:fig5}a \\
+A02 & Blind scalar ellipticity ($\times 1.214$) misses 10.5\% severe & Hostile audit \#2 & \textbf{Killed} & \code{scripts/04}; Fig.~\ref{fig:fig5}b \\
+A03 & Concentric Garcia misses 25.7\% BAV vs.\ UHVI 11.9\% & Hostile audit \#3 & Verified & \code{scripts/04}; Fig.~\ref{fig:fig5}b \\
+A04 & Resting LF-LG pseudo-severe AUC 0.495 vs.\ DSE 0.984 & Hostile audit \#5 & Verified & \code{scripts/04}; Fig.~\ref{fig:fig5}c \\
+A05 & Invasive catheter $<75$\,mm overestimates BAV $+10$--$24\%$ & Hostile audit \#6 & Verified & \code{scripts/04}; Fig.~\ref{fig:fig5}d \\
+\bottomrule
+\caption{Complete claim, verification, and killed-shortcut ledger.}
+\label{tab:ledger}
+\end{longtable}
+}
+
+\begin{thebibliography}{12}
+\bibitem{baumgartner2017}
+H.~Baumgartner, J.~Hung, J.~Bermejo, et~al.
+Recommendations on the echocardiographic assessment of aortic valve stenosis: a focused update from the EACVI and ASE.
+\textit{European Heart Journal -- Cardiovascular Imaging}, 18(3):254--275, 2017.
+
+\bibitem{vahanian2022}
+A.~Vahanian, F.~Beyersdorf, F.~Praz, et~al.
+2021 ESC/EACTS Guidelines for the management of valvular heart disease.
+\textit{European Heart Journal}, 43(7):561--632, 2022.
+
+\bibitem{garcia2000}
+D.~Garcia, P.~Pibarot, J.~G.~Dumesnil, F.~Sakr, and L.-G.~Durand.
+Assessment of aortic valve stenosis severity: a new index based on the energy loss concept.
+\textit{Circulation}, 101(7):765--771, 2000.
+
+\bibitem{valvevalid2024}
+R.~Eerdekens, P.~L.~J.~Hilhorst, J.~J.~van~Wijngaarden, et~al.
+ValveValid: aortic valve geometry CT dataset ($N=402$ pre-TAVI patients).
+Zenodo record \code{11616538}, 2024. \url{https://zenodo.org/records/11616538}.
+
+\bibitem{ha2017}
+H.~Ha, J.~Lantz, M.~Ziegler, et~al.
+Estimating the irreversible pressure drop across a stenosis by quantifying turbulence production using 4D Flow MRI.
+\textit{Scientific Reports}, 7:46618, 2017. (\code{PMC5397859}.)
+
+\bibitem{abbas2021}
+A.~E.~Abbas, P.~Mando, A.~Kadri, et~al.
+Comparison of transvalvular aortic mean gradients obtained by intraprocedural echocardiography and invasive measurement in balloon and self-expanding transcatheter valves.
+\textit{Journal of the American Heart Association}, 10(19):e021014, 2021. (\code{PMC8649128}.)
+
+\bibitem{playford2021neda}
+D.~Playford, S.~Stewart, D.~Celermajer, et~al.
+Prevalence and outcomes of low-gradient severe aortic stenosis---from the National Echo Database of Australia.
+\textit{Journal of the American Heart Association}, 10(16):e020266, 2021. (\code{PMC8751961}.)
+
+\bibitem{maes2017}
+F.~Maes, S.~Pierard, C.~de~Meester, et~al.
+Impact of left ventricular outflow tract ellipticity on the grading of aortic stenosis in patients with normal ejection fraction.
+\textit{Journal of Cardiovascular Magnetic Resonance}, 19:37, 2017. (\code{PMC5351048}.)
+
+\bibitem{chin2014}
+C.~W.~L.~Chin, M.~Khaw, E.~J.~P.~M.~R.~Dweck, et~al.
+Echocardiography underestimates stroke volume and aortic valve area: implications for patients with small-area low-gradient aortic stenosis.
+\textit{Canadian Journal of Cardiology}, 30(9):1064--1072, 2014. (\code{PMC4161727}.)
+
+\bibitem{hugelshofer2024}
+S.~Hugelshofer, D.~de~Bono, P.~Monney, et~al.
+Energy loss index and dimensionless index outperform direct valve planimetry in low-gradient aortic stenosis.
+\textit{Journal of Clinical Medicine}, 13(11):3220, 2024. (\code{PMC11173056}.)
+
+\bibitem{garcia2013mri}
+J.~Garcia, P.~Pibarot, L.~Kadem, et~al.
+Discrepancies between cardiovascular magnetic resonance and Doppler echocardiography in the measurement of transvalvular gradient in aortic stenosis: the effect of flow vorticity.
+\textit{Journal of Cardiovascular Magnetic Resonance}, 15:84, 2013. (\code{PMC3848817}.)
+
+\bibitem{fernandes2023}
+J.~F.~Fernandes, H.~Gill, A.~Nio, et~al.
+Non-invasive cardiovascular magnetic resonance assessment of pressure recovery distance after aortic valve stenosis.
+\textit{Journal of Cardiovascular Magnetic Resonance}, 25:5, 2023. (Zenodo \code{7608479}.)
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,128 @@
+{
+  "attack1_elco_singularity_noise": [
+    {
+      "r_true": 0.15,
+      "cv_naive_elco_pct": 12.0,
+      "naive_blowup_pct": 0.0,
+      "cv_damped_guarded_elco_pct": 11.1,
+      "cv_di_pct": 5.2
+    },
+    {
+      "r_true": 0.25,
+      "cv_naive_elco_pct": 14.0,
+      "naive_blowup_pct": 0.0,
+      "cv_damped_guarded_elco_pct": 12.1,
+      "cv_di_pct": 5.3
+    },
+    {
+      "r_true": 0.35,
+      "cv_naive_elco_pct": 16.9,
+      "naive_blowup_pct": 0.0,
+      "cv_damped_guarded_elco_pct": 13.3,
+      "cv_di_pct": 5.4
+    },
+    {
+      "r_true": 0.45,
+      "cv_naive_elco_pct": 23.1,
+      "naive_blowup_pct": 0.02,
+      "cv_damped_guarded_elco_pct": 13.4,
+      "cv_di_pct": 5.4
+    },
+    {
+      "r_true": 0.55,
+      "cv_naive_elco_pct": 33.3,
+      "naive_blowup_pct": 0.14,
+      "cv_damped_guarded_elco_pct": 11.0,
+      "cv_di_pct": 5.3
+    },
+    {
+      "r_true": 0.65,
+      "cv_naive_elco_pct": 52.8,
+      "naive_blowup_pct": 2.16,
+      "cv_damped_guarded_elco_pct": 10.1,
+      "cv_di_pct": 5.3
+    }
+  ],
+  "attack2_blind_scalar_ellipticity_killed": {
+    "cohort_mean_ellipticity": 1.2135,
+    "blind_scalar_fn_at_true090_pct": 10.5,
+    "blind_scalar_fn_at_true085_pct": 3.1,
+    "direct_3d_ct_fn_at_true090_pct": 0.0,
+    "verdict": "KILLED blind scalar ellipticity scaling; mandate 3D/CT LVOT or DI-anchored triage!"
+  },
+  "attack3_eccentric_bav_concentric_failure": {
+    "n_bav_small_root": 467,
+    "n_bav_severe": 218,
+    "concentric_garcia_fn_pct": 25.7,
+    "eccentric_damped_uhvi_fn_pct": 11.9,
+    "concentric_cath_bias_mmHg": -5.78,
+    "uhvi_cath_bias_mmHg": -1.46
+  },
+  "attack4_mr_ar_vsd_boundaries": {
+    "severe_MR_RF50_on_true_severe_EOA080": {
+      "normal_MG_mmHg": 46.0,
+      "mr50_MG_mmHg": 11.5,
+      "gradient_error_pct": -75.0,
+      "continuity_and_DI_preserved": true,
+      "verdict": "Gradient-only fails completely (11.5 mmHg); DI and 3D Continuity remain invariant because forward LVOT flow equals transaortic flow!"
+    },
+    "severe_AR_RF45_on_true_moderate_EOA105": {
+      "normal_MG_mmHg": 26.5,
+      "ar45_MG_mmHg": 63.1,
+      "gradient_error_pct": 138.1,
+      "continuity_and_DI_preserved": true,
+      "verdict": "Gradient-only falsely overcalls severe AS (63.1 mmHg); flow-normalized gradient & 3D Continuity/DI remain exact!"
+    },
+    "subvalvular_SAM_or_VSD": {
+      "continuity_broken": true,
+      "verdict": "CONSERVATION BREAKDOWN: LVOT flow != AV flow (VSD) or LVOT VTI contaminated by HOCM SAM -> Non-invasive continuity & UHVI invalid; direct CT calcium / invasive dual-transducer cath mandatory!"
+    }
+  },
+  "attack5_pseudo_severe_unidentifiability": {
+    "n_matched_lflg": 2000,
+    "resting_eoa_auroc": 0.4949,
+    "resting_mg_auroc": 0.5219,
+    "dse_eoa_proj250_auroc": 0.9838
+  },
+  "attack6_catheter_positioning_paradox": {
+    "dP_SB_mmHg": 48.0,
+    "dP_net_true_mmHg": 33.6,
+    "spatial_profile": [
+      {
+        "catheter_dist_mm": 20,
+        "tav_cath_mmHg": 38.4,
+        "tav_err_pct": 14.4,
+        "bav_cath_mmHg": 41.7,
+        "bav_err_pct": 24.1
+      },
+      {
+        "catheter_dist_mm": 35,
+        "tav_cath_mmHg": 35.7,
+        "tav_err_pct": 6.4,
+        "bav_cath_mmHg": 38.8,
+        "bav_err_pct": 15.6
+      },
+      {
+        "catheter_dist_mm": 50,
+        "tav_cath_mmHg": 34.5,
+        "tav_err_pct": 2.8,
+        "bav_cath_mmHg": 37.0,
+        "bav_err_pct": 10.1
+      },
+      {
+        "catheter_dist_mm": 75,
+        "tav_cath_mmHg": 33.8,
+        "tav_err_pct": 0.7,
+        "bav_cath_mmHg": 35.3,
+        "bav_err_pct": 4.9
+      },
+      {
+        "catheter_dist_mm": 105,
+        "tav_cath_mmHg": 33.6,
+        "tav_err_pct": 0.1,
+        "bav_cath_mmHg": 34.3,
+        "bav_err_pct": 2.1
+      }
+    ]
+  }
+}
