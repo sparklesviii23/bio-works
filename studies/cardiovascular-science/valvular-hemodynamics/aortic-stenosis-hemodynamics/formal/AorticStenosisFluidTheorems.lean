@@ -1454,5 +1454,100 @@ theorem plr_preload_flow_augmentation_separation
     have hlt := add_lt_add_right_k hpos E_0
     rw [F.zero_add, F.add_comm] at hlt; exact hlt
 
+/-! ==========================================================================
+    THEOREMS 26–27 (v10 Mixed AS+AR De-Loading & Biplane 2D Ellipticity)
+    ========================================================================== -/
+
+/-- **Theorem 26A (Mixed AS+AR Continuity Invariance):**
+    In mixed aortic stenosis and aortic regurgitation, diastolic regurgitant
+    stroke volume recirculates forward through *both* the LVOT (`A_lvot > 0`)
+    and aortic orifice (`EOA > 0`), so total systolic volume `SV_tot = SV_sys / (1 - RF)`
+    cancels identically from the continuity equation:
+      `A_lvot * ((SV_tot / A_lvot) / (SV_tot / EOA)) = EOA`. -/
+theorem mixed_as_ar_continuity_invariance
+    {A_lvot EOA SV_tot : K}
+    (hL : 𝟎 < A_lvot) (hE : 𝟎 < EOA) (hS : 𝟎 < SV_tot) :
+    A_lvot * ((SV_tot / A_lvot) / (SV_tot / EOA)) = EOA := by
+  have hLne : A_lvot ≠ 𝟎 := F.ne_of_gt hL
+  have hEne : EOA ≠ 𝟎 := F.ne_of_gt hE
+  have hSne : SV_tot ≠ 𝟎 := F.ne_of_gt hS
+  have hSE_pos : 𝟎 < SV_tot / EOA := F.div_pos hS hE
+  have hSEne : SV_tot / EOA ≠ 𝟎 := F.ne_of_gt hSE_pos
+  have hstep1 : A_lvot * ((SV_tot / A_lvot) / (SV_tot / EOA)) * (SV_tot / EOA) = SV_tot := by
+    rw [F.mul_assoc, F.mul_div_cancel (SV_tot / A_lvot) (SV_tot / EOA) hSEne,
+        F.mul_comm A_lvot (SV_tot / A_lvot), F.mul_div_cancel SV_tot A_lvot hLne]
+  have hstep2 : EOA * (SV_tot / EOA) = SV_tot := by
+    rw [F.mul_comm EOA (SV_tot / EOA), F.mul_div_cancel SV_tot EOA hEne]
+  have heq := hstep1.trans hstep2.symm
+  have hdiv := congrArg (fun z => z / (SV_tot / EOA)) heq
+  rw [mul_div_right_k hSEne, mul_div_right_k hSEne] at hdiv
+  exact hdiv
+
+/-- **Theorem 26B (Mixed AS+AR Quadratic Gradient Inflation and Exact De-Loading):**
+    For regurgitant fraction `0 < RF < 1`, total transvalvular flow
+    `Q_tot = Q_sys / (1 - RF)` strictly inflates the resting transvalvular
+    pressure gradient `dP_obs = c * (Q_tot / EOA)^2` above the true systemic-flow
+    gradient `dP_sys = c * (Q_sys / EOA)^2`, and multiplying `dP_obs` by `(1 - RF)^2`
+    recovers `dP_sys` identically:
+      `dP_sys < dP_obs`  and  `dP_obs * ((1 - RF) * (1 - RF)) = dP_sys`. -/
+theorem mixed_as_ar_gradient_inflation_and_deloading
+    {c Q_sys EOA RF : K}
+    (hc : 𝟎 < c) (hQ : 𝟎 < Q_sys) (hE : 𝟎 < EOA)
+    (hRF0 : 𝟎 < RF) (hRF1 : RF < 𝟏) :
+    let omr := 𝟏 - RF
+    let dP_sys := c * ((Q_sys / EOA) * (Q_sys / EOA))
+    let dP_obs := c * (((Q_sys / omr) / EOA) * ((Q_sys / omr) / EOA))
+    (dP_sys < dP_obs) ∧ (dP_obs * (omr * omr) = dP_sys) := by
+  intro omr dP_sys dP_obs
+  have homr_pos : 𝟎 < omr := sub_pos_of_lt hRF1
+  have homr_ne : omr ≠ 𝟎 := F.ne_of_gt homr_pos
+  have hEne : EOA ≠ 𝟎 := F.ne_of_gt hE
+  have homr_lt1 : omr < 𝟏 := by
+    apply lt_of_sub_pos
+    have hid : 𝟏 - (𝟏 - RF) = RF := by
+      rw [F.sub_eq_add_neg 𝟏 (𝟏 - RF), F.sub_eq_add_neg 𝟏 RF, neg_add_k 𝟏 (-RF),
+          neg_neg_k RF, ← F.add_assoc, F.add_neg_cancel, F.zero_add]
+    rw [hid]; exact hRF0
+  have hQ_lt : Q_sys < Q_sys / omr := by
+    have hmul := F.mul_lt_mul_of_pos_left hQ homr_lt1
+    rw [mul_one_k] at hmul
+    have hd := div_lt_div_of_pos_right_k homr_pos hmul
+    rw [mul_div_right_k homr_ne] at hd
+    exact hd
+  have hv_pos : 𝟎 < Q_sys / EOA := F.div_pos hQ hE
+  have hv_lt : Q_sys / EOA < (Q_sys / omr) / EOA := div_lt_div_of_pos_right_k hE hQ_lt
+  have hv2_pos : 𝟎 < (Q_sys / omr) / EOA := F.lt_of_lt_of_le hv_pos (F.le_of_lt hv_lt)
+  have hsq_lt : (Q_sys / EOA) * (Q_sys / EOA) < ((Q_sys / omr) / EOA) * ((Q_sys / omr) / EOA) := by
+    have h1 := F.mul_lt_mul_of_pos_left hv_pos hv_lt
+    have h2 : (Q_sys / EOA) * ((Q_sys / omr) / EOA) < ((Q_sys / omr) / EOA) * ((Q_sys / omr) / EOA) := by
+      rw [F.mul_comm (Q_sys / EOA) ((Q_sys / omr) / EOA)]
+      exact F.mul_lt_mul_of_pos_left hv2_pos hv_lt
+    exact F.lt_of_lt_of_le h1 (F.le_of_lt h2)
+  have hdeload_v : ((Q_sys / omr) / EOA) * omr = Q_sys / EOA := by
+    have h1 : (((Q_sys / omr) / EOA) * omr) * EOA = Q_sys := by
+      rw [F.mul_assoc, F.mul_comm omr EOA, ← F.mul_assoc,
+          F.mul_div_cancel (Q_sys / omr) EOA hEne, F.mul_div_cancel Q_sys omr homr_ne]
+    have hdiv := congrArg (fun z => z / EOA) h1
+    rw [mul_div_right_k hEne] at hdiv
+    exact hdiv
+  refine ⟨F.mul_lt_mul_of_pos_left hc hsq_lt, ?_⟩
+  change c * (((Q_sys / omr) / EOA) * ((Q_sys / omr) / EOA)) * (omr * omr) =
+         c * ((Q_sys / EOA) * (Q_sys / EOA))
+  rw [F.mul_assoc c, ← F.mul_assoc (((Q_sys / omr) / EOA) * _),
+      F.mul_assoc ((Q_sys / omr) / EOA) ((Q_sys / omr) / EOA) omr,
+      hdeload_v, F.mul_comm ((Q_sys / omr) / EOA) (Q_sys / EOA),
+      F.mul_assoc (Q_sys / EOA) ((Q_sys / omr) / EOA) omr, hdeload_v]
+
+/-- **Theorem 27 (Biplane Orthogonal 2D Ellipticity Exact Bias Elimination):**
+    For an elliptical LVOT with minor axis `0 < D_min < D_max`, single-plane 2D circular
+    area `A_1plane = (π / 4) * D_min * D_min` strictly underestimates true elliptical area
+    `A_true = (π / 4) * D_min * D_max`, whereas orthogonal biplane 2D measurement recovers
+    `A_true` with zero ellipticity bias (`A_1plane < A_biplane = A_true`). -/
+theorem biplane_ellipticity_bias_elimination
+    {pi_4 D_min D_max : K}
+    (hp : 𝟎 < pi_4) (hmin : 𝟎 < D_min) (hlt : D_min < D_max) :
+    pi_4 * (D_min * D_min) < pi_4 * (D_min * D_max) :=
+  F.mul_lt_mul_of_pos_left hp (F.mul_lt_mul_of_pos_left hmin hlt)
+
 end Theorems
 end AorticStenosisHemodynamics

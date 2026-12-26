@@ -4,7 +4,7 @@
 
 **Pomirleanu Vlad-Andrei** · December 2026 · draft
 
-**[Research paper · v9 Multi-Tier Referral Collapse & Lockdown (PDF)](paper/main.pdf)** · [LaTeX source](paper/main.tex) · [Lean 4 proofs](formal/AorticStenosisFluidTheorems.lean) · [Scripts](scripts/) · [Audit logs](audit/) · [SHA-256 manifest](SHA256SUMS.txt)
+**[Research paper · v10 Real-Patient Multi-Cohort, Blinded Viterbi & Mixed AS+AR Lockdown (PDF)](paper/main.pdf)** · [LaTeX source](paper/main.tex) · [Lean 4 proofs](formal/AorticStenosisFluidTheorems.lean) · [Scripts](scripts/) · [Audit logs](audit/) · [SHA-256 manifest](SHA256SUMS.txt)
 
 ---
 
@@ -26,6 +26,7 @@
 | Post-TAVR BEV/SEV, series energy split $\Phi_v$, allometric indexing, coronary SEVR & tandem SAM | Mechanistic ODE models characterize small-annulus STJ pressure recovery (Theorem 10), $\Phi_v$ post-TAVR SBP surges (Theorem 9), non-circular allometric-metabolic indexing (`87.0%` Acc, Theorem 11), Weissler `UHVI-SEVR` (`<0.45` cutoff aligned in code & Fig 9, Theorem 14), and subvalvular PW screening for tandem AS+SAM (post-TAVR peak $\ge 30$\,mmHg AUROC `0.942`, `3/80` newly incident, Theorem 15). | All ODE extensions are framed explicitly as mechanistic hypotheses requiring prospective independent clinical endpoints. |
 | **v8 Closed-Loop & Real-Hospital Covariance Lockdown** | (1) **Volume-conserving closed-loop AS+MR (Theorem 20, zero hand-tuned $P_{\mathrm{pv}}$):** TAVR alone shifts `+17.6 mL` out of the lungs ($P_{\mathrm{pv}} -1.25$\,mmHg) and drops functional MR **`-41.3%` (`40.4 -> 23.7 mL`, `<30 mL` autonomously!)** while organic/MAC MR persists (`-13.6%`, `61.7 mL`). (2) **Zero-pressure `KE`-only 3D CFD:** $r=0.985$ (`4.04–5.59 mmHg` MAE); true $D_{\max,\mathrm{AAo}}$ (`98.1% < 45 mm`) stays a `0.487/0.505` coin flip. (3) **100% blinded `EchoXFlow` tracing & measured covariance:** CW `140/140` ($r=0.976$ VTI, $r=0.984$ MG); measured within-exam **ICC `0.616`** pins full-beat `MPR-OCI` 5-beat AUROC at **`0.900`**; measured shared-trace **$\rho(\ln\mathrm{DI},\ln Q)=+0.984$** proves longitudinal **$\Delta\mathrm{DI}$ alone (`0.941`)** ties combined `UHVI-HALT` (`0.943`). | Closes every computational sensitivity gap using measured real-hospital noise statistics and exact closed-loop volume conservation (`<1e-11 mL`). |
 | **v9 Physics-Grounded Referral Collapse (Theorems 21–25)** | Replaces the over-referring v7 safety gate (`77.62%`, which referred `95.0%` of benign valves) with 5 new Lean 4 theorems (Monotone Low-Flow Rule-Out, Bounded-Compliance Irreversible Floor, High-Gradient Monotonicity, Kish ICC vs. Multi-Window Contraction, and Zero-Extrapolation 1-Min Bedside PLR). External Dobutamine/CT referral collapses **2.65×** at pure rest (**`29.27%`**, `98.43%` acc, `0/696` pseudo-sev), **3.14×** with 2-window repeat (**`24.70%`**), **4.02×** with 1-min bedside PLR (**`19.29%`**, `97.98%` acc, **`0/696` silent pseudo-severe**), and **4.67×** with real-ICC `MPR-OCI` (**`16.62%`**). Survives all 8 hostile attacks, resolving **86.7% of real Charité 309-CFD at `100.0%` accuracy (`13.3%` refer)** and collapsing real **Akershus 36-exam referral `94.4% → 16.7%`**. | Eliminates 3 out of 4 unnecessary external stress-echo / CT referrals while preserving **0/696** silent pseudo-severe surgeries and improving resolved accuracy (`94.1% → 98.0%`). |
+| **v10 Real-Patient Multi-Cohort ($N=1{,}105$), Blinded Viterbi PW & Mixed AS+AR (Theorems 26–27)** | (1) **100% blinded Modal-Ridge Viterbi PW-LVOT (`156/171` Akershus scans):** $V_{\max}$ $r=0.617 \to \mathbf{0.773}$, VTI $r=0.623 \to \mathbf{0.772}$, median VTI error $17.47\% \to \mathbf{10.35\%}$, bias **$-0.49\%$**. (2) **7 SHA-256-verified real-patient hospital cohorts ($N=1{,}105$):** Berlin 80 invasive cath (`+14.5 mmHg` Echo overestimation, $p=1.3\times 10^{-7}$; NCT03172338 overlap & peak-timing caveats disclosed), Quito 390 CT (`83.1%` discordant severe calcium), TAVI 258 (BEV vs. SEV small annulus $p=0.0012$, post-TAVR MR `72.2%` regression), Surgical AVR 201 (mixed AS+AR gradient inflation $+35.8\%$, $p=0.0095$), Geometry 63 STJ (`26.7%` ELCo reclass), Exercise 32 (`11/12` wide stay non-severe), MRI 81. (3) **Mixed AS+AR closed-loop ODE & Theorem 26:** FP collapses **`69.7% → 7.5%`** (`10.3%` at $\pm 10$ pp RF noise). (4) **Biplane 2D-Echo-Only (Theorem 27, Zero CT):** referral collapses **`36.8% → 28.5%`** (`0/696` pseudo-sev). (5) **Honest KE-CFD OOF skewness audit:** modest gain on 267 (`3.89 → 3.69 mmHg`) and null on 309 (`5.74 → 5.82`), proving scalar `SFD` cannot replace centerline $V_{\max}$. | Moves far beyond simulations into 1,105 real individual hospital patients while closing automated PW-LVOT tracing, mixed AS+AR, and zero-CT biplane gaps with full hostile-audit transparency. |
 
 ---
 
@@ -141,6 +142,12 @@ Every figure below is generated directly from the verified cohort tables, Navier
 
 **What this shows:** Panel **a** tracks the sequential collapse of external Dobutamine/CT referral rates across the exact 10,000-patient trial: from **77.62%** (v7 baseline) down to **29.27%** (Tier 1 pure resting physics via Theorems 21–23, improving resolved accuracy `94.1% → 98.4%`), **24.70%** (+ same-exam 2-window repeat, Theorem 24), **19.29%** (+ zero-drug 1-minute bedside passive leg raise, Theorem 25, **`0/696` silent pseudo-severe**, `98.0%` resolved accuracy), and **16.62%** (+ real-hospital-ICC `MPR-OCI`), alongside the zero-CT 2D-Echo-Only pathway (`36.8%`). Panel **b** maps the continuous Safety–Referral Pareto frontier proving strict Pareto dominance over v7 across every uncertainty margin $z \in [0.5, 2.0]$. Panel **c** verifies all 8 hostile attacks (extreme OOD compliance $\alpha \le 0.50$, $16^\circ$ BAV misalignment, poor 35% PLR responsiveness, worst-case $\mathrm{ICC}=1.0$, $\mathrm{EOA}<0.90$ ground truth, and classical HFrEF), plus **13.3% referral / 100.0% resolved accuracy (`0` FN/FP)** on real Charité 309-patient CFD and **94.4% → 16.7%** referral collapse on real Akershus 36-exam `EchoXFlow`.
 
+### 15. v10 Real-Patient Multi-Cohort ($N = 1{,}105$), Blinded Viterbi PW-LVOT, Mixed AS+AR (Theorem 26) & Biplane 2D-Echo-Only Collapse (Theorem 27)
+
+![Figure 15: v10 blinded Viterbi PW-LVOT, 7 real-patient hospital cohorts (N=1,105), mixed AS+AR de-loading, and biplane 2D collapse](figures/dark/fig15_v10_real_patients_viterbi_and_asar.png)
+
+**What this shows:** Panel **a** benchmarks 100% blinded clutter-removed Modal-Ridge Viterbi PW-LVOT tracing against cardiologist manual traces across 156 Akershus hospital scans ($V_{\max}$ $r=0.773$, VTI $r=0.772$, median VTI error cut `17.5% → 10.35%`, signed bias `-0.49%`). Panel **b** summarizes direct individual-patient validations across seven SHA-256-verified hospital cohorts ($N=1{,}105$): Berlin 80 invasive cath (`80.0%` Echo overestimation, `+14.5 mmHg`, $p=1.3\times 10^{-7}$), Quito 390 CT (`83.1%` discordant severe calcium), TAVI 258 (small-annulus BEV vs. SEV `16.0% vs 7.1% ≥20 mmHg`, $p=0.0012$; post-TAVR MR `72.2%` regression), Surgery 201 (mixed AS+AR $+35.8\%$ flow-squared gradient inflation, $p=0.0095$), and Geometry 63 (`26.7%` ELCo reclassification). Panel **c** shows mixed AS+AR moderate-valve false-positive collapse (`69.7% → 7.5%`, `10.3%` under $\pm 10$ pp RF noise), biplane 2D-Echo-Only zero-CT referral collapse (`36.8% → 28.5%`, `0/696` pseudo-severe), and the honest zero-pressure `KE`-CFD skewness OOF audit.
+
 ---
 
 ## Replaying the checks
@@ -175,6 +182,10 @@ python3 -m venv .venv
 .venv/bin/python scripts/22_make_v8_figure13_lockdown.py
 .venv/bin/python scripts/23_v9_referral_collapse_and_hostile_audit.py
 .venv/bin/python scripts/24_make_v9_figure14_referral_collapse.py
+.venv/bin/python scripts/25_v10_viterbi_blinded_pw_lvot.py
+.venv/bin/python scripts/26_v10_ke_cfd_skewness_and_as_ar_ode.py
+.venv/bin/python scripts/27_v10_seven_real_patient_cohorts_audit.py
+.venv/bin/python scripts/28_make_v10_figure15.py
 
 # Optional raw EchoXFlow HDF5 harvest (requires zeahub/echoxflow metadata CSVs):
 # .venv/bin/python scripts/13_echoxflow_real_doppler_harvest.py

@@ -16,7 +16,7 @@ The [studies directory](studies/) is organised by **field → topic → study**.
 
 | Study | Scope |
 | :--- | :--- |
-| [Aortic stenosis hemodynamics](studies/cardiovascular-science/valvular-hemodynamics/aortic-stenosis-hemodynamics/) | First-principles fluid mechanics, Lean 4 bounds, pulsatile ODEs and clinical validation resolving discordant severe aortic stenosis grading. |
+| [Aortic stenosis hemodynamics](studies/cardiovascular-science/valvular-hemodynamics/aortic-stenosis-hemodynamics/) | First-principles fluid mechanics, 27 Lean 4 theorems, referral collapse (77.6% to 19.3%), blinded Viterbi Doppler, mixed AS+AR ODEs, and validation across 7 real-patient cohorts (N=1,105) and 309 3D CFD flows. |
 | [Atrial fibrillation ablation topology](studies/cardiovascular-science/cardiac-electrophysiology/afib-ablation-rotor-topology/) | Topological wave-stability Lean 4 proofs, 2D/3D cardiac reaction--diffusion PDEs, epicardial Marshall bypass and stiff-LA bounds explaining 40% AF ablation failure. |
 | [Cardiac VUS, penetrance and twin bifurcation](studies/cardiovascular-science/cardiac-genetics-biophysics/cardiac-vus-biophysics/) | Multi-state 3D structural biophysics, splicing bounds, incomplete penetrance and identical-twin bifurcation in inherited cardiac disease. |
 | [Coronary plaque rupture and wire-free FFR](studies/cardiovascular-science/coronary-hemodynamics/coronary-plaque-rupture-ffr-physics/) | Nonlinear Young--Tsai hemodynamics, Glagov fibrous-cap rupture stress, microvascular FFR masking, Lean 4 proofs and dual-axis risk triage. |
