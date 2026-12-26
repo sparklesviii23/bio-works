@@ -4,7 +4,7 @@
 
 Pomirleanu Vlad-Andrei · Research report (revised) · 26 December 2026
 
-[Technical report, 7 pages](paper.pdf) · [Mathematical proofs and certificates, 0 pages](supplement.pdf) · [Verification guide](proofs/README.md) · [Extension certificates](proofs/extensions/README.md) · [Original replay log](proofs/replay.log) · [Extension replay log](logs/extensions_replay.log)
+[Technical report, 7 pages](paper.pdf) · [Mathematical proofs and certificates, 125 pages](supplement.pdf) · [Verification guide](proofs/README.md) · [Extension certificates](proofs/extensions/README.md) · [Original replay log](proofs/replay.log) · [Extension replay log](logs/extensions_replay.log)
 
 A model synapse receives a series of signals. Its measured strength can take just two values, but several internal states can give the same reading. Two synapses that look identical now can therefore react differently to the next signal.
 
