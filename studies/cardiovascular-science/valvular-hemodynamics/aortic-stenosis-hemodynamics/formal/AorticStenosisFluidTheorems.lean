@@ -1299,5 +1299,160 @@ theorem closed_loop_tavr_pulmonary_venous_unloading
       rw [hid]; exact hdV
     exact div_lt_div_of_pos_right_k hC hlt
 
+/-! ==========================================================================
+    THEOREMS 21–25 (v9 Referral-Collapse & Safe Multi-Tier Triage Architecture)
+    ========================================================================== -/
+
+/-- **Theorem 21 (Monotone Low-Flow Rule-Out Invariance):**
+    For any aortic valve with non-negative compliance (`E_rest ≤ E_ref`, `0 < E_rest`)
+    discharging into an aorta of area `A_ao > 0` with pressure-recovery factor `0 ≤ κ`
+    such that `0 < 1 - κ * (E_ref / A_ao)`, the reference-flow energy-loss area
+    `ELCo_ref = E_ref / (1 - κ * (E_ref / A_ao))` is at least as large as the
+    resting energy-loss area `ELCo_rest = E_rest / (1 - κ * (E_rest / A_ao))`.
+    Consequently, if resting `ELCo_rest ≥ E_clear`—even under low flow—reference-flow
+    `ELCo_ref ≥ E_clear` is algebraically guaranteed, eliminating unnecessary
+    low-flow rule-out referrals. -/
+theorem monotone_low_flow_rule_out_invariance
+    {E_rest E_ref A_ao kappa E_clear : K}
+    (hE_pos : 𝟎 < E_rest) (hE_le : E_rest ≤ E_ref)
+    (hA : 𝟎 < A_ao) (hk : 𝟎 ≤ kappa)
+    (hd_ref : 𝟎 < 𝟏 - kappa * (E_ref / A_ao))
+    (hclear : E_clear ≤ E_rest / (𝟏 - kappa * (E_rest / A_ao))) :
+    E_rest / (𝟏 - kappa * (E_rest / A_ao)) ≤ E_ref / (𝟏 - kappa * (E_ref / A_ao)) ∧
+    E_clear ≤ E_ref / (𝟏 - kappa * (E_ref / A_ao)) := by
+  have hratio_le : E_rest / A_ao ≤ E_ref / A_ao :=
+    F.div_le_div_of_pos_right hA hE_le
+  have hkr_le : kappa * (E_rest / A_ao) ≤ kappa * (E_ref / A_ao) :=
+    F.mul_le_mul_of_nonneg_left hk hratio_le
+  have hden_le : 𝟏 - kappa * (E_ref / A_ao) ≤ 𝟏 - kappa * (E_rest / A_ao) := by
+    apply le_of_sub_nonneg
+    have h1 : (𝟏 - kappa * (E_rest / A_ao)) - (𝟏 - kappa * (E_ref / A_ao)) =
+              kappa * (E_ref / A_ao) - kappa * (E_rest / A_ao) := by
+      have hab : ∀ a b : K, (𝟏 - a) - (𝟏 - b) = b - a := by
+        intro a b
+        rw [F.sub_eq_add_neg 𝟏 a, F.sub_eq_add_neg 𝟏 b,
+            F.sub_eq_add_neg (𝟏 + (-a)), neg_add_k 𝟏 (-b), neg_neg_k b,
+            F.add_comm (-𝟏) b, F.add_assoc 𝟏 (-a) (b + (-𝟏)),
+            ← F.add_assoc (-a) b (-𝟏), F.add_comm (-a) b,
+            ← F.add_assoc 𝟏 (b + (-a)) (-𝟏), F.add_comm 𝟏 (b + (-a)),
+            F.add_assoc (b + (-a)) 𝟏 (-𝟏), F.add_neg_cancel, add_zero_k,
+            ← F.sub_eq_add_neg]
+      exact hab (kappa * (E_rest / A_ao)) (kappa * (E_ref / A_ao))
+    rw [h1]; exact sub_nonneg_of_le hkr_le
+  have hstep1 : E_rest / (𝟏 - kappa * (E_rest / A_ao)) ≤ E_rest / (𝟏 - kappa * (E_ref / A_ao)) :=
+    F.div_le_div_of_nonneg_left (F.le_of_lt hE_pos) hd_ref hden_le
+  have hstep2 : E_rest / (𝟏 - kappa * (E_ref / A_ao)) ≤ E_ref / (𝟏 - kappa * (E_ref / A_ao)) :=
+    F.div_le_div_of_pos_right hd_ref hE_le
+  have hmain := F.le_trans hstep1 hstep2
+  exact ⟨hmain, F.le_trans hclear hmain⟩
+
+/-- **Theorem 22 (Bounded Physiological Compliance Irreversible-Severe Floor):**
+    Under bounded leaflet compliance `0 ≤ α_v ≤ α_max` and resting low flow
+    `Q_rest ≤ Q_ref`, true reference-flow orifice area `E_ref = E_rest + α_v * (Q_ref - Q_rest)`
+    is bounded above by `E_worst = E_rest + α_max * (Q_ref - Q_rest)`. Whenever
+    `E_worst < E_crit`, true reference-flow severity `E_ref < E_crit` is guaranteed
+    at rest without requiring Dobutamine or CT calcium. -/
+theorem bounded_compliance_irreversible_severe_floor
+    {E_rest alpha_v alpha_max Q_rest Q_ref E_crit : K}
+    (ha_le : alpha_v ≤ alpha_max) (hQ_le : Q_rest ≤ Q_ref)
+    (hworst : E_rest + alpha_max * (Q_ref - Q_rest) < E_crit) :
+    E_rest + alpha_v * (Q_ref - Q_rest) ≤ E_rest + alpha_max * (Q_ref - Q_rest) ∧
+    E_rest + alpha_v * (Q_ref - Q_rest) < E_crit := by
+  have hdQ : 𝟎 ≤ Q_ref - Q_rest := sub_nonneg_of_le hQ_le
+  have hmul : alpha_v * (Q_ref - Q_rest) ≤ alpha_max * (Q_ref - Q_rest) := by
+    rw [F.mul_comm alpha_v, F.mul_comm alpha_max]
+    exact F.mul_le_mul_of_nonneg_left hdQ ha_le
+  have hle : E_rest + alpha_v * (Q_ref - Q_rest) ≤ E_rest + alpha_max * (Q_ref - Q_rest) :=
+    F.add_le_add_left hmul E_rest
+  exact ⟨hle, F.lt_of_le_of_lt hle hworst⟩
+
+/-- **Theorem 23 (High-Gradient Concordant Rule-In Monotonicity):**
+    For any resting net pressure drop `dP_rest ≥ dP_crit > 0` observed at low or normal
+    flow `0 < Q_rest ≤ Q_ref`, flow-normalized pressure `dP_norm = dP_rest * (Q_ref / Q_rest)^2`
+    satisfies `dP_crit ≤ dP_rest ≤ dP_norm`. Thus a valve already producing a severe
+    resting net gradient cannot normalize below the severity cutoff. -/
+theorem high_gradient_concordant_rule_in_bound
+    {dP_rest dP_crit Q_rest Q_ref : K}
+    (hdP_pos : 𝟎 < dP_rest) (hcrit : dP_crit ≤ dP_rest)
+    (hQr : 𝟎 < Q_rest) (hQ_le : Q_rest ≤ Q_ref) :
+    dP_rest ≤ dP_rest * ((Q_ref / Q_rest) * (Q_ref / Q_rest)) ∧
+    dP_crit ≤ dP_rest * ((Q_ref / Q_rest) * (Q_ref / Q_rest)) := by
+  have h1_le_r : 𝟏 ≤ Q_ref / Q_rest := by
+    have hdiv := F.div_le_div_of_pos_right hQr hQ_le
+    rw [div_self_k (F.ne_of_gt hQr)] at hdiv
+    exact hdiv
+  have hr_pos : 𝟎 < Q_ref / Q_rest := F.lt_of_lt_of_le F.zero_lt_one h1_le_r
+  have h1_le_sq : 𝟏 ≤ (Q_ref / Q_rest) * (Q_ref / Q_rest) := by
+    have h1 := F.mul_le_mul_of_nonneg_left (F.le_of_lt hr_pos) h1_le_r
+    rw [mul_one_k] at h1
+    exact F.le_trans h1_le_r h1
+  have hmain : dP_rest ≤ dP_rest * ((Q_ref / Q_rest) * (Q_ref / Q_rest)) := by
+    have h2 := F.mul_le_mul_of_nonneg_left (F.le_of_lt hdP_pos) h1_le_sq
+    rw [mul_one_k] at h2
+    exact h2
+  exact ⟨hmain, F.le_trans hcrit hmain⟩
+
+/-- **Theorem 24 (Correlated-Beat Kish Variance Floor and Multi-Window Contraction):**
+    Averaging `m > 1` Doppler beats with within-window intraclass correlation `ρ` yields
+    variance reduction factor `V(ρ, m) = ρ + (1 - ρ) / m`. Whenever `ρ < 1`, `V(ρ, m)`
+    remains strictly above the ICC floor `ρ`; moreover, independent multi-window
+    re-acquisition with lower correlation `ρ_win < ρ_single` strictly breaks the
+    single-window variance floor (`V(ρ_win, m) < V(ρ_single, m)`). -/
+theorem correlated_beat_kish_variance_floor
+    {rho_win rho_single m : K}
+    (hm : 𝟏 < m) (hr_lt : rho_win < rho_single) (hr_le1 : rho_single < 𝟏) :
+    (rho_single < rho_single + (𝟏 - rho_single) / m) ∧
+    (rho_win + (𝟏 - rho_win) / m < rho_single + (𝟏 - rho_single) / m) := by
+  have hm_pos : 𝟎 < m := F.lt_of_lt_of_le F.zero_lt_one (F.le_of_lt hm)
+  have h1m_pos : 𝟎 < 𝟏 - rho_single := sub_pos_of_lt hr_le1
+  have hdiv_pos : 𝟎 < (𝟏 - rho_single) / m := F.div_pos h1m_pos hm_pos
+  refine ⟨?_, ?_⟩
+  · have hlt := add_lt_add_right_k hdiv_pos rho_single
+    rw [F.zero_add, F.add_comm] at hlt; exact hlt
+  · -- Show (rho_single + (1 - rho_single)/m) * m > (rho_win + (1 - rho_win)/m) * m
+    have hdiff_m : (rho_win + (𝟏 - rho_win) / m) * m < (rho_single + (𝟏 - rho_single) / m) * m := by
+      have hne := F.ne_of_gt hm_pos
+      have hclean : ∀ r : K, (r + (𝟏 - r) / m) * m = 𝟏 + r * (m - 𝟏) := by
+        intro r
+        rw [right_distrib_k, F.mul_div_cancel (𝟏 - r) m hne,
+            F.sub_eq_add_neg 𝟏 r, F.sub_eq_add_neg m 𝟏,
+            F.left_distrib r m (-𝟏), mul_neg_k, mul_one_k,
+            F.add_comm (r * m) (𝟏 + (-r)), F.add_assoc 𝟏 (-r) (r * m),
+            F.add_comm (-r) (r * m)]
+      rw [hclean rho_win, hclean rho_single]
+      have hm1_pos : 𝟎 < m - 𝟏 := sub_pos_of_lt hm
+      have hmul_lt : rho_win * (m - 𝟏) < rho_single * (m - 𝟏) := by
+        rw [F.mul_comm rho_win, F.mul_comm rho_single]
+        exact F.mul_lt_mul_of_pos_left hm1_pos hr_lt
+      exact F.add_lt_add_left hmul_lt 𝟏
+    have hdiv_back := div_lt_div_of_pos_right_k hm_pos hdiff_m
+    rw [mul_div_right_k (F.ne_of_gt hm_pos), mul_div_right_k (F.ne_of_gt hm_pos)] at hdiv_back
+    exact hdiv_back
+
+/-- **Theorem 25 (Bedside Passive Leg Raise Preload Flow-Augmentation Separation):**
+    Under a verified bedside Passive Leg Raise flow increase `0 < Q_rest < Q_plr`
+    (`ΔQ = Q_plr - Q_rest > 0`), a rigid true-severe valve (`α = 0`, orifice area `E_0 > 0`)
+    maintains constant orifice area while strictly elevating its net gradient by
+    `(Q_plr / Q_rest)^2 > 1`, whereas a compliant pseudo-severe valve (`α > 0`) strictly
+    widens its orifice area (`E_0 + α * ΔQ > E_0`). -/
+theorem plr_preload_flow_augmentation_separation
+    {Q_rest Q_plr E_0 alpha : K}
+    (hQr : 𝟎 < Q_rest) (hQ_lt : Q_rest < Q_plr)
+    (halpha : 𝟎 < alpha) :
+    (𝟏 < (Q_plr / Q_rest) * (Q_plr / Q_rest)) ∧
+    (E_0 < E_0 + alpha * (Q_plr - Q_rest)) := by
+  have hdQ : 𝟎 < Q_plr - Q_rest := sub_pos_of_lt hQ_lt
+  have h1_lt_r : 𝟏 < Q_plr / Q_rest := by
+    have hd := div_lt_div_of_pos_right_k hQr hQ_lt
+    rw [div_self_k (F.ne_of_gt hQr)] at hd; exact hd
+  have hr_pos : 𝟎 < Q_plr / Q_rest := F.lt_of_lt_of_le F.zero_lt_one (F.le_of_lt h1_lt_r)
+  refine ⟨?_, ?_⟩
+  · have hmul := F.mul_lt_mul_of_pos_left hr_pos h1_lt_r
+    rw [mul_one_k] at hmul
+    exact F.lt_of_lt_of_le h1_lt_r (F.le_of_lt hmul)
+  · have hpos : 𝟎 < alpha * (Q_plr - Q_rest) := F.mul_pos halpha hdQ
+    have hlt := add_lt_add_right_k hpos E_0
+    rw [F.zero_add, F.add_comm] at hlt; exact hlt
+
 end Theorems
 end AorticStenosisHemodynamics

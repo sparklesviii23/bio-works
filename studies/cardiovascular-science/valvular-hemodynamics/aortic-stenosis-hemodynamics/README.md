@@ -4,7 +4,7 @@
 
 **Pomirleanu Vlad-Andrei** · December 2026 · draft
 
-**[Research paper · v8 Empirical & Closed-Loop Lockdown (PDF)](paper/main.pdf)** · [LaTeX source](paper/main.tex) · [Lean 4 proofs](formal/AorticStenosisFluidTheorems.lean) · [Scripts](scripts/) · [Audit logs](audit/) · [SHA-256 manifest](SHA256SUMS.txt)
+**[Research paper · v9 Multi-Tier Referral Collapse & Lockdown (PDF)](paper/main.pdf)** · [LaTeX source](paper/main.tex) · [Lean 4 proofs](formal/AorticStenosisFluidTheorems.lean) · [Scripts](scripts/) · [Audit logs](audit/) · [SHA-256 manifest](SHA256SUMS.txt)
 
 ---
 
@@ -25,6 +25,7 @@
 | Can longitudinal echo screen for silent 1-leaflet post-TAVR HALT? | 9-state 3-leaflet FSI ODE shows 1-leaflet HALT keeps echo MG `<20 mmHg` (`18.3–19.1 mmHg`) while mean net static $\Delta P$ rises `5.72 -> 10.91 mmHg` (fixed $\kappa=0.90$) and `12.24 mmHg` ($\kappa=0.62$). Vollema et al.\ reported `1/16` abnormal echo using combined `MG>=20` **and** `AVA<=1.1 cm²`. | At matched 95% specificity, high-flow false positives are **`19.8%`** ($\Delta\mathrm{MG}$), **`3.67%`** ($\Delta\mathrm{DI}$), and **`3.39%`** (combined). Under independent errors, sensitivity is `89.2%` (AUROC `0.978`); under shared-trace lognormal covariance ($\rho=-0.6483$), sensitivity drops to **`73.2%`** (AUROC **`0.940`**, tied with $\Delta\mathrm{DI}$ alone). |
 | Post-TAVR BEV/SEV, series energy split $\Phi_v$, allometric indexing, coronary SEVR & tandem SAM | Mechanistic ODE models characterize small-annulus STJ pressure recovery (Theorem 10), $\Phi_v$ post-TAVR SBP surges (Theorem 9), non-circular allometric-metabolic indexing (`87.0%` Acc, Theorem 11), Weissler `UHVI-SEVR` (`<0.45` cutoff aligned in code & Fig 9, Theorem 14), and subvalvular PW screening for tandem AS+SAM (post-TAVR peak $\ge 30$\,mmHg AUROC `0.942`, `3/80` newly incident, Theorem 15). | All ODE extensions are framed explicitly as mechanistic hypotheses requiring prospective independent clinical endpoints. |
 | **v8 Closed-Loop & Real-Hospital Covariance Lockdown** | (1) **Volume-conserving closed-loop AS+MR (Theorem 20, zero hand-tuned $P_{\mathrm{pv}}$):** TAVR alone shifts `+17.6 mL` out of the lungs ($P_{\mathrm{pv}} -1.25$\,mmHg) and drops functional MR **`-41.3%` (`40.4 -> 23.7 mL`, `<30 mL` autonomously!)** while organic/MAC MR persists (`-13.6%`, `61.7 mL`). (2) **Zero-pressure `KE`-only 3D CFD:** $r=0.985$ (`4.04–5.59 mmHg` MAE); true $D_{\max,\mathrm{AAo}}$ (`98.1% < 45 mm`) stays a `0.487/0.505` coin flip. (3) **100% blinded `EchoXFlow` tracing & measured covariance:** CW `140/140` ($r=0.976$ VTI, $r=0.984$ MG); measured within-exam **ICC `0.616`** pins full-beat `MPR-OCI` 5-beat AUROC at **`0.900`**; measured shared-trace **$\rho(\ln\mathrm{DI},\ln Q)=+0.984$** proves longitudinal **$\Delta\mathrm{DI}$ alone (`0.941`)** ties combined `UHVI-HALT` (`0.943`). | Closes every computational sensitivity gap using measured real-hospital noise statistics and exact closed-loop volume conservation (`<1e-11 mL`). |
+| **v9 Physics-Grounded Referral Collapse (Theorems 21–25)** | Replaces the over-referring v7 safety gate (`77.62%`, which referred `95.0%` of benign valves) with 5 new Lean 4 theorems (Monotone Low-Flow Rule-Out, Bounded-Compliance Irreversible Floor, High-Gradient Monotonicity, Kish ICC vs. Multi-Window Contraction, and Zero-Extrapolation 1-Min Bedside PLR). External Dobutamine/CT referral collapses **2.65×** at pure rest (**`29.27%`**, `98.43%` acc, `0/696` pseudo-sev), **3.14×** with 2-window repeat (**`24.70%`**), **4.02×** with 1-min bedside PLR (**`19.29%`**, `97.98%` acc, **`0/696` silent pseudo-severe**), and **4.67×** with real-ICC `MPR-OCI` (**`16.62%`**). Survives all 8 hostile attacks, resolving **86.7% of real Charité 309-CFD at `100.0%` accuracy (`13.3%` refer)** and collapsing real **Akershus 36-exam referral `94.4% → 16.7%`**. | Eliminates 3 out of 4 unnecessary external stress-echo / CT referrals while preserving **0/696** silent pseudo-severe surgeries and improving resolved accuracy (`94.1% → 98.0%`). |
 
 ---
 
@@ -134,6 +135,12 @@ Every figure below is generated directly from the verified cohort tables, Navier
 
 **What this shows:** Panel **a** runs a 7-compartment volume-conserving closed-loop cardiopulmonary circulation ($\max|\Delta V|<10^{-11}$\,mL, zero hand-tuning of $P_{\mathrm{pv}}$, Theorem 20): opening ONLY the aortic valve shifts `+17.6 mL` out of the pulmonary veins ($P_{\mathrm{pv}} -1.25$\,mmHg) and drops functional MR **`-41.3%` (`40.4 -> 23.7 mL`)** autonomously below 30\,mL, while organic/MAC MR persists (`-13.6%`, `61.7 mL`) and hypertensive functional MR requires BP control (`-58.5%`, `26.7 mL`). Panel **b** evaluates strictly zero-pressure velocity-only (`KE[J/m³]`) predictions on 309/267 Charité CFD runs ($r=0.985$, MAE `4.04–5.59 mmHg`) alongside true maximum ascending diameter $D_{\max,\mathrm{AAo}}$ (`98.1% < 45 mm`, WSS AUROC `0.487/0.505`). Panel **c** reports 100% blinded window-free `EchoXFlow` tracing (`140/140` CW VTI $r=0.976$, `168/171` PW) and directly measures real-hospital within-exam tracing **ICC = `0.616`**, pinning full-beat `MPR-OCI` 5-beat AUROC at **`0.900`**. Panel **d** plugs the directly measured real-hospital shared-trace covariance ($n=30$ paired exams, $\rho(\ln\mathrm{DI},\ln Q)=+0.984$) into the HALT benchmark, proving single-metric longitudinal **$\Delta\mathrm{DI}$ alone (`AUROC 0.941`)** ties combined `UHVI-HALT` (`0.943`) without double-counting shared PW trace noise.
 
+### 14. v9 Referral Collapse (Theorems 21–25): Cutting External Referrals from 77.62% to 19.29% with Zero Silent Pseudo-Severe Surgery
+
+![Figure 14: v9 physics-grounded multi-tier referral collapse, Pareto frontier, and 8-attack hostile audit](figures/dark/fig14_v9_referral_collapse_and_pareto.png)
+
+**What this shows:** Panel **a** tracks the sequential collapse of external Dobutamine/CT referral rates across the exact 10,000-patient trial: from **77.62%** (v7 baseline) down to **29.27%** (Tier 1 pure resting physics via Theorems 21–23, improving resolved accuracy `94.1% → 98.4%`), **24.70%** (+ same-exam 2-window repeat, Theorem 24), **19.29%** (+ zero-drug 1-minute bedside passive leg raise, Theorem 25, **`0/696` silent pseudo-severe**, `98.0%` resolved accuracy), and **16.62%** (+ real-hospital-ICC `MPR-OCI`), alongside the zero-CT 2D-Echo-Only pathway (`36.8%`). Panel **b** maps the continuous Safety–Referral Pareto frontier proving strict Pareto dominance over v7 across every uncertainty margin $z \in [0.5, 2.0]$. Panel **c** verifies all 8 hostile attacks (extreme OOD compliance $\alpha \le 0.50$, $16^\circ$ BAV misalignment, poor 35% PLR responsiveness, worst-case $\mathrm{ICC}=1.0$, $\mathrm{EOA}<0.90$ ground truth, and classical HFrEF), plus **13.3% referral / 100.0% resolved accuracy (`0` FN/FP)** on real Charité 309-patient CFD and **94.4% → 16.7%** referral collapse on real Akershus 36-exam `EchoXFlow`.
+
 ---
 
 ## Replaying the checks
@@ -166,6 +173,8 @@ python3 -m venv .venv
 .venv/bin/python scripts/20_v7_audit_remediation_suite.py
 .venv/bin/python scripts/21_v8_closed_loop_ke_cfd_and_blinded_echoxflow.py
 .venv/bin/python scripts/22_make_v8_figure13_lockdown.py
+.venv/bin/python scripts/23_v9_referral_collapse_and_hostile_audit.py
+.venv/bin/python scripts/24_make_v9_figure14_referral_collapse.py
 
 # Optional raw EchoXFlow HDF5 harvest (requires zeahub/echoxflow metadata CSVs):
 # .venv/bin/python scripts/13_echoxflow_real_doppler_harvest.py
