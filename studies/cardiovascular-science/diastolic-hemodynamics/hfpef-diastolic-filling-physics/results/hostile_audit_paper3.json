@@ -1,0 +1,102 @@
+{
+  "attack1_obese_pericardial_ivc_noise": {
+    "n": 1620,
+    "Ee_gt14_sensitivity_pct": 34.8,
+    "DFPI_ge15_sensitivity_pct": 73.3,
+    "DFPI_MAE_std_ivc_mmHg": 1.85,
+    "DFPI_MAE_severe_ivc_noise_4mmHg": 2.61,
+    "DFPI_sens_severe_ivc_noise_pct": 69.0,
+    "DFPI_MAE_bmi_proxy_no_ivc_mmHg": 2.74,
+    "DFPI_sens_bmi_proxy_no_ivc_pct": 64.2,
+    "verdict": "PASS_WITH_BMI_FALLBACK"
+  },
+  "attack2_mac_tethering_false_positives": {
+    "n": 759,
+    "true_PCWP_mean_mmHg": 9.09,
+    "classic_Ee_gt14_false_positive_pct": 71.1,
+    "unguarded_DFPI_ge15_false_positive_pct": 7.5,
+    "MAC_guarded_DFPI_ge15_false_positive_pct": 0.8,
+    "unguarded_MAE_mmHg": 2.58,
+    "MAC_guarded_MAE_mmHg": 1.58,
+    "verdict": "REMEDIATED_VIA_MAC_GUARD"
+  },
+  "attack3_afib_la_singularity_and_beats": {
+    "n_afib_myopathy": 1164,
+    "n_severe_la_strain_lt12": 803,
+    "unguarded_LA_MAE_all_mmHg": 3.8,
+    "guarded_LA_MAE_all_mmHg": 2.08,
+    "unguarded_LA_MAE_lt12_mmHg": 4.53,
+    "guarded_LA_MAE_lt12_mmHg": 2.12,
+    "afib_1beat_Ee_MAD": 1.95,
+    "afib_5beat_index_Ee_MAD": 0.86,
+    "verdict": "REMEDIATED_VIA_LA_FLOOR_AND_5BEAT_RULE"
+  },
+  "attack4_euvolemic_rest_identifiability_ceiling": {
+    "n_euvolemic_rest_lt15": 4803,
+    "AUROC_invasive_rest_PCWP_alone": 0.7847,
+    "AUROC_rest_Ee": 0.8728,
+    "AUROC_rest_DFPI": 0.8703,
+    "AUROC_rest_stiffness_ExPred": 0.9549,
+    "AUROC_20W_supine_exercise_DFPI": 0.9495,
+    "note": "Confirms Theorem 7: resting pressure alone cannot cleanly separate diuresed/euvolemic HFpEF; stiffness + 20W provocation breaks the ceiling!",
+    "verdict": "HONEST_PHYSICAL_BOUNDARY_CONFIRMED"
+  },
+  "attack5_primary_mr_exclusion_boundary": {
+    "n_primary_mr": 1000,
+    "true_PCWP_mean_mmHg": 10.42,
+    "Ee_gt14_false_positive_pct": 43.6,
+    "DFPI_ge15_false_positive_pct": 73.3,
+    "DFPI_bias_mmHg": 6.45,
+    "remediation": "Mandatory explicit exclusion gate: moderate-to-severe primary MR (EROA >= 0.30 cm^2), mitral stenosis, or high-output anemia (CO > 8 L/min) invalidates transmitral E-velocity kinetic terms; route to LA strain + TR/IVC + invasive cath.",
+    "verdict": "EXCLUDED_BY_DESIGN_SAFETY_GATE"
+  },
+  "attack6_tachycardia_ea_fusion": {
+    "n_controls_stressed": 1000,
+    "raw_DFPI_false_positive_under_fusion_pct": 44.1,
+    "fusion_safe_DFPI_false_positive_pct": 0.7,
+    "raw_MAE_mmHg": 6.07,
+    "fusion_safe_MAE_mmHg": 1.67,
+    "verdict": "REMEDIATED_VIA_FUSION_FALLBACK"
+  },
+  "attack7_real_echoxflow_clinical_noise": {
+    "n_real_hospital_exams": 22,
+    "pct_in_gray_zone_8_14": 18.2,
+    "pct_single_beat_crosses_14": 0.0,
+    "median_Ee_pair_range": 3.6,
+    "median_ep_septal_lateral_div_pct": 14.6,
+    "pct_delta_hr_gt_5bpm": 13.6,
+    "verdict": "VERIFIED_ON_REAL_HOSPITAL_PIXELS"
+  },
+  "attack8_component_ablation": {
+    "Full_DFPI": {
+      "MAE": 1.83,
+      "r": 0.886,
+      "AUROC": 0.9612
+    },
+    "Minus_Pericardial_Restraint": {
+      "MAE": 2.73,
+      "r": 0.728,
+      "AUROC": 0.8756
+    },
+    "Minus_LA_Stiffness": {
+      "MAE": 1.82,
+      "r": 0.873,
+      "AUROC": 0.9572
+    },
+    "Minus_DT_Stiffness": {
+      "MAE": 1.84,
+      "r": 0.881,
+      "AUROC": 0.9601
+    },
+    "Minus_MAC_Guard": {
+      "MAE": 1.91,
+      "r": 0.877,
+      "AUROC": 0.9586
+    },
+    "Baseline_Classic_Ee": {
+      "MAE": 5.49,
+      "r": 0.481,
+      "AUROC": 0.7576
+    }
+  }
+}
