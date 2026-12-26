@@ -4,11 +4,11 @@
 
 **Pomirleanu Vlad-Andrei** · December 2026 · draft
 
-**[Research paper · v7 Titanium Audited (PDF)](paper/main.pdf)** · [LaTeX source](paper/main.tex) · [Lean 4 proofs](formal/AorticStenosisFluidTheorems.lean) · [Scripts](scripts/) · [Audit logs](audit/) · [SHA-256 manifest](SHA256SUMS.txt)
+**[Research paper · v8 Empirical & Closed-Loop Lockdown (PDF)](paper/main.pdf)** · [LaTeX source](paper/main.tex) · [Lean 4 proofs](formal/AorticStenosisFluidTheorems.lean) · [Scripts](scripts/) · [Audit logs](audit/) · [SHA-256 manifest](SHA256SUMS.txt)
 
 ---
 
-**Between 30% and 46% of patients evaluated for severe aortic stenosis have discordant echocardiography reports: an aortic valve area below 1.0 cm² paired with a mean pressure gradient below 40 mmHg.** This study presents a mechanistic computational fluid-mechanics framework—not a clinically validated replacement for current grading guidelines—that formalizes the underlying inverse problem from first principles. **Nineteen mathematical theorems (34 Lean 4 declarations)** are machine-checked with zero placeholders and zero custom axioms, coupled to unsteady Navier--Stokes, 2nd-order / 3-leaflet FSI, dual-valve AS+MR, Weissler coronary viability, Venturi dynamic SAM, and 3-element Windkessel simulations, and evaluated against six open datasets and aggregate clinical anchors (`ValveValid` $N=402$ pre-TAVI CT [$n=229$ paired axes], Charité Berlin Figshare `19478117` $N=103$ real AS anatomies / 309 3D CFD simulations [267 after the original $\Delta P_{\max}\le 120$\,mmHg screen], Akershus University Hospital `EchoXFlow` 209 sampled hospital exams [106 exams / 311 cardiologist manual traces, 36 paired manual exams, 1,905 automatically segmented heartbeats], Ha et al.\ 7-flow phantom, Abbas et al.\ $N=808$ aggregate summary, and NEDA $12{,}013$ total severe / $8{,}162$ classified severe AS). **Thirty-five adversarial checks across seven audit rounds (including an independent external hostile audit and all remediations)** are documented transparently.
+**Between 30% and 46% of patients evaluated for severe aortic stenosis have discordant echocardiography reports: an aortic valve area below 1.0 cm² paired with a mean pressure gradient below 40 mmHg.** This study presents a mechanistic computational fluid-mechanics framework—not a clinically validated replacement for current grading guidelines—that formalizes the underlying inverse problem from first principles. **Twenty mathematical theorems (35 Lean 4 declarations)** are machine-checked with zero placeholders and zero custom axioms, coupled to unsteady Navier--Stokes, 7-compartment volume-conserving closed-loop cardiopulmonary AS+MR, 2nd-order / 3-leaflet FSI, Weissler coronary viability, Venturi dynamic SAM, and 3-element Windkessel simulations, and evaluated against six open datasets and aggregate clinical anchors (`ValveValid` $N=402$ pre-TAVI CT [$n=229$ paired axes], Charité Berlin Figshare `19478117` $N=103$ real AS anatomies / 309 3D CFD simulations [267 after the original $\Delta P_{\max}\le 120$\,mmHg screen], Akershus University Hospital `EchoXFlow` 209 sampled hospital exams [106 exams / 311 cardiologist manual traces, 36 paired manual exams, 1,905 automatically segmented heartbeats], Ha et al.\ 7-flow phantom, Abbas et al.\ $N=808$ aggregate summary, and NEDA $12{,}013$ total severe / $8{,}162$ classified severe AS). **Thirty-nine adversarial checks across eight audit rounds (including external hostile audit remediations, closed-loop volume conservation, zero-pressure KE CFD auditing, and real-hospital measured error covariance)** are documented transparently.
 
 ## Key findings at a glance
 
@@ -24,6 +24,7 @@
 | In dual-valve severe AS + MR, what does isolated TAVR achieve vs.\ preload & BP control? | Holding pulmonary venous pressure fixed ($P_{\mathrm{pv}}=20$\,mmHg), isolated TAVR drops functional MR by **`-22.7%` (`46.7 -> 36.1 mL`, not `<30 mL` alone)**; concurrent preload lowering (`20 -> 17.5 mmHg`) reaches `28.8 mL` (`-38.3%`). Organic/MAC MR drops only **`-11.6%`** (`69.6 -> 61.5 mL`, Theorem 17A); hypertensive MR steps `59.5 -> 44.5 (R_s) -> 41.1 (R_s+C_a) -> 30.4 mL (+P_pv)`. | 2,000-draw persistence model (`UHVI-MR` AUROC `0.918` vs.\ EROA `0.812`) drops to `0.818` when permuting the assumed CT rigidity proxy (250 repeats), demonstrating reliance on real CT proxy fidelity. |
 | Can longitudinal echo screen for silent 1-leaflet post-TAVR HALT? | 9-state 3-leaflet FSI ODE shows 1-leaflet HALT keeps echo MG `<20 mmHg` (`18.3–19.1 mmHg`) while mean net static $\Delta P$ rises `5.72 -> 10.91 mmHg` (fixed $\kappa=0.90$) and `12.24 mmHg` ($\kappa=0.62$). Vollema et al.\ reported `1/16` abnormal echo using combined `MG>=20` **and** `AVA<=1.1 cm²`. | At matched 95% specificity, high-flow false positives are **`19.8%`** ($\Delta\mathrm{MG}$), **`3.67%`** ($\Delta\mathrm{DI}$), and **`3.39%`** (combined). Under independent errors, sensitivity is `89.2%` (AUROC `0.978`); under shared-trace lognormal covariance ($\rho=-0.6483$), sensitivity drops to **`73.2%`** (AUROC **`0.940`**, tied with $\Delta\mathrm{DI}$ alone). |
 | Post-TAVR BEV/SEV, series energy split $\Phi_v$, allometric indexing, coronary SEVR & tandem SAM | Mechanistic ODE models characterize small-annulus STJ pressure recovery (Theorem 10), $\Phi_v$ post-TAVR SBP surges (Theorem 9), non-circular allometric-metabolic indexing (`87.0%` Acc, Theorem 11), Weissler `UHVI-SEVR` (`<0.45` cutoff aligned in code & Fig 9, Theorem 14), and subvalvular PW screening for tandem AS+SAM (post-TAVR peak $\ge 30$\,mmHg AUROC `0.942`, `3/80` newly incident, Theorem 15). | All ODE extensions are framed explicitly as mechanistic hypotheses requiring prospective independent clinical endpoints. |
+| **v8 Closed-Loop & Real-Hospital Covariance Lockdown** | (1) **Volume-conserving closed-loop AS+MR (Theorem 20, zero hand-tuned $P_{\mathrm{pv}}$):** TAVR alone shifts `+17.6 mL` out of the lungs ($P_{\mathrm{pv}} -1.25$\,mmHg) and drops functional MR **`-41.3%` (`40.4 -> 23.7 mL`, `<30 mL` autonomously!)** while organic/MAC MR persists (`-13.6%`, `61.7 mL`). (2) **Zero-pressure `KE`-only 3D CFD:** $r=0.985$ (`4.04–5.59 mmHg` MAE); true $D_{\max,\mathrm{AAo}}$ (`98.1% < 45 mm`) stays a `0.487/0.505` coin flip. (3) **100% blinded `EchoXFlow` tracing & measured covariance:** CW `140/140` ($r=0.976$ VTI, $r=0.984$ MG); measured within-exam **ICC `0.616`** pins full-beat `MPR-OCI` 5-beat AUROC at **`0.900`**; measured shared-trace **$\rho(\ln\mathrm{DI},\ln Q)=+0.984$** proves longitudinal **$\Delta\mathrm{DI}$ alone (`0.941`)** ties combined `UHVI-HALT` (`0.943`). | Closes every computational sensitivity gap using measured real-hospital noise statistics and exact closed-loop volume conservation (`<1e-11 mL`). |
 
 ---
 
@@ -127,12 +128,20 @@ Every figure below is generated directly from the verified cohort tables, Navier
 
 ---
 
+### 13. v8 Lockdown: Closed-loop AS+MR (Theorem 20), zero-pressure KE CFD, blinded EchoXFlow & measured hospital covariance
+
+![Figure 13: v8 Lockdown closed-loop AS+MR, zero-pressure KE CFD, 100% blinded EchoXFlow tracing and real-hospital measured error covariance](figures/dark/Fig13_v8_closed_loop_ke_and_blinded_echo.png)
+
+**What this shows:** Panel **a** runs a 7-compartment volume-conserving closed-loop cardiopulmonary circulation ($\max|\Delta V|<10^{-11}$\,mL, zero hand-tuning of $P_{\mathrm{pv}}$, Theorem 20): opening ONLY the aortic valve shifts `+17.6 mL` out of the pulmonary veins ($P_{\mathrm{pv}} -1.25$\,mmHg) and drops functional MR **`-41.3%` (`40.4 -> 23.7 mL`)** autonomously below 30\,mL, while organic/MAC MR persists (`-13.6%`, `61.7 mL`) and hypertensive functional MR requires BP control (`-58.5%`, `26.7 mL`). Panel **b** evaluates strictly zero-pressure velocity-only (`KE[J/m³]`) predictions on 309/267 Charité CFD runs ($r=0.985$, MAE `4.04–5.59 mmHg`) alongside true maximum ascending diameter $D_{\max,\mathrm{AAo}}$ (`98.1% < 45 mm`, WSS AUROC `0.487/0.505`). Panel **c** reports 100% blinded window-free `EchoXFlow` tracing (`140/140` CW VTI $r=0.976$, `168/171` PW) and directly measures real-hospital within-exam tracing **ICC = `0.616`**, pinning full-beat `MPR-OCI` 5-beat AUROC at **`0.900`**. Panel **d** plugs the directly measured real-hospital shared-trace covariance ($n=30$ paired exams, $\rho(\ln\mathrm{DI},\ln Q)=+0.984$) into the HALT benchmark, proving single-metric longitudinal **$\Delta\mathrm{DI}$ alone (`AUROC 0.941`)** ties combined `UHVI-HALT` (`0.943`) without double-counting shared PW trace noise.
+
+---
+
 ## Replaying the checks
 
 Start inside `studies/cardiovascular-science/valvular-hemodynamics/aortic-stenosis-hemodynamics/`.
 
 ```sh
-# 1. Verify all 19 mathematical theorems (34 declarations) in Lean 4:
+# 1. Verify all 20 mathematical theorems (35 declarations) in Lean 4:
 elan run leanprover/lean4:v4.36.0 lean formal/AorticStenosisFluidTheorems.lean
 
 # 2. Replay all portable analyses, bundled-safe 309-CFD/WSS, ODEs, figures & v7 audit suite:
@@ -155,6 +164,8 @@ python3 -m venv .venv
 .venv/bin/python scripts/18_track_a_dual_valve_and_halt_labs.py
 .venv/bin/python scripts/19_make_v6_figure12_track_a.py
 .venv/bin/python scripts/20_v7_audit_remediation_suite.py
+.venv/bin/python scripts/21_v8_closed_loop_ke_cfd_and_blinded_echoxflow.py
+.venv/bin/python scripts/22_make_v8_figure13_lockdown.py
 
 # Optional raw EchoXFlow HDF5 harvest (requires zeahub/echoxflow metadata CSVs):
 # .venv/bin/python scripts/13_echoxflow_real_doppler_harvest.py

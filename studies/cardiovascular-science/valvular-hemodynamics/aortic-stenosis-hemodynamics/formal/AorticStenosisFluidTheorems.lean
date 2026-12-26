@@ -1268,5 +1268,36 @@ theorem area_gradient_cutoff_nonequivalence_via_lvot
     exact add_lt_add_right_k h1m (-B)
   exact F.mul_lt_mul_of_pos_left hC hsubB
 
+/-! ==========================================================================
+    THEOREM 20 (v8 Closed-Loop Lockdown): Volume-Conserving Cardiopulmonary
+                Preload Redistribution After TAVR
+    ========================================================================== -/
+
+/-- **Theorem 20 (Closed-Loop Cardiopulmonary Volume Redistribution After TAVR):**
+    In a closed-loop circulation conserving total stressed blood volume
+    `V_pulm + V_sys = V_tot`, let pulmonary venous pressure obey linear compliance
+    `P_pv = V_pulm / C_pv` (`C_pv > 0`). Whenever TAVR relieves aortic valve
+    resistance and shifts a strictly positive stressed volume `ΔV > 0` from the
+    pulmonary venous reservoir into the systemic circulation (`V_pulm_post = V_pulm_pre - ΔV`),
+    equilibrium pulmonary venous pressure strictly decreases by `ΔV / C_pv > 0`:
+      `P_pv_post < P_pv_pre`,
+    with exact conservation `(V_pulm_pre - ΔV) + (V_sys_pre + ΔV) = V_pulm_pre + V_sys_pre`. -/
+theorem closed_loop_tavr_pulmonary_venous_unloading
+    {V_pulm V_sys dV C_pv : K}
+    (hdV : 𝟎 < dV) (hC : 𝟎 < C_pv) :
+    ((V_pulm - dV) + (V_sys + dV) = V_pulm + V_sys) ∧
+    ((V_pulm - dV) / C_pv < V_pulm / C_pv) := by
+  refine ⟨?_, ?_⟩
+  · rw [F.sub_eq_add_neg V_pulm dV, F.add_assoc V_pulm (-dV) (V_sys + dV),
+        F.add_comm V_sys dV, ← F.add_assoc (-dV) dV V_sys,
+        F.add_comm (-dV) dV, F.add_neg_cancel, F.zero_add]
+  · have hlt : V_pulm - dV < V_pulm := by
+      apply lt_of_sub_pos
+      have hid : V_pulm - (V_pulm - dV) = dV := by
+        rw [F.sub_eq_add_neg V_pulm (V_pulm - dV), F.sub_eq_add_neg V_pulm dV,
+            neg_add_k V_pulm (-dV), neg_neg_k dV, ← F.add_assoc, F.add_neg_cancel, F.zero_add]
+      rw [hid]; exact hdV
+    exact div_lt_div_of_pos_right_k hC hlt
+
 end Theorems
 end AorticStenosisHemodynamics
