@@ -1,14 +1,18 @@
-# Eterna100 and ArchiveII under unique minimum free energy
+# Which Eterna100 puzzles have a solution?
+
+[Bio Works](../../../../README.md#study-index)　✦　[Run the checks](#reproduce)　✦　[Credit and reuse](#credit-and-reuse)
 
 **Pomirleanu Vlad-Andrei** · December 2026 · version 1.0.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24992959.svg)](https://doi.org/10.5281/zenodo.24992959)
 
-Which RNA design targets have a solution at all?
-This folder answers the question for both Eterna100 benchmarks: **all 200 targets are classified, and none remains open.**
-The criterion is strict. The target must be the *unique* minimum free energy (MFE) structure of the sequence in the default model of ViennaRNA 2 (Turner 2004, `-d2`, 37 °C).
+[Paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Result tables](results/README.md)
 
-**Paper: [`paper/main.pdf`](paper/main.pdf)** · source: [`paper/main.tex`](paper/main.tex)
+A search program can spend hours on an RNA puzzle and find nothing. Did it miss a good sequence, or would every sequence fail? This study separates those two possibilities for both versions of Eterna100.
+
+A solution must give the requested fold lower energy than **every** competing fold. A tie fails. The [classification](results/classification.tsv) records 178 solutions and 22 impossibility results across the two sets. The answer depends on the default ViennaRNA 2 model with Turner 2004 parameters, `-d2` and a temperature of 37 °C.
+
+Even the winning fold can be rare if many alternatives lie close to it in energy. Puzzles 90 and 99 in version 2 give examples.
 
 ## Results
 
@@ -18,16 +22,15 @@ The criterion is strict. The target must be the *unique* minimum free energy (MF
 | Eterna100-V2 | 98 | 2 (#72, #87) | 0 |
 | **Total** | **178** | **22** | **0** |
 
-* **#68, #90-V2, #99-V2 and #100-V2** have explicit sequences with a unique MFE. The public sources that were examined contain no earlier one.
-* **#87-V2, #97-V1 and #100-V1** are impossible, and their proofs are checked by the Lean 4 kernel. #87-V2 is a new negative result for the V2 benchmark.
-* **ArchiveII** (3,857 natural RNAs, 2,391 distinct structures, 2,183 inside the model): **507 structures have no design.** Motifs with at most 3 loops exclude 494 of them, and motifs with 4 or 5 loops exclude another 13.
-* **Lean 4:** 17 modules and 25 audited theorems with the standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). They cover a general soundness theorem for motif certificates, five Eterna100 targets and three natural RNAs.
+## Read one result
 
-Every result is labelled *Lean* (kernel-checked) or *Computed* (program output with an independent check). Sequences are Computed results. The gaps of #90-V2 and #99-V2 are narrow (0.10 kcal/mol, target probability about 10⁻⁸). All limits are listed in the discussion of the paper and in [`PAPER_DATA_PACKET.md`](PAPER_DATA_PACKET.md).
+Open the [results guide](results/README.md) and find `Simple Hairpin` in the first row of the classification. The `word` column gives a sequence. Its positive gap means the best alternative costs more energy. For an impossible target, the evidence instead identifies a check that rules out all sequences.
+
+The [methods guide](methods/README.md) explains the two searches. The [designs](designs/) contain successful sequences. The [proofs](formal/) cover the cases listed below.
 
 ## Reproduce
 
-Requirements: macOS with the Xcode command-line tools, `python3`, `curl`, and [`elan`](https://github.com/leanprover/elan) for the Lean part. The scripts were tested on an Apple M4 Pro with 24 GB.
+Start in `eterna-open/`. The supplied setup targets macOS with the Xcode command-line tools, `python3`, `curl`, and [`elan`](https://github.com/leanprover/elan) for the Lean part. The scripts were tested on an Apple M4 Pro with 24 GB.
 
 Run the setup once. It fetches third-party files at fixed versions with checksums and builds ViennaRNA 2.6.4.
 
@@ -35,13 +38,28 @@ Run the setup once. It fetches third-party files at fixed versions with checksum
 tools/setup.sh
 ```
 
-Then one command checks all sequences, all certificates and all Lean proofs (about 30 minutes):
+The following command checks the sequences, certificates and Lean proofs in about 30 minutes on the original test machine.
 
 ```bash
 tools/replay.sh lean
 ```
 
 Without `lean`, the same command skips the Lean build and takes about 10 minutes. The Lean part alone is [`formal/verify_all.sh`](formal/verify_all.sh). It builds one module at a time with `LEAN_NUM_THREADS=1` and needs at most about 7 GB of memory.
+
+<details>
+<summary><b>ArchiveII, proof coverage and limits</b></summary>
+
+* **#68, #90-V2, #99-V2 and #100-V2** have explicit sequences with a unique MFE. The public sources that were examined contain no earlier one.
+* **#87-V2, #97-V1 and #100-V1** are impossible, and their proofs are checked by the Lean 4 kernel. #87-V2 is a new negative result for the V2 benchmark.
+* **ArchiveII** (3,857 natural RNAs, 2,391 distinct structures, 2,183 inside the model): **507 structures have no design.** Motifs with at most 3 loops exclude 494 of them, and motifs with 4 or 5 loops exclude another 13.
+* **Lean 4:** 17 modules and 25 audited theorems with the standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). They cover a general soundness theorem for motif certificates, five Eterna100 targets and three natural RNAs.
+
+Every result is labelled *Lean* (kernel-checked) or *Computed* (program output with an independent check). Sequences are Computed results. The gaps of #90-V2 and #99-V2 are narrow (0.10 kcal/mol, target probability about 10⁻⁸). All limits are listed in the discussion of the paper and in [`PAPER_DATA_PACKET.md`](PAPER_DATA_PACKET.md).
+
+</details>
+
+<details>
+<summary><b>Longer searches, file inventory and source data</b></summary>
 
 The searches are separate, because they take longer and depend on time limits:
 
@@ -77,6 +95,8 @@ methods/joint_motif_refuter/joint_motif_refuter '((..((....)(((....)))..)).)' -o
 
 The output says that 1 of 1 targets is refuted, and the certificate is in `/tmp/out/certs`. If the program finds no excluded motif, the target may still have no design.
 
+</details>
+
 ## Credit and reuse
 
 Cite this work with [`CITATION.cff`](CITATION.cff). Archived version: [doi:10.5281/zenodo.24992959](https://doi.org/10.5281/zenodo.24992959); the concept DOI [10.5281/zenodo.24992958](https://doi.org/10.5281/zenodo.24992958) always points to the latest version.
@@ -87,3 +107,5 @@ If you use a result from this study, please credit Pomirleanu Vlad-Andrei and li
 © 2026 **Pomirleanu Vlad-Andrei** · [Repository terms](../../../../LICENSE)
 
 [reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
+
+[↑ Bio Works · Study index](../../../../README.md#study-index)

@@ -1,22 +1,70 @@
-# A Complexity Dichotomy for Combinatorial RNA Designability
+# How hard is it to design an RNA fold?
 
-**Unified NP-Completeness and Canonical Collapse in Lean 4**
+[Bio Works](../../../../README.md#study-index)　✦　[Run the checks](#verification)　✦　[Credit and reuse](#credit-and-reuse)
 
 **Pomirleanu Vlad-Andrei** · December 2026 · version 1.0.0
 
 Archived version: [doi:10.5281/zenodo.24992916](https://doi.org/10.5281/zenodo.24992916)
 
-A word over A, C, G, U *designs* a secondary structure when that structure is the unique maximum-score fold of the word.
-This folder proves that deciding whether a target has a design is NP-complete in four maximum-pair models, when the target is the only input.
-It contains the manuscript, the Lean 4 proofs, and independent C++ tests.
+[Paper](paper/main.pdf) · [Proofs](formal/) · [Independent tests](tools/)
 
-| | |
+Suppose someone hands over a sequence and a drawing of the fold it should make. Checking whether that drawing beats all its rivals takes a predictable number of steps. Now erase the letters. **Can any sequence make the drawing win outright?**
+
+The paper turns a logic puzzle into a fold. A sequence that solves the design problem also solves the puzzle, and a solution to the puzzle gives a design. The construction works for four families of pairing rules, including a version that limits repeated letters.
+
+This is why the decision problem is called *NP-complete*. A proposed answer can be checked efficiently, but no efficient method is known for solving every instance. Individual targets can still be easy. The proof concerns the scoring rules below. The corresponding question for a full energy model remains open.
+
+## Inside this folder
+
+| Material | Location |
 |---|---|
 | Paper (PDF) | [`paper/main.pdf`](paper/main.pdf) |
 | Paper (LaTeX source) | [`paper/main.tex`](paper/main.tex), [`paper/references.bib`](paper/references.bib), [`paper/figures/`](paper/figures/) |
-| Lean 4 proofs | [`formal/`](formal/), run `sh formal/verify_all.sh` |
-| C++ tests and logs | [`tools/`](tools/), run `sh tools/run_stress.sh` |
+| Lean 4 proofs | [`formal/`](formal/) |
+| C++ tests and logs | [`tools/`](tools/) |
 | Technical record | [`COMPLEXITY_RESULTS.md`](COMPLEXITY_RESULTS.md) |
+
+## Verification
+
+Start in `rna-complexity/`. The script replaces the previous Lean build. Save any local build output that needs to be kept. The proof check needs [`elan`](https://github.com/leanprover/elan) (Lean `v4.34.0-rc1`), about 12 GB of free memory, and the Lake packages pinned in [`formal/lake-manifest.json`](formal/lake-manifest.json): Mathlib and the RNA library of A. S. Jogalekar.
+
+```bash
+(cd formal && lake exe cache get && sh verify_all.sh)
+```
+
+The script builds one module at a time with `LEAN_NUM_THREADS=1`, replays every module with `leanchecker`, prints the axioms of the 55 headline declarations, and scans the sources for `sorry`, `admit`, `native_decide`, `bv_decide`, `axiom`, `implemented_by`, `extern` and `unsafe`.
+The last run, on 8 December 2026, passed all four stages ([`formal/verify_all.log`](formal/verify_all.log)):
+
+```
+sequential build complete: 23 modules
+leanchecker accepted 23 modules
+axiom audit: 55 headline declarations, standard axioms only
+source scan: no sorry, admit, native_decide, bv_decide, axiom, implemented_by, extern or unsafe
+== all checks passed
+```
+
+The run takes about 11 minutes with one thread. The module `Complexity.FiniteWobble` needs about 11 GB of memory.
+Do not run a parallel `lake build`: it compiles many modules at the same time and can exhaust the memory of a small machine.
+
+## C++ tests
+
+```bash
+sh tools/run_stress.sh
+```
+
+The script needs `clang++` and the SAT solver `cadical` (shipped with the Lean toolchain). Do not run it at the same time as the Lean build.
+
+| Test | Result |
+|---|---|
+| Stress test, 571 random formulas in 7 settings (`stress.cpp`) | 301 satisfiable, 270 unsatisfiable, **0 disagreements**, 13,632,594 validated rivals |
+| Lean against C++ targets (`emit.cpp`, `formal/audit/Emit.lean`) | 25 of 25 strings identical, up to 91,338 sites |
+| Clause gadget truth table (`gadget_search.cpp`) | exactly the 6 not-all-equal rows, in 4 settings |
+| All labellings of small targets (`labellings.cpp`) | design exactly when no two bridges of equal orientation see each other |
+
+Logs are in [`tools/logs/`](tools/logs/). The answers of the SAT solver for unsatisfiable instances are not certified; the tests support the formal proof and do not replace it.
+
+<details>
+<summary><b>Exact scoring rules, reduction and related work</b></summary>
 
 ## Results
 
@@ -48,49 +96,7 @@ Loops with more than 504 inner helices are never designable (`canonical_degree`)
 In the full Turner 2004 model the targets of models 1–3 are undesignable for every formula (`gadget_collapse`, `reduce_collapse`).
 Canonical loops with 6 to 504 helices and NP-hardness in the Turner model remain open.
 
-## Verification
-
-Requirements: [`elan`](https://github.com/leanprover/elan) (Lean `v4.34.0-rc1`), about 12 GB of free memory, and the Lake packages pinned in [`formal/lake-manifest.json`](formal/lake-manifest.json): Mathlib and the RNA library of A. S. Jogalekar.
-
-```bash
-cd formal
-lake exe cache get
-```
-
-```bash
-sh verify_all.sh
-```
-
-The script deletes the build directory, builds one module at a time with `LEAN_NUM_THREADS=1`, replays every module with `leanchecker`, prints the axioms of the 55 headline declarations, and scans the sources for `sorry`, `admit`, `native_decide`, `bv_decide`, `axiom`, `implemented_by`, `extern` and `unsafe`.
-The last run, on 8 December 2026, passed all four stages ([`formal/verify_all.log`](formal/verify_all.log)):
-
-```
-sequential build complete: 23 modules
-leanchecker accepted 23 modules
-axiom audit: 55 headline declarations, standard axioms only
-source scan: no sorry, admit, native_decide, bv_decide, axiom, implemented_by, extern or unsafe
-== all checks passed
-```
-
-The run takes about 11 minutes with one thread. The module `Complexity.FiniteWobble` needs about 11 GB of memory.
-Do not run a parallel `lake build`: it compiles many modules at the same time and can exhaust the memory of a small machine.
-
-## C++ tests
-
-```bash
-sh tools/run_stress.sh
-```
-
-The script needs `clang++` and the SAT solver `cadical` (shipped with the Lean toolchain). Do not run it at the same time as the Lean build.
-
-| Test | Result |
-|---|---|
-| Stress test, 571 random formulas in 7 settings (`stress.cpp`) | 301 satisfiable, 270 unsatisfiable, **0 disagreements**, 13,632,594 validated rivals |
-| Lean against C++ targets (`emit.cpp`, `formal/audit/Emit.lean`) | 25 of 25 strings identical, up to 91,338 sites |
-| Clause gadget truth table (`gadget_search.cpp`) | exactly the 6 not-all-equal rows, in 4 settings |
-| All labellings of small targets (`labellings.cpp`) | design exactly when no two bridges of equal orientation see each other |
-
-Logs are in [`tools/logs/`](tools/logs/). The answers of the SAT solver for unsatisfiable instances are not certified; the tests support the formal proof and do not replace it.
+</details>
 
 ## Files
 
@@ -118,3 +124,5 @@ If you use a result from this study, please credit Pomirleanu Vlad-Andrei and li
 © 2026 **Pomirleanu Vlad-Andrei** · [Repository terms](../../../../LICENSE)
 
 [reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
+
+[↑ Bio Works · Study index](../../../../README.md#study-index)

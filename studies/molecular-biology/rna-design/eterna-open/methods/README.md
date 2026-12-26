@@ -1,14 +1,38 @@
-# Two methods for RNA inverse folding with a unique minimum free energy
+# Finding a sequence or ruling one out
 
 **Pomirleanu Vlad-Andrei** · December 2026
 
+[Study](../README.md) · [Paper](../paper/main.pdf) · [Results](../results/README.md)
+
+The two programs approach the same puzzle from opposite directions. [outside_in_beam](outside_in_beam/) searches for one sequence that makes the requested fold win. [joint_motif_refuter](joint_motif_refuter/) looks for a small part of the fold where every assignment of letters permits a rival. A search that runs out of time leaves the question open.
+
+## Build the programs
+
+Start in `eterna-open/methods/` with `make` and a C++17 compiler installed. The Python helpers also need the ViennaRNA module `RNA`, version 2.6 or later. The [parent guide](../README.md#reproduce) gives the full setup.
+
+## Try both programs
+
+Run these commands from `methods/`. The first looks for a small hairpin. The second writes evidence about a different target to a fresh temporary folder.
+
+```sh
+make
+outside_in_beam/outside_in_beam seed '(((...)))' -t 1 -v 1
+out=$(mktemp -d)
+joint_motif_refuter/joint_motif_refuter '((..((....)(((....)))..)).)' -o "$out"
+```
+
+For the hairpin, a positive margin means that the target beats its closest rival. For the second example, look for one target refuted with at most three loops. The [study](../README.md) explains how the results were checked independently.
+
+The reference commands below use `TARGET` for a structure in dot-bracket notation. A dot is an unpaired position. Matching parentheses indicate a pair. Quote the structure so the shell passes the parentheses to the program. Replace `OUT` with a path for the output.
+
+<details>
+<summary><b>Energy model and units</b></summary>
+
 Energy model: ViennaRNA 2 defaults, i.e. Turner 2004 (`include/rna_turner2004.par`), `-d2`, 37 °C, at most 30 unpaired sites in a bulge or internal loop. Criterion: the target is the only structure with the minimum free energy. *Margin* = energy of the best other structure minus energy of the target, exact, in dcal/mol (0.01 kcal/mol); a design has a positive margin.
 
-```
-make        # C++17; no dependencies.  The Python scripts need the ViennaRNA module RNA (2.6 or later).
-```
+</details>
 
-## 1. `outside_in_beam`: contracted-core outside-in beam search, and forced-arm seeding
+## Search for a working sequence
 
 ```
 outside_in_beam/outside_in_beam beam TARGET -t 300 -v 1
@@ -22,7 +46,7 @@ outside_in_beam/outside_in_beam anneal TARGET -t 300 [-lib 1]      # baselines
 
 The result is exact for the engine in `include/`. Confirm words with `RNAfold` and `RNAsubopt` (`tools/verify_design.py`, `tools/validate_cli.sh`).
 
-## 2. `joint_motif_refuter`: proofs that a target has no design
+## Rule out every sequence
 
 ```
 joint_motif_refuter/joint_motif_refuter TARGET -o OUT
@@ -54,3 +78,5 @@ If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [stu
 
 [reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
 [cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Bio Works · Study index](../../../../../README.md#study-index)

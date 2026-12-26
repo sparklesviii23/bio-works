@@ -1,12 +1,47 @@
-# Memory limits of complex synapses at early and late times
+# How long can a synapse remember one input?
+
+[Bio Works](../../../../README.md#study-index)　✦　[Run the checks](#read-the-argument-or-check-the-calculations)　✦　[Credit and reuse](#credit-and-reuse)
 
 Pomirleanu Vlad-Andrei · Research draft · 25 December 2026
 
 [Technical report, 6 pages](paper.pdf) · [Mathematical proofs and certificates, 110 pages](supplement.pdf) · [Verification guide](proofs/README.md) · [Replay log](proofs/replay.log)
 
-A synapse can have many internal states even when its measured weight has only two values. How much can that weight reveal about one past input? The answer depends both on the number of states and on how many later inputs have arrived.
+A model synapse receives a series of signals. Its measured strength can take just two values, but several internal states can give the same reading. Two synapses that look identical now can therefore react differently to the next signal.
 
-At a mean delay of $t=0.64$ events, for example, the best three-state device still does as well as a device that simply copies the last input. A fourth state already improves the signal. Page 2 of the report gives the rule and computes its advantage.
+**When does an extra state help?** At a delay of 0.64 later inputs on average, the best three-state rule remembers the chosen input just as well as a rule that copies the most recent signal. A fourth state already does better. Page 2 of the report works through the example.
+
+At much longer delays, the paper examines a proposed limit on memory. The bound holds for up to seven states under the stated assumptions. An eight-state cycle exceeds it. These are results about a mathematical model of a synapse.
+
+## Read the argument or check the calculations
+
+The short report gives the example and the main results. The [supplement](supplement.pdf) contains the arguments, with source files in [sections](sections/). The [proofs folder](proofs/) contains finite checks, their input files and a recorded run.
+
+Start in `synaptic-memory-limit/`. The first run skips two expensive checks. The second runs the complete set. Keep Python assertions enabled.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install numpy sympy
+.venv/bin/python proofs/replay.py
+.venv/bin/python proofs/replay.py --full
+```
+
+The short run should report `ALL 25 FINITE CHECKS PASSED`. The full run should report `ALL 27 FINITE CHECKS PASSED`.
+
+The [recorded run](proofs/replay.log) shows the output for each finite inequality and implementation test. The analytic proofs still require independent review. Neither manuscript has been formally verified or peer reviewed.
+
+## Rebuild the papers
+
+The [report source](paper.tex) and [companion source](supplement.tex) use the [numbered proof sections](sections/). To rebuild both PDFs, run the following commands in this directory.
+
+~~~sh
+tectonic paper.tex
+tectonic supplement.tex
+~~~
+
+The [previous manuscript](https://github.com/sparklesviii23/bio-works/blob/2adfef5f6c365f2e6bdadd4e78955dea9caeacfb/synaptic-memory-limit/paper.pdf), [original code](code/), [logs](logs/) and [figure](figure.pdf) remain available for comparison. Section 37 of the companion discusses the original paper and its supplementary assumptions.
+
+<details>
+<summary><b>Model, proof locations and the scope of the 2013 bound</b></summary>
 
 ## Model
 
@@ -37,24 +72,7 @@ A failure means that for every sufficiently large target age some admissible mod
 
 For eight states with weight-monotone updates, Sections 22–27 give $1\le e\Lambda_8^{\mathrm{mon}}/7\le1.081$. The upper endpoint allows an excess of 8.1%. Whether any positive excess is attainable remains unresolved.
 
-## Verification and sources
-
-Run the following command from this directory with Python 3, NumPy, SymPy and assertions enabled.
-
-~~~sh
-python3 proofs/replay.py --full
-~~~
-
-The [recorded run](proofs/replay.log) passed all 27 checks. These cover finite inequalities and implementation tests. The analytic proofs still require independent review. Neither manuscript has been formally verified or peer reviewed.
-
-The [report source](paper.tex) and [companion source](supplement.tex) use the [numbered proof sections](sections/). To rebuild both PDFs, run the following commands in this directory.
-
-~~~sh
-tectonic paper.tex
-tectonic supplement.tex
-~~~
-
-The [previous manuscript](https://github.com/sparklesviii23/bio-works/blob/2adfef5f6c365f2e6bdadd4e78955dea9caeacfb/synaptic-memory-limit/paper.pdf), [original code](code/), [logs](logs/) and [figure](figure.pdf) remain available for comparison. Section 37 of the companion discusses the original paper and its supplementary assumptions.
+</details>
 
 ## Credit and reuse
 
@@ -64,3 +82,5 @@ If you build on this work, please credit Pomirleanu Vlad-Andrei and cite the stu
 
 [reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
 [cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Bio Works · Study index](../../../../README.md#study-index)

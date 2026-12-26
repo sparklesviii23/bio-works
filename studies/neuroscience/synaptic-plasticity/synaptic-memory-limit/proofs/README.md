@@ -1,12 +1,19 @@
-# Verification guide
+# Checking the synaptic memory calculations
 
-The [companion volume](../supplement.pdf) contains the proofs. The [driver](replay.py) runs each finite check in a separate Python process and stops at the first error. From the directory containing the two papers, run
+[Short report](../paper.pdf) · [Proofs](../supplement.pdf) · [Recorded run](replay.log)
 
-~~~sh
-python3 proofs/replay.py --full
-~~~
+A proof can depend on a finite calculation, such as checking an inequality throughout an interval. This folder keeps those calculations beside the arguments they support. The [driver](replay.py) starts each check in a separate process and stops at the first error.
 
-Use Python 3 with assertions enabled and NumPy and SymPy installed. The full run includes 27 entries. Omitting `--full` skips the five-stage tensor calculation and the symbolic generator demonstration. The [full transcript](replay.log) identifies the program responsible for each result.
+## Run the checks
+
+Start in `synaptic-memory-limit/proofs/` with Python 3, NumPy and SymPy. The [study guide](../README.md) includes environment setup. Keep assertions enabled.
+
+```sh
+python3 replay.py
+python3 replay.py --full
+```
+
+The first command omits the five-stage tensor calculation and the symbolic generator demonstration. The second runs all 27 checks. If a check fails, compare its name and output with [replay.log](replay.log). The checks cover finite steps in the proofs. The mathematical arguments still need independent review.
 
 ## Reading the checks
 
@@ -38,3 +45,5 @@ If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [stu
 
 [reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
 [cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Bio Works · Study index](../../../../../README.md#study-index)

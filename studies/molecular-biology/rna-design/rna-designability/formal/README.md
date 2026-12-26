@@ -1,7 +1,10 @@
-# Lean 4 development
+# Checking the RNA design proofs in Lean
 
-Toolchain `leanprover/lean4:v4.34.0-rc1`, Mathlib `v4.34.0-rc1`, and the RNA library of A. S. Jogalekar at commit `bf7541f36d03d935f44745d4fc0a2ffc5f5e20be` (<https://github.com/ajogalekar/rna-at-most-two-short-helices>).
-The RNA library supplies `SecondaryStructure`, `UniqueDesigns`, `MotifFree` and the maximal-helix predicates.
+[Study](../README.md) · [Paper](../paper/main.pdf) · [Large certificates](../witnesses/)
+
+A sequence that works gives one example. A claim that *no* sequence works must cover every possible assignment of letters. Lean checks the logical steps in these arguments. The library table below connects each part of the paper to its proof files.
+
+Start in `rna-designability/formal/` with [Elan](https://github.com/leanprover/elan) installed. Lake downloads the project dependencies. The first command retrieves prebuilt mathematics libraries. The second builds the proofs and checks their assumptions.
 
 ## Build and check
 
@@ -10,7 +13,7 @@ lake exe cache get
 sh verify_all.sh
 ```
 
-`verify_all.sh` runs four steps and writes `verify_all.log`:
+A successful run ends with `== all checks passed`. The script writes `verify_all.log` and performs four checks.
 
 1. a build of the four libraries, one module at a time (`build_sequential.sh`), so that at most one `lean` process runs; set `LAKE_JOBS=0` for a plain parallel `lake build`, which is faster but needs much more memory;
 2. `leanchecker` on every module, one at a time;
@@ -18,6 +21,14 @@ sh verify_all.sh
 4. a scan of all sources for `sorry`, `admit`, `native_decide`, `bv_decide`, `ofReduceBool`, `axiom`, `implemented_by` and `@[extern]`.
 
 Set `SKIP_LEANCHECKER=1` to skip step 2.
+
+<details>
+<summary><b>Pinned versions and imported definitions</b></summary>
+
+Toolchain `leanprover/lean4:v4.34.0-rc1`, Mathlib `v4.34.0-rc1`, and the RNA library of A. S. Jogalekar at commit `bf7541f36d03d935f44745d4fc0a2ffc5f5e20be` (<https://github.com/ajogalekar/rna-at-most-two-short-helices>).
+The RNA library supplies `SecondaryStructure`, `UniqueDesigns`, `MotifFree` and the maximal-helix predicates.
+
+</details>
 
 ## Libraries
 
@@ -51,3 +62,5 @@ If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [stu
 
 [reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
 [cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Bio Works · Study index](../../../../../README.md#study-index)

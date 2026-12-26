@@ -1,20 +1,65 @@
 # Combinatorial RNA Designability
 
+[Bio Works](../../../../README.md#study-index)　✦　[Try the examples](#try-two-small-examples)　✦　[Credit and reuse](#credit-and-reuse)
+
 **Pomirleanu Vlad-Andrei** · December 2026
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25073620.svg)](https://doi.org/10.5281/zenodo.25073620)
 
-This folder contains a manuscript, its Lean 4 proofs, the certificate files for its large computations, and an interactive browser companion.
-The subject is combinatorial RNA design: a word over A, C, G, U *designs* a secondary structure when that structure is the unique maximum-score structure compatible with the word.
+[Paper](paper/main.pdf) · [Interactive companion](https://sparklesviii23.github.io/bio-works/rna-designability/) · [Proof guide](formal/README.md)
 
-| | |
+**Can a drawing be turned into an RNA sequence?** Draw an arc for each pair of positions that should join. Fill the positions with A, C, G and U so that the drawing scores higher than every other allowed fold. Even a tie means the design fails.
+
+For one set of rules, two small patterns tell the whole story when every pair sits beside another pair. Allow a pair to stand alone and the picture changes. The paper constructs an endless family of obstructions. No finite list of forbidden patterns covers them all. It also examines loop length, extra G–U pairs and limits on how often each letter can occur.
+
+## Try two small examples
+
+Each matching pair of brackets marks two positions that should pair. Each dot stays unpaired in the requested fold. From `rna-designability/`, use Python 3 to check a sequence for a nine-position hairpin.
+
+```sh
+python3 companion-app/cli/rna_cert.py "(((...)))" --model wc1 --word GGGAAACCC
+```
+
+The result should be `CERTIFIED UNIQUE OPTIMUM`. Three G letters pair with three C letters. The A letters stay in the loop. Now allow isolated pairs and ask the program to find its own sequence for three separate loops.
+
+```sh
+python3 companion-app/cli/rna_cert.py "(..)(..)(..)" --model iso
+```
+
+The expected answer is `NO DESIGN` with exit status 1. The checker exhausts the possibilities under the isolated-pair rules. The [browser version](companion-app/README.md) shows how a competing fold can defeat a proposed sequence.
+
+## Inside this folder
+
+| Material | Location |
 |---|---|
 | Paper (PDF) | [`paper/main.pdf`](paper/main.pdf) |
 | Paper (LaTeX source) | [`paper/main.tex`](paper/main.tex), [`paper/references.bib`](paper/references.bib) |
-| Lean 4 proofs | [`formal/`](formal/) — run `sh formal/verify_all.sh` |
-| Certificate files and replay | [`witnesses/`](witnesses/) — run `sh witnesses/replay.sh` |
+| Lean 4 proofs | [`formal/`](formal/) |
+| Certificate files and replay | [`witnesses/`](witnesses/) |
 | Interactive companion | **<https://sparklesviii23.github.io/bio-works/rna-designability/>** · source in [`companion-app/`](companion-app/) |
 | Command-line certifier | [`companion-app/cli/rna_cert.py`](companion-app/cli/rna_cert.py) |
+
+## Verification
+
+A full proof check needs [Elan](https://github.com/leanprover/elan), which selects the Lean version recorded in [formal](formal/). From `rna-designability/`, build the proofs first. The parentheses keep the working directory unchanged.
+
+```sh
+(cd formal && lake exe cache get && sh verify_all.sh)
+```
+
+A successful run ends with `== all checks passed`. The script builds four libraries (`IsolatedPairs`, `HairpinMinimum`, `WobbleModels`, `BalancedDesign`), replays every module with `leanchecker`, checks that each headline theorem uses only `propext`, `Classical.choice` and `Quot.sound`, and scans the sources for `sorry`, `native_decide` and added axioms.
+
+The results on the large wobble targets (more than 1,300 sites) combine kernel-checked soundness theorems with compiled runs of verified checkers, among them the LRAT checker of the Lean standard library.
+Install `xz`, `tar` and a C++17 compiler before running the certificate checks.
+
+```bash
+sh witnesses/replay.sh all
+```
+
+The [witness guide](witnesses/README.md) explains what each certificate checks and how to replay one case.
+
+<details>
+<summary><b>The four models and their results</b></summary>
 
 ## The question
 
@@ -37,36 +82,7 @@ The paper asks whether designability stays local in four neighbouring models, an
    A 26-site target needs different letters at its unpaired sites.
 4. **40–60% GC and runs of at most three.** Exact criterion for stacks; explicit designs for hairpins and sibling hairpins; a 13-site motif-free target that has designs but no balanced design; a 49-site target on which the local face relaxation fails; an exact optimizer that is fixed-parameter tractable in the number of pairs.
 
-## Verification
-
-```bash
-cd formal
-lake exe cache get        # download the prebuilt Mathlib
-sh verify_all.sh          # lake build, leanchecker, axiom audit, source scan
-```
-
-The script builds four libraries (`IsolatedPairs`, `HairpinMinimum`, `WobbleModels`, `BalancedDesign`), replays every module with `leanchecker`, checks that each headline theorem uses only `propext`, `Classical.choice` and `Quot.sound`, and scans the sources for `sorry`, `native_decide` and added axioms.
-
-The results on the large wobble targets (more than 1,300 sites) combine kernel-checked soundness theorems with compiled runs of verified checkers, among them the LRAT checker of the Lean standard library.
-Replay them with:
-
-```bash
-sh witnesses/replay.sh all
-```
-
-## Interactive companion
-
-The companion is a static web page.
-It runs exact interval dynamic programming in the browser and needs no server code.
-
-```bash
-cd companion-app
-python3 -m http.server 8000      # then open http://localhost:8000
-node test_solver.mjs             # solver tests
-python3 cli/rna_cert.py "(..)(..)(..)" --model iso
-```
-
-It is published at <https://sparklesviii23.github.io/bio-works/rna-designability/> by the GitHub Actions workflow `.github/workflows/pages.yml`, which runs the tests and redeploys on every push to `main` that changes `companion-app/`. You can also open `companion-app/index.html` straight from disk.
+</details>
 
 ## Citation
 
@@ -81,3 +97,5 @@ If you use a result from this study, please credit Pomirleanu Vlad-Andrei and li
 © 2026 **Pomirleanu Vlad-Andrei** · [Repository terms](../../../../LICENSE)
 
 [reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
+
+[↑ Bio Works · Study index](../../../../README.md#study-index)

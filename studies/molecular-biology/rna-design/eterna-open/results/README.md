@@ -1,4 +1,22 @@
-# Result files
+# Reading the Eterna100 and ArchiveII results
+
+[Study](../README.md) · [Classification](classification.tsv) · [Totals](eterna100_summary.tsv) · [Methods](../methods/)
+
+Each Eterna100 puzzle has a number and a version. Use both. Puzzle 100, for example, has no solution in version 1 and has a solution in version 2 under the study’s rules.
+
+Open `classification.tsv` in a spreadsheet and choose a tab as the separator. The `status` column gives the decision. For a solution, `word` contains the sequence and `gap_dcal` measures how far the closest rival lies above it in energy. The first row has a gap of 61 units, or 0.61 kcal/mol. The `evidence` column identifies the source of the decision.
+
+## Check the totals
+
+From `eterna-open/results/`, run this command to count the saved decisions by version. It reads the table without rerunning the searches.
+
+```sh
+awk -F '\t' 'NR > 1 { print $3, $5 }' classification.tsv | sort | uniq -c
+```
+
+There should be 100 entries per version, with 80 designs in V1 and 98 in V2. The [replay instructions](../README.md#reproduce) explain how to check the underlying evidence.
+
+## File guide
 
 | File or folder | Content | Made by (`tools/`) |
 |---|---|---|
@@ -28,3 +46,5 @@ If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [stu
 
 [reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
 [cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Bio Works · Study index](../../../../../README.md#study-index)

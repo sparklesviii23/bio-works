@@ -1,23 +1,64 @@
-# Certified Nearest-Neighbour RNA Thermodynamics in Lean 4
+# RNA folding with the Turner energy model
+
+[Bio Works](../../../../README.md#study-index)　✦　[Run the checks](#verification)　✦　[Credit and reuse](#credit-and-reuse)
 
 **Pomirleanu Vlad-Andrei** · December 2026 · version 1.0.0
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24992947.svg)](https://doi.org/10.5281/zenodo.24992947)
 
-This folder contains a manuscript, its Lean 4 proofs, the C++ programs that found the designs and certificates, and all logs.
-The subject is the nearest-neighbour model of RNA secondary structure: the model of ViennaRNA 2 with the Turner 2004 parameters, dangles `-d2`, at 37 °C.
-All 12,849 entries of the official parameter file `rna_turner2004.par` are in Lean, and all energies are exact integers in dcal/mol (100 dcal/mol = 1 kcal/mol).
+[Paper](paper/main.pdf) · [Energy rules](FULL_MODEL.md) · [Folding during transcription](KINETICS_AND_ROBUST_RESULTS.md)
 
-| | |
+**Does a sequence reach its most likely fold as it is being made?** The first part of an RNA chain can pair before the last letters exist. A pair that forms early can be hard to undo. The paper gives examples where the complete target has at least 99% probability at equilibrium, yet the growing chain can get stuck in a different fold under the model.
+
+The calculation uses the Turner 2004 tables. They assign an energy cost to loops and neighbouring pairs. The study checks all 12,849 table entries against the reference file and verifies the algorithms that find the best fold and add up the contributions of its competitors. It also asks how much the answer can change when the table entries move slightly.
+
+## Inside this folder
+
+| Material | Location |
 |---|---|
 | Paper (PDF) | [`paper/main.pdf`](paper/main.pdf) |
 | Paper (LaTeX source) | [`paper/main.tex`](paper/main.tex), [`paper/references.bib`](paper/references.bib), [`paper/figures/`](paper/figures/) |
-| Lean 4: models, designs, ceilings, transcription, parameter errors | [`formal/`](formal/), run `bash formal/verify_all.sh` |
-| Lean 4: verified Zuker and McCaskill, NP membership, decay | [`verified-folding/formal/`](verified-folding/formal/), run `bash verified-folding/formal/verify_all.sh` |
+| Lean 4: models, designs, ceilings, transcription, parameter errors | [`formal/`](formal/) |
+| Lean 4: verified Zuker and McCaskill, NP membership, decay | [`verified-folding/formal/`](verified-folding/formal/) |
 | Model definitions | [`MODEL.md`](MODEL.md) (core model), [`FULL_MODEL.md`](FULL_MODEL.md) (full model) |
 | Detailed results with all declarations | [`RESULTS.md`](RESULTS.md), [`FULL_TURNER_RESULTS.md`](FULL_TURNER_RESULTS.md), [`KINETICS_AND_ROBUST_RESULTS.md`](KINETICS_AND_ROBUST_RESULTS.md), [`verified-folding/RESULTS.md`](verified-folding/RESULTS.md) |
 | C++ programs and generators | [`tools/`](tools/), [`verified-folding/cpp/`](verified-folding/cpp/) |
 | Data and logs | [`data/`](data/), [`verified-folding/data/`](verified-folding/data/) |
+
+## Verification
+
+Start in `turner-designability/`. The first command builds the energy model. The second uses that build to check the folding algorithms. Run them in order.
+
+Requirements: [elan](https://github.com/leanprover/elan) (the toolchain is fixed in `formal/lean-toolchain`), Python 3, a C++17 compiler.
+
+```sh
+(cd formal && lake exe cache get && bash verify_all.sh)
+bash verified-folding/formal/verify_all.sh
+```
+
+Both scripts should finish with `== all checks passed`. The recorded runs cover 61 modules in the first project and 39 in the second.
+
+Each script builds the modules one at a time with `LEAN_NUM_THREADS=1` (the Lake of Lean 4.34.0-rc1 has no job limit), replays every module with `leanchecker`, audits the axioms of the headline theorems, scans the sources for `sorry`, `native_decide`, added axioms and similar tokens, and compares the Lean parameter tables with `data/vienna/rna_turner2004.par`.
+The logs of the last runs are [`formal/verify_all.log`](formal/verify_all.log) and [`verified-folding/formal/verify_all.log`](verified-folding/formal/verify_all.log).
+The modules of `verified-folding/formal/Tier1` are also part of [`../rna-canonical-occupancy-folding`](../rna-canonical-occupancy-folding/); here they are compiled against `formal/` directly.
+
+## Reproduction of the data
+
+Start in a fresh copy of `turner-designability/`. The first four commands regenerate calculations and logs. They need a C++17 compiler and Python 3. The last line uses Tectonic to build the paper. Finish the Lean checks before starting these searches.
+
+```bash
+sh tools/reproduce.sh               # core model: exhaustive tables, certificates
+sh tools/reproduce_full.sh          # full model: tables, certificates, scans (about one hour)
+sh tools/reproduce_kinetics.sh      # transcription and parameter errors (about 12 minutes on 12 cores)
+sh verified-folding/cpp/reproduce.sh
+cd paper && python3 make_figures.py && tectonic main.tex
+```
+
+<details>
+<summary><b>Exact limits, examples and proof status</b></summary>
+
+The subject is the nearest-neighbour model of RNA secondary structure: the model of ViennaRNA 2 with the Turner 2004 parameters, dangles `-d2`, at 37 °C.
+All 12,849 entries of the official parameter file `rna_turner2004.par` are in Lean, and all energies are exact integers in dcal/mol (100 dcal/mol = 1 kcal/mol).
 
 ## Main results
 
@@ -32,35 +73,7 @@ All 12,849 entries of the official parameter file `rna_turner2004.par` are in Le
 
 The limits of these statements are listed in section 7 of the paper.
 
-## Verification
-
-Requirements: [elan](https://github.com/leanprover/elan) (the toolchain is fixed in `formal/lean-toolchain`), Python 3, a C++17 compiler.
-
-```bash
-cd formal
-lake exe cache get            # prebuilt Mathlib v4.34.0-rc1
-bash verify_all.sh            # 61 modules, 140 headline theorems, about 30 minutes on one core
-```
-
-```bash
-bash verified-folding/formal/verify_all.sh     # 39 modules, 66 headline theorems; uses the Mathlib of formal/
-```
-
-Each script builds the modules one at a time with `LEAN_NUM_THREADS=1` (the Lake of Lean 4.34.0-rc1 has no job limit), replays every module with `leanchecker`, audits the axioms of the headline theorems, scans the sources for `sorry`, `native_decide`, added axioms and similar tokens, and compares the Lean parameter tables with `data/vienna/rna_turner2004.par`.
-The logs of the last runs are [`formal/verify_all.log`](formal/verify_all.log) and [`verified-folding/formal/verify_all.log`](verified-folding/formal/verify_all.log).
-The modules of `verified-folding/formal/Tier1` are also part of [`../rna-canonical-occupancy-folding`](../rna-canonical-occupancy-folding/); here they are compiled against `formal/` directly.
-
-## Reproduction of the data
-
-```bash
-sh tools/reproduce.sh               # core model: exhaustive tables, certificates
-sh tools/reproduce_full.sh          # full model: tables, certificates, scans (about one hour)
-sh tools/reproduce_kinetics.sh      # transcription and parameter errors (about 12 minutes on 12 cores)
-sh verified-folding/cpp/reproduce.sh
-cd paper && python3 make_figures.py && tectonic main.tex
-```
-
-Do not run the C++ searches at the same time as a Lean build; both need much memory.
+</details>
 
 ## Citation
 
@@ -75,3 +88,5 @@ If you use a result from this study, please credit Pomirleanu Vlad-Andrei and li
 © 2026 **Pomirleanu Vlad-Andrei** · [Repository terms](../../../../LICENSE)
 
 [reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
+
+[↑ Bio Works · Study index](../../../../README.md#study-index)

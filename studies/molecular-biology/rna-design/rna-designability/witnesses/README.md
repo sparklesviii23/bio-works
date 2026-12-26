@@ -1,4 +1,20 @@
-# Witnesses and certificate files
+# Examples and certificates for RNA design
+
+[Study](../README.md) · [Paper](../paper/main.pdf) · [Lean proofs](../formal/)
+
+A *witness* is an example that establishes a claim. For a possible fold, the witness can be a sequence that gives that fold the highest score on its own. For an impossible fold, a certificate records the steps needed to rule out every sequence.
+
+The folders follow the questions in the paper. [Isolated pairs](isolated-pairs/) stand alone, [hairpins](hairpin/) have a minimum loop length, [wobble](wobble/) allows G–U pairs and [balanced designs](balanced/) restrict the mix of letters.
+
+## Replay one case
+
+Start in the parent folder, `rna-designability/`. Complete the [Lean build](../formal/README.md#build-and-check) first. The replay script needs `xz`, `tar` and a C++17 compiler. All commands below start in `rna-designability/`.
+
+```sh
+sh witnesses/replay.sh y15
+```
+
+Use `all` in place of `y15` to check every runtime certificate. The script unpacks the files in temporary storage. The table below lists the evidence for each case.
 
 Indices start at zero. Dot-bracket files end with a newline where the Lean checks expect one.
 
@@ -6,12 +22,12 @@ Indices start at zero. Dot-bracket files end with a newline where the Lean check
 
 | Folder | Content | Check |
 |---|---|---|
-| `wobble/y19-unit/` | the 1,684-site target `g1-y-compact-witness.db` (445 pairs, 794 unpaired sites, ten branching faces), its role chart, the unit-model CNF (8,160 variables, 180,460 clauses), the clause reasons and the LRAT refutation (498,188 steps) | `sh replay.sh y19-unit` |
-| `wobble/y19-weighted/` | the weighted-model compact CNF (91,901 clauses), threshold gates, reasons and LRAT refutation (1,956,430 steps) | `sh replay.sh y19-weighted` |
-| `wobble/y16/` | the 1,420-site arm-16 target `short.db`, its chart, the common CNF (10,958 variables, 102,991 clauses), gates, reasons and 57 residual LRAT blocks | `sh replay.sh y16` |
-| `wobble/y15/` | the arm-15 target and its designing word (unit optimum 357, weighted optimum 714), and the arm-1 control | `sh replay.sh y15` |
-| `wobble/seam12/` | the 1,418-site seam-12 source, its word (unit optimum 378, weighted optimum 756), and the full record | `sh replay.sh seam12` |
-| `wobble/common-gap/` | the 26-site target that needs mixed letters at unpaired sites, and its word | `python3 ../companion-app/cli/rna_cert.py` (see below) |
+| `wobble/y19-unit/` | the 1,684-site target `g1-y-compact-witness.db` (445 pairs, 794 unpaired sites, ten branching faces), its role chart, the unit-model CNF (8,160 variables, 180,460 clauses), the clause reasons and the LRAT refutation (498,188 steps) | `sh witnesses/replay.sh y19-unit` |
+| `wobble/y19-weighted/` | the weighted-model compact CNF (91,901 clauses), threshold gates, reasons and LRAT refutation (1,956,430 steps) | `sh witnesses/replay.sh y19-weighted` |
+| `wobble/y16/` | the 1,420-site arm-16 target `short.db`, its chart, the common CNF (10,958 variables, 102,991 clauses), gates, reasons and 57 residual LRAT blocks | `sh witnesses/replay.sh y16` |
+| `wobble/y15/` | the arm-15 target and its designing word (unit optimum 357, weighted optimum 714), and the arm-1 control | `sh witnesses/replay.sh y15` |
+| `wobble/seam12/` | the 1,418-site seam-12 source, its word (unit optimum 378, weighted optimum 756), and the full record | `sh witnesses/replay.sh seam12` |
+| `wobble/common-gap/` | the 26-site target that needs mixed letters at unpaired sites, and its word | `python3 companion-app/cli/rna_cert.py` |
 
 Large files are compressed with `xz`.
 Files larger than 45 MB after compression are split into numbered parts (`*.xz.part00`, `*.xz.part01`, …); `replay.sh` joins them.
@@ -50,6 +66,8 @@ c++ -O2 -std=c++17 witnesses/tools/balanced_census.cpp -o balanced_census
 ./balanced_census census 13 0
 ```
 
+The last command checks targets of length 13. It should report 374 eligible targets and 10 without a balanced design.
+
 `RNA.Balanced.Obstruction.thirteen_obstruction` proves that `...((...))...` has a design but no balanced design.
 
 ## Credit and reuse
@@ -60,3 +78,5 @@ If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [stu
 
 [reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
 [cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Bio Works · Study index](../../../../../README.md#study-index)

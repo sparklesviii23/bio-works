@@ -1,10 +1,45 @@
 # The Shannon Capacity of Living Matter
 
+[Bio Works](../../../../README.md#study-index)　✦　[Run the checks](#verify-the-interval)　✦　[Credit and reuse](#credit-and-reuse)
+
 **Pomirleanu Vlad-Andrei · December 2026**
 
 [Read the paper (PDF)](shannon-living-matter/paper/main.pdf) · [LaTeX source](shannon-living-matter/paper/main.tex) · [Bibliography](shannon-living-matter/paper/refs.bib) · [Citation](shannon-living-matter/CITATION.cff)
 
-The paper studies information storage under DNA folding constraints, dual coding in messenger RNA, thermal folding channels and the genetic code.
+**How much information fits in a strand of DNA?** At each position there are four possible letters. With no restrictions, ten positions give 4¹⁰ possible strings, enough to store 20 bits. A rule that excludes certain folds removes some strings. The question is how quickly the number of usable strings grows as the strand gets longer.
+
+For the single-stem DNA model at threshold zero, the current bounds put the answer between **1.76277386 and 1.94764223 bits per position**. The lower bound guarantees enough usable strings to reach a given rate. The upper bound rules out higher rates. The exact value remains open.
+
+The paper also asks how much freedom remains to encode a second message when an RNA sequence must already specify a protein. Several groups of three letters can specify the same amino acid. The choice between them leaves room for information, but a change can also affect how the RNA folds.
+
+## Which numbers are in the paper?
+
+The [manuscript](shannon-living-matter/paper/main.pdf) reports an earlier interval. The [Round 9 calculation](shannon-living-matter/capacity_tightening_r9/CERTIFIED_BOUNDS_R9.md) raises the lower bound. [Round 6](shannon-living-matter/capacity_tightening_r6/CERTIFIED_BOUNDS_R6.md) supplies the tighter upper bound. Later rounds study related questions and leave this interval unchanged.
+
+The [research folder](shannon-living-matter/README.md) contains the manuscript, theorem index and checks. The [Phase 6 reports](shannon-living-matter-v6/) record earlier results and corrections. The original six Lean workspaces and raw data are separate.
+
+## Verify the interval
+
+From `shannon-model/`, run these two commands sequentially with Python 3.9+ and a C++17 compiler named `c++` supporting unsigned 128-bit integers.
+
+```sh
+python3 -B shannon-living-matter/capacity_tightening_r9/verify_all_certificates_r9.py
+python3 -B shannon-living-matter/capacity_tightening_r6/verify_all_certificates_r6.py
+```
+
+These checks run offline. Allow several minutes and several gigabytes of free memory for each. Let the first finish before starting the second. The output uses units of one hundred-millionth of a bit. For example, `176277386` means 1.76277386 bits per position.
+
+## Rebuild the paper
+
+With Tectonic installed, start in `shannon-model/`.
+
+```sh
+cd shannon-living-matter/paper
+tectonic main.tex
+```
+
+<details>
+<summary><b>Exact bounds, later results and open questions</b></summary>
 
 ## Single-stem DNA capacity
 
@@ -38,23 +73,7 @@ python3 -I -B shannon-living-matter/capacity_tightening_r14/verify_all_certifica
 
 The analytic proofs require mathematical review. The [replay record](shannon-living-matter/capacity_tightening_r14/REPLAY.txt) covers the exact finite checks. The manuscript, the locked Lean model and the earlier rounds retain their original scope.
 
-## Verify the interval
-
-From this folder, run these two commands sequentially with Python 3.9+ and a C++17 compiler named `c++` supporting unsigned 128-bit integers.
-
-```sh
-python3 -B shannon-living-matter/capacity_tightening_r9/verify_all_certificates_r9.py
-python3 -B shannon-living-matter/capacity_tightening_r6/verify_all_certificates_r6.py
-```
-
-## Rebuild the paper
-
-```sh
-cd shannon-living-matter/paper
-tectonic main.tex
-```
-
-The [research overview](shannon-living-matter/README.md) lists all nine refinements. The [Phase 6 reports](shannon-living-matter-v6/) record the earlier results and corrections. This publication includes the manuscript and integer checks. The full historical Lean workspaces and raw data are separate.
+</details>
 
 ## Credit and reuse
 
@@ -64,3 +83,5 @@ If you build on this work, please credit Pomirleanu Vlad-Andrei and cite the stu
 
 [reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
 [cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Bio Works · Study index](../../../../README.md#study-index)

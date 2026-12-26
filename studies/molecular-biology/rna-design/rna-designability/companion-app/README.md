@@ -1,42 +1,87 @@
-# Designability — a nocturnal companion to the RNA proofs
+# The RNA design companion
 
-An interactive companion to the paper on **combinatorial RNA designability**, formalised in Lean 4.
-**Play** is a puzzle: paint A, C, G, U onto glowing beads so only the silver arches form, with no rust-red rival fold. Six levels end on a shape that no sequence can lock, and the game proves it. **Discoveries** opens the six research plates with their k sliders. **Sandbox** takes any dot-bracket structure and any model, and shows a certified unique design or the rival fold that defeats it. Progress is saved in `localStorage`.
+[Open the companion](https://sparklesviii23.github.io/bio-works/rna-designability/) · [Study](../README.md) · [Paper](../paper/main.pdf)
 
-*Student research by Pomirleanu Vlad-Andrei.*
+**What makes a sequence fail?** In the first puzzle, the silver arcs show the requested pairs. Place letters on the beads. If a red rival appears, the sequence allows another fold with an equal or better score. Change a letter and watch which pairs become possible.
 
-The site is fully static: HTML, CSS and JavaScript, with no backend. The only network request is for web fonts, and the page falls back to local serif and monospace fonts without it.
+| View | What to try |
+| --- | --- |
+| Play | Work through six puzzles. The final target has no solution under its rules. |
+| Discoveries | Change the size of an example and follow the result back to the paper. |
+| Sandbox | Enter a fold, choose the pairing rules and inspect a proposed sequence. |
+
+Progress stays in the browser. The page can use local fonts when offline.
 
 ## Launch it locally
 
-Double-click `index.html`, or open it from the browser's File menu. That works because the page loads a single classic script, `companion.bundle.js`. Opened this way, the solver runs on the page itself, because browsers refuse to start workers for `file://` pages. That makes no difference for the levels and small shapes, but the 1,000-site witnesses can pause the page for a moment.
+Open [index.html](index.html) directly for the small examples. For large targets, use a local server so the calculations can run in a background worker. Start inside `companion-app/` with Python 3.
 
-To serve it instead, with the solver in a Web Worker:
-
-```bash
-cd companion-app
-python3 -m http.server 8000
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then open <http://localhost:8000>.
+Open <http://127.0.0.1:8000/>. Stop the server with Ctrl+C or run the next commands in another terminal in the same folder.
 
-### After editing the code
+## Check a fold from the command line
 
-The ES modules (`rna-core.js`, `presets.js`, `levels.js`, `canvas-engraving.js`, `app.js`) are the source. `build.mjs` joins them into `companion.bundle.js` and regenerates `data/witnesses.js` from `data/witnesses.json`. It needs only Node:
+The command-line tool needs Python 3 only. Parentheses show which positions pair. Dots mark unpaired positions. The first example deliberately returns `NO DESIGN` and exit status 1. The next examples change the rules, supply a sequence or generate a target.
+
+For the same structure, model and starting seed, [the Python checker](cli/rna_cert.py) and the web app use the same search order and return the same sequence.
 
 ```bash
-node build.mjs
+python3 cli/rna_cert.py "(..)(..)(..)" --model iso
 ```
 
-`node test_solver.mjs` fails if the bundle is out of date.
+```bash
+python3 cli/rna_cert.py "((((((...))))))" --model bal
+```
 
-## Publish on GitHub Pages
+```bash
+python3 cli/rna_cert.py "((((...))))((((...))))" --model iso --word GGGGAAACCCCGGGGAAACCCC
+```
 
-The app is live at **<https://sparklesviii23.github.io/bio-works/rna-designability/>**.
+```bash
+python3 cli/rna_cert.py "$(python3 cli/rna_cert.py --family repeat --k 2)" --model iso
+```
 
-The workflow `.github/workflows/pages.yml`, at the root of the `bio-works` repository, deploys it on every push to `main` that touches `companion-app/`. The site is laid out with one folder per project: the landing page `site/index.html` sits at <https://sparklesviii23.github.io/bio-works/>, and this app sits under `rna-designability/`. It runs `node test_solver.mjs` first, and a failing test or a stale bundle stops the deploy. You can also start it by hand from the repository's **Actions** tab (**Deploy bio-works to GitHub Pages → Run workflow**). Pages is set to **Settings → Pages → Source: GitHub Actions**.
+Add `--json` for machine-readable output. The exit status is 0 when a design is certified. Python runs the O(n³) DP about a hundred times slower than the browser, so use the web app for the thousand-site witnesses.
 
-Theorem paths in the app link to `https://github.com/sparklesviii23/bio-works/blob/main/studies/molecular-biology/rna-design/rna-designability/` (the constant `REPO_BASE` in `app.js`). All other paths in the app are relative, so the folder also works from any other static host.
+## Tests
+
+```bash
+node test_solver.mjs
+```
+
+The suite needs Node.js and Python 3. The current version reports `93 passed, 0 failed`. The checks cover the following cases.
+
+- hand-checked optimum counts;
+- exact decisions matching `PumpBoundary` and `TripleWitness`;
+- the recorded wobble witnesses: seam-12 source 378/1 and 756/1, arm-15 357/1 and 714/1, the 1,684-site witness's shape, and the seam-12 insertion reproducing the arm-16 Y byte for byte;
+- the native host strings against the Lean evaluation in `host-eval.txt`;
+- every Lean balanced word, and all six gap49 witnesses;
+- the R1/R2 construction;
+- agreement between the browser core and the CLI on twelve design problems across all six models.
+
+## Files
+
+| File | Role |
+|---|---|
+| `index.html`, `styles.css` | page and typography (Cormorant Garamond, EB Garamond, JetBrains Mono) |
+| `app.js` | three tabs: Play (puzzle levels, brushes, hints), Discoveries (plates, sliders), Sandbox (editor, certificate inspector) |
+| `levels.js` | the six Play levels, each checked against the solver |
+| `canvas-engraving.js` | stipple/mezzotint renderer: arch and planar views, starbursts, breathing dust |
+| `rna-core.js` | exact DP, rival extraction, constructions, exhaustive decision, families, theorem table |
+| `solver-worker.js` | runs the core off the main thread |
+| `presets.js` | the six gallery plates |
+| `data/witnesses.json` | witness structures and words copied verbatim from the workspace |
+| `cli/rna_cert.py` | command-line twin of the core |
+| `test_solver.mjs` | tests, including a check that the bundle is current |
+| `build.mjs` | joins the modules into `companion.bundle.js` (no dependencies) |
+| `companion.bundle.js` | generated; the script `index.html` loads |
+| `data/witnesses.js` | generated from `data/witnesses.json` |
+
+<details>
+<summary><b>Scoring, certificates and the gallery</b></summary>
 
 ## The model
 
@@ -78,61 +123,30 @@ Two honest notes on scope:
 - The ten-branch exclusions are kernel-checked semantics plus a runtime evaluation of their Boolean premises. Plate I says so.
 - The arm-16 certificate `SixPair.ShortRun.certificate` settles the arm threshold at 16 in both models. Plate II says so.
 
-## Companion CLI
+</details>
 
-`cli/rna_cert.py` is pure Python 3 with no dependencies. It mirrors `rna-core.js` line for line: the same DP, the same tie order, and the same seeded mulberry32 stream. For the same structure, model and seed it therefore prints the same word as the web app.
+<details>
+<summary><b>Rebuild or publish the companion</b></summary>
 
-```bash
-python3 cli/rna_cert.py "(..)(..)(..)" --model iso
-```
+### After editing the code
 
-```bash
-python3 cli/rna_cert.py "((((((...))))))" --model bal
-```
+The ES modules (`rna-core.js`, `presets.js`, `levels.js`, `canvas-engraving.js`, `app.js`) are the source. `build.mjs` joins them into `companion.bundle.js` and regenerates `data/witnesses.js` from `data/witnesses.json`. It needs only Node:
 
 ```bash
-python3 cli/rna_cert.py "((((...))))((((...))))" --model iso --word GGGGAAACCCCGGGGAAACCCC
+node build.mjs
 ```
 
-```bash
-python3 cli/rna_cert.py "$(python3 cli/rna_cert.py --family repeat --k 2)" --model iso
-```
+`node test_solver.mjs` fails if the bundle is out of date.
 
-Add `--json` for machine-readable output. The exit status is 0 when a design is certified. Python runs the O(n³) DP about a hundred times slower than the browser, so use the web app for the thousand-site witnesses.
+## Publish on GitHub Pages
 
-## Tests
+The app is live at **<https://sparklesviii23.github.io/bio-works/rna-designability/>**.
 
-```bash
-node test_solver.mjs
-```
+The workflow `.github/workflows/pages.yml`, at the root of the `bio-works` repository, deploys it on every push to `main` that touches `companion-app/`. The site is laid out with one folder per project: the landing page `site/index.html` sits at <https://sparklesviii23.github.io/bio-works/>, and this app sits under `rna-designability/`. It runs `node test_solver.mjs` first, and a failing test or a stale bundle stops the deploy. You can also start it by hand from the repository's **Actions** tab (**Deploy bio-works to GitHub Pages → Run workflow**). Pages is set to **Settings → Pages → Source: GitHub Actions**.
 
-The test suite (91 checks) covers the following:
+Theorem paths in the app link to `https://github.com/sparklesviii23/bio-works/blob/main/studies/molecular-biology/rna-design/rna-designability/` (the constant `REPO_BASE` in `app.js`). All other paths in the app are relative, so the folder also works from any other static host.
 
-- hand-checked optimum counts;
-- exact decisions matching `PumpBoundary` and `TripleWitness`;
-- the recorded wobble witnesses: seam-12 source 378/1 and 756/1, arm-15 357/1 and 714/1, the 1,684-site witness's shape, and the seam-12 insertion reproducing the arm-16 Y byte for byte;
-- the native host strings against the Lean evaluation in `host-eval.txt`;
-- every Lean balanced word, and all six gap49 witnesses;
-- the R1/R2 construction;
-- agreement between the browser core and the CLI on twelve design problems across all six models.
-
-## Files
-
-| File | Role |
-|---|---|
-| `index.html`, `styles.css` | page and typography (Cormorant Garamond, EB Garamond, JetBrains Mono) |
-| `app.js` | three tabs: Play (puzzle levels, brushes, hints), Discoveries (plates, sliders), Sandbox (editor, certificate inspector) |
-| `levels.js` | the six Play levels, each checked against the solver |
-| `canvas-engraving.js` | stipple/mezzotint renderer: arch and planar views, starbursts, breathing dust |
-| `rna-core.js` | exact DP, rival extraction, constructions, exhaustive decision, families, theorem table |
-| `solver-worker.js` | runs the core off the main thread |
-| `presets.js` | the six gallery plates |
-| `data/witnesses.json` | witness structures and words copied verbatim from the workspace |
-| `cli/rna_cert.py` | command-line twin of the core |
-| `test_solver.mjs` | tests, including a check that the bundle is current |
-| `build.mjs` | joins the modules into `companion.bundle.js` (no dependencies) |
-| `companion.bundle.js` | generated; the script `index.html` loads |
-| `data/witnesses.js` | generated from `data/witnesses.json` |
+</details>
 
 ## Provenance
 
@@ -155,3 +169,5 @@ If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [stu
 
 [reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
 [cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Bio Works · Study index](../../../../../README.md#study-index)

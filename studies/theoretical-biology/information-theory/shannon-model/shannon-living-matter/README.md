@@ -1,14 +1,45 @@
 # The Shannon Capacity of Living Matter
 
-**Formally verified information-theoretic limits of thermodynamically constrained DNA storage and dual-coding genomes**
-
 Pomirleanu Vlad-Andrei · December 2026
+
+[Plain-language overview](../README.md) · [Manuscript](paper/main.pdf) · [Theorem index](THEOREM_INDEX.md)
+
+**How can a limit be checked without listing every DNA sequence?** One calculation counts enough allowed sequences to establish a lower bound. Another counts a larger set that includes every allowed sequence. This gives an upper bound. The two calculations approach the answer from opposite sides.
+
+A certificate is a saved record of the numbers needed to check an argument. The scripts in rounds 9 and 6 check the current bounds using integer arithmetic. The updated interval is **1.76277386 < C(0) < 1.94764223 bits per nucleotide**. The manuscript predates these refinements, so its interval is wider.
+
+## Inside this folder
 
 This publication includes the unified manuscript, its bibliography, the theorem index, phase reports and fourteen rounds of capacity results with independent finite checks. The six original Lean developments, large data sets and historical build environments are separate. The proof checks below run directly from this folder.
 
 * Manuscript: [`paper/main.pdf`](paper/main.pdf) (source `paper/main.tex`, bibliography `paper/refs.bib`)
 * Every headline Lean declaration of the six phases: [`THEOREM_INDEX.md`](THEOREM_INDEX.md)
 * Citation metadata: [`CITATION.cff`](CITATION.cff), [`.zenodo.json`](.zenodo.json); licences: [`LICENSE`](LICENSE)
+
+## Verify the interval
+
+To replay the current interval from `shannon-living-matter/`, use Python 3.9+ and a C++17 compiler named `c++`
+with unsigned 128-bit support. Run the scripts sequentially. They require no third-party packages or network access.
+
+```sh
+python3 -B capacity_tightening_r9/verify_all_certificates_r9.py
+python3 -B capacity_tightening_r6/verify_all_certificates_r6.py
+```
+
+Round 9 verifies the lower and finite-length bounds. Round 6 verifies the upper bound. The manuscript covers the earlier results.
+The [baseline lock](capacity_tightening/BASELINE_LOCK.md) records the pre-refinement manuscript
+at commit `78ed70b`. Its historical manuscript hash refers to that revision.
+
+## Building the manuscript
+
+```bash
+cd paper && tectonic main.tex
+```
+
+The proof appendices and the TikZ/pgfplots figures are included in `main.tex`; no external image is needed.
+
+<details>
+<summary><b>Single-stem DNA bounds and later rounds</b></summary>
 
 ## Single-stem DNA update
 
@@ -55,19 +86,10 @@ python3 -I -B capacity_tightening_r14/verify_all_certificates_r14.py
 
 The analytic proofs require mathematical review. The [replay record](capacity_tightening_r14/REPLAY.txt) covers the exact finite checks. The manuscript, the locked Lean model and the earlier rounds retain their original scope.
 
-## Verify the interval
+</details>
 
-To replay the current interval from this directory, use Python 3.9+ and a C++17 compiler named `c++`
-with unsigned 128-bit support. Run the scripts sequentially. They require no third-party packages or network access.
-
-```sh
-python3 -B capacity_tightening_r9/verify_all_certificates_r9.py
-python3 -B capacity_tightening_r6/verify_all_certificates_r6.py
-```
-
-Round 9 verifies the lower and finite-length bounds. Round 6 verifies the upper bound. The manuscript covers the earlier results.
-The [baseline lock](capacity_tightening/BASELINE_LOCK.md) records the pre-refinement manuscript
-at commit `78ed70b`. Its historical manuscript hash refers to that revision.
+<details>
+<summary><b>Models, research phases and verification status</b></summary>
 
 ## Models
 
@@ -140,11 +162,16 @@ final state of the folders it reads. The Phase 4 aggregate temperature sweep (`d
 `summary.txt`) was not regenerated; the manuscript reports the LSRG example at 20–60 °C and the 480-channel gate
 statistics recorded in `SHANNON_V4_RESULTS.md`.
 
+</details>
+
+<details>
+<summary><b>Historical builds requiring the separate six-phase workspace</b></summary>
+
 ## Historical six-phase builds
 
-The following commands require the original six-phase workspace. To verify the current interval from this publication, use the [two standalone checks](#single-stem-dna-update) above.
+The following commands require the original six-phase workspace. To verify the current interval from this publication, use the [two standalone checks](#verify-the-interval) above.
 
-Run every command from the phase folder. Each `tools/reproduce.sh` regenerates the computed numbers, tables,
+Start each command from the parent of the six phase folders. Each `tools/reproduce.sh` regenerates the computed numbers, tables,
 certificates and generated Lean files and runs the falsifier gates (log: `data/reproduce_log.txt`). Each
 `formal/verify_all.sh` runs the six verification steps: clean build, `leanchecker` replay, axiom audit, source and
 authorship scans, byte-for-byte regeneration of generated Lean files, and a check that sibling folders did not change.
@@ -184,13 +211,7 @@ Notes:
   `W3_HEAVY=1`.
 * Long searches skipped by default are listed in the headers of the `tools/reproduce*.sh` scripts.
 
-## Building the manuscript
-
-```bash
-cd paper && tectonic main.tex
-```
-
-The proof appendices and the TikZ/pgfplots figures are included in `main.tex`; no external image is needed.
+</details>
 
 ## Credit and reuse
 
@@ -202,3 +223,5 @@ If you use a result from this study, please credit Pomirleanu Vlad-Andrei and li
 © 2026 **Pomirleanu Vlad-Andrei** · [Repository terms](../../../../../LICENSE)
 
 [reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
+
+[↑ Bio Works · Study index](../../../../../README.md#study-index)
