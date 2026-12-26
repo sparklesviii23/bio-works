@@ -998,5 +998,148 @@ theorem phase_invariant_qoci_mproci_flexible_separation
   rw [hl, hr] at h2
   exact h2
 
+/-! ==========================================================================
+    THEOREM 17: Concomitant AS + Mitral Regurgitation Unloading Bounds
+                (Organic Square-Root Ceiling vs. Functional Compounding & HTN)
+    ========================================================================== -/
+
+/-- **Theorem 17A (Square-Root Ceiling of Isolated Pressure Unloading in Organic MR):**
+    If TAVR reduces trans-mitral driving pressure by positive factor `s * s`
+    with `0 < s < 1` (so `s = sqrt(P_post / P_pre)` is the Torricelli flow ratio),
+    then `s * s < s` strictly: for fixed structural EROA (organic/MAC MR), fractional
+    regurgitant flow retention `s` strictly exceeds the pressure ratio `s^2` (flow
+    reduction `1 - s` is strictly less than pressure reduction `1 - s^2`). -/
+theorem organic_mr_square_root_unloading_ceiling
+    {s : K} (hs0 : 𝟎 < s) (hs1 : s < 𝟏) :
+    (s * s < s) ∧ (𝟏 - s < 𝟏 - s * s) := by
+  have hsq : s * s < s := by
+    have h := F.mul_lt_mul_of_pos_left hs0 hs1
+    rw [mul_one_k] at h
+    exact h
+  refine ⟨hsq, ?_⟩
+  have hdiff : 𝟎 < s - s * s := sub_pos_of_lt hsq
+  apply lt_of_sub_pos
+  have h_clean : (𝟏 - s * s) - (𝟏 - s) = s - s * s := by
+    rw [F.sub_eq_add_neg (𝟏 - s * s) (𝟏 - s),
+        F.sub_eq_add_neg 𝟏 (s * s), F.sub_eq_add_neg 𝟏 s,
+        F.sub_eq_add_neg s (s * s),
+        neg_add_k 𝟏 (-s), neg_neg_k s,
+        F.add_assoc 𝟏 (-(s * s)) (-𝟏 + s),
+        F.add_comm (-(s * s)) (-𝟏 + s),
+        ← F.add_assoc 𝟏 (-𝟏 + s) (-(s * s)),
+        ← F.add_assoc 𝟏 (-𝟏) s, F.add_neg_cancel, F.zero_add]
+  rw [h_clean]
+  exact hdiff
+
+/-- **Theorem 17B (Functional MR Compounded Unloading & Arterial-Hypertension Blunting):**
+    (1) When functional mitral unloading reduces EROA (`0 < E_post < E_pre`) at positive
+        post-TAVR velocity `v_post > 0`, regurgitant flow `E_post * v_post < E_pre * v_post`
+        strictly drops further than isolated structural pressure unloading alone.
+    (2) When post-TAVR arterial hypertension elevates LV systolic pressure
+        (`P_lv_norm < P_lv_htn`), trans-mitral driving pressure strictly increases
+        (`P_lv_norm - P_la < P_lv_htn - P_la`), blunting MR regression. -/
+theorem functional_mr_compounded_unloading_and_htn_blunting
+    {E_post E_pre v_post P_lv_norm P_lv_htn P_la : K}
+    (hE : E_post < E_pre) (hv : 𝟎 < v_post) (hP : P_lv_norm < P_lv_htn) :
+    (E_post * v_post < E_pre * v_post) ∧ (P_lv_norm - P_la < P_lv_htn - P_la) := by
+  refine ⟨?_, ?_⟩
+  · rw [F.mul_comm E_post v_post, F.mul_comm E_pre v_post]
+    exact F.mul_lt_mul_of_pos_left hv hE
+  · rw [F.sub_eq_add_neg P_lv_norm P_la, F.sub_eq_add_neg P_lv_htn P_la]
+    exact add_lt_add_right_k hP (-P_la)
+
+/-! ==========================================================================
+    THEOREM 18: Silent Single-Leaflet Post-TAVR HALT Blindness Below 20 mmHg
+                & Longitudinal Flow-Immune DI + Eccentricity Amplification
+    ========================================================================== -/
+
+/-- **Theorem 18A (Why Mild-Moderate 1-Leaflet HALT Stays Blind Below 20 mmHg):**
+    Let `r_rem = 1 - delta > 0` be the remaining open orifice fraction after 1-leaflet
+    HALT and `P_cut > 0` be the fixed cross-sectional echo alarm (20 mmHg).
+    Whenever baseline post-TAVR gradient satisfies `MG0 < P_cut * (r_rem * r_rem)`
+    (e.g., for `delta ≤ 25%`, `r_rem ≥ 3/4`, so `P_cut * r_rem^2 ≥ 20 * 9/16 = 11.25 mmHg`,
+    covering all normal post-TAVR baselines `MG0 ≤ 11 mmHg`), follow-up simplified
+    Bernoulli gradient `MG0 / (r_rem * r_rem)` strictly stays below `P_cut` (`< 20 mmHg`),
+    even though gradient rises strictly above baseline (`MG0 < MG0 / (r_rem * r_rem)`
+    whenever `r_rem < 1`). -/
+theorem single_leaflet_halt_blindness_below_cutoff
+    {MG0 r_rem P_cut : K}
+    (hMG : 𝟎 < MG0) (hr0 : 𝟎 < r_rem) (hr1 : r_rem < 𝟏)
+    (h_below : MG0 < P_cut * (r_rem * r_rem)) :
+    (MG0 < MG0 / (r_rem * r_rem)) ∧ (MG0 / (r_rem * r_rem) < P_cut) := by
+  have hr2_pos : 𝟎 < r_rem * r_rem := F.mul_pos hr0 hr0
+  have hr2_lt1 : r_rem * r_rem < 𝟏 := by
+    have h1 : r_rem * r_rem < r_rem * 𝟏 := F.mul_lt_mul_of_pos_left hr0 hr1
+    rw [mul_one_k] at h1
+    exact F.lt_of_lt_of_le h1 (F.le_of_lt hr1)
+  refine ⟨?_, ?_⟩
+  · have h := F.div_lt_div_of_pos_left hMG hr2_pos hr2_lt1
+    have hdiv1 : MG0 / 𝟏 = MG0 := by
+      have hm : MG0 * 𝟏 = MG0 := mul_one_k MG0
+      have hd := congrArg (fun x => x / 𝟏) hm
+      rw [mul_div_right_k (F.ne_of_gt F.zero_lt_one)] at hd
+      exact hd.symm
+    rw [hdiv1] at h
+    exact h
+  · have h := div_lt_div_of_pos_right_k hr2_pos h_below
+    rw [mul_div_right_k (F.ne_of_gt hr2_pos)] at h
+    exact h
+
+/-- **Theorem 18B (Longitudinal Flow- & LVOT-Immune DI Ratio + Eccentric Energy Loss Amplification):**
+    (1) Self-referencing follow-up DI against discharge DI cancels LVOT area identically:
+        `(A_fu / A_lvot) / (A0 / A_lvot) = A_fu / A0 < 1` whenever `0 < A_fu < A0`.
+    (2) Asymmetric 1-leaflet restriction lowers recovery efficiency (`kappa_halt < kappa_0`),
+        strictly amplifying irreversible net pressure-drop fraction:
+        `1 - kappa_0 * prFrac r < 1 - kappa_halt * prFrac r`. -/
+theorem halt_longitudinal_di_invariance_and_eccentric_loss_amplification
+    {A_fu A0 A_lvot r kappa_halt kappa_0 : K}
+    (hAfu : 𝟎 < A_fu) (hA_lt : A_fu < A0) (hAl : 𝟎 < A_lvot)
+    (hr0 : 𝟎 < r) (hr1 : r < 𝟏) (hk : kappa_halt < kappa_0) :
+    ((A_fu / A_lvot) / (A0 / A_lvot) < 𝟏) ∧
+    (𝟏 - kappa_0 * prFrac r < 𝟏 - kappa_halt * prFrac r) := by
+  have hA0 : 𝟎 < A0 := F.lt_of_lt_of_le hAfu (F.le_of_lt hA_lt)
+  have hAl_ne : A_lvot ≠ 𝟎 := F.ne_of_gt hAl
+  have hA0_ne : A0 ≠ 𝟎 := F.ne_of_gt hA0
+  have hdiv_cancel : (A_fu / A_lvot) / (A0 / A_lvot) = A_fu / A0 := by
+    have hbc_ne : A0 / A_lvot ≠ 𝟎 := F.ne_of_gt (F.div_pos hA0 hAl)
+    have hcb_ne : A_lvot * A0 ≠ 𝟎 := F.ne_of_gt (F.mul_pos hAl hA0)
+    have h1 : (A_fu / A_lvot) * (A_lvot / A0) = A_fu / A0 := by
+      rw [F.div_mul_div A_fu A_lvot A_lvot A0 hAl_ne hA0_ne, F.mul_comm A_fu A_lvot]
+      have h2 : (A_lvot * A_fu) / (A_lvot * A0) = (A_lvot / A_lvot) * (A_fu / A0) := by
+        rw [F.div_mul_div A_lvot A_lvot A_fu A0 hAl_ne hA0_ne]
+      rw [h2, div_self_k hAl_ne, F.one_mul]
+    have hmul : ((A_fu / A_lvot) * (A_lvot / A0)) * (A0 / A_lvot) = A_fu / A_lvot := by
+      rw [F.mul_assoc, F.div_mul_div A_lvot A0 A0 A_lvot hA0_ne hAl_ne, F.mul_comm A0 A_lvot,
+          div_self_k hcb_ne, mul_one_k]
+    have hdiv := congrArg (fun x => x / (A0 / A_lvot)) hmul
+    rw [mul_div_right_k hbc_ne] at hdiv
+    rw [← hdiv, h1]
+  refine ⟨?_, ?_⟩
+  · rw [hdiv_cancel]
+    have h := div_lt_div_of_pos_right_k hA0 hA_lt
+    rw [div_self_k hA0_ne] at h
+    exact h
+  · unfold prFrac
+    have hpr : 𝟎 < 𝟐 * r * (𝟏 - r) := F.mul_pos (F.mul_pos two_pos_k hr0) (sub_pos_of_lt hr1)
+    have hprod : kappa_halt * (𝟐 * r * (𝟏 - r)) < kappa_0 * (𝟐 * r * (𝟏 - r)) := by
+      rw [F.mul_comm kappa_halt, F.mul_comm kappa_0]
+      exact F.mul_lt_mul_of_pos_left hpr hk
+    have hdiff : 𝟎 < kappa_0 * (𝟐 * r * (𝟏 - r)) - kappa_halt * (𝟐 * r * (𝟏 - r)) :=
+      sub_pos_of_lt hprod
+    apply lt_of_sub_pos
+    have h_id : (𝟏 - kappa_halt * (𝟐 * r * (𝟏 - r))) - (𝟏 - kappa_0 * (𝟐 * r * (𝟏 - r))) =
+                kappa_0 * (𝟐 * r * (𝟏 - r)) - kappa_halt * (𝟐 * r * (𝟏 - r)) := by
+      rw [F.sub_eq_add_neg (𝟏 - kappa_halt * (𝟐 * r * (𝟏 - r))),
+          F.sub_eq_add_neg 𝟏 (kappa_halt * (𝟐 * r * (𝟏 - r))),
+          F.sub_eq_add_neg 𝟏 (kappa_0 * (𝟐 * r * (𝟏 - r))),
+          F.sub_eq_add_neg (kappa_0 * (𝟐 * r * (𝟏 - r))),
+          neg_add_k 𝟏, neg_neg_k,
+          F.add_assoc 𝟏 (-(kappa_halt * (𝟐 * r * (𝟏 - r)))),
+          F.add_comm (-(kappa_halt * (𝟐 * r * (𝟏 - r)))) (-𝟏 + kappa_0 * (𝟐 * r * (𝟏 - r))),
+          ← F.add_assoc 𝟏 (-𝟏 + kappa_0 * (𝟐 * r * (𝟏 - r))),
+          ← F.add_assoc 𝟏 (-𝟏), F.add_neg_cancel, F.zero_add]
+    rw [h_id]
+    exact hdiff
+
 end Theorems
 end AorticStenosisHemodynamics

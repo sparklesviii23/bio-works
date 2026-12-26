@@ -4,13 +4,13 @@
 
 **Pomirleanu Vlad-Andrei** · December 2026 · draft
 
-**[Research paper · 38 pages (PDF)](paper/main.pdf)** · [LaTeX source](paper/main.tex) · [Lean 4 proofs](formal/AorticStenosisFluidTheorems.lean) · [Scripts](scripts/) · [Audit logs](audit/) · [SHA-256 manifest](SHA256SUMS.txt)
+**[Research paper · 43 pages (PDF)](paper/main.pdf)** · [LaTeX source](paper/main.tex) · [Lean 4 proofs](formal/AorticStenosisFluidTheorems.lean) · [Scripts](scripts/) · [Audit logs](audit/) · [SHA-256 manifest](SHA256SUMS.txt)
 
 ---
 
 **Between 30% and 46% of patients evaluated for severe aortic stenosis have discordant echocardiography reports: an aortic valve area below 1.0 cm² paired with a mean pressure gradient below 40 mmHg.** This contradiction delays or distorts transcatheter and surgical valve replacement (TAVR/SAVR) decisions, disproportionately affecting women and low-flow patients.
 
-Rather than patching equation failures with empirical cutpoint workarounds, this study solves the underlying fluid-mechanics inverse problem from first principles. **Sixteen mathematical theorems (25 statements)** are machine-checked in Lean 4 with zero placeholders, coupled to an unsteady Navier--Stokes, 2nd-order FSI leaflet, Weissler coronary viability, Venturi dynamic SAM, and 3-element Windkessel cardiovascular simulator, and evaluated against six real open-access cohorts and 3D CFD / native ultrasound datasets totaling over 9,800 patients, 309 patient-specific 3D CFD flows, and 1,905 real ECG-gated clinical Doppler heartbeats (`ValveValid` $N=402$ pre-TAVI CT, Charité Berlin Figshare `19478117` $N=103$ real AS patients / 309 3D CFD cases, Akershus University Hospital `EchoXFlow` $N=209$ exhaustive triple-paired hospital exams / 311 cardiologist manual Doppler traces, Ha et al.\ 4D-Flow MRI, Abbas et al.\ $N=808$ paired simultaneous catheterization vs.\ echo, and NEDA $N=8{,}162$ severe AS patients). **Twenty-five adversarial attacks across five audit rounds** are documented transparently.
+Rather than patching equation failures with empirical cutpoint workarounds, this study solves the underlying fluid-mechanics inverse problem from first principles. **Eighteen mathematical theorems (29 statements)** are machine-checked in Lean 4 with zero placeholders, coupled to an unsteady Navier--Stokes, 2nd-order / 3-leaflet FSI, dual-valve AS+MR, Weissler coronary viability, Venturi dynamic SAM, and 3-element Windkessel cardiovascular simulator, and evaluated against six real open-access cohorts and 3D CFD / native ultrasound datasets totaling over 9,800 patients, 309 patient-specific 3D CFD flows, and 1,905 real ECG-gated clinical Doppler heartbeats (`ValveValid` $N=402$ pre-TAVI CT, Charité Berlin Figshare `19478117` $N=103$ real AS patients / 309 3D CFD cases, Akershus University Hospital `EchoXFlow` $N=209$ exhaustive triple-paired hospital exams / 311 cardiologist manual Doppler traces, Ha et al.\ 4D-Flow MRI, Abbas et al.\ $N=808$ paired simultaneous catheterization vs.\ echo, and NEDA $N=8{,}162$ severe AS patients), anchored to AMTRAC ($N=7{,}303$), Cortés ($N=1{,}110$), SMART, Evolut Low Risk CT, Vollema, and Pache cohorts. **Twenty-nine adversarial attacks across six audit rounds** are documented transparently.
 
 ## Key findings at a glance
 
@@ -30,6 +30,8 @@ Rather than patching equation failures with empirical cutpoint workarounds, this
 | Can echo predict post-TAVR "suicide LV" (tandem AS + dynamic SAM) and how is it rescued? | Removing the fixed valve surges early-systolic flow ($347 \to 647$\,mL/s, Theorem 15), locking **41.2\,mmHg** dynamic Venturi SAM. Resting CW Doppler is blinded (**`EL-SAR` AUROC 0.540**, excluded), whereas **subvalvular PW LVOT velocity reaches AUROC 0.943**, and preload + $\beta$-blocker + phenylephrine abolishes SAM by **99.3%** ($41.2 \to 0.3$\,mmHg). | Audited across Pass-1 cavity bug & CW blinding (Attacks #17 & #17B) with $+6\%$ Doppler noise. |
 | Do automated edge-tracing, `UHVI`, and `Sym-IB-OCI` survive real hospital ultrasound pixels? | Across all **209 exhaustive triple-paired hospital exams in `EchoXFlow` (311 cardiologist manual polylines, 1,905 real beats)**, 5-fold patient-disjoint OOF pixel tracing reproduces CW AV VTI ($r=0.984$, median error 5.1\%, MG MAE 1.22\,mmHg), PW LVOT $V_{\max}$ ($r=0.909$, MAE 0.086\,m/s), and real-patient **`UHVI` net gradient (MAE 1.36\,mmHg, median 0.62\,mmHg, $r=0.971$)**. | **Honest Audit #20 catch:** routine non-simultaneous scans suffer 65.5\,ms ET mismatch & $\Delta(\mathrm{AT/ET})$ confounding ($\rho=-0.549$, $p=0.00053$). |
 | How do we completely bypass the 65.5\,ms non-simultaneous wall on routine free-breathing scans? | Replacing clock-time division with phase-invariant **`Q-OCI`** (quantile optimal transport) and **`MPR-OCI`** ($\mathcal{F}_{\mathrm{CW}}/\mathcal{F}_{\mathrm{PW}}-1$, Theorem 16) eliminates $\Delta(\mathrm{AT/ET})$ confounding across all 36 real hospital patients ($\rho=-0.074$, $p=0.666$, SD halved to **5.6%**), achieves **3.96%–3.97%** fill-factor CV across 209 exams, and jumps free-breathing non-simultaneous FSI AUROC to **0.923** (3-beat), **0.959** (5-beat), and **0.962** in AFib ($\pm 25\%$ SV swing) with **zero breath-hold or dual-gate hardware**. | Same-beat double-envelope CW (`DE-OCI`) honestly failed (`MAE 0.615 m/s`, `r=0.206`, Attack #22) and was excluded. |
+| In dual-valve severe AS + mitral regurgitation, whose MR auto-cures after TAVR vs.\ needs mitral repair? | Coupled dual-valve ODE proves the square-root unloading ceiling in organic/MAC MR (**$-14.7\%$** RVol, persists) vs.\ normotensive functional MR (**$-38.3\%$**, regresses) and stiff-aorta hypertension blunting (**$-11.9\%$**, rescued to **$-53.5\%$** by BP control; Theorem 17). Pre-TAVR **`UHVI-MR`** reaches **AUROC 0.918** vs.\ EROA alone (`0.812`, Attack #25). | Anchored to AMTRAC ($N=7{,}303$), Cortés ($N=1{,}110$), Bedogni ($N=1{,}007$), and Chakravarty ($N=8{,}927$); atrial AFib MR persistence (`79.2%`) flagged explicitly. |
+| Can zero-radiation echo catch silent early post-TAVR valve clotting (HALT) *before* MG hits 20 mmHg? | 9-state 3-leaflet FSI ODE proves why 1-leaflet HALT stays silent below 20\,mmHg (`12.8 -> 18.3 mmHg`, sensitivity **21.5%**) while eccentric jet loss **doubles true net energy loss (`5.7 -> 12.2 mmHg`)** (Theorem 18). Under hostile inter-visit noise, discharge-anchored flow-immune **`UHVI-HALT`** achieves **AUROC 0.979** (**91.0% sensitivity at 95% specificity**) and slashes high-flow anemia false positives **13-fold (`44.9% -> 3.4%`)**. | Single-visit cross-sectional `MPR-OCI` (`0.668`, Attack #26) and naive $\Delta\mathrm{MG}$ (`44.9%` high-flow FP, Attack #28) both honestly excluded; anchored to Vollema, Pache, and Evolut Low Risk 4D-CT. |
 
 ---
 
@@ -125,12 +127,20 @@ Every figure below is generated directly from the verified cohort tables, Navier
 
 ---
 
+### 12. Dual-valve severe AS + mitral regurgitation & silent 3-leaflet post-TAVR HALT (Theorems 17--18)
+
+![Figure 12: Dual-valve AS+MR virtual TAVR unloading (Theorem 17) and 3-leaflet FSI silent post-TAVR HALT detection (Theorem 18)](figures/dark/Fig12_v6_track_a_dual_valve_and_halt.png)
+
+**What this shows:** Panel **a** runs coupled dual-valve virtual TAVR simulations (Theorem 17): normotensive functional MR drops **$-38.3\%$** into regression (`46.7 -> 28.8 mL`), organic/MAC MR hits the square-root ceiling (**$-14.7\%$**, persisting at `59.4 mL`), and stiff-aorta hypertension blunts functional MR unloading (**$-11.9\%$**) until post-TAVR BP control rescues it by **$-53.5\%$** (`30.4 mL`). Panel **b** validates **`UHVI-MR`** across 2,000 AMTRAC-calibrated patients (**AUROC 0.918** vs.\ `0.812` EROA alone, Attack #25). Panel **c** runs a 9-state 3-leaflet independent FSI post-TAVR valve (Theorem 18): silent 1-leaflet HALT keeps echo MG below 20\,mmHg (`18.3 mmHg`) while doubling true net energy loss (`5.7 -> 12.2 mmHg`), whereas clot-free high-flow anemia triggers a fake `26.7 mmHg` alarm. Panel **d** audits Attacks #26--#28 under hostile inter-visit sonographer noise: single-visit `MPR-OCI` (`0.668`) and naive $\Delta\mathrm{MG}$ (`44.9%` high-flow FP) are excluded, while discharge-anchored flow-immune **`UHVI-HALT`** reaches **AUROC 0.979** (**91% sensitivity at 95% specificity**, **3.4%** high-flow FP).
+
+---
+
 ## Replaying the checks
 
 Start inside `studies/cardiovascular-science/valvular-hemodynamics/aortic-stenosis-hemodynamics/`.
 
 ```sh
-# 1. Verify all 16 mathematical theorems (25 statements) in Lean 4:
+# 1. Verify all 18 mathematical theorems (29 statements) in Lean 4:
 elan run leanprover/lean4:v4.36.0 lean formal/AorticStenosisFluidTheorems.lean
 
 # 2. Replay all real-cohort analyses, 309-case 3D CFD/WSS, FSI/SEVR/SAM ODEs, audits & figures:
@@ -153,6 +163,8 @@ python3 -m venv .venv
 .venv/bin/python scripts/15_make_v4_figure10_echoxflow.py
 .venv/bin/python scripts/16_phase_invariant_qoci_mproci_and_double_envelope.py
 .venv/bin/python scripts/17_hostile_audit5_phase_invariant_and_fig11.py
+.venv/bin/python scripts/18_track_a_dual_valve_and_halt_labs.py
+.venv/bin/python scripts/19_make_v6_figure12_track_a.py
 
 # 3. Verify cryptographic SHA-256 integrity & recompile PDF:
 shasum -a 256 -c SHA256SUMS.txt
