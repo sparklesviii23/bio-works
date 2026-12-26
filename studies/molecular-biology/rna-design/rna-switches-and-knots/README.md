@@ -37,6 +37,12 @@ To repeat the numerical scans and regenerate certificate data, use a separate ch
 
 To compile the manuscript from this directory, run `tectonic paper/main.tex`.
 
-## Archive and reuse
+## Credit and reuse
 
 Cite the release as Pomirleanu Vlad-Andrei, *Certified Multi-State, Pseudoknotted, and Biophysical RNA Design Under Nearest-Neighbour Thermodynamics*, version 1.0.0, Zenodo, 2026, [doi:10.5281/zenodo.25073561](https://doi.org/10.5281/zenodo.25073561). See also [CITATION.cff](CITATION.cff). The [Zenodo metadata](.zenodo.json) describes the software and manuscript. The two projects together form the archive, including the bundled shared library. Code is under MIT, and original manuscript and figures are under CC BY 4.0. See [LICENSE](LICENSE) and the [ViennaRNA copyright notice](library/VIENNARNA-COPYING) for the scope of each licence.
+
+If you use a result from this study, please credit Pomirleanu Vlad-Andrei and link to the relevant proof, calculation or figure. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Pomirleanu Vlad-Andrei** · [Repository terms](../../../../LICENSE)
+
+[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new

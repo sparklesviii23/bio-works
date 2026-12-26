@@ -46,3 +46,12 @@ Output goes to `logs/`. The computations are floating-point illustrations and ar
 - How do reticulocytes clog the filter of the spleen?
 - Does local stability imply global stability in Mackey–Glass-type models of blood-cell production?
 - How do rouleaux models behave after the gelation time?
+
+## Credit and reuse
+
+If you build on this work, please credit Pomirleanu Vlad-Andrei and cite the study or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/

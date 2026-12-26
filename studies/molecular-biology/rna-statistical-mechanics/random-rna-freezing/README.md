@@ -30,3 +30,12 @@ python3 code/figure.py
 ```
 
 `data/samples.npz` holds per-chain averages for every block size. To make new samples: `./groundstate N samples mode seed smallest_block`, with mode 0 Gaussian, 1 exponential, 5 uniform, 6 sequence with spread energies, 2 sequence with equal energies. `code/pack.py` condenses the raw output, and `code/closing.py` computes the closing probabilities from it. The raw output is not included. Needs a C compiler, numpy, scipy and matplotlib.
+
+## Credit and reuse
+
+If you build on this work, please credit Pomirleanu Vlad-Andrei and cite the study or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/

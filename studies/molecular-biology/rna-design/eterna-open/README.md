@@ -77,7 +77,13 @@ methods/joint_motif_refuter/joint_motif_refuter '((..((....)(((....)))..)).)' -o
 
 The output says that 1 of 1 targets is refuted, and the certificate is in `/tmp/out/certs`. If the program finds no excluded motif, the target may still have no design.
 
-## Citation and license
+## Credit and reuse
 
 Cite this work with [`CITATION.cff`](CITATION.cff). Archived version: [doi:10.5281/zenodo.24992959](https://doi.org/10.5281/zenodo.24992959); the concept DOI [10.5281/zenodo.24992958](https://doi.org/10.5281/zenodo.24992958) always points to the latest version.
 Code, proofs and data: MIT. Manuscript and figures: CC BY 4.0. Third-party material: see [`LICENSE`](LICENSE).
+
+If you use a result from this study, please credit Pomirleanu Vlad-Andrei and link to the relevant proof, calculation or figure. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Pomirleanu Vlad-Andrei** · [Repository terms](../../../../LICENSE)
+
+[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new

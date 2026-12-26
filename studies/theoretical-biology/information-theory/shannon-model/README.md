@@ -56,4 +56,11 @@ tectonic main.tex
 
 The [research overview](shannon-living-matter/README.md) lists all nine refinements. The [Phase 6 reports](shannon-living-matter-v6/) record the earlier results and corrections. This publication includes the manuscript and integer checks. The full historical Lean workspaces and raw data are separate.
 
-[License](shannon-living-matter/LICENSE)
+## Credit and reuse
+
+If you build on this work, please credit Pomirleanu Vlad-Andrei and cite the study or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by] · [Study terms](shannon-living-matter/LICENSE)
+
+[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/

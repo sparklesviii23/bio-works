@@ -28,6 +28,12 @@ LEAN_NUM_THREADS=1 sh rna-grand-frontiers/formal/verify_all.sh
 
 The verifier uses the pinned Lean and Mathlib versions and writes a new [verification log](formal/verify_all.log). To regenerate scans and certificate data, run `sh tools/reproduce.sh` from this project in a separate checkout with a C++17 compiler and no concurrent Lean build. The optional `search` argument also repeats heuristic searches. The checked-in certificate data suffice for the Lean checks above.
 
-## Archive and reuse
+## Credit and reuse
 
 Use [CITATION.cff](CITATION.cff) for the companion software and cite the [main manuscript](../rna-switches-and-knots/paper/main.pdf) for the combined results. The [Zenodo metadata](.zenodo.json) describes this companion component of the archive, which is published together with the main manuscript as [doi:10.5281/zenodo.25073561](https://doi.org/10.5281/zenodo.25073561). Original code is under MIT. Original prose and figures are under CC BY 4.0. See [LICENSE](LICENSE).
+
+If you use a result from this study, please credit Pomirleanu Vlad-Andrei and link to the relevant proof, calculation or figure. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Pomirleanu Vlad-Andrei** · [Repository terms](../../../../LICENSE)
+
+[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new

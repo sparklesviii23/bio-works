@@ -66,6 +66,12 @@ Do not run the C++ searches at the same time as a Lean build; both need much mem
 
 Pomirleanu Vlad-Andrei, *Certified Nearest-Neighbour RNA Thermodynamics in Lean 4: Verified Cubic Folding, Equilibrium Limits, Co-Transcriptional Traps, and Parameter Robustness*, version 1.0.0, Zenodo, 2026, [doi:10.5281/zenodo.24992947](https://doi.org/10.5281/zenodo.24992947). See also [`CITATION.cff`](CITATION.cff).
 
-## License
+## Credit and reuse
 
 Code, Lean sources and data: MIT. Manuscript and figures: CC BY 4.0. The ViennaRNA parameter file keeps its own license. See [`LICENSE`](LICENSE).
+
+If you use a result from this study, please credit Pomirleanu Vlad-Andrei and link to the relevant proof, calculation or figure. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Pomirleanu Vlad-Andrei** · [Repository terms](../../../../LICENSE)
+
+[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new

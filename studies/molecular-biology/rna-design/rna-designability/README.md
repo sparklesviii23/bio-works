@@ -72,6 +72,12 @@ It is published at <https://sparklesviii23.github.io/bio-works/rna-designability
 
 Pomirleanu Vlad-Andrei, *Combinatorial RNA Designability Beyond the Strict Watson-Crick Model: Isolated Pairs, Minimum Hairpin Length, Wobble Pairs and Balanced Composition*, version 1.0.0, Zenodo, 2026, [doi:10.5281/zenodo.25073620](https://doi.org/10.5281/zenodo.25073620); the wobble-pair witness archives are in this repository only. See also [`CITATION.cff`](CITATION.cff).
 
-## License
+## Credit and reuse
 
 Code (Lean, scripts, companion): MIT. Manuscript and figures: CC BY 4.0. See [`LICENSE`](LICENSE).
+
+If you use a result from this study, please credit Pomirleanu Vlad-Andrei and link to the relevant proof, calculation or figure. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Pomirleanu Vlad-Andrei** · [Repository terms](../../../../LICENSE)
+
+[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new

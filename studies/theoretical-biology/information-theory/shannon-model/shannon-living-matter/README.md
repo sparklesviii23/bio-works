@@ -192,7 +192,13 @@ cd paper && tectonic main.tex
 
 The proof appendices and the TikZ/pgfplots figures are included in `main.tex`; no external image is needed.
 
-## Licence
+## Credit and reuse
 
 Code (Lean sources, C++ engines, Python tools, scripts): MIT. Manuscript, figures and derived data: CC BY 4.0.
 See [`LICENSE`](LICENSE) for the third-party parameter files and data.
+
+If you use a result from this study, please credit Pomirleanu Vlad-Andrei and link to the relevant proof, calculation or figure. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Pomirleanu Vlad-Andrei** · [Repository terms](../../../../../LICENSE)
+
+[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new

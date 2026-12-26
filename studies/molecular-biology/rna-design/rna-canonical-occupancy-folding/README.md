@@ -66,7 +66,13 @@ sh cpp/reproduce.sh
 
 The script compiles the programs and writes the logs in `data/` again (about 7 minutes on one core). With the argument `long` it also runs the long helices and the gadget searches with 8 threads. It reads the Turner 2004 parameter file from `../turner-designability/data/vienna/`.
 
-## Citation and license
+## Credit and reuse
 
 Pomirleanu Vlad-Andrei, *Canonical Designability, Occupancy Ceilings and Verified RNA Folding in Lean 4*, version 1.0.0, Zenodo, 2026, [doi:10.5281/zenodo.25073598](https://doi.org/10.5281/zenodo.25073598). See also [`CITATION.cff`](CITATION.cff).
 Code, proofs and data: MIT. Text of the Markdown documents: CC BY 4.0. See [`LICENSE`](LICENSE).
+
+If you use a result from this study, please credit Pomirleanu Vlad-Andrei and link to the relevant proof, calculation or figure. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Pomirleanu Vlad-Andrei** · [Repository terms](../../../../LICENSE)
+
+[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new

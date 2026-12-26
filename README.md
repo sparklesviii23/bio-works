@@ -56,6 +56,17 @@ The [studies directory](studies/) is organised by **field → topic → study**.
 
 Some studies share files. For the [RNA design collection](studies/molecular-biology/rna-design/), keep the study folders together when running the checks.
 
+## Credit and reuse
+
+© 2026 **Pomirleanu Vlad-Andrei**. The original work in Bio Works is protected by copyright and shared under two licences.
+
+- **[MIT](LICENSE)** covers software and formal proof code. Keep the copyright and permission notices with copies or substantial portions of the software.
+- **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)** covers papers, written proofs, figures and other original research materials. When sharing them, credit the author, link to the source and licence, and indicate any changes.
+
+If a study helps with your work, please cite the paper or release you used. For a particular proof, figure or calculation, a link to the exact file or revision helps others find it too.
+
+The [licence terms](LICENSE) explain the scope of each licence. Study-specific notices take precedence, and third-party material keeps its own terms. For questions about credit or permission for another use, [please get in touch](https://github.com/sparklesviii23/bio-works/issues/new).
+
 <p align="center">
   <a href="#study-index">Study index ↑</a>　✦　<a href="https://sparklesviii23.github.io/bio-works/">Project site</a>　✦　<a href="https://sparklesviii23.github.io/bio-works/rna-designability/">RNA companion</a>
 </p>
