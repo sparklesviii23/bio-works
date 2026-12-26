@@ -16,6 +16,7 @@ The [studies directory](studies/) is organised by **field → topic → study**.
 
 | Study | Scope |
 | :--- | :--- |
+| [Cardiac VUS, penetrance and twin bifurcation](studies/cardiovascular-science/cardiac-genetics-biophysics/cardiac-vus-biophysics/) | Multi-state 3D structural biophysics, splicing bounds, incomplete penetrance and identical-twin bifurcation in inherited cardiac disease. |
 | [Physics of blood](studies/cardiovascular-science/hemorheology/blood-physics-open-questions/) | Blood flow in small vessels, clot formation and delays in blood cell production. |
 | [Pulmonary hypertension](studies/cardiovascular-science/pulmonary-vascular-disease/pulmonary-hypertension/) | Mathematical models, checks of published calculations and comparisons across tissues. |
 
