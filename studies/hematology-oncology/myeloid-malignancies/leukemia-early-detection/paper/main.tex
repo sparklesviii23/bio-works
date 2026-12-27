@@ -342,7 +342,7 @@ Cross-tissue 5hmC artifact & Comparing GSE152431 cellular AML to GSE237057 plasm
 
 The four validated stages assemble into a practical, cost-conscious hospital workflow (Figure~\ref{fig:fig5}): (1) longitudinal routine CBC screening via schedule-invariant Empirical-Bayes baselines; (2) single-draw evolutionary risk scoring of targeted myeloid NGS without a 12-month redraw delay, with explicit therapy-DDR flagging; (3) exact Bayes EVSI gating of 152-gene MDS panels to save $\sim$40\% of sequencing volume while preserving 100\% capture of true high-risk upgrades; and (4) read-length-locked ($\ge$150\,bp) within-sample rank-normalized plasma 5hmC profiling.
 
-To make local external validation immediate and privacy-preserving, all frozen global priors and fail-closed schema/unit guardrails (automatically detecting and converting g/L vs.\ g/dL hemoglobin, $/\mu$L vs.\ $10^9$/L platelets/leukocytes, and percentage vs.\ fractional VAF, with bilingual English and Romanian laboratory aliases) are packaged in an offline verification tool (\code{checker/umfst\_leukemia\_checker.py}). End-to-end self-testing across all four modules executes locally in \textbf{1.17 seconds} without network transmission.
+To make local external validation immediate and privacy-preserving, all frozen global priors and fail-closed schema/unit guardrails (automatically detecting and converting g/L vs.\ g/dL hemoglobin, $/\mu$L vs.\ $10^9$/L platelets/leukocytes, and percentage vs.\ fractional VAF, with bilingual English and Romanian laboratory aliases) are packaged in an offline verification tool (\code{checker/hospital\_leukemia\_checker.py}). End-to-end self-testing across all four modules executes locally in \textbf{1.17 seconds} without network transmission.
 
 \begin{figure}[H]
 \centering
@@ -363,7 +363,7 @@ To make local external validation immediate and privacy-preserving, all frozen g
 \section{Reproducibility and Verification Instructions}
 % ==============================================================================
 
-All analysis scripts, Lean~4 proofs, frozen priors, result tables, figure generators, and the offline hospital validation tool are archived in the repository study directory. Every analytical figure and table can be regenerated deterministically, the 12 Lean~4 theorems re-verified with \code{lean lean/LeukemiaPhysics.lean}, cryptographic file integrity verified via \code{shasum -a 256 -c SHA256SUMS.txt}, and the offline hospital checker self-tested via \code{python checker/umfst\_leukemia\_checker.py --self-test}.
+All analysis scripts, Lean~4 proofs, frozen priors, result tables, figure generators, and the offline hospital validation tool are archived in the repository study directory. Every analytical figure and table can be regenerated deterministically, the 12 Lean~4 theorems re-verified with \code{lean lean/LeukemiaPhysics.lean}, cryptographic file integrity verified via \code{shasum -a 256 -c SHA256SUMS.txt}, and the offline hospital checker self-tested via \code{python checker/hospital\_leukemia\_checker.py --self-test}.
 
 \begin{thebibliography}{99}
 \bibitem{abelson2018} Abelson S, Collord G, Ng SWK, et al.\ Prediction of acute myeloid leukaemia risk in healthy individuals.\ \textit{Nature}. 2018;559:400--404.

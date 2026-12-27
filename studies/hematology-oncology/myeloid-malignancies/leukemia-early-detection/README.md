@@ -3,7 +3,7 @@
 **Author:** Pomirleanu Vlad-Andrei  
 **Paper:** [paper/main.pdf](paper/main.pdf) ([LaTeX source](paper/main.tex))  
 **Formal Proofs:** [lean/LeukemiaPhysics.lean](lean/LeukemiaPhysics.lean) (12 Lean 4 theorems, 0 `sorry`, 0 custom axioms)  
-**Checker:** [checker/umfst_leukemia_checker.py](checker/umfst_leukemia_checker.py)
+**Checker:** [checker/hospital_leukemia_checker.py](checker/hospital_leukemia_checker.py)
 
 ---
 
@@ -83,10 +83,10 @@ shasum -a 256 -c SHA256SUMS.txt
 (cd paper && tectonic main.tex)
 
 # 4. Run the offline hospital checker on anonymized local clinical exports:
-python checker/umfst_leukemia_checker.py --mode cbc --input hospital_cbc.xlsx --output cbc_report.json
-python checker/umfst_leukemia_checker.py --mode mds --input hospital_mds.xlsx --output mds_report.json
-python checker/umfst_leukemia_checker.py --mode chip --input hospital_ngs.csv --output chip_report.json
-python checker/umfst_leukemia_checker.py --mode epigenomics --input seq_meta.csv --output batch_report.json
+python checker/hospital_leukemia_checker.py --mode cbc --input hospital_cbc.xlsx --output cbc_report.json
+python checker/hospital_leukemia_checker.py --mode mds --input hospital_mds.xlsx --output mds_report.json
+python checker/hospital_leukemia_checker.py --mode chip --input hospital_ngs.csv --output chip_report.json
+python checker/hospital_leukemia_checker.py --mode epigenomics --input seq_meta.csv --output batch_report.json
 ```
 
 ---

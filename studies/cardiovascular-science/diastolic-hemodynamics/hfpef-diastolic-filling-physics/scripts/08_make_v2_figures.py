@@ -470,7 +470,7 @@ def make_fig6(theme):
         "• Tier 1: Rest Intra-Beat (AUROC 0.975)\n• Tier 2: 1-Min Bedside PLR (Thm 10)\n   No bicycle needed! (AUROC 0.978,\n   Spec 93.3% @ 90% Sens, PAH FP 5.4%)\n• Tier 3: 20W Ergometer (AUROC 0.983)",
         c["amber"])
     box(70, 5, 28, 18.5, "Elevated PCWP (≥ 15 mmHg)",
-        "• High-confidence Post-Capillary\n   Filling Pressure Elevation\n   (Spec 92.3% @ 85% Sens vs 52.6% E/e')\n• Target for UMFST Târgu Mureș\n   Paired RHC + Echo Validation",
+        "• High-confidence Post-Capillary\n   Filling Pressure Elevation\n   (Spec 92.3% @ 85% Sens vs 52.6% E/e')\n• Target for Prospective Clinical\n   Paired RHC + Echo Validation",
         c["red"])
 
     save_fig(fig, "fig6_clinical_decision_architecture", theme)

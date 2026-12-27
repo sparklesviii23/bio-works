@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-UMFST Offline 10-Minute Leukemia & Pre-Leukemia Theorem Validation Checker
+Offline 10-Minute Leukemia & Pre-Leukemia Theorem Validation Checker
 ==========================================================================
 100% offline, privacy-safe (no data ever leaves the local hospital workstation),
 fail-closed schema & unit validation, bilingual English + Romanian column mapping.
@@ -523,7 +523,7 @@ def run_self_test(priors):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="UMFST Offline 10-Minute Leukemia Theorem Validation Checker")
+    ap = argparse.ArgumentParser(description="Offline 10-Minute Leukemia Theorem Validation Checker")
     ap.add_argument("--mode", choices=["cbc", "mds", "chip", "epigenomics"], help="Validation module to run")
     ap.add_argument("--input", help="Path to anonymized local hospital CSV/TSV/XLSX file")
     ap.add_argument("--output", help="Optional JSON report output path")

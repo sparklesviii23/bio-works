@@ -397,7 +397,7 @@ def run_mds_ladder_and_voi(df):
         }
 
     # --- C. EXACT 4-STATE BAYES VALUE-OF-INFORMATION (EVSI) NGS TRIAGE ---
-    # Decision problem for hospital (e.g., UMFST Targu Mures):
+    # Decision problem for a clinical hematology center:
     #   Action A0 (Watch/Supportive): loss = L_FN * y (missing high-risk transformation, e.g. L_FN = 3.0)
     #   Action A1 (Intensive/HMA/Allo-HCT workup): loss = L_FP * (1 - y) (overtreatment cost, L_FP = 1.0)
     #   Bayes treatment threshold: p* = L_FP / (L_FP + L_FN) = 1 / 4 = 0.25 (standard 25% 2-yr AML/LFS risk trigger!)
