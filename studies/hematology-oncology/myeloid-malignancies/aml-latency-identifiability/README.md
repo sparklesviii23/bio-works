@@ -9,9 +9,9 @@
 
 ## Summary of the Paper
 
-Retrospective blood sequencing indicates that early hematopoietic driver mutations in adult acute myeloid leukemia (AML) often arise before age 20, more than 50 years before clinical diagnosis, while population AML incidence remains low until age 55 and rises steeply between ages 65 and 80. Four biological explanations are commonly proposed: steady compound clonal growth (`M0`), contraction of the healthy stem-cell pool (`M1`), age-dependent gene-specific fitness change (`M2`), and wild-type background decline or cooperative acceleration (`M3`, `M4`).
+This study started from the **50-year childhood mutation mystery** highlighted by [Watson et al. (*Nature*, 2026)](https://www.nature.com/articles/s41586-026-11269-x): retrospective blood sequencing indicates that early hematopoietic driver mutations in adult acute myeloid leukemia (AML) often arise before age 20—more than 50 years before clinical diagnosis—while population AML incidence remains low until age 55 and rises steeply between ages 65 and 80. Four biological explanations are commonly proposed to explain this decades-long latency and sudden late-life surge: steady compound clonal growth (`M0`), contraction of the healthy stem-cell pool (`M1`), age-dependent gene-specific fitness change (`M2`), and wild-type background decline or cooperative acceleration (`M3`, `M4`).
 
-This study tests these mechanisms jointly across public human cohorts (Fabre SardiNIA, Bick Lab BioVU, Robertson LBC, Mitchell single-HSC phylogenies, MSK-CH, UKCTOCS, SEER, BeatAML 2.0, TCGA-LAML, Miles single-cell DNA, Rodriguez-Meira GR006, and retrospective clinical series) paired with **9 machine-checked Lean 4 proofs**.
+This study tests all of these mechanisms jointly across public human cohorts paired with **9 machine-checked Lean 4 proofs** ([paper/main.pdf](paper/main.pdf)), asking what current human data can strictly rule out, what remains mathematically indistinguishable, and what future measurement is required to break the deadlock.
 
 ### Main Findings
 
@@ -21,6 +21,29 @@ This study tests these mechanisms jointly across public human cohorts (Fabre Sar
 4. **No single model passes all four lifespan regimes, and model ranking reverses with the observation model:** Under random-threshold detection, `M2` leads `M0` by 1.77 BIC points (`5882.65` vs. `5884.42`) while worsening SEER transfer (`0.485` vs. `0.300`). Under exact Yule branching, **the winner flips to `M0` by 4.89 BIC points** (`5876.33` vs. `5881.23`).
 5. **Within-person clonal takeover is real, but bulk counts cannot separate continuous evolution from irreversible switching:** Single-cell comparisons confirm an approximately **629-fold** shift between competing *IDH1*-positive and *ASXL1*-mutant branches in the Miles study (`42/787 → 2,349/70`) and a **4.66-fold** shift over 0.7 years between double-mutant *TP53* and homozygous *JAK2* branches in GR006 (`34/20 → 341/43`, CD117 dominance `46.3% → 76.7%`). However, an explicit stochastic equivalence construction proves that continuous evolution and irreversible state switching can generate identical observable count paths.
 6. **Decisive future measurement:** Proving `same_vaf_iff` and `clock_identifies` in Lean 4 establishes that breaking the degeneracy requires **serial absolute healthy stem-cell abundance (or an independent coalescent clock) paired with lineage-resolved mutant clone and cell-state measurements inside the same individuals**.
+
+---
+
+## Prior Field Contributions Built Upon
+
+This analysis synthesizes and cross-tests public datasets, phylogenies, and evolutionary frameworks produced by the hematology and cancer-evolution community:
+
+| Research Group / Resource | Landmark Study / Archive | What This Study Built Upon |
+| :--- | :--- | :--- |
+| **Blundell Lab & Cambridge / Sanger Collaborators** (Watson et al.) | [*Nature* 2026](https://www.nature.com/articles/s41586-026-11269-x) · [GitHub](https://github.com/the-blundell-lab/preAML_evolutionary_dynamics) · [Zenodo](https://zenodo.org/records/23197961) | UKCTOCS longitudinal pre-AML case–control calls, evolutionary reconstructions, and the 50-year childhood-origin framing |
+| **Wellcome Sanger Institute / Cambridge** (Mitchell, Spencer Chapman, Williams, Nangalia, Campbell et al.) | [*Nature* 2022](https://www.nature.com/articles/s41586-022-04786-y) · [GitHub](https://github.com/emily-mitchell/normal_haematopoiesis) | Single-HSC whole-genome phylogenetic trees across the human lifespan documenting late-life clonal diversity collapse |
+| **Wellcome Sanger Institute / SardiNIA** (Fabre, Vassiliou et al.) | [*Nature* 2022](https://www.nature.com/articles/s41586-022-04785-z) · [Figshare](https://figshare.com) | Longitudinal clonal hematopoiesis VAF trajectories and technical replicate noise benchmarks |
+| **Bick Lab / Vanderbilt BioVU** (Mack, Pershad, Bick et al.) | [*Haematologica* 2024](https://doi.org/10.3324/haematol.2023.284304) · [GitHub](https://github.com/bicklab/mtp) | 892 longitudinal clonal hematopoiesis trajectories for cross-cohort fitness calibration |
+| **Lothian Birth Cohorts (Edinburgh)** (Robertson et al.) | [GEO GSE178936](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE178936) | Serial late-life blood variant calls for longitudinal growth validation |
+| **Memorial Sloan Kettering (MSK-CH)** (Bolton, Levine et al.) | [*Nature Genetics* 2020](https://doi.org/10.1038/s41588-020-00710-0) & [*Blood Advances* 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10875331/) · cBioPortal | Large-scale clonal hematopoiesis prevalence, therapy exposure records, and AML progression outcomes |
+| **University Health Network / EPIC** (Abelson, Dick et al.) | [*Nature* 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6485381/) | Pre-diagnostic EPIC AML case–control variant tables |
+| **MSK Single-Cell Leukemia Consortium** (Miles, Bowman, Levine et al.) | [*Nature* 2020](https://pubmed.ncbi.nlm.nih.gov/33116311/) | Single-cell DNA genotyping of competing intrapatient myeloid branches (~629-fold shift) |
+| **Oxford MRC WIMM** (Rodriguez-Meira, Mead et al.) | [*Nature Genetics* 2023](https://doi.org/10.1038/s41588-023-01480-1) | Single-cell multi-omic tracking of *TP53* double-hit vs. *JAK2* clones and CD117 state shifts (GR006) |
+| **Medical University of Graz** (Schulz et al.) | [*Annals of Hematology* 2015](https://doi.org/10.1007/s00277-014-2240-x) | Archived tissue tracing of a 64-bp *TP53* duplication ~20 years prior to therapy-related AML |
+| **OHSU BeatAML 2.0 & TCGA-LAML** | cBioPortal (`aml_ohsu_2022`, `laml_tcga`) | Diagnostic adult AML mutation spectra, structural variants, and age distributions |
+| **NCI SEER & CDC NCHS** | [SEER CSR 1975–2017](https://seer.cancer.gov/archive/csr/1975_2017/browse_csr.php?pageSEL=sect_13_table.13&sectionSEL=13) · NCHS NVSR 74(2) | Population-level AML age-specific incidence across three historical eras and US competing-mortality life tables |
+
+Full file-level URLs and SHA-256 digests for every public input are recorded in [DATA_SOURCES.md](DATA_SOURCES.md).
 
 ---
 
