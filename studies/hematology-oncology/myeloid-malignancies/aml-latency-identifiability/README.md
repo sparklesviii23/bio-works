@@ -1,9 +1,15 @@
 # Mathematical Identifiability Limits, Clonal Expansion Bounds, and Within-Person Branch Dynamics in Long-Latency Adult Acute Myeloid Leukemia
 
 **Author:** Pomirleanu Vlad-Andrei  
+**Status:** **Partially Solved** *(Mathematical limits proved · Restricted hypotheses disproved · Underlying biological switch still open)*  
 **Paper:** [paper/main.pdf](paper/main.pdf) ([LaTeX source](paper/main.tex))  
 **Formal Proofs:** [proofs/Proofs.lean](proofs/Proofs.lean) ([axiom log](proofs/lean.log) — 9 Lean 4 theorems, 0 `sorry`, 0 custom axioms)  
 **Data Provenance:** [DATA_SOURCES.md](DATA_SOURCES.md)
+
+> **Verdict at a glance — What is solved, disproved, and still open:**
+> - **Proved:** Bulk blood VAF sequencing alone cannot mathematically separate a collapsing healthy stem-cell pool from a mutant fitness switch (`same_vaf_iff`), nor can observable count paths separate continuous evolution from an irreversible hidden switch. Breaking the deadlock requires serial absolute healthy stem-cell abundance (or an independent coalescent clock) paired with lineage-resolved mutant tracking inside the same individuals (`clock_identifies`).
+> - **Disproved:** (1) The assumption that a 50-year silent period followed by late-life takeover *mathematically requires* an age-65 biological switch (`constant_example`: `0.831%` VAF at age 50 → `52.35%` mutant fraction at age 70 under constant fitness); (2) non-expanding two-hit waiting models (algebraically capped at `3.25×` between ages 60–64 and 20–24 vs. `7.18×` in SEER); and (3) childhood acquisition alone as a standalone AML discriminator (`32/47` cases vs. `26/46` controls, $p = 0.405$; multi-driver lineage stacking is the discriminator at $p = 5.96 \times 10^{-8}$). This bounds the *mechanistic interpretation* of the 50-year paradox rather than contradicting the underlying empirical sequencing of Watson et al. (*Nature*, 2026).
+> - **Still open:** Which specific biological mechanism triggers late-life transformation *in vivo*—no tested model (`M0`–`M4`) passes all four lifespan regimes simultaneously on current public data, and model ranking flips (`M2` → `M0`) under exact branching observation.
 
 ---
 
