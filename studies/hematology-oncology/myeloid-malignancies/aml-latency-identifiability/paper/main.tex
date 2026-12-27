@@ -1,0 +1,288 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1.0in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  margin=0.4em
+}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{remark}[definition]{Remark}
+
+\theoremstyle{plain}
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{proposition}[definition]{Proposition}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\emergencystretch=2em
+
+\title{%
+  Mathematical Identifiability Limits, Clonal Expansion Bounds, and
+  Within-Person Branch Dynamics in Long-Latency Adult Acute Myeloid Leukemia
+}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \code{sparklesviii23}. Repository \url{https://github.com/sparklesviii23/bio-works}, study directory \code{studies/hematology-oncology/myeloid-malignancies/aml-latency-identifiability}.}}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Retrospective sequencing of serial pre-diagnostic blood samples has indicated that founding mutations in adult acute myeloid leukemia (AML) frequently originate decades before clinical diagnosis, often before age 20, yet population AML incidence remains low until age 55 and rises steeply between ages 65 and 80. Four biological explanations are commonly proposed for this long latency: steady exponential clonal expansion with cooperating mutations, age-related contraction of the healthy hematopoietic stem cell (HSC) pool, an age-dependent increase in mutant clonal fitness (for example via chronic inflammation), and late-life telomere exhaustion of wild-type stem cells.
+
+This study evaluates these competing mechanisms through formal mathematical proofs in Lean~4 (nine machine-checked theorems with zero proof placeholders and zero custom axioms), multi-cohort statistical model comparison across public human datasets, single-cell within-person lineage reanalyses, and masked retrospective prediction tests. Five primary results emerge. First, in matched pre-AML case--control trajectories (UKCTOCS, 47 cases vs.\ 46 controls), carrying an inferred driver mutation before age 20 does not reliably separate future AML cases from healthy controls (32/47 vs.\ 26/46, $p = 0.405$); instead, the strongest discriminator is the accumulation of multiple inferred drivers on the same clonal lineage (29/47 vs.\ 4/46, $p = 5.96 \times 10^{-8}$). Second, a non-expanding two-hit model with constant initiation and one constant-rate waiting step is formally falsified: its maximum possible incidence ratio between ages 60--64 and 20--24 is 3.25, whereas SEER registry data show 7.18 (exceeding the bound in all three historical SEER periods). Third, a formal Lean~4 counterexample proves that an age-65 biological switch is not mathematically required to produce a 50-year latency: a constant-fitness clone founded at age 10 can remain below 1\% variant allele fraction (0.831\%) at age 50 and still reach 52.35\% mutant cell fraction by age 70. Fourth, across five competing mechanistic models (M0--M4) calibrated on longitudinal clonal growth (Fabre SardiNIA and BioVU), adult single-HSC phylogenies (Mitchell et al.), and untreated clonal hematopoiesis prevalence (MSK-CH), no single model adequately reproduces all four human observational regimes simultaneously, and the Bayesian Information Criterion (BIC) winner reverses from gene-specific fitness change (M2, BIC 5882.65 vs.\ M0 5884.42) to constant fitness (M0, BIC 5876.33 vs.\ M2 5881.23) when the detection model switches to exact Yule branching. Fifth, within-person single-cell comparisons confirm dramatic shifts in relative clonal dominance---including an approximately 629-fold ratio shift between competing \textit{IDH1}-positive and \textit{ASXL1}-mutant branches in the Miles cohort and a 4.66-fold shift over 0.7 years between double-mutant \textit{TP53} and homozygous \textit{JAK2} branches in GR006---yet an explicit stochastic equivalence construction proves that continuous evolution and irreversible state switching can generate identical observable count trajectories. The study defines the exact mathematical boundary of what current public human data can settle and specifies the longitudinal measurement required to separate declining healthy stem-cell abundance from rising mutant fitness.
+\end{abstract}
+
+\tableofcontents
+\vspace{1em}
+
+% ==============================================================================
+\section{Introduction: The Fifty-Year Latency Question}
+% ==============================================================================
+
+Adult acute myeloid leukemia (AML) is primarily a disease of older age, with population incidence rising sharply after age 60. At the same time, serial blood sequencing from biobanked cohorts---most notably the UKCTOCS evolutionary reconstruction by Watson, Blundell, and colleagues \cite{watson2026}---indicates that in roughly two-thirds of future AML cases, an early hematopoietic driver mutation was already present before age 20, more than 50 years before diagnosis. Independently, whole-genome sequencing of single hematopoietic stem cell (HSC) colonies across the human lifespan \cite{mitchell2022} shows that blood production remains highly polyclonal through middle age before shifting toward oligoclonal dominance after age 70.
+
+This contrast raises a clear mechanistic question: \emph{why does a clone founded in youth remain clinically silent for five decades and then produce a steep late-life rise in leukemia?} In plain terms, four competing explanations exist in the literature:
+\begin{enumerate}
+  \item \textbf{Steady compound growth (M0):} A single mutant stem cell with a modest, constant growth advantage multiplies slowly for decades---much like compound interest starting from a very small balance---staying below routine blood-test detection until late adulthood, when the large mutant pool makes secondary cooperating mutations far more likely.
+  \item \textbf{Shrinking healthy stem-cell pool (M1):} Healthy wild-type stem cells decline in number during old age, leaving open marrow space that allows mutant clones to occupy a larger fraction of blood without increasing their own intrinsic division rate.
+  \item \textbf{Age-dependent fitness shift (M2):} Chronic late-life inflammation or marrow niche remodeling alters the growth advantage of specific genes after middle age, accelerating some mutant clones (such as spliceosome mutations) while leaving or slowing others.
+  \item \textbf{Background wild-type decline or telomere exhaustion (M3) and cooperative acceleration (M4):} Wild-type stem cells lose replicative fitness after reaching a replication limit, or secondary mutations abruptly multiply clonal growth rate.
+\end{enumerate}
+
+Many reviews treat these four mechanisms as a combined qualitative narrative. The purpose of this study is stricter: to test which models can be mathematically falsified against public human data, to establish which observations remain mathematically indistinguishable across competing theories, and to document both positive findings and negative replication tests with full transparency.
+
+% ==============================================================================
+\section{Human Datasets and Analytical Scope}
+% ==============================================================================
+
+Every empirical analysis in this study uses publicly accessible human cohorts documented in \code{DATA\_SOURCES.md} with verified SHA-256 checksums. To avoid circularity, the primary mechanistic models (M0--M4) are calibrated strictly on non-AML clonal hematopoiesis and normal aging cohorts, and then transferred to held-out AML incidence and diagnosis-age datasets (Table~\ref{tab:datasets}).
+
+\begin{table}[H]
+\centering
+\caption{Public human cohorts used for calibration, transfer testing, and within-person branch analysis.}
+\label{tab:datasets}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Cohort} & \textbf{Data Type} & \textbf{Sample Size} & \textbf{Role in Study} \\
+\midrule
+Fabre et al.\ (SardiNIA) & Serial VAF & 385 adults (ages 55--90) & Longitudinal clonal growth calibration \\
+Bick Lab (BioVU) & Serial VAF & 892 trajectories & Independent longitudinal growth calibration \\
+Robertson LBC (GSE178936) & Serial VAF & 261 adults (ages 70--82) & Late-life trajectory cross-check \\
+Mitchell et al.\ (2022) & Single-HSC trees & 8 adult donors (ages 29--81) & Lifespan lineage concentration \& pair sharing \\
+MSK-CH (2020 \& 2023) & Cross-sectional CH & 24,146 (2020); 42,714 (2023) & Age-specific prevalence (stratified by therapy) \\
+UKCTOCS (Watson 2026) & Serial pre-AML & 47 cases / 46 controls & Matched childhood-origin \& multi-driver tests \\
+SEER (1975--2017) & Registry incidence & Population rates (ages 0--85+) & Out-of-sample age-shape transfer \& 2-hit bound \\
+BeatAML 2.0 \& TCGA-LAML & Diagnostic AML & 777 \& 200 patients & Diagnosis-age distribution transfer \\
+Miles et al.\ (2020) & Single-cell DNA & Competing branches & Within-person 629-fold branch takeover \\
+Rodriguez-Meira (GR006) & Single-cell multi-omic & 2 visits (0.7\,yr apart) & Within-person \textit{TP53} vs.\ \textit{JAK2} \& CD117 shift \\
+Schulz et al.\ \& PD5028 & Archived / colony WGS & Case histories & 20-year dated trace \& molecular-clock check \\
+PT-1 \& Myelofibrosis & Clinical trials & Masked retrospective & Fixed-rule prediction \& calibration audit \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two data-hygiene corrections were required before modeling. First, the 2020 (24,146 patients) and 2023 (42,714 patients) public MSK clonal hematopoiesis releases overlap in participants, and only the 2020 release includes public age-at-sampling; the two releases were therefore never pooled as 66,860 independent people, and treatment-naive subjects were separated from cytotoxic-exposed subjects. Second, only eight adult phylogenetic trees from Mitchell et al.\ (ages 29, 38, 48, 63, 75, 76, 77, and 81) were publicly verifiable; the two cord-blood trees remained inaccessible, and critically no donor exists between ages 63 and 75. Figure~\ref{fig:f1} summarizes the four lifespan observational regimes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/light/f1_light.png}
+\caption{\textbf{Four empirical human observations across the lifespan.} \textbf{(A)} Annual clonal growth rates in logit($2\times\mathrm{VAF}$) across Fabre SardiNIA and BioVU (\textit{DNMT3A}, \textit{TET2}, spliceosome). \textbf{(B)} Share of single-cell HSC colonies belonging to the ten largest lineages across eight adult Mitchell donors (ages 29--81). \textbf{(C)} Age-stratified multi-variant prevalence in MSK-CH 2020 by prior therapy status. \textbf{(D)} Population AML incidence by age and sex in SEER.}
+\label{fig:f1}
+\end{figure}
+
+% ==============================================================================
+\section{Childhood Origin, Multi-Driver Stacking, and Expansion Bounds}
+% ==============================================================================
+
+\subsection{Childhood Acquisition Alone Does Not Separate Cases from Controls}
+
+A central clarification emerges when matched healthy controls from the UKCTOCS cohort are evaluated alongside pre-AML cases under identical phylogenetic reconstruction rules (Figure~\ref{fig:f6}A):
+\begin{itemize}
+  \item \textbf{Any inferred driver before age 20:} Present in \textbf{32 of 47 (68.1\%)} pre-AML cases and \textbf{26 of 46 (56.5\%)} matched healthy controls (matched $p = 0.405$). Carrying an early mutation in youth is common in normal aging and does not by itself distinguish who will develop AML.
+  \item \textbf{Definition sensitivity:} Restricting the count to inferred ancestors of the single fastest-growing clone reduces early origins to \textbf{22 of 47 (46.8\%)}, and requiring an inferred lead of at least 50 years on the fastest named branch yields 17 of 47 (with 17 unknown). Without diagnostic AML sequencing linked to the pre-diagnostic blood, the final malignant lineage cannot be confirmed with certainty.
+  \item \textbf{Multiple inferred drivers on one lineage:} Present in \textbf{29 of 47 (61.7\%)} pre-AML cases versus only \textbf{4 of 46 (8.7\%)} matched healthy controls (matched \textbf{$p = 5.96 \times 10^{-8}$}). Stacking cooperating mutations within the same expanding lineage---rather than acquiring a first mutation in childhood---is the dominant statistical separator of future AML.
+\end{itemize}
+
+\subsection{Formal Falsification of Non-Expanding Two-Hit Models}
+
+Can AML latency be explained without clonal expansion, simply by waiting for two independent mutations to occur in a lineage of fixed size? Consider a constant initiation rate paired with a single constant-rate waiting step per initiated lineage. Under this non-expanding two-hit structure, age-specific incidence scales at most linearly with elapsed time $t$ (specifically $\propto t$ in the small-hazard limit, or bounded strictly above by the ratio of midpoint ages). Comparing the age 60--64 bracket (midpoint 62.5 years) to the age 20--24 bracket (midpoint 22.5 years) yields an exact upper bound of at most \textbf{3.25-fold} under the non-expanding single-waiting-step model.
+
+In real SEER population data, the observed AML incidence ratio between ages 60--64 and 20--24 is \textbf{7.18-fold} in 2013--2017, and exceeds 3.25 in all three historical SEER periods examined (Figure~\ref{fig:f6}B). Clonal expansion---which multiplies the number of at-risk mutant cells over time---is therefore mathematically required to explain the steepness of adult AML incidence.
+
+At the same time, testing SEER incidence curves across three separate calendar periods (fitted on 2008--2012 and checked against both 2013--2017 and an earlier historical period without refitting) shows that a \textbf{smooth age rise} consistently outperforms a forced doubling step at age 65. Population registry data provide no support for an abrupt universal step change at age 65.
+
+% ==============================================================================
+\section{Five-Model Competition and Observation-Model Reversal}
+% ==============================================================================
+
+\subsection{Head-to-Head Evaluation of M0--M4}
+
+Five explicit mechanistic models were fitted jointly to longitudinal clonal growth (Fabre and BioVU), adult HSC tree pair-sharing (Mitchell), and untreated cross-sectional prevalence (MSK-CH 2020), and then transferred without refitting to SEER age-shape, UKCTOCS early-origin counts, and BeatAML/TCGA diagnosis ages (Table~\ref{tab:models} and Figure~\ref{fig:f2}).
+
+\begin{table}[H]
+\centering
+\caption{Five-model comparison under random-threshold detection versus exact Yule branching.}
+\label{tab:models}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}Xrrrrrr}
+\toprule
+\textbf{Model} & \textbf{Rand.\ BIC} & \textbf{Yule BIC} & \textbf{Growth RMSE} & \textbf{Tree (81)} & \textbf{SEER RMSE} & \textbf{Orig.\ $\le$20} \\
+\midrule
+M0 Constant fitness & 5884.42 & \textbf{5876.33} & 0.200 & 7.24 & \textbf{0.300} & 31.6 \\
+M1 Pool contraction & 5893.04 & 5884.96 & 0.200 & 7.24 & 0.300 & 31.6 \\
+M2 Gene-specific shift & \textbf{5882.65} & 5881.23 & 0.200 & 6.70 & 0.485 & 34.3 \\
+M3 Background decline & 5893.04 & 5884.96 & 0.200 & 7.24 & 0.300 & 31.6 \\
+M4 Added cooperation & 5891.02 & 5884.96 & 0.200 & 6.72 & 0.462 & 33.7 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three clear conclusions follow from Table~\ref{tab:models} and Figures~\ref{fig:f2}--\ref{fig:f4}:
+\begin{enumerate}
+  \item \textbf{No single model passes all four empirical constraints:} Every model underpredicts the observed pair-sharing concentration in the age-81 Mitchell donor tree by roughly 6.7--7.2-fold at half tree depth, and all five predict a median AML diagnosis age of 69 (among ages 20--84) compared with observed clinical cohort medians of 62 in BeatAML and 57.5 in TCGA (reflecting clinical recruitment and fusion-AML enrichment in younger adults).
+  \item \textbf{Common pool contraction (M1) and common background decline (M3) receive zero support:} Both estimate effectively zero common shift parameter, collapsing back onto M0 while paying a BIC penalty of +8.62 points.
+  \item \textbf{The winner reverses when the observation model changes:} Under the random-threshold observation model, gene-specific fitness change (M2, allowing \textit{DNMT3A} deceleration and late spliceosome acceleration; Figure~\ref{fig:f3}) narrowly leads M0 by 1.77 BIC points (5882.65 vs.\ 5884.42) while worsening out-of-sample SEER shape error (0.485 vs.\ 0.300). Under exact Yule branching, \textbf{the ranking reverses completely}: constant fitness M0 beats M2 by \textbf{4.89 BIC points} (5876.33 vs.\ 5881.23) and achieves lower SEER error (0.227 vs.\ 0.375).
+\end{enumerate}
+
+Furthermore, two distinct parameterization assumptions produce the \emph{exact same} AML incidence curve at every age while predicting either $\sim$34 or $\sim$23 childhood origins out of 47 cases. On the 20 adult AML diagnoses in MSK-CH, the general-population model predicted 11 of 16 adult events among individuals aged 65 or older at enrollment, whereas only 6 occurred---highlighting that oncology treatment cohorts do not transfer directly from general-population aging curves.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/light/f2_light.png}
+\caption{\textbf{Model ranking reversal and constraint residuals across M0--M4.} \textbf{(A)} BIC difference from best model under random-threshold detection (favoring M2) versus exact Yule branching (favoring M0 by 4.89 points). \textbf{(B)} Sensitivity of M0 vs.\ M2 BIC difference across detection thresholds and transition ages. \textbf{(C)} Observed vs.\ predicted HSC pair sharing across donor ages 29--81. \textbf{(D)} Out-of-sample SEER centered log-incidence RMSE.}
+\label{fig:f2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/light/f3_light.png}
+\caption{\textbf{Gene-specific longitudinal growth and cross-sectional prevalence.} \textbf{(A--B)} Annual clonal growth by midpoint age in Fabre and BioVU showing modest \textit{DNMT3A} deceleration alongside sustained \textit{TET2} and faster spliceosome growth. \textbf{(C--D)} Treatment-naive MSK-CH 2020 carrier prevalence for \textit{DNMT3A} versus spliceosome genes (\textit{SF3B1}, \textit{SRSF2}, \textit{U2AF1}), illustrating late-life spliceosome emergence.}
+\label{fig:f3}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/light/f4_light.png}
+\caption{\textbf{Out-of-sample transfer from clonal hematopoiesis calibration to AML cohorts.} \textbf{(A)} Centered log incidence rate transfer to SEER. \textbf{(B)} Expected childhood origins ($\le$20 years) among 47 UKCTOCS cases compared against both empirical definitions (32 any lineage vs.\ 22 fastest branch). \textbf{(C--D)} Cumulative diagnosis-age distributions in BeatAML 2.0 and TCGA-LAML.}
+\label{fig:f4}
+\end{figure}
+
+% ==============================================================================
+\section{Within-Person Branch Dynamics, Molecular Clocks, and Observational Equivalence}
+% ==============================================================================
+
+Because population-level incidence and cross-sectional prevalence proved unable to separate constant growth from late-life switching, the investigation moved to direct \emph{within-person} single-cell and multi-visit lineage comparisons, alongside formal identifiability tests (Figure~\ref{fig:f6}).
+
+\subsection{Direct Within-Person Evidence of Clonal Dominance Shifts}
+
+\begin{itemize}
+  \item \textbf{629-fold branch takeover in the Miles single-cell study \cite{miles2020}:} Comparing two competing \textit{ASXL1}-mutant genetic branches sharing a common \textit{CALR} background inside the same individual, the ratio of the AML-associated \textit{IDH1}-positive subgroup to the competing \textit{ASXL1} branch shifted from \textbf{42 / 787} to \textbf{2,349 / 70}---an approximately \textbf{629-fold} relative expansion. While this confirms a massive real shift in clonal dominance inside one person, recovered cell counts alone cannot date when the shift started or prove whether an external switch triggered it.
+  \item \textbf{4.66-fold genotype shift and CD117 state change in GR006 \cite{rodriguez2023}:} Across two CD34+ peripheral blood visits separated by approximately 0.7 years prior to AML, the ratio of double-mutant \textit{TP53} cells to homozygous \textit{JAK2} cells rose from \textbf{34 / 20 (1.70)} to \textbf{341 / 43 (7.93)} (\textbf{4.66-fold}; log-ratio increase 1.54). Simultaneously, the probability that a \textit{TP53} cell exceeded a \textit{JAK2} cell in CD117 surface protein rose from \textbf{46.3\%} to \textbf{76.7\%}. Under a closed collection of constant-rate subtypes starting at $\ge 1/200{,}000$, this 0.7-year rate implies a sharp upper bound of \textbf{6.49 years} on uniform fixed-rate expansion of that subtype---challenging a 50-year unchanged subtype, though placing no upper bound on an earlier shared ancestor or a newly arisen subclone.
+  \item \textbf{Multi-marker UK trajectory deviance:} Among 24 UKCTOCS participants with at least two eligible markers, 19 trajectories were compatible with fixed relative slopes within read-count tolerances, 3 required a shared time-varying pace, and 2 failed fixed-rate fits. In one difficult eight-visit, five-marker history (36 measurements), searching all 1,296 possible six-population trees under fixed relative rates gave minimum binomial deviance \textbf{166.55}, whereas a smooth time-varying model attained \textbf{32.69}. However, unresolved competing subclones with distinct constant rates can also generate changing marker ratios.
+  \item \textbf{Dated historical traces and molecular clocks:} In Schulz et al.\ \cite{schulz2014}, a distinctive 64-base \textit{TP53} duplication was detected in archived tissue $\sim$20 years and $\sim$13 years prior to therapy-related AML, proving multi-decade persistence without establishing a 50-year natural origin. In PD5028, colony-based molecular-clock bounds cross 50 years (50.008 years) only under specific rate and multiple-testing assumptions (dropping to 49.07 or 45.37 years under modest adjustments), and chromosome 8 gain dates within $\sim$24 years of AML. Across all reviewed material, no independently verified 50-year natural AML diagnostic pair was confirmed.
+\end{itemize}
+
+\subsection{Stochastic Observational Equivalence and Retrospective Forecast Audit}
+
+Why do even sharp within-person shifts fail to settle whether a biological switch occurred? An explicit stochastic construction (\code{results/v8\_extensions/hidden/}) demonstrates two distinct processes that generate \textbf{identical observable count-path distributions}---including identical first-passage threshold crossing times: in the first process, cells carry fixed kinetic properties from the start; in the second, an irreversible hidden state transition is required before expansion begins. Even when family trees are included, hidden kinetic states can preserve identical observable trees. Consequently, any statistical test applied strictly to those observable counts has the exact same rejection probability under both mechanisms.
+
+Masked retrospective prediction challenges reinforced this restraint (Figure~\ref{fig:f6}C):
+\begin{itemize}
+  \item In the PT-1 trial series (12 events), a gene-count model improved five-year risk ranking over a clinical baseline (\textbf{AUROC 0.837 vs.\ 0.654}), but two-year calibration was weak.
+  \item In an independent myelofibrosis validation series, discrimination improved while five-year log score deteriorated, overpredicting events (\textbf{41 observed vs.\ $\sim$107 expected}).
+  \item A clinical RNA directional signature initially matched \textbf{15 of 18} scorable pairs, then reversed to \textbf{1 of 5} in the subsequent series, and in seven diagnosis-linked histories complex extrapolation incurred 13--15 percentage points higher absolute error than carrying forward the last observed ratio.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/light/f6_light.png}
+\caption{\textbf{Within-person clonal dominance, multi-driver stacking, and retrospective validation limits.} \textbf{(A)} UKCTOCS matched case--control comparison showing that childhood acquisition alone ($p = 0.405$) does not separate future AML, whereas multi-driver lineage stacking does ($p = 5.96 \times 10^{-8}$). \textbf{(B)} Observed within-person branch fold changes (Miles 629$\times$, GR006 4.66$\times$) and the SEER 60--64 vs.\ 20--24 ratio (7.18$\times$) exceeding the 3.25$\times$ non-expanding two-hit ceiling. \textbf{(C)} Honest record of retrospective forecast and directional replication challenges.}
+\label{fig:f6}
+\end{figure}
+
+% ==============================================================================
+\section{Machine-Checked Lean 4 Proofs and Hypothetical Interception Scenarios}
+% ==============================================================================
+
+Nine foundational mathematical results are formally verified in Lean~4 (\code{proofs/Proofs.lean}), compiling cleanly with zero proof placeholders (\code{sorry}) and depending strictly on standard Lean core axioms (\code{[propext, Classical.choice, Quot.sound]} as logged in \code{proofs/lean.log}):
+
+\begin{theorem}[Yule Incidence Curvature and Inflection Window (\code{curvature}, \code{late\_crossing\_iff})]
+For Yule threshold-three incidence density $I(s,t) = 2s(e^{-st} - e^{-2st})$, the second derivative is $I''(s,t) = 2s^3 e^{-2st}(e^{st} - 4)$. For $s > 0$, $I''$ crosses zero from negative to positive inside $[L,U]$ if and only if $sL \le \ln 4 \le sU$.
+\end{theorem}
+
+\begin{theorem}[Constant-Fitness Fifty-Year Counterexample (\code{small\_iff}, \code{constant\_example})]
+Let $\mathrm{vaf}(o) = \frac{o}{2(1+o)}$ be heterozygous diploid VAF for clonal odds $o \ge 0$. Then $\mathrm{vaf}(o) < 0.01 \iff o < 1/49$. Setting initial age-10 odds $a = 1/250{,}000$ and 20-year constant growth factor $q = 65$ ($s = \frac{\ln 65}{20} \approx 0.2087\,\mathrm{yr}^{-1}$) yields $\mathrm{vaf}(aq^2) = 0.00831 < 0.01$ at age 50 (invisible to a 1\% assay) and mutant odds $aq^3 = 1.0985 > 1$ (\textbf{52.35\% mutant cell fraction}) at age 70. Thus, an age-65 switch is not mathematically required for a 50-year latency.
+\end{theorem}
+
+\begin{theorem}[Conditional Exclusion Bound (\code{conditional\_exclusion})]
+A constant-fitness clone is excluded from crossing 50\% dominance at age 70 while staying below 1\% VAF at age 50 \emph{only} if its initial age-10 odds satisfy the additional lower bound $a \ge (1/49)^3 \approx 8.50 \times 10^{-6}$, which fails for single-cell founding in a pool of $\sim 10^5$ stem cells.
+\end{theorem}
+
+\begin{theorem}[VAF Non-Identifiability and Coalescent Clock Resolution (\code{same\_vaf\_iff}, \code{clock\_identifies})]
+For log mutant abundance $g$ and log healthy background pool $n$, two parameter pairs $(g,n)$ and $(G,N)$ yield identical observed VAF if and only if $G - g = N - n$ (a single VAF trajectory cannot separate rising mutant abundance from shrinking healthy pool size). Adding an independent coalescent clock rate $e^{-n} = e^{-N}$ uniquely identifies both $g = G$ and $n = N$.
+\end{theorem}
+
+\begin{theorem}[Competing-Mortality Truncation and Monotone Interception (\code{truncation}, \code{optimal\_window})]
+Under independent competing mortality with cumulative hazard $m \ge 0$, observed net density $e^{-m}f$ understates underlying density $f$ by $0 \le f - e^{-m}f \le mf$. Furthermore, under discrete survival quadrature, lowering clonal fitness by $\Delta s \ge 0$ starting at an earlier age $a \le b$ or larger dose $d \ge e \ge 0$ monotonically increases lifetime AML risk reduction.
+\end{theorem}
+
+Figure~\ref{fig:f5} illustrates the competing-mortality truncation effect and conditional lifetime AML risk reductions under hypothetical sustained growth-rate attenuation ($\Delta s \in [0.005, 0.05]\,\mathrm{yr}^{-1}$) initiated at age 45, 55, or 65 using US life-table mortality. These scenarios are strictly conditional mathematical calculations assuming treatment response without toxicity; they do not establish clinical intervention ages.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/light/f5_light.png}
+\caption{\textbf{Competing mortality and conditional growth-reduction scenarios.} \textbf{(A)} Per-person-year AML hazard versus per-initial-cohort incidence under US life-table mortality and 1.5$\times$ competing mortality. \textbf{(B--C)} Conditional reduction in AML diagnoses per 100,000 individuals alive at age 45 and relative risk reduction across starting ages (45, 55, 65) and sustained fitness reductions $\Delta s$.}
+\label{fig:f5}
+\end{figure}
+
+% ==============================================================================
+\section{Limitations, Decisive Future Experiment, and Reproducibility}
+% ==============================================================================
+
+\subsection{Explicit Limitations}
+\begin{enumerate}
+  \item \textbf{Unbroken mechanism degeneracy on public data:} Current public datasets cannot definitively separate steady constant-fitness branching (M0) from smooth gene-specific fitness drift (M2) or a late-life switch.
+  \item \textbf{Missing empirical age bridge and cord-blood controls:} The Mitchell adult trees contain no donor between ages 63 and 75, and the two cord-blood trees could not be verified publicly.
+  \item \textbf{Retrospective calibration caveats:} MSK-CH cohorts consist of oncology patients with incomplete external radiation/therapy metadata, and earlier exploratory SEER analyses preclude claiming strictly blind zero-shot prospective validation.
+  \item \textbf{Clinical boundaries:} All models and calculations in this study are research analyses of mathematical identifiability; they are not suitable for individual patient prognosis or clinical treatment selection.
+\end{enumerate}
+
+\subsection{The Single Most Decisive Future Measurement}
+By Theorem~6.4 (\code{same\_vaf\_iff} and \code{clock\_identifies}) and the stochastic equivalence proof, breaking the degeneracy requires \textbf{combining serial absolute healthy stem-cell abundance measurements (or an independent coalescent clock) with lineage-resolved mutant clone tracking and linked cellular state measurements inside the same individuals across ages 55--75}, paired with diagnostic AML blasts when transformation occurs. Only by observing healthy pool size $n(t)$ and mutant lineage state simultaneously can an experiment separate a collapsing healthy background from an intrinsic biological switch.
+
+\subsection{Reproducibility}
+All Python analysis code (\code{code/}), machine-checked Lean~4 proofs (\code{proofs/Proofs.lean} and \code{proofs/lean.log}), verified audit tables (\code{results/}), light and dark figures (\code{figures/}), and dataset provenance (\code{DATA\_SOURCES.md}) are archived with cryptographic verification in \code{SHA256SUMS.txt}.
+
+\begin{thebibliography}{99}
+\bibitem{watson2026} Watson CJ, Blundell JR, et al.\ Pre-AML evolutionary dynamics reconstructed from longitudinal blood samples.\ \textit{Nature}. 2026. (\url{https://www.nature.com/articles/s41586-026-11269-x})
+\bibitem{mitchell2022} Mitchell E, Spencer Chapman M, Williams N, et al.\ Clonal dynamics of haematopoiesis across the human lifespan.\ \textit{Nature}. 2022;606:343--350.
+\bibitem{fabre2022} Fabre MA, de Almeida JG, Fiorillo E, et al.\ The longitudinal dynamics and natural history of clonal haematopoiesis.\ \textit{Nature}. 2022;606:335--342.
+\bibitem{mack2024} Mack T, Pershad Y, Bick AG, et al.\ Germline genetics, disease, and exposure to medication influence longitudinal dynamics of clonal hematopoiesis.\ \textit{Haematologica}. 2024.
+\bibitem{bolton2020} Bolton KL, Ptashkin RN, Gao T, et al.\ Cancer therapy shapes the fitness landscape of clonal hematopoiesis.\ \textit{Nature Genetics}. 2020;52:1219--1226.
+\bibitem{miles2020} Miles LA, Bowman RL, Merlinsky TR, et al.\ Single-cell mutation analysis of clonal evolution in myeloid malignancies.\ \textit{Nature}. 2020;587:477--482. (PMID 33116311)
+\bibitem{rodriguez2023} Rodriguez-Meira A, Norfo R, Wen S, et al.\ Single-cell multi-omics identifies chronic inflammation as a driver of \textit{TP53}-mutant leukemic evolution.\ \textit{Nature Genetics}. 2023;55:1531--1541.
+\bibitem{schulz2014} Schulz E, Kashofer K, Heitzer E, et al.\ Preexisting \textit{TP53} mutation in therapy-related acute myeloid leukemia.\ \textit{Annals of Hematology}. 2015;94:527--529.
+\bibitem{seer} Surveillance, Epidemiology, and End Results (SEER) Program.\ Cancer Statistics Review 1975--2017, Acute Myeloid Leukemia age-specific incidence.\ National Cancer Institute.
+\end{thebibliography}
+
+\end{document}

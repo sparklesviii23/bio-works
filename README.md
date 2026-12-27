@@ -28,6 +28,7 @@ The [studies directory](studies/) is organised by **field → topic → study**.
 
 | Study | Scope |
 | :--- | :--- |
+| [AML latency identifiability and clonal dynamics](studies/hematology-oncology/myeloid-malignancies/aml-latency-identifiability/) | Nine Lean 4 theorems, five-model lifespan competition (M0--M4), falsification of non-expanding two-hit AML models (3.25× cap vs. 7.18× SEER), 629-fold within-person single-cell branch takeover, and stochastic observational-equivalence limits on the 50-year AML latency question. |
 | [Leukemia and MDS early detection](studies/hematology-oncology/myeloid-malignancies/leukemia-early-detection/) | Clonal dynamics, 12 Lean 4 proofs, ~40% MDS sequencing-triage savings, schedule-invariant Ornstein--Uhlenbeck CBC baselines across 523,844 counts, and cross-sequencer plasma 5hmC epigenomics across 15 cohorts (>155,000 individuals). |
 
 ### Molecular biology
