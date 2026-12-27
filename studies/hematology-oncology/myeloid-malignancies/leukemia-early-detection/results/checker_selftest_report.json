@@ -1,0 +1,208 @@
+{
+  "status": "ALL_4_MODULES_PASSED",
+  "elapsed_seconds": 1.17,
+  "fail_closed_unit_conversion_test": {
+    "alerts": [
+      "UNIT_AUTO_CONVERT: HB median=111.5 detected as g/L -> divided by 10 to g/dL.",
+      "UNIT_AUTO_CONVERT: PLT median=137500 detected as /uL -> divided by 1000 to 10^9/L.",
+      "UNIT_AUTO_CONVERT: WBC median=4850 detected as /uL -> divided by 1000 to 10^9/L.",
+      "UNIT_AUTO_CONVERT: VAF median=8.35 detected as percent (0-100%) -> divided by 100 to fraction."
+    ],
+    "converted_hb_gdl": [
+      12.5,
+      9.8
+    ],
+    "converted_plt_10e9L": [
+      180.0,
+      95.0
+    ],
+    "converted_vaf_frac": [
+      0.125,
+      0.042
+    ]
+  },
+  "module_A_cbc_validation": {
+    "mode": "cbc",
+    "n_patients": 3681,
+    "n_cbc_rows": 25000,
+    "unit_alerts": [],
+    "schedule_invariance_validation": {
+      "HB": {
+        "n_consecutive_pairs": 16393,
+        "frozen_prior_si_ou_z_sd_ratio_across_lags": 1.0880229720699635,
+        "naive_slope_sd_ratio_across_lags": 132.62655401552027,
+        "theorem4_5_passed": true
+      },
+      "PLT": {
+        "n_consecutive_pairs": 16391,
+        "frozen_prior_si_ou_z_sd_ratio_across_lags": 1.1399620101280588,
+        "naive_slope_sd_ratio_across_lags": 185.3798017661994,
+        "theorem4_5_passed": true
+      },
+      "WBC": {
+        "n_consecutive_pairs": 16392,
+        "frozen_prior_si_ou_z_sd_ratio_across_lags": 1.5092215719567417,
+        "naive_slope_sd_ratio_across_lags": 173.5766696508555,
+        "theorem4_5_passed": true
+      },
+      "MCV": {
+        "n_consecutive_pairs": 16393,
+        "frozen_prior_si_ou_z_sd_ratio_across_lags": 1.142900171707738,
+        "naive_slope_sd_ratio_across_lags": 103.83728216983138,
+        "theorem4_5_passed": true
+      },
+      "RDW": {
+        "n_consecutive_pairs": 16393,
+        "frozen_prior_si_ou_z_sd_ratio_across_lags": 1.1589656603778404,
+        "naive_slope_sd_ratio_across_lags": 108.10390178070632,
+        "theorem4_5_passed": true
+      }
+    },
+    "high_drift_marrow_alerts_z_ge_2_5": 185,
+    "sample_top_alerts": [
+      {
+        "patient_id": "13014865",
+        "orthogonal_eb_ou_z": 10.914,
+        "n_prior_draws": 7
+      },
+      {
+        "patient_id": "13026855",
+        "orthogonal_eb_ou_z": 8.09,
+        "n_prior_draws": 8
+      },
+      {
+        "patient_id": "13043090",
+        "orthogonal_eb_ou_z": 7.389,
+        "n_prior_draws": 4
+      },
+      {
+        "patient_id": "13036306",
+        "orthogonal_eb_ou_z": 7.374,
+        "n_prior_draws": 3
+      },
+      {
+        "patient_id": "13023043",
+        "orthogonal_eb_ou_z": 7.344,
+        "n_prior_draws": 11
+      },
+      {
+        "patient_id": "13036827",
+        "orthogonal_eb_ou_z": 7.325,
+        "n_prior_draws": 19
+      },
+      {
+        "patient_id": "13044138",
+        "orthogonal_eb_ou_z": 6.758,
+        "n_prior_draws": 4
+      },
+      {
+        "patient_id": "13030802",
+        "orthogonal_eb_ou_z": 6.574,
+        "n_prior_draws": 10
+      },
+      {
+        "patient_id": "13024859",
+        "orthogonal_eb_ou_z": 6.475,
+        "n_prior_draws": 23
+      },
+      {
+        "patient_id": "13027848",
+        "orthogonal_eb_ou_z": 6.246,
+        "n_prior_draws": 110
+      }
+    ]
+  },
+  "module_B_mds_evsi_validation": {
+    "mode": "mds",
+    "n_patients": 600,
+    "unit_alerts": [],
+    "frozen_model_used": "tier3_ipssr_clinical",
+    "evsi_ngs_triage_summary": {
+      "active_pre_ngs_band": [
+        0.0454,
+        0.422
+      ],
+      "recommend_order_ngs_n": 381,
+      "recommend_order_ngs_pct": 63.5,
+      "locked_low_risk_save_ngs_n": 1,
+      "locked_high_risk_save_ngs_n": 218,
+      "total_ngs_panels_saved_pct": 36.5
+    },
+    "external_outcome_validation": {
+      "n_with_survival": 600,
+      "frozen_tier_lfs_harrell_c": 0.6903,
+      "frozen_tier_24mo_ipcw_auroc": 0.7463,
+      "theorem8_exact_km_24mo_risk_pct": 38.72,
+      "theorem8_naive_drop_censored_24mo_risk_pct": 42.8,
+      "theorem8_censored_lt24_dropped_n": 121,
+      "theorem8_bias_pct_pts": 4.08
+    }
+  },
+  "module_C_chip_sdepr_validation": {
+    "mode": "chip",
+    "n_patients": 75,
+    "unit_alerts": [],
+    "aml_class_breakdown": {
+      "ClassI_SlowCHIP": 71,
+      "ClassIII_IV_PanelBlind": 3,
+      "ClassII_FastLateOnly": 1
+    },
+    "therapy_ddr_flagged_patients": 15,
+    "median_theorem3_min_redraw_wait_yr": 15.79,
+    "top_5_highest_sd_epr": [
+      {
+        "patient_id": "C92_023",
+        "n_mut": 7,
+        "sd_epr": 2.0053,
+        "min_80pct_power_redraw_yr": 1.87,
+        "therapy_ddr_flag": false,
+        "aml_class": "ClassI_SlowCHIP"
+      },
+      {
+        "patient_id": "C92_022",
+        "n_mut": 5,
+        "sd_epr": 1.9962,
+        "min_80pct_power_redraw_yr": 15.79,
+        "therapy_ddr_flag": false,
+        "aml_class": "ClassI_SlowCHIP"
+      },
+      {
+        "patient_id": "C92_034",
+        "n_mut": 6,
+        "sd_epr": 1.7386,
+        "min_80pct_power_redraw_yr": 15.79,
+        "therapy_ddr_flag": false,
+        "aml_class": "ClassI_SlowCHIP"
+      },
+      {
+        "patient_id": "C92_033",
+        "n_mut": 3,
+        "sd_epr": 1.5175,
+        "min_80pct_power_redraw_yr": 6.74,
+        "therapy_ddr_flag": false,
+        "aml_class": "ClassI_SlowCHIP"
+      },
+      {
+        "patient_id": "C92_056",
+        "n_mut": 4,
+        "sd_epr": 1.3852,
+        "min_80pct_power_redraw_yr": 6.74,
+        "therapy_ddr_flag": false,
+        "aml_class": "ClassI_SlowCHIP"
+      }
+    ],
+    "zero_shot_sd_epr_auroc": 0.8001
+  },
+  "module_D_epigenomics_batch_audit": {
+    "mode": "epigenomics",
+    "n_samples": 233,
+    "technical_covariate_aurocs": {
+      "length": 0.8598,
+      "gc": 0.6554,
+      "mean_q": 0.5,
+      "read_count": 0.5724
+    },
+    "max_technical_batch_auroc": 0.8598,
+    "theorem12_batch_confounding_red_alert": true
+  }
+}

@@ -3,7 +3,7 @@
 **Bio Works** is a collection of my research studies in biology. It brings together papers, mathematical proofs, data and software for checking the results.
 
 <p align="center">
-  <a href="#cardiovascular-science">Cardiovascular science</a>　✦　<a href="#molecular-biology">Molecular biology</a>　✦　<a href="#neuroscience">Neuroscience</a>　✦　<a href="#theoretical-biology">Theoretical biology</a>
+  <a href="#cardiovascular-science">Cardiovascular science</a>　✦　<a href="#hematology-and-oncology">Hematology and oncology</a>　✦　<a href="#molecular-biology">Molecular biology</a>　✦　<a href="#neuroscience">Neuroscience</a>　✦　<a href="#theoretical-biology">Theoretical biology</a>
 </p>
 
 ## Study index
@@ -23,6 +23,12 @@ The [studies directory](studies/) is organised by **field → topic → study**.
 | [HFpEF diastolic filling-pressure physics](studies/cardiovascular-science/diastolic-hemodynamics/hfpef-diastolic-filling-physics/) | Four-chamber diastolic wave mechanics, 14 Lean 4 theorems, pre-capillary PAH gating, MR continuity de-loading, 1-minute PLR, and 16-cohort international cath validation resolving the $E/e'$ gray zone in HFpEF. |
 | [Physics of blood](studies/cardiovascular-science/hemorheology/blood-physics-open-questions/) | Blood flow in small vessels, clot formation and delays in blood cell production. |
 | [Pulmonary hypertension](studies/cardiovascular-science/pulmonary-vascular-disease/pulmonary-hypertension/) | Mathematical models, checks of published calculations and comparisons across tissues. |
+
+### Hematology and oncology
+
+| Study | Scope |
+| :--- | :--- |
+| [Leukemia and MDS early detection](studies/hematology-oncology/myeloid-malignancies/leukemia-early-detection/) | Clonal dynamics, 12 Lean 4 proofs, ~40% MDS sequencing-triage savings, schedule-invariant Ornstein--Uhlenbeck CBC baselines across 523,844 counts, and cross-sequencer plasma 5hmC epigenomics across 15 cohorts (>155,000 individuals). |
 
 ### Molecular biology
 

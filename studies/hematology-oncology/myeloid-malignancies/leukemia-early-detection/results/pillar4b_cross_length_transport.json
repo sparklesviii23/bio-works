@@ -1,0 +1,145 @@
+{
+  "Myeloid_AML_MDS_vs_Control": {
+    "counts_by_bucket": {
+      "len100": {
+        "pos": 41,
+        "neg": 20
+      },
+      "len142_149": {
+        "pos": 17,
+        "neg": 4
+      },
+      "len150": {
+        "pos": 8,
+        "neg": 142
+      }
+    },
+    "raw_log2": {
+      "train_len100_test_ZERO_SHOT_len150": {
+        "n_train": 61,
+        "n_test": 150,
+        "n_test_pos": 8,
+        "n_test_neg": 142,
+        "auroc": 0.09419014084507042,
+        "exact_perm_p": 1.0
+      },
+      "train_len100_test_ZERO_SHOT_len142_149": {
+        "n_test_pos": 17,
+        "n_test_neg": 4,
+        "auroc": 0.35294117647058826
+      },
+      "train_len150_test_ZERO_SHOT_len100": {
+        "n_train": 150,
+        "n_test": 61,
+        "n_test_pos": 41,
+        "n_test_neg": 20,
+        "auroc": 0.3926829268292683,
+        "exact_perm_p": 0.9120439780109945
+      },
+      "harmonized_5fold_oof": {
+        "overall_auc": 0.7303760496531582,
+        "within_len100_auc": 0.7396341463414634,
+        "within_len150_auc": 0.9498239436619718,
+        "within_len142_149_auc": 0.6323529411764706,
+        "batch_leakage_auc_controls_100_vs_150": 0.3648972602739726
+      }
+    },
+    "within_sample_rank_qnorm": {
+      "train_len100_test_ZERO_SHOT_len150": {
+        "n_train": 61,
+        "n_test": 150,
+        "n_test_pos": 8,
+        "n_test_neg": 142,
+        "auroc": 0.23503521126760565,
+        "exact_perm_p": 0.9955022488755623
+      },
+      "train_len100_test_ZERO_SHOT_len142_149": {
+        "n_test_pos": 17,
+        "n_test_neg": 4,
+        "auroc": 0.42647058823529416
+      },
+      "train_len150_test_ZERO_SHOT_len100": {
+        "n_train": 150,
+        "n_test": 61,
+        "n_test_pos": 41,
+        "n_test_neg": 20,
+        "auroc": 0.3780487804878049,
+        "exact_perm_p": 0.936031984007996
+      },
+      "harmonized_5fold_oof": {
+        "overall_auc": 0.6603687477181452,
+        "within_len100_auc": 0.7634146341463415,
+        "within_len150_auc": 0.845950704225352,
+        "within_len142_149_auc": 0.7058823529411764,
+        "batch_leakage_auc_controls_100_vs_150": 0.31095890410958904
+      }
+    }
+  },
+  "AML_vs_Control": {
+    "counts_by_bucket": {
+      "len100": {
+        "pos": 19,
+        "neg": 20
+      },
+      "len142_149": {
+        "pos": 8,
+        "neg": 4
+      },
+      "len150": {
+        "pos": 1,
+        "neg": 142
+      }
+    },
+    "raw_log2": {
+      "train_len100_test_ZERO_SHOT_len150": {
+        "n_train": 39,
+        "n_test": 143,
+        "n_test_pos": 1,
+        "n_test_neg": 142,
+        "auroc": 0.147887323943662,
+        "exact_perm_p": 0.8505747126436781
+      },
+      "train_len100_test_ZERO_SHOT_len142_149": {
+        "n_test_pos": 8,
+        "n_test_neg": 4,
+        "auroc": 0.125
+      },
+      "harmonized_5fold_oof": {
+        "overall_auc": 0.65684165232358,
+        "within_len100_auc": 0.6342105263157894,
+        "within_len150_auc": 0.9366197183098591,
+        "within_len142_149_auc": 0.5625,
+        "batch_leakage_auc_controls_100_vs_150": 0.5138698630136986
+      }
+    },
+    "within_sample_rank_qnorm": {
+      "train_len100_test_ZERO_SHOT_len150": {
+        "n_train": 39,
+        "n_test": 143,
+        "n_test_pos": 1,
+        "n_test_neg": 142,
+        "auroc": 0.43661971830985913,
+        "exact_perm_p": 0.5697151424287856
+      },
+      "train_len100_test_ZERO_SHOT_len142_149": {
+        "n_test_pos": 8,
+        "n_test_neg": 4,
+        "auroc": 0.15625
+      },
+      "harmonized_5fold_oof": {
+        "overall_auc": 0.5107573149741824,
+        "within_len100_auc": 0.668421052631579,
+        "within_len150_auc": 0.43661971830985913,
+        "within_len142_149_auc": 0.5,
+        "batch_leakage_auc_controls_100_vs_150": 0.34691780821917817
+      }
+    }
+  },
+  "cross_length_5290_peak_effect_concordance": {
+    "n_peaks": 5290,
+    "spearman_rho_tstat_len100_vs_len150": -0.03552485579026849,
+    "p_value": 0.009765825414642156,
+    "n_peaks_both_abs_t_ge_2": 157,
+    "same_direction_pct_among_top_peaks": 43.31210191082803
+  }
+}

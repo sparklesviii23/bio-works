@@ -1,0 +1,413 @@
+{
+  "mds_iwg_2022_n_total_patients": 3323,
+  "censoring_exclusion_bias_audit": {
+    "n_lfs_total": 2792,
+    "n_events_le24mo": 996,
+    "n_censored_lt24mo_dropped_by_naive": 625,
+    "pct_cohort_dropped_by_naive": 22.38538681948424,
+    "exact_km_24mo_risk_pct": 41.65811505530992,
+    "naive_drop_censored_24mo_risk_pct": 45.96215966774342,
+    "absolute_bias_pct_pts": 4.304044612433505,
+    "relative_inflation_pct": 10.331827560414041,
+    "censored_lt24_median_bm_blast": 3.0,
+    "kept_median_bm_blast": 3.0,
+    "bm_blast_mw_p": 3.0732716428354036e-05
+  },
+  "nested_information_ladder_full_lfs": {
+    "Tier0_Static_3CBC_Codex": {
+      "n_eval": 2792,
+      "lfs_harrell_c": 0.6537665745068284,
+      "lfs_ipcw_auc_24mo": 0.6929498811624847,
+      "os_harrell_c": 0.6729337213668795
+    },
+    "Tier1_Full_Routine_Blood": {
+      "n_eval": 2792,
+      "lfs_harrell_c": 0.6646059337607981,
+      "lfs_ipcw_auc_24mo": 0.7108654231406307,
+      "os_harrell_c": 0.6821240142696208
+    },
+    "Tier2_Blood_Plus_MarrowBlast": {
+      "n_eval": 2792,
+      "lfs_harrell_c": 0.6929695209089015,
+      "lfs_ipcw_auc_24mo": 0.7433121804838904,
+      "os_harrell_c": 0.6939340030041307
+    },
+    "Tier3_Routine_Plus_Cyto_IPSSR": {
+      "n_eval": 2792,
+      "lfs_harrell_c": 0.7126234062400069,
+      "lfs_ipcw_auc_24mo": 0.7640694941883591,
+      "os_harrell_c": 0.7175567968456628
+    },
+    "Tier4_HematoPhys_Full_Molecular": {
+      "n_eval": 2792,
+      "lfs_harrell_c": 0.7362900261706813,
+      "lfs_ipcw_auc_24mo": 0.7968085088356772,
+      "os_harrell_c": 0.7373328952309426
+    },
+    "Benchmark_IPSSR_Official": {
+      "n_eval": 2560,
+      "lfs_harrell_c": 0.6983076678225391,
+      "lfs_ipcw_auc_24mo": 0.7404958058269511,
+      "os_harrell_c": 0.6941472751946289
+    },
+    "Benchmark_IPSSM_Official": {
+      "n_eval": 2428,
+      "lfs_harrell_c": 0.750429694686795,
+      "lfs_ipcw_auc_24mo": 0.8105871757736379,
+      "os_harrell_c": 0.745960848118592
+    }
+  },
+  "nested_information_ladder_ipssm_matched": {
+    "Tier0_Static_3CBC_Codex": {
+      "n_eval": 2393,
+      "lfs_harrell_c": 0.655438182747453,
+      "lfs_ipcw_auc_24mo": 0.6959474663767854
+    },
+    "Tier1_Full_Routine_Blood": {
+      "n_eval": 2393,
+      "lfs_harrell_c": 0.6692347200821777,
+      "lfs_ipcw_auc_24mo": 0.7147278567782112
+    },
+    "Tier2_Blood_Plus_MarrowBlast": {
+      "n_eval": 2393,
+      "lfs_harrell_c": 0.7023142619263791,
+      "lfs_ipcw_auc_24mo": 0.7512389334619445
+    },
+    "Tier3_Routine_Plus_Cyto_IPSSR": {
+      "n_eval": 2393,
+      "lfs_harrell_c": 0.7236071292678976,
+      "lfs_ipcw_auc_24mo": 0.7738138297558416
+    },
+    "Tier4_HematoPhys_Full_Molecular": {
+      "n_eval": 2393,
+      "lfs_harrell_c": 0.7419074923115369,
+      "lfs_ipcw_auc_24mo": 0.7993093780831454
+    },
+    "Benchmark_IPSSR_Official": {
+      "n_eval": 2393,
+      "lfs_harrell_c": 0.704038122721559,
+      "lfs_ipcw_auc_24mo": 0.7472281615807138
+    },
+    "Benchmark_IPSSM_Official": {
+      "n_eval": 2393,
+      "lfs_harrell_c": 0.7512802593922315,
+      "lfs_ipcw_auc_24mo": 0.8100068916070454
+    }
+  },
+  "bayes_evsi_ngs_triage": {
+    "c_ngs_0.01": {
+      "active_pre_ngs_prob_band": [
+        0.016748013334440377,
+        0.48841885760071985
+      ],
+      "never_ngs_policy": {
+        "ngs_ordered_pct": 0.0,
+        "ngs_saved_pct": 100.0,
+        "expected_total_loss": 0.50294773647217,
+        "expected_clinical_loss_only": 0.50294773647217,
+        "decision_flips_captured_pct": 0.0,
+        "true_highrisk_upgrades_captured_pct": 0.0,
+        "sensitivity_24mo_pct": 87.02982556099298,
+        "specificity_24mo_pct": 42.19204655674103
+      },
+      "always_ngs_policy": {
+        "ngs_ordered_pct": 100.0,
+        "ngs_saved_pct": 0.0,
+        "expected_total_loss": 0.47424707048941667,
+        "expected_clinical_loss_only": 0.4642470704894167,
+        "decision_flips_captured_pct": 100.0,
+        "true_highrisk_upgrades_captured_pct": 100.0,
+        "sensitivity_24mo_pct": 83.85694659831833,
+        "specificity_24mo_pct": 54.89815712900097
+      },
+      "bayes_evsi_triage_policy": {
+        "ngs_ordered_pct": 67.69071170255721,
+        "ngs_saved_pct": 32.3092882974428,
+        "expected_total_loss": 0.46818609961481455,
+        "expected_clinical_loss_only": 0.46141702844455895,
+        "decision_flips_captured_pct": 99.44022988985971,
+        "true_highrisk_upgrades_captured_pct": 100.0,
+        "sensitivity_24mo_pct": 84.0942208428186,
+        "specificity_24mo_pct": 54.89815712900097
+      },
+      "net_loss_gain_vs_always_ngs": 0.006060970874602112,
+      "net_loss_gain_vs_never_ngs": 0.034761636857355394
+    },
+    "c_ngs_0.02": {
+      "active_pre_ngs_prob_band": [
+        0.016748013334440377,
+        0.44396873248772917
+      ],
+      "never_ngs_policy": {
+        "ngs_ordered_pct": 0.0,
+        "ngs_saved_pct": 100.0,
+        "expected_total_loss": 0.50294773647217,
+        "expected_clinical_loss_only": 0.50294773647217,
+        "decision_flips_captured_pct": 0.0,
+        "true_highrisk_upgrades_captured_pct": 0.0,
+        "sensitivity_24mo_pct": 87.02982556099298,
+        "specificity_24mo_pct": 42.19204655674103
+      },
+      "always_ngs_policy": {
+        "ngs_ordered_pct": 100.0,
+        "ngs_saved_pct": 0.0,
+        "expected_total_loss": 0.4842470704894167,
+        "expected_clinical_loss_only": 0.4642470704894167,
+        "decision_flips_captured_pct": 100.0,
+        "true_highrisk_upgrades_captured_pct": 100.0,
+        "sensitivity_24mo_pct": 83.85694659831833,
+        "specificity_24mo_pct": 54.89815712900097
+      },
+      "bayes_evsi_triage_policy": {
+        "ngs_ordered_pct": 63.39887470806419,
+        "ngs_saved_pct": 36.60112529193581,
+        "expected_total_loss": 0.4746811129885904,
+        "expected_clinical_loss_only": 0.4620013380469776,
+        "decision_flips_captured_pct": 99.09350813239014,
+        "true_highrisk_upgrades_captured_pct": 100.0,
+        "sensitivity_24mo_pct": 84.0942208428186,
+        "specificity_24mo_pct": 54.801163918525695
+      },
+      "net_loss_gain_vs_always_ngs": 0.009565957500826283,
+      "net_loss_gain_vs_never_ngs": 0.028266623483579556
+    },
+    "c_ngs_0.03": {
+      "active_pre_ngs_prob_band": [
+        0.04536265946853286,
+        0.4220461278126186
+      ],
+      "never_ngs_policy": {
+        "ngs_ordered_pct": 0.0,
+        "ngs_saved_pct": 100.0,
+        "expected_total_loss": 0.50294773647217,
+        "expected_clinical_loss_only": 0.50294773647217,
+        "decision_flips_captured_pct": 0.0,
+        "true_highrisk_upgrades_captured_pct": 0.0,
+        "sensitivity_24mo_pct": 87.02982556099298,
+        "specificity_24mo_pct": 42.19204655674103
+      },
+      "always_ngs_policy": {
+        "ngs_ordered_pct": 100.0,
+        "ngs_saved_pct": 0.0,
+        "expected_total_loss": 0.49424707048941663,
+        "expected_clinical_loss_only": 0.4642470704894167,
+        "decision_flips_captured_pct": 100.0,
+        "true_highrisk_upgrades_captured_pct": 100.0,
+        "sensitivity_24mo_pct": 83.85694659831833,
+        "specificity_24mo_pct": 54.89815712900097
+      },
+      "bayes_evsi_triage_policy": {
+        "ngs_ordered_pct": 60.00364573902509,
+        "ngs_saved_pct": 39.99635426097491,
+        "expected_total_loss": 0.4772011276333264,
+        "expected_clinical_loss_only": 0.4592000339116188,
+        "decision_flips_captured_pct": 98.53942225679847,
+        "true_highrisk_upgrades_captured_pct": 100.0,
+        "sensitivity_24mo_pct": 84.32908566524783,
+        "specificity_24mo_pct": 54.801163918525695
+      },
+      "net_loss_gain_vs_always_ngs": 0.017045942856090235,
+      "net_loss_gain_vs_never_ngs": 0.025746608838843554
+    },
+    "c_ngs_0.05": {
+      "active_pre_ngs_prob_band": [
+        0.09430962211738914,
+        0.38054788966086506
+      ],
+      "never_ngs_policy": {
+        "ngs_ordered_pct": 0.0,
+        "ngs_saved_pct": 100.0,
+        "expected_total_loss": 0.50294773647217,
+        "expected_clinical_loss_only": 0.50294773647217,
+        "decision_flips_captured_pct": 0.0,
+        "true_highrisk_upgrades_captured_pct": 0.0,
+        "sensitivity_24mo_pct": 87.02982556099298,
+        "specificity_24mo_pct": 42.19204655674103
+      },
+      "always_ngs_policy": {
+        "ngs_ordered_pct": 100.0,
+        "ngs_saved_pct": 0.0,
+        "expected_total_loss": 0.5142470704894168,
+        "expected_clinical_loss_only": 0.4642470704894167,
+        "decision_flips_captured_pct": 100.0,
+        "true_highrisk_upgrades_captured_pct": 100.0,
+        "sensitivity_24mo_pct": 83.85694659831833,
+        "specificity_24mo_pct": 54.89815712900097
+      },
+      "bayes_evsi_triage_policy": {
+        "ngs_ordered_pct": 50.421887682001355,
+        "ngs_saved_pct": 49.578112317998645,
+        "expected_total_loss": 0.4861087529833939,
+        "expected_clinical_loss_only": 0.46089780914239326,
+        "decision_flips_captured_pct": 93.18509695222747,
+        "true_highrisk_upgrades_captured_pct": 96.75888928950506,
+        "sensitivity_24mo_pct": 84.57865602828018,
+        "specificity_24mo_pct": 54.02521823472356
+      },
+      "net_loss_gain_vs_always_ngs": 0.02813831750602286,
+      "net_loss_gain_vs_never_ngs": 0.01683898348877605
+    }
+  },
+  "msk_ch_therapy_selection_audit": {
+    "msk_ch_2020_n_treated": 5978,
+    "msk_ch_2020_n_untreated": 4160,
+    "treatment_status_values": {
+      "Unknown": 14008,
+      "Treated": 5978,
+      "Untreated": 4160
+    },
+    "gene_therapy_selection_ors": [
+      {
+        "gene": "PPM1D",
+        "treated_n": 190,
+        "treated_pct": 3.1783205085312813,
+        "untreated_n": 39,
+        "untreated_pct": 0.9375,
+        "odds_ratio_treated_vs_untreated": 3.4686708131766872,
+        "fisher_p": 4.278665316528839e-15
+      },
+      {
+        "gene": "TP53",
+        "treated_n": 66,
+        "treated_pct": 1.1040481766477082,
+        "untreated_n": 18,
+        "untreated_pct": 0.4326923076923077,
+        "odds_ratio_treated_vs_untreated": 2.568899413622012,
+        "fisher_p": 0.00019886600161193917
+      },
+      {
+        "gene": "CHEK2",
+        "treated_n": 68,
+        "treated_pct": 1.137504182000669,
+        "untreated_n": 12,
+        "untreated_pct": 0.28846153846153844,
+        "odds_ratio_treated_vs_untreated": 3.9772137619853356,
+        "fisher_p": 5.555837735431709e-07
+      },
+      {
+        "gene": "ATM",
+        "treated_n": 40,
+        "treated_pct": 0.6691201070592171,
+        "untreated_n": 19,
+        "untreated_pct": 0.4567307692307692,
+        "odds_ratio_treated_vs_untreated": 1.4681533743418838,
+        "fisher_p": 0.1855390099151551
+      },
+      {
+        "gene": "DNMT3A",
+        "treated_n": 620,
+        "treated_pct": 10.371361659417866,
+        "untreated_n": 413,
+        "untreated_pct": 9.927884615384615,
+        "odds_ratio_treated_vs_untreated": 1.0498388054521446,
+        "fisher_p": 0.48346211203724165
+      },
+      {
+        "gene": "TET2",
+        "treated_n": 173,
+        "treated_pct": 2.893944463031114,
+        "untreated_n": 119,
+        "untreated_pct": 2.860576923076923,
+        "odds_ratio_treated_vs_untreated": 1.0120122467591688,
+        "fisher_p": 0.9519046360514785
+      },
+      {
+        "gene": "ASXL1",
+        "treated_n": 72,
+        "treated_pct": 1.2044161927065908,
+        "untreated_n": 51,
+        "untreated_pct": 1.2259615384615385,
+        "odds_ratio_treated_vs_untreated": 0.9822115097308819,
+        "fisher_p": 0.9267529216632893
+      },
+      {
+        "gene": "SRSF2",
+        "treated_n": 18,
+        "treated_pct": 0.3011040481766477,
+        "untreated_n": 16,
+        "untreated_pct": 0.38461538461538464,
+        "odds_ratio_treated_vs_untreated": 0.7822147651006711,
+        "fisher_p": 0.4890152399538148
+      },
+      {
+        "gene": "SF3B1",
+        "treated_n": 15,
+        "treated_pct": 0.2509200401472064,
+        "untreated_n": 22,
+        "untreated_pct": 0.5288461538461539,
+        "odds_ratio_treated_vs_untreated": 0.47314500022868294,
+        "fisher_p": 0.02856220692685108
+      },
+      {
+        "gene": "JAK2",
+        "treated_n": 23,
+        "treated_pct": 0.38474406155904983,
+        "untreated_n": 17,
+        "untreated_pct": 0.40865384615384615,
+        "odds_ratio_treated_vs_untreated": 0.9412653726477996,
+        "fisher_p": 0.8729718104553021
+      },
+      {
+        "gene": "IDH2",
+        "treated_n": 4,
+        "treated_pct": 0.06691201070592172,
+        "untreated_n": 4,
+        "untreated_pct": 0.09615384615384616,
+        "odds_ratio_treated_vs_untreated": 0.6956812855708069,
+        "fisher_p": 0.7240762277062722
+      },
+      {
+        "gene": "CBL",
+        "treated_n": 8,
+        "treated_pct": 0.13382402141184344,
+        "untreated_n": 10,
+        "untreated_pct": 0.2403846153846154,
+        "odds_ratio_treated_vs_untreated": 0.5561139028475712,
+        "fisher_p": 0.23541321205583382
+      }
+    ],
+    "msk_ch_2023_total_mutations": 21517,
+    "msk_ch_2023_top10_genes": [
+      [
+        "DNMT3A",
+        6148
+      ],
+      [
+        "TET2",
+        2041
+      ],
+      [
+        "PPM1D",
+        1661
+      ],
+      [
+        "ASXL1",
+        815
+      ],
+      [
+        "TP53",
+        559
+      ],
+      [
+        "CHEK2",
+        412
+      ],
+      [
+        "ATM",
+        347
+      ],
+      [
+        "SF3B1",
+        250
+      ],
+      [
+        "JAK2",
+        196
+      ],
+      [
+        "FAT1",
+        183
+      ]
+    ]
+  }
+}
