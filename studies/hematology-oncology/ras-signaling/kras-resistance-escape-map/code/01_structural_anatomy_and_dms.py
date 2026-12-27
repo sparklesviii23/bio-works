@@ -14,12 +14,13 @@ Parses:
   4. gnomAD v4.1 human germline KRAS missense variants (190 variants) with exact ancestry enrichment.
 """
 import os, gzip, json, re
+from pathlib import Path
 import numpy as np
 import pandas as pd
 from Bio.PDB.MMCIF2Dict import MMCIF2Dict
 from Bio.SVDSuperimposer import SVDSuperimposer
 
-BASE = "/Users/vii/Documents/papers/project 1/kras-resistance-escape-map"
+BASE = str(Path(__file__).resolve().parent.parent)
 MMCIF_DIR = f"{BASE}/data/pdb/mmcif"
 OUT_S = f"{BASE}/results/structure"
 OUT_B = f"{BASE}/results/benchmarks"

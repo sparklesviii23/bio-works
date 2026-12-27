@@ -5,6 +5,7 @@ Generates 5 DeepMind-styled publication figures (Light & Dark pairs) for the
 KRAS G12C / G12D / Pan-RAS 3D Resistance-Escape Map study.
 """
 import os, math
+from pathlib import Path
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -13,7 +14,7 @@ import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 import matplotlib.patches as mpatches
 
-BASE = "/Users/vii/Documents/papers/project 1/kras-resistance-escape-map"
+BASE = str(Path(__file__).resolve().parent.parent)
 FIG_L = f"{BASE}/figures/light"
 FIG_D = f"{BASE}/figures/dark"
 os.makedirs(FIG_L, exist_ok=True)
@@ -113,7 +114,8 @@ def make_fig2(dark=False):
     cols = [th['purple'], th['blue'], th['blue'], th['blue'], th['amber'], th['teal'], th['teal']]
     yp = np.arange(len(names))
     ax1.barh(yp, aucs, color=cols, alpha=0.90)
-    ax1.axvline(0.9546, color=th['coral'], ls='--', lw=1.2, label='Hostile ±25% Sweep Min (0.955)')
+    sweep_min = float(pd.read_csv(f"{BASE}/results/final/hostile_sensitivity_sweep.csv")['global_AUROC'].min())
+    ax1.axvline(sweep_min, color=th['coral'], ls='--', lw=1.2, label=f'Hostile ±25% Sweep Min ({sweep_min:.3f})')
     for i, v in enumerate(aucs):
         ax1.text(v + 0.012, i, f"{v:.3f}", va='center', fontsize=8.8, fontweight='bold', color=th['fg'])
     ax1.set_yticks(yp); ax1.set_yticklabels(names, fontsize=8.5, fontweight='bold')
@@ -269,7 +271,7 @@ def make_fig5(dark=False):
 
     # Bottom Prevention Banner
     box(0.3, 0.35, 13.4, 2.15, "Upfront Evolutionary Prevention (Minimax Theorem 7 + gnomAD v4.1 Germline Screening)",
-        "• Best G12C OFF+ON Pairs: Sotorasib + RMC-6291 (-98.4%, 1 escape) | Sotorasib + RMC-6236 (-94.4%, 2 escapes) | Divarasib + RMC-6236 (-83.9%)\n• Best G12D Dual+ON Pair: MRTX1133 + RMC-6236 (-82.6%, leaving only Y64) | Avoid Switch-II + Switch-II pairs (only -8.5% to -17%)\n• Screen germline gnomAD alleles (R68T 18.4× EAS, H95Q/N, K117N 16.9× SAS, K117R 56× ASJ, T58I 27× FIN) & 85 base-editor-blind transversions", th['cyan'])
+        "• Best G12C OFF+ON Pairs: Sotorasib + RMC-6291 (-98.4%, 1 escape) | Sotorasib + RMC-6236 (-94.4%, 2 escapes) | Divarasib + RMC-6236 (-83.9%)\n• Best G12D Dual+ON Pair: MRTX1133 + RMC-6236 (-82.6%, leaving only Y64) | Avoid Switch-II + Switch-II pairs (only -9.3% to -19.5%)\n• Screen germline gnomAD alleles (R68T 18.4× EAS, H95Q/N, K117N 16.9× SAS, K117R 56× ASJ, T58I 27× FIN) & 81 base-editor-blind transversions", th['cyan'])
 
     fig.savefig(f"{FIG_D if dark else FIG_L}/f5_two_axis_kras_triage_{'dark' if dark else 'light'}.png", dpi=220, bbox_inches='tight', facecolor=th['bg'])
     plt.close(fig)

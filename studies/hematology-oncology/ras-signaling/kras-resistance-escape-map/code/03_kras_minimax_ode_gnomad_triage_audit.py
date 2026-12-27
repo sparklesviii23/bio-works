@@ -11,12 +11,13 @@ Master analysis for the KRAS G12C / G12D / Pan-RAS 3D Resistance-Escape Map:
   7. Unified Two-Axis Clinical Resistance Triage Matrix (Axis 1 On-Target + Axis 2 Non-Genetic/Bypass).
 """
 import os, math
+from pathlib import Path
 import numpy as np
 import pandas as pd
 from itertools import combinations
 from sklearn.metrics import roc_auc_score
 
-BASE = "/Users/vii/Documents/papers/project 1/kras-resistance-escape-map"
+BASE = str(Path(__file__).resolve().parent.parent)
 OUT = f"{BASE}/results/final"
 os.makedirs(OUT, exist_ok=True)
 
