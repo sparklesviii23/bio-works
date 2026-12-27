@@ -3,7 +3,7 @@
 **Author:** Pomirleanu Vlad-Andrei  
 **Paper:** [paper/main.pdf](paper/main.pdf) ([LaTeX source](paper/main.tex))  
 **Formal Proofs:** [lean/LeukemiaPhysics.lean](lean/LeukemiaPhysics.lean) (12 Lean 4 theorems, 0 `sorry`, 0 custom axioms)  
-**Offline Hospital Checker:** [checker/umfst_leukemia_checker.py](checker/umfst_leukemia_checker.py)
+**Checker:** [checker/umfst_leukemia_checker.py](checker/umfst_leukemia_checker.py)
 
 ---
 
