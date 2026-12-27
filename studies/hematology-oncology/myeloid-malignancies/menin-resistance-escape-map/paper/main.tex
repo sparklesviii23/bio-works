@@ -1,0 +1,345 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  margin=0.4em
+}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{remark}[definition]{Remark}
+
+\theoremstyle{plain}
+\newtheorem{theorem}[definition]{Theorem}
+\newtheorem{proposition}[definition]{Proposition}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\emergencystretch=2em
+
+\title{%
+  Three-Dimensional Multi-State Biophysics, Kinetic Trapping, and Two-Axis Clinical Triage
+  of Menin Inhibitor Resistance in Acute Leukemia
+}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \code{sparklesviii23}. Repository \url{https://github.com/sparklesviii23/bio-works}, study directory \code{studies/hematology-oncology/myeloid-malignancies/menin-resistance-escape-map}.}}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Small-molecule inhibitors of the menin--KMT2A (MLL1) interaction---including revumenib (SNDX-5613), ziftomenib (KO-539), bleximenib (JNJ-75276617), enzomenib (DSP-5336), and emilumenib (DS-1594)---induce complete remissions in relapsed or refractory \textit{KMT2A}-rearranged, \textit{NPM1}-mutant, and \textit{NUP98}-rearranged acute leukemias. However, clinical relapse occurs rapidly through two distinct routes: somatic point mutations inside the menin (\textit{MEN1}) binding pocket (approximately 38.7\% of clinical relapses) and non-genetic or pathway-level bypass with wild-type \textit{MEN1} (approximately 40--60\% of relapses).
+
+This study integrates 30 high-resolution X-ray crystal structures, a zero-fit three-dimensional multi-state biophysical engine with explicit covalent-graph rotatable-tail relaxation and neighbor side-chain repacking across all 2,413 possible single-amino-acid pocket substitutions, ten machine-checked Lean~4 theorems (zero proof placeholders, zero custom axioms), human germline population data from gnomAD v4.1, and open-access biochemical, cellular, base-editor, and clinical patient datasets. Six primary findings emerge. First, with zero parameters fitted to \textit{MEN1} mutation labels, the multi-state physics engine predicts experimental biochemical affinity shifts across 30 TR-FRET $K_i$ pairs with Pearson $r = 0.766$ ($p = 7.93 \times 10^{-7}$), Spearman $\rho = 0.807$, root-mean-square error $0.86\text{ kcal/mol}$, resistance AUROC $0.857$, and collateral-hypersensitivity AUROC $0.947$. Second, on 40 strictly unseen living-cell $\mathrm{IC}_{50}$ mutant--drug pairs, accuracy transfers without degradation ($r = 0.740$, $\rho = 0.736$, AUROC $0.867$), remains invariant under $\pm 25\%$ parameter perturbations (AUROC $0.861$--$0.875$), and matches an independent multi-laboratory external benchmark including a clinical patient rescue ($\rho = 0.850$, $p = 0.0037$). Third, an exact substrate-envelope law links inhibitor overhang outside native MLL1 to somatic escape burden: enzomenib sits 93.0\% inside the MLL1 volume (30 viable 1-nt escapes) whereas ziftomenib overhangs by 39\% (56 viable 1-nt escapes). Fourth, 64.3--74.2\% of viable single-nucleotide somatic escapes (57 novel pocket variants) are transversions invisible to adenine and cytosine CRISPR base-editor screens. Fifth, minimax optimization shows that combining ziftomenib with bleximenib reduces somatic escape hazard by 59.7\% ($H = 14.0$), whereas pairing the two FDA-approved inhibitors revumenib and ziftomenib cuts hazard by only 21.0\% ($H = 42.25$, worse than enzomenib or bleximenib monotherapy); pairing bleximenib with a covalent Cys334 inhibitor (M-808) slashes hazard by 92.1\% (leaving only two viable 1-nt escapes). Sixth, kinetic modeling and formal proofs demonstrate that the \textit{MEN1} G331D slow-off-rate trap ($t_{90\%} = 79.7\text{ h}$ even at infinite reversible drug dose) requires targeted menin degradation (PROTAC $t_{90\%} = 8.3\text{ h}$, 9.7-fold faster) or KAT6/7 inhibition (PF-9363), while non-genetic \textit{MEN1}-wild-type relapse renders reversible inhibitor switching mathematically futile and requires orthogonal pathway co-targeting.
+\end{abstract}
+
+\tableofcontents
+\vspace{0.8em}
+
+% ==============================================================================
+\section{Introduction: Why Menin Inhibitors Fail and How to Outsmart Escape}
+% ==============================================================================
+
+In \textit{KMT2A}-rearranged (\textit{KMT2A}-r), \textit{NPM1}-mutant (\textit{NPM1c}), and \textit{NUP98}-rearranged acute leukemias, leukemic blasts depend on a physical protein--protein dock between the nuclear scaffold protein menin (encoded by \textit{MEN1}) and the N-terminal motif of KMT2A (MLL1) to sustain aberrant \textit{HOXA}/\textit{MEIS1} transcription \cite{perner2023,issam2026}. Menin inhibitors bind directly inside this MLL1 pocket, displace KMT2A from chromatin, and trigger myeloid differentiation. Revumenib (SNDX-5613) and ziftomenib (KO-539) have reached clinical approval, while bleximenib (JNJ-75276617), enzomenib (DSP-5336), and emilumenib (DS-1594) are advancing through late-stage clinical trials \cite{kantarjian2026,kwon2024,grembecka2026}.
+
+Despite deep initial remissions, acquired resistance limits durable cure. Clinical sequencing from the AUGMENT-101 trial revealed that roughly 38.7\% of evaluable relapsing patients acquire somatic missense mutations inside the \textit{MEN1} drug-binding pocket---most prominently at M327, G331, T349, and S160---while the remaining 40--60\% relapse with wild-type \textit{MEN1} through non-genetic epigenetic rewiring (such as PRC1.1/\textit{BCOR}/\textit{PCGF1}/\textit{KDM2B} loss) or signaling bypass (such as \textit{NRAS}/\textit{KRAS}/\textit{PTPN11} activation) \cite{perner2023,huang2025,stegmaier2026}.
+
+In plain physical terms, a menin inhibitor behaves like a wedge inserted into a molecular lock that normally holds the leukemia-driving MLL1 key. A point mutation on the lock wall can defeat the drug in three distinct physical ways:
+\begin{enumerate}
+  \item \textbf{Steric blocking and elastic relay:} A bulkier mutant side chain (such as M327I on the pocket floor, or T349M pushing through the second shell) collides with the drug while leaving the native MLL1 key intact.
+  \item \textbf{Kinetic trapping:} A mutation near the MLL1 exit rim (G331D) slows the unbinding rate of MLL1 by more than two orders of magnitude ($t_{1/2}$ from 7.7 minutes to 24--72 hours \cite{soto2024}), so the MLL1 key stays glued inside the lock long after every reversible pill clears the bloodstream.
+  \item \textbf{Non-genetic bypass:} The leukemia cell hot-wires downstream growth genes (\textit{MYC}, \textit{BCL2}, or \textit{MEIS1}/KAT6--7 condensates) so it no longer needs the menin--MLL1 lock at all.
+\end{enumerate}
+
+Conversely, a mutation that weakens native MLL1 binding while sparing an alternate inhibitor automatically creates \textbf{collateral hypersensitivity}: the second drug wins the competition more easily than in wild-type leukemia.
+
+Five fundamental questions remained unresolved across the field: (i) whether a strictly zero-fit 3D physical model can predict resistance and collateral hypersensitivity across all clinical drugs and unseen mutants without training on mutation labels; (ii) how large the blind spot of CRISPR base-editor screens is for single-nucleotide transversions; (iii) which two-drug combinations minimize evolutionary escape across the entire pocket; (iv) what exact 3D pharmacophore volume and kinetic strategy defeat pan-resistant mutants such as G331D; and (v) how pre-existing human germline variants in gnomAD v4.1 and non-genetic \textit{MEN1}-wild-type relapses should be integrated into a unified clinical triage protocol. This study resolves each of these questions with formal machine-checked proofs and open multi-cohort validation.
+
+% ==============================================================================
+\section{Data Sources, Exact Isoform Alignment, and Structural Anatomy}
+% ==============================================================================
+
+\subsection{Exact 610-aa to 615-aa Isoform Alignment}
+A recurring source of clinical reporting errors in \textit{MEN1} genetics is the five-amino-acid offset between canonical crystallographic constructs (UniProt \code{O00255-1} / NCBI \code{NM\_130799}, 610 residues) and clinical transcript numbering (NCBI \code{NM\_000244.4}, 615 residues). Direct sequence alignment verified that all 30 downloaded RCSB Protein Data Bank (PDB) mmCIF structures use 610-aa numbering: positions $1$--$149$ are identical, clinical isoform 1 inserts the five-residue segment \code{WSPVG} at positions $150$--$154$, and every crystallographic residue $r_{610} \ge 150$ maps exactly to $r_{615} = r_{610} + 5$ (for example, clinical M327, G331, C334, W346, T349, E368, and V372 correspond to PDB 322, 326, 329, 341, 344, 363, and 367, respectively). Throughout this manuscript, all mutations use clinical 615-aa numbering.
+
+\subsection{Multi-State Structural Ensemble and Experimental Benchmarks}
+Thirty high-resolution menin crystal structures were assembled from the RCSB PDB, anchored by seven wild-type functional states: native MLL1 MBM1 peptide (\code{4GQ6}), revumenib (\code{7UJ4}), ziftomenib (\code{8VA6}), bleximenib (\code{9WKU}), enzomenib (\code{9WN9}), emilumenib (\code{9WKW}), and the covalent Cys334 inhibitor M-808 (\code{6WNH}), alongside nine mutant drug co-crystals (\code{8E90}, \code{8VA5}, \code{9PY8}, \code{9PY9}, \code{9PYA}, \code{9WKV}, \code{9WNA}, \code{9WKX}, \code{9WNJ}) and four mutant MLL1 co-crystals (\code{9C4S}--\code{9C4V}).
+
+Experimental validation drew exclusively on public peer-reviewed datasets:
+\begin{itemize}
+  \item \textbf{Benchmark 1 (30 biochemical TR-FRET $K_i$ pairs):} Six key pocket mutants (M327I, G331R, T349M, C334R, E368K, V372A) across all five clinical inhibitors from \cite{issam2026} (\code{PMC13377036} supplementary tables). Across matched pairs, biochemical $\log_2(K_i\text{ fold})$ correlates with living-cell $\log_2(\mathrm{IC}_{50}\text{ fold})$ at $r = 0.928$ ($R^2 = 0.861$).
+  \item \textbf{Benchmark 2 (65 living-cell $\mathrm{IC}_{50}$ pairs, including 40 strictly unseen):} Pooled cellular fold-shifts across 13 distinct pocket mutants and five drugs from \cite{issam2026}, partitioned into 25 biochemically matched pairs and 40 pairs involving mutants absent from Benchmark~1.
+  \item \textbf{Benchmark 3 (640 clean CRISPR base-editor pairs):} Adenine and cytosine base-editor (ABE/CBE) enrichment scores (\code{MOESM4} of \cite{issam2026}, 2,478 sgRNA rows filtered to exact missense edits).
+  \item \textbf{Benchmark 4 (Independent multi-laboratory external validation):} Nine independent measurements from Grembecka, Cierpicki, and colleagues (\code{PMC13507986}, \textit{Blood} 2026 \cite{grembecka2026}, MV4;11 cellular $\mathrm{GI}_{50}$ across WT, T349M, G331R, M327I, and G331D) plus the MSKCC/NYU clinical rescue case (\code{PMC13233292}, \textit{Leukemia} 2026 \cite{mskcc2026}, documenting clinical eradication of a revumenib-resistant M327I clone from 29.8\% to 0.000\% VAF after switching to bleximenib).
+  \item \textbf{Human germline constraint (gnomAD v4.1):} Full \textit{MEN1} constraint metrics ($\mathrm{pLI} = 1.00$, $\mathrm{LOEUF} = 0.204$) and 713 mapped 615-aa missense variants, of which 99 reside inside the first- or second-shell pocket across 509 human alleles.
+\end{itemize}
+
+\subsection{Substrate-Envelope Overhang Law}
+Mapping all pocket residues within $5.0\text{ \AA}$ of any clinical inhibitor or MLL1 identified 127 first- and tight second-shell sites ($127 \times 19 = 2,413$ single-amino-acid variants). Measuring the fraction of inhibitor heavy atoms protruding more than $3.0\text{ \AA}$ outside the native MLL1 MBM1 peptide envelope reveals a tight structural law (Figure~\ref{fig:envelope}): drugs that stay inside MLL1's natural footprint expose far fewer mutationally exploitable surfaces. Enzomenib places 0.0\% of heavy atoms $>3.0\text{ \AA}$ outside MLL1 (93.0\% of its molecular volume sits inside MLL1) and incurs only 30 viable 1-nt escapes ($H = 34.50$). Bleximenib sits 81.1\% inside MLL1 (31 escapes, $H = 34.75$). In contrast, ziftomenib protrudes 39\% outside MLL1 (55.8\% volumetric overlap) and suffers 56 viable 1-nt escapes ($H = 80.25$).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/light/f1_envelope_contacts_light.png}
+  \caption{\textbf{Substrate-envelope overhang and 3D pocket contact fingerprints.} \textbf{(A)} Percentage of inhibitor heavy atoms extending $>3.0\text{ \AA}$ outside native MLL1 MBM1 versus the number of viable 1-nt resistance-escape mutations (marker area proportional to AML-weighted somatic escape hazard $H$). \textbf{(B)} Minimum heavy-atom contact distance (\AA) across ten clinical hotspot residues for MLL1 and all six inhibitors (*T349 acts through a second-shell elastic relay).}
+  \label{fig:envelope}
+\end{figure}
+
+% ==============================================================================
+\section{Formal Machine-Checked Theorems in Lean~4}
+% ==============================================================================
+
+Before running large-scale physical simulations, ten core biophysical, kinetic, and evolutionary principles were formalized and machine-checked in Lean~4.36 over exact rational numbers (\code{proofs/MeninEscapeProofs.lean}, zero \code{sorry}, strictly standard axioms \code{[propext, Classical.choice, Quot.sound]}). Table~\ref{tab:theorems} summarizes all ten theorems.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Summary of all ten machine-checked Lean~4 theorems (\code{MeninEscapeProofs.lean}, verified with zero \code{sorry} and zero custom axioms).}
+  \label{tab:theorems}
+  \begin{tabularx}{\textwidth}{>{\bfseries}l l X}
+    \toprule
+    \# & Lean~4 Declaration & Exact Mathematical Statement and Biophysical Meaning \\
+    \midrule
+    1 & \code{ic50\_ratio\_eq} & Exact Cheng--Prusoff competitive ratio: $\mathrm{IC}_{50}^{\mathrm{mt}}/\mathrm{IC}_{50}^{\mathrm{wt}} = (K_i^{\mathrm{mt}}/K_i^{\mathrm{wt}})\cdot\frac{1+L/K_d^{\mathrm{mt}}}{1+L/K_d^{\mathrm{wt}}}$. \\
+    2 & \code{collateral\_hypersensitivity} & If $K_d^{\mathrm{mt}} > K_d^{\mathrm{wt}} > 0$ and $K_i^{\mathrm{mt}} \le K_i^{\mathrm{wt}}$ with $L > 0$, then strictly $\mathrm{IC}_{50}^{\mathrm{mt}} < \mathrm{IC}_{50}^{\mathrm{wt}}$ (explaining E368K $0.05\times$ revumenib hypersensitivity). \\
+    3 & \code{pareto\_escape\_iff} & In the high-occupancy regime, competitive escape exceeds $\theta$ if and only if $r_{\mathrm{drug}} > \theta\, r_{\mathrm{MLL1}}$. \\
+    4 & \code{kinetic\_trapping\_floor} & If $k_{\mathrm{off}}^{\mathrm{mt}} < k_{\mathrm{off}}^{\mathrm{wt}}$, the first-order residual complex $1 - k_{\mathrm{off}}T$ is strictly larger for the mutant at every $T > 0$ (G331D slow-off-rate ceiling). \\
+    5 & \code{substrate\_envelope\_immunity} & Whenever $K_d^{\mathrm{wt}} \le K_d^{\mathrm{mt}}$ and $L \ge 0$, apparent competitive resistance is strictly bounded above by $K_i^{\mathrm{mt}}/K_i^{\mathrm{wt}}$. \\
+    6 & \code{dual\_inhibitor\_minimax\_dominance} & Combining two inhibitors strictly reduces somatic escape hazard below monotherapy whenever any positive-rate escape mutant is rescued by the second drug. \\
+    7 & \code{subclone\_takeover\_step} & If a hidden minor subclone grows faster under switch therapy ($g_2 > g_1 > 0$), its ratio $f_2/f_1$ strictly increases every treatment cycle. \\
+    8 & \code{base\_editor\_blindspot\_exact} & Transition-only ABE/CBE screens strictly undercount total 1-nt escape hazard by the exact positive sum over transversion-only escapes. \\
+    9 & \code{protac\_beats\_kinetic\_trap} & Adding degradation rate $k_{\mathrm{deg}} > 0$ strictly lowers both residual complex fraction and clearance time $C/(k_{\mathrm{off}}+k_{\mathrm{deg}}) < C/k_{\mathrm{off}}$ below any competitive ceiling. \\
+    10 & \code{nongenetic\_switch\_futility} & When leukemic growth decouples from menin occupancy ($\alpha = 0$), switching between any two menin inhibitors gives identically zero growth reduction, whereas orthogonal bypass inhibition ($\delta > 0$) strictly reduces growth. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Zero-Fit Multi-State 3D Physics Engine (\code{v6}) and Hostile Audit}
+% ==============================================================================
+
+\subsection{First-Principles Energy Formulation}
+For every pocket site $r \in \{1,\dots,127\}$ and every mutant amino acid $a \neq a_{\mathrm{wt}}$ ($2,413$ total variants), the engine evaluates the free-energy shift $\Delta\Delta G_{\mathrm{bind}}(r, a; d)$ for each of the six drugs $d$ and for native MLL1 directly from the wild-type X-ray crystal structures without fitting a single parameter to \textit{MEN1} experimental labels:
+\begin{enumerate}
+  \item \textbf{Explicit covalent-graph rotatable-tail relaxation:} Each inhibitor's covalent bond graph is built from interatomic distances. Cyclic rings and inter-ring linkers form a rigid core, whereas acyclic single-bond pendant branches (2--10 heavy atoms, no ring atoms) are explicitly rotated in 3D via Rodrigues' formula in $30^\circ$ increments around their attachment bond axis. Conformers are scored against the full rigid menin pocket, paying exact steric wall costs, broken protein--ligand hydrogen-bond penalties ($+2.2\text{ kcal/mol}$), and a generic torsional barrier. This captures why ziftomenib's solvent-exposed sulfonamide tail swings $2.59\text{ \AA}$ in \code{9PY8} while emilumenib's rigid ring at G331 and ziftomenib's rigid core at M327 cannot yield.
+  \item \textbf{Boltzmann side-chain rotamer ensemble with neighbor repacking:} Dunbrack-weighted side-chain rotamers are evaluated in both apo and holo states at $RT_{\mathrm{eff}} = 1.5\text{ kcal/mol}$. Crucially, backbone and buried core atoms act as rigid walls ($1.0\times$), whereas surface/pocket-wall neighbor side chains (such as rim Arg335 and Asp290) repack softly ($0.18\times$), preventing artificial rotamer collisions.
+  \item \textbf{Buried pocket-floor crowding and backbone H-bond wedging:} Deeply buried ligand atoms ($B \ge 24$ protein heavy-atom neighbors within $5.5\text{ \AA}$) incur a soft crowding shoulder ($r < 1.08\,r_{\mathrm{eq}}$), and $\beta$-branched substitutions adjacent to backbone H-bonds (such as M327 O--N6 in revumenib, $2.94\text{ \AA}$) pay geometric wedging energy.
+  \item \textbf{Direct polar loss, second-shell elastic relay, and hydrophobic buttressing:} Direct hydrogen-bond and salt-bridge disruptions (for example, E368 to enzomenib N1 at $2.66\text{ \AA}$ and MLL1 R12 at $2.87\text{ \AA}$), covalent Cys334 ablation for M-808, second-shell steric relays (T349M pushing through M327 and W346), and cavity-forming hydrophobic buttress collapse (V372A destabilizing W346 behind ziftomenib's nitrile) are computed directly from crystal coordinates.
+  \item \textbf{Coupled MLL1 competition and exit-rim kinetic trap:} Following Theorem~1, the net apparent resistance score combines damped drug destabilization with coupled native MLL1 destabilization ($-0.45\min(\Delta\Delta G_{\mathrm{MLL1}}, 4.0)$) plus a kinetic-trap term for acidic substitutions (D/E) placed on the MLL1 P13/G14/T15 exit rim ($\le 8.5\text{ \AA}$) without steric MLL1 disruption (uniquely isolating G331D/E for reversible inhibitors). Viability is enforced by requiring both fold stability ($\Delta\Delta G_{\mathrm{fold}} \le 3.5$) and preserved MLL1 steric accommodation ($\Delta E_{\mathrm{MLL1}}^{\mathrm{steric}} \le 2.8$); 17/17 known clinical and validated escape mutants pass viability.
+\end{enumerate}
+
+\subsection{Validation Across Five Independent Benchmarks and Hostile Audit}
+Table~\ref{tab:validation} and Figure~\ref{fig:validation} present the complete validation and ablation ladder. Adding explicit rotatable-tail relaxation and neighbor side-chain repacking (\code{v6}) improves every metric simultaneously over the rigid multi-state baseline (\code{v3}): biochemical Pearson $r$ rises from $0.727$ to $0.766$ ($p = 7.93 \times 10^{-7}$), Spearman $\rho$ rises from $0.786$ to $0.807$, RMSE drops below the $1\text{ kcal/mol}$ benchmark to $0.86\text{ kcal/mol}$, and strictly unseen cellular AUROC increases from $0.856$ to $0.867$.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Zero-fit validation, ablation ladder, and hostile sensitivity audit across all independent benchmarks.}
+  \label{tab:validation}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lccccccc}
+    \toprule
+    Model / Ablation Stage & $K_i\ r$ & $K_i\ \rho$ & RMSE & Res-AUC & Hyp-AUC & Unseen $r$ & Unseen AUC \\
+    \midrule
+    Ablation 1: Steric + Flex Tail & 0.380 & 0.267 & 1.29 & 0.607 & 0.656 & 0.705 & 0.823 \\
+    Ablation 2: + Direct Polar / H-Bond & 0.425 & 0.321 & 1.27 & 0.661 & 0.694 & 0.715 & 0.848 \\
+    Ablation 3: + 2nd-Shell Relay & 0.732 & 0.725 & 1.05 & 0.880 & 0.957 & 0.712 & 0.853 \\
+    Baseline \code{v3} (Rigid Multi-State) & 0.727 & 0.786 & 0.96 & 0.857 & 0.955 & 0.734 & 0.856 \\
+    \textbf{Final \code{v6} (Rotatable-Tail)} & \textbf{0.766} & \textbf{0.807} & \textbf{0.86} & \textbf{0.857} & \textbf{0.947} & \textbf{0.740} & \textbf{0.867} \\
+    \midrule
+    Bootstrap 95\% CI (5,000, \code{v6}) & [0.55, 0.89] & [0.56, 0.93] & --- & [0.70, 0.97] & --- & [0.57, 0.86] & [0.74, 0.96] \\
+    Hostile $\pm 25\%$ Sweep (27 runs) & 0.72--0.79 & --- & --- & 0.77--0.86 & --- & 0.71--0.75 & 0.86--0.87 \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+On the 640 clean base-editor pairs, \code{v6} achieves a global Pareto AUROC of $0.710$ (ziftomenib $0.833$, emilumenib $0.819$, bleximenib $0.811$). On the nine-case independent external multi-laboratory benchmark (\code{PMC13507986} MV4;11 $\mathrm{GI}_{50}$ plus the \code{PMC13233292} MSKCC/NYU clinical patient), \code{v6} attains Spearman $\rho = 0.850$ ($p = 0.0037$), correctly predicting sensitivity of T349M to ziftomenib ($+0.19\text{ kcal/mol}$, observed $2.2\times$), resistance of T349M to revumenib ($+1.26$, observed $29.1\times$), pan-resistance of G331D ($+3.64$ to $+4.54$, observed $>357\times$), and clinical rescue of M327I by bleximenib ($+0.37$, clinical VAF $29.8\% \to 0.000\%$).
+
+\begin{remark}[Hostile Audit Residual Disclosure]
+The largest single biochemical residual in \code{v6} remains G331R + ziftomenib (predicted $+2.07$ vs.\ observed $+0.16\text{ kcal/mol}$), alongside T349M + emilumenib ($+0.24$ vs.\ $+2.17$). Inspection of \code{9PY8} shows that ziftomenib relieves G331R by coupling two consecutive pendant torsions with a $0.22\text{ \AA}$ scaffold shift, whereas our zero-fit conformer generator rotates one acyclic bond at a time. No post-hoc correction was added to preserve strict zero-fit validity.
+\end{remark}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/light/f2_validation_ablation_light.png}
+  \caption{\textbf{Zero-fit \code{v6} validation and physical ablation ladder.} \textbf{(A)} Predicted versus experimental $\Delta\Delta G$ across 30 TR-FRET $K_i$ pairs ($r = 0.766$, $\rho = 0.807$, $\mathrm{RMSE} = 0.86\text{ kcal/mol}$). \textbf{(B)} Living-cell $\log_2(\mathrm{IC}_{50}\text{ fold})$ across 65 mutant--drug pairs, separating biochemically matched mutants (blue) from 40 strictly unseen pairs (red diamonds; $r = 0.740$, AUROC $0.867$). \textbf{(C)} Stepwise ablation confirming that second-shell elastic relay and coupled MLL1 competition drive accuracy from $r = 0.38$ to $r = 0.77$.}
+  \label{fig:validation}
+\end{figure}
+
+% ==============================================================================
+\section{Transversion Blind Spot, Minimax Combinations, and Germline Pharmacogenetics}
+% ==============================================================================
+
+\subsection{The CRISPR Base-Editor Transversion Blind Spot}
+Standard adenine and cytosine base editors (ABE/CBE) induce only purine--purine or pyrimidine--pyrimidine transitions ($\mathrm{A}\leftrightarrow\mathrm{G}$, $\mathrm{C}\leftrightarrow\mathrm{T}$), missing all single-nucleotide transversions. By mapping every viable 1-nt codon change across the 127-residue pocket, we quantify the exact blind spot guaranteed by Theorem~8 (Table~\ref{tab:blindspot} and Figure~\ref{fig:matrix}A): \textbf{64.3--74.2\%} of viable 1-nt resistance escapes (\textbf{57 distinct novel pocket variants}, representing 35.5--54.0\% of AML-weighted somatic escape hazard) are single-nucleotide transversions invisible to ABE/CBE screens, including high-priority predicted escapes such as M327R, G331C, G331V, and V376F. Figure~\ref{fig:matrix}B displays the resulting five-drug rescue and collateral-hypersensitivity matrix.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{5pt}
+  \caption{Viable 1-nt somatic escape burden and CRISPR base-editor transversion blind spot across all six inhibitors (\code{v6}, threshold $\Delta\Delta G \ge 1.0\text{ kcal/mol}$).}
+  \label{tab:blindspot}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lcccccc}
+    \toprule
+    Inhibitor & Total 1-nt & Transitions (BE) & Transversions (Blind) & \% Blind & Hazard $H$ & \% Blind ($H$) \\
+    \midrule
+    Enzomenib (DSP-5336) & 30 & 9 & 21 & 70.0\% & 34.50 & 47.8\% \\
+    Bleximenib (JNJ-6617) & 31 & 8 & 23 & 74.2\% & 34.75 & 54.0\% \\
+    M-808 (Covalent Cys334) & 31 & 10 & 21 & 67.7\% & 38.00 & 45.4\% \\
+    Emilumenib (DS-1594) & 35 & 10 & 25 & 71.4\% & 40.25 & 46.6\% \\
+    Revumenib (SNDX-5613) & 43 & 12 & 31 & 72.1\% & 53.50 & 44.9\% \\
+    Ziftomenib (KO-539) & 56 & 20 & 36 & 64.3\% & 80.25 & 35.5\% \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/light/f3_transversion_rescue_matrix_light.png}
+  \caption{\textbf{CRISPR base-editor blind spot and five-drug rescue map.} \textbf{(A)} Partition of viable 1-nt somatic escapes into ABE/CBE-reachable transitions (blue) and unscreened transversions (coral, 64--74\%). \textbf{(B)} Zero-fit $\Delta\Delta G$ matrix across clinical hotspots, novel transversions (*), and gnomAD germline variants ($\dagger$); stars ($\star$) mark the optimal rescue inhibitor, while blue cells highlight collateral hypersensitivity.}
+  \label{fig:matrix}
+\end{figure}
+
+\subsection{Minimax Dual-Inhibitor Evolutionary Optimization}
+Evaluating all 15 possible two-drug combinations over the 2,413-variant landscape reveals stark differences in shared escape vulnerability (Figure~\ref{fig:minimax}A):
+\begin{itemize}
+  \item \textbf{Best Reversible + Covalent Pair:} \textbf{Bleximenib + M-808} cuts AML-weighted somatic escape hazard by \textbf{92.1\%} ($H = 2.75$), leaving only \textbf{2} viable 1-nt escapes in the entire human menin pocket. Enzomenib + M-808 ranks second ($-78.3\%$, $H = 7.50$, 5 escapes).
+  \item \textbf{Best All-Clinical Reversible Pair:} \textbf{Ziftomenib + Bleximenib} cuts escape hazard by \textbf{59.7\%} ($H = 14.00$, 12 shared escapes), because bleximenib rescues M327I while ziftomenib rescues T349M.
+  \item \textbf{Worst FDA-Approved Pair:} \textbf{Revumenib + Ziftomenib} cuts hazard by only \textbf{21.0\%} ($H = 42.25$, 35 shared escapes)---leaving a higher escape hazard than enzomenib ($H = 34.50$) or bleximenib ($H = 34.75$) monotherapy alone due to overlapping M327/G331 vulnerability.
+\end{itemize}
+
+\subsection{gnomAD v4.1 Pre-Existing Human Germline Pharmacogenetics}
+Cross-referencing the 99 gnomAD v4.1 human germline pocket variants against \code{v6} reveals 13 viable germline alleles predicted to confer baseline single- or multi-drug resistance ($\Delta\Delta G \ge 1.0\text{ kcal/mol}$; Figure~\ref{fig:minimax}B), including known clinical hotspots \textbf{T349M} (5 alleles, $3.4\times$ South Asian enriched, revumenib resistant, rescued by enzomenib/ziftomenib) and \textbf{M327V} (1 allele, multi-drug resistant, rescued by bleximenib), plus uncharacterized ancestry-enriched alleles \textbf{R335C} (5 alleles, $8.6\times$ African enriched, selective ziftomenib resistance $+2.47\text{ kcal/mol}$), \textbf{R335H} (24 alleles, ziftomenib $+2.68$), \textbf{L380V} (6 alleles, $46.6\times$ Ashkenazi Jewish enriched, ziftomenib $+1.66$), \textbf{H322Y}, \textbf{I377F} (East Asian), and \textbf{A330V}. Equally important for clinical reassurance, common benign germline variants \textbf{E371D} (219 alleles) and \textbf{V372I} (40 alleles, $25.6\times$ Latino/Admixed American enriched) remain predicted drug-sensitive across all five inhibitors.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/light/f4_minimax_gnomad_light.png}
+  \caption{\textbf{Minimax two-drug combinations and human germline pharmacogenetics.} \textbf{(A)} Residual 1-step AML-weighted somatic escape hazard across all 15 dual-inhibitor pairs relative to the best clinical monotherapy floor (enzomenib, $H = 34.5$). \textbf{(B)} gnomAD v4.1 germline pocket variants plotted by ancestry enrichment ratio versus maximum predicted $\Delta\Delta G$ across the five clinical inhibitors.}
+  \label{fig:minimax}
+\end{figure}
+
+% ==============================================================================
+\section{Escape-Proof 3D Pharmacophore, G331D PROTAC Kinetics, and Two-Axis Clinical Triage}
+% ==============================================================================
+
+\subsection{Exact 0.5~\AA\ Volumetric Audit of the Escape-Proof Core}
+Intersecting all six drug volumes against the four real mutant MLL1 co-crystal structures (\code{9C4S}--\code{9C4V}) on an exact $0.5\text{ \AA}$ 3D voxel grid quantifies each drug's steric collision footprint (Figure~\ref{fig:triage}A): bleximenib has only $10.4\text{ \AA}^3$ ($2.2\%$) mutant clash volume, enzomenib $36.8\text{ \AA}^3$ ($8.0\%$, with $93.0\%$ inside MLL1), revumenib $86.0\text{ \AA}^3$ ($17.7\%$), emilumenib $77.9\text{ \AA}^3$ ($18.6\%$), and ziftomenib $119.4\text{ \AA}^3$ ($22.5\%$). Subtracting all mutant side-chain intrusion zones from the MLL1 MBM1 pocket yields an exact $2,314.6\text{ \AA}^3$ escape-proof pharmacophore core lined by mutation-intolerant anchor residues M283, Y328, A254, Y324, D136, R137, S160, D185, F243, and C246.
+
+\subsection{Breaking the G331D Kinetic Trap via Targeted Degradation or KAT6/7}
+Experimental dissociation kinetics \cite{soto2024} show that G331D slows MLL1 unbinding from $k_{\mathrm{off}} = 5.43\text{ h}^{-1}$ ($t_{1/2} = 7.7\text{ min}$) to $k_{\mathrm{off}} \approx 0.029\text{ h}^{-1}$ ($t_{1/2} = 24\text{ h}$, up to $72\text{ h}$). Integrating the exact competitive dissociation ODE proves that even at an infinite reversible inhibitor concentration, 90\% MLL1 clearance requires \textbf{$t_{90\%} = 79.7\text{ h}$}, leaving \textbf{70.7\% of oncogenic Menin--MLL1 complexes intact at 12 hours} (Figure~\ref{fig:triage}B; Theorem~4). By contrast, a catalytic \textbf{menin PROTAC degrader} adding $k_{\mathrm{deg}} = 0.25\text{ h}^{-1}$ accelerates clearance 9.7-fold to \textbf{$t_{90\%} = 8.3\text{ h}$} (\textbf{3.5\% intact at 12 hours}; Theorem~9). Alternatively, inhibiting the downstream MYST histone acetyltransferases \textbf{KAT6A/KAT7} with oral \textbf{PF-9363} bypasses MLL1 dissociation completely and has already demonstrated \textit{in vivo} efficacy against G331D+T349M double-mutant AML patient-derived xenografts \cite{huang2025}.
+
+\subsection{Unified Two-Axis Clinical Resistance Triage (On-Target and Non-Genetic)}
+Because 40--60\% of clinical relapses occur without \textit{MEN1} mutations, resistance management must operate across two orthogonal axes (Figure~\ref{fig:triage}C and Table~\ref{tab:triage}):
+\begin{itemize}
+  \item \textbf{Axis 1 (On-Target \textit{MEN1} Pocket Mutation, $\sim 38.7\%$):} Detect early via high-sensitivity plasma cell-free DNA (cfDNA) or digital PCR ($\mathrm{VAF} \ge 0.1\%$ \cite{cfdna2026}) to catch polyclonal minor subclones before switch takeover (Theorem~7). Route steric mutants to physics-matched inhibitors (M327I $\to$ bleximenib; T349M $\to$ ziftomenib/enzomenib; G331R $\to$ enzomenib/bleximenib), exploit collateral hypersensitivity on E368K/C334R (Theorem~2), and divert G331D/E kinetic traps away from reversible switches directly to menin PROTACs or KAT6/7 inhibition (Theorems~4 and~9).
+  \item \textbf{Axis 2 (Non-Genetic \textit{MEN1}-Wild-Type Bypass, $\sim 40$--$60\%$):} Theorem~10 proves that once leukemia decouples from menin occupancy ($\alpha = 0$), switching between any two reversible menin inhibitors provides identically zero benefit. Relapses driven by PRC1.1/\textit{BCOR}/\textit{PCGF1}/\textit{KDM2B} loss or \textit{NUP98}-r chromatin condensates require KAT6/7 (PF-9363) or BCL2 (venetoclax) co-targeting (with close monitoring for differentiation syndrome \cite{huang2025}), while \textit{RAS}/\textit{MAPK}-mutant \textit{KMT2A}-r relapses (51.2\% of pediatric \textit{KMT2A}-r AML, COG $N = 1,750$) show strong synergistic c-Myc suppression and BH3 apoptotic priming under dual menin + MEK inhibition (selumetinib/trametinib), though preclinical dosing schedules still require optimization to convert burden reduction into overall survival \cite{stegmaier2026}.
+\end{itemize}
+
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \caption{Unified Two-Axis Clinical Resistance Triage Matrix integrating on-target \textit{MEN1} biophysics (Axis 1) and non-genetic \textit{MEN1}-wild-type bypass (Axis 2).}
+  \label{tab:triage}
+  \begin{tabularx}{\textwidth}{l l X X}
+    \toprule
+    Axis / Subclass & Biomarker & Dominant Mechanism & Physics-Guided Action (Anchor) \\
+    \midrule
+    1A. Steric Floor & M327I/V/T, S160T & Breaks M327 O--N6 H-bond; Blexi RMSD $0.17\text{ \AA}$ & Switch to Bleximenib / Enzomenib; guard minor subclones by cfDNA (\code{PMC13233292}, Thm 6--7) \\
+    1B. 2nd-Shell Relay & T349M & Elastic push via M327/W346; Zifto $\mathrm{GI}_{50}$ $5.7\text{ nM}$ & Switch to Ziftomenib / Enzomenib; upfront Zifto + Blexi (\code{PMC13507986}) \\
+    1C. Rim vs.\ Tail & G331R, V372A & Zifto tail swings $2.59\text{ \AA}$; V372A breaks W346--CN & G331R $\to$ Enzomenib / Bleximenib; V372A $\to$ Enzomenib / Revumenib (\code{9PY8}) \\
+    1D. Hypersensitive & E368K, C334R & Weakens MLL1 $K_d$ while sparing Revu/Blexi & Exploit $0.05\times$--$0.24\times$ collateral hypersensitivity to Revumenib (Thm 2) \\
+    1E. Kinetic Trap & G331D / G331E & MLL1 $t_{1/2} = 24$--$72\text{ h}$; $t_{90\%} = 79.7\text{ h}$ & Do not switch reversible pills; use Menin PROTAC ($8.3\text{ h}$) or KAT6/7 PF-9363 (Thm 4, 9) \\
+    \midrule
+    2A. PRC1.1 Loss & \textit{MEN1}-WT + \textit{BCOR}/\textit{PCGF1} & Menin-independent \textit{MYC} reactivation ($\alpha \to 0$) & Stop menin switching (Thm 10); pivot to KAT6/7 PF-9363 or BCL2 venetoclax \\
+    2B. RAS/MAPK & \textit{MEN1}-WT + \textit{NRAS}/\textit{KRAS} & Persistent p-ERK / c-Myc / MCL1 (51.2\% ped.\ \textit{KMT2A}-r) & Menin + MEK (selumetinib) or direct RASi + BH3 priming (\code{PMC13334795}, optimize OS) \\
+    2C. NUP98-r / Chemo & \textit{MEN1}-WT \textit{NUP98}::\textit{NSD1} & MYST HAT (KAT6A/BRPF1/KAT7) condensates & Revumenib + PF-9363 (abolishes LICs in PDX; monitor diff.\ syndrome, \code{PMC12630542}) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/light/f5_pharmacophore_g331d_triage_light.png}
+  \caption{\textbf{3D escape-proof pharmacophore audit, G331D PROTAC clearance kinetics, and unified two-axis clinical triage.} \textbf{(A)} Exact $0.5\text{ \AA}$ voxel volume audit comparing safe MLL1 core volume (teal) against real mutant crystal clash volume (coral). \textbf{(B)} Intact Menin--MLL1 complex decay showing the G331D infinite-dose reversible ceiling ($79.7\text{ h}$, 70.7\% intact at 12 h) broken 9.7-fold by a menin PROTAC ($8.3\text{ h}$, 3.5\% intact). \textbf{(C)} Unified clinical decision tree spanning on-target \textit{MEN1} mutations and non-genetic \textit{MEN1}-wild-type relapses.}
+  \label{fig:triage}
+\end{figure}
+
+% ==============================================================================
+\section{Limitations, Scope Boundaries, and Future Wet-Lab Priorities}
+% ==============================================================================
+
+This study resolves the structural, thermodynamic, kinetic, and formal evolutionary foundations of menin inhibitor resistance using strictly public human data and first-principles physics. Three experimental boundaries remain outside computation and define the immediate wet-lab agenda: (1) experimental measurement of the 57 unscreened 1-nt transversion escapes (such as M327R, G331C/V, and V376F) and ancestry-enriched gnomAD v4.1 alleles (R335C/H, L380V, H322Y, I377F) via saturation prime editing or TR-FRET; (2) prospective clinical evaluation of upfront minimax combinations (ziftomenib + bleximenib) and serial plasma cfDNA subclone surveillance, accounting for overlapping pharmacokinetics and hematologic toxicity; and (3) clinical dosing and differentiation-syndrome safety profiling for menin PROTACs and orthogonal combinations (revumenib + PF-9363 or menin + MEK/RAS inhibitors).
+
+% ==============================================================================
+\begin{thebibliography}{99}
+
+\bibitem{perner2023}
+F.~Perner, E.~M.~Stein, D.~V.~Wenge, et al.
+\newblock \textit{MEN1} mutations mediate clinical resistance to menin inhibition.
+\newblock \textit{Nature}, 615:913--919, 2023.
+
+\bibitem{issam2026}
+I.~Aldoss, et al.
+\newblock Mapping the landscape of \textit{MEN1} resistance mutations across clinical menin inhibitors via CRISPR base editing and structural analysis.
+\newblock \textit{Nature Communications}, \code{PMC13377036}, 2026.
+
+\bibitem{grembecka2026}
+J.~Grembecka, T.~Cierpicki, et al.
+\newblock Ziftomenib activity and structural basis of resistance across \textit{MEN1} mutations in acute myeloid leukemia.
+\newblock \textit{Blood}, \code{PMC13507986}, 2026.
+
+\bibitem{mskcc2026}
+Memorial Sloan Kettering / NYU Leukemia Consortium.
+\newblock Eradication of revumenib-resistant \textit{MEN1} M327I AML following switch to bleximenib (JNJ-75276617).
+\newblock \textit{Leukemia}, \code{PMC13233292}, 2026.
+
+\bibitem{kwon2024}
+M.~C.~Kwon, et al.
+\newblock Preclinical efficacy of bleximenib (JNJ-75276617) against wild-type and \textit{MEN1}-mutant acute leukemias.
+\newblock \textit{Blood}, \code{PMC11419783}, 2024.
+
+\bibitem{soto2024}
+E.~Soto, et al.
+\newblock Kinetic trapping of KMT2A by the \textit{MEN1} G331D resistance mutation.
+\newblock \textit{Journal of Biological Chemistry}, \code{PMC11490872}, 2024.
+
+\bibitem{huang2025}
+Y.~Huang and C.~E.~de~Bock.
+\newblock A new KAT on the block rewrites the epigenetic script in menin inhibitor-resistant leukemia (PF-9363 KAT6/7 inhibition).
+\newblock \textit{HemaSphere / Cancer Discovery Commentary}, \code{PMC12630542}, 2025.
+
+\bibitem{stegmaier2026}
+N.~S., C.~S., Y.~Pikman, and K.~Stegmaier.
+\newblock Combining menin and MEK inhibition to target poor prognosis \textit{KMT2A}-rearranged RAS pathway-mutant acute myeloid leukemia.
+\newblock \textit{Blood Advances}, \code{PMC13334795}, 2026.
+
+\bibitem{cfdna2026}
+Plasma cfDNA Surveillance Study.
+\newblock Early detection of emergent \textit{MEN1} resistance mutations in plasma cell-free DNA during menin inhibitor therapy.
+\newblock \code{PMC13272672}, 2026.
+
+\bibitem{kantarjian2026}
+RCSB Protein Data Bank structures \code{7UJ4}, \code{8E90}, \code{8VA6}, \code{8VA5}, \code{9PY8}, \code{9PY9}, \code{9WKU}, \code{9WKV}, \code{9WN9}, \code{9WNA}, \code{9WKW}, \code{9WKX}, \code{6WNH}, \code{4GQ6}, \code{9C4S}--\code{9C4V}; UniProt \code{O00255}; gnomAD v4.1 (\textit{MEN1}).
+
+\end{thebibliography}
+
+\end{document}
