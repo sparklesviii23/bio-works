@@ -1,0 +1,297 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  margin=0.4em
+}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{remark}[definition]{Remark}
+
+\theoremstyle{plain}
+\newtheorem{theorem}[definition]{Theorem}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\emergencystretch=2em
+
+\title{%
+  Four-State Structural Biophysics, Nucleotide-Cycling Kinetics, and Orthogonal OFF+ON
+  Escape Minimization Across KRAS G12C, G12D, and Pan-RAS Tri-Complex Inhibitors
+}
+\author{Pomirleanu Vlad-Andrei\thanks{GitHub user \code{sparklesviii23}. Repository \url{https://github.com/sparklesviii23/bio-works}, study directory \code{studies/hematology-oncology/ras-signaling/kras-resistance-escape-map}.}}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Direct inhibitors of oncogenic KRAS have transformed the treatment of lung, colorectal, and pancreatic cancers across three distinct structural classes: inactive-state (GDP-bound) covalent Switch-II pocket inhibitors (sotorasib, adagrasib, divarasib), dual-state non-covalent G12D Switch-II inhibitors (MRTX1133), and active-state (GTP-bound) cyclophilin A (CYPA) tri-complex molecular glues (daraxonrasib/RMC-6236 and elironrasib/RMC-6291). Despite substantial clinical responses, acquired resistance emerges rapidly through secondary \textit{KRAS} pocket mutations, nucleotide-cycling hyper-activation, \textit{KRAS} copy-number amplification, and non-genetic or downstream bypass.
+
+This study integrates 18 high-resolution X-ray crystal structures across all three drug classes and native effectors (RAF1-RBD-CRD and SOS1), 3,453 experimental deep mutational scanning (DMS) thermodynamic free-energy measurements (Weng et al., \textit{Nature} 2024), a strictly zero-fit four-state 3D biophysical engine across 1,729 pocket, switch, and nucleotide-cycling substitutions, ten machine-checked Lean~4 theorems (zero proof placeholders, zero custom axioms), and human germline population frequencies from gnomAD v4.1. Six principal results emerge. First, an exact orthogonal effector-envelope law separates drug classes: Switch-II pocket inhibitors exhibit 0.0\% residue overlap (0/27) with native RAF1-RBD, where only 6.0\% of mutations impair RAF1 binding ($>1.0\text{ kcal/mol}$) in experimental DMS, whereas tri-complex glues overlap 29.4\% of RAF1 contact residues, incurring a 5.0-fold higher experimental lethal RAF1 penalty (30.0\%) and cutting monotherapy 1-nt escape burden nearly in half (31--35 vs.\ 50--74). Second, with zero parameters fitted to \textit{KRAS} drug-resistance labels, the four-state physics engine classifies 65 experimental and clinical mutant--drug pairs across all six inhibitors with global AUROC $0.969$ (5,000-bootstrap 95\% CI $[0.928, 0.996]$; sotorasib $1.000$, adagrasib $0.955$, divarasib $0.900$, MRTX1133 $1.000$, RMC-6236 $0.972$, RMC-6291 $1.000$), remaining invariant under $\pm 25\%$ parameter perturbations (AUROC $0.955$--$0.975$). Third, nucleotide-cycling kinetic modeling proves that \textit{KRAS} G13D, A59S, A146T, K117N, and Q61H collapse the GDP-OFF fraction from 28.6\% to 1.5--4.5\% (6.3--18.9-fold OFF-state $\mathrm{IC}_{50}$ loss) while increasing active GTP-ON target availability by 34--38\%. Fourth, a formal stoichiometric CYPA ceiling theorem proves why mutant \textit{KRAS} copy amplification ($\sim 36\%$ of clinical RMC-6236 relapses) leaves strictly positive unsequestered active KRAS (34.0\% escaping at $1.5\times$ and 50.3\% at $2.0\times$ CYPA stoichiometry) even at saturating drug dose. Fifth, 67.1--74.2\% of viable 1-nt escapes (85 variants) are transversions invisible to adenine/cytosine CRISPR base editors, and minimax optimization proves that orthogonal OFF+ON combinations reduce somatic escape hazard by 82.6--98.4\% (sotorasib + RMC-6291: $-98.4\%$, 1 escape; sotorasib + RMC-6236: $-94.4\%$, 2 escapes; MRTX1133 + RMC-6236: $-82.6\%$, 6 escapes), whereas pairing two Switch-II inhibitors reduces hazard by only 8.5--17.2\%. Sixth, gnomAD v4.1 mapping flags ancestry-enriched human germline pocket and cycling alleles (R68T, H95Q/N, K117N/R, T58I, A59G), integrated into a unified Two-Axis Clinical Resistance Triage framework.
+\end{abstract}
+
+\tableofcontents
+\vspace{0.8em}
+
+% ==============================================================================
+\section{Introduction: Three Drug Classes Fighting One Molecular Switch}
+% ==============================================================================
+
+\textit{KRAS} is the most frequently mutated oncogene in human solid tumors, driving lung adenocarcinoma, colorectal carcinoma, and over 90\% of pancreatic ductal adenocarcinoma (PDAC). In plain physical terms, KRAS functions as a binary molecular switch that toggles between an inactive GDP-bound state (OFF) and an active GTP-bound state (ON). Only in the ON state does KRAS engage downstream effectors such as RAF1 to drive cell proliferation \cite{punekar2022,holderfield2024}.
+
+Modern pharmacology attacks KRAS through three structurally distinct mechanisms:
+\begin{enumerate}
+  \item \textbf{OFF-state covalent Switch-II pocket inhibitors (G12C):} Sotorasib (AMG 510), adagrasib (MRTX849), and divarasib (GDC-6036) wait for KRAS G12C to cycle transiently into its GDP-bound state, insert into an induced Switch-II groove, and covalently lock Cys12 \cite{koga2021,awad2021,weiss2022}.
+  \item \textbf{Dual-state non-covalent Switch-II pocket inhibitors (G12D):} MRTX1133 forms a direct electrostatic salt bridge with Asp12 inside the Switch-II pocket in both GDP- and GTP-bound conformations \cite{wang2022}.
+  \item \textbf{ON-state tri-complex molecular glues:} Daraxonrasib (RMC-6236, pan-RAS multi-selective) and elironrasib (RMC-6291, G12C covalent) bind the abundant intracellular chaperone cyclophilin A (CYPA) and glue it directly onto the Switch-I/Switch-II effector face of active KRAS(GTP), sterically blocking RAF1 engagement \cite{jiang2024,holderfield2024}.
+\end{enumerate}
+
+Despite unprecedented clinical responses, resistance limits durable remission across every class \cite{awad2021,tanaka2021,jiang2024}. Five fundamental questions remained unresolved: (i) why Switch-II inhibitors suffer far broader secondary mutational escape than ON-state tri-complex glues; (ii) whether a single zero-fit 3D physical model can predict resistance across all six drugs without training on mutation labels; (iii) how nucleotide-cycling mutations (K117N, A146T, Q61H), indirect effector-gain mutations (Y71H), and \textit{KRAS} copy-number amplification defeat specific drug classes; (iv) which two-drug combinations minimize evolutionary escape across the entire KRAS protein; and (v) how hidden base-editor-blind transversions, human germline gnomAD v4.1 alleles, and non-genetic bypasses fit into a unified clinical triage protocol.
+
+% ==============================================================================
+\section{Structural Anatomy and the Orthogonal RAF1 Envelope Law}
+% ==============================================================================
+
+Eighteen high-resolution RCSB Protein Data Bank (PDB) mmCIF crystal structures were assembled covering all three drug classes and native signaling partners: sotorasib (\code{6OIM}), adagrasib (\code{6UT0}), divarasib (\code{9DMM}, \code{9PZY}), MRTX1133 in both GDP (\code{7RPZ}) and GTP (\code{7T47}) states, daraxonrasib/RMC-6236 + CYPA (\code{9AX6} biological assembly KRAS chain~B + CYPA/ligand chain~C, plus \code{9BG6}, \code{9BGC}, \code{9BGB}), elironrasib/RMC-6291 + CYPA (\code{9BFX} KRAS chain~A + CYPA chain~D), RMC-4998 (\code{8G9P}), RMC-7977 (\code{8TBF}, \code{8TBL}), native RAF1-RBD-CRD (\code{6XI7}, \code{6VJJ}), SOS1 (\code{6EPL}), and KRAS-GDP (\code{4OBE}).
+
+Superposing all complexes onto native KRAS(GTP)--RAF1 (\code{6XI7}) and cross-referencing all 3,453 experimental folding ($\Delta\Delta G_{\mathrm{fold}}$) and RAF1 binding ($\Delta\Delta G_{\mathrm{RAF1}}$) free energies from Weng et al.\ (\textit{Nature} 2024, \code{PMC10866706} \cite{weng2024}) reveals a sharp geometric law (Figure~\ref{fig:envelope}):
+\begin{itemize}
+  \item \textbf{Switch-II pocket drugs sit completely outside the RAF1 footprint:} All five Switch-II crystal states (\code{6OIM}, \code{6UT0}, \code{9DMM}, \code{7RPZ}, \code{7T47}) show \textbf{0.0\% residue overlap (0/27)} with RAF1-RBD (minimum heavy-atom distance $9.7$--$12.0\text{ \AA}$). Across 351 experimental Weng et al.\ DMS variants at Switch-II-only sites, only \textbf{6.0\%} impair RAF1 binding ($>1.0\text{ kcal/mol}$, mean $+0.14\text{ kcal/mol}$). Cancer can mutate Y96, H95, R68, Q99, and M72 freely without damaging its own RAF1 signaling wire.
+  \item \textbf{Tri-complex glues sit directly on top of the RAF1 effector dock:} The composite Glue + CYPA interface of RMC-6236 and RMC-6291 overlaps \textbf{29.4\% (5/17)} of RAF1 contact residues (E31, D33, I36, E37, D38) and places 22.5--24.4\% of composite interface atoms within $3.5\text{ \AA}$ of RAF1. Across 190 experimental Weng et al.\ DMS variants at Tri-Complex-only sites, \textbf{30.0\%} destroy RAF1 binding (mean $+0.69\text{ kcal/mol}$)---\textbf{exactly 5.0-fold higher lethal effector penalty} than Switch-II sites.
+  \item \textbf{Near-complete orthogonality between Switch-II and Tri-Complex surfaces:} Only 7 residues overlap both surfaces (12, 34, 59, 60, 61, 63, 64), with Y64 acting as the sole shared aromatic bridge. Every major clinical Switch-II hotspot (Y96, H95, R68, Q99, M72) is absent from the Tri-Complex interface, and every Tri-Complex-specific effector site (E31, D33, I36, E37, Y71) is absent from the Switch-II pocket.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/light/f1_orthogonal_envelope_contacts_light.png}
+  \caption{\textbf{Orthogonal RAF1 effector-envelope law and 3D contact fingerprints.} \textbf{(A)} 3D residue overlap with native RAF1-RBD (blue) and experimental Weng et al.\ (\textit{Nature} 2024) lethal RAF1 binding loss $>1.0\text{ kcal/mol}$ (coral), showing a 5.0-fold higher evolutionary fitness barrier at Tri-Complex sites (30.0\% vs.\ 6.0\%). \textbf{(B)} Minimum heavy-atom distance (\AA) across 12 clinical hotspots separating Switch-II drugs from Tri-Complex glues and native RAF1.}
+  \label{fig:envelope}
+\end{figure}
+
+% ==============================================================================
+\section{Ten Machine-Checked Mathematical Theorems in Lean~4}
+% ==============================================================================
+
+Ten formal theorems governing nucleotide-cycling kinetics, coupled RAF1 competition, indirect effector-gain escape (Y71H), stoichiometric CYPA saturation under \textit{KRAS} copy amplification, minimax OFF+ON combination dominance, CRISPR base-editor blind spots, and non-genetic bypass futility were formalized and machine-checked in Lean~4.36 (\code{proofs/KrasEscapeProofs.lean}, zero \code{sorry}, strictly standard core axioms \code{[propext, Classical.choice, Quot.sound]}). Table~\ref{tab:theorems} summarizes all ten declarations.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Ten machine-checked Lean~4 theorems (\code{KrasEscapeProofs.lean}, verified with zero \code{sorry} and zero custom axioms).}
+  \label{tab:theorems}
+  \begin{tabularx}{\textwidth}{>{\bfseries}l l X}
+    \toprule
+    \# & Lean~4 Declaration & Exact Statement and Physical Meaning \\
+    \midrule
+    1 & \code{gdp\_fraction\_decreases\_with\_cycling} & Raising $r = k_{\mathrm{ex}}/k_{\mathrm{hyd}}$ strictly decreases $f_{\mathrm{GDP}} = 1/(1+r)$. \\
+    2 & \code{off\_state\_cycling\_escape} & Apparent OFF-state $\mathrm{IC}_{50} = K_i(1+r)$ strictly increases under cycling mutants (K117N, A146T, Q61H, G13D) even with zero pocket clash. \\
+    3 & \code{on\_state\_cycling\_potentiation} & Active GTP-ON target fraction $f_{\mathrm{GTP}} = r/(1+r)$ strictly increases under cycling mutants, potentiating ON-state tri-complex glues. \\
+    4 & \code{tricomplex\_raf1\_competition\_eq} & Exact coupled Cheng--Prusoff ratio for CYPA--Glue competing directly against native RAF1-RBD. \\
+    5 & \code{effector\_gain\_escape\_y71h} & Tightening RAF1 affinity ($K_d^{\mathrm{mt}} < K_d^{\mathrm{wt}}$) strictly raises apparent tri-complex $\mathrm{IC}_{50}$ even with zero drug clash ($K_i^{\mathrm{mt}} = K_i^{\mathrm{wt}}$; explains Y71H). \\
+    6 & \code{collateral\_hypersensitivity\_kras} & Weakening RAF1 affinity while preserving Drug~B strictly forces collateral hypersensitivity ($\mathrm{IC}_{50}^{\mathrm{mt}} < \mathrm{IC}_{50}^{\mathrm{wt}}$). \\
+    7 & \code{dual\_state\_off\_on\_minimax} & Pairing an OFF-state Switch-II inhibitor with an ON-state tri-complex glue strictly lowers 1-step somatic escape hazard below monotherapy. \\
+    8 & \code{kras\_amplification\_stoichiometric\_escape} & Whenever $[\mathrm{KRAS}]_{\mathrm{tot}} > [\mathrm{CYPA}]_{\mathrm{tot}}$, finite 1:1:1 CYPA stoichiometry leaves strictly positive unsequestered active KRAS $\ge [\mathrm{KRAS}]_{\mathrm{tot}} - [\mathrm{CYPA}]_{\mathrm{tot}} > 0$ at any drug dose. \\
+    9 & \code{base\_editor\_transversion\_blindspot} & Transition-only ABE/CBE screens strictly undercount total 1-nt escape hazard by the exact transversion-only hazard sum. \\
+    10 & \code{bypass\_switch\_futility} & When downstream growth decouples from KRAS occupancy ($\alpha = 0$, e.g.\ BRAF/MEK or YAP1/TEAD EMT), switching between KRAS inhibitors gives zero growth reduction. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Zero-Fit Four-State 3D Physics Engine and Hostile Audit}
+% ==============================================================================
+
+\subsection{First-Principles Four-State Energy Architecture}
+Across all 91 pocket, switch, effector, and nucleotide-cycling positions ($91 \times 19 = 1,729$ substitutions), the zero-fit engine computes apparent binding shifts across all six clinical drugs without fitting any parameter to \textit{KRAS} drug-resistance data:
+\begin{enumerate}
+  \item \textbf{Composite Glue + CYPA interface and rotatable-tail relaxation:} Each small-molecule inhibitor's covalent bond graph separates rigid cyclic cores from acyclic rotatable pendant tails, which undergo explicit 3D Rodrigues torsion relaxation inside the pocket. For RMC-6236 (\code{9AX6}, 361 target atoms) and RMC-6291 (\code{9BFX}, 358 target atoms), both the macrocyclic glue and the recruited CYPA surface are scored jointly.
+  \item \textbf{Boltzmann side-chain ensemble with neighbor repacking:} Dunbrack rotamers are integrated at $RT_{\mathrm{eff}} = 1.5\text{ kcal/mol}$ with rigid core/backbone walls ($1.0\times$) and softly repackable surface neighbor side chains ($0.18\times$), alongside direct hydrogen-bond disruption, aromatic $\pi$--$\pi$ packing loss (capturing Y96 and Y64), hydrophobic-pocket charge desolvation (Y96D, Y64D, M72K), and second-shell elastic steric relays.
+  \item \textbf{Nucleotide-cycling and coupled RAF1 competition:} OFF-state G12C inhibitors incur the GDP-depletion cycling penalty $\Delta\Delta G_{\mathrm{cyc}}$ (Theorem~2) for hyper-cycling mutants (G13D, A59S/T/E, Q61H/L/R/K, K117N, A146T/V), dual-state MRTX1133 is cycling-neutral, and ON-state tri-complex glues couple directly to RAF1/SOS1 affinity (Theorem~5), capturing Y71H's indirect escape (experimental Weng et al.\ $\Delta\Delta G_{\mathrm{RAF1}} = -0.41\text{ kcal/mol}$, $\Delta\Delta G_{\mathrm{SOS1}} = -1.32\text{ kcal/mol}$). Oncogenic viability enforces experimental Weng et al.\ folding stability ($\le 2.2\text{ kcal/mol}$) and RAF1 binding ($\le 1.2\text{ kcal/mol}$).
+\end{enumerate}
+
+\subsection{Validation Across 65 Multi-Class Mutant--Drug Pairs and Hostile Audit}
+Against 65 peer-reviewed experimental and clinical mutant--drug pairs spanning all six inhibitors \cite{koga2021,tanaka2021,awad2021,weiss2022,wang2022,jiang2024}, the zero-fit engine achieves a \textbf{global AUROC of 0.9694} (5,000-bootstrap 95\% CI $[0.928, 0.996]$; Figure~\ref{fig:val}): sotorasib $1.000$ ($n=17$), adagrasib $0.955$ ($n=13$), divarasib $0.900$ ($n=7$), MRTX1133 $1.000$ ($n=9$), daraxonrasib/RMC-6236 $0.972$ ($n=13$), and elironrasib/RMC-6291 $1.000$ ($n=6$). On 1,654 experimental Weng et al.\ folding mutants, 3D steric packing alone separates destabilizing variants ($>1.5\text{ kcal/mol}$) with AUROC $0.750$. Under a hostile $\pm 25\%$ perturbation sweep across all 27 combinations of RAF1 coupling, SOS1 boost, and cycling scale (with zero retuning), global AUROC remains tightly locked within \textbf{$[0.9546, 0.9753]$} (median $0.9694$).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/light/f2_zero_fit_validation_matrix_light.png}
+  \caption{\textbf{Zero-fit multi-class validation and six-drug orthogonal rescue map.} \textbf{(A)} Per-drug classification AUROCs across 65 experimental/clinical pairs (global $0.969$, hostile $\pm 25\%$ sweep floor $0.955$). \textbf{(B)} Zero-fit $\Delta\Delta G$ matrix across 17 clinical hotspots showing exact reciprocal rescue between Switch-II drugs and ON-state tri-complex glues ($\star$ marks optimal rescue).}
+  \label{fig:val}
+\end{figure}
+
+% ==============================================================================
+\section{Nucleotide-Cycling Kinetics and the CYPA Stoichiometric Ceiling}
+% ==============================================================================
+
+\subsection{OFF-State Cycling Escape vs.\ ON-State Target Potentiation}
+Solving the steady-state GTPase cycle ($f_{\mathrm{GDP}} = k_{\mathrm{hyd}}/(k_{\mathrm{hyd}} + k_{\mathrm{ex}})$) quantifies why cycling mutations defeat OFF-state drugs without touching the binding pocket (Figure~\ref{fig:ode}A and Table~\ref{tab:ode}). Baseline KRAS G12C retains $f_{\mathrm{GDP}} = 28.6\%$, allowing covalent OFF-state capture. Secondary G13D, A59S, A146T, K117N, and Q61H collapse $f_{\mathrm{GDP}}$ to $1.5$--$4.5\%$, elevating apparent OFF-state $\mathrm{IC}_{50}$ by \textbf{6.3--18.9-fold} (Theorem~2) while simultaneously raising active GTP-ON target availability by \textbf{+34--38\%} for RMC-6236 and RMC-6291 (Theorem~3).
+
+\subsection{Why $\sim 36\%$ of Clinical RMC-6236 Relapses Amplify \textit{KRAS}}
+Unlike catalytic degraders, a tri-complex molecular glue sequesters KRAS in a strict 1:1:1 stoichiometry with intracellular CYPA ($[\mathrm{CYPA}]_{\mathrm{tot}} \approx 10\text{ }\mu\mathrm{M}$). Solving exact quadratic equilibrium binding (Figure~\ref{fig:ode}B; Theorem~8) shows that in basal tumors ($[\mathrm{KRAS}]/[\mathrm{CYPA}] = 0.2$), 99.4\% of active KRAS is sequestered ($0.6\%$ free). Once copy-number amplification pushes $[\mathrm{KRAS}]_{\mathrm{tot}}$ past $[\mathrm{CYPA}]_{\mathrm{tot}}$, unsequestered active KRAS surges sharply---\textbf{34.0\% escapes at $1.5\times$}, \textbf{50.3\% at $2.0\times$}, and \textbf{66.8\% at $3.0\times$}---even at saturating drug dose. Overcoming stoichiometric escape requires catalytic KRAS PROTAC degradation or vertical pathway co-inhibition (SHP2/SOS1/EGFR/MEK).
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{5pt}
+  \caption{Nucleotide-cycling steady-state ODE (Theorems~1--3) across KRAS G12C/G12D baselines and cycling-escape mutants.}
+  \label{tab:ode}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lcccccc}
+    \toprule
+    KRAS Variant & $k_{\mathrm{hyd}}\text{ (min}^{-1}\text{)}$ & $k_{\mathrm{ex}}\text{ (min}^{-1}\text{)}$ & $f_{\mathrm{GDP}}$ (OFF) & $f_{\mathrm{GTP}}$ (ON) & OFF $\mathrm{IC}_{50}$ Fold & ON Target Ratio \\
+    \midrule
+    KRAS G12C (Baseline) & 0.72 & 1.80 & 28.6\% & 71.4\% & $1.00\times$ & $1.000\times$ \\
+    KRAS G12D (Baseline) & 0.28 & 2.10 & 11.8\% & 88.2\% & $2.43\times$ & $1.235\times$ \\
+    G12C + G13D (Fast-Exch) & 0.45 & 9.50 & 4.5\% & 95.5\% & $6.32\times$ & $1.337\times$ \\
+    G12C + A59S (Slow-Hyd) & 0.08 & 2.40 & 3.2\% & 96.8\% & $8.86\times$ & $1.355\times$ \\
+    G12C + A146T (Hyper-Exch) & 0.55 & 18.00 & 3.0\% & 97.0\% & $9.64\times$ & $1.358\times$ \\
+    G12C + K117N (Hyper-Exch) & 0.50 & 22.00 & 2.2\% & 97.8\% & $12.86\times$ & $1.369\times$ \\
+    G12C + Q61H (GTP-Locked) & 0.04 & 2.60 & 1.5\% & 98.5\% & $18.86\times$ & $1.379\times$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/light/f3_cycling_and_cypa_ceiling_light.png}
+  \caption{\textbf{Nucleotide-cycling escape and CYPA stoichiometric amplification ceiling.} \textbf{(A)} Collapse of $f_{\mathrm{GDP}}$ under cycling mutants drives 6.3--18.9-fold OFF-state $\mathrm{IC}_{50}$ loss while potentiating ON-state tri-complex glues. \textbf{(B)} Exact quadratic tri-complex equilibrium demonstrating that mutant \textit{KRAS} copy amplification above $[\mathrm{CYPA}]_{\mathrm{tot}}$ forces 34--67\% of active KRAS to escape sequestration (Theorem~8).}
+  \label{fig:ode}
+\end{figure}
+
+% ==============================================================================
+\section{Minimax OFF+ON Combinations, Base-Editor Blind Spot, and gnomAD Pharmacogenetics}
+% ==============================================================================
+
+\subsection{Orthogonal OFF+ON Minimax Optimization}
+Evaluating all 15 two-drug combinations across viable 1-nt somatic substitutions (excluding driver codon 12) demonstrates a dramatic evolutionary separation (Figure~\ref{fig:minimax}A and Table~\ref{tab:minimax}):
+\begin{itemize}
+  \item \textbf{Orthogonal OFF+ON pairs crush somatic escape by 82.6--98.4\%:} \textbf{Sotorasib + RMC-6291} slashes cancer-weighted escape hazard by \textbf{98.4\%} ($H = 0.75$, leaving only 1 viable 1-nt escape, A59E); \textbf{sotorasib + RMC-6236} cuts hazard by \textbf{94.4\%} ($H = 2.25$, 2 escapes: Q61H, A59E); \textbf{divarasib or adagrasib + RMC-6236} cuts hazard by \textbf{83.9\%} ($H = 6.50$, 6 escapes); and for G12D tumors, \textbf{MRTX1133 + RMC-6236} cuts hazard by \textbf{82.6\%} ($H = 7.00$, 6 escapes, all confined to Y64).
+  \item \textbf{Switch-II + Switch-II pairs are an evolutionary trap:} Pairing \textbf{adagrasib + divarasib} reduces hazard by only \textbf{8.5\%} ($H = 80.50$, 65 shared escapes), and \textbf{sotorasib + adagrasib} reduces hazard by only \textbf{17.2\%} ($H = 48.25$, 42 shared escapes)---worse than RMC-6236 monotherapy ($H = 40.25$).
+\end{itemize}
+
+\subsection{CRISPR Base-Editor Blind Spot and gnomAD v4.1 Germline Variants}
+Mapping exact KRAS4B (\code{NM\_004985.5}) codon accessibility proves that \textbf{67.1--74.2\%} of viable 1-nt escapes (\textbf{85 distinct transversion variants}, 46.0--55.4\% of weighted hazard; Theorem~9) are invisible to standard ABE/CBE base-editor screens (Figure~\ref{fig:minimax}B). Cross-referencing 131 mapped gnomAD v4.1 human germline \textit{KRAS} missense variants ($\mathrm{pLI} = 0.9998$, $\mathrm{LOEUF} = 0.226$) identifies ancestry-enriched pocket and cycling alleles predicted to confer baseline single- or multi-drug resistance, including \textbf{R68T} (18.4-fold East Asian enriched, sotorasib/MRTX1133 resistant), \textbf{H95Q} and \textbf{H95N} (adagrasib/divarasib/MRTX1133 resistant, rescued by RMC-6236), \textbf{K117N} (16.9-fold South Asian enriched), \textbf{K117R} (56.0-fold Ashkenazi Jewish enriched), \textbf{T58I} (27.4-fold Finnish enriched), \textbf{A59G} (10.0-fold Latino/Admixed American enriched), and \textbf{A146V/T}.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Top orthogonal OFF+ON combinations versus Switch-II+Switch-II pairs across viable 1-nt somatic KRAS escapes.}
+  \label{tab:minimax}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{llcccc}
+    \toprule
+    Drug Pair & Strategy Class & Shared Escapes & Hazard $H$ & Reduction vs.\ Best Mono & Remaining Pan-Escapes \\
+    \midrule
+    \textbf{Sotorasib + RMC-6291} & OFF+ON (Orthogonal) & \textbf{1} & \textbf{0.75} & \textbf{$-98.4\%$} & A59E \\
+    \textbf{Sotorasib + RMC-6236} & OFF+ON (Orthogonal) & \textbf{2} & \textbf{2.25} & \textbf{$-94.4\%$} & Q61H, A59E \\
+    Divarasib + RMC-6291 & OFF+ON (Orthogonal) & 5 & 5.00 & $-89.2\%$ & Y64C/D/N/S, A59E \\
+    Divarasib + RMC-6236 & OFF+ON (Orthogonal) & 6 & 6.50 & $-83.9\%$ & Y64C/D/N/S, Q61H, A59E \\
+    \textbf{MRTX1133 + RMC-6236} & G12D+ON (Orthogonal) & \textbf{6} & \textbf{7.00} & \textbf{$-82.6\%$} & Y64C/H/D/F/N/S \\
+    \midrule
+    RMC-6236 + RMC-6291 & ON+ON & 23 & 31.50 & $-21.7\%$ & E31K/G/D, P34L, Y64C/H, I36M \\
+    Sotorasib + Adagrasib & Switch-II + Switch-II & 42 & 48.25 & $-17.2\%$ & Y96C/H, Q61R, A59T, A146V \\
+    Adagrasib + Divarasib & Switch-II + Switch-II & 65 & 80.50 & $-8.5\%$ & Y96C/H, M72I/T/V, Q99R, Q61R \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/light/f4_minimax_blindspot_gnomad_light.png}
+  \caption{\textbf{Minimax dual-inhibitor optimization and CRISPR base-editor blind spot.} \textbf{(A)} Residual 1-step cancer-weighted escape hazard across all 15 pairs: orthogonal OFF+ON pairs (teal) crush escape by 83--98\%, whereas Switch-II+Switch-II pairs (coral) remain above the RMC-6236 monotherapy floor. \textbf{(B)} 67--74\% of viable 1-nt escapes (85 variants) are transversions invisible to ABE/CBE base editors.}
+  \label{fig:minimax}
+\end{figure}
+
+% ==============================================================================
+\section{Unified Two-Axis Clinical Resistance Triage and Scope Boundaries}
+% ==============================================================================
+
+Because clinical progression spans both on-target \textit{KRAS} alterations (Axis~1) and non-genetic or downstream bypass (Axis~2: wild-type NRAS/HRAS reactivation via RTKs/SHP2/SOS1, downstream BRAF/MEK/PIK3CA alterations, and YAP1/TEAD squamous/EMT plasticity \cite{awad2021,holderfield2024,hagenbeek2023}), Figure~\ref{fig:triage} unifies all eight resistance routes into one actionable decision tree anchored to Theorems~1--10.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/light/f5_two_axis_kras_triage_light.png}
+  \caption{\textbf{Unified Two-Axis Clinical Resistance Triage for KRAS G12C, G12D, and Pan-RAS inhibitors}, separating on-target Switch-II, nucleotide-cycling, Y64/Y71H, and \textit{KRAS} copy-amplification routes (Axis~1) from wild-type NRAS/HRAS, downstream MAPK/PI3K, and YAP1/TEAD EMT bypass (Axis~2), paired with upfront OFF+ON evolutionary prevention.}
+  \label{fig:triage}
+\end{figure}
+
+\subsection{Experimental and Clinical Scope Boundaries}
+This study closes the 3D structural, thermodynamic, kinetic, and formal evolutionary foundations of KRAS resistance using strictly public human data and zero-fit physics. Three experimental boundaries lie outside computation and define the immediate prospective agenda: (1) experimental saturation prime-editing or biochemical $\mathrm{IC}_{50}$ measurement of the 85 base-editor-blind transversion variants and ancestry-enriched gnomAD v4.1 germline alleles; (2) clinical pharmacokinetic, tolerability, and dosing trials of upfront orthogonal OFF+ON combinations (such as sotorasib/divarasib + RMC-6236 or MRTX1133 + RMC-6236); and (3) clinical evaluation of catalytic KRAS PROTAC degraders and vertical KRAS + TEAD/SHP2/MEK regimens for copy-amplified and lineage-plastic tumors.
+
+% ==============================================================================
+\begin{thebibliography}{99}
+
+\bibitem{weng2024}
+C.~Weng, A.~J.~Faure, A.~Escobedo, and B.~Lehner.
+\newblock The energetic and allosteric landscape for KRAS inhibition.
+\newblock \textit{Nature}, 626:643--652, \code{PMC10866706}, 2024.
+
+\bibitem{holderfield2024}
+M.~Holderfield, B.~J.~Lee, J.~Jiang, et al.
+\newblock Concurrent inhibition of oncogenic and wild-type RAS-GTP for cancer therapy.
+\newblock \textit{Nature}, 629:919--926, \code{PMC11111408}, 2024.
+
+\bibitem{jiang2024}
+J.~Jiang, L.~Jiang, M.~Maldonato, et al.
+\newblock Translational and therapeutic evaluation of RAS-GTP inhibition by RMC-6236 in RAS-driven cancers.
+\newblock \textit{Cancer Discovery}, 14:994--1017, \code{PMC11149917}, 2024.
+
+\bibitem{awad2021}
+M.~M.~Awad, S.~Liu, I.~I.~Rybkin, et al.
+\newblock Acquired resistance to KRAS G12C inhibition in cancer.
+\newblock \textit{New England Journal of Medicine}, 384:2382--2393, 2021.
+
+\bibitem{koga2021}
+T.~Koga, K.~Suda, T.~Fujino, et al.
+\newblock KRAS secondary mutations that confer acquired resistance to KRAS G12C inhibitors, sotorasib and adagrasib, and overcoming strategies.
+\newblock \textit{Journal of Thoracic Oncology}, 16:1321--1332, 2021.
+
+\bibitem{tanaka2021}
+N.~Tanaka, J.~J.~Lin, C.~Li, et al.
+\newblock Clinical acquired resistance to KRAS G12C inhibition through a novel KRAS switch-II pocket mutation and polyclonal alterations converging on RAS--MAPK reactivation.
+\newblock \textit{Cancer Discovery}, 11:1913--1922, 2021.
+
+\bibitem{weiss2022}
+A.~Weiss, E.~Lorthiois, L.~Barys, et al.
+\newblock Discovery, preclinical characterization, and early clinical activity of JDQ443, a structurally novel, potent, and selective covalent oral inhibitor of KRAS G12C.
+\newblock \textit{Cancer Discovery}, 12:1500--1517, \code{PMC9394399}, 2022.
+
+\bibitem{wang2022}
+X.~Wang, S.~Allen, J.~F.~Blake, et al.
+\newblock Identification of MRTX1133, a noncovalent, potent, and selective KRAS G12D inhibitor.
+\newblock \textit{Journal of Medicinal Chemistry}, 65:3123--3133, 2022.
+
+\bibitem{hagenbeek2023}
+T.~J.~Hagenbeek, J.~R.~Zbieg, M.~Hafner, et al.
+\newblock An allosteric pan-TEAD inhibitor blocks oncogenic YAP/TAZ signaling and overcomes KRAS G12C inhibitor resistance.
+\newblock \textit{Nature Cancer}, 4:812--828, \code{PMC10293011}, 2023.
+
+\bibitem{punekar2022}
+S.~R.~Punekar, V.~Velcheti, B.~G.~Neel, and K.~K.~Wong.
+\newblock The current state of the art and future trends in RAS-targeted cancer therapies.
+\newblock \textit{Nature Reviews Clinical Oncology}, 19:637--655, \code{PMC9412785}, 2022.
+
+\end{thebibliography}
+
+\end{document}
