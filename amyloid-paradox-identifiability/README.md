@@ -2,10 +2,61 @@
 
 **A Parameter-Free Slowing Ceiling, Competing-Mortality Prevalence, and Causal Identifiability**
 
-This repository contains the formal Lean 4 + Mathlib proofs, reproducible empirical reanalysis, explicitly labeled synthetic causal-identifiability benchmark, automated test suite, and standalone LaTeX manuscript resolving two central puzzles of the amyloid cascade debate in Alzheimer's disease:
+---
 
-1. Why 24–44% of cognitively unimpaired older adults harbor substantial cerebral amyloid-$\beta$ pathology.
-2. Why rapid plaque-clearing monoclonal antibodies (lecanemab, donanemab) slow 18-month clinical decline by only 22–36%, whereas slower or monomer-directed agents yield null or borderline results.
+## Plain-Language Summary (What We Asked & What We Found)
+
+### What We Asked
+For decades, Alzheimer's research has wrestled with two major contradictions—often called **the Amyloid Paradox**:
+1. **Why do 24–44% of cognitively healthy older adults have brains full of amyloid plaques?**
+2. **Why do powerful drugs that clear most amyloid plaques over 18 months slow memory loss by only ~27–36%**, while slower or non-plaque-clearing drugs fail?
+
+Many observers took these two facts as evidence that amyloid might be an innocent bystander—or even protective—rather than a cause of Alzheimer's disease. We asked whether mathematics could settle what these observations actually prove and what they cannot prove.
+
+### Did We Discover a New Biological Mechanism?
+**No.** This is a mathematical and formal-verification study, not a wet-lab discovery of a new molecule or brain pathway. Neurologists already had the qualitative intuition that amyloid may trigger tau and that trials may start too late. What this study contributes is **exact, computer-verified mathematical laws** that predict the real clinical trial numbers and prove what can and cannot be inferred from brain scans alone.
+
+### What We Found (in Everyday Terms)
+
+Imagine **Alzheimer's disease is a forest fire**:
+- **Amyloid** is the **box of matches** lighting new sparks.
+- **Tau** is the **fire itself**, spreading and burning down the forest (**memory loss**).
+
+#### 1. Why ~27–36% Slowing Is a Mathematical Speed Limit (Not Proof Amyloid Is Fake)
+If a forest fire has already been burning for **$D$ years** before firefighters arrive, and they **instantly confiscate 100% of the matches** on Day 1, the fire already burning does not magically disappear—it keeps burning over the next 18 months ($\tau = 1.5\text{ yr}$).
+
+We proved a universal, parameter-free speed limit (**Theorem AM1**) that does not depend on unknown brain chemistry:
+
+$$\text{Maximum possible slowing} < \frac{\tau}{2D + \tau}$$
+
+Plugging in an 18-month trial ($\tau = 1.5\text{ yr}$) started after **$D = 2\text{ years}$** of tau already building up gives:
+
+$$\frac{1.5}{2(2) + 1.5} = \mathbf{27.3\%}.$$
+
+That closely matches real Phase 3 trials of rapid plaque-clearing antibodies: **lecanemab (`27.1%`)** and **donanemab (`28.9%` overall; `35.6%` in lower-tau patients)**. When a drug clears amyloid slowly (like gantenerumab), the gradual-clearance penalty (**Theorem AM7**) compresses expected slowing to ~4–7%—matching the real trial (`6–8%`). In older brains, roughly **half** of dementia-attributable neuropathological risk also comes from non-AD co-pathologies (strokes, TDP-43, Lewy bodies), lowering the ceiling further (**Theorem AM8**).
+
+#### 2. Why 24–44% of Healthy Older Adults Carry Heavy Amyloid
+Even if amyloid were **100% guaranteed** to eventually cause dementia, it acts on a **10–15 year slow fuse** before symptoms appear. In older adults, other causes of mortality are ticking at the same time (**Theorems AM2–AM3**). Under a 12-year lag and typical age-75 mortality ($\mu = 0.04\text{ yr}^{-1}$), the formula $1 - e^{-\mu L}$ shows that **~38% of amyloid-positive people die cognitively sharp before symptoms ever emerge**—matching the 24–44% prevalence seen in pooled biomarker studies.
+
+#### 3. Why One-Time Brain Scans Cannot Settle Cause vs. Bystander vs. Protective Sink
+We proved mathematically (**Theorem AM4**) that **no amount of cross-sectional (one-time) brain scans can ever distinguish** whether amyloid is a causal trigger, an innocent bystander, or even a *protective* sink—all three can produce the exact same snapshot statistics. Only **interventions** that remove amyloid separate them by sign (**Theorem AM5**):
+- **Protective sink:** clearing amyloid makes patients **worse**.
+- **Innocent bystander:** clearing amyloid does **nothing** (`0%`).
+- **Causal trigger:** clearing amyloid slows decline, **more strongly in lower-tau patients**—matching the rapid-clearance trials.
+
+We also checked whether brain-swelling side effects (ARIA-E) causing functional unblinding could explain away the entire trial benefit (**Theorem AM6**). Erasing 100% of the CDR-SB benefit through ARIA-E bias alone would require every ARIA-E patient to be mis-scored by **3.2 to 4.1 CDR-SB points**—**1.3 to 2.5 times** the entire 18-month decline of the placebo group.
+
+### Bottom Line
+The "Amyloid Paradox" is not a logical contradiction of amyloid causality. Achieving substantially more than ~35% clinical slowing will require either **intervening before tau spreads**, **running longer trials**, or **combining amyloid removal with therapies targeting tau and non-AD aging pathologies**.
+
+### Open Gaps Left to Fill
+1. **Individual patient trajectories:** This study analyzes published trial and cohort summaries; testing individual-level heterogeneity requires longitudinal patient-level PET and cognitive datasets.
+2. **Nonlinear brain dynamics:** Real brains exhibit spatial network tau spread, saturation, cognitive-reserve tipping points, and possible direct synaptic toxicity of soluble A$\beta$ oligomers beyond a two-stage linear ODE.
+3. **Modest partial unblinding:** While 100% unblinding artifact is implausible under `AM6`, a smaller partial bias (e.g., 10–25% of the effect) cannot be ruled out without raw blinded-vs-unblinded rater records.
+4. **Pre-tau prevention readout:** Our model predicts much larger slowing when amyloid is cleared before tau accumulates ($D \to 0$); ongoing prevention trials (such as AHEAD 3-45 and TRAILBLAZER-ALZ 3) will directly test—or falsify—this prediction.
+5. **Co-pathology interactions:** `AM8` treats non-AD pathologies additively; modeling synergistic vascular/CAA interactions remains open.
+
+---
 
 ## Core Mathematical Results (Lean 4 + Mathlib)
 
