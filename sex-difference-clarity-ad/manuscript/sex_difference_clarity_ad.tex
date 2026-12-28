@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Screening-Gate Selection, Nonlinear Tau Saturation, and the Sex-Difference Mystery in CLARITY AD}\\[4pt]
+\large Mathematical Bounds and an In-Silico Comparison with TRAILBLAZER-ALZ 2}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the FDA statistical review of CLARITY~AD (lecanemab, Study~301 Table~11), men experienced a Week~79 Clinical Dementia Rating--Sum of Boxes (CDR-SB) benefit of $0.7258$ points (SE $0.1605$, $n=827$), whereas women experienced $0.1915$ points (SE $0.1538$, $n=907$; difference $0.5343$, $z=2.404$, $p=0.0162$). Independent 2025 reanalyses confirmed that this discrepancy is unlikely to be pure chance ($p=0.0012$ in ADNI simulations; Bayes factor $5.97$ for lecanemab), yet found evidence \emph{against} a sex difference in TRAILBLAZER-ALZ~2 (donanemab) and moderate evidence that donanemab outperformed lecanemab in women ($\mathrm{BF}=8.47$) but not in men. A widely discussed hypothesis attributes this divergence to women's higher verbal episodic memory reserve masking heavier underlying tau at enrollment when trials screen by memory testing without tau PET stratification.
+
+Here we test that hypothesis mathematically and computationally. First (\textbf{Theorem~1}), we prove that in any linear two-stage amyloid--tau cascade ($\dot{T}=\alpha A+\lambda T$, $\dot{Y}=\beta T$), entering later with higher baseline tau $T_0$ reduces \emph{percentage} slowing but changes \emph{absolute} CDR-SB benefit by \emph{exact zero} (numerical invariance $< 1.5\times 10^{-14}$ across a 12-fold $T_0$ range). Verbal memory reserve masking therefore \emph{cannot} explain an absolute drop from $0.73$ to $0.19$ points under linear dynamics. Second (\textbf{Proposition~2}), under nonlinear logistic tau saturation ($\dot{T}=(\alpha A+\lambda T)(1-T/K)$), achieving a $74\%$ drop in absolute benefit from baseline tau shift alone requires women to enter near complete cortical saturation ($T_0/K \approx 0.77$ vs.\ $0.25$ in men). Third, simulating a $12{,}000$-person virtual cohort grounded in recent global tau-sex studies ($N=12{,}048$ and $N=1{,}292$) shows that CLARITY~AD's verbal-memory screening gate (WMS-IV Logical Memory~II $\le -1$\,SD, no tau PET cap) shifts enrolled women by $+0.101$ in cortical tau saturation and reduces simulated female benefit by $\sim 38\%$ relative to men ($\sim 16\text{--}19\%$ of the raw $0.534$-point gap), whereas TRAILBLAZER-ALZ~2's tau-PET-stratified gate eliminates the baseline tau shift ($\Delta\tau \approx 0.00$) and collapses the sex gap to near zero. Because realistic verbal-reserve masking accounts for the \emph{direction} and the CLARITY~AD vs.\ TRAILBLAZER-ALZ~2 \emph{contrast} but not $100\%$ of the observed $0.534$-point magnitude, the full discrepancy most plausibly reflects a combination of screening-gate saturation, sampling inflation (95\% CI $0.10\text{--}0.97$), and possible post-entry sex-tau or pharmacokinetic differences. We specify a single falsifiable test using CLARITY~AD's own baseline MK-6240 tau PET substudy ($N=257$).
+\end{abstract}
+
+\section{Introduction and Empirical Background}
+
+Subgroup analyses of Phase~3 anti-amyloid trials have revealed a striking divergence between lecanemab and donanemab in female participants. In CLARITY~AD \citep{vanDyck2023} (FDA BLA~761269 Biostats Review, Table~11, FAS+ Week~79 CDR-SB), male participants ($n=827$, $47.7\%$) achieved an adjusted treatment benefit of $0.7258$ points (95\% CI $0.4110\text{--}1.0406$), whereas female participants ($n=907$, $52.3\%$) achieved $0.1915$ points (95\% CI $-0.1101\text{--}0.4931$), yielding a male-minus-female difference of $0.5343$ points (SE $0.2223$, $z=2.404$, two-sided $p=0.0162$; Table~\ref{tab:obs}).
+
+Two 2025 independent analyses established that this pattern cannot be dismissed casually as routine noise:
+\begin{enumerate}[nosep]
+  \item \citet{Andrews2025Sex} simulated $10{,}000$ ADNI trials matching CLARITY~AD eligibility criteria and found that a $\ge 31\%$ sex difference occurred by chance in only $12$ of $10{,}000$ runs ($p=0.0012$).
+  \item \citet{Teipel2025Bayes} applied Bayes factor functions to both CLARITY~AD and TRAILBLAZER-ALZ~2 \citep{Sims2023}, finding moderate evidence for a lower CDR-SB effect in women for lecanemab ($\max \mathrm{BF}=5.97$), evidence \emph{against} a sex difference for donanemab, and moderate evidence of a treatment difference between the two antibodies in women ($\max \mathrm{BF}=8.47$) but not in men.
+\end{enumerate}
+
+Crucially, the two trials used different entry gates. CLARITY~AD required objective episodic memory impairment $\ge 1$\,SD below age-adjusted norms on the \textbf{Wechsler Memory Scale--IV Logical Memory~II (WMS-IV LMII)}---a verbal memory test on which women exhibit substantial cognitive reserve---with \emph{no} baseline tau PET stratification. By contrast, TRAILBLAZER-ALZ~2 screened on MMSE ($20\text{--}28$) and explicitly stratified enrollment by baseline flortaucipir tau PET (low/medium vs.\ high tau). Meanwhile, large multi-cohort PET analyses have confirmed that amyloid-positive women carry higher baseline entorhinal ($\beta=0.41, P<0.001$) and temporal ($\beta=0.27, P<0.001$) tau positivity ($N=12{,}048$ across 42 cohorts \citep{Ossenkoppele2025TauSex}) and exhibit higher plasma p-tau217 ($P=0.009$) and faster longitudinal tau accumulation ($N=1{,}292$ across 5 cohorts \citep{Buckley2026PTau217}).
+
+\begin{table}[h]
+\centering
+\small
+\caption{Verified CLARITY~AD Week~79 CDR-SB sex subgroup statistics (FDA Study~301 Table~11, \texttt{OBSERVED\_PUBLISHED\_SUMMARY}).}
+\label{tab:obs}
+\begin{tabular}{lrrrrr}
+\toprule
+Subgroup & $n$ & Benefit (Pbo $-$ Lec) & SE & 95\% CI & Test / BF \\
+\midrule
+Male (FAS+) & 827 & 0.7258 & 0.1605 & [0.4110, 1.0406] & --- \\
+Female (FAS+) & 907 & 0.1915 & 0.1538 & [$-0.1101$, 0.4931] & --- \\
+Difference (M $-$ F) & 1734 & 0.5343 & 0.2223 & [0.0986, 0.9700] & $z=2.404$, $p=0.0162$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Mathematical Analysis: Linear Invariance vs.\ Nonlinear Saturation}
+
+\begin{theorem}[Linear Cascade Absolute-Benefit Invariance]
+\label{thm:lin}
+Consider any two-stage linear amyloid--tau cascade $\dot{T}(t) = \alpha A(t) + \lambda T(t)$, $\dot{Y}(t) = \beta T(t)$ ($\alpha,\beta > 0$, $\lambda \ge 0$) with matched baseline state $T_{\mathrm{pbo}}(0) = T_{\mathrm{trt}}(0) = T_0$ and treatment-induced amyloid reduction $q(t) = A_{\mathrm{pbo}}(t) - A_{\mathrm{trt}}(t) \ge 0$. Then the absolute clinical benefit $\Delta Y_{\mathrm{abs}}(\tau) = Y_{\mathrm{pbo}}(\tau) - Y_{\mathrm{trt}}(\tau)$ is \textbf{strictly independent of $T_0$}.
+\end{theorem}
+
+\begin{proof}
+Let $U(t) = T_{\mathrm{pbo}}(t) - T_{\mathrm{trt}}(t)$. By linearity, $U'(t) = \alpha q(t) + \lambda U(t)$ with initial condition $U(0) = T_0 - T_0 = 0$. The unique solution $U(t) = \alpha \int_0^t e^{\lambda(t-s)} q(s)\,ds$ contains no dependence on $T_0$, and hence $\Delta Y_{\mathrm{abs}}(\tau) = \beta \int_0^\tau U(t)\,dt$ is invariant to $T_0$.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:lin} (verified numerically across a $12\times$ range of $T_0$ to max spread $1.47\times 10^{-14}$) refutes the naive claim that entering a trial later with higher baseline tau automatically shrinks \emph{absolute} CDR-SB points saved. In a linear cascade, higher $T_0$ increases placebo decline and thereby reduces \emph{percentage} slowing, while leaving absolute benefit unchanged.
+\end{remark}
+
+\begin{proposition}[Nonlinear Carrying-Capacity Saturation Bound]
+Under logistic tau saturation $\dot{T} = (\alpha A + \lambda T)(1 - T/K)$ ($K > 0$), removing amyloid reduces instantaneous tau accumulation by $\alpha A (1 - T/K)$, which declines linearly to zero as $T \to K^-$. Numerically integrating over $\tau = 1.5$\,yr with rapid clearance ($\kappa = 2.0$\,yr$^{-1}$), reducing absolute benefit by $74\%$ (from $0.7258$ at $T_0/K = 0.25$ down to $0.1915$) via baseline tau shift alone requires female entry at $T_0/K \approx 0.77$ (Figure~\ref{fig:sex}B).
+\end{proposition}
+
+\section{In-Silico Virtual Screening-Gate Experiment ($N = 12{,}000$)}
+
+To test how much of the CLARITY~AD vs.\ TRAILBLAZER-ALZ~2 divergence arises from screening design alone, we simulated $N=12{,}000$ amyloid-positive virtual men and women (\texttt{SYNTHETIC\_DIGITAL\_BRAIN\_NOT\_HUMAN\_DATA}, seed \texttt{20260410}) incorporating: (i) a $+0.60$\,SD female verbal episodic memory reserve on WMS-IV Logical Memory~II, (ii) $\sim 25\%$ faster female tau progression once amyloid-positive \citep{Ossenkoppele2025TauSex,Buckley2026PTau217}, and (iii) nonlinear saturating tau dynamics coupled to a Hill cognitive-reserve cliff calibrated to CLARITY~AD's $1.663$-point placebo CDR-SB scale.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Virtual screening-gate comparison (\texttt{SYNTHETIC\_DIGITAL\_BRAIN\_NOT\_HUMAN\_DATA}, $N=12{,}000$).}
+\label{tab:sim}
+\begin{tabular}{lrrrrr}
+\toprule
+Simulated Trial Gate & $\Delta T_0$ & Male & Female & Gap & Share \\
+\midrule
+CLARITY gate (verbal, equal clear.) & $+0.101$ & 0.231 & 0.143 & 0.088 & 16.4\% \\
+CLARITY gate ($+15\%$ slower F clear.) & $+0.101$ & 0.231 & 0.128 & 0.103 & 19.2\% \\
+TRAILBLAZER-ALZ 2 (Low/Med $\tau$) & $-0.001$ & 0.449 & 0.433 & 0.016 & 3.0\% \\
+TRAILBLAZER-ALZ 2 (Combined $\tau$) & $+0.002$ & 0.333 & 0.318 & 0.015 & 2.8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As summarized in Table~\ref{tab:sim} and Figure~\ref{fig:sex}C, screening by verbal memory without a tau PET cap shifts enrolled women by $\Delta T_0 = +0.101$ in cortical saturation and reduces female benefit by $\sim 38\%$ relative to men, whereas tau-PET stratification eliminates the baseline tau imbalance ($\Delta T_0 \approx 0.00$) and collapses the sex gap to near zero. Crucially, however, realistic reserve masking explains only $\sim 16\text{--}19\%$ of the raw $0.534$-point gap; given the large subgroup sampling uncertainty ($\mathrm{SE}=0.2223$, 95\% CI $0.10\text{--}0.97$), a modest true biological gap of $\sim 0.09\text{--}0.10$ points makes observing $\ge 0.534$ points $2.75\times$ more likely than under a strict null hypothesis.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\linewidth]{../figures/fig_sex_difference_mystery.pdf}
+  \caption{(A) Observed FDA Study~301 Table~11 CDR-SB sex subgroup results; (B) Theorem~1 linear invariance vs.\ nonlinear carrying-capacity saturation; (C) virtual $N=12{,}000$ screening-gate comparison of CLARITY~AD vs.\ TRAILBLAZER-ALZ~2.}
+  \label{fig:sex}
+\end{figure}
+
+\section{Discussion and Direct Falsifiable Test}
+
+Our analysis yields a disciplined three-part synthesis:
+\begin{enumerate}[nosep]
+  \item \textbf{Verbal-memory screening + nonlinear saturation} explains both the \emph{direction} of CLARITY~AD's sex gap and why tau-PET-stratified TRAILBLAZER-ALZ~2 showed no sex difference.
+  \item \textbf{Sampling inflation (winner's curse)} plausibly accounts for a substantial portion of the gap's raw $0.534$-point point estimate.
+  \item \textbf{Residual biological/pharmacokinetic mechanisms}---including faster female soluble p-tau217-to-tangle conversion \citep{Buckley2026PTau217} and weight-based ($10$\,mg/kg) lecanemab vs.\ fixed-dose ($700/1400$\,mg) donanemab exposure---remain viable contributors.
+\end{enumerate}
+
+\textbf{Decisive falsifiable test:} Inspect baseline regional MK-6240 tau PET by sex inside CLARITY~AD's own tau substudy ($N=257$, FDA Study~301 Table~12). If enrolled women carried significantly higher baseline meta-temporal tau SUVR than men and baseline-tau adjustment attenuates the sex interaction, screening-gate reserve masking is directly confirmed; if baseline tau PET was balanced across sexes, the gap must instead arise from post-entry sex-specific tau biology, drug clearance kinetics, or sampling fluctuation.
+
+\bibliographystyle{unsrtnat}
+\bibliography{bibliography}
+
+\end{document}
