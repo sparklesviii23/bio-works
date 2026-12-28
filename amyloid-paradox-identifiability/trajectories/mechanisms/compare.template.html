@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clinical timing | Lecanemab mechanism study</title>
+<style>
+/*THEME*/
+:root{--teal:#017564;--rust:#b55128;--ink:#193548;--soft:#eef3ed}
+body{color:var(--ink)}.grid>*{min-width:0}p{max-width:81ch}h1{margin-bottom:13px}header{color:#23534e}
+article,aside{padding:clamp(14px,1.9vw,25px)}h3{font-size:17px;margin:6px 0}
+fieldset{padding:0;border:0;margin:0 0 15px;min-width:0}label{cursor:pointer}
+select{max-width:100%;width:100%;margin-top:5px;text-overflow:ellipsis;padding:10px 6px}
+.green{color:var(--teal)}.orange{color:var(--rust)}.legend{font-weight:550;gap:7px 20px}
+b{font-weight:620}.eyebrow{display:block}.lead{max-width:910px;margin:0 0 18px;font-size:17px}
+.actions{margin:4px 0 13px}button{font-size:13px}
+.lineA:before,.lineB:before{display:inline-block;width:20px;margin-right:6px;vertical-align:middle;content:"";border-top:3px solid var(--teal)}
+.lineB:before{border-top:3px dashed var(--rust)}.metrics{margin:15px 0}.metrics>div{flex:1;min-width:100px}
+.big{font-size:35px}.scroll{overflow-x:auto}table{white-space:nowrap}td,th{padding:7px 8px}td{font-variant-numeric:tabular-nums}
+aside p{font-size:15px}.pill{padding:4px 8px;font-size:12px;border-radius:4px;background:#d9ebe4;font-weight:600}
+.panel{padding:14px;background:#f4f7f5;border-radius:7px;font-size:14px}.selected{background:#e8f4ef}
+footer{padding-top:12px;border-top:1px solid #bdceca}
+@media(max-width:550px){.lead{font-size:15px}.legend{gap:5px 12px}.big{font-size:30px}
+svg text{font-size:12px}nav button{font-size:13px}header{font-size:10px}.metrics{gap:8px}}
+</style></head>
+<body><main>
+<header><span>AMYLOID PARADOX　 /　 STUDY 02</span><span>CLARITY AD　 ·　 IN SILICO</span></header>
+<h1>Why does the gap open early?</h1>
+<p class="lead">By month 12, the difference between groups had reached 81% of its month-18 value. A model in which treatment first slows tau accumulation and then slows clinical decline allows at most 45% under its original assumptions.</p>
+<nav aria-label="Experiments">
+<button data-tab="timing" aria-pressed="true">01　Clinical gap</button>
+<button data-tab="arms" aria-pressed="false">02　Both groups</button>
+<button data-tab="off" aria-pressed="false">03　Virtual interruption</button>
+<button data-tab="marker" aria-pressed="false">04　Biomarkers</button>
+<button data-tab="noise" aria-pressed="false">05　Uncertainty</button>
+</nav>
+<section id="timing" class="grid">
+<article>
+<div class="eyebrow">CDR-SB points　 /　 A larger gap favors earlier treatment</div>
+<h2>How soon do the curves separate?</h2>
+<div class="actions"><button id="anchor" aria-pressed="true">Match month 18</button><button id="free" aria-pressed="false">Fit all six visits</button><button id="open" aria-pressed="false">Include extension</button></div>
+<div class="legend"><span>● Trial mean gap and 95% CI</span><span class="lineA" id="al"></span><span class="lineB" id="bl"></span></div>
+<div id="gapplot"></div>
+<div class="panel" id="readout" aria-live="polite"></div>
+<details><summary>Inspect the values by visit</summary><div id="tabgap" class="scroll"></div></details>
+</article>
+<aside>
+<div class="eyebrow">Compare hypotheses</div>
+<fieldset><label for="a" class="lineA label green">Model A</label><select id="a"></select><p class="small" id="an"></p>
+<label for="b" class="lineB label orange">Model B</label><select id="b"></select><p class="small" id="bn"></p></fieldset>
+<b>Held-out visit error</b>
+<div class="metrics" id="metrics"></div>
+<small>Root mean square error in CDR-SB points. Both models refit on five visits at a time, regardless of chart settings. Smaller errors indicate closer estimates of the omitted visits.</small>
+<div class="pad"><b>Try a comparison</b>
+<div class="actions"><button id="reset">Original timing</button><button id="p1">Plaque vs. persistence</button><button id="combo">State + rate</button><button id="p2">Identical curves</button></div></div>
+</aside>
+</section>
+<section id="arms" class="grid" hidden>
+<article>
+<div class="eyebrow">Change from baseline　 /　 Higher scores mean greater decline</div>
+<h2>Can it explain both groups?</h2>
+<div class="legend"><span class="lineA">Early start</span><span class="lineB">Placebo → delayed start</span><span>● Means　□ Extension estimates</span></div>
+<div id="armplot"></div>
+<div class="panel" id="armout" aria-live="polite"></div>
+<details><summary>Inspect fitted and projected scores</summary><div id="tabarms" class="scroll"></div></details>
+</article>
+<aside><div class="eyebrow">Fit through month 36</div>
+<label for="armmodel" class="label">Treatment model</label><select id="armmodel"></select>
+<label for="base" class="label">Shared background decline</label><select id="base"><option value="slope_change">Slope changes at month 18</option><option value="smooth">Continued quadratic acceleration</option></select>
+<p class="small">The effect curve comes from months 0–18. We fit the background to both groups through month 36, then project only the early group through month 60.</p>
+<div id="armmetrics" class="metrics"></div>
+<p class="pad">Everyone in the extension was offered treatment. With no untreated arm, the shared background can absorb changes in disease stage, selection or trial conditions. The later figure has a different data cutoff.</p>
+<small>Only models with a specified response after delayed initiation are shown.</small>
+</aside>
+</section>
+<section id="off" class="grid" hidden>
+<article>
+<div class="eyebrow">Hypothetical experiment　 /　 Gap versus never treated</div>
+<h2>What would persist after an interruption?</h2>
+<p>Two mechanisms produce exactly the same clinical curve during exposure. At month 18 the simulated input switches off. The difference between the predictions becomes measurable.</p>
+<div class="legend"><span>● Trial mean gap and 95% CI</span><span class="lineA">Injury avoided</span><span class="lineB">Reversible relief</span></div>
+<div id="offplot"></div><div class="panel" id="offout" aria-live="polite"></div>
+</article>
+<aside><div class="eyebrow">Change the assumed response</div>
+<div class="row"><label for="half" class="label">Half-time</label><output id="months"></output></div>
+<input type="range" min="0" max="15" step="1" value="11" id="half">
+<div class="row"><small>½ month</small><small>120 months</small></div>
+<div id="offmetrics" class="metrics"></div>
+<p><b>Injury avoided</b> stays avoided. The reduction in injury rate weakens over time and disappears when the input ends.</p>
+<p><b>Reversible relief</b> recedes with the selected half-time after the input ends. This assumes symmetric onset and recovery.</p>
+<small class="pad">This experiment is hypothetical. The trial extension switched placebo participants to active treatment. No change in medication is suggested.</small>
+</aside>
+</section>
+<section id="marker" class="grid" hidden>
+<article>
+<div class="eyebrow">CDR-SB points　 /　 Match month 18</div>
+<h2>How might a marker affect the score?</h2>
+<p>If a biomarker changes current function, the clinical gap can follow its level. If it changes the rate of further damage, the clinical gap accumulates more slowly.</p>
+<div class="legend"><span>● Trial mean gap and 95% CI</span><span class="lineA">Current marker</span><span class="lineB">Accumulated effect</span></div>
+<div id="markerplot"></div>
+<div class="panel" id="markerout" aria-live="polite"></div>
+<details><summary>Inspect all eight markers at month 12</summary><div id="tabmarkers" class="scroll"></div></details>
+</article>
+<aside>
+<div class="eyebrow">Transfer a biological time course</div>
+<label class="label" for="bio">Observed marker</label><select id="bio"></select>
+<p class="small" id="biotiming"></p>
+<label class="label" for="rise">When is the first measured gap reached?</label><select id="rise"><option value="1.0">At the first sample</option><option value="0.5">Halfway to the first sample</option><option value="0.1">A tenth of the way there</option></select>
+<p class="small">The simulated gap rises linearly, holds its first value until sampling, then joins the remaining measurements with straight lines.</p>
+<div class="pad"><b>What this checks</b><p>We use the shape of the group difference in a marker to predict the shape of the clinical gap. Some first samples were taken a year into treatment. Different participants contributed to each series.</p>
+<small>The marker intervals and within-person associations are unknown in this simulation. <a href="https://www.pmda.go.jp/files/000267068.pdf#page=73">PMDA Tables 52–56</a> · <a href="markers.csv">Values</a></small></div>
+</aside>
+</section>
+<section id="noise" class="grid" hidden>
+<article><div class="eyebrow">Six estimates from overlapping groups</div>
+<h2>How much evidence is there?</h2>
+<p>We simulated 100,000 sets of six group estimates for each assumed correlation pattern. Each entry gives the chance, under the model boundary, of a standardized timing excess at least this large at any of the five earlier visits.</p>
+<div class="scroll" id="prob"></div>
+<p class="small">The quadratic boundary tests a pure two-stage cascade. The linear boundary also permits an immediate, sustained change in the rate of decline. These are exploratory one-sided tail areas, conditional on the selected correlation and a normal sampling model.</p>
+</article>
+<aside><div class="eyebrow">Missing measurement</div><h2>Why correlation matters</h2><p>If errors at months 12 and 18 move together, a large early value relative to the endpoint is harder to attribute to noise. The reported intervals only describe one visit at a time.</p>
+<p>The trial analysts could resolve this uncertainty by supplying the 6 × 6 covariance matrix of the adjusted treatment differences.</p>
+<small class="pad">AR means the correlation falls with the number of visits apart. Equal correlation assigns one value to every pair. The last row uses the correlation of accumulated independent increments.</small>
+</aside>
+</section>
+<details id="leader"><summary>Compare all 26 scenarios by held-out error</summary><p>Sorted by the randomized gap error. The extension estimate uses each model’s fit to the six trial means. Dashes indicate no extension assumption. Errors are descriptive and share the same participants.</p><div id="scores" class="scroll"></div></details>
+<footer>Exploratory aggregate analyses require independent clinical evaluation. Trial estimates come from <a href="https://www.accessdata.fda.gov/drugsatfda_docs/nda/2024/761269Orig1s001.pdf#page=144">FDA Table 6</a>. Extension points are approximate readings from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12682705/">the 36-month study</a> and <a href="https://media-us.eisai.com/2026-11-16-New-Five-Year-Lecanemab-Data-from-Clarity-AD-Study-Long-Term-Extension-Presented-at-CTAD-2026">the 60-month sponsor figure</a>. <a href="README.md">Findings and methods</a> · <a href="results/scores.csv">Download scores</a></footer>
+</main><script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id), F=data.fits,V=data.visits,A='#017564',B='#b55128',ink='#193548';
+const months=[0,...V.month,24,30,36,42,48,54,60],arr=Object.keys(F).sort((a,b)=>F[a].loo_rmse-F[b].loo_rmse);
+const fmt=(x,n=3)=>Number.isFinite(x)?x.toFixed(n):'—';
+const put=(id,t)=>el(id).innerHTML=t;
+const cell=(k,v,c=A)=>'<div><small>'+k+'</small><div class="big" style="color:'+c+'">'+v+'</div></div>';
+const table=(cols,rows)=>'<table><thead><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const row=(name,color,path,dash=false)=>({name,color,path:[0,...path],dash});
+function plot(id,desc,lines,obs,end,band,bandName,ci=false){
+ const w=Math.max(300,el(id).clientWidth),h=w<470?270:311,pad=39,right=w-17,bottom=h-32,top=32;
+ const vals=lines.concat(obs).flatMap(r=>r.path).concat(ci?[...V.low,...V.high]:[]);
+ const hi=Math.max(...vals),lo=Math.min(...vals);
+ const step=[.05,.1,.15,.2,.25,.3,.4,.5,.75,1,1.5,2,3,5,10,20,50].find(v=>v>=(hi-lo)/6.7)||100;
+ const high=Math.ceil(hi/step)*step,low=Math.floor(lo/step)*step;
+ const x=t=>pad+t/end*(right-pad),y=v=>bottom-(v-low)/(high-low)*(bottom-top);
+ const txt=(u,v,t,a='middle')=>'<text x="'+u+'" y="'+v+'" text-anchor="'+a+'">'+t+'</text>';
+ let s='<svg role="img" aria-label="'+desc+'" viewBox="0 0 '+w+' '+h+'">';
+ if(band){s+='<rect x="'+x(band)+'" y="24" width="'+(right-x(band))+'" height="'+(bottom-24)+'" fill="#eff3ed"/>'+txt((x(band)+right)/2,15,bandName)}
+ for(let j=low;j<high+step*.1;j+=step){
+ s+='<path d="M'+pad+' '+y(j)+' H'+right+'" stroke="'+(Math.abs(j)<1e-6?'#90aaa8':'#dce4e2')+'"/>'+txt(pad-6,y(j)+4,Number(j.toFixed(2)),'end')}
+ for(let m of months.filter(m=>m<=end && m%(end>36?(w<450?12:6):end>18?6:3)===0))s+=txt(x(m),bottom+19,m);
+ if(end===60)s+='<path d="M'+x(18)+' 24 V'+bottom+'" stroke="#b5bfbe" stroke-dasharray="3 4"/>'+txt(x(18),15,'Switch');
+ for(let line of lines){
+ let path=line.path.map((v,i)=>(i?'L':'M')+x(months[i])+' '+y(v)).join(' ');
+ s+='<path d="'+path+'" stroke="'+line.color+'" stroke-width="2.8" fill="none" stroke-linejoin="round" '+(line.dash?'stroke-dasharray="7 4"':'')+'><title>'+line.name+'</title></path>';
+ }
+ for(let r of obs)r.path.forEach((v,i)=>{
+ if(i===0)return;
+ const u=x(months[i]),t=y(v),title='<title>'+r.name+' · Month '+months[i]+' · '+fmt(v,i>6?2:3)+'</title>';
+ if(ci&&i<=6)s+='<path d="M'+u+' '+y(V.low[i-1])+' V'+y(V.high[i-1])+' m-4 0 h8 M'+(u-4)+' '+y(V.low[i-1])+' h8" stroke="#69808d" stroke-width="1.3"/>';
+ s+=i<=6?'<circle cx="'+u+'" cy="'+t+'" r="4.6" fill="'+r.color+'" stroke="white">'+title+'</circle>':'<rect x="'+(u-4)+'" y="'+(t-4)+'" width="8" height="8" fill="white" stroke="'+r.color+'" stroke-width="2">'+title+'</rect>';
+ });
+ put(id,s+'</svg><small style="text-align:center">Months since randomization</small>');
+}
+for(let id of ['a','b','armmodel'])put(id,arr.filter(k=>id!=='armmodel'||data.long[k]).map(k=>'<option value="'+k+'">'+F[k].label+'</option>').join(''));
+el('armmodel').value='rate';
+let anchored=true,extension=false,tab='timing';
+function timing(){
+ const [a,b]=['a','b'].map(id=>F[el(id).value]);
+ const ok=!!a.endpoint&&!!b.endpoint;
+ el('anchor').disabled=!ok;
+ if(!ok)anchored=false;
+ for(let [id,state] of [['anchor',anchored],['free',!anchored],['open',extension]])el(id).setAttribute('aria-pressed',String(state));
+ for(let [id,r] of [['a',a],['b',b]]){put(id+'l',r.label);put(id+'n',r.note)}
+ const vals=r=>[...r.curve,...(extension&&r.ole_if_portable||[])].map(v=>anchored?v*V.gap[5]/r.endpoint:v);
+ const aa=vals(a),bb=vals(b),g=[...V.gap,...(extension?data.gaps:[])];
+ plot('gapplot','Estimated clinical gap in CDR-SB points over time',[row(a.label,A,aa),row(b.label,B,bb,true)],[row('Group difference',ink,g)],extension?36:18,extension?18:0,'Open label',true);
+ const i=extension?8:3;
+ put('readout','<b>Month '+months[i+1]+'</b>　'+(extension?'Approx. ':'Observed ')+fmt(g[i],extension?2:3)+'　<span class="green">A '+fmt(aa[i])+'</span>　<span class="orange">B '+fmt(bb[i])+'</span><br>'+(extension?'Squares show delayed minus early start. Predictions assume the same response after switching, with PET separation held flat after 18 months of exposure. A dash means no projection.':anchored?'Both curves end at 0.451. Any adjustable timing parameters use the six-visit fit.':'The amplitude of each model is fitted to all six estimates.'));
+ put('metrics',cell('Model A',fmt(a.loo_rmse))+cell('Model B',fmt(b.loo_rmse),B));
+ put('tabgap',table(['Month','Estimate','95% interval','Model A','Model B'],g.map((v,i)=>[months[i+1],fmt(v,i<6?3:2),i<6?fmt(V.low[i])+' to '+fmt(V.high[i]):'—',fmt(aa[i]),fmt(bb[i])])));
+}
+function arms(){
+ const r=data.long[el('armmodel').value][el('base').value],e=[...V.t,...data.early],d=[...V.p,...data.late],pe=[...r.early,...r.projection];
+ plot('armplot','Both group scores with early-start projection through month 60',[row('Early',A,pe),row('Delayed',B,r.delayed,true)],[row('Early',A,e),row('Delayed',B,d)],60,36,'Projection');
+ put('armout','<b>Month 60</b>　Early start ≈ 5.39　Projection '+fmt(pe[12],2)+'.<br>There is no continued placebo group after month 18. The five-year figure only provides the early-start group for this comparison.');
+ put('armmetrics',cell('Fit error · 0–36',fmt(r.fit_both_rmse))+cell('Error · 42–60',fmt(r.rmse_42_60),B));
+ put('tabarms',table(['Month','Early','Model','Delayed','Model'],e.map((v,i)=>[months[i+1],fmt(v,i>5?2:3),fmt(pe[i]),fmt(d[i],i>5?2:3),fmt(r.delayed[i])])));
+}
+function off(){
+ const r=data.half_time[Number(el('half').value)];
+ put('months',r.half_months+' months');
+ plot('offplot','Two indistinguishable mechanisms diverge after hypothetical withdrawal',[row('Avoided',A,[...r.fit,...r.off_avoided]),row('Reversible',B,[...r.fit,...r.off_reversible],true)],[row('Randomized gap',ink,V.gap)],36,18,'Input off',true);
+ put('offout','<b>Month 36</b>　<span class="green">Avoided '+fmt(r.endpoint)+'</span>　<span class="orange">Reversible '+fmt(r.off_reversible[2])+'</span><br>The two curves overlap for the first 18 months. Each half-time refits a common amplitude to the six randomized contrasts.');
+ put('offmetrics',cell('Six-visit fit error',fmt(r.rmse))+cell('Split at month 36',fmt(r.endpoint-r.off_reversible[2]),B));
+}
+put('bio',Object.keys(data.markers).map(n=>'<option>'+n+'</option>').join(''));
+el('bio').selectedIndex=1;
+function marker(){
+ const n=el('bio').value,o=el('rise').value,r=data.markers[n][o],a=r.level.anchored,b=r.integral.anchored;
+ put('biotiming',n==='Amyloid PET'?'Months 3, 6, 12 and 18. Month 3 is a chart estimate.':n.startsWith('Plasma')?'Months 6, 12 and 18.':n.startsWith('CSF')?'Months 12 and 18.':'Months 13 and 18. Even the month-12 marker level is interpolated.');
+ plot('markerplot','Clinical predictions based on '+n,[row('Level',A,a),row('Accumulated',B,b,true)],[row('Group difference',ink,V.gap)],18,0,'',true);
+ put('markerout','<b>Month 12</b>　Observed 0.366　<span class="green">Current '+fmt(a[3])+'</span>　<span class="orange">Accumulated '+fmt(b[3])+'</span><br>Both models use the same measured marker differences. Scaling to the final clinical value removes information about absolute magnitude.');
+ put('tabmarkers',table(['Marker','Current','Accumulated'],Object.entries(data.markers).map(([name,z])=>[name,fmt(z[o].level.anchored[3]),fmt(z[o].integral.anchored[3])])));
+}
+const labels=['Independent visits','AR · 0.30','AR · 0.60','AR · 0.85','Equal · 0.50','Equal · 0.80','Accumulated increments'];
+put('prob',table(['Correlation assumption','Quadratic','Linear'],Object.values(data.uncertainty).map((r,i)=>[labels[i],...r.map(v=>fmt(v,4))])));
+put('scores',table(['Scenario','Grid size','Gap error','Both arms error','Month 36 gap'],arr.map(k=>[F[k].label,F[k].grid,fmt(F[k].loo_rmse),fmt(F[k].paired_loo_rmse),fmt(F[k].ole_if_portable?.[2])])));
+function redraw(){({timing,arms,off,marker,noise:()=>{}})[tab]()}
+for(let b of document.querySelectorAll('nav button'))b.onclick=()=>{
+ tab=b.dataset.tab;
+ document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==tab);
+ document.querySelectorAll('nav button').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));
+ redraw();
+};
+function set(a,b,ext=false){el('a').value=a;el('b').value=b;anchored=!ext;extension=ext;timing()}
+el('reset').onclick=()=>set('rate','cascade');
+el('p1').onclick=()=>set('pet_hill','waning',true);
+el('combo').onclick=()=>set('state_rate','rate',true);
+el('p2').onclick=()=>set('fast','turnover');
+el('anchor').onclick=()=>{anchored=true;timing()};
+el('free').onclick=()=>{anchored=false;timing()};
+el('open').onclick=()=>{extension=!extension;timing()};
+window.addEventListener('resize',redraw);
+document.querySelectorAll('input,select').forEach(c=>c.oninput=redraw);
+set('rate','cascade');
+</script></body></html>

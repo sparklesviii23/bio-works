@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amyloid, tau and the timing of decline</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#102e33;font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1190px,93%);margin:26px auto 42px}header,.row,nav,.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,.row{justify-content:space-between}header{font-weight:600;letter-spacing:1.55px;font-size:12px;border-top:3px solid #163b40;padding:16px 0}
+h1,h2,.big{font-family:Georgia,serif;font-weight:400;line-height:1.12;letter-spacing:-.03em}
+h1{font-size:clamp(34px,4.4vw,60px);margin:13px 0 23px}h2{font-size:clamp(26px,3vw,34px);margin:12px 0}
+nav{border-bottom:1px solid #bac9c6;gap:0 12px;margin-bottom:20px}
+button,select{cursor:pointer;background:white;font:inherit;color:inherit;font-size:14px;border:1px solid #b2c3c0;border-radius:6px;padding:8px 11px;font-weight:550}
+button:hover,select:hover{background:#e8f4ef}button[aria-pressed=true]{color:white;background:#164e50;border-color:#164e50}
+nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;font-size:16px;padding:10px 12px}
+nav button[aria-pressed=true]{background:none;color:#07695e;border-bottom-color:#087563}
+[hidden]{display:none!important}.grid{display:grid;grid-template-columns: minmax(0,1.98fr) minmax(286px,1fr);gap:20px}
+article,aside{background:white;border:1px solid #dae1da;border-radius:12px;padding:clamp(16px,2.1vw,28px)}
+aside{background:#eef3ed}p{margin:8px 0 14px}small,.small,footer,details{display:block;color:#465f62;font-size:14px;line-height:1.5}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;font-weight:700;color:#116758}.synthetic{color:#8f451e}
+.legend{font-size:13px;margin:15px 0 2px}.key:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--key);margin-right:6px}
+.key.line:before{height:3px;width:19px;border-radius:0;vertical-align:middle}
+svg{display:block;width:100%;margin:12px 0}svg text{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#3a595d}
+svg circle:hover{stroke:#112c32;stroke-width:2px}.label{font-size:14px;margin-top:13px;font-weight:540}output{color:#07695e;font-weight:650}
+input[type=range]{width:100%;accent-color:#077366;display:block;margin:7px 0 0}.pad{margin:17px 0 0;border-top:1px solid #bfd2ce;padding-top:16px}
+.big{font-size:42px;color:#0a6659;margin:6px 0}footer{margin-top:20px}a{color:#07695e;text-underline-offset:3px}
+summary{font-weight:550;cursor:pointer}details{margin-top:14px}table{border-collapse:collapse;font-size:14px;width:100%;text-align:right}
+td,th{padding:9px 5px;border-bottom:1px solid #dae1da}th:first-child,td:first-child{text-align:left}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.metrics{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:850px){.grid{grid-template-columns:1fr}nav button{font-size:14px;padding:9px 3px}nav{display:grid;grid-template-columns:1fr 1fr;gap:0 4px}nav button{text-align:left}main{margin-top:10px}.legend{gap:8px 15px}th,td{font-size:13px}header{gap:4px}svg text{font-size:14px}}
+</style></head>
+<body><main>
+<header><span>AMYLOID PARADOX　 /　 STUDY 01</span><span>EXPLORATORY RESEARCH　 ·　 IN SILICO</span></header>
+<h1>When does the benefit appear?</h1>
+<nav aria-label="Investigations">
+<button aria-pressed="true" data-page="time">01　Trial timing</button>
+<button aria-pressed="false" data-page="pet">02　PET trajectories</button>
+<button aria-pressed="false" data-page="mix">03　Hidden responses</button>
+<button aria-pressed="false" data-page="cases">04　Case reports</button>
+</nav>
+<section id="time" class="grid">
+<article>
+<div class="eyebrow">Trial averages and model predictions</div>
+<h2>How soon do the two arms separate?</h2>
+<p>In CLARITY AD, the estimated 18-month difference was 0.45 points. The original two-stage model anchored to that value can explain at most 0.20 points at month 12. The plotted trial difference was about 0.37. <a href="mechanisms/compare.html">Compare 26 explanations using the FDA visit estimates.</a></p>
+<div class="legend"><span class="key" style="--key:#152f38">Trial estimates</span><span class="key line" style="--key:#08786e">Simulation</span><span class="key line" style="--key:#b95929">Cascade ceiling at 0.45</span></div>
+<svg id="trialPlot" role="img" aria-label="Absolute CDR-SB benefit at months 0 through 18"></svg>
+<p class="small">Positive values mean less worsening with treatment. Dots are approximate differences read from <a href="https://www.fda.gov/media/169338/download#page=20">slide CO-20</a>, anchored to the <a href="https://pubmed.ncbi.nlm.nih.gov/36449413/">published endpoint</a>. The dashed curve always uses that endpoint. It applies only to the pure cascade under the stated assumptions.</p>
+<details><summary>Read the numbers and model assumptions</summary><table id="visits"></table>
+<p>CDR-SB measures cognition and function. No uncertainty intervals are drawn. A statistical test needs joint uncertainty across visits. Mean gaps alone cannot identify the pathway.</p>
+<p>The model starts with zero tau at −D. Amyloid A is 1 in controls and decays exponentially after intervention. Tau evolves as T′ = αA + λT. Decline evolves as Y′ = T + dA + b. Zero half-life means instant removal. Each curve rescales both arms by one common factor so the 18-month control change is 1.66. The two presets also match 1.21 on treatment by construction. The latent quantities have arbitrary units.</p></details>
+</article>
+<aside>
+<div class="eyebrow synthetic">Synthetic experiment</div>
+<div class="actions"><button id="pure" aria-pressed="true">Cascade only</button><button id="extra" aria-pressed="false">Add direct effect</button></div>
+<div class="metrics"><div><small>12-month gap</small><div class="big" id="gap"></div></div><div><small>18-month slowing</small><div class="big" id="pct"></div></div></div>
+<div id="knobs"></div>
+<p class="small pad">Try varying α in the pure cascade. It scales both arms equally, so it cancels from the percentage. Change the direct pathway or background rate and that cancellation can disappear.</p>
+</aside>
+</section>
+<section class="grid" id="pet" hidden>
+<article>
+<div class="row"><div class="eyebrow">Human observations　 /　 93 people</div>
+<select id="roi" aria-label="Tau PET region"><option value="temporal">Temporal region</option><option value="global">Global cortex</option><option value="Q1">Q1 · strongest connections</option><option value="Q2">Q2</option><option value="Q3">Q3</option><option value="Q4">Q4 · weakest connections</option><option value="Q1_minus_Q4">Q1 minus Q4</option></select></div>
+<h2>Similar amyloid, different rates of change</h2>
+<p>Each point represents one participant’s published tau PET rate estimate. The lines show how rates vary with baseline amyloid within two groups defined by a synaptic protein measured in spinal fluid.</p>
+<div class="legend"><span class="key" style="--key:#08786e">Lower GAP-43 · 47</span><span class="key" style="--key:#b95929">Higher GAP-43 · 46</span></div>
+<svg id="petPlot" role="img" aria-label="Rate of change in tau PET against baseline amyloid"></svg>
+<small>Q1 through Q4 group brain areas by connectivity to each participant’s highest-tau regions. The Q1 minus Q4 comparison uses both rates from the same person.</small>
+</article>
+<aside>
+<div class="eyebrow">Unadjusted comparison</div><h2>For 50 more Centiloids</h2>
+<p>Additional annual tau PET change associated with higher baseline amyloid, in SUVR per year.</p>
+<div id="stats"></div>
+<p class="pad small">The 95% interval resamples rows within groups. It treats the published rate estimates as known. This exploratory comparison lacks the original covariates, individual cognitive scores and randomized treatment.</p>
+<small>Calculated from Nicolai Franzmeier’s <a href="https://doi.org/10.6084/m9.figshare.23905410.v1">Source Data</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Adapted and rounded for display. See the <a href="https://pubmed.ncbi.nlm.nih.gov/38172114/">original ADNI analysis</a>.</small>
+</aside></section>
+<section class="grid" id="mix" hidden>
+<article>
+<div class="eyebrow synthetic">Synthetic example　 /　 45 equally weighted units</div>
+<h2>Can the same trial hide different responses?</h2>
+<p>Switch how untreated and treated outcomes are paired. Each line connects two hypothetical outcomes for the same unit. In a parallel trial only one of those outcomes can be observed.</p>
+<div class="actions"><button id="fixed" aria-pressed="true">Everyone gains 0.45</button><button id="split" aria-pressed="false">60% or zero slowing</button></div>
+<svg id="paired" role="img" aria-label="Alternative pairings of five synthetic outcome groups"></svg>
+<small>Line thickness represents the number of units. The continuous values are illustrative. They match two rounded trial means, with invented distributions and no human records.</small>
+</article>
+<aside>
+<div class="eyebrow synthetic">Same arm distributions</div>
+<h2>Who benefits?</h2>
+<div class="big" id="who"></div><div id="pairNote"></div>
+<table id="pairs"></table>
+<p class="small pad">Both scenarios produce a control mean of 1.66 and a treatment mean of 1.21. Randomization can estimate average effects within baseline subgroups. The two unobserved outcomes for each person cannot be paired from those data alone.</p>
+</aside>
+</section>
+<section class="grid" id="cases" hidden>
+<article>
+<div class="eyebrow">Selected reports　 /　 Nine individuals</div>
+<h2>What changed for one person?</h2>
+<select id="person" style="max-width:100%" aria-label="Published case"></select>
+<p id="context" class="pad"></p><div id="history"></div>
+<p class="small"><a id="source" href="#">Read the source study</a></p>
+<small>Only selected reported measurements appear. Missing measures remain unknown. Memory tests, screening scores and clinical scales are distinct. These uncontrolled observations cannot tell us what would have happened without treatment.</small>
+</article>
+<aside>
+<div class="eyebrow">Measurement check　 /　 Shenzhen S1</div>
+<h2>Spatial extent or intensity?</h2>
+<p>In the first Shenzhen case, the authors multiplied the measured region’s volume by the average tracer uptake. The product rose for both scans. What happens if we divide out the volume?</p>
+<table id="volume"></table>
+<p class="small pad">The inferred mean uptake changes are both compatible with zero after accounting for rounding. This assumes the reported volumes correspond to those products. The scan regions could have expanded because of true spread, changes in measurement or both.</p>
+<small><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12602913/">Wang et al. · Case presentation</a></small>
+</aside>
+</section>
+<footer>Research use only. The simulations require clinical evaluation. They cannot forecast an individual’s response or guide treatment.</footer>
+</main>
+<script>
+const data={"timing":{"label":"APPROXIMATE_GRAPH_MEANS_WITH_PUBLISHED_18_MONTH_ANCHOR","source":"https://www.fda.gov/media/169338/download#page=20","sha256":"63082882e9b7542e965ab317c8c07b77c2ffc055882f4168f0ad27a2ee09d823","units":"CDR-SB points, placebo minus treatment","visits":[{"month":3,"placebo_graph":0.36,"lecanemab_graph":0.29,"benefit":0.07,"quadratic_cap":0.012499999999999999,"linear_cap":0.07500000000000001,"cascade":0.003660405294360993,"direct_plus_cascade":0.017022594213949884},{"month":6,"placebo_graph":0.63,"lecanemab_graph":0.45,"benefit":0.17,"quadratic_cap":0.049999999999999996,"linear_cap":0.15000000000000002,"cascade":0.02549996761748067,"direct_plus_cascade":0.06194748531978126},{"month":9,"placebo_graph":0.82,"lecanemab_graph":0.59,"benefit":0.23,"quadratic_cap":0.1125,"linear_cap":0.22499999999999998,"cascade":0.07604199350394786,"direct_plus_cascade":0.12938742937344253},{"month":12,"placebo_graph":1.17,"lecanemab_graph":0.8,"benefit":0.37,"quadratic_cap":0.19999999999999998,"linear_cap":0.30000000000000004,"cascade":0.16129758372731423,"direct_plus_cascade":0.2169760482967438},{"month":15,"placebo_graph":1.41,"lecanemab_graph":1.02,"benefit":0.39,"quadratic_cap":0.31250000000000006,"linear_cap":0.375,"cascade":0.28505037406653405,"direct_plus_cascade":0.3238699015871406},{"month":18,"placebo_graph":1.66,"lecanemab_graph":1.21,"benefit":0.45,"quadratic_cap":0.45,"linear_cap":0.44999999999999996,"cascade":0.45,"direct_plus_cascade":0.45}],"cascade_bound":{"power":2,"worst_pair_months":[12,18],"uniform_error_lower_bound":0.1176923076923077,"exact_bound_for_rounded_gaps":"153/1300","candidate_end":"369/650","power_curve_attains_bound":true,"candidate_gaps":[0.015769230769230768,0.06307692307692307,0.14192307692307693,0.2523076923076923,0.3942307692307692,0.5676923076923077]},"nondecreasing_benefit_rate_bound":{"power":1,"worst_pair_months":[12,18],"uniform_error_lower_bound":0.042,"exact_bound_for_rounded_gaps":"21/500","candidate_end":"123/250","power_curve_attains_bound":true,"candidate_gaps":[0.082,0.164,0.246,0.328,0.41,0.492]}},"observed":{"label":"PUBLISHED_PARTICIPANT_DERIVED_RATES_NO_TREATMENT_OR_COGNITION","source":"10.6084/m9.figshare.23905410.v1","sheet":"Fig2, Fig3B-E","sha256":"60700e395c19a907b8753354c16fea83339584514afbc75d34912cc44ea2ba21","n":93,"n_lower":47,"n_upper":46,"overlap_CL":[-4.040685999999994,141.20013775],"overlap_n":91,"bootstrap":{"method":"within-bin row percentile","replicates":10000,"seed":23905410},"units":"slope per 50 baseline Centiloids, tau PET SUVR/year","outcomes":{"global":{"lower_at_50":0.0013133014448888445,"upper_at_50":0.008223692209797774,"lower_slope":0.002693711262456108,"upper_slope":0.011986332793801081,"slope_difference":0.009292621531344972,"bootstrap_95":[0.004110086217276644,0.014017957594791412],"within_overlap_difference":0.007580378093536153,"difference_with_shared_quadratic":0.009346030857094425,"delete_one_range":[0.007709832484758393,0.010216990476934402],"rate_quantiles_10_50_90":[-0.007155377338216059,0.001104728310882334,0.026301313759949454],"leave_one_out":{"mean":{"rmse":0.01285239758267036,"mae":0.009441668375192664},"amyloid":{"rmse":0.01140700188729408,"mae":0.008443625212523051},"add_bin":{"rmse":0.011130597197009772,"mae":0.008747867717461695},"interaction":{"rmse":0.010478696575073465,"mae":0.00787168612152912}}},"temporal":{"lower_at_50":0.008071357846679082,"upper_at_50":0.021234267149649877,"lower_slope":0.008329698067612612,"upper_slope":0.021677122268432547,"slope_difference":0.013347424200819937,"bootstrap_95":[0.006206428817577642,0.020673319200309247],"within_overlap_difference":0.012825301954792171,"difference_with_shared_quadratic":0.013415544107849968,"delete_one_range":[0.012234395442018589,0.015187936413424382],"rate_quantiles_10_50_90":[-0.003598070890260088,0.007148349711645883,0.05269659187828227],"leave_one_out":{"mean":{"rmse":0.021269470193090487,"mae":0.014846988577494755},"amyloid":{"rmse":0.01712789589794467,"mae":0.012206446137055424},"add_bin":{"rmse":0.016256390840834866,"mae":0.0120345912508459},"interaction":{"rmse":0.015368853699663848,"mae":0.010752645219993128}}},"Q1":{"lower_at_50":0.0032646769301832327,"upper_at_50":0.011463610491731325,"lower_slope":0.003229604063220607,"upper_slope":0.015692086925812757,"slope_difference":0.01246248286259215,"bootstrap_95":[0.005631111921684108,0.018796116748719425],"within_overlap_difference":0.009547182140339212,"difference_with_shared_quadratic":0.012547331481907233,"delete_one_range":[0.009622387415213856,0.013604555848324545],"rate_quantiles_10_50_90":[-0.005904440588701235,0.002644266370640888,0.031366128686854455],"leave_one_out":{"mean":{"rmse":0.015388240138982798,"mae":0.010525262006050572},"amyloid":{"rmse":0.013429403289768795,"mae":0.009321720794072385},"add_bin":{"rmse":0.013109687042355227,"mae":0.009703495590981862},"interaction":{"rmse":0.012110974373276117,"mae":0.008609297384795269}}},"Q2":{"lower_at_50":0.0013808651298169476,"upper_at_50":0.007981028540351896,"lower_slope":0.0019957351189748627,"upper_slope":0.011279867063182942,"slope_difference":0.009284131944208079,"bootstrap_95":[0.004157225183933012,0.01405567404993386],"within_overlap_difference":0.0071710024173841135,"difference_with_shared_quadratic":0.00934014090053595,"delete_one_range":[0.007230593898645817,0.010405563964820995],"rate_quantiles_10_50_90":[-0.005798537831257344,0.001844229609547622,0.020500266170224157],"leave_one_out":{"mean":{"rmse":0.01167970728347409,"mae":0.00828004185206222},"amyloid":{"rmse":0.010433681610681911,"mae":0.007591417742380975},"add_bin":{"rmse":0.010149282791535586,"mae":0.007793625892547028},"interaction":{"rmse":0.009442714205056681,"mae":0.007015843484584003}}},"Q3":{"lower_at_50":-0.00011012562505165369,"upper_at_50":0.004313948586579578,"lower_slope":0.0013317545062557876,"upper_slope":0.005289030365830239,"slope_difference":0.003957275859574451,"bootstrap_95":[0.0011491608559568549,0.006640197331974157],"within_overlap_difference":0.003098512452972821,"difference_with_shared_quadratic":0.003967329395601914,"delete_one_range":[0.0032355511483525613,0.004465439644485261],"rate_quantiles_10_50_90":[-0.005263973802727567,0.0002677184180001654,0.012184107404503293],"leave_one_out":{"mean":{"rmse":0.007527775272936677,"mae":0.005583670360924302},"amyloid":{"rmse":0.007023650341923803,"mae":0.005152957287181575},"add_bin":{"rmse":0.006804018416680252,"mae":0.005274385423743664},"interaction":{"rmse":0.006640398206228916,"mae":0.0050584851617222855}}},"Q4":{"lower_at_50":-0.001560694218365315,"upper_at_50":0.0006284988390825698,"lower_slope":0.00040199712515846656,"upper_slope":0.0017880738304047272,"slope_difference":0.0013860767052462607,"bootstrap_95":[-0.00019821883282392075,0.0031127881300858132],"within_overlap_difference":0.001498562792564158,"difference_with_shared_quadratic":0.0013854868945786033,"delete_one_range":[0.0009914680452463133,0.0016637266664928322],"rate_quantiles_10_50_90":[-0.004942904997722353,-0.00150514032981943,0.004355102655106219],"leave_one_out":{"mean":{"rmse":0.004305155268715052,"mae":0.003199651417070215},"amyloid":{"rmse":0.004221857938388293,"mae":0.0031061480155937446},"add_bin":{"rmse":0.004141222766472184,"mae":0.003118650251240227},"interaction":{"rmse":0.004131621567366928,"mae":0.0030712788525694085}}},"Q1_minus_Q4":{"lower_at_50":0.004825371148548553,"upper_at_50":0.010835111652648763,"lower_slope":0.002827606938062136,"upper_slope":0.013904013095408023,"slope_difference":0.011076406157345887,"bootstrap_95":[0.0044230543537824105,0.017207165282873534],"within_overlap_difference":0.008048619347775055,"difference_with_shared_quadratic":0.011161844587328626,"delete_one_range":[0.008037669080866968,0.012127380137585905],"rate_quantiles_10_50_90":[-0.001925713744710572,0.003182611396332988,0.023461496292350184],"leave_one_out":{"mean":{"rmse":0.013028532097298056,"mae":0.008261067935588395},"amyloid":{"rmse":0.011286811237074845,"mae":0.007213339546792796},"add_bin":{"rmse":0.011129953743111461,"mae":0.007608074729422838},"interaction":{"rmse":0.010239058960049138,"mae":0.006651339370155239}}}}},"simulated":{"pairings":{"label":"SYNTHETIC_CONTINUOUS_OUTCOMES_NOT_HUMAN_DATA","weight":[6,6,11,11,11],"control":[1.05,1.5,1.35,1.8,2.25],"constant":[0.6,1.05,0.9,1.35,1.8],"mixed":[1.05,0.6,1.35,1.8,0.9],"control_mean":1.66,"treated_mean":1.21,"fraction_60pct_in_mixed":0.37777777777777777},"kinetics":{"label":"SYNTHETIC_MECHANISMS_NOT_HUMAN_DATA","ratio_target":0.27108433734939763,"target_doi":"10.1056/NEJMoa2212948","target_years":1.5,"cascade":{"parameters":{"D":0.8840180534111282,"direct":0.0,"half":0.25,"lam":0.15,"alpha":1.0,"background":0.0},"months":{"3":{"control":0.27245849707047926,"intervention":0.266274407545227,"absolute":0.006184089525252234,"relative":0.022697363421382066,"tau_baseline":0.9453085446189804,"tau_control":1.2361773191795522,"tau_intervention":1.165586585861885},"6":{"control":0.6190148392389754,"intervention":0.5759337949402832,"absolute":0.043081044298692195,"relative":0.06959614142959247,"tau_baseline":0.9453085446189804,"tau_control":1.5381607705048268,"tau_intervention":1.3022039340267035},"12":{"control":1.545854959899171,"intervention":1.2733499726746043,"absolute":0.27250498722456684,"relative":0.17628108347392502,"tau_baseline":0.9453085446189804,"tau_control":2.177186788603856,"tau_intervention":1.4744426907285217},"18":{"control":2.8044950726448983,"intervention":2.044240384277305,"absolute":0.7602546883675934,"relative":0.27108433734939774,"tau_baseline":0.9453085446189804,"tau_control":2.8659828055157153,"tau_intervention":1.6069828349793447},"24":{"control":4.420777138123272,"intervention":2.8799600827758716,"absolute":1.5408170553474005,"relative":0.3485398623830006,"tau_baseline":0.9453085446189804,"tau_control":3.608425115337471,"tau_intervention":1.736567435381734}}},"direct_plus_cascade":{"parameters":{"D":2.0,"direct":0.8566797778237853,"half":0.25,"lam":0.15,"alpha":1.0,"background":0.0},"months":{"3":{"control":0.8399833140546171,"intervention":0.774120238460448,"absolute":0.06586307559416915,"relative":0.07840998087955664,"tau_baseline":2.3323920505066873,"tau_control":2.676264055946488,"tau_intervention":2.6056733226288205},"6":{"control":1.7675668685651473,"intervention":1.527882372935106,"absolute":0.23968449563004124,"relative":0.1356013737825994,"tau_baseline":2.3323920505066873,"tau_control":3.0332760974546753,"tau_intervention":2.7973192609765523},"12":{"control":3.8990521295644838,"intervention":3.0595379114918115,"absolute":0.8395142180726722,"relative":0.21531238623538085,"tau_baseline":2.3323920505066873,"tau_control":3.788747903267792,"tau_intervention":3.086003805392458},"18":{"control":6.4227992579840425,"intervention":4.681678977205236,"absolute":1.7411202807788069,"relative":0.27108433734939763,"tau_baseline":2.3323920505066873,"tau_control":4.603058989193943,"tau_intervention":3.344059018657572},"24":{"control":9.369359236292276,"intervention":6.422957581458965,"absolute":2.946401654833311,"relative":0.3144720551881931,"tau_baseline":2.3323920505066873,"tau_control":5.480792002603393,"tau_intervention":3.608934322647656}}}}},"case_check":{"label":"SINGLE_CASE_PUBLISHED_ROUNDED_DERIVATION","doi":"10.1177/25424823251395615","case":"S1","amyloid_pet":{"volume_cm3":[129.9,153.9],"product_change_pct":18.4,"volume_change_pct":18.47575057736721,"implied_mean_SUV_change_pct":-0.06393762183235507,"rounding_range_pct":[-0.17702176031181294,0.049252518687037394]},"tau_pet":{"volume_cm3":[155.3,184.2],"product_change_pct":18.7,"volume_change_pct":18.609143593045708,"implied_mean_SUV_change_pct":0.07660152008688303,"rounding_range_pct":[-0.02489823609226338,0.17818354602230357]}},"cases":[{"report":"Wang","case":"S1","visit":"baseline","amyloid_pet":"AV45 volume 129.9 cm\u00b3","tau_pet":"AV1451 volume 155.3 cm\u00b3","memory":"","mmse":"12","moca":"6","cdr_sb":"","other":"ADL 80 and ZBI 51","locator":"Table 1 and PET paragraph after Table 2","doi":"10.1177/25424823251395615"},{"report":"Wang","case":"S1","visit":"2 months","amyloid_pet":"AV45 TLG +18.4% volume 153.9 cm\u00b3","tau_pet":"AV1451 TLG +18.7% volume 184.2 cm\u00b3","memory":"","mmse":"11","moca":"8","cdr_sb":"","other":"ADL 60 and ZBI 75","locator":"Table 1 and PET paragraph after Table 2","doi":"10.1177/25424823251395615"},{"report":"Wang","case":"S2","visit":"baseline","amyloid_pet":"","tau_pet":"","memory":"","mmse":"24","moca":"20","cdr_sb":"","other":"ADL 80 and ZBI 40","locator":"Table 1","doi":"10.1177/25424823251395615"},{"report":"Wang","case":"S2","visit":"2 months","amyloid_pet":"AV45 TLG -3.7%","tau_pet":"AV1451 TLG -32.1%","memory":"","mmse":"25","moca":"20","cdr_sb":"","other":"ADL 90 and ZBI 27","locator":"Table 1 and PET paragraph after Table 2","doi":"10.1177/25424823251395615"},{"report":"Mak","case":"DS","visit":"T1 2010","amyloid_pet":"PiB BPND 0.35","tau_pet":"","memory":"CAMCOG 25/29","mmse":"","moca":"","cdr_sb":"","other":"CAMCOG total 94/109","locator":"Results and Table 1","doi":"10.1016/j.dadm.2019.04.006"},{"report":"Mak","case":"DS","visit":"T2 2013","amyloid_pet":"PiB BPND 0.45","tau_pet":"","memory":"CAMCOG 23/29","mmse":"","moca":"","cdr_sb":"","other":"CAMCOG total 97/109","locator":"Results and Table 1","doi":"10.1016/j.dadm.2019.04.006"},{"report":"Mak","case":"DS","visit":"T3 2015","amyloid_pet":"PiB BPND 0.45","tau_pet":"","memory":"CAMCOG 23/29","mmse":"","moca":"","cdr_sb":"","other":"CAMCOG total 90/109 and dementia diagnosis","locator":"Results and Table 1","doi":"10.1016/j.dadm.2019.04.006"},{"report":"Mak","case":"DS","visit":"TX no scan","amyloid_pet":"","tau_pet":"","memory":"CAMCOG 24/29","mmse":"","moca":"","cdr_sb":"","other":"CAMCOG total 92/109","locator":"Table 1","doi":"10.1016/j.dadm.2019.04.006"},{"report":"Mak","case":"DS","visit":"T4 2017","amyloid_pet":"","tau_pet":"AV1451 elevated precuneus and temporoparietal","memory":"CAMCOG 19/29","mmse":"","moca":"","cdr_sb":"","other":"CAMCOG total 80/109","locator":"Results and Table 1","doi":"10.1016/j.dadm.2019.04.006"},{"report":"Schwarz","case":"Mayo","visit":"age 69","amyloid_pet":"PiB visually negative","tau_pet":"","memory":"","mmse":"","moca":"","cdr_sb":"","other":"Cognitively unimpaired and scores withheld","locator":"PET and Cognition","doi":"10.3233/JAD-215052"},{"report":"Schwarz","case":"Mayo","visit":"age 72","amyloid_pet":"PiB visually negative","tau_pet":"FTP temporal SUVR L 1.52 R 1.26","memory":"","mmse":"","moca":"","cdr_sb":"","other":"Cognitively unimpaired and scores withheld","locator":"PET and Cognition","doi":"10.3233/JAD-215052"},{"report":"Schwarz","case":"Mayo","visit":"age 77","amyloid_pet":"PiB visually negative","tau_pet":"FTP temporal SUVR L 2.40 R 1.63","memory":"","mmse":"","moca":"","cdr_sb":"","other":"Cognitively unimpaired and scores withheld","locator":"PET and Cognition","doi":"10.3233/JAD-215052"},{"report":"COLBOS","case":"Christchurch","visit":"age 72","amyloid_pet":"","tau_pet":"","memory":"Recall impaired","mmse":"","moca":"","cdr_sb":"","other":"MCI","locator":"Clinical profile","doi":"10.1007/s00401-022-02467-8"},{"report":"COLBOS","case":"Christchurch","visit":"age 73","amyloid_pet":"PiB very high","tau_pet":"FTP atypical spatial pattern","memory":"","mmse":"","moca":"","cdr_sb":"","other":"","locator":"Results and Fig 1","doi":"10.1007/s00401-022-02467-8"},{"report":"COLBOS","case":"Christchurch","visit":"age 75","amyloid_pet":"PiB appears lower but still very high","tau_pet":"FTP change per year entorhinal 6.9% and lateral occipital 11.5%","memory":"","mmse":"","moca":"","cdr_sb":"","other":"Mild dementia, annual rates as reported","locator":"Results and Fig 1","doi":"10.1007/s00401-022-02467-8"},{"report":"Han","case":"A1","visit":"2024","amyloid_pet":"Elevated regions 1-5","tau_pet":"","memory":"","mmse":"30","moca":"","cdr_sb":"0","other":"FAQ 0 before donanemab","locator":"Case 1","doi":"10.3389/fpsyt.2026.1900651"},{"report":"Han","case":"A2","visit":"month 78","amyloid_pet":"Elevated regions 1-5","tau_pet":"","memory":"","mmse":"28","moca":"","cdr_sb":"0","other":"Plasma p-tau217 0.313 as reported","locator":"Case 2","doi":"10.3389/fpsyt.2026.1900651"},{"report":"Han","case":"A2","visit":"month 90","amyloid_pet":"","tau_pet":"","memory":"Logical Memory II impaired","mmse":"30","moca":"","cdr_sb":"0","other":"MCI and less than one month on drug","locator":"Case 2","doi":"10.3389/fpsyt.2026.1900651"},{"report":"Han","case":"A3","visit":"baseline","amyloid_pet":"","tau_pet":"","memory":"","mmse":"28","moca":"","cdr_sb":"","other":"MCI","locator":"Case 3","doi":"10.3389/fpsyt.2026.1900651"},{"report":"Han","case":"A3","visit":"month 66","amyloid_pet":"","tau_pet":"","memory":"","mmse":"24","moca":"","cdr_sb":"4","other":"Lecanemab first documented","locator":"Case 3","doi":"10.3389/fpsyt.2026.1900651"},{"report":"Han","case":"A3","visit":"month 78","amyloid_pet":"Elevated mainly region 1","tau_pet":"","memory":"","mmse":"23","moca":"","cdr_sb":"5","other":"Documented treatment and mild dementia","locator":"Case 3","doi":"10.3389/fpsyt.2026.1900651"},{"report":"Wada","case":"Kyoto","visit":"age 70","amyloid_pet":"","tau_pet":"","memory":"WMS-R Logical Memory II 11/50","mmse":"29","moca":"","cdr_sb":"","other":"Late-onset epilepsy","locator":"Case description","doi":"10.3389/fnagi.2026.1807027"},{"report":"Wada","case":"Kyoto","visit":"age 75","amyloid_pet":"","tau_pet":"","memory":"","mmse":"","moca":"","cdr_sb":"","other":"CSF A\u03b242/40 0.113 and p-tau 74.6 pg/mL","locator":"Table 1","doi":"10.3389/fnagi.2026.1807027"},{"report":"Wada","case":"Kyoto","visit":"age 78","amyloid_pet":"","tau_pet":"","memory":"","mmse":"","moca":"","cdr_sb":"","other":"CSF A\u03b242/40 0.092 and p-tau 74.6 pg/mL","locator":"Table 1","doi":"10.3389/fnagi.2026.1807027"},{"report":"Wada","case":"Kyoto","visit":"age 80","amyloid_pet":"","tau_pet":"","memory":"","mmse":"","moca":"","cdr_sb":"","other":"CSF A\u03b242/40 0.088 and p-tau 80.9 pg/mL","locator":"Table 1","doi":"10.3389/fnagi.2026.1807027"},{"report":"Wada","case":"Kyoto","visit":"age 81","amyloid_pet":"","tau_pet":"","memory":"Logical memory near earlier performance","mmse":"","moca":"","cdr_sb":"","other":"Improvement during seizure control","locator":"Case description","doi":"10.3389/fnagi.2026.1807027"}],"points":[[49.282,1,0.0302368,0.0528414,0.0325542,0.020578,0.0190553,0.0159346],[3.683,0,0.0009815,0.0071516,0.0005003,0.0022221,0.002263,0.0018082],[54.242,1,0.0048042,0.0129724,0.0032954,0.0044671,0.0033862,0.002389],[44.629,1,-0.0068376,0.0089358,-0.0030771,-0.0031696,-0.0042207,-0.0044408],[15.625,0,-5.33e-05,-0.0015914,-0.0002161,0.0002665,-0.0015559,-0.0026907],[91.695,1,0.0024376,0.0147985,0.0031656,0.0020675,0.0030474,-1.7e-05],[16.298,1,0.0002208,0.0059156,0.0026443,0.0004048,-0.0003911,-0.0022237],[15.315,0,-0.0041626,4.03e-05,2.16e-05,-0.0016521,-0.0052508,-0.0050288],[5.518,0,0.0009834,0.0110643,0.0040659,0.0015078,0.0001998,8.51e-05],[19.321,0,-0.0028663,-0.0010935,-0.0003385,-0.0024,-0.0032986,-0.0040053],[2.534,0,0.0011047,0.004246,0.0037928,0.0045144,0.0001137,-0.0027644],[5.325,1,-0.0059943,-0.0064053,-0.0061765,-0.006109,-0.0056765,-0.0042278],[81.341,1,0.0023249,0.0080522,0.0042583,0.0024237,-0.0011513,-0.003294],[141.2,0,-0.0018654,0.0146021,-0.0003822,-0.0022285,-0.0027083,-0.0025015],[5.464,0,-0.0015595,-0.0001058,0.0020695,-0.002561,-0.0034492,-0.0037634],[8.463,0,0.0028032,0.0065028,0.0038706,0.0024192,0.0016786,0.0010351],[13.517,0,-0.0047368,-0.0011387,-0.0035035,-0.0039277,-0.0052673,-0.0038386],[2.307,1,-0.0045603,0.0072289,-3.17e-05,-0.0025613,-0.0027119,-0.0030578],[64.909,0,-0.0120744,-0.0100998,-0.0100564,-0.0106616,-0.0087347,-0.0069872],[136.16,0,0.0071497,0.0288082,0.0104158,0.0060134,0.0062801,-0.0001515],[84.362,0,0.0043557,0.0016737,0.0065972,0.0036808,0.0009465,-0.0006913],[12.622,1,0.0080554,0.0113087,0.0046225,0.0070197,0.0080309,0.0042234],[32.472,0,0.016777,0.0198927,0.0207066,0.0146442,0.0105179,0.0034998],[0.947,0,0.0028297,0.0135716,0.0099558,0.0011869,-0.0012458,-0.0015051],[25.573,0,-0.0014358,0.0030177,-0.0018514,-0.0004611,-0.0007305,-0.0028417],[6.805,0,-0.0079128,-0.0086199,-0.0040927,-0.0059836,-0.0058978,-0.0048631],[1.617,1,-0.0062449,-0.0033514,-0.0067139,-0.0047478,-0.00444,-0.0027536],[40.514,1,0.0032558,0.009733,0.0042782,0.0032692,0.0022394,-0.0016285],[123.304,0,0.0207784,0.0521174,0.0277532,0.0237034,0.0074105,0.0028107],[10.411,1,0.0005966,0.0098717,0.0009297,-2.95e-05,0.0009087,-0.000289],[84.693,1,0.0068947,0.0157184,0.0100491,0.0044662,0.0036062,0.0024136],[-3.103,0,-0.002019,0.0003988,-0.0022032,-0.0002605,-0.0009112,-0.0022445],[37.619,1,-0.0059703,-0.0031159,-0.0060262,-0.0040032,-0.0019075,-0.0030277],[11.89,1,0.0008621,0.0027531,0.0032039,0.0018442,0.0003748,-0.0007261],[-4.041,0,-0.0072348,-0.0064791,-0.0058805,-0.0061528,-0.0060442,-0.0053531],[19.489,0,0.0056583,0.0105907,0.0062063,0.0057786,0.0052073,0.0011251],[6.112,1,0.0012138,0.0064904,-0.0001917,0.0010315,0.0019519,0.0019971],[13.307,1,-0.0045849,-0.0002033,-0.0040076,-0.0045365,-0.0037844,-0.00356],[40.731,0,-0.0039492,-0.0036597,-0.0015701,-0.0040974,-0.0047933,-0.0053494],[125.838,1,0.0177562,0.0734633,0.0322849,0.0171512,0.0045446,-0.0014091],[122.371,1,0.0296438,0.0662765,0.0360046,0.0240743,0.0075021,0.0104505],[31.338,1,-0.0027952,0.0050849,-0.002263,-0.0023175,-0.0020858,-0.0024049],[61.52,1,0.0268774,0.0539628,0.0343608,0.0310423,0.0223169,-0.0008711],[65.217,1,0.0046851,0.0071483,0.006291,0.0038588,0.002139,0.0013143],[53.615,0,-0.0017826,-0.0025428,-0.0011647,-0.0011981,-0.0028875,-0.0002594],[93.375,1,0.0274417,0.0637455,0.037876,0.0291739,0.0070706,0.001289],[22.321,1,0.0042483,0.0078985,0.0073942,0.0027546,0.0038295,0.0006197],[18.764,0,0.0049684,-4.9e-06,0.0032694,0.0022947,0.0021812,0.0002559],[3.128,1,-0.0075239,-0.0002637,-0.0041181,-0.0011858,-0.0031328,-0.0011374],[109.191,0,0.0016866,0.0170696,0.0061365,0.00097,-0.0006171,-0.0027548],[39.476,1,0.0379855,0.089473,0.0595821,0.0319631,0.0171179,0.0078824],[4.363,0,0.0018568,0.0083054,0.004239,0.0018944,0.0012514,-0.0017112],[50.379,1,-0.005058,0.0188147,-0.0015492,-0.003319,-0.0009347,-0.0018895],[-4.508,1,-0.0068331,-0.0072546,-0.0053943,-0.0042626,-0.004256,-0.0035609],[26.642,0,-0.0064252,0.0021936,-0.0046542,-0.0049152,-0.0046812,-0.0047354],[32.256,1,-0.0008366,0.0145713,0.004351,-0.0003144,-0.001886,-0.0036119],[-3.139,0,0.0013776,0.0015032,0.0023795,0.0020135,0.0006462,-4.25e-05],[79.637,1,-0.0056616,0.0036378,-0.0008577,-0.0050583,-0.0025697,-0.0033423],[67.076,0,0.0022578,0.0116619,0.0025196,0.0027178,0.0032033,0.0006181],[30.127,0,0.0073238,0.0088885,0.0076221,0.0069467,0.0037799,0.0005206],[46.992,1,-0.007686,0.0033195,-0.0059104,-0.0032122,-0.003225,-0.0041962],[16.033,1,0.027723,0.0182283,0.0210078,0.0201893,0.0131501,0.0121538],[61.892,0,-0.0040978,-0.0019641,-0.0003735,-0.0028339,-0.0043254,-0.0049629],[101.345,1,0.0103075,0.046119,0.0091446,0.0147952,0.0062759,0.0041636],[91.996,1,0.0345543,0.0638352,0.0397832,0.0290509,0.0194354,0.004388],[12.261,1,0.0041687,0.0102232,0.0037496,0.0062362,0.0042986,0.0012282],[26.382,0,0.0123377,0.0139507,0.009795,0.0113304,0.0070712,0.0055724],[6.379,1,-0.0104299,-0.0111849,-0.0066448,-0.0111796,-0.0093759,-0.0077079],[31.368,0,0.0023874,0.0037856,0.0074304,0.0043834,0.0002677,-0.0018188],[18.833,0,-0.0060159,-0.0072862,-0.0034621,-0.0071519,-0.0055511,-0.0045046],[114.333,0,-0.0061244,0.0063042,-0.0056015,-0.0045994,-0.0025934,-0.0027542],[4.719,0,0.0137158,0.0106333,0.0131904,0.0111214,0.0086026,0.0055963],[25.991,0,-0.0127862,-0.0125502,-0.0110711,-0.0113304,-0.0087526,-0.0068114],[15.351,0,0.0020315,0.0121019,0.0023738,0.0030921,0.0015825,-6.32e-05],[24.295,1,-0.0107259,-0.0024701,-0.0080754,-0.0107394,-0.0080936,-0.0065225],[67.167,1,0.0085205,0.0119864,0.0100063,0.0084384,0.0068766,0.0012184],[56.966,1,0.0288701,0.0553064,0.0322694,0.0313053,0.0193992,0.0050621],[33.087,0,-0.0058904,0.0028915,-0.0037768,-0.0045951,-0.0029727,-0.0032114],[79.393,0,0.0008421,0.0077228,0.0024861,0.0010653,-0.0001666,-0.0018325],[9.136,0,-0.0066411,0.0003573,-0.0047632,-0.0037413,-0.0050488,-0.0049952],[32.166,0,0.000387,0.0033001,-9.19e-05,-0.000704,-0.0007452,8.14e-05],[12.774,1,0.0002157,0.004608,0.0038419,0.0028019,0.0012294,-0.0017371],[118.165,0,0.022209,0.0340394,0.021698,0.0136481,0.0111738,0.0041607],[26.646,0,-0.0156513,-0.0065441,-0.0131838,-0.0128921,-0.0107005,-0.0066191],[34.839,0,0.0022805,0.0069737,0.0055556,0.0041504,0.0011707,-0.000626],[154.624,1,0.051852,0.0702601,0.0775794,0.0556474,0.0238383,0.0020423],[5.729,1,-0.0033378,0.0066305,-0.0041037,-0.0025762,-0.0026497,-0.0025046],[6.405,0,0.0029732,0.0046916,0.0019296,0.0028694,0.0026145,-0.0004704],[133.589,0,0.0073253,0.0275499,0.0119729,0.0043445,0.0019322,-0.0018922],[29.336,1,-0.0096879,0.0027681,-0.0097289,-0.0090155,-0.0050663,-0.0037413],[26.716,1,0.0239971,0.0114672,0.0148953,0.0176012,0.0253884,0.012313],[130.131,1,0.0225569,0.0275264,0.0210834,0.0171195,0.0142283,0.0051118],[114.518,1,0.0328266,0.0575495,0.0451317,0.0284104,0.0124367,0.0024331]]};
+const el=id=>document.getElementById(id), teal='#08786e', rust='#b95929', ink='#152f38';
+const fmt=(x,n=2)=>Number(x).toFixed(n), labels=(x,y,s,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+s+'</text>';
+const line=(x,y,u,v,c,w=1,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';
+const dot=(x,y,c,r,msg)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" opacity="0.84" stroke="white" stroke-width="1"><title>'+msg+'</title></circle>';
+const pressed=(id,b)=>el(id).setAttribute('aria-pressed',String(b));
+let mode='time', selected=false;
+function axes(id,xmin,xmax,ymin,ymax,xt,yt,xlab,ylab,dec){
+ const node=el(id), w=Math.max(316,node.clientWidth),h=w<500?286:332;
+ node.setAttribute('viewBox','0 0 '+w+' '+h);
+ const X=v=>55+(w-74)*(v-xmin)/(xmax-xmin),Y=v=>h-49-(h-87)*(v-ymin)/(ymax-ymin);
+ let s=labels(3,15,ylab,'start')+labels(w/2,h-4,xlab);
+ for(const y of yt)s+=line(X(xmin),Y(y),X(xmax),Y(y),y===0?'#889e9e':'#dce4e1')+labels(45,Y(y)+4,fmt(y,dec),'end');
+ for(const x of xt)s+=labels(X(x),h-26,x);
+ function curve(f,color,dash=''){
+  return '<polyline fill="none" stroke="'+color+'" stroke-width="2.8" stroke-dasharray="'+dash+'" points="'+Array.from({length:121},(_,i)=>{let x=xmin+(xmax-xmin)*i/120;return X(x)+','+Y(f(x))}).join(' ')+'"/>';
+ }
+ return {node,X,Y,s,curve};
+}
+const fields=[['D','Prior accumulation · years',0,8,.001],['half','Amyloid half-life · months',0,24,.25],['lam','Tau amplification λ · per year',0,.6,.01],['alpha','Amyloid to tau coupling α',.1,3,.05],['direct','Direct amyloid effect d',0,3,.001],['background','Other decline b',0,3,.05]];
+let pars={};
+for(const [k,name,min,max,step] of fields){
+ el('knobs').insertAdjacentHTML('beforeend','<label class="row label" for="'+k+'">'+name+'<output id="'+k+'o"></output></label><input id="'+k+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'">');
+ el(k).oninput=()=>{pars[k]=+el(k).value/(k==='half'?12:1);pressed('pure',false);pressed('extra',false);trial()};
+}
+function preset(extra){
+ pars={...data.simulated.kinetics[extra?'direct_plus_cascade':'cascade'].parameters};
+ fields.forEach(([k])=>el(k).value=pars[k]*(k==='half'?12:1));
+ pressed('pure',!extra);pressed('extra',extra);trial();
+}
+function model(t){
+ const {D,lam:L,half,alpha:a,direct:d,background:b}=pars;
+ const F=(r,x)=>r?Math.expm1(r*x)/r:x;
+ const f=F(L,t),prior=a*F(L,D)*f, fresh=L?(f-t)/L:t*t/2;
+ const k=half?Math.LN2/half:0,e=half?F(-k,t):0,added=half?(f-e)/(L+k):0;
+ return {control:prior+a*fresh+(d+b)*t,gap:a*(fresh-added)+d*(t-e)};
+}
+function trial(){
+ for(const [k] of fields)el(k+'o').textContent=fmt(pars[k]*(k==='half'?12:1),k==='direct'||k==='D'?3:2);
+ const end=model(1.5), sim=m=>1.66*model(m/12).gap/end.control;
+ el('gap').textContent=fmt(sim(12),3);el('pct').textContent=fmt(100*sim(18)/1.66,1)+'%';
+ const max=Math.max(.5,Math.ceil(sim(18)*2)/2), months=data.timing.visits.map(r=>r.month);
+ const {node,X,Y,s,curve}=axes('trialPlot',0,18,0,max,[0,...months],Array.from({length:6},(_,i)=>i*max/5),'Months from baseline','CDR-SB points · placebo minus treatment',1);
+ let plot=s+curve(m=>.45*(m/18)**2,rust,'6 4')+curve(sim,teal);
+ let table='<tr><th>Month</th><th>Trial ≈</th><th>Ceiling</th><th>Model</th></tr>';
+ for(const r of data.timing.visits){
+  plot+=dot(X(r.month),Y(r.benefit),ink,5,'Month '+r.month+' · '+r.benefit);
+  table+='<tr><td>'+r.month+'</td><td>'+fmt(r.benefit)+'</td><td>'+fmt(r.quadratic_cap,3)+'</td><td>'+fmt(sim(r.month),3)+'</td></tr>';
+ }
+ node.innerHTML=plot;el('visits').innerHTML=table;
+}
+function pet(){
+ const region=el('roi').value,o=data.observed.outcomes[region],col=['global','temporal','Q1','Q2','Q3','Q4'].indexOf(region)+2;
+ const pts=data.points.map(p=>[p[0],p[1],region==='Q1_minus_Q4'?p[4]-p[7]:p[col]]);
+ const lo=Math.min(-.01,Math.floor(Math.min(...pts.map(p=>p[2]))*100)/100),hi=Math.ceil(Math.max(...pts.map(p=>p[2]))*100)/100;
+ const ticks=Array.from({length:Math.round((hi-lo)*100)+1},(_,i)=>Math.round((lo+i*.01)*100)/100).filter((_,i)=>hi-lo<=.065||i%2===0);
+ const {node,X,Y,s}=axes('petPlot',-6,160,lo,hi,[0,50,100,150],ticks,'Baseline amyloid · Centiloids','Tau PET change · SUVR per year',2);
+ let plot=s;
+ for(const [x,g,y] of pts)plot+=dot(X(x),Y(y),g?rust:teal,4.4,fmt(x,1)+' CL · '+fmt(y,4)+' SUVR/year');
+ for(const g of [0,1]){
+  const xx=pts.filter(p=>p[1]===g).map(p=>p[0]), l=Math.min(...xx),h=Math.max(...xx),k=g?'upper':'lower';
+  const f=a=>o[k+'_at_50']+(a-50)*o[k+'_slope']/50;
+  plot+=line(X(l),Y(f(l)),X(h),Y(f(h)),g?rust:teal,2.6);
+ }
+ node.innerHTML=plot;
+ el('stats').innerHTML='<small>Higher group minus lower group</small><div class="big">'+fmt(o.slope_difference,4)+'</div><p>95% bootstrap interval<br>'+o.bootstrap_95.map(v=>fmt(v,4)).join(' to ')+'</p><table><tr><td>Lower group</td><td>'+fmt(o.lower_slope,4)+'</td></tr><tr><td>Higher group</td><td>'+fmt(o.upper_slope,4)+'</td></tr></table>';
+}
+function pairs(mixed){
+ selected=mixed;pressed('split',mixed);pressed('fixed',!mixed);
+ const p=data.simulated.pairings,v=mixed?p.mixed:p.constant;
+ const node=el('paired'),w=Math.max(305,node.clientWidth);
+ node.setAttribute('viewBox','0 0 '+w+' 310');
+ const y=x=>49+(2.25-x)*146;
+ let s=labels(58,18,'Control')+labels(w-54,18,'Treatment');
+ let rows='<tr><th>Units</th><th>Control</th><th>Treated</th><th>Gain</th></tr>';
+ p.control.forEach((c,i)=>{
+  let t=v[i],a=y(c),b=y(t),color=t===c?'#889e9e':teal;
+  s+=line(86,a,w-86,b,color,p.weight[i]*.73)+labels(76,a+4,fmt(c)+' × '+p.weight[i],'end')+labels(w-76,b+4,fmt(t)+' × '+p.weight[i],'start');
+  rows+='<tr><td>'+p.weight[i]+'</td><td>'+fmt(c)+'</td><td>'+fmt(t)+'</td><td>'+fmt(c-t)+'</td></tr>';
+ });
+ el('pairs').innerHTML=rows;node.innerHTML=s;
+ el('who').textContent=(mixed?'17':'45')+' of 45';
+ el('pairNote').textContent=mixed?'17 units improve by 60% and 28 gain nothing.':'Every unit has 0.45 less decline.';
+}
+const casesByName={
+ S1:['Shenzhen · S1','Two months of lecanemab in advanced disease. The PET results below are percentage changes in a product of volume and uptake.'],
+ S2:['Shenzhen · S2','Two months of lecanemab in mild disease. The cognitive screens and daily function did not change by the same amount.'],
+ DS:['Cambridge · Down syndrome','The amyloid measure plateaued between 2013 and 2015. Only the last imaging visit included tau PET. TX is an additional cognitive test without imaging.'],
+ Mayo:['Mayo Clinic · Discordant scans','Amyloid was visually negative despite elevated quantitative values attributed to white matter. Cognition was classified as unimpaired. The authors withheld individual scores.'],
+ Christchurch:['COLBOS · Inherited disease','An unusual PSEN1 and APOE3 Christchurch case. Rates are as reported. The rounded ages do not resolve exact scan intervals.'],
+ A1:['ADNI · Case 1','The last available imaging example preceded donanemab. This report has no follow-up after treatment began.'],
+ A2:['ADNI · Case 2','A memory-specific test detected impairment despite preserved global scores. Treatment started shortly before the final visit.'],
+ A3:['ADNI · Case 3','Decline continued during roughly one year of lecanemab exposure. No untreated course is available for this person.'],
+ Kyoto:['Kyoto · Epilepsy comparator','A comparator with seizures, changing cognition and fluid biomarker measurements. No paired amyloid and tau PET time series was reported.']
+};
+for(const [id,[name]] of Object.entries(casesByName))el('person').add(new Option(name,id));
+function casePanel(){
+ const k=el('person').value,records=data.cases.filter(r=>r.case===k);
+ el('history').replaceChildren();el('context').textContent=casesByName[k][1];
+ for(const r of records){
+  const block=document.createElement('div');block.className='pad';
+  const heading=document.createElement('strong');heading.textContent=r.visit;block.append(heading);
+  const fields=[['Amyloid PET',r.amyloid_pet],['Tau PET',r.tau_pet],['Memory',r.memory],['MMSE',r.mmse],['MoCA',r.moca],['CDR-SB',r.cdr_sb],['',r.other]];
+  for(const [name,value] of fields)if(value){let t=document.createElement('div');t.textContent=(name?name+'  ·  ':'')+value;block.append(t)}
+  el('history').append(block);
+ }
+ el('source').href='https://doi.org/'+records[0].doi;
+ let table='<tr><th>Change</th><th>Amyloid</th><th>Tau</th></tr>';
+ for(const [name,key] of [['Product','product_change_pct'],['Volume','volume_change_pct'],['Mean uptake','implied_mean_SUV_change_pct']]){
+  table+='<tr><td>'+name+'</td>'+['amyloid_pet','tau_pet'].map(typ=>'<td>'+fmt(data.case_check[typ][key])+'%</td>').join('')+'</tr>';
+ }
+ el('volume').innerHTML=table;
+}
+el('person').onchange=casePanel;
+function draw(){if(mode==='time')trial();else if(mode==='pet')pet();else if(mode==="cases")casePanel();else pairs(selected)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ mode=b.dataset.page;
+ document.querySelectorAll('nav button').forEach(a=>a.setAttribute('aria-pressed',String(a===b)));
+ document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==mode);draw()
+});
+el('fixed').onclick=()=>pairs(false);el('split').onclick=()=>pairs(true);
+el('pure').onclick=()=>preset(false);el('extra').onclick=()=>preset(true);el('roi').onchange=pet;
+window.addEventListener('resize',draw);preset(false);
+</script>
+</body></html>

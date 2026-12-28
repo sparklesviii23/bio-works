@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amyloid, tau and the timing of decline</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#102e33;font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1190px,93%);margin:26px auto 42px}header,.row,nav,.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,.row{justify-content:space-between}header{font-weight:600;letter-spacing:1.55px;font-size:12px;border-top:3px solid #163b40;padding:16px 0}
+h1,h2,.big{font-family:Georgia,serif;font-weight:400;line-height:1.12;letter-spacing:-.03em}
+h1{font-size:clamp(34px,4.4vw,60px);margin:13px 0 23px}h2{font-size:clamp(26px,3vw,34px);margin:12px 0}
+nav{border-bottom:1px solid #bac9c6;gap:0 12px;margin-bottom:20px}
+button,select{cursor:pointer;background:white;font:inherit;color:inherit;font-size:14px;border:1px solid #b2c3c0;border-radius:6px;padding:8px 11px;font-weight:550}
+button:hover,select:hover{background:#e8f4ef}button[aria-pressed=true]{color:white;background:#164e50;border-color:#164e50}
+nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;font-size:16px;padding:10px 12px}
+nav button[aria-pressed=true]{background:none;color:#07695e;border-bottom-color:#087563}
+[hidden]{display:none!important}.grid{display:grid;grid-template-columns: minmax(0,1.98fr) minmax(286px,1fr);gap:20px}
+article,aside{background:white;border:1px solid #dae1da;border-radius:12px;padding:clamp(16px,2.1vw,28px)}
+aside{background:#eef3ed}p{margin:8px 0 14px}small,.small,footer,details{display:block;color:#465f62;font-size:14px;line-height:1.5}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;font-weight:700;color:#116758}.synthetic{color:#8f451e}
+.legend{font-size:13px;margin:15px 0 2px}.key:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--key);margin-right:6px}
+.key.line:before{height:3px;width:19px;border-radius:0;vertical-align:middle}
+svg{display:block;width:100%;margin:12px 0}svg text{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#3a595d}
+svg circle:hover{stroke:#112c32;stroke-width:2px}.label{font-size:14px;margin-top:13px;font-weight:540}output{color:#07695e;font-weight:650}
+input[type=range]{width:100%;accent-color:#077366;display:block;margin:7px 0 0}.pad{margin:17px 0 0;border-top:1px solid #bfd2ce;padding-top:16px}
+.big{font-size:42px;color:#0a6659;margin:6px 0}footer{margin-top:20px}a{color:#07695e;text-underline-offset:3px}
+summary{font-weight:550;cursor:pointer}details{margin-top:14px}table{border-collapse:collapse;font-size:14px;width:100%;text-align:right}
+td,th{padding:9px 5px;border-bottom:1px solid #dae1da}th:first-child,td:first-child{text-align:left}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.metrics{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:850px){.grid{grid-template-columns:1fr}nav button{font-size:14px;padding:9px 3px}nav{display:grid;grid-template-columns:1fr 1fr;gap:0 4px}nav button{text-align:left}main{margin-top:10px}.legend{gap:8px 15px}th,td{font-size:13px}header{gap:4px}svg text{font-size:14px}}
+</style></head>
+<body><main>
+<header><span>AMYLOID PARADOX　 /　 STUDY 01</span><span>EXPLORATORY RESEARCH　 ·　 IN SILICO</span></header>
+<h1>When does the benefit appear?</h1>
+<nav aria-label="Investigations">
+<button aria-pressed="true" data-page="time">01　Trial timing</button>
+<button aria-pressed="false" data-page="pet">02　PET trajectories</button>
+<button aria-pressed="false" data-page="mix">03　Hidden responses</button>
+<button aria-pressed="false" data-page="cases">04　Case reports</button>
+</nav>
+<section id="time" class="grid">
+<article>
+<div class="eyebrow">Trial averages and model predictions</div>
+<h2>How soon do the two arms separate?</h2>
+<p>In CLARITY AD, the estimated 18-month difference was 0.45 points. The original two-stage model anchored to that value can explain at most 0.20 points at month 12. The plotted trial difference was about 0.37. <a href="mechanisms/compare.html">Compare 26 explanations using the FDA visit estimates.</a></p>
+<div class="legend"><span class="key" style="--key:#152f38">Trial estimates</span><span class="key line" style="--key:#08786e">Simulation</span><span class="key line" style="--key:#b95929">Cascade ceiling at 0.45</span></div>
+<svg id="trialPlot" role="img" aria-label="Absolute CDR-SB benefit at months 0 through 18"></svg>
+<p class="small">Positive values mean less worsening with treatment. Dots are approximate differences read from <a href="https://www.fda.gov/media/169338/download#page=20">slide CO-20</a>, anchored to the <a href="https://pubmed.ncbi.nlm.nih.gov/36449413/">published endpoint</a>. The dashed curve always uses that endpoint. It applies only to the pure cascade under the stated assumptions.</p>
+<details><summary>Read the numbers and model assumptions</summary><table id="visits"></table>
+<p>CDR-SB measures cognition and function. No uncertainty intervals are drawn. A statistical test needs joint uncertainty across visits. Mean gaps alone cannot identify the pathway.</p>
+<p>The model starts with zero tau at −D. Amyloid A is 1 in controls and decays exponentially after intervention. Tau evolves as T′ = αA + λT. Decline evolves as Y′ = T + dA + b. Zero half-life means instant removal. Each curve rescales both arms by one common factor so the 18-month control change is 1.66. The two presets also match 1.21 on treatment by construction. The latent quantities have arbitrary units.</p></details>
+</article>
+<aside>
+<div class="eyebrow synthetic">Synthetic experiment</div>
+<div class="actions"><button id="pure" aria-pressed="true">Cascade only</button><button id="extra" aria-pressed="false">Add direct effect</button></div>
+<div class="metrics"><div><small>12-month gap</small><div class="big" id="gap"></div></div><div><small>18-month slowing</small><div class="big" id="pct"></div></div></div>
+<div id="knobs"></div>
+<p class="small pad">Try varying α in the pure cascade. It scales both arms equally, so it cancels from the percentage. Change the direct pathway or background rate and that cancellation can disappear.</p>
+</aside>
+</section>
+<section class="grid" id="pet" hidden>
+<article>
+<div class="row"><div class="eyebrow">Human observations　 /　 93 people</div>
+<select id="roi" aria-label="Tau PET region"><option value="temporal">Temporal region</option><option value="global">Global cortex</option><option value="Q1">Q1 · strongest connections</option><option value="Q2">Q2</option><option value="Q3">Q3</option><option value="Q4">Q4 · weakest connections</option><option value="Q1_minus_Q4">Q1 minus Q4</option></select></div>
+<h2>Similar amyloid, different rates of change</h2>
+<p>Each point represents one participant’s published tau PET rate estimate. The lines show how rates vary with baseline amyloid within two groups defined by a synaptic protein measured in spinal fluid.</p>
+<div class="legend"><span class="key" style="--key:#08786e">Lower GAP-43 · 47</span><span class="key" style="--key:#b95929">Higher GAP-43 · 46</span></div>
+<svg id="petPlot" role="img" aria-label="Rate of change in tau PET against baseline amyloid"></svg>
+<small>Q1 through Q4 group brain areas by connectivity to each participant’s highest-tau regions. The Q1 minus Q4 comparison uses both rates from the same person.</small>
+</article>
+<aside>
+<div class="eyebrow">Unadjusted comparison</div><h2>For 50 more Centiloids</h2>
+<p>Additional annual tau PET change associated with higher baseline amyloid, in SUVR per year.</p>
+<div id="stats"></div>
+<p class="pad small">The 95% interval resamples rows within groups. It treats the published rate estimates as known. This exploratory comparison lacks the original covariates, individual cognitive scores and randomized treatment.</p>
+<small>Calculated from Nicolai Franzmeier’s <a href="https://doi.org/10.6084/m9.figshare.23905410.v1">Source Data</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Adapted and rounded for display. See the <a href="https://pubmed.ncbi.nlm.nih.gov/38172114/">original ADNI analysis</a>.</small>
+</aside></section>
+<section class="grid" id="mix" hidden>
+<article>
+<div class="eyebrow synthetic">Synthetic example　 /　 45 equally weighted units</div>
+<h2>Can the same trial hide different responses?</h2>
+<p>Switch how untreated and treated outcomes are paired. Each line connects two hypothetical outcomes for the same unit. In a parallel trial only one of those outcomes can be observed.</p>
+<div class="actions"><button id="fixed" aria-pressed="true">Everyone gains 0.45</button><button id="split" aria-pressed="false">60% or zero slowing</button></div>
+<svg id="paired" role="img" aria-label="Alternative pairings of five synthetic outcome groups"></svg>
+<small>Line thickness represents the number of units. The continuous values are illustrative. They match two rounded trial means, with invented distributions and no human records.</small>
+</article>
+<aside>
+<div class="eyebrow synthetic">Same arm distributions</div>
+<h2>Who benefits?</h2>
+<div class="big" id="who"></div><div id="pairNote"></div>
+<table id="pairs"></table>
+<p class="small pad">Both scenarios produce a control mean of 1.66 and a treatment mean of 1.21. Randomization can estimate average effects within baseline subgroups. The two unobserved outcomes for each person cannot be paired from those data alone.</p>
+</aside>
+</section>
+<section class="grid" id="cases" hidden>
+<article>
+<div class="eyebrow">Selected reports　 /　 Nine individuals</div>
+<h2>What changed for one person?</h2>
+<select id="person" style="max-width:100%" aria-label="Published case"></select>
+<p id="context" class="pad"></p><div id="history"></div>
+<p class="small"><a id="source" href="#">Read the source study</a></p>
+<small>Only selected reported measurements appear. Missing measures remain unknown. Memory tests, screening scores and clinical scales are distinct. These uncontrolled observations cannot tell us what would have happened without treatment.</small>
+</article>
+<aside>
+<div class="eyebrow">Measurement check　 /　 Shenzhen S1</div>
+<h2>Spatial extent or intensity?</h2>
+<p>In the first Shenzhen case, the authors multiplied the measured region’s volume by the average tracer uptake. The product rose for both scans. What happens if we divide out the volume?</p>
+<table id="volume"></table>
+<p class="small pad">The inferred mean uptake changes are both compatible with zero after accounting for rounding. This assumes the reported volumes correspond to those products. The scan regions could have expanded because of true spread, changes in measurement or both.</p>
+<small><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12602913/">Wang et al. · Case presentation</a></small>
+</aside>
+</section>
+<footer>Research use only. The simulations require clinical evaluation. They cannot forecast an individual’s response or guide treatment.</footer>
+</main>
+<script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id), teal='#08786e', rust='#b95929', ink='#152f38';
+const fmt=(x,n=2)=>Number(x).toFixed(n), labels=(x,y,s,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+s+'</text>';
+const line=(x,y,u,v,c,w=1,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';
+const dot=(x,y,c,r,msg)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" opacity="0.84" stroke="white" stroke-width="1"><title>'+msg+'</title></circle>';
+const pressed=(id,b)=>el(id).setAttribute('aria-pressed',String(b));
+let mode='time', selected=false;
+function axes(id,xmin,xmax,ymin,ymax,xt,yt,xlab,ylab,dec){
+ const node=el(id), w=Math.max(316,node.clientWidth),h=w<500?286:332;
+ node.setAttribute('viewBox','0 0 '+w+' '+h);
+ const X=v=>55+(w-74)*(v-xmin)/(xmax-xmin),Y=v=>h-49-(h-87)*(v-ymin)/(ymax-ymin);
+ let s=labels(3,15,ylab,'start')+labels(w/2,h-4,xlab);
+ for(const y of yt)s+=line(X(xmin),Y(y),X(xmax),Y(y),y===0?'#889e9e':'#dce4e1')+labels(45,Y(y)+4,fmt(y,dec),'end');
+ for(const x of xt)s+=labels(X(x),h-26,x);
+ function curve(f,color,dash=''){
+  return '<polyline fill="none" stroke="'+color+'" stroke-width="2.8" stroke-dasharray="'+dash+'" points="'+Array.from({length:121},(_,i)=>{let x=xmin+(xmax-xmin)*i/120;return X(x)+','+Y(f(x))}).join(' ')+'"/>';
+ }
+ return {node,X,Y,s,curve};
+}
+const fields=[['D','Prior accumulation · years',0,8,.001],['half','Amyloid half-life · months',0,24,.25],['lam','Tau amplification λ · per year',0,.6,.01],['alpha','Amyloid to tau coupling α',.1,3,.05],['direct','Direct amyloid effect d',0,3,.001],['background','Other decline b',0,3,.05]];
+let pars={};
+for(const [k,name,min,max,step] of fields){
+ el('knobs').insertAdjacentHTML('beforeend','<label class="row label" for="'+k+'">'+name+'<output id="'+k+'o"></output></label><input id="'+k+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'">');
+ el(k).oninput=()=>{pars[k]=+el(k).value/(k==='half'?12:1);pressed('pure',false);pressed('extra',false);trial()};
+}
+function preset(extra){
+ pars={...data.simulated.kinetics[extra?'direct_plus_cascade':'cascade'].parameters};
+ fields.forEach(([k])=>el(k).value=pars[k]*(k==='half'?12:1));
+ pressed('pure',!extra);pressed('extra',extra);trial();
+}
+function model(t){
+ const {D,lam:L,half,alpha:a,direct:d,background:b}=pars;
+ const F=(r,x)=>r?Math.expm1(r*x)/r:x;
+ const f=F(L,t),prior=a*F(L,D)*f, fresh=L?(f-t)/L:t*t/2;
+ const k=half?Math.LN2/half:0,e=half?F(-k,t):0,added=half?(f-e)/(L+k):0;
+ return {control:prior+a*fresh+(d+b)*t,gap:a*(fresh-added)+d*(t-e)};
+}
+function trial(){
+ for(const [k] of fields)el(k+'o').textContent=fmt(pars[k]*(k==='half'?12:1),k==='direct'||k==='D'?3:2);
+ const end=model(1.5), sim=m=>1.66*model(m/12).gap/end.control;
+ el('gap').textContent=fmt(sim(12),3);el('pct').textContent=fmt(100*sim(18)/1.66,1)+'%';
+ const max=Math.max(.5,Math.ceil(sim(18)*2)/2), months=data.timing.visits.map(r=>r.month);
+ const {node,X,Y,s,curve}=axes('trialPlot',0,18,0,max,[0,...months],Array.from({length:6},(_,i)=>i*max/5),'Months from baseline','CDR-SB points · placebo minus treatment',1);
+ let plot=s+curve(m=>.45*(m/18)**2,rust,'6 4')+curve(sim,teal);
+ let table='<tr><th>Month</th><th>Trial ≈</th><th>Ceiling</th><th>Model</th></tr>';
+ for(const r of data.timing.visits){
+  plot+=dot(X(r.month),Y(r.benefit),ink,5,'Month '+r.month+' · '+r.benefit);
+  table+='<tr><td>'+r.month+'</td><td>'+fmt(r.benefit)+'</td><td>'+fmt(r.quadratic_cap,3)+'</td><td>'+fmt(sim(r.month),3)+'</td></tr>';
+ }
+ node.innerHTML=plot;el('visits').innerHTML=table;
+}
+function pet(){
+ const region=el('roi').value,o=data.observed.outcomes[region],col=['global','temporal','Q1','Q2','Q3','Q4'].indexOf(region)+2;
+ const pts=data.points.map(p=>[p[0],p[1],region==='Q1_minus_Q4'?p[4]-p[7]:p[col]]);
+ const lo=Math.min(-.01,Math.floor(Math.min(...pts.map(p=>p[2]))*100)/100),hi=Math.ceil(Math.max(...pts.map(p=>p[2]))*100)/100;
+ const ticks=Array.from({length:Math.round((hi-lo)*100)+1},(_,i)=>Math.round((lo+i*.01)*100)/100).filter((_,i)=>hi-lo<=.065||i%2===0);
+ const {node,X,Y,s}=axes('petPlot',-6,160,lo,hi,[0,50,100,150],ticks,'Baseline amyloid · Centiloids','Tau PET change · SUVR per year',2);
+ let plot=s;
+ for(const [x,g,y] of pts)plot+=dot(X(x),Y(y),g?rust:teal,4.4,fmt(x,1)+' CL · '+fmt(y,4)+' SUVR/year');
+ for(const g of [0,1]){
+  const xx=pts.filter(p=>p[1]===g).map(p=>p[0]), l=Math.min(...xx),h=Math.max(...xx),k=g?'upper':'lower';
+  const f=a=>o[k+'_at_50']+(a-50)*o[k+'_slope']/50;
+  plot+=line(X(l),Y(f(l)),X(h),Y(f(h)),g?rust:teal,2.6);
+ }
+ node.innerHTML=plot;
+ el('stats').innerHTML='<small>Higher group minus lower group</small><div class="big">'+fmt(o.slope_difference,4)+'</div><p>95% bootstrap interval<br>'+o.bootstrap_95.map(v=>fmt(v,4)).join(' to ')+'</p><table><tr><td>Lower group</td><td>'+fmt(o.lower_slope,4)+'</td></tr><tr><td>Higher group</td><td>'+fmt(o.upper_slope,4)+'</td></tr></table>';
+}
+function pairs(mixed){
+ selected=mixed;pressed('split',mixed);pressed('fixed',!mixed);
+ const p=data.simulated.pairings,v=mixed?p.mixed:p.constant;
+ const node=el('paired'),w=Math.max(305,node.clientWidth);
+ node.setAttribute('viewBox','0 0 '+w+' 310');
+ const y=x=>49+(2.25-x)*146;
+ let s=labels(58,18,'Control')+labels(w-54,18,'Treatment');
+ let rows='<tr><th>Units</th><th>Control</th><th>Treated</th><th>Gain</th></tr>';
+ p.control.forEach((c,i)=>{
+  let t=v[i],a=y(c),b=y(t),color=t===c?'#889e9e':teal;
+  s+=line(86,a,w-86,b,color,p.weight[i]*.73)+labels(76,a+4,fmt(c)+' × '+p.weight[i],'end')+labels(w-76,b+4,fmt(t)+' × '+p.weight[i],'start');
+  rows+='<tr><td>'+p.weight[i]+'</td><td>'+fmt(c)+'</td><td>'+fmt(t)+'</td><td>'+fmt(c-t)+'</td></tr>';
+ });
+ el('pairs').innerHTML=rows;node.innerHTML=s;
+ el('who').textContent=(mixed?'17':'45')+' of 45';
+ el('pairNote').textContent=mixed?'17 units improve by 60% and 28 gain nothing.':'Every unit has 0.45 less decline.';
+}
+const casesByName={
+ S1:['Shenzhen · S1','Two months of lecanemab in advanced disease. The PET results below are percentage changes in a product of volume and uptake.'],
+ S2:['Shenzhen · S2','Two months of lecanemab in mild disease. The cognitive screens and daily function did not change by the same amount.'],
+ DS:['Cambridge · Down syndrome','The amyloid measure plateaued between 2013 and 2015. Only the last imaging visit included tau PET. TX is an additional cognitive test without imaging.'],
+ Mayo:['Mayo Clinic · Discordant scans','Amyloid was visually negative despite elevated quantitative values attributed to white matter. Cognition was classified as unimpaired. The authors withheld individual scores.'],
+ Christchurch:['COLBOS · Inherited disease','An unusual PSEN1 and APOE3 Christchurch case. Rates are as reported. The rounded ages do not resolve exact scan intervals.'],
+ A1:['ADNI · Case 1','The last available imaging example preceded donanemab. This report has no follow-up after treatment began.'],
+ A2:['ADNI · Case 2','A memory-specific test detected impairment despite preserved global scores. Treatment started shortly before the final visit.'],
+ A3:['ADNI · Case 3','Decline continued during roughly one year of lecanemab exposure. No untreated course is available for this person.'],
+ Kyoto:['Kyoto · Epilepsy comparator','A comparator with seizures, changing cognition and fluid biomarker measurements. No paired amyloid and tau PET time series was reported.']
+};
+for(const [id,[name]] of Object.entries(casesByName))el('person').add(new Option(name,id));
+function casePanel(){
+ const k=el('person').value,records=data.cases.filter(r=>r.case===k);
+ el('history').replaceChildren();el('context').textContent=casesByName[k][1];
+ for(const r of records){
+  const block=document.createElement('div');block.className='pad';
+  const heading=document.createElement('strong');heading.textContent=r.visit;block.append(heading);
+  const fields=[['Amyloid PET',r.amyloid_pet],['Tau PET',r.tau_pet],['Memory',r.memory],['MMSE',r.mmse],['MoCA',r.moca],['CDR-SB',r.cdr_sb],['',r.other]];
+  for(const [name,value] of fields)if(value){let t=document.createElement('div');t.textContent=(name?name+'  ·  ':'')+value;block.append(t)}
+  el('history').append(block);
+ }
+ el('source').href='https://doi.org/'+records[0].doi;
+ let table='<tr><th>Change</th><th>Amyloid</th><th>Tau</th></tr>';
+ for(const [name,key] of [['Product','product_change_pct'],['Volume','volume_change_pct'],['Mean uptake','implied_mean_SUV_change_pct']]){
+  table+='<tr><td>'+name+'</td>'+['amyloid_pet','tau_pet'].map(typ=>'<td>'+fmt(data.case_check[typ][key])+'%</td>').join('')+'</tr>';
+ }
+ el('volume').innerHTML=table;
+}
+el('person').onchange=casePanel;
+function draw(){if(mode==='time')trial();else if(mode==='pet')pet();else if(mode==="cases")casePanel();else pairs(selected)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ mode=b.dataset.page;
+ document.querySelectorAll('nav button').forEach(a=>a.setAttribute('aria-pressed',String(a===b)));
+ document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==mode);draw()
+});
+el('fixed').onclick=()=>pairs(false);el('split').onclick=()=>pairs(true);
+el('pure').onclick=()=>preset(false);el('extra').onclick=()=>preset(true);el('roi').onchange=pet;
+window.addEventListener('resize',draw);preset(false);
+</script>
+</body></html>

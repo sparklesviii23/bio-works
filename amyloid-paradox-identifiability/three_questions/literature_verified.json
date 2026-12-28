@@ -1,0 +1,241 @@
+{
+  "provenance": "OBSERVED_PUBLISHED_SUMMARY",
+  "compiled_date": "2026-12-28",
+  "note": "Every PMID, DOI, denominator, and summary statistic below was verified directly via NCBI E-utilities (PubMed/PMC OA BioC JSON) or the local FDA Study 301 clinical review text (trajectories/private/fda301.txt). No restricted individual participant data were accessed.",
+  "pubmed_disclaimer": "https://pubmed.ncbi.nlm.nih.gov/disclaimer/",
+  "core_studies": {
+    "CLARITY_AD": {
+      "pmid": "36449413",
+      "doi": "10.1056/NEJMoa2212948",
+      "citation": "van Dyck et al., N Engl J Med 2023",
+      "n_randomized": 1795,
+      "n_lecanemab": 898,
+      "n_placebo": 897,
+      "n_fas_plus_placebo": 875,
+      "n_fas_plus_lecanemab": 859,
+      "duration_weeks": 79,
+      "duration_months": 18,
+      "endpoints_week79": {
+        "CDR_SB": {"domain": "cognition_plus_function", "placebo_change": 1.663, "treat_change": 1.213, "diff_treat_minus_pbo": -0.451, "ci_95": [-0.669, -0.233], "pct_slowing": 27.12, "note": "NEJM rounded: 1.21 vs 1.66, diff -0.45 (-0.67 to -0.23), 27.1%. FDA FAS (N=1795): diff -0.394 (-24.6%)."},
+        "ADAS_Cog14": {"domain": "cognition_only", "placebo_change": 5.581, "treat_change": 4.139, "diff_treat_minus_pbo": -1.442, "ci_95": [-2.27, -0.61], "pct_slowing": 25.84, "p_value": 0.00065, "n_pbo_w79": 738, "n_treat_w79": 703},
+        "ADCS_MCI_ADL": {"domain": "function_only", "placebo_change": -5.500, "treat_change": -3.484, "diff_treat_minus_pbo": 2.016, "ci_95": [1.2, 2.8], "pct_slowing": 36.65, "p_value": 0.00001, "n_pbo_w79": 796, "n_treat_w79": 676},
+        "ADCOMS": {"domain": "composite", "placebo_change": 0.214, "diff_treat_minus_pbo": -0.050, "ci_95": [-0.074, -0.027], "pct_slowing": 23.36, "p_value": 0.00002, "note": "FDA Table 4 prints typo -0.50 (-24%), whereas FDA text & Table 7 (x100) confirm -0.050 (23.5% less decline)."},
+        "amyloid_PET_CL": {"placebo_change": 3.6, "treat_change": -55.5, "diff_treat_minus_pbo": -59.1, "ci_95": [-62.6, -55.6], "n_substudy": 698, "note": "Baseline 77.9 CL; W79 lecanemab 23.0 CL. Individual W13 CL change vs W79 CDR-SB change in lecanemab arm (N=246): r=-0.068 (p=0.2851), partial r=0.069 (p=0.2801)."}
+      },
+      "aria_rates": {
+        "ARIA_E_treat": 0.126, "ARIA_E_pbo": 0.017,
+        "ARIA_H_treat": 0.136, "ARIA_H_pbo": 0.075,
+        "superficial_siderosis_treat": 0.052, "superficial_siderosis_pbo": 0.022,
+        "infusion_reaction_treat": 0.261, "infusion_reaction_pbo": 0.071
+      },
+      "deaths_itt": {"placebo": 8, "lecanemab": 7},
+      "access_limit": "Individual participant records restricted (CSDR / Eisai). FDA Tables 6, 8, 9 are embedded image tables inside fda301.pdf, not OCR text; visits.csv captures FAS+ and FDA_FAS CDR-SB."
+    },
+    "TRAILBLAZER_ALZ_2": {
+      "pmid": "37459141",
+      "doi": "10.1001/jama.2023.13239",
+      "citation": "Sims et al., JAMA 2023",
+      "n_randomized": 1736,
+      "n_donanemab": 860,
+      "n_placebo": 876,
+      "n_low_med_tau": 1182,
+      "n_high_tau_posthoc": 552,
+      "completed_n": 1320,
+      "completed_pct": 76.0,
+      "duration_weeks": 76,
+      "endpoints_week76": {
+        "iADRS_low_med": {"domain": "cognition_plus_function", "placebo_change": -9.27, "treat_change": -6.02, "diff_treat_minus_pbo": 3.25, "ci_95": [1.88, 4.62], "pct_slowing": 35.06},
+        "iADRS_combined": {"domain": "cognition_plus_function", "placebo_change": -13.1, "treat_change": -10.2, "diff_treat_minus_pbo": 2.92, "ci_95": [1.51, 4.33], "pct_slowing": 22.29},
+        "CDR_SB_low_med": {"domain": "cognition_plus_function", "placebo_change": 1.88, "treat_change": 1.20, "diff_treat_minus_pbo": -0.67, "ci_95": [-0.95, -0.40], "pct_slowing": 35.64},
+        "CDR_SB_combined": {"domain": "cognition_plus_function", "placebo_change": 2.42, "treat_change": 1.72, "diff_treat_minus_pbo": -0.70, "ci_95": [-0.95, -0.45], "pct_slowing": 28.93},
+        "CDR_SB_high_posthoc": {"domain": "cognition_plus_function", "diff_treat_minus_pbo": -0.69, "ci_95": [-1.19, -0.20], "note": "Disjoint post hoc high-tau group (N=552); absolute benefit nearly identical to low/med (-0.69 vs -0.67, diff -0.02, approx 95% CI -0.59 to 0.55)."}
+      },
+      "aria_rates": {"ARIA_E_treat": 0.240, "ARIA_E_symptomatic_n": 52, "ARIA_E_pbo": 0.021, "treatment_related_deaths_treat": 3, "treatment_related_deaths_pbo": 1},
+      "access_limit": "Individual participant records restricted (Lilly / Vivli). Combined population includes Low/Med; ADAS-Cog13 and ADCS-iADL subscores not in PubMed abstract text."
+    },
+    "TRAILBLAZER_ALZ_PHASE2_TAU": {
+      "pmid": "36094645",
+      "doi": "10.1001/jamaneurol.2022.2793",
+      "citation": "Shcherbinin et al., JAMA Neurol 2022",
+      "n_randomized": 272,
+      "n_screened": 1955,
+      "duration_weeks": 76,
+      "pet_schedule": "Amyloid PET (florbetapir) at baseline, 24, 52, 76 weeks; Tau PET (flortaucipir) at baseline and 76 weeks ONLY (no 6-month tau PET).",
+      "key_findings": {
+        "amyloid_diff_cl_w76": -85.0,
+        "complete_clearance_pct": 68.0,
+        "overall_tau_suvr_slowing_pct": 34.0,
+        "regional_pattern": "Slowing more pronounced in complete-clearance subgroup at 24w and in temporal/parietal/frontal regions later in EBM sequence.",
+        "iadrs_slowing_pct": 32.0,
+        "baseline_amyloid_vs_24w_reduction_r": -0.54
+      },
+      "access_limit": "Post hoc analyses; exact eTable SUVR deltas reside in Supplement 2 PDF (not in BioC XML)."
+    },
+    "FRANZMEIER_GAP43": {
+      "pmid": "38172114",
+      "doi": "10.1038/s41467-023-44374-w",
+      "citation": "Franzmeier et al., Nat Commun 2024",
+      "n_total": 93,
+      "n_lower_gap43": 47,
+      "n_upper_gap43": 46,
+      "mean_tau_followup_years": 3.21,
+      "data_doi": "10.6084/m9.figshare.23905410.v1",
+      "access_limit": "Open worksheet contains fitted tau SUVR/yr slopes, baseline Centiloids, and median-split GAP-43 bin ONLY; lacks visit timestamps, continuous GAP-43, baseline regional tau, cognition/memory, diagnosis, covariates, and randomized treatment."
+    },
+    "DONANEMAB_ARIA_SAFETY": {
+      "pmid": "40063015",
+      "pmcid": "PMC11894547",
+      "doi": "10.1001/jamaneurol.2025.0065",
+      "citation": "Zimmer et al., JAMA Neurol 2025",
+      "n_total": 3030,
+      "n_pbo_rct": 999,
+      "n_donanemab_rct": 984,
+      "n_open_label": 1047,
+      "events_rct": {
+        "any_ARIA_pbo": "142 (14.2%)", "any_ARIA_don": "364 (37.0%)",
+        "ARIA_E_pbo": "19 (1.9%)", "ARIA_E_don": "240 (24.4%)",
+        "ARIA_E_symptomatic_pbo": "1 (0.1%)", "ARIA_E_symptomatic_don": "57 (5.8%)",
+        "ARIA_E_serious_don": "15 (1.5%)",
+        "ARIA_E_by_apoe4_don": {"noncarrier": "43/291 (14.8%)", "het": "126/522 (24.1%)", "hom": "70/168 (41.7%)"},
+        "ARIA_H_pbo": "130 (13.0%)", "ARIA_H_don": "308 (31.3%)",
+        "ARIA_H_symptomatic_pbo": "3 (0.3%)", "ARIA_H_symptomatic_don": "10 (1.0%)",
+        "ARIA_H_by_apoe4_don": {"noncarrier": "55/291 (18.9%)", "het": "162/522 (31.0%)", "hom": "90/168 (53.6%)"},
+        "macrohemorrhage_pbo": "2 (0.2%)", "macrohemorrhage_don": "3 (0.3%)",
+        "macrohemorrhage_open_label": "4 (0.4%)",
+        "deaths_total_pbo": 12, "deaths_total_don": 17,
+        "serious_aria_deaths_alz2": 3,
+        "first_aria_e_by_infusion_3_pct": 58.3,
+        "radiographic_resolution_pct": 96.0
+      }
+    },
+    "TRAILBLAZER_ALZ_6": {
+      "pmids": ["40172303", "40619285"],
+      "dois": ["10.1002/alz.70062", "10.1016/j.tjpad.2025.100266"],
+      "citation": "Wang et al., Alzheimers Dement 2025 & JPAD 2025",
+      "n_total": 843,
+      "arms": {"standard": 207, "modified_titration": 212, "dose_skipping": 210, "Cmax": 213},
+      "arm_note": "24w paper prints standard N=208 in text vs 207 in 76w Table 2 (safety/mITT population denominator).",
+      "week_24": {
+        "ARIA_E": {"standard": 0.237, "modified_titration": 0.137, "dose_skipping": 0.186, "Cmax": 0.183},
+        "symptomatic_ARIA_E": {"standard": 0.048, "modified_titration": 0.028, "dose_skipping": 0.038, "Cmax": 0.052},
+        "amyloid_change_CL": {"standard": -59.1, "modified_titration": -57.0, "dose_skipping": -59.1, "Cmax": -51.0},
+        "amyloid_below_24_1_CL": {"standard": 0.567, "modified_titration": 0.507},
+        "amyloid_below_11_CL": {"standard": 0.340, "modified_titration": 0.323},
+        "plasma_ptau217_log10": {"standard": -0.20, "modified_titration": -0.21, "dose_skipping": -0.19, "Cmax": -0.17}
+      },
+      "week_76": {
+        "ARIA_E": {"standard": 0.242, "modified_titration": 0.156, "dose_skipping": 0.186, "Cmax": 0.192},
+        "ARIA_E_RRR_mod_vs_std": {"posterior_mean": 0.346, "cri_95": [0.061, 0.565], "prob_rrr_ge_20pct": 0.871},
+        "ARIA_E_severity_p_mod_vs_std": 0.015,
+        "symptomatic_ARIA_E": {"standard": 0.048, "modified_titration": 0.028, "dose_skipping": 0.052, "Cmax": 0.052},
+        "ARIA_H": {"standard": 0.275, "modified_titration": 0.255, "dose_skipping": 0.281, "Cmax": 0.291},
+        "microhemorrhage": {"standard": 0.217, "modified_titration": 0.231, "dose_skipping": 0.248, "Cmax": 0.254},
+        "superficial_siderosis": {"standard": 0.150, "modified_titration": 0.090, "dose_skipping": 0.095, "Cmax": 0.127},
+        "concurrent_ARIA_E_and_H": {"standard": 0.164, "modified_titration": 0.113, "dose_skipping": 0.129, "Cmax": 0.146},
+        "macrohemorrhage": {"standard": 0.005, "modified_titration": 0.009, "dose_skipping": 0.005, "Cmax": 0.009},
+        "amyloid_change_CL": {"standard": -72.1, "modified_titration": -70.9, "dose_skipping": -69.0, "Cmax": -68.1},
+        "amyloid_below_24_1_CL": {"standard": 0.805, "modified_titration": 0.828},
+        "plasma_ptau217_log10": {"standard": -0.22, "modified_titration": -0.24, "dose_skipping": -0.20, "Cmax": -0.21}
+      },
+      "cognitive_endpoints_reported": false,
+      "access_limit": "NO CDR-SB, iADRS, or ADAS-Cog cognitive endpoints appear in either the 24/52-week or 76-week report. Also did not require baseline tau PET confirmation (key difference vs ALZ 2)."
+    },
+    "OSSENKOPPELE_2022": {
+      "pmid": "36357681",
+      "doi": "10.1038/s41591-022-02049-x",
+      "citation": "Ossenkoppele et al., Nat Med 2022",
+      "n_cu": 1325,
+      "mean_followup_months": 41.8,
+      "sd_followup_months": 18.9,
+      "group_ns": {"A-T-": 781, "A+T-": 292, "A+T_MTL+": 51, "A+T_NEO+": 60, "A-T+": 34},
+      "hr_to_mci_vs_AnegTneg": {"A+T-": 2.4, "A+T_MTL+": 14.6, "A+T_NEO+": 19.2},
+      "hr_to_mci_vs_AposTneg": {"A+T_MTL+": 6.0, "A+T_NEO+": 7.9},
+      "global_cog_slope_beta": {"A+T-": -0.008, "A+T_MTL+": -0.024, "A+T_NEO+": -0.056}
+    },
+    "TADDEI_2023_SYNAPSE_GLIA": {
+      "pmid": "37812432",
+      "doi": "10.1001/jamaneurol.2023.3530",
+      "citation": "Taddei et al., JAMA Neurol 2023",
+      "modality": "POSTMORTEM_ONLY",
+      "n_total": 40,
+      "groups": {"dementia_Braak_III_IV": 19, "resilient_Braak_III_IV": 13, "control_Braak_0_II": 8},
+      "mean_age_death": 88,
+      "sd_age_death": 8,
+      "region": "visual cortex (no tangles at Braak III-IV)",
+      "synapse_loss_dementia_vs_ctrl": {"presynaptic_pct": 43, "postsynaptic_pct": 33, "colocalized_mature_pct": 38},
+      "microglial_internalization_iba1_pct": {"dementia": 13.3, "resilient": 2.6, "control": 0.9},
+      "access_limit": "Cross-sectional autopsy only; excludes Lewy/TDP-43 co-pathology; cannot establish in vivo temporal ordering."
+    },
+    "NACC_EXTREME_LONGEVITY_2025": {
+      "pmid": "41123078",
+      "doi": "10.1002/alz.70683",
+      "citation": "Li et al., Alzheimers Dement 2025",
+      "n_total_deceased": 13999,
+      "n_neuropathology": 8146,
+      "median_followup_years": 4.9,
+      "age_groups_death": {
+        "50-70": {"n": 2147, "followup_med": 3.5, "last_visit_to_death_med": 1.1, "iqr": [0.5, 2.5]},
+        "70-80": {"n": 3518, "followup_med": 4.3, "last_visit_to_death_med": 1.1, "iqr": [0.6, 2.5]},
+        "80-90": {"n": 5161, "followup_med": 5.0, "last_visit_to_death_med": 1.1, "iqr": [0.6, 2.5]},
+        "90-100": {"n": 2897, "followup_med": 7.2, "last_visit_to_death_med": 1.2, "iqr": [0.6, 2.8]},
+        "100+": {"n": 276, "followup_med": 8.5, "last_visit_to_death_med": 1.1, "iqr": [0.7, 2.6]}
+      },
+      "note": "APOE e2 associated with higher resilience only in centenarians; sex/race/CVD resilience associations reversed direction past age 90 (p interaction < 0.01)."
+    }
+  },
+  "supporting_and_contradictory_evidence": {
+    "YWHAG_NPTX2_2025": {
+      "pmid": "40164724",
+      "doi": "10.1038/s41591-025-03565-2",
+      "journal": "Nature Medicine",
+      "n_csf": 3397,
+      "n_plasma": 13401,
+      "finding": "CSF YWHAG:NPTX2 explained 27% CI variance beyond CSF pTau181:Abeta42, 11% beyond tau PET, and 28% beyond NfL+GAP-43+Ng in A+T1+; HR=3.0 (CN->MCI) and 2.2 (MCI->dementia) over 15 yr."
+    },
+    "ATN_LONGITUDINAL_COMPARISON_2025": {
+      "pmid": "41126448",
+      "note": "ADNI (N=141) + A4/LEARN (N=151): tau-PET, plasma p-tau217, and cortical thickness tracked cognitive decline; amyloid-PET change rates were NOT linked to cognitive changes. Contradicts naive amyloid-PET-rate-as-cognitive-surrogate models."
+    },
+    "TB2_POSTTREATMENT_AMYLOID_2025": {
+      "pmid": "41082199",
+      "note": "Post hoc decile analysis (N=1582) showed strong ecological correlation between posttreatment amyloid level and CDR-SB (R2=0.87) & iADRS (R2=0.73), but NO correlation with NfL (R2=0.03, 95% CI 0.00-0.54). Ecological deciles != individual mediation."
+    },
+    "FDA301_INDIVIDUAL_CORRELATION": {
+      "source": "trajectories/private/fda301.txt Table 10",
+      "note": "Within lecanemab arm (N=246), individual W13 amyloid CL change vs W79 CDR-SB change had r=-0.068 (p=0.2851), partial r=0.069 (p=0.2801)."
+    },
+    "NEUROGRANIN_NONSPECIFIC_2021": {
+      "pmid": "34551375",
+      "doi": "10.1016/j.neurobiolaging.2021.08.002",
+      "note": "NULL/CONTRADICTORY: CSF neurogranin was elevated in both AD and non-AD (highest in CJD), uncorrelated with autopsy AD hallmarks or tissue Ng, and strongly collinear with CSF tau (r=0.4-0.9)."
+    },
+    "STREM2_MR_NULL_AD_2022": {
+      "pmid": "35382840",
+      "doi": "10.1186/s12974-022-02443-9",
+      "note": "NULL: Two-sample Mendelian randomization found genetically predicted CSF sTREM2 was associated with MS risk (OR 1.038, p=0.002) but had NULL causal association with AD risk."
+    },
+    "STREM2_LONGITUDINAL_STAGE_2024": {
+      "pmid": "38961148",
+      "doi": "10.1038/s41598-024-66211-w",
+      "n_adni": 1001,
+      "note": "MIXED: Baseline CSF sTREM2 was NOT associated with cognitive performance (ADNI-Mem), whereas rate of change of sTREM2 associated with cognition overall and attenuated Abeta/tau PET accumulation specifically in A+/TN-."
+    },
+    "SV2A_UCBJ_LIMITS_2024": {
+      "pmid": "38363009",
+      "note": "Postmortem validation (CN n=11, AD n=11) highlights discrepancies and mechanistic complexity in UCB-J binding vs p-tau; small longitudinal human cohorts limit generalization."
+    },
+    "OLDEST_OLD_NON_AD_2018": {
+      "pmid": "29916037",
+      "note": "The 90+ Study (n=185 autopsies): high prevalence of non-AD pathologies (CVD, HS, ARTAG, TDP-43, Lewy bodies) complicates AD resilience attribution."
+    },
+    "VANTAA_85_PLUS_2019": {
+      "pmid": "30670070",
+      "note": "Vantaa 85+ (N=245 longitudinal, N=163 autopsy): multifactorial predictors of dementia and neuropathology in the oldest-old."
+    },
+    "TB2_BASELINE_TAU_MODIFICATION_2026": {
+      "pmid": "42273802",
+      "doi": "10.1002/alz.71577",
+      "note": "Post hoc CDR-SB modeling reported 60%, 33%, and 17% slowing at 25th, 50th, and 75th percentiles of baseline predicted disease progression—percentage differences amplify because placebo denominator is smaller in earlier stages."
+    }
+  }
+}
