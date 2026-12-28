@@ -1,0 +1,77 @@
+\documentclass{article}
+\usepackage[paperwidth=320mm,paperheight=180mm,left=17mm,right=17mm,top=13mm,bottom=12mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{12344B}\definecolor{green}{HTML}{006C69}
+\hypersetup{colorlinks=true,urlcolor=green}
+\pagestyle{empty}\setlength{\parindent}{0pt}
+\newcommand{\titleline}[1]{{\fontsize{29}{34}\selectfont\bfseries #1\par}\vspace{9mm}}
+\newcommand{\bigline}[1]{{\color{green}\fontsize{27}{33}\selectfont #1\par}\vspace{6mm}}
+\newcommand{\bodyline}[1]{#1\par\vspace{6mm}}
+\newcommand{\source}[1]{\vfill{\fontsize{12}{15}\selectfont\color{green}#1\hfill\thepage\par}\newpage}
+\begin{document}
+\sffamily\color{ink}\fontsize{19}{24}\selectfont\raggedright
+\vspace*{28mm}
+{\fontsize{41}{48}\selectfont\bfseries Sudden cardiac death and the limits of cardiac measurements\par}
+\vspace{11mm}
+\bigline{Population risk and Brugada syndrome}
+\vfill Pomirleanu Vlad-Andrei\par\medskip\textit{December 2026}\newpage
+\titleline{Who accounts for most sudden deaths?}
+\bodyline{At a common horizon, multiply each group's size by its probability of sudden death before a competing event.}
+\vspace{5mm}
+\bigline{A majority above 35\% LVEF requires}
+\[
+   (1-\pi)r_{>35} > \pi r_{\le 35}.
+\]
+\bodyline{Here $\pi$ is the proportion with left ventricular ejection fraction of 35\% or less. A large group can account for more deaths even at lower individual risk.}
+\source{Paper A, conditional burden identity A1}
+\titleline{Community and heart-failure cohorts differ}
+\bodyline{Among subsequent sudden deaths, at least 36/44 in ARIC and 208/275 in CHS had baseline LVEF above 35\%. Their follow-up periods differ.}
+\bigline{MUSIC at three years \quad 27.6\% (18.0\% to 37.9\%)}
+\bodyline{The Spanish heart-failure study had 989 measured participants. Even assigning all unresolved outcomes to favor a majority puts the upper limit at 34.1\% in this cohort.}
+\bodyline{Holding stratum risks fixed, the observed mix shifted the share by -4.46 (-7.04 to -1.72) percentage points from a balanced population.}
+\source{Community echo study, PMID 27496550, Table 3. MUSIC 1.0.1, PhysioNet DOI 10.13026/z3m7-rf58. Intervals use person resampling.}
+\titleline{A recorded majority can hide uncertainty}
+\centering\includegraphics[height=92mm]{../statistical_analysis/selection.pdf}\par\raggedright
+\bodyline{The minimum numbers above the threshold among unmeasured cases are 273/593 in Oregon and 2329/5153 in Finland for a strict majority.}
+\source{Published counts, PMIDs 16545646 and 41313719. Left panel reconstructs bounds. Right panel varies assumed testing selection.}
+\titleline{Observation time changes the PROFID estimate}
+\bigline{56.78\% of recorded non-device events were above 35\%}
+\bodyline{Mean follow-up was 46.5 months in the lower LVEF group and 57.6 months in the higher group. The endpoint included cardiac arrest and some nonfatal arrhythmias.}
+\begin{center}\renewcommand{\arraystretch}{1.35}\begin{tabular}{lrr}\toprule
+Horizon & Reconstructed share & Sensitivity range\\\midrule
+12 months & 47.0\% & 42.1\% to 51.2\%\\
+36 months & 52.3\% & 48.9\% to 55.4\%\\\bottomrule\end{tabular}\end{center}
+\bodyline{Both ranges include a tie. Combining these cohorts into one universal estimate would obscure who was observed and for how long.}
+\source{PROFID, PMID 39378245, Table 2. Ranges combine opposite marginal confidence limits and lack joint 95\% coverage guarantees.}
+\titleline{What do human Brugada maps support?}
+\bodyline{Delayed activation and abnormal recovery can coexist in the right ventricular outflow tract. Tissue changes may contribute in some hearts.}
+\bigline{19/19 selected patients showed spatial overlap}
+\bodyline{This comparison was restricted to people whose sharp recovery gradient was confined to the outflow tract. Only 6 of 28 mapped ventricular fibrillation episodes occurred spontaneously around the procedure.}
+\bodyline{Ablation reduced recurrence in selected patients. Its effects on multiple pathways leave the original cause and the drivers of sustained fibrillation unresolved.}
+\source{Human mapping, PMIDs 25810336, 39624903 and 28472282. Randomized studies, PMIDs 40294736 and 40401314.}
+\titleline{Changing labels moved AUC on identical ECGs}
+\bigline{363 recordings, 86 revised positive diagnoses}
+\bodyline{One fixed V1 minus V3 voltage score gave the following ranking results.}
+\begin{center}\renewcommand{\arraystretch}{1.35}\begin{tabular}{lr}\toprule
+Label set & AUC with 95\% bootstrap interval\\\midrule
+Original & 0.431 (0.355 to 0.509)\\Revised & 0.572 (0.512 to 0.631)\\Paired change & 0.140 (0.079 to 0.202)\\\bottomrule\end{tabular}\end{center}
+\bodyline{The revised group ranked higher than the remaining negatives. This shift measures sensitivity to the reference labels. There was no change to the scoring rule.}
+\source{Costa Cortez and Garcia Iglesias, Brugada-HUCA, PhysioNet releases 1 and 2, CC BY-SA 4.0. Paper B, B9.}
+\titleline{Repeated measurements need an error model}
+\bodyline{In 84 people with serial ECGs the first and last ST80 lead contrasts correlated at 0.598 (0.398 to 0.747). Carrying the first value forward showed no clear gain over a mean prediction.}
+\bigline{When do repeats exclude a pure subgroup model?}
+\bodyline{Suppose an unbiased reading measures one latent share. Compare people with pure contributions to people who all have the same intermediate contribution. The ability to distinguish those populations depends on error variance and shared error.}
+\bodyline{With mean $1/2$, variance cap $3/8$ and covariance cap $1/8$, the models can match on two readings but cannot match on three. Clinical calibration remains unknown.}
+\source{Tse et al., Zenodo DOI 10.5281/zenodo.3465811. Theoretical example from Paper B, B10.}
+\titleline{Model confidence failed when effects weakened}
+\centering\includegraphics[height=81mm]{../figures/recovery.pdf}\par\raggedright
+\bodyline{With weaker effects, 14.38\% of groups received a wrong label at 95\% confidence or higher. These are local cable signals with known generators. They do not establish human causal pathways.}
+\source{Synthetic experiment, 1,000 groups per family. D distributed slowing, R recovery, S focal slowing, C coupled, M mixture.}
+\titleline{Which observations would change the conclusions?}
+\bigline{Sudden cardiac death}
+\bodyline{Use an independent cohort with dated baseline imaging, comparable follow-up and separate adjudication of deaths and resuscitated arrests. Evaluate continuous LVEF and competing models on the same people.}
+\bigline{Brugada syndrome}
+\bodyline{Measure regional activation and recovery independently in the same people, with calibrated timing errors and tissue information. Follow spontaneous episodes beyond the first mapped rotation.}
+\bodyline{The current evidence supports different answers across populations and endpoints. No single Brugada mechanism has been established as necessary or sufficient.}
+\source{Papers A and B, limitations and falsification criteria}
+\end{document}

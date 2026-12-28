@@ -1,0 +1,6 @@
+Variable,Description,Data_type,Allowed_values,Value_definitions,Notes
+patient_id,Pseudonymous subject identifier. It matches the ECG folder and file stem.,integer identifier,Unique identifier,Not applicable,One subject and one ECG recording per row.
+sudden_death,Sudden cardiac death indicator.,integer category,0; 1,0 = no; 1 = yes,Values are unchanged from version 1.0.0. Event timing and ascertainment details are not supplied.
+any_basal_pattern,Whether the patient has ever had an ECG showing a spontaneous type I Brugada pattern.,integer category,0; 1,0 = no; 1 = yes,Patient-level history. This is distinct from the ECG-specific basal_pattern. Values are identical to basal_pattern in version 1.0.0.
+basal_pattern,Basal pattern category of the ECG included in this dataset.,integer category,0; 1; 2,0 = non-pathological basal pattern; 1 = pathological basal pattern; 2 = prominent type I basal pattern,ECG-specific category. Code 2 is a qualitative annotation. No quantitative threshold for prominence is supplied. Do not treat the three codes as a numerical severity scale.
+brugada,Brugada syndrome diagnosis label.,integer category,0; 1,0 = no Brugada syndrome diagnosis; 1 = Brugada syndrome diagnosis,Diagnosis labels were verified against the clinical source. Code 0 does not establish absence of other cardiac conditions.

@@ -1,0 +1,1031 @@
+[
+  {
+    "claim_id": "A1",
+    "source": "manuscripts/paper_A_lvef_mathematics.tex:34",
+    "spec": "mathematics/specification.md:4",
+    "informal_statement": "Four nonnegative joint masses of total one give the conditional share and strict majority via comparison of event masses for positive total, including zero/empty strata. Conditional risk formula and ratio only where defined. Integrable risk kernel or finite weights extend the comparison.",
+    "exact_scope": "Joint law, positive event mass, ratio only with both rows populated and positive second risk. Kernel supplied.",
+    "declarations": [
+      "CardiacResearch.Clinical.Joint.majority_ratio",
+      "CardiacResearch.Clinical.Joint.share_formula",
+      "CardiacResearch.Clinical.Joint.majority",
+      "CardiacResearch.Clinical.Joint.empty_first",
+      "CardiacResearch.Clinical.Joint.empty_second",
+      "CardiacResearch.Clinical.Joint.no_events",
+      "CardiacResearch.Clinical.integrated_majority",
+      "CardiacResearch.Clinical.finite_majority"
+    ],
+    "locations": [
+      "CardiacResearch/Clinical.lean:79",
+      "CardiacResearch/Clinical.lean:66",
+      "CardiacResearch/Clinical.lean:72",
+      "CardiacResearch/Clinical.lean:46",
+      "CardiacResearch/Clinical.lean:52",
+      "CardiacResearch/Clinical.lean:38",
+      "CardiacResearch/ClinicalAnalysis.lean:15",
+      "CardiacResearch/ClinicalAnalysis.lean:23"
+    ],
+    "formal_dependencies": [
+      "CardiacResearch.Clinical.Joint.first_atom",
+      "CardiacResearch.Clinical.Joint.majority",
+      "CardiacResearch.Clinical.Joint.second_atom",
+      "CardiacResearch.Clinical.Joint.second_row"
+    ],
+    "axiom_audit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reviewer": "independent_reviews/final_A.md + independent_reviews/semantic.csv",
+    "revision": "extended",
+    "build": "clean exit 0",
+    "status": "fully verified",
+    "missing_work": "none within specification",
+    "limitation": "Same endpoint and horizon required for incidence. With unequal follow-up the identity describes recorded counts.",
+    "v1_source": "manuscripts/paper_A_lvef_mathematics.tex:43-48",
+    "v1_scope": "Ratio equivalence for positive risks and interior prevalence. The original share was defined, without an event model.",
+    "v1_declarations": "PopulationBurden:28 population_burden_majority_iff",
+    "v1_status": "match"
+  },
+  {
+    "claim_id": "A2",
+    "source": "manuscripts/paper_A_lvef_mathematics.tex:107",
+    "spec": "mathematics/specification.md:5",
+    "informal_statement": "From a four-cell test law, derive PPV and its fixed-p,fixed-specificity upper bound for a positive testing denominator, including the equality cases.",
+    "exact_scope": "Positive test probability, fixed prevalence and specificity. Empty-row kernels are arbitrary.",
+    "declarations": [
+      "CardiacResearch.Clinical.ppv_bound",
+      "CardiacResearch.Clinical.Joint.bayes",
+      "CardiacResearch.Clinical.test_domain",
+      "CardiacResearch.Clinical.law_margins"
+    ],
+    "locations": [
+      "CardiacResearch/Clinical.lean:109",
+      "CardiacResearch/Clinical.lean:86",
+      "CardiacResearch/Clinical.lean:221",
+      "CardiacResearch/Clinical.lean:238"
+    ],
+    "formal_dependencies": [
+      "CardiacResearch.Clinical.Joint.first_atom",
+      "CardiacResearch.Clinical.Joint.second_atom"
+    ],
+    "axiom_audit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reviewer": "independent_reviews/final_A.md + independent_reviews/semantic.csv",
+    "revision": "extended",
+    "build": "clean exit 0",
+    "status": "fully verified",
+    "missing_work": "none within specification",
+    "limitation": "Distinguish PPV at 90% sensitivity from its upper bound over sensitivity.",
+    "v1_source": "manuscripts/paper_A_lvef_mathematics.tex:50-54",
+    "v1_scope": "Bound on a defined rational expression. No Bayes derivation from test events.",
+    "v1_declarations": "PopulationBurden:38-54 ppv rare_event_ppv_ceiling",
+    "v1_status": "partial"
+  },
+  {
+    "claim_id": "A3",
+    "source": "manuscripts/paper_A_lvef_mathematics.tex:109",
+    "spec": "mathematics/specification.md:6",
+    "informal_statement": "Strictly increasing transforms preserve finite weighted tie-adjusted AUROC. A calibrated forecast can lose calibration under such a transform.",
+    "exact_scope": "Strict increase preserves weighted pair credit including half ties. One populated bin disproves necessary preservation of calibration.",
+    "declarations": [
+      "CardiacResearch.Clinical.auc_mono",
+      "CardiacResearch.Clinical.calibrated_then_not"
+    ],
+    "locations": [
+      "CardiacResearch/Clinical.lean:132",
+      "CardiacResearch/Clinical.lean:270"
+    ],
+    "formal_dependencies": [],
+    "axiom_audit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reviewer": "independent_reviews/final_A.md + independent_reviews/semantic.csv",
+    "revision": "corrected",
+    "build": "clean exit 0",
+    "status": "fully verified",
+    "missing_work": "none within specification",
+    "limitation": "Normalize nonnegative case and control weights separately. No censoring correction.",
+    "v1_source": "manuscripts/paper_A_lvef_mathematics.tex:55-56",
+    "v1_scope": "Order and positive-score shrinkage only. Universal calibration loss fails for zero forecasts and zero events.",
+    "v1_declarations": "PopulationBurden:60 discrimination_calibration_decoupling",
+    "v1_status": "partial"
+  },
+  {
+    "claim_id": "A4",
+    "source": "manuscripts/paper_A_lvef_mathematics.tex:109",
+    "spec": "mathematics/specification.md:7",
+    "informal_statement": "For square integrable true predictor, additive error and outcome with positive predictor and error variances, zero predictor-error and error-outcome covariance, the population linear slope with intercept is multiplied by the reliability ratio. Nonzero magnitude shrinks. Differential error can inflate.",
+    "exact_scope": "Population covariance slope with intercept, square integrability, positive variances and both orthogonalities. Nonzero magnitude shrinks.",
+    "declarations": [
+      "CardiacResearch.Clinical.slope_error",
+      "CardiacResearch.Clinical.slope_sign",
+      "CardiacResearch.Clinical.slope_independent",
+      "CardiacResearch.Clinical.BinaryError.differential_inflation"
+    ],
+    "locations": [
+      "CardiacResearch/ClinicalAnalysis.lean:35",
+      "CardiacResearch/ClinicalAnalysis.lean:152",
+      "CardiacResearch/ClinicalAnalysis.lean:52",
+      "CardiacResearch/Differential.lean:26"
+    ],
+    "formal_dependencies": [
+      "CardiacResearch.Clinical.BinaryError.tabulate",
+      "CardiacResearch.Clinical.slope_error",
+      "CardiacResearch.measurement_error_attenuation"
+    ],
+    "axiom_audit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reviewer": "independent_reviews/final_A.md + independent_reviews/semantic.csv",
+    "revision": "narrowed",
+    "build": "clean exit 0",
+    "status": "fully verified",
+    "missing_work": "none within specification",
+    "limitation": "Use Differential for the conditional example. Y=X demonstrates systematic scaling only. Reviewer contributed the new witness.",
+    "v1_source": "manuscripts/paper_A_lvef_mathematics.tex:58-59",
+    "v1_scope": "Only the reliability ratio lies between zero and one. A zero slope cannot shrink strictly.",
+    "v1_declarations": "CompetingAndMissing:22 measurement_error_attenuation",
+    "v1_status": "partial"
+  },
+  {
+    "claim_id": "A5",
+    "source": "manuscripts/paper_A_lvef_mathematics.tex:70",
+    "spec": "mathematics/specification.md:8",
+    "informal_statement": "In a binary case-law measured fraction q with measured low fraction u when defined, exact interval [qu,qu+1−q] for total low fraction, restricted interval by constraining missing fraction, complement for above. No information for q=0. Case counts do not identify prospective risks.",
+    "exact_scope": "Eligible cases, binary target and accurate observed status. Exact population interval and discrete census options.",
+    "declarations": [
+      "CardiacResearch.Clinical.missing_sharp",
+      "CardiacResearch.Clinical.case_only",
+      "CardiacResearch.Clinical.missing_none",
+      "CardiacResearch.Clinical.missing_complete",
+      "CardiacResearch.Clinical.selection_sharp",
+      "CardiacResearch.Clinical.missing_decomposition",
+      "CardiacResearch.Clinical.above_sharp"
+    ],
+    "locations": [
+      "CardiacResearch/Clinical.lean:167",
+      "CardiacResearch/Clinical.lean:296",
+      "CardiacResearch/Clinical.lean:179",
+      "CardiacResearch/Clinical.lean:190",
+      "CardiacResearch/Clinical.lean:151",
+      "CardiacResearch/Clinical.lean:145",
+      "CardiacResearch/Clinical.lean:194"
+    ],
+    "formal_dependencies": [
+      "CardiacResearch.Clinical.Joint.first_atom",
+      "CardiacResearch.Clinical.Joint.second_atom",
+      "CardiacResearch.Clinical.Joint.second_row",
+      "CardiacResearch.Clinical.missing_sharp",
+      "CardiacResearch.Clinical.selection_sharp"
+    ],
+    "axiom_audit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reviewer": "independent_reviews/final_A.md + independent_reviews/semantic.csv",
+    "revision": "corrected",
+    "build": "clean exit 0",
+    "status": "fully verified",
+    "missing_work": "none within specification",
+    "limitation": "Do not infer incidence or sampling precision. Monotone selection needs a direction and a nonempty measured group.",
+    "v1_source": "manuscripts/paper_A_lvef_mathematics.tex:60-64",
+    "v1_scope": "Algebraic inequalities only. Conditional proportions on absent rows undefined. No sharpness witnesses.",
+    "v1_declarations": "CompetingAndMissing:34-50 manski_missing_data_bounds monotone_selection_upper_bound",
+    "v1_status": "partial"
+  },
+  {
+    "claim_id": "A6",
+    "source": "manuscripts/paper_A_lvef_mathematics.tex:111",
+    "spec": "mathematics/specification.md:9",
+    "informal_statement": "Constant-rate first-exit model defined by cause flux aS and bS, S=exp(−at)exp(−bt), nonnegative rates with positive sum. Integrate and take limit. Ordered cause rates can yield opposite incidence order at finite and infinite horizons.",
+    "exact_scope": "Exponential survival and two specified fluxes. Nonnegative rates with positive sum and nonnegative time.",
+    "declarations": [
+      "CardiacResearch.Clinical.cif_finite",
+      "CardiacResearch.Clinical.cause_hazards",
+      "CardiacResearch.Clinical.cif_infinite",
+      "CardiacResearch.Clinical.cif_total",
+      "CardiacResearch.Clinical.cif_nonnegative",
+      "CardiacResearch.Clinical.cif_reversal_finite",
+      "CardiacResearch.competing_risk_ranking_reversal"
+    ],
+    "locations": [
+      "CardiacResearch/ClinicalAnalysis.lean:77",
+      "CardiacResearch/ClinicalAnalysis.lean:141",
+      "CardiacResearch/ClinicalAnalysis.lean:95",
+      "CardiacResearch/ClinicalAnalysis.lean:106",
+      "CardiacResearch/ClinicalAnalysis.lean:133",
+      "CardiacResearch/ClinicalAnalysis.lean:112",
+      "CardiacResearch/CompetingAndMissing.lean:49"
+    ],
+    "formal_dependencies": [
+      "CardiacResearch.Clinical.cif_finite",
+      "CardiacResearch.Clinical.survival_eq"
+    ],
+    "axiom_audit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reviewer": "independent_reviews/final_A.md + independent_reviews/semantic.csv",
+    "revision": "derived",
+    "build": "clean exit 0",
+    "status": "fully verified",
+    "missing_work": "none within specification",
+    "limitation": "Order reverses for some horizons. No inference from average follow-up or arbitrary hazard histories.",
+    "v1_source": "manuscripts/paper_A_lvef_mathematics.tex:67-68",
+    "v1_scope": "Infinite-horizon formula assumed as a definition and numerical comparison checked.",
+    "v1_declarations": "CompetingAndMissing:53-61 cifInf competing_risk_ranking_reversal",
+    "v1_status": "partial"
+  },
+  {
+    "claim_id": "A7",
+    "source": "manuscripts/paper_A_lvef_mathematics.tex:111",
+    "spec": "mathematics/specification.md:10",
+    "informal_statement": "Valid binary potential outcome laws can reverse rankings of untreated risk and absolute risk reduction. Untreated risk alone cannot identify benefit.",
+    "exact_scope": "Two coherent joint laws reverse untreated-risk and absolute-benefit rankings. A third has identical untreated risk and zero benefit.",
+    "declarations": [
+      "CardiacResearch.Clinical.potential_reversal",
+      "CardiacResearch.Clinical.untreated_not_benefit"
+    ],
+    "locations": [
+      "CardiacResearch/Clinical.lean:213",
+      "CardiacResearch/Clinical.lean:305"
+    ],
+    "formal_dependencies": [],
+    "axiom_audit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reviewer": "independent_reviews/final_A.md + independent_reviews/semantic.csv",
+    "revision": "extended",
+    "build": "clean exit 0",
+    "status": "fully verified",
+    "missing_work": "none within specification",
+    "limitation": "Marginal effect examples require no observed data. Identification in data needs separate causal assumptions.",
+    "v1_source": "manuscripts/paper_A_lvef_mathematics.tex:69-70",
+    "v1_scope": "Exact numeric comparison. No potential-outcome distribution or nonidentification witness.",
+    "v1_declarations": "CompetingAndMissing:66 prediction_vs_benefit_reversal",
+    "v1_status": "partial"
+  },
+  {
+    "claim_id": "A8",
+    "source": "manuscripts/paper_A_lvef_mathematics.tex:91",
+    "spec": "mathematics/specification.md:11",
+    "informal_statement": "At most e mislabels among a above and b below-or-equal records, m missing with l through h above. Exact integer range, robust majority and optimal absolute-error radius in counts.",
+    "exact_scope": "Fixed census, integer flip budget and inclusive feasible missing counts. Sharp integer endpoints and minimax radius for real reports.",
+    "declarations": [
+      "CardiacResearch.Frontier.sharp",
+      "CardiacResearch.Frontier.robust",
+      "CardiacResearch.Frontier.cliff",
+      "CardiacResearch.Frontier.midpointOptimal"
+    ],
+    "locations": [
+      "CardiacResearch/Frontier.lean:19",
+      "CardiacResearch/Frontier.lean:31",
+      "CardiacResearch/Frontier.lean:41",
+      "CardiacResearch/Frontier.lean:53"
+    ],
+    "formal_dependencies": [
+      "CardiacResearch.Frontier.sharp"
+    ],
+    "axiom_audit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reviewer": "independent_reviews/final_A.md + independent_reviews/semantic.csv",
+    "revision": "new",
+    "build": "clean exit 0",
+    "status": "fully verified",
+    "missing_work": "none within specification",
+    "limitation": "Allow truncated subtraction. Integer reports may require rounding the radius upward.",
+    "v1_source": "NA",
+    "v1_scope": "NA",
+    "v1_declarations": "NA",
+    "v1_status": "new"
+  },
+  {
+    "claim_id": "A9",
+    "source": "manuscripts/paper_A_lvef_mathematics.tex:93",
+    "spec": "mathematics/specification.md:12",
+    "informal_statement": "Two class-specific misclassification ceilings below one and a closed strictly positive missing/measured odds multiplier interval yield a sharp interval for true case prevalence including all intermediate values.",
+    "exact_scope": "Positive measured fraction, class-specific ceilings below one, finite positive odds multiplier rectangle and explicit support convention.",
+    "declarations": [
+      "CardiacResearch.Clinical.joint_sensitivity",
+      "CardiacResearch.Clinical.sensitivity_laws",
+      "CardiacResearch.Clinical.robust_above",
+      "CardiacResearch.Clinical.critical_odds"
+    ],
+    "locations": [
+      "CardiacResearch/ClinicalSelection.lean:106",
+      "CardiacResearch/ClinicalSelection.lean:119",
+      "CardiacResearch/ClinicalSelection.lean:158",
+      "CardiacResearch/ClinicalSelection.lean:150"
+    ],
+    "formal_dependencies": [
+      "CardiacResearch.Clinical.burden_image",
+      "CardiacResearch.Clinical.burden_mono",
+      "CardiacResearch.Clinical.error_sharp",
+      "CardiacResearch.Clinical.law_margins",
+      "CardiacResearch.Clinical.tilt_mem",
+      "CardiacResearch.Clinical.tilt_pos"
+    ],
+    "axiom_audit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reviewer": "independent_reviews/final_A.md + independent_reviews/semantic.csv",
+    "revision": "new",
+    "build": "clean exit 0",
+    "status": "fully verified",
+    "missing_work": "none within specification",
+    "limitation": "Zero measured fraction excluded. Odds refer to true low status. Cross multiplication requires a positive denominator.",
+    "v1_source": "NA",
+    "v1_scope": "NA",
+    "v1_declarations": "NA",
+    "v1_status": "new"
+  },
+  {
+    "claim_id": "A10",
+    "source": "manuscripts/paper_A_lvef_mathematics.tex:95",
+    "spec": "mathematics/specification.md:23",
+    "informal_statement": "In a fixed census with positive recorded event count and known-label plus unknown-label unresolved event budgets, exact attainable share extrema arise by placing all possible extra events on the minimizing or maximizing side.",
+    "exact_scope": "In a fixed census with positive recorded event count and known-label plus unknown-label unresolved event budgets, exact attainable share extrema arise by placing all possible extra events on the minimizing or maximizing side.",
+    "declarations": [
+      "CardiacResearch.Completion.sharp_completion",
+      "CardiacResearch.Completion.monotone"
+    ],
+    "locations": [
+      "CardiacResearch/Completion.lean:24",
+      "CardiacResearch/Completion.lean:15"
+    ],
+    "formal_dependencies": [
+      "CardiacResearch.Completion.monotone"
+    ],
+    "axiom_audit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reviewer": "independent_reviews/final_A.md",
+    "revision": "new",
+    "build": "clean exit 0",
+    "status": "fully verified",
+    "missing_work": "none within specification",
+    "limitation": "See independent_reviews/final_A.md",
+    "v1_source": "NA",
+    "v1_scope": "NA",
+    "v1_declarations": "NA",
+    "v1_status": "new"
+  },
+  {
+    "claim_id": "B1",
+    "source": "manuscripts/paper_B_brugada_identifiability.tex:103",
+    "spec": "mathematics/specification.md:13",
+    "informal_statement": "Equality of mapped points iff equality under every real probe, including point probability laws.",
+    "exact_scope": "All functions on finite-support observations, including event indicators. Point laws coincide exactly at equal images.",
+    "declarations": [
+      "CardiacResearch.Mech.point_law_iff",
+      "CardiacResearch.observational_equivalence_iff"
+    ],
+    "locations": [
+      "CardiacResearch/Mechanism.lean:63",
+      "CardiacResearch/Identifiability.lean:13"
+    ],
+    "formal_dependencies": [
+      "CardiacResearch.observational_equivalence_iff"
+    ],
+    "axiom_audit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reviewer": "independent_reviews/final_B.md + independent_reviews/semantic.csv",
+    "revision": "extended",
+    "build": "clean exit 0",
+    "status": "fully verified",
+    "missing_work": "none within specification",
+    "limitation": "A restricted family of probes need not separate points.",
+    "v1_source": "manuscripts/paper_B_brugada_identifiability.tex:41-44",
+    "v1_scope": "All real probes separate distinct images.",
+    "v1_declarations": "Identifiability:28 observational_equivalence_iff",
+    "v1_status": "match"
+  },
+  {
+    "claim_id": "B2",
+    "source": "manuscripts/paper_B_brugada_identifiability.tex:103",
+    "spec": "mathematics/specification.md:14",
+    "informal_statement": "Unrestricted nonzero scalar loadings give distinct real pure and mixed states with same signal. Under equal loadings on a lead-time array, all unit-sum normalized splits give identical traces at fixed noise.",
+    "exact_scope": "Nonzero scalar target and loadings, free reals, fixed structural zero. Normalized trace has identical component templates and fixed offsets/noise.",
+    "declarations": [
+      "CardiacResearch.Mech.trace_equal",
+      "CardiacResearch.Mech.scalar_distinct",
+      "CardiacResearch.Mech.unit_states",
+      "CardiacResearch.brugada_non_identifiability_counterexample"
+    ],
+    "locations": [
+      "CardiacResearch/Mechanism.lean:72",
+      "CardiacResearch/Mechanism.lean:88",
+      "CardiacResearch/Mechanism.lean:77",
+      "CardiacResearch/Identifiability.lean:31"
+    ],
+    "formal_dependencies": [],
+    "axiom_audit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reviewer": "independent_reviews/final_B.md + independent_reviews/semantic.csv",
+    "revision": "completed",
+    "build": "clean exit 0",
+    "status": "fully verified",
+    "missing_work": "none within specification",
+    "limitation": "Use interior split for three distinct states. No universal surface ECG impossibility.",
+    "v1_source": "manuscripts/paper_B_brugada_identifiability.tex:45",
+    "v1_scope": "Three scalar equalities and one nonzero coordinate. Pairwise distinctness not concluded.",
+    "v1_declarations": "Identifiability:47 brugada_non_identifiability_counterexample",
+    "v1_status": "partial"
+  },
+  {
+    "claim_id": "B3",
+    "source": "manuscripts/paper_B_brugada_identifiability.tex:109",
+    "spec": "mathematics/specification.md:15",
+    "informal_statement": "For d,r in [0,1] and sum in [l,u], l≤u, feasible r exactly [max(0,l−1),min(1,u)], possibly empty.",
+    "exact_scope": "Projection of unit square intersected with closed sum strip. Endpoints included and incompatible strips empty.",
+    "declarations": [
+      "CardiacResearch.Mech.strip_iff"
+    ],
+    "locations": [
+      "CardiacResearch/Mechanism.lean:100"
+    ],
+    "formal_dependencies": [],
+    "axiom_audit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reviewer": "independent_reviews/final_B.md + independent_reviews/semantic.csv",
+    "revision": "extended",
+    "build": "clean exit 0",
+    "status": "fully verified",
+    "missing_work": "none within specification",
+    "limitation": "Restrict to the stated normalized sum. No unknown loadings or stochastic error model.",
+    "v1_source": "manuscripts/paper_B_brugada_identifiability.tex:46",
+    "v1_scope": "Only necessity for exact sum. No attainment.",
+    "v1_declarations": "Identifiability:62 brugada_partial_identification_bound",
+    "v1_status": "partial"
+  },
+  {
+    "claim_id": "B4",
+    "source": "manuscripts/paper_B_brugada_identifiability.tex:109",
+    "spec": "mathematics/specification.md:16",
+    "informal_statement": "One stable pure class per person vs common mixed split can have equal complete observable laws with identical loadings and finite joint noise. Different loadings can preserve only means and separate second moments.",
+    "exact_scope": "One stable class draw per person versus homogeneous interior split. Common finite joint noise and equal loadings. Unequal noiseless loadings distinguish second moments.",
+    "declarations": [
+      "CardiacResearch.Mech.mixture_law",
+      "CardiacResearch.Mech.unequal_second_moment"
+    ],
+    "locations": [
+      "CardiacResearch/Mechanism.lean:120",
+      "CardiacResearch/Mechanism.lean:131"
+    ],
+    "formal_dependencies": [
+      "CardiacResearch.Mech.trace_equal"
+    ],
+    "axiom_audit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reviewer": "independent_reviews/final_B.md + independent_reviews/semantic.csv",
+    "revision": "extended",
+    "build": "clean exit 0",
+    "status": "fully verified",
+    "missing_work": "none within specification",
+    "limitation": "Means alone cannot establish equal laws. No empirically calibrated human mixture.",
+    "v1_source": "manuscripts/paper_B_brugada_identifiability.tex:47",
+    "v1_scope": "Two-point linear expectation identity only. Broader distributional assertion in abstract is unsupported.",
+    "v1_declarations": "Identifiability:73 mixture_compatibility_theorem",
+    "v1_status": "match"
+  },
+  {
+    "claim_id": "B5",
+    "source": "manuscripts/paper_B_brugada_identifiability.tex:111",
+    "spec": "mathematics/specification.md:17",
+    "informal_statement": "Linear observations on unrestricted coordinates identify the target vector iff no nonzero target contrast is reproducible by nuisance. Two-coordinate determinant equivalence, sharp noise example, nonlinear fold counterexample.",
+    "exact_scope": "Unrestricted coordinates and known additive maps. Determinant iff only for two noiseless coordinates without nuisance. Algebraic fold and sharp error example.",
+    "declarations": [
+      "CardiacResearch.Mech.rank_mod_nuisance",
+      "CardiacResearch.Mech.rank_two_iff",
+      "CardiacResearch.Mech.noise_bound",
+      "CardiacResearch.Mech.inverse_error",
+      "CardiacResearch.Mech.nonlinear_fold"
+    ],
+    "locations": [
+      "CardiacResearch/Mechanism.lean:140",
+      "CardiacResearch/Mechanism.lean:160",
+      "CardiacResearch/Mechanism.lean:177",
+      "CardiacResearch/Mechanism.lean:172",
+      "CardiacResearch/Mechanism.lean:186"
+    ],
+    "formal_dependencies": [
+      "CardiacResearch.rank_two_identifiability"
+    ],
+    "axiom_audit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reviewer": "independent_reviews/final_B.md + independent_reviews/semantic.csv",
+    "revision": "extended",
+    "build": "clean exit 0",
+    "status": "fully verified",
+    "missing_work": "none within specification",
+    "limitation": "Dimension, restrictions and conditioning matter. Multiple leads can be independent within one modality.",
+    "v1_source": "manuscripts/paper_B_brugada_identifiability.tex:51-53",
+    "v1_scope": "Sufficiency of nonzero determinant for known two-by-two system without nuisance.",
+    "v1_declarations": "Identifiability:80 rank_two_identifiability",
+    "v1_status": "match"
+  },
+  {
+    "claim_id": "B6",
+    "source": "manuscripts/paper_B_brugada_identifiability.tex:113",
+    "spec": "mathematics/specification.md:18",
+    "informal_statement": "Binary structural models agreeing on the natural joint law can differ after setting exposure.",
+    "exact_scope": "Two structural binary assignments agree on the full observational law but differ after setting X to one.",
+    "declarations": [
+      "CardiacResearch.Mech.causal_laws"
+    ],
+    "locations": [
+      "CardiacResearch/Mechanism.lean:207"
+    ],
+    "formal_dependencies": [],
+    "axiom_audit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reviewer": "independent_reviews/final_B.md + independent_reviews/semantic.csv",
+    "revision": "replaced",
+    "build": "clean exit 0",
+    "status": "fully verified",
+    "missing_work": "none within specification",
+    "limitation": "Unequal probabilities do not demonstrate opposite-signed treatment effects.",
+    "v1_source": "manuscripts/paper_B_brugada_identifiability.tex:54",
+    "v1_scope": "Sum equality and difference inequality. No intervention semantics.",
+    "v1_declarations": "Identifiability:103 cross_model_generalization_failure",
+    "v1_status": "partial"
+  },
+  {
+    "claim_id": "B7",
+    "source": "manuscripts/paper_B_brugada_identifiability.tex:119",
+    "spec": "mathematics/specification.md:19",
+    "informal_statement": "Finite normalized shares with bounded conditional error covariance on two unbiased real-valued repeats give the sharp coexistence interval from two moments.",
+    "exact_scope": "Finite share and error laws, conditional mean-zero errors and absolute cross-covariance cap. Two exact population moments yield the full feasible interval.",
+    "declarations": [
+      "CardiacResearch.Mech.interval_repeats",
+      "CardiacResearch.Mech.sharp_moments",
+      "CardiacResearch.Mech.sharp_repeats"
+    ],
+    "locations": [
+      "CardiacResearch/MechanismMoments.lean:410",
+      "CardiacResearch/MechanismMoments.lean:248",
+      "CardiacResearch/MechanismMoments.lean:306"
+    ],
+    "formal_dependencies": [
+      "CardiacResearch.Mech.between_realized",
+      "CardiacResearch.Mech.e_const",
+      "CardiacResearch.Mech.lower_attained",
+      "CardiacResearch.Mech.lower_bound",
+      "CardiacResearch.Mech.repeat_interval",
+      "CardiacResearch.Mech.repeated_identity",
+      "CardiacResearch.Mech.shared_calibrated",
+      "CardiacResearch.Mech.sharp_moments",
+      "CardiacResearch.Mech.sharp_repeats",
+      "CardiacResearch.Mech.upper_attained",
+      "CardiacResearch.Mech.upper_bound",
+      "CardiacResearch.Mech.valid_moments"
+    ],
+    "axiom_audit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reviewer": "independent_reviews/final_B.md + independent_reviews/semantic.csv",
+    "revision": "new",
+    "build": "clean exit 0",
+    "status": "fully verified",
+    "missing_work": "none within specification",
+    "limitation": "Unbounded real readings allowed. This is projection onto two moments, with the zero-moment boundary explicit.",
+    "v1_source": "NA",
+    "v1_scope": "NA",
+    "v1_declarations": "NA",
+    "v1_status": "new"
+  },
+  {
+    "claim_id": "B8",
+    "source": "manuscripts/paper_B_brugada_identifiability.tex:125",
+    "spec": "mathematics/specification.md:20",
+    "informal_statement": "Two finite share laws admit some common full repeated-reading law iff means match and their joint moments differ by at most twice the conditional cross-error bound. Pure versus constant has threshold m(1−m)/2 and no uniform discrimination at or above it for any finite independent sample.",
+    "exact_scope": "Existence of a common full pair law using possibly distinct error kernels. Equal means and joint-moment gap at most twice the bound. IID people, one pair each.",
+    "declarations": [
+      "CardiacResearch.Mech.full_overlap_iff",
+      "CardiacResearch.Mech.pure_coupled_iff",
+      "CardiacResearch.Mech.no_uniform_test"
+    ],
+    "locations": [
+      "CardiacResearch/MechanismOverlap.lean:89",
+      "CardiacResearch/MechanismOverlap.lean:107",
+      "CardiacResearch/MechanismOverlap.lean:170"
+    ],
+    "formal_dependencies": [
+      "CardiacResearch.Mech.batch_add",
+      "CardiacResearch.Mech.batch_const",
+      "CardiacResearch.Mech.full_overlap_iff",
+      "CardiacResearch.Mech.matching_laws",
+      "CardiacResearch.Mech.overlap_necessary",
+      "CardiacResearch.Mech.product_law_equal",
+      "CardiacResearch.Mech.product_moments",
+      "CardiacResearch.Mech.pure_coupled_iff"
+    ],
+    "axiom_audit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reviewer": "independent_reviews/final_B.md + independent_reviews/semantic.csv",
+    "revision": "new",
+    "build": "clean exit 0",
+    "status": "fully verified",
+    "missing_work": "none within specification",
+    "limitation": "No variance cap or known common error law. Below the threshold disjointness alone gives no uniform rate.",
+    "v1_source": "NA",
+    "v1_scope": "NA",
+    "v1_declarations": "NA",
+    "v1_status": "new"
+  },
+  {
+    "claim_id": "B9",
+    "source": "manuscripts/paper_B_brugada_identifiability.tex:94",
+    "spec": "mathematics/specification.md:21",
+    "informal_statement": "Moving one group from negative to positive with scores fixed gives the exact pair decomposition and sharp maximum absolute shift for empirical tie-adjusted AUROC.",
+    "exact_scope": "Three nonempty disjoint finite groups. Frozen scores, half ties, one-way label moves. Attainment for each group-size triple.",
+    "declarations": [
+      "CardiacResearch.Relabel.relabel_bound",
+      "CardiacResearch.Relabel.split_auc",
+      "CardiacResearch.Relabel.attained_groups"
+    ],
+    "locations": [
+      "CardiacResearch/Relabel.lean:73",
+      "CardiacResearch/Relabel.lean:29",
+      "CardiacResearch/Relabel.lean:102"
+    ],
+    "formal_dependencies": [
+      "CardiacResearch.Relabel.attainable",
+      "CardiacResearch.Relabel.mean_bounds",
+      "CardiacResearch.Relabel.mean_const",
+      "CardiacResearch.Relabel.sharp_change",
+      "CardiacResearch.Relabel.split_auc"
+    ],
+    "axiom_audit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reviewer": "independent_reviews/final_B.md + independent_reviews/semantic.csv",
+    "revision": "new",
+    "build": "clean exit 0",
+    "status": "fully verified",
+    "missing_work": "none within specification",
+    "limitation": "No refitting, two-way moves or validity inference. Maximum taken over possible score assignments.",
+    "v1_source": "NA",
+    "v1_scope": "NA",
+    "v1_declarations": "NA",
+    "v1_status": "new"
+  },
+  {
+    "claim_id": "B10",
+    "source": "manuscripts/paper_B_brugada_identifiability.tex:127",
+    "spec": "mathematics/specification.md:24",
+    "informal_statement": "Under bounded conditional variance V and absolute pairwise error covariance ρ, a panel of n≥2 unbiased real readings can have identical full law under a Bernoulli share and a constant share of mean m exactly when 2ρ≥v and V≥v+(n−1)max(0,v−ρ), v=m(1−m).",
+    "exact_scope": "Under bounded conditional variance V and absolute pairwise error covariance ρ, a panel of n≥2 unbiased real readings can have identical full law under a Bernoulli share and a constant share of mean m exactly when 2ρ≥v and V≥v+(n−1)max(0,v−ρ), v=m(1−m).",
+    "declarations": [
+      "CardiacResearch.Mech.panel_iff"
+    ],
+    "locations": [
+      "CardiacResearch/MechanismPanel.lean:190"
+    ],
+    "formal_dependencies": [
+      "CardiacResearch.Mech.mixed_cov",
+      "CardiacResearch.Mech.panel_necessary",
+      "CardiacResearch.Mech.simplex_panel"
+    ],
+    "axiom_audit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reviewer": "independent_reviews/final_B.md",
+    "revision": "new",
+    "build": "clean exit 0",
+    "status": "fully verified",
+    "missing_work": "none within specification",
+    "limitation": "See independent_reviews/final_B.md",
+    "v1_source": "NA",
+    "v1_scope": "NA",
+    "v1_declarations": "NA",
+    "v1_status": "new"
+  },
+  {
+    "claim_id": "B11",
+    "source": "manuscripts/paper_B_brugada_identifiability.tex:137",
+    "spec": "mathematics/specification.md:25",
+    "informal_statement": "Under an unknown affine channel Y=α+βD+ε (β≠0) with conditional variance cap Vy>0 and absolute pairwise covariance cap ρy, an n≥2 panel overlaps for Bernoulli vs constant share of mean m iff η≤2r and η+(n−1)max(0,η−r)≤1, where η=β²m(1−m)/Vy and r=ρy/Vy; η≤r implies overlap for every n≥2.",
+    "exact_scope": "Under an unknown affine channel Y=α+βD+ε (β≠0) with conditional variance cap Vy>0 and absolute pairwise covariance cap ρy, an n≥2 panel overlaps for Bernoulli vs constant share of mean m iff η≤2r and η+(n−1)max(0,η−r)≤1, where η=β²m(1−m)/Vy and r=ρy/Vy; η≤r implies overlap for every n≥2.",
+    "declarations": [
+      "CardiacResearch.Mech.affine_panel_iff",
+      "CardiacResearch.Mech.icc_excludes_constant",
+      "CardiacResearch.Mech.min_repeats_persistence"
+    ],
+    "locations": [
+      "CardiacResearch/MechanismCalibrationFree.lean:135",
+      "CardiacResearch/MechanismCalibrationFree.lean:264",
+      "CardiacResearch/MechanismCalibrationFree.lean:272"
+    ],
+    "formal_dependencies": [
+      "CardiacResearch.Mech.affine_panel_iff",
+      "CardiacResearch.Mech.covAt_mapAffine",
+      "CardiacResearch.Mech.e_const",
+      "CardiacResearch.Mech.e_lin",
+      "CardiacResearch.Mech.e_mapLottery",
+      "CardiacResearch.Mech.panel_iff"
+    ],
+    "axiom_audit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reviewer": "independent_reviews/final_B.md",
+    "revision": "new",
+    "build": "clean exit 0",
+    "status": "fully verified",
+    "missing_work": "none within specification",
+    "limitation": "See independent_reviews/final_B.md",
+    "v1_source": "NA",
+    "v1_scope": "NA",
+    "v1_declarations": "NA",
+    "v1_status": "new"
+  },
+  {
+    "claim_id": "B12",
+    "source": "manuscripts/paper_B_brugada_identifiability.tex:143",
+    "spec": "mathematics/specification.md:26",
+    "informal_statement": "For any finite real law Z, the Hankel discriminant Δ₄=m₄m₂−m₃²−m₂³ is nonnegative, scales by β⁶ under affine maps, equals zero iff Z is supported on at most two points, and is recovered identically from four conditionally independent unbiased repeats with arbitrary heteroscedastic error laws.",
+    "exact_scope": "For any finite real law Z, the Hankel discriminant Δ₄=m₄m₂−m₃²−m₂³ is nonnegative, scales by β⁶ under affine maps, equals zero iff Z is supported on at most two points, and is recovered identically from four conditionally independent unbiased repeats with arbitrary heteroscedastic error laws.",
+    "declarations": [
+      "CardiacResearch.Mech.delta4_four_repeats_recovery",
+      "CardiacResearch.Mech.delta4_eq_zero_iff_two_point",
+      "CardiacResearch.Mech.delta4_affine_invariant",
+      "CardiacResearch.Mech.delta4_nonneg",
+      "CardiacResearch.Mech.delta4_refutes_two_subgroups"
+    ],
+    "locations": [
+      "CardiacResearch/MechanismCalibrationFree.lean:545",
+      "CardiacResearch/MechanismCalibrationFree.lean:344",
+      "CardiacResearch/MechanismCalibrationFree.lean:426",
+      "CardiacResearch/MechanismCalibrationFree.lean:325",
+      "CardiacResearch/MechanismCalibrationFree.lean:561"
+    ],
+    "formal_dependencies": [
+      "CardiacResearch.Mech.delta4_eq_zero_iff_two_point",
+      "CardiacResearch.Mech.delta4_quad_identity",
+      "CardiacResearch.Mech.e_add",
+      "CardiacResearch.Mech.e_const",
+      "CardiacResearch.Mech.e_eq_zero_iff_support",
+      "CardiacResearch.Mech.e_lin",
+      "CardiacResearch.Mech.e_mapLottery",
+      "CardiacResearch.Mech.e_mono",
+      "CardiacResearch.Mech.e_sub",
+      "CardiacResearch.Mech.inSupport_mapLottery",
+      "CardiacResearch.Mech.panel4_cm2",
+      "CardiacResearch.Mech.panel4_cm3",
+      "CardiacResearch.Mech.panel4_cm4",
+      "CardiacResearch.Mech.panel4_mean"
+    ],
+    "axiom_audit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reviewer": "independent_reviews/final_B.md",
+    "revision": "new",
+    "build": "clean exit 0",
+    "status": "fully verified",
+    "missing_work": "none within specification",
+    "limitation": "See independent_reviews/final_B.md",
+    "v1_source": "NA",
+    "v1_scope": "NA",
+    "v1_declarations": "NA",
+    "v1_status": "new"
+  },
+  {
+    "claim_id": "B13",
+    "source": "manuscripts/paper_B_brugada_identifiability.tex:145",
+    "spec": "mathematics/specification.md:27",
+    "informal_statement": "Under two conditionally independent visits with arbitrary same-visit error covariance, cross-visit covariance cancels same-visit fiducial cross-talk; any single-mechanism law has zero latent determinant under arbitrary linear cross-talk, and pure disjoint subgroups with zero cross-talk force nonpositive latent cross-covariance.",
+    "exact_scope": "Under two conditionally independent visits with arbitrary same-visit error covariance, cross-visit covariance cancels same-visit fiducial cross-talk; any single-mechanism law has zero latent determinant under arbitrary linear cross-talk, and pure disjoint subgroups with zero cross-talk force nonpositive latent cross-covariance.",
+    "declarations": [
+      "CardiacResearch.Mech.bivariate_cross_visit_cancellation",
+      "CardiacResearch.Mech.single_mechanism_det_zero",
+      "CardiacResearch.Mech.pure_subgroups_cov_nonpos",
+      "CardiacResearch.Mech.cross_visit_coexistence_witness"
+    ],
+    "locations": [
+      "CardiacResearch/MechanismCalibrationFree.lean:635",
+      "CardiacResearch/MechanismCalibrationFree.lean:708",
+      "CardiacResearch/MechanismCalibrationFree.lean:792",
+      "CardiacResearch/MechanismCalibrationFree.lean:828"
+    ],
+    "formal_dependencies": [
+      "CardiacResearch.Mech.cov2_const_left",
+      "CardiacResearch.Mech.cov2_linear_expand",
+      "CardiacResearch.Mech.e_add",
+      "CardiacResearch.Mech.e_const",
+      "CardiacResearch.Mech.e_eq_zero_iff_support",
+      "CardiacResearch.Mech.e_lin",
+      "CardiacResearch.Mech.e_nonneg_of_support",
+      "CardiacResearch.Mech.e_sub",
+      "CardiacResearch.Mech.pure_subgroups_cov_nonpos"
+    ],
+    "axiom_audit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reviewer": "independent_reviews/final_B.md",
+    "revision": "new",
+    "build": "clean exit 0",
+    "status": "fully verified",
+    "missing_work": "none within specification",
+    "limitation": "See independent_reviews/final_B.md",
+    "v1_source": "NA",
+    "v1_scope": "NA",
+    "v1_declarations": "NA",
+    "v1_status": "new"
+  },
+  {
+    "claim_id": "B14",
+    "source": "manuscripts/paper_B_brugada_identifiability.tex:145",
+    "spec": "mathematics/specification.md:28",
+    "informal_statement": "Without constraining severity or cross-talk, a pure binary subgroup mixture with unbounded person-level severity mimics any finite-support law identically, and any strictly positive-definite 2×2 covariance matrix is reproduced identically by both a pure disjoint-subgroup law and a 100%-coexistence law under unknown 2×2 linear cross-talk.",
+    "exact_scope": "Without constraining severity or cross-talk, a pure binary subgroup mixture with unbounded person-level severity mimics any finite-support law identically, and any strictly positive-definite 2×2 covariance matrix is reproduced identically by both a pure disjoint-subgroup law and a 100%-coexistence law under unknown 2×2 linear cross-talk.",
+    "declarations": [
+      "CardiacResearch.Mech.unknown_crosstalk_cov_equivalence",
+      "CardiacResearch.Mech.severity_mimics_any_law"
+    ],
+    "locations": [
+      "CardiacResearch/MechanismCalibrationFree.lean:870",
+      "CardiacResearch/MechanismCalibrationFree.lean:849"
+    ],
+    "formal_dependencies": [
+      "CardiacResearch.Mech.cov2_linear_expand",
+      "CardiacResearch.Mech.e_mapLottery",
+      "CardiacResearch.Mech.inSupport_mapLottery"
+    ],
+    "axiom_audit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reviewer": "independent_reviews/final_B.md",
+    "revision": "new",
+    "build": "clean exit 0",
+    "status": "fully verified",
+    "missing_work": "none within specification",
+    "limitation": "See independent_reviews/final_B.md",
+    "v1_source": "NA",
+    "v1_scope": "NA",
+    "v1_declarations": "NA",
+    "v1_status": "new"
+  },
+  {
+    "claim_id": "B15",
+    "source": "manuscripts/paper_B_brugada_identifiability.tex:154",
+    "spec": "mathematics/specification.md:29",
+    "informal_statement": "Under any unknown baseline, continuous severity, and invertible 2×2 linear mixing matrix M, pure disjoint subgroups (u·v=0) force the 6×6 quadratic-cone moment matrix H₆ to be singular with positive quadratic discriminant (det M⁻¹)²; every degree-4 entry of H₆ is recovered from four conditionally independent bivariate visits despite arbitrary same-visit error covariance, whereas a 6-point coexistence law makes H₆ strictly positive definite.",
+    "exact_scope": "Under any unknown baseline, continuous severity, and invertible 2×2 linear mixing matrix M, pure disjoint subgroups (u·v=0) force the 6×6 quadratic-cone moment matrix H₆ to be singular with positive quadratic discriminant (det M⁻¹)²; every degree-4 entry of H₆ is recovered from four conditionally independent bivariate visits despite arbitrary same-visit error covariance, whereas a 6-point coexistence law makes H₆ strictly positive definite.",
+    "declarations": [
+      "CardiacResearch.Mech.h6_singular_of_pure_subgroups",
+      "CardiacResearch.Mech.h6_four_visits_recovery",
+      "CardiacResearch.Mech.h6QuadForm_nonneg",
+      "CardiacResearch.Mech.h6QuadForm_eq_zero_iff"
+    ],
+    "locations": [
+      "CardiacResearch/MechanismMixing.lean:41",
+      "CardiacResearch/MechanismMixing.lean:122",
+      "CardiacResearch/MechanismMixing.lean:24",
+      "CardiacResearch/MechanismMixing.lean:28"
+    ],
+    "formal_dependencies": [
+      "CardiacResearch.Mech.e_const",
+      "CardiacResearch.Mech.e_eq_zero_iff_support",
+      "CardiacResearch.Mech.e_mono",
+      "CardiacResearch.Mech.h6QuadForm_eq_zero_iff",
+      "CardiacResearch.Mech.inSupport_mapLottery"
+    ],
+    "axiom_audit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reviewer": "independent_reviews/final_B.md",
+    "revision": "new",
+    "build": "clean exit 0",
+    "status": "fully verified",
+    "missing_work": "none within specification",
+    "limitation": "See independent_reviews/final_B.md",
+    "v1_source": "NA",
+    "v1_scope": "NA",
+    "v1_declarations": "NA",
+    "v1_status": "new"
+  },
+  {
+    "claim_id": "B16",
+    "source": "manuscripts/paper_B_brugada_identifiability.tex:154",
+    "spec": "mathematics/specification.md:30",
+    "informal_statement": "Two selective perturbations shifting latent states along separate axes uniquely recover the cross-talk ratios γR/βA and γA/βR of M and invert M up to positive column scale; under pure disjoint subgroups, the quadratic coefficients (q₃,q₄,q₅) of the H₆ nullvector also recover those exact mixing slopes as roots of reciprocal quadratics without perturbations.",
+    "exact_scope": "Two selective perturbations shifting latent states along separate axes uniquely recover the cross-talk ratios γR/βA and γA/βR of M and invert M up to positive column scale; under pure disjoint subgroups, the quadratic coefficients (q₃,q₄,q₅) of the H₆ nullvector also recover those exact mixing slopes as roots of reciprocal quadratics without perturbations.",
+    "declarations": [
+      "CardiacResearch.Mech.perturbation_identifies_mixing_columns",
+      "CardiacResearch.Mech.nullvector_recovers_mixing_slopes"
+    ],
+    "locations": [
+      "CardiacResearch/MechanismMixing.lean:233",
+      "CardiacResearch/MechanismMixing.lean:272"
+    ],
+    "formal_dependencies": [],
+    "axiom_audit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reviewer": "independent_reviews/final_B.md",
+    "revision": "new",
+    "build": "clean exit 0",
+    "status": "fully verified",
+    "missing_work": "none within specification",
+    "limitation": "See independent_reviews/final_B.md",
+    "v1_source": "NA",
+    "v1_scope": "NA",
+    "v1_declarations": "NA",
+    "v1_status": "new"
+  },
+  {
+    "claim_id": "U1",
+    "source": "manuscripts/paper_B_brugada_identifiability.tex:115",
+    "spec": "mathematics/specification.md:22",
+    "informal_statement": "A scalar target factors through an observation iff constant on fibers. Equal observations with gap g force worst absolute error at least g/2. Equal finite laws force the expected-loss counterpart.",
+    "exact_scope": "Unrestricted real estimator on observation fibers and maximum absolute error on two states or maximum expected absolute loss under equal finite laws.",
+    "declarations": [
+      "CardiacResearch.Mech.target_iff",
+      "CardiacResearch.Mech.half_gap",
+      "CardiacResearch.Mech.law_gap"
+    ],
+    "locations": [
+      "CardiacResearch/Mechanism.lean:222",
+      "CardiacResearch/Mechanism.lean:226",
+      "CardiacResearch/Mechanism.lean:235"
+    ],
+    "formal_dependencies": [
+      "CardiacResearch.Mech.e_add",
+      "CardiacResearch.Mech.e_const",
+      "CardiacResearch.Mech.e_mono"
+    ],
+    "axiom_audit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "reviewer": "independent_reviews/final_B.md + independent_reviews/semantic.csv",
+    "revision": "replaced",
+    "build": "clean exit 0",
+    "status": "fully verified",
+    "missing_work": "none within specification",
+    "limitation": "Requires a nonzero target gap for a positive bound. Does not assert any particular clinical observation is noninjective.",
+    "v1_source": "manuscripts/paper_B_brugada_identifiability.tex:55",
+    "v1_scope": "General logical equivalence only. No concrete device operator or target loss.",
+    "v1_declarations": "Identifiability:109 unified_coarse_observation_nonidentifiability",
+    "v1_status": "partial"
+  }
+]

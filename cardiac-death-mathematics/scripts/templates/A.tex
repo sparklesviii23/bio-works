@@ -1,0 +1,97 @@
+\newcommand{\topic}{A / Population burden and sudden cardiac death}
+\begin{document}
+\hd{When do most sudden cardiac deaths occur\\above 35\% ejection fraction?}
+\textsf{Pomirleanu Vlad-Andrei \quad Research manuscript}
+\sub{Abstract}
+\textbf{Question.} Does the larger population with left ventricular ejection fraction (LVEF) above 35\% account for most sudden cardiac deaths (SCD)? A population share and an individual's risk answer different questions.
+
+\textbf{Methods.} We reanalyzed public longitudinal heart-failure data, re-extracted community and post-infarction summaries, and derived exact bounds for incomplete case measurements. We distinguished measured baseline function from function at death and included competing outcomes.
+
+\textbf{Results.} Baseline echocardiography in two community cohorts places a majority of recorded SCDs above the threshold. The three-year estimate in MUSIC was @m36@. Even the most favorable assignment of all unresolved outcomes puts the share at or below @max36@ in that sample. The corresponding reconstruction in the non-device PROFID sample moved from @p12@ at one year to @p36@ at three years for a broader endpoint. Neither estimate resolves a majority with confidence.
+
+\textbf{Interpretation.} The majority depends on case definition, observation horizon and the population at risk. No universal percentage or fraction causally attributable to composition is identified. These findings do not determine individual treatment benefit.
+\sub{Burden is a conditional probability}
+Let $H$ denote baseline LVEF $\le35\%$ and $L$ denote $>35\%$, including mildly reduced values. At a specified origin, let $\pi=P(H)$ and $r_j(t)$ be the chance of the target event by $t$ before any competing event in stratum $j$. For $a=\pi r_H$ and $b=(1-\pi)r_L$, the law of total probability gives
+\[
+ F_L(t)=P(L\mid\text{event by }t)=\frac{b}{a+b},
+ \qquad F_L>1/2\ \Longleftrightarrow\ b>a. \tag{A1}
+\]
+Equality of positive masses gives a tie. A sole positive mass takes all events. Empty strata have zero mass and need no conditional risk. Without events the share is undefined. For nonempty strata and $r_L>0$ the equivalent test is $r_H/r_L<(1-\pi)/\pi$. For a measurable subset $S$ of a continuous predictor, integrate the risk kernel over $S$ and its complement under the baseline law and compare the two integrals. Finite sums give the multistratum version.
+
+Substituting the same recorded counts on both sides reproduces an identity. A composition contrast requires stated reference weights, common support and a rule for holding risks fixed. A causal attribution would additionally require a well-defined intervention and transport assumptions.
+\newpage
+\hd{A prospective counterexample in heart failure}
+\sub{MUSIC / participant analysis}
+The Spanish MUSIC cohort recruited ambulatory patients in eight specialty clinics in 2003--04. Time zero is enrollment, with echocardiographic LVEF at baseline. We used the released sudden-death classification (code 3), without re-adjudication. Other death and transplant compete for the first event. Loss and administrative end censor observation. This describes care received, with prior devices included. The analysis does not estimate an untreated risk.
+
+We verified the checksum and @mpeople@ unique participant codes in \texttt{subject-info.csv}. Of @mscd@ recorded SCDs, all had baseline LVEF. @mmiss@ people lacked LVEF. The file's median follow-up of @mdays@ days conflicts with the catalog's 44 months. The two time fields agree through our horizons, with the second capped at 1,460 days. We relied on the elapsed days field. This check cannot adjudicate undocumented date errors.
+
+\topp{lrrrr}
+ & People & Recorded SCD & 12-month CIF & 36-month CIF\\
+\midrule
+@mrows@
+\botp
+{\small Recorded SCD covers full follow-up. CIF denotes cumulative incidence. The last two rows subdivide the above-threshold group. Data from Mart\'in-Yebra, Mart\'inez and Laguna, MUSIC 1.0.1, PhysioNet, \doi{10.13026/z3m7-rf58}.}
+
+For each event time $s$, use the risk set just before exits. With $d_j$ counts by cause, update $\widehat F_1$ by $\widehat S(s-)d_1(s)/Y(s)$ and multiply survival by $1-\sum_jd_j(s)/Y(s)$ before removing same-day censorings. We formed shares using enrollment weights. This Aalen--Johansen calculation requires independent censoring within strata. A backward probability recursion and inverse censoring weighting independently reproduced it. Everyone enters at enrollment. Treatment changes and later LVEF values were unavailable for longitudinal adjustment.
+
+\sub{What composition changes}
+At 12 and 36 months, shares were @m12@ and @m36@. Intervals are 95\% percentile intervals from @boots@ resamples of people, conditional on represented sites. Center identifiers were unavailable. At three years, assigning equal weight to the two observed strata, preserving their internal covariate distributions and risks, gives @equal@. Observed minus balanced composition is @comp@ percentage points. No stratum is extrapolated to new covariate values. The difference depends on this artificial reference.
+
+Starting with equal stratum weights at one year and ending with observed weights at three years, changing composition first contributes @cf@ points and changing it last @cl@. The symmetric average is @ca@ points. The remaining @ra@ points reflect a change of horizon in the risk inputs. These are descriptive decompositions. Of @nd@ people without prior devices, @ndknown@ had measured LVEF. Their three-year share was @nds@.
+\newpage
+\hd{The majority changes with the target population}
+\sub{Community studies / published summaries}
+In the community echo samples, at least @aric@ in ARIC and @chs@ in CHS had baseline LVEF above 35\% among subsequently adjudicated definite or possible SCDs. These are lower bounds. Even assigning every reduced or unknown value to $H$ cannot erase the majority. The study's non-reduced categories start at 50\% and 55\% respectively. Median follow-up was @ary@ and @chy@ years. These estimates concern baseline status, with no inference about the last pre-death measurement (Table 3, PMID \pmid{27496550}).
+
+Oregon SUDS recorded LVEF in @orflow@ cases, including @orbin@ in the 36--54\% and $\ge55\%$ groups. Of @ordate@ dated assessments, @orrecent@ were within two years. Fingesture recorded @fiflow@ with @fibin@ in the 36--49\% and $\ge50\%$ groups, using the last unrelated echocardiogram a median two years before death. Methods, flow and Table 1 specify the denominator used here (PMIDs \pmid{16545646}, \pmid{41313719}). The full case frame is a sensitivity target assuming a definable historical status for all. Many untested people may never have had an indication or opportunity for imaging.
+\fig{../statistical_analysis/selection.pdf}{Measured shares and reconstructed case bounds (left). A working odds model for missing measurements (right). Sampling intervals among measured cases cannot repair selective testing.}
+
+\itemid{A5} With measured fraction $q$, recorded low fraction $u$ and missing low fraction $v$, total low fraction is $qu+(1-q)v$. Letting $v$ range over $[0,1]$ gives every value between $qu$ and $qu+1-q$. The above-threshold bounds reverse under complementation. At $q=0$ they are $[0,1]$. At $q=1$ the observed fraction suffices. Under $v\le u$ the above share is at least $1-u$. Under $v\ge u$ it is at most that value. Testing prompted by disease supports the first direction, while recent deterioration or poor access could favor the second.
+
+A strict majority requires at least @orneed@ and @fineed@ additional above-threshold cases, respectively. Low-status odds among missing versus measured cases tip the continuous calculation at @orodds@ and @fiodds@. Those odds cannot be estimated from the measured cases alone.
+\newpage
+\hd{Why the observation horizon matters}
+\sub{PROFID / endpoint and follow-up correction}
+The pooled analysis accepted previous infarction or ischemic cardiomyopathy under its inclusion criteria. Non-device time zero was the later of enrollment and 40 days after infarction. Earlier events were excluded. The outcome combined SCD and arrest, including resuscitation in some cohorts, and life-threatening ventricular tachycardia or fibrillation in two. Subsequent secondary-prevention implantation counted as an event. Primary-prevention implantation did not end follow-up. The separate device group used appropriate therapy or shock from implantation. Its endpoint cannot be counted as death (PMID \pmid{39378245}, Methods, Tables 1--2, supplement, correction \pmid{41817673}).
+
+\topp{lrrr}
+Observation & $H$ & $L$ & Share in $L$\\\midrule
+Recorded events / people & @hraw@ & @lraw@ & @pcrude@\\
+Mean follow-up (months) & @hf@ & @lf@ & ---\\
+12-month CIF (95\% CI) & @h12@ & @l12@ & @p12@\\
+36-month CIF (95\% CI) & @h36@ & @l36@ & @p36@\\
+\botp
+The crude proportion ratio is @crudeRR@ and the recorded event fraction is @pfrac@. Neither compares risk over equal time. The later rows use the published Phase 1 Fine--Gray cumulative incidences under competing death, with the same baseline stratum sizes as reference weights. These are reconstructed shares for that mix, conditional on the estimates targeting those strata. They are neither observed counts at each horizon nor predictions transported to another population. The fixed-time risk ratios are @rr12@ and @rr36@.
+
+Combining opposite corners of the reported marginal intervals gives @box12@ and @box36@. These are sensitivity envelopes, with at least 90\% simultaneous coverage if both marginal 95\% procedures are valid before rounding. They are not joint 95\% intervals. The independent reanalysis varies log-risk correlation from $-1$ to $1$. A three-year majority disappears if the relative share of the composite retained as fatal SCD in $L$ versus $H$ is below @retain@, assuming a simple endpoint subset with unchanged follow-up. Fatal-only incidence cannot be recovered.
+\fig{../statistical_analysis/horizons.pdf}{Published inputs and reconstructed shares versus the independent MUSIC analysis. Differences include eligibility, care and outcome definition. No common survival curve is implied.}
+\newpage
+\hd{Bounds under incomplete observation}
+\itemid{A8} Let $a,b$ count measured above and low cases. Among $m$ missing suppose $l$ through $h$ are above. If at most $e$ measured classifications are wrong, every integer from $\max(0,a-e)+l$ to $a+\min(e,b)+h$ is feasible. Start at the lowest missing assignment and flip recorded positives downward, vary the missing count, then flip recorded negatives upward at the highest assignment. The extremes decide whether a majority is forced or impossible. The real midpoint minimizes worst absolute count error at half the width. To guarantee a majority despite five possible errors, the missing-above minima rise to @or5@ and @fi5@.
+
+\itemid{A9} For $q>0$, suppose measured low status has false-positive and false-negative ceilings $f,b<1$ conditional on true status. Its latent prevalence $x$ must satisfy $(1-b)x\le u\le x+f(1-x)$. Thus $x$ ranges from $\max(0,(u-f)/(1-f))$ to $\min(1,u/(1-b))$. Each value is attained by using one error direction. Put $g(x,r)=rx/(1-x+rx)$, with positive missing-to-measured odds tilt $r$. Then $qx+(1-q)g(x,r)$ increases weakly in both arguments. Allow every combination. Endpoint pairs suffice, and continuity along their joining segment fills the interval. Assuming both ceilings are 5\% and $r\in[1/2,2]$ gives above shares @orjoint@ and @fijoint@. No validation establishes those limits. Time drift could violate both. See Stoye, \href{https://arxiv.org/abs/2008.06178}{arXiv 2008.06178}, for related selection bounds.
+
+\itemid{A10} For a fixed prospective census let $a,b$ now denote confirmed events in $L,H$, and $p,q$ unresolved potential events in those strata. Let $u$ more have both unknown status and unresolved outcome. With $a+b>0$, extrema are
+\[
+ \frac{a}{a+b+q+u}\quad\text{and}\quad \frac{a+p+u}{a+b+p+u}.
+\]
+Each follows by assigning every possible additional event to the favored side and none to the other. The share increases in the numerator-side count and decreases in the opposite count. No continuity of the finite set is needed.
+
+For MUSIC the respective $(a,b,p,q,u)$ are @tup12@ and @tup36@. Including all enrollees, even if early loss and missing LVEF are completely informative, possible shares span @exact12@ and @exact36@. These are sample bounds under correct recorded dates, outcomes and threshold assignments, with transplant competing. They do not include sampling error.
+
+\sub{Limits of cross-cohort pooling}
+A random-effects logit DerSimonian--Laird synthesis across the three heterogeneous inputs yields @dl@ with $I^2=@i2@$. Only three inputs, incompatible selection mechanisms, differing follow-up, possible regional overlap and incompatible events preclude a common clinical interpretation. Maastricht counts arrests with different LVEF bands (PMID \pmid{12831814}). Accordingly, no pooled clinical percentage is endorsed.
+\newpage
+\hd{Prediction and causal limits}
+\itemid{A2} In a binary test table with prevalence $p$, sensitivity $s$ and specificity $c$, the positive masses are $sp$ and $(1-c)(1-p)$. For positive sum, their true-positive fraction is bounded by $p/[p+(1-c)(1-p)]$ at fixed $p,c$. Cross multiplication leaves $(1-s)p(1-c)(1-p)\ge0$, with equality exactly when a factor vanishes. At a hypothetical annual risk of 54 per 100,000 and sensitivity and specificity of 90\%, PPV is @ppv@. At 99\% specificity it is @ppv99@. A rate is used here as a hypothetical one-year probability.
+
+\itemid{A3--A4} A strictly increasing transformation preserves every case--control comparison, including the half credit for a tie, hence any fixed weighted finite AUROC. Halving a calibrated constant $1/2$ forecast loses calibration at unchanged ranking. For square-integrable $X,Y,E$, additive recording $X+E$, nonzero predictor and error variances, and error orthogonal in covariance to both $X,Y$, expanding the covariance slope with intercept gives attenuation by $\mathrm{Var}(X)/[\mathrm{Var}(X)+\mathrm{Var}(E)]$. Nonzero slopes shrink in magnitude. Mean-zero independent error suffices. Differential error can inflate a slope from $1/2$ to $5/7$ in the binary witness in the proof appendix. No such general claim follows for hazards or thresholding.
+
+\itemid{A6--A7} With constant nonnegative cause rates $a,b$, positive sum and survival $e^{-(a+b)t}$, integrating the first-cause flux gives $a(1-e^{-(a+b)t})/(a+b)$. Rates $(2,8)$ lead $(1,1)$ at $t=0.1$ but trail by $t=1$ and at infinity. Similarly, valid populations with untreated/treated risks $(.20,.18)$ and $(.10,.05)$ reverse the ranking by absolute benefit. These are hypothetical. Causal interpretation requires consistency, exchangeability and positivity.
+
+\sub{External evidence and falsification}
+At 36 months, PROFID continuous LVEF had within-stratum c-statistics @ch@ and @clow@ (95\% prediction intervals, study held out). Random forests reached @rfh@ and @rfl@. Average gains lack a matched uncertainty analysis demonstrating stable improvement. The latter group's observed-to-expected ratio was @oe@. A case-control comparison favoring additional predictors (PMID \pmid{35450595}) used a different target. No decision utility or whole-population discrimination follows. MUSIC fell short of the locked 200-event development and independent evaluation requirements.
+
+A harmonized independent cohort could reverse these empirical findings. It needs prespecified baseline imaging, noncases, dates and adjudication separating fatal from resuscitated events. See the accompanying A proofs, study ledgers and analysis scripts. The search was targeted. No clinical deployment is proposed.
+\end{document}

@@ -1,0 +1,185 @@
+{
+  "environment": {
+    "python": "3.13.5",
+    "os": "macOS-26.4.1-arm64-arm-64bit-Mach-O",
+    "numpy": "2.5.5",
+    "mpmath": "1.4.1",
+    "seed": 20261227
+  },
+  "empirical_cohorts_and_meta": {
+    "PROFID_non_ICD": {
+      "N_total": 132661,
+      "N_ICD_excluded_from_nonICD": 7543,
+      "N_all_PROFID": 140204,
+      "SCD_non_ICD": 2760,
+      "low_LVEF_prevalence": 0.18889,
+      "r_H_low_LVEF": 0.04761,
+      "r_L_preserved_LVEF": 0.01456,
+      "RR": 3.2693,
+      "odds_inv_1_minus_pi_over_pi": 4.2942,
+      "preserved_LVEF_event_fraction": 0.56775,
+      "theorem_A1_satisfied": true
+    },
+    "Oregon_SUDS_Manski": {
+      "total_SCD": 714,
+      "assessed": 121,
+      "missing_pct": 83.05,
+      "obs_low_LVEF_pct": 29.75,
+      "manski_bounds_pct": [
+        5.04,
+        88.1
+      ],
+      "monotone_selection_upper_pct": 29.75
+    },
+    "Fingesture_Manski": {
+      "total_SCD": 5869,
+      "assessed": 716,
+      "missing_pct": 87.8,
+      "obs_low_LVEF_pct": 15.36,
+      "manski_bounds_pct": [
+        1.87,
+        89.67
+      ],
+      "monotone_selection_upper_pct": 15.36
+    },
+    "MetaAnalysis_Preserved_LVEF_Share": {
+      "pooled_prop_gt35": 0.72,
+      "ci95": [
+        0.4771,
+        0.8788
+      ],
+      "Q": 172.425,
+      "I2_pct": 98.84,
+      "tau2": 0.8214,
+      "leave_one_out": [
+        {
+          "omitted": "Oregon SUDS (PMID 16545646)",
+          "pooled_prop_gt35": 0.7284
+        },
+        {
+          "omitted": "Fingesture (PMID 41313719)",
+          "pooled_prop_gt35": 0.6303
+        },
+        {
+          "omitted": "PROFID non-ICD (PMID 39378245)",
+          "pooled_prop_gt35": 0.7858
+        }
+      ]
+    }
+  },
+  "rare_event_and_brugada": {
+    "rare_event_ppv_table": [
+      {
+        "regime": "General pop (54/100k/yr)",
+        "p": 0.00054,
+        "Se": 0.9,
+        "Sp": 0.9,
+        "PPV": 0.00484,
+        "ceiling": 0.00537
+      },
+      {
+        "regime": "General pop (54/100k/yr)",
+        "p": 0.00054,
+        "Se": 0.95,
+        "Sp": 0.95,
+        "PPV": 0.01016,
+        "ceiling": 0.01069
+      },
+      {
+        "regime": "General pop (54/100k/yr)",
+        "p": 0.00054,
+        "Se": 1.0,
+        "Sp": 0.9,
+        "PPV": 0.00537,
+        "ceiling": 0.00537
+      },
+      {
+        "regime": "Post-MI LVEF>35% (1.46%)",
+        "p": 0.01456,
+        "Se": 0.9,
+        "Sp": 0.9,
+        "PPV": 0.11737,
+        "ceiling": 0.12873
+      },
+      {
+        "regime": "Post-MI LVEF>35% (1.46%)",
+        "p": 0.01456,
+        "Se": 0.95,
+        "Sp": 0.95,
+        "PPV": 0.21919,
+        "ceiling": 0.2281
+      },
+      {
+        "regime": "Post-MI LVEF>35% (1.46%)",
+        "p": 0.01456,
+        "Se": 1.0,
+        "Sp": 0.9,
+        "PPV": 0.12873,
+        "ceiling": 0.12873
+      },
+      {
+        "regime": "Post-MI LVEF<=35% (4.76%)",
+        "p": 0.04761,
+        "Se": 0.9,
+        "Sp": 0.9,
+        "PPV": 0.3103,
+        "ceiling": 0.33329
+      },
+      {
+        "regime": "Post-MI LVEF<=35% (4.76%)",
+        "p": 0.04761,
+        "Se": 0.95,
+        "Sp": 0.95,
+        "PPV": 0.48713,
+        "ceiling": 0.49995
+      },
+      {
+        "regime": "Post-MI LVEF<=35% (4.76%)",
+        "p": 0.04761,
+        "Se": 1.0,
+        "Sp": 0.9,
+        "PPV": 0.33329,
+        "ceiling": 0.33329
+      }
+    ],
+    "brugada_verified_aggregates": {
+      "ClinGen_2018_PMID29959160": {
+        "genes_curated": 21,
+        "definitive": 1,
+        "disputed": 20,
+        "definitive_gene": "SCN5A"
+      },
+      "UZ_Brussel_30yr_PMID38426305": {
+        "N": 500,
+        "SCN5A_pos": 104,
+        "SCN5A_pos_pct": 20.8,
+        "VA_events_84mo": 48,
+        "VA_pct": 9.6
+      },
+      "ECGi_VF_Mapping_PMID39624903": {
+        "N_BrS": 21,
+        "N_controls": 6,
+        "RVOT_cliff_BrS": 19,
+        "RVOT_cliff_pct": 90.5,
+        "cliff_overlap_pct": 100.0
+      },
+      "Endocardial_UVM_PMID28472282": {
+        "N_BrS": 10,
+        "N_controls": 20,
+        "LGE_CMR_negative": 10,
+        "conduction_slowing": 8,
+        "RVOT_AT_BrS_ms": 86.4,
+        "RVOT_AT_ctrl_ms": 63.4
+      },
+      "CrossAncestry_GWAS_PMID38747976": {
+        "cases": 3760,
+        "controls": 11635,
+        "loci": 17,
+        "concordant_pct": 94.1,
+        "cross_ancestry_R": 0.91,
+        "GRS_OR_Japan": 2.12
+      }
+    }
+  },
+  "execution_time_sec": 0.009
+}

@@ -1,0 +1,234 @@
+mode public at Sun Dec 27 23:29:54 UTC 2026
+$ python --version
+Python 3.13.5
+exit 0
+$ uv --version
+uv 0.12.17 (Homebrew 2026-09-18 aarch64-apple-darwin)
+exit 0
+$ Rscript --version
+Rscript (R) version 4.6.1 (2026-06-24)
+exit 0
+$ c++ --version
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+Target: arm64-apple-darwin25.4.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+exit 0
+$ tectonic --version
+Tectonic 0.17.0
+exit 0
+$ shasum -a 256 -c SHA256SUMS
+v1.tar.gz: OK
+exit 0
+$ shasum -a 256 -c research_logs/lock.sha256
+research_logs/lock.md: OK
+exit 0
+$ shasum -a 256 -c validation/zenodo_huca_lock.sha256
+validation/zenodo_huca_lock.md: OK
+exit 0
+$ shasum -a 256 -c validation/zenodo_lock.sha256
+validation/zenodo_lock.md: OK
+exit 0
+$ shasum -a 256 -c validation/zenodo_serial_lock.sha256
+validation/zenodo_serial_lock.md: OK
+exit 0
+Research-only Zenodo workbook aggregates checked from snapshot. No workbook records opened.
+$ shasum -a 256 -c environment/research_aggregates.sha256
+results/zenodo_analysis.json: OK
+results/zenodo_counts.json: OK
+results/zenodo_manifest.json: OK
+results/zenodo_serial.json: OK
+results/zenodo_serial_check.json: OK
+results/zenodo_dictionary.csv: OK
+results/zenodo_flow.csv: OK
+results/zenodo_serial_dictionary.csv: OK
+results/zenodo_serial_flow.json: OK
+results/xml_recheck.json: OK
+results/brugada_panel_analysis.json: OK
+results/brugada_mixing_analysis.json: OK
+exit 0
+$ python scripts/brugada_panel_analysis.py --plot-only
+Wrote /Users/vii/Projects/bio/cardiac-death-mathematics/figures/brugada_panel_identifiability.pdf and /Users/vii/Projects/bio/cardiac-death-mathematics/figures/brugada_panel_identifiability.png
+exit 0
+$ python scripts/brugada_mixing_analysis.py --plot-only
+Wrote /Users/vii/Projects/bio/cardiac-death-mathematics/figures/brugada_mixing_calibration.pdf and /Users/vii/Projects/bio/cardiac-death-mathematics/figures/brugada_mixing_calibration.png
+exit 0
+$ python scripts/independent.py
+exit 0
+$ python scripts/zenodo_huca.py --fetch
+exit 0
+$ python independent_reviews/huca.py
+{'credit': 'Costa Cortez and Garcia Iglesias, PhysioNet 10.13026/9gvk-m592, aggregate reanalysis CC BY-SA 4.0', 'signals': 363, 'distinct': 359, 'v1': {'twice_wins_plus_ties': 18812, 'all_pairs': 21812, 'auc': '4703/10906', 'percentile95': [0.3545883889032666, 0.509120695192764]}, 'v2': {'twice_wins_plus_ties': 37231, 'all_pairs': 32562, 'auc': '37231/65124', 'percentile95': [0.512390602832172, 0.6309216781738197]}, 'v2_minus_v1': {'auc': '49881557/355121172', 'percentile95': [0.07905908458416909, 0.20156072492974222]}}
+exit 0
+$ python statistical_analysis/run.py
+test_DL (checks.TestAudit.test_DL) ... ok
+test_binomial (checks.TestAudit.test_binomial) ... ok
+test_competing_and_ties (checks.TestAudit.test_competing_and_ties) ... ok
+test_followup (checks.TestAudit.test_followup) ... ok
+test_ipcw_human (checks.TestAudit.test_ipcw_human) ... ok
+test_partial (checks.TestAudit.test_partial) ... ok
+test_shares (checks.TestAudit.test_shares) ... ok
+test_subgroup_extraction (checks.TestAudit.test_subgroup_extraction) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.035s
+
+OK
+{'people': 992, 'missing_EF': 3, 'analysed': 989, 'age_range': [18, '>89'], 'men': 718, 'prior_ICD': 11, 'device_unknown': 4, 'days_median': 1805.0, 'days_max': 2065, 'days_over_1460': 703, 'ef_35': 92, 'scd': 94, 'pump_death': 111, 'noncardiac': 61, 'lost': 11, 'transplant': 20, 'survivors': 695, 'no_prior_device': 857, 'no_device_with_ef': 854}
+12m {'prevalence_H': [np.float64(0.5530839231547017), 0.5207280080889788, 0.5844287158746209], 'H': [np.float64(0.051253468518372425), 0.03291106380289483, 0.07073770813556811], 'L': [np.float64(0.022709728395124647), 0.009378538877829721, 0.038083357644241686], 'ratio_H_L': [np.float64(2.256894826156335), 1.1789731889118522, 5.558718895716093], 'difference_H_L': [np.float64(0.028543740123247778), 0.005436585280833393, 0.052004385386460024], 'combined': [np.float64(0.0384968121639988), 0.02634621355873851, 0.05064667532568575], 'share_L': [np.float64(0.26364112117477556), 0.1294074044085634, 0.4120170596402618], 'share_equal': [np.float64(0.3070409249844161), 0.15246882983199578, 0.45893178345946306], 'composition_delta': [np.float64(-0.043399803809640536), -0.07081029153807168, -0.015087195936573254], 'prevalence_tie': [np.float64(0.3070409249844161), 0.15246882983199578, 0.45893178345946306]}
+36m {'prevalence_H': [np.float64(0.5530839231547017), 0.5207280080889788, 0.5844287158746209], 'H': [np.float64(0.1063971800647599), 0.08045953792406567, 0.13411253979039228], 'L': [np.float64(0.050227663756831215), 0.03044164028482455, 0.07115204310896209], 'ratio_H_L': [np.float64(2.1182984058319723), 1.3437405036640848, 3.691465566560349], 'difference_H_L': [np.float64(0.056169516307928685), 0.022863012754717478, 0.08951504981898482], 'combined': [np.float64(0.0812941201981224), 0.06404457018585129, 0.09860248913204869], 'share_L': [np.float64(0.2761276016100638), 0.17988941449752113, 0.3792283174944054], 'share_equal': [np.float64(0.32068771806115737), 0.21315303179479628, 0.4266683971041518], 'composition_delta': [np.float64(-0.04456011645109359), -0.0703566188849936, -0.01721764060175128], 'prevalence_tie': [np.float64(0.32068771806115737), 0.21315303179479628, 0.4266683971041518]}
+exit 0
+$ python scripts/music_recheck.py
+{'all_people': 992, 'all_SCD': 94, 'missing': 3, '365': {'N': [547, 442], 'events': [28, 10], 'incidence': [0.05125346851837243, 0.022709728395124647], 'L_share': 0.2636411211747755}, '1095': {'N': [547, 442], 'events': [58, 22], 'incidence': [0.10639718006475993, 0.0502276637568312], 'L_share': 0.27612760161006367}}
+exit 0
+$ python scripts/zenodo_music_audit.py
+exit 0
+$ python reproduce.py
+{"indexed_distinct": 321, "supplemental": 5, "decisions": {"context, commentary or notice": 11, "evidence matrix": 33, "not advanced in targeted selection": 279, "nonclinical model excluded": 2, "insufficient accessible detail": 1}, "source_checks": 47, "matrix": 33, "aggregate_proportions": 36}
+exit 0
+$ Rscript --vanilla independent.R
+R version 4.6.1 (2026-06-24) 
+ 31 Wilson intervals, 3 Fisher tests, 5 covariance identities passed.
+exit 0
+$ python simulations/recovery.py
+{'D': {'mesh_coarse': 0.4408239477879974, 'mesh_fine': 0.10946004406999776, 'time': 0.00022493824002367546, 'integrator': 0.000185762489991248, 'extended_boundary': 0.00015059828001540154, 'train_test': 0.10949483617299904}, 'R': {'mesh_coarse': 0.15546499622000098, 'mesh_fine': 0.03864571853100074, 'time': 0.00012445814996908666, 'integrator': 0.0002228703699529433, 'extended_boundary': 0.00595959539003843, 'train_test': 0.03867268476300012}, 'S': {'mesh_coarse': 0.7257585515420004, 'mesh_fine': 0.17957360222600016, 'time': 0.0001637307999544646, 'integrator': 2.9770003997953154e-05, 'extended_boundary': 0.00482877629997347, 'train_test': 0.17959194360399522}, 'C': {'mesh_coarse': 0.23958260685699884, 'mesh_fine': 0.0595875228920022, 'time': 0.0001955637899868634, 'integrator': 0.0008877610600279695, 'extended_boundary': 0.0015758723799876861, 'train_test': 0.05961427652299989}}
+transit {'accuracy': np.float64(0.987), 'mcse': np.float64(0.0016), 'coverage95': np.float64(0.996), 'wrong_confident': np.float64(0.004), 'log_loss': np.float64(0.0391)}
+paired {'accuracy': np.float64(0.989), 'mcse': np.float64(0.0015), 'coverage95': np.float64(0.9966), 'wrong_confident': np.float64(0.0034), 'log_loss': np.float64(0.0356)}
+local {'accuracy': np.float64(0.9974), 'mcse': np.float64(0.0007), 'coverage95': np.float64(0.9974), 'wrong_confident': np.float64(0.0026), 'log_loss': np.float64(0.016)}
+low_noise {'accuracy': np.float64(0.9974), 'mcse': np.float64(0.0007), 'coverage95': np.float64(0.9974), 'wrong_confident': np.float64(0.0026), 'log_loss': np.float64(0.016)}
+high_noise {'accuracy': np.float64(0.9766), 'mcse': np.float64(0.0021), 'coverage95': np.float64(0.9944), 'wrong_confident': np.float64(0.0052), 'log_loss': np.float64(0.0716)}
+prior {'accuracy': np.float64(0.9974), 'mcse': np.float64(0.0007), 'coverage95': np.float64(0.9974), 'wrong_confident': np.float64(0.0026), 'log_loss': np.float64(0.016)}
+missing {'accuracy': np.float64(0.99), 'mcse': np.float64(0.0014), 'coverage95': np.float64(0.9958), 'wrong_confident': np.float64(0.0042), 'log_loss': np.float64(0.0386)}
+offset {'accuracy': np.float64(0.9974), 'mcse': np.float64(0.0007), 'coverage95': np.float64(0.9974), 'wrong_confident': np.float64(0.0026), 'log_loss': np.float64(0.0161)}
+strength {'accuracy': np.float64(0.8378), 'mcse': np.float64(0.0034), 'coverage95': np.float64(0.8558), 'wrong_confident': np.float64(0.1438), 'log_loss': np.float64(2.4177)}
+exit 0
+$ python simulations/challenge.py
+{'origin': 'synthetic', 'status': 'exploratory', 'adaptive': [41.97468351611224, 41.974662252859666, 256.3136751463649], 'fixed': [41.972627219806, 41.97261626393, 256.32705083152], 'max_deviation_ms': 0.013375685155097017, 'fitted_D_strength': 0.4143834707633797, 'training_gap_ms': 0.0, 'heldout_D': [38.270022023693, 38.269854207118, 256.36862734575], 'heldout_S': [29.276968255142, 47.217539105668, 256.58170286726], 'total': {'distance_ms': np.float64(0.045368870000999095), 'oracle_error': np.float64(0.49773756707002365), 'coarse_rule_error': 0.5}, 'local': {'distance_ms': np.float64(12.686058533988765), 'oracle_error': np.float64(0.05639718578958983), 'coarse_rule_error': 0.05775}}
+exit 0
+$ python simulations/adequacy.py
+{'cutoff': np.float64(23.5601531928411), 'validation': {'n': 2000, 'rejected': 29, 'wrong_accepted': 2, 'correct_accepted': 1969}, 'weak': {'n': 2000, 'rejected': 1968, 'wrong_accepted': 18, 'correct_accepted': 14}, 'omitted': {'n': 2000, 'rejected': 1058, 'wrong_accepted': 942, 'correct_accepted': 0}} {'cutoff': np.float64(25.32735043132541), 'validation': {'n': 2000, 'rejected': 22, 'wrong_accepted': 2, 'correct_accepted': 1976}, 'weak': {'n': 2000, 'rejected': 25, 'wrong_accepted': 20, 'correct_accepted': 1955}, 'omitted': {'n': 2000, 'rejected': 899, 'wrong_accepted': 1101, 'correct_accepted': 0}}
+exit 0
+$ python independent_reviews/check_simulation.py
+simulation da9ba3ff45abff5b24fbb8cae4468171b5afae6eef7f6b8131e79be584f71796
+cable_runs 4ee7cef3830fdae9a8a44672a48e7862c4aa0bff0f133ea3bc7a8e0a3c6566af
+challenge b3a4cfc58674306959cd9f7da4aeb040d5b14214bf400f73d5446e87065d21d1
+homogeneous M groups [5 8]
+transit correct, confident, wrong confident, by family, covered 4935 4841 20 [ 6  0  1  0 13] 4980
+paired correct, confident, wrong confident, by family, covered 4945 4866 17 [ 4  0  0  0 13] 4983
+local correct, confident, wrong confident, by family, covered 4987 5000 13 [ 0  0  0  0 13] 4987
+low_noise correct, confident, wrong confident, by family, covered 4987 5000 13 [ 0  0  0  0 13] 4987
+high_noise correct, confident, wrong confident, by family, covered 4883 4561 26 [ 5  0  1  0 20] 4972
+prior correct, confident, wrong confident, by family, covered 4987 5000 13 [ 0  0  0  0 13] 4987
+missing correct, confident, wrong confident, by family, covered 4950 4814 21 [ 0  0  0  0 21] 4979
+offset correct, confident, wrong confident, by family, covered 4987 4998 13 [ 0  0  0  0 13] 4987
+strength correct, confident, wrong confident, by family, covered 4189 4798 719 [  2 656   5   0  56] 4279
+weak R squared distance to templates (ms²) [1066.73425702  140.18898649 1082.98471804  104.68670596]
+heat error ratios, max absolute mass [3.99978636 3.99992179] 4.2743586448069e-16
+D total train-test gap, max 600-1200 gaps (.5, .35) 0.21898139315599963 0.027282043158002978 0.018403315015000032
+D adaptive minus fixed [ 1.56793073e-04  6.06421051e-05 -1.76563573e-03]
+R total train-test gap, max 600-1200 gaps (.5, .35) 0.07732698224799961 0.009650673864001647 0.0096476360829989
+S total train-test gap, max 600-1200 gaps (.5, .35) 0.21801571309599765 0.04439336246200298 0.022158303917997557
+S adaptive minus fixed [ 0.00020714  0.00020919 -0.00138369]
+C total train-test gap, max 600-1200 gaps (.5, .35) 0.11919869723799792 0.014857123909003178 0.012874674738000635
+1200 signed D-S total, segment distance 0.05626764492700076 12.661430612298307
+total predicted S counts by truth [0 0]
+local predicted S counts by truth [ 546 9391]
+shared timestamp oracle error 0.09769915234723192
+domain probe typo D 0.5 exit 3
+domain probe mid typo 0.5 exit 3
+domain probe mid S 0.8 exit 3
+exit 0
+$ python scripts/verify_lean.py
+17 modules 204 proved declarations 0 warnings
+exit 0
+$ python scripts/publish_local.py
+exit 0
+$ python scripts/matrix.py
+{'original_at_baseline': {'total': 14, 'fully_verified': 4, 'partial': 10, 'unformalized': 0, 'withdrawn': 0}, 'final': {'total': 27, 'fully_verified': 27, 'partial': 0, 'unformalized': 0, 'withdrawn': 0}, 'supporting': {'total': 158, 'fully_verified': 158, 'partial': 0, 'unformalized': 0, 'withdrawn': 0}, 'certificates': {'total': 19, 'fully_verified': 19, 'partial': 0, 'unformalized': 0, 'withdrawn': 0}, 'policy': 'Baseline frozen. Revisions never repair historical scores. One anchor per final unit. Other declarations, including legacy specializations, counted once as support or arithmetic. No clinical or originality claims scored.', 'declarations': 204, 'modules': 17}
+exit 0
+$ python scripts/evidence.py
+32 citation records resolved locally, 204 distinct computed manuscript and talk slots
+exit 0
+$ python -m pytest -q tests
+..........................                                               [100%]
+26 passed in 0.94s
+exit 0
+$ tectonic paper_A_lvef_mathematics.tex
+note: Running TeX ...
+note: Rerunning TeX because "paper_A_lvef_mathematics.aux" changed ...
+note: Running xdvipdfmx ...
+note: Writing `paper_A_lvef_mathematics.pdf` (124.0908203125 KiB)
+note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)
+exit 0
+$ pdfinfo manuscripts/paper_A_lvef_mathematics.pdf
+Creator:         LaTeX with hyperref
+Producer:        xdvipdfmx (0.1)
+CreationDate:    Sun Dec 27 18:30:54 2026 EST
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           6
+Encrypted:       no
+Page size:       595.28 x 841.89 pts (A4)
+Page rot:        0
+File size:       127069 bytes
+Optimized:       no
+PDF version:     1.5
+exit 0
+$ tectonic paper_B_brugada_identifiability.tex
+note: Running TeX ...
+note: Rerunning TeX because "paper_B_brugada_identifiability.aux" changed ...
+note: Running xdvipdfmx ...
+note: Writing `paper_B_brugada_identifiability.pdf` (190.302734375 KiB)
+note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)
+exit 0
+$ pdfinfo manuscripts/paper_B_brugada_identifiability.pdf
+Creator:         LaTeX with hyperref
+Producer:        xdvipdfmx (0.1)
+CreationDate:    Sun Dec 27 18:30:54 2026 EST
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           10
+Encrypted:       no
+Page size:       595.28 x 841.89 pts (A4)
+Page rot:        0
+File size:       194870 bytes
+Optimized:       no
+PDF version:     1.5
+exit 0
+$ tectonic ten_minutes.tex
+note: Running TeX ...
+note: Rerunning TeX because "ten_minutes.aux" changed ...
+note: Running xdvipdfmx ...
+note: Writing `ten_minutes.pdf` (86.365234375 KiB)
+note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)
+exit 0
+$ pdfinfo presentation/ten_minutes.pdf
+Creator:         LaTeX with hyperref
+Producer:        xdvipdfmx (0.1)
+CreationDate:    Sun Dec 27 18:30:54 2026 EST
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           10
+Encrypted:       no
+Page size:       907.09 x 510.24 pts
+Page rot:        0
+File size:       88438 bytes
+Optimized:       no
+PDF version:     1.5
+exit 0
+pipeline exit 0 at Sun Dec 27 23:30:55 UTC 2026

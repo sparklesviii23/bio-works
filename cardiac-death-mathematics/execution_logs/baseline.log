@@ -1,0 +1,113 @@
+Sun Dec 27 21:27:09 UTC 2026
+uv 0.12.17 (Homebrew 2026-09-18 aarch64-apple-darwin)
+Tectonic 0.17.0
+Lake version 5.0.0-src+3447a66 (Lean version 4.34.0-rc1)
+Lean (version 4.34.0-rc1, arm64-apple-darwin24.6.0, commit 3447a668783dbce1a8fdb97101dd067687b2b418, Release)
+5cad246160dcaeacb63778d96e2de490dada49f50ff030779d301c56fd5f07f7  results/cardiac_analysis_results.json
+6f52b0f1cfbe8118a62102aba249c786018ed647c4377afeb4c89821d915dfeb  results/numerical_claims_audit.csv
+1ccb5261fca9f61bb8a659a222e5bf7b697919298aaf69cb4ce27f9a8bb6ec8c  results/theorem_status_table.json
++ set -euo pipefail
++++ dirname reproduce_all.sh
+++ cd .
+++ pwd
++ ROOT_DIR=/tmp/cardiac.baseline.3VvDkh
++ cd /tmp/cardiac.baseline.3VvDkh
++ echo '=== [1/4] Lean 4 + Mathlib Formal Verification (15 headline theorems: A1-A7, B1-B6, U1) ==='
+=== [1/4] Lean 4 + Mathlib Formal Verification (15 headline theorems: A1-A7, B1-B6, U1) ===
++ cd formal_verification
++ PATH=/Users/vii/.elan/toolchains/leanprover--lean4---v4.34.0-rc1/bin:/opt/homebrew/lib/node_modules/@openai/codex/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/codex-path:/Users/vii/.opencode/bin:/Users/vii/.local/bin:/Users/vii/.local/bin:/Users/vii/.elan/bin:/Users/vii/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/opt/pkg/env/active/bin:/opt/pmk/env/global/bin:/Library/Apple/usr/bin:/Applications/Wireshark.app/Contents/MacOS:/opt/homebrew/bin:/Users/vii/.codex/tmp/arg0-macos/codex-arg0DgCxHL:/opt/homebrew/lib/node_modules/@openai/codex/node_modules/@openai/codex-darwin-arm64/vendor/aarch64-apple-darwin/codex-path:/Users/vii/.opencode/bin:/Users/vii/.local/bin:/Users/vii/.elan/bin:/opt/homebrew/sbin:/Users/vii/.local/bin:/Users/vii/.local/bin
++ lake build CardiacResearch
++ tee audits/lake_build_audit.log
+✔ [977/981] Built CardiacResearch.PopulationBurden (6.4s)
+✔ [978/981] Built CardiacResearch.CompetingAndMissing (6.4s)
+✔ [979/981] Built CardiacResearch.Identifiability (6.4s)
+ℹ [980/981] Built CardiacResearch (825ms)
+info: CardiacResearch.lean:9:0: 'CardiacResearch.population_burden_majority_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CardiacResearch.lean:10:0: 'CardiacResearch.rare_event_ppv_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CardiacResearch.lean:11:0: 'CardiacResearch.discrimination_calibration_decoupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CardiacResearch.lean:12:0: 'CardiacResearch.measurement_error_attenuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CardiacResearch.lean:13:0: 'CardiacResearch.manski_missing_data_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CardiacResearch.lean:14:0: 'CardiacResearch.monotone_selection_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CardiacResearch.lean:15:0: 'CardiacResearch.competing_risk_ranking_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CardiacResearch.lean:16:0: 'CardiacResearch.prediction_vs_benefit_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CardiacResearch.lean:17:0: 'CardiacResearch.observational_equivalence_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CardiacResearch.lean:18:0: 'CardiacResearch.brugada_non_identifiability_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CardiacResearch.lean:19:0: 'CardiacResearch.brugada_partial_identification_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CardiacResearch.lean:20:0: 'CardiacResearch.mixture_compatibility_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CardiacResearch.lean:21:0: 'CardiacResearch.rank_two_identifiability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CardiacResearch.lean:22:0: 'CardiacResearch.cross_model_generalization_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CardiacResearch.lean:23:0: 'CardiacResearch.unified_coarse_observation_nonidentifiability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (981 jobs).
++ echo '=== [2/4] Empirical Meta-Analysis, Manski Bounds & Global Numerical Audit ==='
+=== [2/4] Empirical Meta-Analysis, Manski Bounds & Global Numerical Audit ===
++ uv run --with numpy --with mpmath python scripts/run_cardiac_analysis.py
++ echo '=== [3/4] Automated Hypothesis & Regression Test Suite ==='
+=== [3/4] Automated Hypothesis & Regression Test Suite ===
++ PYTHONPATH=.
++ uv run --with pytest --with hypothesis pytest -v tests/test_cardiac_mathematics.py
++ tee execution_logs/pytest.log
+============================= test session starts ==============================
+platform darwin -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /Users/vii/.cache/uv/builds-v0/.tmpQj4yUH/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /private/tmp/cardiac.baseline.3VvDkh
+plugins: hypothesis-6.179.0
+collecting ... collected 6 items
+
+tests/test_cardiac_mathematics.py::test_theorem_A1_population_burden_majority_iff PASSED [ 16%]
+tests/test_cardiac_mathematics.py::test_theorem_A3_rare_event_ppv_ceiling PASSED [ 33%]
+tests/test_cardiac_mathematics.py::test_theorem_A5_manski_bounds PASSED  [ 50%]
+tests/test_cardiac_mathematics.py::test_profid_empirical_theorem_A1_exact PASSED [ 66%]
+tests/test_cardiac_mathematics.py::test_theorem_A6_and_A7_reversals PASSED [ 83%]
+tests/test_cardiac_mathematics.py::test_theorem_B5_rank2_recovery PASSED [100%]
+
+============================== 6 passed in 0.12s ===============================
++ echo '=== [4/4] Regenerate Vector Figures & Compile Papers A and B PDFs ==='
+=== [4/4] Regenerate Vector Figures & Compile Papers A and B PDFs ===
++ uv run --with numpy --with matplotlib python scripts/generate_figures.py
+Generated 3 publication-quality vector PDF + PNG figures.
++ cd manuscripts
++ tectonic paper_A_lvef_mathematics.tex
+note: Running TeX ...
+warning: paper_A_lvef_mathematics.tex:42: Overfull \hbox (95.44092pt too wide) in paragraph at lines 41--42
+warning: paper_A_lvef_mathematics.tex:56: Overfull \hbox (75.64925pt too wide) in paragraph at lines 54--56
+warning: paper_A_lvef_mathematics.tex:88: Overfull \hbox (68.63284pt too wide) in paragraph at lines 87--88
+note: Running BibTeX on paper_A_lvef_mathematics.aux ...
+note: Rerunning TeX because bibtex was run ...
+warning: paper_A_lvef_mathematics.tex:42: Overfull \hbox (95.44092pt too wide) in paragraph at lines 41--42
+warning: paper_A_lvef_mathematics.tex:56: Overfull \hbox (75.64925pt too wide) in paragraph at lines 54--56
+warning: paper_A_lvef_mathematics.tex:88: Overfull \hbox (68.63284pt too wide) in paragraph at lines 87--88
+note: Rerunning TeX because "paper_A_lvef_mathematics.aux" changed ...
+warning: paper_A_lvef_mathematics.tex:42: Overfull \hbox (95.44092pt too wide) in paragraph at lines 41--42
+warning: paper_A_lvef_mathematics.tex:56: Overfull \hbox (75.64925pt too wide) in paragraph at lines 54--56
+warning: paper_A_lvef_mathematics.tex:88: Overfull \hbox (68.63284pt too wide) in paragraph at lines 87--88
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: Writing `paper_A_lvef_mathematics.pdf` (123.4072265625 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
++ tectonic paper_B_brugada_identifiability.tex
+note: Running TeX ...
+warning: paper_B_brugada_identifiability.tex:40: Overfull \hbox (187.42088pt too wide) in paragraph at lines 39--40
+warning: paper_B_brugada_identifiability.tex:46: Overfull \hbox (19.09537pt too wide) in paragraph at lines 45--46
+warning: paper_B_brugada_identifiability.tex:54: Overfull \hbox (238.27936pt too wide) in paragraph at lines 53--54
+note: Running BibTeX on paper_B_brugada_identifiability.aux ...
+note: Rerunning TeX because bibtex was run ...
+warning: paper_B_brugada_identifiability.tex:40: Overfull \hbox (187.42088pt too wide) in paragraph at lines 39--40
+warning: paper_B_brugada_identifiability.tex:46: Overfull \hbox (19.09537pt too wide) in paragraph at lines 45--46
+warning: paper_B_brugada_identifiability.tex:54: Overfull \hbox (238.27936pt too wide) in paragraph at lines 53--54
+note: Rerunning TeX because "paper_B_brugada_identifiability.aux" changed ...
+warning: paper_B_brugada_identifiability.tex:40: Overfull \hbox (187.42088pt too wide) in paragraph at lines 39--40
+warning: paper_B_brugada_identifiability.tex:46: Overfull \hbox (19.09537pt too wide) in paragraph at lines 45--46
+warning: paper_B_brugada_identifiability.tex:54: Overfull \hbox (238.27936pt too wide) in paragraph at lines 53--54
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: Writing `paper_B_brugada_identifiability.pdf` (96.2880859375 KiB)
+note: Skipped writing 3 intermediate files (use --keep-intermediates to keep them)
++ echo '=== ALL CARDIAC RESEARCH DELIVERABLES REPRODUCED SUCCESSFULLY ==='
+=== ALL CARDIAC RESEARCH DELIVERABLES REPRODUCED SUCCESSFULLY ===
+exit=0
+bef1ef4a0a1e452c0cf79b03784b0306dcaf1a530d0fa1acd1305117f40ee89f  results/cardiac_analysis_results.json
+6f52b0f1cfbe8118a62102aba249c786018ed647c4377afeb4c89821d915dfeb  results/numerical_claims_audit.csv
+1ccb5261fca9f61bb8a659a222e5bf7b697919298aaf69cb4ce27f9a8bb6ec8c  results/theorem_status_table.json

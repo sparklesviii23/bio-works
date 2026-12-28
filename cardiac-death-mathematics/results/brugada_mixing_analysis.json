@@ -1,0 +1,271 @@
+{
+  "kind": "brugada_mixing_matrix_and_h6_analysis",
+  "human_source": {
+    "doi": "10.5281/zenodo.3465811",
+    "version": "v2",
+    "sha256": "7925b1af83cf2aff38370c854d5eb4fb65c5dedb39a551920c5aec493cb9e083",
+    "md5": "ac50d71ef791c744e63cbd74ff75861b"
+  },
+  "seed": 62493,
+  "human_b16a_hr_perturbation": {
+    "features": [
+      {
+        "feature": "qrs_mean",
+        "label": "Mean QRS",
+        "n_people": 84,
+        "n_day_obs": 927,
+        "slope_per_bpm": {
+          "estimate": -0.025768908256216708,
+          "ci95": [
+            -0.10035835932851589,
+            0.04473315832837235
+          ]
+        },
+        "within_r": {
+          "estimate": -0.027038730648219756,
+          "ci95": [
+            -0.10828849602556544,
+            0.04776229840191485
+          ]
+        }
+      },
+      {
+        "feature": "jt_mean",
+        "label": "Mean JT",
+        "n_people": 84,
+        "n_day_obs": 927,
+        "slope_per_bpm": {
+          "estimate": -1.5880741830904026,
+          "ci95": [
+            -1.937982632155584,
+            -1.2536760904886155
+          ]
+        },
+        "within_r": {
+          "estimate": -0.5163095236611364,
+          "ci95": [
+            -0.5942947744668318,
+            -0.4409749142213462
+          ]
+        }
+      },
+      {
+        "feature": "st80_v1v3",
+        "label": "ST80 (V1\u2212V3)",
+        "n_people": 84,
+        "n_day_obs": 927,
+        "slope_per_bpm": {
+          "estimate": -0.00019188271824328764,
+          "ci95": [
+            -0.001209900144310897,
+            0.0006814431498401675
+          ]
+        },
+        "within_r": {
+          "estimate": -0.018938267082979954,
+          "ci95": [
+            -0.10457772798062714,
+            0.07668102417684523
+          ]
+        }
+      },
+      {
+        "feature": "tamp_v1v3",
+        "label": "T-amp (V1\u2212V3)",
+        "n_people": 84,
+        "n_day_obs": 927,
+        "slope_per_bpm": {
+          "estimate": 0.0038839852521155693,
+          "ci95": [
+            0.0018643328474626925,
+            0.005955956280895628
+          ]
+        },
+        "within_r": {
+          "estimate": 0.17398631255320754,
+          "ci95": [
+            0.08034489321819217,
+            0.272736286864511
+          ]
+        }
+      }
+    ],
+    "implied_qrs_to_jt_crosstalk_ratio": 0.016226514183405618
+  },
+  "human_b15_h6": [
+    {
+      "fA": "qrs_mean",
+      "fR": "jt_mean",
+      "label": "Mean QRS vs\nMean JT",
+      "n4": 59,
+      "eigenvalues": [
+        0.27529921367175036,
+        0.5815871936384797,
+        0.7835398082324493,
+        1.0536993075564047,
+        3.1419650773112897,
+        5.378293501962707
+      ],
+      "lambda_min": {
+        "estimate": 0.27529921367175036,
+        "ci95": [
+          -0.15561206082006615,
+          0.33430405696094534
+        ]
+      },
+      "p_boot_pos": 0.8795
+    },
+    {
+      "fA": "qrs_mean",
+      "fR": "tamp_v1v3",
+      "label": "Mean QRS vs\nT-amp (V1\u2212V3)",
+      "n4": 59,
+      "eigenvalues": [
+        0.3625859723643774,
+        0.590286658001285,
+        0.7112904908291383,
+        0.9786037496514307,
+        3.3807611720161623,
+        7.082713431645585
+      ],
+      "lambda_min": {
+        "estimate": 0.3625859723643774,
+        "ci95": [
+          -0.09050567824258535,
+          0.414364515417169
+        ]
+      },
+      "p_boot_pos": 0.9175
+    },
+    {
+      "fA": "qrs_mean",
+      "fR": "st80_v1v3",
+      "label": "Mean QRS vs\nST80 (V1\u2212V3)",
+      "n4": 59,
+      "eigenvalues": [
+        0.06473520508756332,
+        0.3116027069359938,
+        0.7467549243401351,
+        1.3560526606967565,
+        1.7138296194886133,
+        6.460978832539123
+      ],
+      "lambda_min": {
+        "estimate": 0.06473520508756332,
+        "ci95": [
+          -1.5567354409066831,
+          0.2841551268309265
+        ]
+      },
+      "p_boot_pos": 0.4865
+    }
+  ],
+  "synthetic_benchmark": {
+    "label": "SYNTHETIC_BIOPHYSICAL_BENCHMARK_NOT_HUMAN_DATA",
+    "true_mixing_matrix": [
+      [
+        1.0,
+        0.25
+      ],
+      [
+        0.35,
+        1.0
+      ]
+    ],
+    "true_crosstalk_ratios": {
+      "gammaR_over_betaA": 0.35,
+      "gammaA_over_betaR": 0.25
+    },
+    "true_ray_slopes": [
+      0.35,
+      4.0
+    ],
+    "visit_noise_sd": 0.3,
+    "n_trials": 200,
+    "n_boot": 250,
+    "power_curve": [
+      {
+        "n": 60,
+        "coex_power_alpha05": 0.91,
+        "pure_fpr_alpha05": 0.0,
+        "median_lmin_coex": 0.13689586589547142,
+        "median_lmin_pure": -0.022353535677154174
+      },
+      {
+        "n": 150,
+        "coex_power_alpha05": 1.0,
+        "pure_fpr_alpha05": 0.005,
+        "median_lmin_coex": 0.17972388784545298,
+        "median_lmin_pure": -0.0077087656206660336
+      },
+      {
+        "n": 300,
+        "coex_power_alpha05": 1.0,
+        "pure_fpr_alpha05": 0.015,
+        "median_lmin_coex": 0.20121629077913544,
+        "median_lmin_pure": -0.005607865458695143
+      },
+      {
+        "n": 600,
+        "coex_power_alpha05": 1.0,
+        "pure_fpr_alpha05": 0.01,
+        "median_lmin_coex": 0.2168228577603107,
+        "median_lmin_pure": -0.003983106295886138
+      },
+      {
+        "n": 1200,
+        "coex_power_alpha05": 1.0,
+        "pure_fpr_alpha05": 0.025,
+        "median_lmin_coex": 0.2260515735446454,
+        "median_lmin_pure": -0.0015769278149100183
+      }
+    ],
+    "b16b_slope_recovery": [
+      {
+        "n": 60,
+        "valid_recoveries": 199,
+        "median_crosstalk_abs_err": 0.06252715253520028,
+        "iqr_crosstalk_abs_err": [
+          0.040729797366151524,
+          0.10315719269764609
+        ]
+      },
+      {
+        "n": 150,
+        "valid_recoveries": 200,
+        "median_crosstalk_abs_err": 0.03689140591402035,
+        "iqr_crosstalk_abs_err": [
+          0.022789365247609564,
+          0.05357882643315788
+        ]
+      },
+      {
+        "n": 300,
+        "valid_recoveries": 200,
+        "median_crosstalk_abs_err": 0.029021212948880014,
+        "iqr_crosstalk_abs_err": [
+          0.018705030480739467,
+          0.04204281893227982
+        ]
+      },
+      {
+        "n": 600,
+        "valid_recoveries": 200,
+        "median_crosstalk_abs_err": 0.02313798959680132,
+        "iqr_crosstalk_abs_err": [
+          0.013840338014213038,
+          0.031434310808469396
+        ]
+      },
+      {
+        "n": 1200,
+        "valid_recoveries": 200,
+        "median_crosstalk_abs_err": 0.015184718919053153,
+        "iqr_crosstalk_abs_err": [
+          0.010039330591318504,
+          0.0215402480951644
+        ]
+      }
+    ]
+  }
+}

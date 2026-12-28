@@ -1,0 +1,174 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,hyperref,microtype,fancyhdr}
+\definecolor{ink}{HTML}{143650}\definecolor{sea}{HTML}{006862}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\sffamily\small\color{sea}\topic}\fancyhead[R]{\sffamily\small Research report / December 2026}
+\fancyfoot[L]{\sffamily\small Pomirleanu Vlad-Andrei}\fancyfoot[R]{\sffamily\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.2pt}\setlength{\emergencystretch}{2em}
+\newcommand{\hd}[1]{\par{\sffamily\bfseries\color{ink}\LARGE #1\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\large\bfseries\color{sea}#1\par}}
+\newcommand{\pmid}[1]{\href{https://pubmed.ncbi.nlm.nih.gov/#1/}{\textsf{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textsf{#1}}}
+\newcommand{\fig}[2]{\par\includegraphics[width=\linewidth]{#1}\par{\small\color{ink}#2\par}}
+\newcommand{\itemid}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\topp}[1]{\begin{center}\small\renewcommand{\arraystretch}{1.2}\begin{tabular}{#1}\toprule}
+\newcommand{\botp}{\bottomrule\end{tabular}\end{center}}
+\newcommand{\pc}{\%}
+\newcommand{\topic}{B / Brugada syndrome and mechanistic inference}
+\begin{document}
+\hd{What Brugada observations can distinguish}
+\textsf{Pomirleanu Vlad-Andrei \quad Research manuscript}
+\sub{Abstract}
+\textbf{Question.} Do conduction delay, abnormal recovery and structural changes in Brugada syndrome (BrS) reflect a single causal pathway, within-person coexistence or distinct patient subgroups?
+
+\textbf{Approach.} We synthesize human mapping, pathology, genetics and trial evidence alongside two serial electrocardiogram (ECG) workbooks and one raw ECG cohort, analyze a synthetic excitable cable and biophysical mixing benchmark, and prove exact identifiability and impossibility theorems in Lean 4.
+
+\textbf{Results.} Regional conduction abnormalities are the most consistent substrate finding, while abnormal recovery helps explain morphology and selected early organized activity. On 363 unchanged recordings, a fixed voltage score shifted in ranking AUC by 0.140 (0.079 to 0.202) solely after diagnostic label revision. Calibration-free 4-day tests ($n=59$) refute a constant-severity binary subgroup law on mean QRS, T-amp and mean JT, and cross-visit rank tests ($n=84$) refute a single scalar mechanism ($1-\hat r_{\mathrm{lat}}^2=$ 0.967 (0.787 to 1.000) for mean QRS vs.\ mean JT). Second-order uncalibrated covariances cannot separate continuous-severity disjoint subgroups from coexistence under unknown linear cross-talk, whereas fourth-order $6\times6$ moment geometry and selective perturbations break this barrier mathematically and in synthetic benchmarks; real human 4-day cohorts remain underpowered for fourth-order separation.
+
+\textbf{Conclusion.} Multiple electrical abnormalities and variable structural involvement are supported across endpoints, but no single mechanism is established as universally necessary, sufficient or unique, and confirming biological coexistence requires larger low-noise multi-visit or dual-perturbation human cohorts.
+\sub{Questions and design}
+We treated phenotype, substrate, ventricular fibrillation (VF) onset, persistence and differences between people separately. An isolated provoked type 1 pattern alone does not establish a clinical syndrome. We could not independently exclude phenocopies. We used reported diagnoses, kept spontaneous and provoked observations distinct when known, and avoided inferring clinical status from unlabeled workbooks.
+
+The targeted evidence matrix contains 33 studies. The clinical appendix documents eligibility, cohort overlap, search decisions and competing interpretations. For endpoint $Y$, consider a conditional predictor with shared state and confounders $X$,
+\[
+ b(X)+d A+r R+s S+c AR.
+\]
+Here $A$ is activation delay, $R$ a recovery abnormality and $S$ tissue structure. Pure D or R retains only its electrical term. Structure may also act upstream through either. Coupling allows both within a person. A mixture lets people have stable disjoint dominant effects. An inadequate observation can leave these alternatives unresolved. These are restrictions to test when variables are measured, not a model fitted to absent tissue data.
+\newpage
+\hd{Human evidence changes by endpoint}
+\sub{Type 1 expression and substrate}
+In Zhang et al. (PMID \pmid{25810336}), ECG imaging showed altered right ventricular outflow tract (RVOT) activation in 20/25. Steep recovery gradients also appeared in this cohort. In a rate comparison, ST elevation fell in 6/6 and fractionation rose in 4/6. The two markers can move in opposite directions within individuals. A blinded same-center validation (\pmid{40512212}) found delay in 11/20 at concealed baseline and 19/20 during provoked expression. These paired margins require 8 or 9 gains. Neither marker is a validated exclusive driver.
+
+Endocardial slowing lines occurred in 8/10 despite negative late-enhancement magnetic resonance (\pmid{28472282}). Some invasive studies found delayed activation without a clear recovery difference (\pmid{19808433}). Others found state-dependent reversal of transmural recovery sequence (\pmid{18355652}). Spatial scale, endocardial versus epicardial sampling, early action-potential morphology and rate matter.
+
+Histological contrasts in a small selected series support increased collagen and reduced connexin-43. The reported twofold odds described epicardium versus endocardium. The disease-associated collagen estimate was 1.42 (\pmid{26516000}, Tables 2--3). Autopsy selection, family-based classification and targeted sampling limit inference. Voltage alone cannot identify fibrosis. Longitudinal septal enhancement in 4/18 initially negative participants also argues against requiring an exclusively RVOT lesion (\pmid{36713046}).
+\sub{Timing can induce a misleading correlation}
+In published pre/post summaries for 39 people, changes in maximum activation and recovery times averaged 40.1 and 37.6 ms. The change in their difference was -2.4 (-15.1 to 10.3) ms (reconstructed 95\% paired $t$ interval, PMID \pmid{35023354}, Table 2). Maxima need not occur at the same site.
+
+For paired changes $T=A+R$ defined by that subtraction, the three reported standard deviations imply
+\[
+ r(A,R)=\frac{s_T^2-s_A^2-s_R^2}{2s_A s_R}=-0.782,\qquad r(A,T)=0.183.
+\]
+The rounding envelope has approximate endpoints -0.78325 to -0.78026 for the first correlation. These are reconstructions conditional on identical subjects and summaries. Error $u$ on activation enters the difference negatively. With timing errors $u,v$ independent of true timing, the induced covariance term is $\mathrm{Cov}(u,v)-\mathrm{Var}(u)$. A negative association therefore cannot establish opposing biological effects. Smoothing, reference choice and shared inverse reconstruction can further couple timing estimates.
+\newpage
+\hd{VF onset, recurrence and variation}
+\sub{What the overlap actually describes}
+In a selected secondary-prevention series (PMID \pmid{39624903}, accepted manuscript lines 241--301), any sharp sinus-rhythm recovery gradient occurred in 21/21 versus 0/6 premature-beat controls. RVOT-only gradients occurred in 19/21 (Wilson 95\% interval 71.1\% to 97.3\%). Within that subgroup, 19/19 had a singularity \emph{or} functional block within the spatial tolerance of 5 mm (83.2\% to 100.0\%). Those intervals assume independent people. They do not address referral or map selection.
+
+Of 28 mapped episodes, 6 were spontaneous around the procedure. 25/28 had an initiating RVOT rotation in the reported comparison. Repeated episodes are clustered. An initial mapped rotation may follow a trigger. Purkinje or RVOT ectopy, conduction-related wavebreak and short recovery regions remain alternatives (\pmid{12925452}, \pmid{19564561}, \pmid{38864810}). A conduction-delay case lacked a transmural recovery gradient (\pmid{16267250}). Phase singularities can also reflect block, breakthrough or filtering. Without registered maps, event-specific quality data and an anatomy-preserving spatial null, chance overlap cannot be quantified.
+
+\sub{Persistence and intervention}
+Short observation windows, multiple wavefronts and device termination prevent ranking the processes that sustain VF. Ablation can modify conduction, tissue boundaries, triggers and recovery together. In BRAVE, VF occurred in 5/25 in the ablation arm versus 13/25 controls, with reported hazard ratio 0.288 (0.102--0.811). Two withdrawals from the ablation arm and interim stopping matter. The methods include first device VT/VF or death. The abstract emphasizes VF or death and no deaths occurred (\pmid{40294736}). Another randomized study reported 1/26 after ablation versus 7/14 in controls after excluding two treated people with short follow-up (\pmid{40401314}). These trials support reduced recurrence in selected symptomatic device recipients. They cannot isolate the mediator or establish a mortality effect.
+
+\sub{Variation between people}
+Of the genes reviewed by the 2018 panel, only \textit{SCN5A} had definitive evidence (\pmid{29959160}). Pathogenic or likely pathogenic \textit{SCN5A} variants occurred in 104/500 in a referral registry (\pmid{38426305}). This yield measures neither penetrance nor heritability. Uncertain variants do not count as established causes. A cross-ancestry score associated with type 1 susceptibility, while a separate susceptibility score showed no clear association with arrhythmic outcomes (\pmid{38747976}). Family and referral overlap preclude adding these sample sizes. Genetics supports variation, without assigning a unique physiological pathway.
+\newpage
+\hd{Three human data analyses}
+Each analysis used a separate local lock after schema inspection. Intervals below are 95\% percentile bootstrap intervals over nominal people with 10000 draws. Family structure was unavailable. The two Hong Kong sources may overlap. We made no cross-study links.
+\sub{Can intervals explain an ST contrast?}
+Tse, Li, Lee, Yin and Leung, \emph{Brugada ECG Database}, Zenodo (2019), \doi{10.5281/zenodo.3266179}, research only. We found 87 distinct ventricular codes with complete V1--V3 measurements. We excluded 43 hidden formula remnants and 80 lower-block rows lacking ST inputs. Side-by-side identifiers disagreed in 31 rows. No validated repeated visits, clinical controls or event labels follow from this sheet.
+
+We trained least squares with an intercept on 58 codes, testing 29 untouched codes. The target was V1 minus V3 ST elevation in workbook units. Mean absolute error (MAE) was 0.12866 for the training mean, 0.13065 with QRS difference and 0.12556 after adding Tpeak--Tend difference. Paired change was -0.00509 (-0.01806 to 0.00869). The interval includes zero. QT equals QRS plus JT in all 261 audited lead entries. Part--whole dependence can change correlations even with identical observations.
+\sub{What persists across recording days?}
+Tse, Li, Lee, Leung, Yin and Li, \emph{Brugada ECG analysis}, Zenodo (2019), \doi{10.5281/zenodo.3465811}, research only. Automated measurements covered 1251 timestamps from 102 codes on 945 person-days. We took day medians, then compared first and last days. 18 codes had one day. The 84 ST80 pairs were a median 1281 days apart. Nonpositive QRS intervals affected 13 records, leaving 83 QRS pairs.
+
+First--last Pearson correlations for V1 minus V3 were 0.598 (0.398 to 0.747) for ST80 and 0.168 (-0.064 to 0.388) for QRS. Their changes correlated -0.298 (-0.501 to -0.074). Lead placement, estimated interval boundaries and unrecorded clinical state could explain this exploratory association. Carrying the first ST80 forward in 28 held-out people gave MAE 0.07654 versus 0.06742 for the mean final contrast among 56 training people. Difference 0.00911 (-0.02173 to 0.04083). Correlation over time did not guarantee better point predictions.
+
+These records contain no independently calibrated measurement of a latent mechanism. The outcome of each fit is a surface feature. Unverified units and fiducials prevent quantitative transfer to the next cohort.
+\newpage
+\hd{A change in labels changes the result}
+\sub{Identical waveforms under two annotations}
+The Brugada-HUCA recordings from Costa Cortez and Garcia Iglesias are available on PhysioNet at \doi{10.13026/0m2w-dy83} and \doi{10.13026/9gvk-m592} (CC BY-SA 4.0). Both releases have 363 paired identifiers with identical waveform and header bytes. 359 distinct signal files remain after exact duplication checks. No trace failed the prespecified quality rule. The 11 untimed sudden-death flags cannot support prognosis.
+
+Without fitting to labels we located peaks in smoothed multilead slope energy. Our score was the median beat contrast V1 minus V3, using median voltage in $[80,140)$ ms after each landmark relative to the baseline at $[-160,-100)$ ms. This is a fixed voltage proxy. No annotated J-point was provided. The release revised diagnosis and the meaning of its pattern field.
+
+\topp{lr}
+Reference for the fixed score & Tie-adjusted AUC (95\% interval)\\\midrule
+First release, nonzero code & 0.431 (0.355 to 0.509)\\
+Revised diagnosis & 0.572 (0.512 to 0.631)\\
+Paired difference & 0.140 (0.079 to 0.202)\\
+Revised diagnosis, current pattern absent & 0.555 (0.490 to 0.621)\\
+\botp
+The original field included 7 values coded 2 despite a binary description. After inspecting this discrepancy, we grouped nonzero codes to match the published count. Across all 128 binary assignments for those ambiguous values, the shift ranged from 0.130 to 0.165. Using one record per distinct signal gave 0.140 (0.077 to 0.203). This variation demonstrates dependence on the reference label. It cannot establish which labeling rule is biologically correct.
+\sub{Exploratory decomposition of the change (B9)}
+Among stable positives $A$, changed negatives becoming positives $B$ and stable negatives $C$, sizes were 76, 86, 201. Write $u,v,w$ for pairwise AUCs $AB,AC,BC$, giving half credit to ties. Their observed values were 0.333, 0.473, 0.659. Partitioning the pairs gives
+\[
+ \Delta=q(w-v)+p(v-u),\quad
+ p=\frac{|B|}{|B|+|C|},\qquad q=\frac{|B|}{|A|+|B|}.
+\]
+Since credits lie in $[0,1]$, the positive and negative coefficient sums imply $|\Delta|\le\max(p,q)$. Give $B$ the largest score and put $C$ above $A$ if $q\ge p$, otherwise $A$ above $C$. Constant scores within each group attain the upper shift for every group size. The observed change reflects the newly included group's ranks and the comparisons removed. No model was retrained.
+\newpage
+\hd{What an observation can identify}
+\itemid{B1--B2} Equal deterministic signals agree under every real probe. Conversely a singleton indicator separates unequal points. For nonzero $a,b,y$, the unrestricted scalar rule $ad+br$ gives $y$ at $(y/a,0),(0,y/b)$ and $(y/(2a),y/(2b))$. Nonphysical values must be excluded in a bounded domain. Instead take normalized nonnegative components with $d+r=1$ and let
+\[
+ Y_i=b_i+k_i(d+r)+e_i.
+\]
+The index can span any sampled lead, time and repeat. Known offsets, equal component loadings and fixed joint errors make every split indistinguishable. These restrictions are substantive. Actual lead fields need not satisfy them.
+
+\itemid{B3--B4} For $d,r\in[0,1]$ and $l\le u$ with $l\le d+r\le u$, possible $r$ form $[\max(0,l-1),\min(1,u)]$ with reversed bounds denoting emptiness. Choose $d=\max(0,l-r)$ for sufficiency. Under the equal-loading model a stable pure class drawn once per person and a constant joint split give identical pushforward laws for any common finite noise law. For distinct noiseless scalar loadings and $0<w<1$, the pure mixture has strictly greater second moment at matched mean. Equality of means alone is inadequate.
+
+\itemid{B5} With known linear maps, unrestricted target $x$ and nuisance $z$, two signals $Ax+Bz$ can agree at different targets precisely when $Av=Bw$ has a solution with $v\ne0$. Subtract the equations or construct the two inputs. In a square two-coordinate system without nuisance this gives the determinant criterion. Two leads may suffice. For readings $d+r,d+(1+\delta)r$ perturbed by errors of size at most $\epsilon$, inversion can amplify error in $r$ to $2\epsilon/|\delta|$ for $\delta\ne0$. The square map on nonzero reals shows why full local rank does not guarantee global uniqueness.
+
+\itemid{B6} Let $U$ be a fair bit and $X=U$. Models $Y=X$ and $Y=U$ agree observationally. Setting $X=1$ makes the first outcome certain but leaves the second fair. This example separates intervention and observation without asserting that either is a heart model.
+
+\itemid{U1} A scalar target factors through the signal exactly when constant on its fibers. Choose its common value on each nonempty fiber. A gap $g$ between two targets producing one signal forces worst absolute error at least $g/2$ by the triangle inequality. Integrating gives the same expected-loss bound for identical finite laws. For the case-series problem in Paper A, with correct labels, leaving $m$ of $N>0$ cases unrestricted gives radius $m/(2N)$. Here the normalized split can range from zero to one at a fixed sum. A known sum itself remains identifiable.
+\newpage
+\hd{When can repeats separate two explanations?}
+These are finite probability laws with real readings. Let $D\in[0,1]$ be a hypothetical normalized contribution, with complement $1-D$. Two readings $X_i=D+e_i$ have conditionally mean-zero errors and absolute conditional cross-covariance at most $\rho$. Define $m=E X_1$, $s=E[X_1(1-X_2)]$, $v=m(1-m)$, $t=\min(m,1-m)$ and $g=E[D(1-D)]$.
+\sub{From moments to coexistence (B7)}
+Because $s=g-E[e_1e_2]$, the feasible moment interval is $[l,u]=[\max(0,s-\rho),\min(v,s+\rho)]$. Require $0\le m\le1$ and $l\le u$. The sharp range for $P(0<D<1)$ has upper endpoint $\mathbf{1}_{u>0}$ and lower endpoint
+\[
+ L=\begin{cases}4l&2l\le t,\\ t^2/(t-l)&2l>t.\end{cases}
+\]
+For $a\le1/2$ and $0\le x\le1$, $2ax-x^2\le a^2\mathbf{1}_{0<x<1}$. Reflect to mean $t$ and average at $a=1/2$ or $(t-g)/t$ in the respective branch. In the first branch, mass $4g$ at $1/2$ with the rest on the endpoints attains the bound. For the lower endpoint take $g=l$. The second branch mixes zero with one interior value on the reflected scale. The appendix proves attainment and interpolation including zero.
+\sub{Overlap of complete observable laws (B8)}
+Two candidate share laws $P,Q$ permit \emph{some} identical full reading law exactly when their means match and $|g_P-g_Q|\le2\rho$. Necessity follows from the moment equation. For sufficiency draw independent shares $D,D'$ from the two laws and a fair sign $U$. Add $(U,-kU)$ to two copies of $D+D'-m$, with $k$ the average of their variances. Conditioning in turn on either share gives two admissible error laws. The readings need not lie in the unit interval. The error laws may differ. For an interior mean $m$, comparing a Bernoulli share to constant $m$, overlap begins at $\rho=v/2$. Even independent samples of arbitrary finite size then admit a common law and worst testing error at least one half.
+\sub{Adding a variance limit (B10)}
+With $n\ge2$ readings per person, each conditional variance at most $V$ and absolute conditional covariance of distinct errors at most $\rho$, those last two explanations can coincide exactly when
+\[
+ 2\rho\ge v,\qquad V\ge v+(n-1)\max(0,v-\rho).
+\]
+Nonnegative variance of summed errors forces the second condition. A centered uniform one-hot vector scaled to the required negative pair covariance attains it. At $m=1/2,\rho=1/8,V=3/8$, two readings permit overlap and three exclude it. No human recording here establishes that calibration. See the accompanying proof appendix for derivations, assumptions and precedents.
+\newpage
+\hd{Calibration-free panel theory and exact limits}
+Because serial ECG features lack a calibrated proxy scale, dimensionless and higher-order moment criteria are required alongside exact impossibility boundaries.
+\sub{Scale-free boundary and 4-repeat discriminant}
+\itemid{B11} Under an unknown affine channel $Y_i=\alpha+\beta D+\varepsilon_i$ ($\beta\ne0$) with conditional variance cap $V_Y>0$ and covariance cap $\rho_Y$, set $\eta=\beta^2 v/V_Y$ and $r=\rho_Y/V_Y$. Overlap for $n\ge2$ holds iff
+\[
+ \eta\le 2r\qquad\text{and}\qquad \eta+(n-1)\max(0,\eta-r)\le 1.
+\]
+Observed $\mathrm{ICC}>r$ excludes the constant-$D$ error cap; $\eta\le r$ permits overlap for every $n\ge2$. Cross-day ICC was 0.826 (0.739 to 0.885) for mean QRS and 0.573 (0.383 to 0.715) for ST80 (V1$-$V3).
+
+\itemid{B12} For any finite real variable $Z$ with central moments $m_k$, $\Delta_4(Z)=m_4 m_2-m_3^2-m_2^3$ satisfies $E[(m_2(Z-\mu)^2-m_3(Z-\mu)-m_2^2)^2]=m_2\Delta_4(Z)\ge0$, with equality iff $Z$ takes at most two values. It scales by $\beta^6$ under affine maps and is recovered from four conditionally independent unbiased repeats with arbitrary heteroscedastic errors. Any constant-severity binary-subgroup law has $\Delta_4=0$ under any forward map.
+
+\sub{Cross-visit rank (B13) and impossibility boundaries (B14)}
+Across two conditionally independent visits, cross-visit covariances cancel within-visit fiducial cross-talk. Any single scalar factor has zero latent determinant under arbitrary linear cross-talk. Under pure disjoint subgroups ($u,v\ge0$, $uv=0$) with zero cross-talk, $c_{AR}=-\beta_A\beta_R E[u]E[v]\le 0$, so $c_{AR}>0$ forces coexistence. These assumptions are tight: with unbounded severity $S$, a 50/50 pure binary mixture ($Y=S(2D-1)$) reproduces any finite law identically; with unknown $2\times2$ linear cross-talk, every strictly positive-definite covariance is reproduced by both a pure disjoint law ($uv\equiv0$) and a 100\%-coexistence law ($u,v>0$).
+
+\fig{../figures/brugada_panel_identifiability.pdf}{Scale-free and higher-order identifiability (B11--B13). (A) Scale-free overlap boundary in $(\eta,r)$. (B) Normalized 4-day discriminant $\hat\Delta_4/\hat M_2^3$ ($n=59$). (C) Cross-visit orthogonal fraction $1-\hat r_{\mathrm{lat}}^2$ ($n=81$--$84$).}
+
+On the 59 records with $\ge4$ distinct days, $\hat\Delta_4/\hat M_2^3$ was 2.080 (0.943 to 3.791) for mean QRS (5\% winsorized 1.672, 59/59 LOO positive), 2.637 (0.668 to 4.234) for T-amp (V1$-$V3) and 2.050 (0.750 to 3.582) for mean JT, rejecting constant-severity binary subgroups under day independence; ST80 (V1$-$V3) was 0.513 (-1.980 to 2.095). Cross-visit mean QRS versus QTc gave $r_{\mathrm{lat}}=$ 0.642 (0.368 to 0.871) because QT includes QRS. Removing QRS via mean JT gave $r_{\mathrm{lat}}=$ -0.181 (-0.461 to 0.098) and $1-\hat r_{\mathrm{lat}}^2=$ 0.967 (0.787 to 1.000) (HR-adjusted 0.956, 84/84 LOO positive), refuting a single scalar factor; mean QRS versus T-amp gave 0.981 (0.791 to 1.000). Mean QRS versus ST80 (V1$-$V3) gave 0.771 (0.395 to 0.974) with $c_{AR}=$ -0.654 (-1.196 to -0.182) ($r_{\mathrm{lat}}=$ -0.478 (-0.778 to -0.161)), compatible with inverse physiology or disjoint subgroups. By B14, uncalibrated ECGs alone cannot separate continuous-severity subgroups from coexistence without calibrated cross-talk and severity anchors.
+\newpage
+\hd{Fourth-order 2D geometry and mixing-matrix recovery}
+Although second moments cannot identify an unknown $2\times2$ biophysical mixing matrix $M$ (B14), fourth-order geometry and selective perturbations resolve this barrier.
+\sub{Quadratic-cone moment matrix (B15) and mixing recovery (B16)}
+\itemid{B15} Define $\phi(a,r)=(1,a,r,a^2,ar,r^2)$ and the $6\times6$ moment matrix $H_6=E[\phi(Z)\phi(Z)^T]$. Under any unknown baseline $\alpha$, continuous severity $S$, and invertible linear mixing $Z=\alpha+M(u,v)^T$, pure disjoint subgroups ($uv=0$) force $H_6$ to be singular: there exists $q\in\mathbb R^6$ with $q_4^2-4q_3q_5=(\det M^{-1})^2>0$ and $q^T H_6 q=0$. Every degree-4 entry of $H_6$ is recovered identically from four conditionally independent bivariate visits despite arbitrary same-visit fiducial covariance. Conversely, a 6-point strictly coexistent law makes $H_6$ strictly positive definite, breaking both B14a and B14b.
+
+\itemid{B16} Two selective perturbations shifting latent states along separate axes by $(\Delta u_1,0)$ and $(0,\Delta v_2)$ uniquely identify the cross-talk ratios $k_R=\gamma_R/\beta_A=\Delta R_1/\Delta A_1$ and $k_A=\gamma_A/\beta_R=\Delta A_2/\Delta R_2$ and invert $M$ up to positive column scaling. Moreover, under pure disjoint subgroups, the quadratic part $(q_3,q_4,q_5)$ of the $H_6$ nullvector recovers those exact ratios as roots of $q_5 k_R^2+q_4 k_R+q_3=0$ and $q_3 k_A^2+q_4 k_A+q_5=0$ without perturbations.
+
+\fig{../figures/brugada_mixing_calibration.pdf}{Fourth-order geometry and mixing recovery (B15--B16). (A--B) Explicitly labeled synthetic benchmark ($M=[[1,0.25],[0.35,1]]$, shared same-visit noise): B15 coexistence power and B16b cross-talk ratio error vs.\ $n$. (C) Real human B15 $\hat\lambda_{\min}(H_6)$ on $n=59$ four-day patients.}
+
+In the explicitly labeled synthetic benchmark (200 trials per $n$, shared same-visit noise), B15 achieved 91\% power at $n=60$ and 100\% for $n\ge150$ (FPR $\le2.5\%$), while B16b recovered the unknown cross-talk ratios with median error 0.063 ($n=60$) dropping to 0.015 ($n=1200$). On real human serial ECGs, within-person heart-rate variation (927 day-medians, B16a) strongly shifted mean JT by -1.588 (-1.938 to -1.254) ms/bpm ($r=$ -0.516 (-0.594 to -0.441)) while leaving mean QRS flat at -0.026 (-0.100 to 0.045) ms/bpm (implied repolarization-to-QRS cross-talk ratio 0.016). On the 59 four-day human records, $\hat\lambda_{\min}(H_6)$ was positive for mean QRS vs.\ mean JT (0.275 (-0.156 to 0.334), $P>0=$ 0.88) and T-amp (0.363 (-0.091 to 0.414), $P>0=$ 0.92), and 0.065 (-1.557 to 0.284) for ST80; because multi-year surface noise exceeds synthetic noise, all three 95\% CIs cross zero, showing that larger low-noise 4-visit or dual-perturbation cohorts are required empirically.
+\newpage
+\hd{Synthetic recovery and its failure modes}
+We independently implemented the Mitchell--Schaeffer membrane equations (\doi{10.1016/S0092-8240(03)00041-7}) on an insulated one-dimensional cable. Conservative diffusion, midpoint integration for templates and finer Heun integration for testing generated local voltage crossings. No torso, clinical leads, human anatomy or VF were simulated. Distributed slowing (D), focal slowing as a structural proxy (S), delayed recovery (R), combined effects (C), and a person-level D/R mixture (M) shared the same observation pipeline.
+
+For each family we simulated 1,000 groups of eight with independent 4 ms Gaussian feature error. We combined template likelihoods with equal family priors. We marginalize the mixture class per person. The largest template-to-validation discrepancy was 0.180 ms per local feature. Independent integration, boundary extension and a cosine diffusion benchmark are recorded in the numerical appendix.
+\fig{../figures/recovery.pdf}{Synthetic confusion matrices. Each row gives percentages within a generating family. The final panel changes perturbation strength from 0.50 to 0.35. Dots denote zero.}
+
+Matched local accuracy was 99.74\%. At weaker effects it fell to 83.78\%. 14.38\% of all groups were confidently wrong (posterior at least 0.95), and the nominal 95\% family sets covered 85.58\%. Even a flexible strength model with a fit rejection rule accepted 1101/2000 groups from an omitted D/S mixture in a post hoc challenge. Fixed-template accuracy is fragile.
+
+In a separate exploratory binary test we matched distributed and focal total transit on the training grid. On the finer grid their totals differed by 0.045 ms. With one observation per decision and balanced classes, the trained rule erred on 50.0\% using total transit and 5.775\% using two segment times. In one sensitivity model, shared timing errors reduced this advantage. Origins producing identical effective diffusivity still cannot be separated by these signals.
+
+\textbf{Falsification and limits.} Paired, co-registered, independently calibrated timing and tissue measurements could undermine exclusive models if both processes change within people beyond shared error. Unselected spontaneous onset and later maps are needed to separate initiation from maintenance. The public data permit neither test. No clinical mechanism has been externally validated. Complete proofs, executable protocols, study-level evidence and analysis locks accompany this manuscript.
+\end{document}

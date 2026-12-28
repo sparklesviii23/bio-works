@@ -1,0 +1,46 @@
+CardiacResearch/Relabel.lean:35:17: error(lean.unknownIdentifier): Unknown constant `Fintype.sum_sum_type`
+CardiacResearch/Relabel.lean:34:64: error: unsolved goals
+A B C : Type
+inst✝⁵ : Fintype A
+inst✝⁴ : Fintype B
+inst✝³ : Fintype C
+inst✝² : Nonempty A
+inst✝¹ : Nonempty B
+inst✝ : Nonempty C
+x : A → ℝ
+y : B → ℝ
+z : C → ℝ
+ha : 0 < size A
+hb : 0 < size B
+hc : 0 < size C
+⊢ ∑ i, ∑ j, concordance (x i) (Sum.elim y z j) = ∑ i, ∑ j, concordance (x i) (y j) + ∑ i, ∑ j, concordance (x i) (z j)
+CardiacResearch/Relabel.lean:37:17: error(lean.unknownIdentifier): Unknown constant `Fintype.sum_sum_type`
+CardiacResearch/Relabel.lean:36:64: error: unsolved goals
+A B C : Type
+inst✝⁵ : Fintype A
+inst✝⁴ : Fintype B
+inst✝³ : Fintype C
+inst✝² : Nonempty A
+inst✝¹ : Nonempty B
+inst✝ : Nonempty C
+x : A → ℝ
+y : B → ℝ
+z : C → ℝ
+ha : 0 < size A
+hb : 0 < size B
+hc : 0 < size C
+l : credit x (Sum.elim y z) = credit x y + credit x z
+⊢ ∑ i, ∑ j, concordance (Sum.elim x y i) (z j) = ∑ i, ∑ j, concordance (x i) (z j) + ∑ i, ∑ j, concordance (y i) (z j)
+CardiacResearch/Relabel.lean:35:38: warning: This simp argument is unused:
+  Finset.sum_add_distrib
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [credit, Fintype.sum_sum_type]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CardiacResearch/Relabel.lean:72:8: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CardiacResearch/Relabel.lean:72:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
