@@ -50,17 +50,38 @@ We also checked whether brain-swelling side effects (ARIA-E) causing functional 
 The "Amyloid Paradox" is not a logical contradiction of amyloid causality. Achieving substantially more than ~35% clinical slowing will require either **intervening before tau spreads**, **running longer trials**, or **combining amyloid removal with therapies targeting tau and non-AD aging pathologies**.
 
 ### Open Gaps Left to Fill
-1. **Individual patient trajectories:** This study analyzes published trial and cohort summaries; testing individual-level heterogeneity requires longitudinal patient-level PET and cognitive datasets.
-2. **Nonlinear brain dynamics:** Real brains exhibit spatial network tau spread, saturation, cognitive-reserve tipping points, and possible direct synaptic toxicity of soluble A$\beta$ oligomers beyond a two-stage linear ODE.
-3. **Modest partial unblinding:** While 100% unblinding artifact is implausible under `AM6`, a smaller partial bias (e.g., 10–25% of the effect) cannot be ruled out without raw blinded-vs-unblinded rater records.
-4. **Pre-tau prevention readout:** Our model predicts much larger slowing when amyloid is cleared before tau accumulates ($D \to 0$); ongoing prevention trials (such as AHEAD 3-45 and TRAILBLAZER-ALZ 3) will directly test—or falsify—this prediction.
-5. **Co-pathology interactions:** `AM8` treats non-AD pathologies additively; modeling synergistic vascular/CAA interactions remains open.
+1. **Individual patient trajectories:** Part I analyzes published trial and cohort summaries; testing individual-level heterogeneity in humans requires longitudinal patient-level PET and cognitive datasets.
+2. **Modest partial unblinding:** While 100% unblinding artifact is implausible under `AM6`, a smaller partial bias (e.g., 10–25% of the effect) cannot be ruled out without raw blinded-vs-unblinded rater records.
+3. **Pre-tau prevention readout:** Ongoing prevention trials (such as AHEAD 3-45 and TRAILBLAZER-ALZ 3) will directly test—or falsify—the pre-tau prevention prediction.
+4. **Co-pathology interactions:** `AM8` treats non-AD pathologies additively; modeling synergistic vascular/CAA interactions remains open.
+
+---
+
+## Part II: Plain-Language Summary — Nonlinear Brain Theory & In-Silico Digital Patient Lab
+
+In Part I, we used a simple "straight-line" brain model (one bucket of tau growing at a constant rate). Real brains are messier, so in Part II ([nonlinear_brain_theory.pdf](manuscripts/nonlinear_brain_theory.pdf), Lean theorems `AM9–AM12`, and [digital_brain_simulator.py](scripts/digital_brain_simulator.py)) we built an **explicitly theoretical *in silico* digital patient brain** with four realistic upgrades—and discovered a major surprise:
+
+1. **Multi-Region Brain Wiring (`AM11`) + Saturation (`AM10`) Refutes a "Braak-I-Only Trigger":**
+   - In a real brain, tau doesn't sit in one bucket—it spreads like dominoes across four Braak stages (Entorhinal $\to$ Limbic $\to$ Association Cortex $\to$ Global Neocortex), and each region eventually **saturates** when neurons are already lost.
+   - We proved (`AM11`) that every extra domino hop tightens the slowing speed limit from $\tau/(2D+\tau)$ down to $\tau^2/(3D^2 + 3D\tau + \tau^2)$.
+   - **Digital Lab Surprise:** When we simulated a 4-region brain where amyloid *only* pushes the first domino (Braak I–II) and does nothing directly to the cortex, clearing 100% of amyloid at early Alzheimer's (`CDR-SB = 3.2`) produced only **`0.13%` slowing**—completely contradicting real trials (`27–36%`).
+   - **What this theory predicts:** For lecanemab and donanemab to achieve 27–36% slowing in 18 months, amyloid **must still be actively hurting the cortex** during early symptomatic disease—either through **direct synaptic toxicity (`AM9`)** or by **accelerating tau spread directly inside the cortex**.
+2. **A Testable Signature of Direct Amyloid Toxicity (`AM9`):**
+   - Any direct synaptic toxicity ($\gamma > 0$) breaks the `AM1` ceiling and causes **fast 6-month separation** between drug and placebo—giving clinicians a direct way to measure how much damage comes from amyloid itself vs. tau.
+3. **The Cognitive-Reserve Cliff & Inverted-U Benefit Across 1,000 Digital Patients (`AM12`):**
+   - Brains compensate silently until cumulative damage crosses a person's cognitive-reserve tipping point $R$, after which memory drops sharply.
+   - Simulating **1,000 diverse *in silico* digital twins** revealed why a ~28% trial average hides huge individual differences:
+     - **Preclinical (Braak I–II):** highest relative slowing (**47.9%**, top 10% reach **63.9%**), but small raw CDR-SB points saved (`0.31`) because patients are still on the silent compensation plateau.
+     - **Early Symptomatic (Braak III–IV):** **28.5%** relative slowing and **peak raw CDR-SB saved (`0.77` points, up to `1.4`)** because patients are right on the tipping cliff.
+     - **Moderate-Late (Braak V–VI):** slows down to **10.6%** (`0.24` points) because brain regions are already saturated.
+
+> **Important disclaimer:** All digital patient simulations in Part II are *in silico* theoretical models built to generate falsifiable predictions and require validation in real individual-level longitudinal human cohorts.
 
 ---
 
 ## Core Mathematical Results (Lean 4 + Mathlib)
 
-All eight headline theorems (`AM1–AM8`) are formally verified in `formal_verification/AmyloidResearch/` with zero `sorry`, zero warnings, and only standard axioms (`propext`, `Classical.choice`, `Quot.sound`):
+All twelve headline theorems (`AM1–AM12`) are formally verified in `formal_verification/AmyloidResearch/` with zero `sorry`, zero warnings, and only standard axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 | ID | Lean Module & Theorem | Result |
 |---|---|---|
@@ -72,6 +93,10 @@ All eight headline theorems (`AM1–AM8`) are formally verified in `formal_verif
 | `AM6` | `AsymptomaticAndTipping.lean` (`am6_aria_tipping_iff`, exact rational certificates) | ARIA-E functional-unblinding/dropout bias erases observed CDR-SB benefit iff $B \ge \Delta_{\mathrm{obs}}/(p_T - p_C)$ ($B^* = 4.13$ in CLARITY AD; $3.20$ in TRAILBLAZER-ALZ 2 combined). |
 | `AM7` | `CascadeCeiling.lean` (`am7_gradual_clearance_bounds`) | Gradual exponential clearance $A(t) = A_0 e^{-\kappa t}$ yields effective clearance fraction strictly in $(0, 1)$, strictly below the instantaneous ceiling. |
 | `AM8` | `CascadeCeiling.lean` (`am8_mixed_pathology_attenuation`) | Non-AD co-pathology share $\omega \in [0, 1)$ ($\omega \approx 50.8\%$ in ROSMAP) multiplies achievable slowing by $(1 - \omega)$. |
+| `AM9` | `NonlinearBrain.lean` (`am9_direct_toxicity_beats_am1`, `am9_ceiling_violation_forces_direct_toxicity`) | Direct soluble A$\beta$ synaptotoxicity ($\gamma > 0$) strictly breaks the `AM1` ceiling, and exceeding `AM1` mathematically forces $\gamma > 0$. |
+| `AM10` | `NonlinearBrain.lean` (`am10_equilibrium_at_capacity`, `am10_late_stage_collapse`) | Logistic regional tau saturation bounds tau at $K$ and forces absolute amyloid-clearance benefit $\alpha A(1 - T/K)$ to collapse linearly to $0$ as $T \to K^-$. |
+| `AM11` | `NonlinearBrain.lean` (`am11_network_exact_ratio`, `am11_network_strictly_tighter_than_am1`) | Adding one anatomical network relay hop tightens the slowing ceiling strictly to $\delta\tau^2/(3D^2 + 3D\tau + \tau^2) < \delta\tau/(2D+\tau)$. |
+| `AM12` | `NonlinearBrain.lean` (`am12_hasDerivAt_hill`, `am12_cliff_beats_floor_and_tail`) | Hill cognitive-reserve response has zero slope at $L=0$ (silent plateau) and strictly higher clinical sensitivity at the reserve cliff ($L=R$) than in the floor ($R/5$) or late tail ($5R$). |
 
 ## Repository Structure
 

@@ -92,3 +92,45 @@ def test_generated_results_and_figures_exist():
         "fig3_aria_tipping_and_mixed_pathology.pdf",
     ]:
         assert (ROOT / "figures" / name).exists()
+
+
+def test_am9_direct_toxicity_beats_am1():
+    """Verify AM9: any gamma > 0 strictly beats the AM1 ceiling."""
+    for D in [1.0, 2.0, 4.0]:
+        for tau in [1.0, 1.5, 3.0]:
+            am1 = tau / (2.0 * D + tau)
+            for gamma in [0.05, 0.3, 1.5]:
+                rcs_dir = (0.5 * tau ** 2 + gamma * tau) / (D * tau + 0.5 * tau ** 2 + gamma * tau)
+                assert rcs_dir > am1
+
+
+def test_am11_network_relay_strictly_tighter_than_am1():
+    """Verify AM11: 2-region network relay ceiling is strictly below AM1 for all D, tau > 0."""
+    for D in [0.5, 1.0, 2.0, 5.0]:
+        for tau in [0.5, 1.5, 3.0]:
+            am1 = tau / (2.0 * D + tau)
+            am11 = (tau ** 2) / (3.0 * D ** 2 + 3.0 * D * tau + tau ** 2)
+            assert 0.0 < am11 < am1
+
+
+def test_digital_brain_simulator_outputs():
+    """Verify in-silico digital brain JSON results and figures 4-6."""
+    res_path = ROOT / "results" / "digital_brain_results.json"
+    assert res_path.exists()
+    with open(res_path, "r", encoding="utf-8") as f:
+        res = json.load(f)
+    assert res["label"] == "IN_SILICO_DIGITAL_PATIENT_THEORY_REQUIRES_CLINICAL_VALIDATION"
+    exp1 = res["experiment_1_direct_toxicity_sweep"]
+    # Higher direct toxicity gamma strictly increases both 6-month and 18-month slowing
+    assert exp1[-1]["rcs_18m"] > exp1[0]["rcs_18m"]
+    assert exp1[-1]["rcs_6m"] > exp1[0]["rcs_6m"]
+    # Dual amyloid + anti-tau beats anti-amyloid monotherapy
+    combo = res["experiment_3_combination_therapy_early_ad"]
+    assert combo["dual_amyloid_plus_tau"]["rcs_18m"] > combo["anti_amyloid_only"]["rcs_18m"]
+    assert combo["dual_with_rosmap_copathology"]["rcs_18m"] < combo["dual_amyloid_plus_tau"]["rcs_18m"]
+    for name in [
+        "fig4_direct_toxicity_and_network_ceiling.pdf",
+        "fig5_digital_patient_trajectories_and_cliff.pdf",
+        "fig6_virtual_cohort_stage_and_combo.pdf",
+    ]:
+        assert (ROOT / "figures" / name).exists()

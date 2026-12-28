@@ -1,11 +1,12 @@
 import AmyloidResearch.CascadeCeiling
 import AmyloidResearch.AsymptomaticAndTipping
 import AmyloidResearch.CausalIdentifiability
+import AmyloidResearch.NonlinearBrain
 
 /-!
 # Amyloid Paradox Mathematical Formalization — Root Audit Module
 
-Imports and audits all headline theorems `AM1–AM8`.
+Imports and audits all headline theorems `AM1–AM12`.
 -/
 
 #print axioms AmyloidResearch.hasDerivAt_tauExp
@@ -26,3 +27,13 @@ Imports and audits all headline theorems `AM1–AM8`.
 #print axioms AmyloidResearch.am6_trailblazer_lowmed_certificate
 #print axioms AmyloidResearch.am7_gradual_clearance_bounds
 #print axioms AmyloidResearch.am8_mixed_pathology_attenuation
+#print axioms AmyloidResearch.am9_direct_toxicity_beats_am1
+#print axioms AmyloidResearch.am9_ceiling_violation_forces_direct_toxicity
+#print axioms AmyloidResearch.am10_equilibrium_at_capacity
+#print axioms AmyloidResearch.am10_clearance_rate_drop
+#print axioms AmyloidResearch.am10_late_stage_collapse
+#print axioms AmyloidResearch.am11_network_exact_ratio
+#print axioms AmyloidResearch.am11_network_strictly_tighter_than_am1
+#print axioms AmyloidResearch.am12_hasDerivAt_hill
+#print axioms AmyloidResearch.am12_zero_slope_at_origin
+#print axioms AmyloidResearch.am12_cliff_beats_floor_and_tail

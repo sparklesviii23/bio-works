@@ -1,0 +1,143 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Nonlinear Brain Dynamics and an In-Silico Digital Patient Theory\\
+of the Amyloid--Tau Cascade in Alzheimer's Disease}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Linear two-stage cascade models show that 18-month relative clinical slowing after rapid amyloid removal is bounded by $\tau/(2D+\tau)$ when amyloid acts solely by seeding downstream tau. However, biological brains deviate from straight-line single-compartment dynamics in four fundamental ways: (i) soluble amyloid-$\beta$ (A$\beta$) oligomers may exert direct synaptic toxicity bypassing tau; (ii) regional tau pathology saturates at anatomical carrying capacity; (iii) tau propagates sequentially across communicating brain regions along Braak-stage networks; and (iv) cognitive decline exhibits a nonlinear cognitive-reserve tipping cliff rather than a constant slope.
+
+Here we formalize all four extensions as Lean~4 + Mathlib theorems (\texttt{AM9--AM12}) and construct an explicitly labeled \emph{in silico} 4-region Braak connectome digital patient simulator ($N = 1{,}000$ virtual twins) to derive falsifiable clinical predictions prior to prospective human validation. First (\textbf{Theorem~AM9}), any strictly positive direct A$\beta$ synaptotoxicity ($\gamma > 0$) breaks the $\tau/(2D+\tau)$ ceiling and produces rapid 6-month clinical separation. Second (\textbf{Theorem~AM10}), logistic carrying-capacity saturation causes absolute amyloid-clearance benefit $\alpha A(1 - T/K)$ to collapse linearly to zero in late Braak stages. Third (\textbf{Theorem~AM11}), adding a single anatomical relay hop ($A \to T_1 \to T_2 \to Y$) tightens the parameter-free slowing ceiling from $\tau/(2D+\tau)$ to $\tau^2/(3D^2 + 3D\tau + \tau^2)$. Consequently, in our 4-region digital brain, a \emph{pure Braak-I-only trigger} ($\gamma = 0$, no cortical A$\beta$ facilitation) yields only $0.13\%$ slowing at early symptomatic entry ($\mathrm{CDR\text{-}SB} \approx 3.2$)---falsified by CLARITY~AD (27.1\%) and TRAILBLAZER-ALZ~2 (28.9--35.6\%). Reproducing 23--36\% slowing in a multi-region connectome therefore requires proximal A$\beta$ action during early symptomatic disease (direct synaptotoxicity and/or cortical A$\beta$-facilitated tau spread). Fourth (\textbf{Theorem~AM12}), a nonlinear Hill cognitive-reserve function creates a silent compensation plateau followed by a steep tipping cliff, generating an \emph{inverted-U} absolute treatment benefit across 1,000 digital patients: highest relative slowing in preclinical Braak~I--II (47.9\%, masked by floor effects), peak absolute CDR-SB saved in early symptomatic Braak~III--IV (0.77 points), and saturation collapse in Braak~V--VI (10.6\%). All simulation findings represent an \emph{in silico} mechanistic theory requiring validation in individual-level longitudinal human cohorts.
+\end{abstract}
+
+\section{Introduction}
+
+In our companion analysis (\texttt{amyloid\_paradox.pdf}), a single-compartment linear cascade $\dot{T} = \alpha A + \lambda T$, $\dot{Y} = \beta T$ established the parameter-free slowing ceiling $\mathrm{RCS} < \tau/(2D+\tau)$ (\texttt{AM1}). While that straight-line model explains why 18-month slowing sits near 22--36\% after $D \approx 1.3\text{--}2.0$\,yr of tau accumulation, it intentionally omits four defining features of human Alzheimer's neurobiology:
+\begin{enumerate}[nosep]
+  \item \emph{Direct A$\beta$ synaptotoxicity} \citep{Shankar2008}: soluble A$\beta$ dimers and oligomers impair synaptic plasticity directly, without waiting for downstream tau accumulation.
+  \item \emph{Regional tau carrying-capacity saturation}: local tau burden cannot grow exponentially without bound once susceptible neurons are depleted.
+  \item \emph{Anatomical network propagation} \citep{Braak1991,Vogel2020}: tau spreads sequentially across communicating connectome regions from entorhinal cortex (Braak~I--II) through limbic regions (Braak~III--IV) to association and global neocortex (Braak~V--VI).
+  \item \emph{Nonlinear cognitive-reserve tipping points} \citep{Stern2012}: individuals compensate silently for early neural injury until cumulative damage crosses a reserve threshold $R$, triggering accelerated decline.
+\end{enumerate}
+
+To investigate how these four nonlinearities reshape therapeutic response before prospective clinical testing, we prove four exact theorems (\texttt{AM9--AM12}) in Lean~4 with Mathlib and embed them in an \emph{in silico} digital patient environment. Throughout, we strictly distinguish mechanically proved mathematical theorems from \emph{in silico} theoretical simulations that await clinical validation.
+
+\section{Formally Verified Nonlinear Theorems (AM9--AM12)}
+
+All theorems below are verified in \texttt{AmyloidResearch/NonlinearBrain.lean} with zero unproven obligations and standard axioms only.
+
+\begin{theorem}[AM9: Direct Amyloid Synaptotoxicity Breaks the AM1 Ceiling]
+\label{thm:am9}
+Let $\dot{T} = \alpha A$, $\dot{Y} = \beta T + \gamma A$ with $\alpha, \beta, D, \tau > 0$ and $\gamma \ge 0$. Under instantaneous clearance fraction $\delta > 0$,
+\begin{equation}
+  \mathrm{RCS}_{\mathrm{direct}}(\gamma)
+  = \frac{\delta\,(\tfrac{1}{2}\beta\alpha\tau^2 + \gamma\tau)}
+         {\beta\alpha(D\tau + \tfrac{1}{2}\tau^2) + \gamma\tau}.
+\end{equation}
+For every $\gamma > 0$, $\mathrm{RCS}_{\mathrm{direct}}(\gamma) > \delta\tau/(2D+\tau)$ strictly. Conversely, observing $\mathrm{RCS}_{\mathrm{direct}}(\gamma) > \delta\tau/(2D+\tau)$ with $\gamma \ge 0$ forces $\gamma > 0$.
+\end{theorem}
+
+\begin{theorem}[AM10: Logistic Saturation and Late-Stage Collapse]
+\label{thm:am10}
+Under logistic tau dynamics $\dot{T} = (\alpha A + \lambda T)(1 - T/K)$ ($K > 0$), $T = K$ is an exact equilibrium, and removing amyloid ($A \mapsto 0$) reduces instantaneous tau growth by $\alpha A(1 - T/K)$, which decreases strictly with $T$ and vanishes as $T \to K^-$.
+\end{theorem}
+
+\begin{theorem}[AM11: Anatomical Network Relay Tightens the Slowing Ceiling]
+\label{thm:am11}
+In a two-region linear relay ($A \to T_1 \to T_2 \to Y$, $\dot{T}_1 = \alpha A$, $\dot{T}_2 = c T_1$, $\dot{Y} = \beta T_2$) initiated after $D > 0$ years of silent preclinical exposure, instantaneous clearance fraction $\delta > 0$ over trial duration $\tau > 0$ yields exact slowing
+\begin{equation}
+  \mathrm{RCS}_{\mathrm{net}}(D, \delta, \tau)
+  = \frac{\delta\,\tau^2}{3D^2 + 3D\tau + \tau^2}
+  \;<\; \frac{\delta\,\tau}{2D + \tau}
+  \qquad \forall D, \delta, \tau > 0.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[AM12: Nonlinear Cognitive-Reserve Plateau and Tipping Cliff]
+\label{thm:am12}
+Let cognitive impairment follow the Hill response $C(L) = C_{\max} L^2/(R^2 + L^2)$ ($C_{\max}, R > 0$). Its exact derivative is $C'(L) = 2 C_{\max} R^2 L / (R^2 + L^2)^2$, which satisfies $C'(0) = 0$ (silent compensation plateau) and strictly exceeds both the preclinical floor ($L = R/5$) and late saturation tail ($L = 5R$) at the tipping scale $L = R$:
+\begin{equation}
+  C'(R/5) < C'(R) \quad\text{and}\quad C'(5R) < C'(R).
+\end{equation}
+\end{theorem}
+
+\section{In-Silico Digital Brain Laboratory and Theoretical Predictions}
+
+We implemented a 4-region Braak connectome digital patient model in \texttt{scripts/digital\_brain\_simulator.py} (explicitly tagged as an \emph{in silico} theoretical model requiring clinical validation in \texttt{results/digital\_brain\_results.json}) tracking amyloid $A(t)$, four coupled logistic Braak compartments $(T_1, T_2, T_3, T_4)$, cumulative neural damage $L(t)$ driven by weighted cortical tau, direct A$\beta$ synaptotoxicity $\gamma A(t)$, and non-AD co-pathology drift, mapped to virtual CDR-SB ($0\text{--}18$) via $18 L^3/(R^3 + L^3)$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig4_direct_toxicity_and_network_ceiling.pdf}
+  \caption{\textbf{A.} Parameter-free comparison of direct synaptotoxicity (AM9), single-compartment cascade (AM1), and 2-region anatomical network relay (AM11). \textbf{B.} \emph{In silico} sweep of direct A$\beta$ synaptotoxicity $\gamma$ at early symptomatic entry ($\mathrm{CDR\text{-}SB} \approx 3.2$), demonstrating rapid 6-month separation when $\gamma > 0$.}
+  \label{fig:direct_net}
+\end{figure}
+
+\paragraph{Finding 1: Multi-region relay falsifies a pure Braak-I-only amyloid trigger.}
+As shown in Figure~\ref{fig:direct_net} and Figure~\ref{fig:trajectories}, when amyloid acts exclusively by seeding Braak~I--II ($T_1$) with zero direct synaptotoxicity ($\gamma = 0$) and zero cortical facilitation ($\alpha_{\mathrm{cort}} = 0$), entorhinal saturation ($T_1 = 0.78$) combined with two-to-three downstream anatomical relay hops crushes 18-month slowing at early symptomatic entry ($\mathrm{CDR\text{-}SB} = 3.22$) to just \textbf{0.13\%}. Because CLARITY~AD \citep{vanDyck2023} and TRAILBLAZER-ALZ~2 \citep{Sims2023} reproducibly achieve 27.1--35.6\% slowing at $\mathrm{CDR\text{-}SB} \approx 3.2$, a pure Braak-I-only trigger is incompatible with clinical trial data. Reproducing 23--36\% slowing in a 4-region connectome requires proximal A$\beta$ action during early symptomatic AD---either modest direct soluble A$\beta$ synaptotoxicity ($\gamma \approx 0.05$, yielding 23.6\% 18-month slowing and 17.3\% 6-month separation) or direct A$\beta$ facilitation of neocortical tau spread.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig5_digital_patient_trajectories_and_cliff.pdf}
+  \caption{\textbf{A.} \emph{In silico} 4-region Braak connectome tau trajectories approaching regional carrying capacity $K_i = 1$ (AM10--AM11). \textbf{B.} Nonlinear Hill cognitive-reserve trajectories (AM12) illustrating silent preclinical compensation followed by a steep symptomatic tipping cliff.}
+  \label{fig:trajectories}
+\end{figure}
+
+\paragraph{Finding 2: Individual heterogeneity and the inverted-U benefit curve across 1,000 digital twins.}
+In our calibrated proximal-amyloid connectome ($\alpha_{\mathrm{cort}} = 0.12$, $\gamma = 0.05$) across $N = 1{,}000$ heterogeneous \emph{in silico} digital patients (varying entry time, cognitive reserve $R_i$, and non-AD co-pathology drift; Figure~\ref{fig:cohort}A and Table~\ref{tab:cohort}), a ~28\% early-AD group average conceals wide individual heterogeneity:
+\begin{itemize}[nosep]
+  \item \emph{Preclinical (Braak~I--II, $\mathrm{CDR\text{-}SB} < 0.5$):} highest median relative slowing (\textbf{47.9\%}, IQR 41.4--56.5\%, top decile 63.9\%), but small absolute CDR-SB saved (0.31 points) due to the silent compensation plateau.
+  \item \emph{Early Symptomatic (Braak~III--IV, $\mathrm{CDR\text{-}SB} \in [0.5, 4.5)$):} \textbf{28.5\%} median relative slowing (IQR 23.9--34.0\%) and \textbf{peak absolute CDR-SB saved} (0.77 points, up to 1.4 points) because trajectories straddle the cognitive-reserve cliff.
+  \item \emph{Moderate-Late (Braak~V--VI, $\mathrm{CDR\text{-}SB} \ge 4.5$):} both relative slowing (\textbf{10.6\%}) and absolute CDR-SB saved (0.24 points) collapse under regional saturation.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{\emph{In silico} paired-twin outcomes across 1,000 heterogeneous digital patients (requires clinical validation in real longitudinal human cohorts).}
+\label{tab:cohort}
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Digital Patient Stage & $n$ & Median RCS & IQR RCS & Median CDR-SB Saved \\
+\midrule
+Preclinical (Braak~I--II, $\mathrm{CDR\text{-}SB} < 0.5$) & 133 & 47.9\% & 41.4--56.5\% & 0.31 \\
+Early Symptomatic (Braak~III--IV, $0.5\text{--}4.5$)     & 266 & 28.5\% & 23.9--34.0\% & 0.77 \\
+Moderate-Late (Braak~V--VI, $\ge 4.5$)                   & 601 & 10.6\% &  9.1--13.7\% & 0.24 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig6_virtual_cohort_stage_and_combo.pdf}
+  \caption{\textbf{A.} Inverted-U absolute CDR-SB benefit and individual relative slowing across 1,000 \emph{in silico} digital patients. \textbf{B.} Digital intervention lab at early symptomatic entry ($\mathrm{CDR\text{-}SB} \approx 3.2$) contrasting pure Braak-I trigger (0.1\%), proximal anti-amyloid (22.6\%), anti-tau (4.8\%), dual therapy (27.5\%), and dual therapy under ROSMAP-level non-AD co-pathology (14.0\%).}
+  \label{fig:cohort}
+\end{figure}
+
+\paragraph{Finding 3: Falsifiable predictions for clinical validation.}
+Our digital brain theory yields three concrete predictions testable in human longitudinal PET and clinical trial datasets: (1) early 6-month CDR-SB separation ratio ($\mathrm{RCS}_{6\mathrm{m}} / \mathrm{RCS}_{18\mathrm{m}}$) directly indexes proximal A$\beta$ synaptotoxicity $\gamma$; (2) absolute 18-month CDR-SB benefit should follow an inverted-U curve peaking in Braak~III--IV patients straddling the reserve cliff rather than monotonically increasing with baseline severity; and (3) dual anti-amyloid plus anti-tau therapy adds incremental protection in early AD (27.5\% vs.\ 22.6\% in Figure~\ref{fig:cohort}B), but remains fundamentally bounded by non-AD co-pathology (14.0\% under ROSMAP-level drift).
+
+\section{Limitations and Scope}
+
+Every simulation output in Section~3 is an \emph{in silico} theoretical construction, not human clinical evidence. Real brain connectomes contain hundreds of parcellated regions, bidirectional axonal transport, glial neuroinflammation, and stochastic measurement noise. Nevertheless, the structural laws proved in Theorems~\texttt{AM9--AM12} establish sharp qualitative and quantitative hypotheses that can now be tested directly against individual-level longitudinal PET and cognitive cohorts.
+
+\bibliographystyle{unsrtnat}
+\bibliography{../literature/verified_bibliography}
+
+\end{document}
