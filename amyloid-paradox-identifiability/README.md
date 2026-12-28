@@ -1,113 +1,115 @@
-# Mathematical Foundations of the Amyloid–Tau Cascade, Clearance Kinetics, and Cognitive Resilience in Alzheimer's Disease
+# Mathematical Foundations of the Amyloid–Tau Cascade, Vascular Clearance Kinetics, and Cognitive Resilience in Alzheimer's Disease
 
-**Unified Formal-Verification, Empirical Reanalysis, and Digital Brain Study**
+**Formal Verification (Lean 4 + Mathlib), Real Human Longitudinal Validation, and Digital Brain Identifiability Study**
 
 ---
 
 ## Plain-Language Summary (What We Asked & What We Found)
 
-### What We Asked
-Alzheimer's research has wrestled with four big mysteries that often look contradictory on the surface:
-1. **Why do 24–44% of sharp, healthy older adults have brains full of amyloid plaques**, and **why do powerful drugs that wipe out amyloid slow memory loss by only ~27–36% over 18 months?**
-2. **Does amyloid injure brain connections (synapses) directly, speed up tau spread across the brain, or both?**
-3. **Is there a "best speed" to clear amyloid out of the brain without causing brain swelling (ARIA-E)?**
-4. **Why do some people stay completely sharp even when their brains are full of both amyloid and tau?**
+Imagine **Alzheimer's disease is a house fire**, where **amyloid** is the **box of matches / gasoline** and **tau** is the **fire** spreading through the brain (**memory loss**).
 
-We combined **exact computer-verified mathematics (Lean 4 + Mathlib)**, **reanalysis of real human clinical trials and cohorts**, and an **in-silico digital brain test-lab** to see what the numbers actually prove — and what cannot be proven from one-time brain scans alone.
+We combined **exact computer-verified mathematics (Lean 4 + Mathlib)**, **real human brain data** (**464 people** in the Dallas Lifespan Brain Study `OpenNeuro ds004856`, **248 real autopsies** from the Mayo Clinic `Zenodo 12706107`, the **ENIGMA HCP `68×68` human brain wiring map**, and official **FDA / ClinicalTrials.gov** records), and an **offline interactive digital brain lab** to answer four mysteries that have confused Alzheimer's research for years.
 
-> **Important note:** This is a mathematical, empirical-reanalysis, and *in silico* modeling study — not a wet-lab discovery and not medical or dosing advice. Every simulated number is explicitly labeled as synthetic and requires validation in individual-level human studies.
+> **Honest provenance note:** This is a mathematical, human-data reanalysis, and *in silico* identifiability study — **not** a wet-lab discovery and **not** medical or dosing advice. Every simulated number is explicitly labeled synthetic and separated from real human observations.
 
 ---
 
-### What We Found (in Everyday Terms)
-
-#### 1. The "Amyloid Paradox" Is a Mathematical Speed Limit (Not Proof Amyloid Is Fake)
-Imagine Alzheimer's is a **forest fire**: **amyloid** is the box of matches lighting sparks, and **tau** is the fire spreading through the forest (**memory loss**).
-- **Why ~27–36% slowing is the speed limit (`AM1`, `AM7`, `AM8`):** If a fire has been burning for **$D$ years** before firefighters arrive, and they instantly confiscate 100% of the matches on Day 1, the fire already burning keeps burning for the next 18 months ($\tau = 1.5\text{ yr}$). We proved a universal speed limit:
+### 1. Why ~27–36% Slowing Is a Mathematical Speed Limit (Not Proof Amyloid Is Fake)
+- **The Fire-vs-Matches Speed Limit (`AM1`, `AM7`, `AM8`):** If a fire has been burning for **$D$ years** before firefighters arrive, and they instantly confiscate 100% of the matches on Day 1, the fire already burning keeps burning for the next 18 months ($\tau = 1.5\text{ yr}$). We proved a universal speed limit:
   $$\text{Max possible slowing} < \frac{\tau}{2D + \tau}$$
-  With $D = 2\text{ yr}$ of prior tau buildup, that ceiling is **`27.3%`** — matching **lecanemab (`27.1%`)** and **donanemab (`28.9%` overall; `35.6%` in lower-tau patients)**, while slow clearance compresses slowing to ~4–8% (matching **gantenerumab `6–8%`**).
-- **Why 24–44% of healthy older people have heavy amyloid (`AM2`, `AM3`):** Even if amyloid were 100% guaranteed to cause dementia eventually, it has a 10–15 year slow fuse. Under normal age-75 mortality ($1 - e^{-\mu L}$), **~38% of amyloid-positive people pass away cognitively sharp before the fuse finishes burning**.
-- **Why one-time brain scans can't settle causality (`AM4`, `AM5`, `AM6`):** We proved that a causal trigger, an innocent bystander, and a protective sink produce the **exact same** one-time scan statistics — only removing amyloid separates them. And explaining away the entire trial benefit through ARIA-E unblinding would require an implausible **3.2–4.1 CDR-SB points of bias per affected patient**.
-
-#### 2. Real Brains Are Nonlinear — and Early Trial Separation Points to Ongoing Cortical Amyloid Action (`AM9–AM12`, Question A)
-- When we move from a straight-line model to a **4-region connected brain** (`AM9–AM12`), adding even a single anatomical relay hop tightens the speed limit to $\tau^2/(3D^2+3D\tau+\tau^2)$, crushing a "Braak-I-only match" to **`0.13%`** slowing at early symptomatic AD.
-- In **CLARITY AD**, the drug and placebo curves separate **much earlier** (weeks 27 and 53) than a pure upstream-only cascade allows (`0.172` vs ceiling `0.053` at week 27; `0.366` vs `0.203` at week 53; and pure cognition `ADAS-Cog14` is even more front-loaded: `0.641` vs `0.168`).
-- In the open **93-person ADNI dataset** (`PMID 38172114`), higher synaptic marker **CSF GAP-43** amplifies amyloid-linked tau growth strongly in **tightly connected regions** (`Q1: +0.0125` SUVR/yr per 50 CL) and almost not at all in **weakly connected regions** (`Q4: +0.0014`).
-- **Takeaway:** Amyloid is very likely still doing **local damage in the cortex** (injuring synapses directly, accelerating tau spread, or both). Adding a **synaptic biomarker** to 0/6/18-month memory and regional tau PET lifts synthetic mechanism recovery from **`43.1%` → `61.5%`** (beating an extra 12-month visit at `55.7%`).
-
-#### 3. Clearance Speed Flips Once You Include Blood-Vessel Healing (Question B)
-- Under a **naive static risk model** ($\int u^2\,dt$), clearing amyloid as fast as possible on Day 1 wins mathematically (exact Euler–Lagrange Pareto frontier verified numerically to `1.3 × 10⁻⁵`).
-- Under a **biophysical model** separating brain plaque from **blood-vessel amyloid (CAA)** with finite vessel healing, front-loading hits packed vessel walls on Day 1 and spikes vascular stress (matching the real trial finding that **58.3%** of first ARIA-E events hit by infusion 3, `PMID 40063015`). A **gradual ramp-up** cuts peak vascular stress by **43%** while clearing the exact same total plaque.
-- **TRAILBLAZER-ALZ 6 (`N = 843`)** backs up the safety side: modified titration cut ARIA-E from **`23.7% → 13.7%`** (24w) and **`24.2% → 15.6%`** (76w, RRR `34.6%`), and symptomatic ARIA-E from **`4.8% → 2.8%`**, with nearly identical plaque reduction (`-70.9 vs -72.1 CL` at 76w). **Crucial gap:** TRAILBLAZER-ALZ 6 reported **no cognitive scores**, so equal plaque removal does not yet prove equal memory benefit.
-
-#### 4. Three Completely Different Resilient Brains Look Identical Today (Question C)
-- Knowing only a baseline scan and crossing time ($T^* = R/v$) cannot separate:
-  1. **Greater Cognitive Reserve (`Person R`):** a bigger "backup battery" that is already silently draining (synapses already falling at year 1).
-  2. **Adaptive Microglial Response (`Person G`):** immune cells (`sTREM2`) shifting *before* sparing synapses.
-  3. **Intrinsically Slower Synaptic Loss (`Person S`):** tougher synapses even without special microglial activation.
-- **Best-supported living predictor today:** CSF **YWHAG:NPTX2** (`PMID 40164724`, `N = 3,397` CSF). **Most informative untested measurement:** longitudinal **SV2A PET** (`[11C]UCB-J`). Postmortem glial synapse engulfment (`PMID 37812432`, `N = 40`) cannot be read directly in living people.
-- **Age 90+ is a different regime:** Non-AD co-pathologies and competing mortality drop held-out dual-biomarker $R^2$ from **`0.737`** (ages 66–86) to **`0.465`** (90+), naive Kaplan–Meier overestimates 5-year impairment by **`+26.2` percentage points**, and a last-visit-to-death gap > 1.5 yr creates **`22.9%`** false "resilience near death" (anchored to NACC 2025, `PMID 41123078`, `N = 13,999`).
-
-#### 5. The #1 Most Valuable Next Step for the Field
-Opening and linking **individual-level longitudinal data from existing randomized trials (CLARITY AD + TRAILBLAZER-ALZ 2)** — pairing 0/6/12/18-month memory subtests, regional tau PET, amyloid kinetics, ARIA MRI timing, and stored synaptic proteomics (`YWHAG:NPTX2`, `GAP-43`, `sTREM2`) — scores **`9.2/10`** across all three questions (vs **`6.4/10`** for a new observational SV2A cohort) because it solves Question A's missing covariance/mediation, Question B's missing clearance-speed-to-cognition link, and Question C's randomized resilience calibration all at once.
+  With $D = 2\text{ yr}$ of prior tau buildup, that ceiling is **`27.3%`** — matching **lecanemab (`27.1%`)** and **donanemab (`28.9%` overall; `35.6%` in lower-tau patients)**, while slow clearance compresses slowing to ~6–8% (matching **gantenerumab**).
+- **Why 24–44% of healthy older adults carry heavy amyloid (`AM2`, `AM3`):** Amyloid has a 10–15 year slow fuse. Under normal age-75 competing mortality ($1 - e^{-\mu L}$), **~38% of amyloid-positive people pass away cognitively sharp before the fuse finishes burning**.
+- **Why one-time brain scans can't settle causality (`AM4`, `AM5`, `AM6`):** A causal trigger, an innocent bystander, and a protective sponge produce the **exact same** one-time scan statistics — only removing amyloid separates them. And erasing the trial benefit purely through ARIA-E unblinding would require an implausible **3.2–4.1 CDR-SB points of bias per affected patient**.
+- **Adding real brain wiring (`AM9–AM12`):** Adding even one anatomical relay hop tightens the speed limit to $\tau^2/(3D^2+3D\tau+\tau^2)$, crushing a "Braak-I-only match" to **`0.13%`** slowing at early symptomatic AD.
 
 ---
 
-## Core Formally Verified Results (Lean 4 + Mathlib)
-
-All twelve headline theorems (`AM1–AM12`) in `formal_verification/AmyloidResearch/` and the exact rational timing certificates in `trajectories/Certificate.lean` compile with zero `sorry`, zero warnings, and standard axioms only:
-
-| ID | Lean Module | Result |
-|---|---|---|
-| `AM1` | `CascadeCeiling.lean` | Parameter-free slowing ceiling $\mathrm{RCS} < \tau/(2D+\tau)$, strictly decreasing in baseline tau $T_0$. |
-| `AM2–AM3` | `AsymptomaticAndTipping.lean` | Competing-mortality asymptomatic prevalence $1-e^{-\mu L} \in (0,1)$, strictly increasing with reserve $R$. |
-| `AM4–AM5` | `CausalIdentifiability.lean` | Exact cross-sectional covariance equivalence of cascade/bystander/sink; strict interventional sign separation. |
-| `AM6` | `AsymptomaticAndTipping.lean` | Exact ARIA-E unblinding tipping point ($B^* = 4.13$ CLARITY AD; $3.20$ TRAILBLAZER-ALZ 2). |
-| `AM7–AM8` | `CascadeCeiling.lean` | Gradual exponential clearance penalty and additive non-AD co-pathology attenuation $(1-\omega)$. |
-| `AM9` | `NonlinearBrain.lean` | Any direct soluble A$\beta$ synaptotoxicity ($\gamma > 0$) strictly breaks the $\delta\tau/(2D+\tau)$ ceiling. |
-| `AM10` | `NonlinearBrain.lean` | Logistic carrying-capacity tau saturation drives late-stage clearance benefit linearly to zero. |
-| `AM11` | `NonlinearBrain.lean` | Single anatomical relay hop tightens ceiling strictly to $\delta\tau^2/(3D^2+3D\tau+\tau^2)$. |
-| `AM12` | `NonlinearBrain.lean` | Hill cognitive-reserve function yields silent plateau ($C'(0)=0$) and peak sensitivity near tipping scale $R$. |
-| `Cert` | `trajectories/Certificate.lean` | Exact rational lower bounds (`153/1300` quadratic; `21/500` linear) for CLARITY AD early-visit gaps. |
+### 2. Question A — Does Amyloid Poison Synapses Directly, Speed Up Tau Spread, or Both?
+- **Plain-English answer:** **Both local routes are still alive, and published group averages alone cannot split the exact percentage between them.**
+- **What real human data showed:**
+  - In **CLARITY AD**, drug and placebo memory curves separate much earlier (weeks 27 and 53) than a pure slow cascade allows (`0.172` vs ceiling `0.053` at week 27; pure cognition `ADAS-Cog14`: `0.641` vs `0.168`).
+  - In **Mayo PET–Autopsy (`N = 248`)**, the **frontal lobe** stays flat on tau PET through Braak stages 0–IV and only jumps at Braak V–VI, while the **temporal/memory area** rises earlier. So a near-zero frontal tau change in TRAILBLAZER-ALZ 2 (`-0.0041`) **cannot** rule out earlier temporal or soluble tau effects.
+  - In **CLARITY AD**, meta-temporal tau PET dropped by **`-0.071 SUVR`** (`17×` larger than TRAILBLAZER-ALZ 2's frontal number). Propagating scan and slope uncertainty spans **`9%–99%`** of the benefit under a linear path (and down to **`0%`** if tau separates late).
+  - **The invisible fluid trick:** Total soluble-amyloid assays are mathematically blind (verified to `1.11 × 10⁻¹⁵`) to whether a drug lets free toxic amyloid drop while antibody-bound amyloid swells by **`+59%`**.
+  - **Real human wiring check (honest null):** Testing the real **ENIGMA HCP `68×68` connectome** on real 5-year longitudinal tau PET (**Dallas Lifespan Brain Study `ds004856`, `N = 464`**, `30` paired tau subjects) gave `r = 0.315` vs `0.334` for randomly rewired brains (**`p = 0.985`**) — because healthy aging cohorts have only **2 to 6** active `A+T+` spreaders.
+  - **Realistic model recovery:** Once memory, tau PET, and synaptic markers have separate scaling/noise, 0/6/18-month group curves recover the right mechanism only **`21%–30%`** of the time (`65%–78%` undecided).
+- **What settles it:** Individual-level **Month 3–6 temporal-lobe tau PET** + a **synapse marker** (`SV2A` PET or `YWHAG:NPTX2`) + a **free-vs-antibody-bound soluble amyloid assay** in a randomized trial.
 
 ---
 
-## Unified Repository Structure
+### 3. Question B — What Causes Brain Swelling (ARIA-E), and Does Going Slower Keep the Full Memory Benefit?
+- **Plain-English answer:** **Total plaque removed is NOT what causes ARIA-E — early clearance speed / early fragile blood vessels is.** But **we cannot yet tell** whether swelling drops after month 3 because **blood vessels heal** or because **the most fragile vessels (CAA) get hit first and drop out**, and **we still have zero randomized human proof that going slower keeps the full memory benefit**.
+- **What real human data showed:**
+  - In pooled donanemab trials (`PMID 40063015`), **`58.3%`** (`144 / 247` among ARIA-E cases) of first ARIA-E events hit by infusion 3.
+  - In **TRAILBLAZER-ALZ 6 (`N = 843`)**, gradual modified titration cut ARIA-E from **`23.7% → 13.7%`** (24w) and **`24.2% → 15.6%`** (76w, RRR `34.6%`) at nearly identical plaque removal (`-70.9` vs `-72.1 CL`) — cleanly **refuting** pure cumulative-exposure risk (`held-out w52→76 RMSE = 0.0514`).
+  - **Competing-model tie:** A **zero-healing CAA frailty model** reproduces **`70.4%`** early clustering and wins the **held-out arm** test (`RMSE 0.0308` vs healing `0.0328`), while **early inflammatory window (`0.0024`)** and **vascular healing (`0.0070`)** win the **held-out `52→76w` window**.
+  - **ClinicalTrials.gov audit (`NCT05738486`):** All `8` registered outcomes are ARIA-E, ARIA-H, amyloid PET, PK, and anti-drug antibodies — **zero longitudinal cognitive outcomes are registered**.
+  - **Minimax regret:** Under model uncertainty, gradual ramp-up carries higher worst-case theoretical regret (`1.17` vs `0.21`) if early cascade interruption drives cognition — proving why a **2-arm randomized cognitive noninferiority trial (`N ≈ 1,200–1,500`)** is essential.
+
+---
+
+### 4. Question C — Why Do Some People Stay Sharp Despite Heavy Pathology?
+- **Plain-English answer:** **True biological resilience exists, but almost half of "apparent stability" in real longitudinal studies is just a multi-year gap between visits hiding decline.**
+- **What real human data showed (`DLBS ds004856`, `N = 201` 3-wave adults):**
+  - **Real human visit-hiding check:** Among `153` real adults who looked stable from Wave 1 to Wave 2, hiding Wave 3 (`~5 yr` later) masked **`47.7%`** flipping to `≥ 0.5 SD` decline — and **`51.7%`** in adults aged `70+`.
+  - **Real human held-out Wave 3 prediction:** In healthy aging, carrying forward a person's last memory score (`R² = 0.679`) beat the amyloid/cascade model (`0.655`), while longitudinal MRI + amyloid + white-matter lesions lifted **cortical thickness** prediction from `0.049` to **`0.675`**.
+  - **Alive-at-landmark age-90+ benchmark:** Filtering strictly to living participants (`38.0%` of simulated 90+ adults die before the `1.5`-yr landmark), low-noise synaptic markers (`ΔSV2A`, `ΔYWHAG:NPTX2`) still lift held-out $R^2$ sharply (`-0.23 → +0.33` to `+0.51`), unless assay noise is high.
+  - **Smoke alarm ≠ firefighter:** CSF **`YWHAG:NPTX2`** (`PMID 40164724`, `N = 3,397`) ranks **`#1` as a living predictor** (likely a downstream readout of active synaptic loss), whereas **reduced glial synaptic engulfment** (`PMID 37812432`) ranks **`#1` mechanistically postmortem** while `sTREM2` is weak as a single-timepoint predictor (and null in AD Mendelian randomization).
+
+---
+
+### 5. What Should Scientists Do Next? (Quantitative Monte Carlo VOI)
+Evaluating six concrete study designs with Monte Carlo Value-of-Information across four priority weightings:
+1. **Highest overall VOI (equal A/B/C weights):** A **randomized timing + cognition trial** (`0.343`, 95% CI `[0.300, 0.383]`), decisive for Question B (`0.517`).
+2. **Highest zero-new-trial VOI (#1 under Question-A priority):** **Unlocking and linking existing individual-level CLARITY AD + TRAILBLAZER-ALZ 2 data** (`0.309`, `[0.258, 0.359]`; `0.330` under A-priority) — though an existing release cannot create uncollected visits (like 6-month tau PET in TRAILBLAZER-ALZ 2 or cognition in TRAILBLAZER-ALZ 6).
+
+---
+
+## Key Deliverables & Interactive Lab
+
+- **Unified Publication Manuscript:** [manuscripts/alzheimer_unified_study.pdf](manuscripts/alzheimer_unified_study.pdf) ([LaTeX source](manuscripts/alzheimer_unified_study.tex))
+- **Offline Interactive Digital Brain Lab:** [mechanism_discovery/lab.html](mechanism_discovery/lab.html) *(open directly in any browser — zero internet calls; includes real human DLBS/Mayo/TRAILBLAZER-ALZ 6 anchors + interactive virtual twin sliders)*
+- **Full Mechanism Discovery Report & Decision Table:** [mechanism_discovery/REPORT.md](mechanism_discovery/REPORT.md)
+- **Formally Verified Lean 4 + Mathlib Proofs (`AM1–AM12` + `Certificate.lean`):** `formal_verification/AmyloidResearch/` and `trajectories/Certificate.lean` (zero `sorry`, zero warnings, standard axioms only)
+
+---
+
+## Repository Structure
 
 ```text
 amyloid-paradox-identifiability/
-├── README.md                                  # Unified plain-language summary, theorems, and reproduction guide
-├── reproduce_all.sh                           # Single-command end-to-end reproduction script
+├── README.md                                    # Unified plain-language guide & reproduction instructions
+├── reproduce_all.sh                             # End-to-end Lean + Part I/II + Three Questions runner
 ├── manuscripts/
-│   ├── alzheimer_unified_study.{tex,pdf}      # Unified publication-quality manuscript (all parts + Q A/B/C)
-│   ├── amyloid_paradox.{tex,pdf}              # Companion Part I manuscript (AM1-AM8)
-│   └── nonlinear_brain_theory.{tex,pdf}       # Companion Part II manuscript (AM9-AM12)
-├── formal_verification/                       # Lean 4 + Mathlib v4.34.0-rc1 proofs (AM1-AM12)
-├── data/published_trials.json                 # Verified PubMed trial and cohort summary statistics
-├── literature/verified_bibliography.bib       # Verified BibTeX bibliography (30 PubMed/PMC references)
-├── scripts/
-│   ├── run_amyloid_analysis.py                # Part I empirical reanalysis + figures 1-3
-│   └── digital_brain_simulator.py             # Part II 4-region Braak connectome simulator + figures 4-6
-├── trajectories/                              # 93-person ADNI GAP-43 reanalysis, timing bounds, lab.html, Certificate.lean
-├── three_questions/
-│   ├── REPORT.md                              # Focused Three-Questions report (plain English + derivations)
-│   ├── literature_verified.json               # Verified PubMed/PMC/FDA metadata, schedules & null findings
-│   ├── part_a_mechanisms.py                   # Q-A: traceability, fast/pulse/turnover, M1-M4 & model recovery
-│   ├── part_b_clearance.py                    # Q-B: Euler-Lagrange frontier, vascular healing & TRAILBLAZER-ALZ 6
-│   ├── part_c_resilience.py                   # Q-C: matched A+T+ brains, 90+ competing risk & causal benchmark
-│   ├── make_figures.py                        # Generates three_questions/figures/fig1-fig3.{png,pdf}
-│   ├── test_three_questions.py                # Automated verification suite for Parts A, B, and C
-│   └── run.sh                                 # Standalone Three-Questions runner
-├── figures/                                   # Part I & II figures (fig1-fig6.{pdf,png})
-├── results/                                   # Machine-readable JSON outputs
-└── tests/test_amyloid_paradox.py              # Base automated pytest verification suite
+│   └── alzheimer_unified_study.{tex,pdf}        # Unified single-version manuscript combining all results
+├── formal_verification/                         # Lean 4 + Mathlib proofs (AM1-AM12)
+├── mechanism_discovery/
+│   ├── REPORT.md                                # Plain-English answers, 5-point audit & Decision Table
+│   ├── lab.html                                 # Self-contained offline interactive digital brain lab
+│   ├── run.sh                                   # One-command runner for all human data + models + 37 tests
+│   ├── data/                                    # Public human datasets (DLBS ds004856, Mayo 12706107, ENIGMA HCP, CT.gov NCT05738486)
+│   ├── audit_and_ingest.py                      # 5-point audit + SHA-256 source provenance ledger
+│   ├── dlbs_experiment.py                       # Frozen pre-test Wave 3 DLBS holdout + ENIGMA connectome test
+│   ├── part_a_discovery.py                      # Mayo PET-autopsy, dual soluble invariance, tau bounds, ablations, recovery
+│   ├── part_b_discovery.py                      # CT.gov audit, 5 competing vascular models, minimax regret
+│   ├── part_c_discovery.py                      # Real DLBS visit-hiding, virtual exchanges, alive-at-landmark 90+ benchmark
+│   ├── part_d_synthesis.py                      # Shared-mechanism transfer test + Monte Carlo VOI
+│   ├── make_figures.py & figures/fig1-fig4.*    # Publication figures (PNG + PDF)
+│   ├── build_lab.py                             # Offline lab.html generator
+│   └── test_mechanism_discovery.py              # Automated regression test suite
+├── trajectories/                                # 93-person ADNI GAP-43 reanalysis, dual soluble ODEs, Certificate.lean
+├── three_questions/                             # Core Question A/B/C derivations, figures & tests
+├── scripts/ & figures/ & results/               # Part I & II empirical reanalyses and Braak connectome simulator
+└── literature/verified_bibliography.bib         # Verified PubMed/PMC/OpenNeuro/Zenodo/CT.gov bibliography
 ```
 
 ## One-Command Reproduction
 
-```bash
-chmod +x reproduce_all.sh
-./reproduce_all.sh
+```sh
+sh mechanism_discovery/run.sh
 ```
 
-Requires Lean 4 (`v4.34.0-rc1`), `uv`, and `tectonic`. All clinical trial and cohort statistics are derived from publicly indexed NCBI PubMed/PMC records and FDA clinical review documents; every simulated dataset is explicitly labeled as synthetic.
+To also rebuild the Lean 4 proofs and compile the unified LaTeX manuscript:
+```sh
+./reproduce_all.sh
+```

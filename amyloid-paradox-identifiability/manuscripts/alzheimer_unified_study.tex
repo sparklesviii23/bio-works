@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[margin=0.92in]{geometry}
+\usepackage[margin=0.88in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{graphicx}
@@ -14,8 +14,8 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{\textbf{Mathematical Foundations of the Amyloid--Tau Cascade, Clearance Kinetics, and Cognitive Resilience in Alzheimer's Disease}\\[4pt]
-\large A Unified Formal-Verification, Empirical Reanalysis, and In-Silico Digital Brain Study}
+\title{\textbf{Mathematical Foundations of the Amyloid--Tau Cascade, Vascular Clearance Kinetics, and Cognitive Resilience in Alzheimer's Disease}\\[4pt]
+\large Formal Verification, Human Longitudinal Validation, and Mechanistic Identifiability Analysis}
 \author{}
 \date{}
 
@@ -23,40 +23,58 @@
 \maketitle
 
 \begin{abstract}
-Alzheimer's disease (AD) presents four recurring empirical puzzles: (1) why rapid amyloid-plaque-clearing antibodies slow 18-month decline by roughly 22--36\% while slower antibodies fail; (2) why 24--44\% of cognitively healthy older adults carry heavy cerebral amyloid; (3) how amyloid clearance speed trades off against vascular edema (ARIA-E) and hemorrhage; and (4) why some individuals remain cognitively sharp despite advanced amyloid and tau pathology.
+Alzheimer's disease (AD) presents four enduring empirical puzzles: (1) why rapid amyloid-plaque-clearing antibodies slow 18-month decline by roughly 22--36\% while slower antibodies fail; (2) why 24--44\% of cognitively healthy older adults carry heavy cerebral amyloid; (3) what governs vascular edema (ARIA-E) during amyloid clearance and whether slower ramp-up preserves cognitive benefit; and (4) why some individuals remain cognitively sharp despite advanced amyloid and tau pathology.
 
-This unified study combines twelve machine-checked Lean~4 + Mathlib theorems (\texttt{AM1--AM12}) plus an exact rational timing certificate, reproducible reanalyses of published Phase~3 clinical trials and cohort summaries, and explicitly labeled \emph{in silico} digital brain simulations. First, in a linear two-stage cascade (\texttt{AM1--AM8}), instantaneous amyloid removal after $D$ years of prior tau buildup is strictly bounded by $\mathrm{RCS} < \tau/(2D+\tau)$ ($27.3\%$ at $D=2$\,yr, $\tau=1.5$\,yr), competing non-AD mortality explains 24--44\% asymptomatic amyloid prevalence ($1 - e^{-\mu L}$), cross-sectional scans cannot distinguish causal, bystander, or protective roles (\texttt{AM4}), and erasing trial benefit purely by ARIA-E unblinding requires an implausible 3.2--4.1 CDR-SB bias per affected participant (\texttt{AM6}). Second, incorporating nonlinear neurobiology (\texttt{AM9--AM12}) proves that a single anatomical relay hop tightens the slowing ceiling to $\tau^2/(3D^2+3D\tau+\tau^2)$, crushing a pure Braak-I-only trigger to $0.13\%$ slowing in early symptomatic disease and implying ongoing proximal cortical A$\beta$ action. Third, early-visit trial timing in CLARITY~AD violates the pure-cascade quadratic cap $B(s)\le (s/t)^2 B(t)$ at weeks 27 and 53 on point estimates across both CDR-SB and pure cognition (ADAS-Cog14), though exact arm-contrast covariance remains unreleased; frozen-rule model-recovery simulations show that adding a synaptic biomarker to 0/6/18-month memory and regional tau PET improves mechanism identification from $43.1\%$ to $61.5\%$ (vs.\ $55.7\%$ for an extra 12-month visit). Fourth, solving the clearance-speed problem analytically proves that static $\int u(t)^2\,dt$ risk favors front-loading (verified numerically to $1.3\times 10^{-5}$), whereas a two-compartment vascular-amyloid healing model reverses the optimum to a gradual ramp-up---matching TRAILBLAZER-ALZ~6 ($N=843$, ARIA-E $24.2\%\to 15.6\%$ at 76 weeks), where unmeasured clinical cognition remains the decisive open gap. Fifth, matched virtual $A{+}T{+}$ brains prove that reserve ($R$), adaptive microglial response, and slow synaptic loss ($v$) are non-identifiable from a single snapshot ($T^*=R/v$) but separate prior to decline via longitudinal synaptic and microglial markers; in extreme old age ($90+$), non-AD co-pathology and competing mortality compress predictive $R^2$ ($0.737 \to 0.465$), induce a $+26.2$ percentage-point naive Kaplan--Meier bias, and create $22.9\%$ apparent resilience when the last-visit-to-death interval exceeds $1.5$\,yr. Across all investigations, releasing linked participant-level randomized trial trajectories with stored synaptic proteomics yields the highest unified scientific value.
+We address these questions within a single unified framework combining twelve machine-checked Lean~4 + Mathlib theorems (\texttt{AM1--AM12}) plus exact rational timing certificates, longitudinal validation on public human cohorts---the Dallas Lifespan Brain Study (\texttt{OpenNeuro ds004856}, $N=464$), the Mayo Clinic Flortaucipir PET--autopsy cohort (\texttt{Zenodo 12706107}, $N=248$), the ENIGMA HCP $68\times 68$ human connectome, and the official ClinicalTrials.gov registry (\texttt{NCT05738486})---alongside reproducible Phase~3 trial reanalyses and explicitly labeled \emph{in silico} digital brain experiments. First, in a linear two-stage cascade (\texttt{AM1--AM8}), instantaneous amyloid removal after $D$ years of prior tau buildup is strictly bounded by $\mathrm{RCS} < \tau/(2D+\tau)$ ($27.3\%$ at $D=2$\,yr, $\tau=1.5$\,yr), competing non-AD mortality explains 24--44\% asymptomatic amyloid prevalence ($1 - e^{-\mu L}$), cross-sectional scans cannot separate causal, bystander, or protective roles (\texttt{AM4}), and erasing trial benefit purely by ARIA-E unblinding requires an implausible 3.2--4.1 CDR-SB bias per affected participant (\texttt{AM6}). Second, nonlinear extensions (\texttt{AM9--AM12}) prove that a single anatomical relay hop tightens the slowing ceiling to $\tau^2/(3D^2+3D\tau+\tau^2)$, crushing a pure Braak-I-only trigger to $0.13\%$ slowing in early symptomatic AD. Third, for Question~A, CLARITY~AD early-visit timing exceeds the pure-cascade quadratic cap $B(s)\le (s/t)^2 B(t)$, yet Mayo autopsy curves show frontal tau PET remains flat through Braak~0--IV while CLARITY~AD meta-temporal tau PET ($-0.071$ SUVR) spans 9--99\% of clinical benefit under linear paths (and $0\%$ monotone lower bound under delayed rises); furthermore, total soluble-amyloid assays are algebraically invariant (to $1.1\times 10^{-15}$) between rising-toxic and falling-free-pool regimes, realistic separate-multiplier model recovery reaches only $20.7\text{--}30.3\%$ ($65\text{--}78\%$ undecided), and testing ENIGMA structural/functional connectomes on real longitudinal DLBS tau PET ($30$ paired subjects $\times 33$ bilateral regions; only $2\text{--}6$ $A{+}T{+}$ participants) yields a clean null ($r=0.315$ vs.\ rewired $0.334$, $p=0.985$). Fourth, for Question~B, TRAILBLAZER-ALZ~6 ($N=843$, ARIA-E $24.2\%\to 15.6\%$) refutes pure cumulative-exposure risk (held-out w52$\to$76 RMSE $0.0514$), but a zero-healing heterogeneous CAA-frailty model reproduces $70.4\%$ early concentration and achieves the best held-out arm RMSE ($0.0308$ vs.\ vascular healing $0.0328$), while ClinicalTrials.gov confirms \texttt{NCT05738486} has zero registered cognitive outcomes. Fifth, for Question~C, real human visit-hiding in DLBS ($N=201$ 3-wave adults) reveals that $47.7\%$ of Wave~1$\to$2 ``stable'' adults ($51.7\%$ in age $70+$) flip to $\ge 0.5$\,SD decline at Wave~3; strictly alive-at-landmark modeling (filtering $38.0\%$ pre-landmark deaths in age $90+$) separates prospective predictors (led by CSF YWHAG:NPTX2) from upstream mechanisms (glial synapse sparing). Finally, quantitative Monte Carlo Value-of-Information across six candidate designs ranks a randomized timing-plus-cognition trial ($0.343$, 95\% CI $[0.300,0.383]$) and linked existing RCT data release ($0.309$, $[0.258,0.359]$; \#1 under Question-A priority at $0.330$ with zero new-trial cost) highest.
 \end{abstract}
 
-\section{Introduction and Provenance Architecture}
+\section{Introduction and Provenance Discipline}
 
-Debates over the amyloid cascade hypothesis \citep{Hardy1992,Jack2013} frequently conflate three distinct questions: (i) whether an observed 22--36\% clinical slowing contradicts upstream causality, (ii) whether amyloid continues to act locally in cortex during symptomatic stages, and (iii) what can be inferred from cross-sectional or single-endpoint summaries without linked longitudinal observations.
+Debates over the amyloid cascade hypothesis \citep{Hardy1992,Jack2013} frequently conflate three distinct questions: (i) whether an observed 22--36\% clinical slowing contradicts upstream causality, (ii) whether amyloid continues to act locally in cortex during symptomatic disease, and (iii) what can be identified from cross-sectional scans or trial-level group averages without linked individual trajectories.
 
-To separate mathematical necessity from biological speculation, this unified study enforces a strict four-tier provenance discipline across all tables, code, and figures:
+To separate mathematical necessity from empirical observation and modeling assumptions, this study enforces a strict four-tier provenance discipline across all results, figures, and code:
 \begin{itemize}[nosep]
   \item \textbf{Formal theorems} (\texttt{AM1--AM12} and \texttt{Certificate.lean}): machine-checked in Lean~4 + Mathlib with zero unproven obligations and standard axioms only.
-  \item \textbf{Observed published summaries}: verified directly against NCBI PubMed/PMC open-access records and FDA Study~301 clinical review documentation \citep{vanDyck2023,Sims2023,Bateman2023,Sperling2023,Jansen2015,Jansen2022,Boyle2019,Ossenkoppele2022,Shcherbinin2022,Franzmeier2024,Zimmer2025,Wang2025ALZ6_24w,Wang2025ALZ6_76w,Taddei2023,Li2025NACC,Oh2025YWHAG}.
-  \item \textbf{Inferred analytical bounds}: exact inequalities derived from model dynamics without fitting patient-level parameters.
-  \item \textbf{In-silico digital brain simulations}: explicitly labeled synthetic benchmarks designed to test identifiability, model recovery, and falsifiable clinical predictions prior to prospective human validation.
+  \item \textbf{Observed human data}: participant-level public human cohorts---Dallas Lifespan Brain Study (\texttt{OpenNeuro ds004856}, $N=464$ \citep{DLBS2024}), Mayo Clinic Flortaucipir PET--autopsy (\texttt{Zenodo 12706107}, $N=248$ \citep{MayoTauAutopsy2024}), ENIGMA HCP $68\times 68$ connectome \citep{Lariviere2021ENIGMA}, ClinicalTrials.gov \texttt{NCT05738486} \citep{NCT05738486}---and verified published trial/cohort summaries \citep{vanDyck2023,Sims2023,Bateman2023,Sperling2023,Jansen2015,Jansen2022,Boyle2019,Ossenkoppele2022,Shcherbinin2022,Franzmeier2024,Zimmer2025,Wang2025ALZ6_24w,Wang2025ALZ6_76w,Taddei2023,Li2025NACC,Oh2025YWHAG,DonanemabOffTreatment2025}.
+  \item \textbf{Inferred analytical bounds and decision analyses}: exact inequalities, competing-model holdouts, minimax regret, and Monte Carlo Value-of-Information under stated assumptions.
+  \item \textbf{In-silico digital brain simulations}: explicitly labeled synthetic benchmarks used to test identifiability, ablations, and model recovery---never presented as human biological proof.
 \end{itemize}
 
-\section{Linear Cascade Foundations and Causal Identifiability (AM1--AM8)}
+\section{Formal Cascade Theory and Causal Identifiability (AM1--AM12)}
 
-In the baseline two-stage linear cascade $\dot{T} = \alpha A + \lambda T$, $\dot{Y} = \beta T$ ($\alpha,\beta,\lambda > 0$) with $D > 0$ years of prior tau accumulation before a trial of duration $\tau > 0$:
+\subsection{Linear Two-Stage Cascade (AM1--AM8)}
+In the baseline linear cascade $\dot{T} = \alpha A + \lambda T$, $\dot{Y} = \beta T$ ($\alpha,\beta,\lambda > 0$) with $D > 0$ years of prior tau accumulation before a trial of duration $\tau > 0$:
 
 \begin{theorem}[AM1, AM7, AM8: Parameter-Free Slowing Ceiling and Penalties]
 Under 100\% instantaneous amyloid removal at $t=0$, relative clinical slowing satisfies
 \begin{equation}
   \mathrm{RCS}(D,\tau,\lambda) < \frac{\tau}{2D + \tau}
 \end{equation}
-strictly for all $\alpha,\beta,\lambda,A_0 > 0$, and decreases strictly with baseline tau $T_0$ (\texttt{AM1}). Gradual exponential clearance $A(t) = A_0 e^{-\kappa t}$ strictly lowers effective clearance into $(0,1)$ (\texttt{AM7}), and an additive non-AD co-pathology share $\omega \in [0,1)$ multiplies achievable slowing by $(1-\omega)$ (\texttt{AM8}).
+strictly for all $\alpha,\beta,\lambda,A_0 > 0$, and decreases strictly with baseline tau $T_0$ (\texttt{AM1}). Gradual exponential clearance $A(t) = A_0 e^{-\kappa t}$ strictly compresses effective clearance into $(0,1)$ (\texttt{AM7}), and an additive non-AD co-pathology share $\omega \in [0,1)$ multiplies achievable slowing by $(1-\omega)$ (\texttt{AM8}).
 \end{theorem}
 
-For an 18-month trial ($\tau = 1.5$\,yr) initiated after $D = 2.0$\,yr of prior tau accumulation, $\tau/(2D+\tau) = 27.3\%$, closely matching CLARITY~AD ($27.1\%$ on CDR-SB \citep{vanDyck2023}) and TRAILBLAZER-ALZ~2 ($28.9\%$ combined, $35.6\%$ low/medium tau \citep{Sims2023}), while slow partial clearance in GRADUATE~I/II compresses expected slowing to $6\text{--}8\%$ \citep{Bateman2023}. In ROSMAP decedents ($N=1{,}161$), non-AD pathologies account for $\omega \approx 50.8\%$ of attributable dementia risk \citep{Boyle2019}.
+For an 18-month trial ($\tau = 1.5$\,yr) initiated after $D = 2.0$\,yr of prior tau buildup, $\tau/(2D+\tau) = 27.3\%$, closely matching CLARITY~AD ($27.1\%$ on CDR-SB \citep{vanDyck2023}) and TRAILBLAZER-ALZ~2 ($28.9\%$ combined, $35.6\%$ low/medium tau \citep{Sims2023}), while slow partial clearance in GRADUATE~I/II compresses expected slowing to $6\text{--}8\%$ \citep{Bateman2023}. In ROSMAP decedents ($N=1{,}161$), non-AD pathologies account for $\omega \approx 50.8\%$ of attributable dementia risk \citep{Boyle2019}.
 
 \begin{theorem}[AM2--AM6: Asymptomatic Prevalence, Snapshot Non-Identifiability, and ARIA Tipping]
-Under competing non-AD mortality $\mu > 0$ and preclinical lag $L > 0$, a fraction $1 - e^{-\mu L} \in (0,1)$ of amyloid-positive individuals die cognitively unimpaired despite 100\% causal penetrance (\texttt{AM2}), strictly increasing with cognitive reserve $R$ (\texttt{AM3}). Constructively, a causal cascade ($H_{\mathrm{cascade}}$), confounded bystander ($H_{\mathrm{bystander}}$), and protective amyloid sink ($H_{\mathrm{sink}}$) generate the exact same cross-sectional covariance $\Sigma(A,T,Y)$ (\texttt{AM4}), separating strictly by sign only under amyloid-lowering intervention (\texttt{AM5}). Finally, ARIA-E unblinding erases observed CDR-SB benefit if and only if per-event bias satisfies $B \ge \Delta_{\mathrm{obs}}/(p_T - p_C)$ (\texttt{AM6}: $B^* = 4.13$ in CLARITY~AD; $3.20$ in TRAILBLAZER-ALZ~2).
+Under competing non-AD mortality $\mu > 0$ and preclinical lag $L > 0$, a fraction $1 - e^{-\mu L} \in (0,1)$ of amyloid-positive individuals die cognitively unimpaired despite 100\% causal penetrance (\texttt{AM2}), strictly increasing with cognitive reserve $R$ (\texttt{AM3}). Constructively, a causal cascade ($H_{\mathrm{cascade}}$), confounded bystander ($H_{\mathrm{bystander}}$), and protective amyloid sink ($H_{\mathrm{sink}}$) generate the identical cross-sectional covariance $\Sigma(A,T,Y)$ (\texttt{AM4}), separating strictly by sign only under amyloid-lowering intervention (\texttt{AM5}). ARIA-E unblinding erases observed CDR-SB benefit if and only if per-event bias satisfies $B \ge \Delta_{\mathrm{obs}}/(p_T - p_C)$ (\texttt{AM6}: $B^* = 4.13$ in CLARITY~AD; $3.20$ in TRAILBLAZER-ALZ~2).
 \end{theorem}
+
+\subsection{Nonlinear Connectome and Reserve Extensions (AM9--AM12)}
+Biological brains depart from single-compartment straight-line kinetics through direct soluble A$\beta$ synaptotoxicity \citep{Shankar2008}, regional tau saturation, multi-hop Braak network spread \citep{Braak1991,Vogel2020}, and nonlinear cognitive-reserve cliffs \citep{Stern2012}:
+
+\begin{theorem}[AM9--AM12: Nonlinear Bounds]
+\begin{enumerate}[nosep]
+  \item \textbf{Direct synaptotoxicity (\texttt{AM9}):} Adding $\gamma A$ ($\gamma > 0$) to $\dot{Y} = \beta T + \gamma A$ strictly breaks the $\delta\tau/(2D+\tau)$ ceiling and accelerates early 6-month separation.
+  \item \textbf{Logistic saturation (\texttt{AM10}):} Under $\dot{T} = (\alpha A + \lambda T)(1 - T/K)$, instantaneous clearance benefit $\alpha A(1 - T/K)$ decreases linearly to zero as $T \to K^-$.
+  \item \textbf{Network relay delay (\texttt{AM11}):} Adding one anatomical relay hop ($A \to T_1 \to T_2 \to Y$) strictly tightens the parameter-free ceiling to
+  \begin{equation}
+    \mathrm{RCS}_{\mathrm{net}}(D,\delta,\tau) = \frac{\delta\,\tau^2}{3D^2 + 3D\tau + \tau^2} < \frac{\delta\,\tau}{2D+\tau}.
+  \end{equation}
+  \item \textbf{Reserve tipping cliff (\texttt{AM12}):} Under Hill response $C(L) = C_{\max} L^2/(R^2+L^2)$, sensitivity $C'(L)$ vanishes at $L=0$ (silent plateau) and peaks near $L=R$.
+\end{enumerate}
+\end{theorem}
+
+In a 4-region Braak digital brain ($N=1{,}000$ virtual twins), a pure Braak-I-only amyloid trigger ($\gamma = 0$, zero cortical facilitation) yields only $0.13\%$ slowing at early symptomatic entry ($\mathrm{CDR\text{-}SB} \approx 3.2$), refuting an upstream-only Braak-I trigger.
 
 \begin{figure}[t]
   \centering
@@ -65,127 +83,123 @@ Under competing non-AD mortality $\mu > 0$ and preclinical lag $L > 0$, a fracti
   \label{fig:am1}
 \end{figure}
 
-\section{Nonlinear Connectome Theory and Digital Brain Simulator (AM9--AM12)}
+\section{Human Longitudinal Validation: DLBS (\texttt{ds004856}) and ENIGMA Connectome}
 
-Biological brains violate straight-line single-compartment dynamics through direct soluble A$\beta$ synaptotoxicity \citep{Shankar2008}, regional tau saturation, multi-hop Braak network propagation \citep{Braak1991,Vogel2020}, and nonlinear cognitive-reserve tipping points \citep{Stern2012}. Four additional Lean~4 theorems (\texttt{AmyloidResearch/}\allowbreak\texttt{NonlinearBrain.lean}) characterize these regimes:
+To test longitudinal prediction and network-guided tau spread on real human measurements without circular synthetic weights, we audited and analyzed the Dallas Lifespan Brain Study (\texttt{OpenNeuro ds004856}, $N=464$ participants; 19 public source files SHA-256 hashed) \citep{DLBS2024} alongside the ENIGMA HCP $68\times 68$ Desikan--Killiany structural (SC) and functional (FC) connectomes \citep{Lariviere2021ENIGMA}.
 
-\begin{theorem}[AM9--AM12: Nonlinear Extensions]
-\begin{enumerate}[nosep]
-  \item \textbf{Direct synaptotoxicity (\texttt{AM9}):} Adding $\gamma A$ ($\gamma > 0$) to $\dot{Y} = \beta T + \gamma A$ strictly breaks the $\delta\tau/(2D+\tau)$ ceiling and accelerates early 6-month separation.
-  \item \textbf{Logistic saturation (\texttt{AM10}):} Under $\dot{T} = (\alpha A + \lambda T)(1 - T/K)$, instantaneous clearance benefit $\alpha A(1 - T/K)$ decreases linearly to zero as $T \to K^-$.
-  \item \textbf{Network relay delay (\texttt{AM11}):} Adding one anatomical relay hop ($A \to T_1 \to T_2 \to Y$) strictly tightens the parameter-free ceiling from $\delta\tau/(2D+\tau)$ to
-  \begin{equation}
-    \mathrm{RCS}_{\mathrm{net}}(D,\delta,\tau) = \frac{\delta\,\tau^2}{3D^2 + 3D\tau + \tau^2} < \frac{\delta\,\tau}{2D+\tau}.
-  \end{equation}
-  \item \textbf{Reserve tipping cliff (\texttt{AM12}):} Under Hill response $C(L) = C_{\max} L^2/(R^2+L^2)$, sensitivity $C'(L)$ vanishes at $L=0$ (silent plateau) and peaks near $L=R$ ($C'(R/5) < C'(R)$ and $C'(5R) < C'(R)$).
-\end{enumerate}
-\end{theorem}
+\textbf{Schema and overlap audit.} In \texttt{ds004856}, \texttt{Construct4\_EpisodicMemory.xlsx} contains \texttt{WorkingMemory\_W1/W2/W3} sheets; \texttt{DMS12SecTot8} and \texttt{SRMTot9} were collected only at Wave~1 ($n=463$, $W2=0$, $W3=0$). True 3-wave longitudinal cognition is \texttt{LetNumSeqTot5} ($n=201$ paired W2$\to$W3) and \texttt{MMSE} ($n=204$, $48.0\%$ at ceiling $30/30$ in W2). Paired W2$\to$W3 structural MRI covers $n=176$ and paired W2$\to$W3 tau PET covers $n=30$ (median interval $5.0$\,yr). Crucially, biomarker positivity is sparse in this community aging cohort: W2 $A{+}$ ($n=39$), W2 $T{+}$ ($n=10$), \textbf{W2 $A{+}T{+}$ ($n=2$)}, and \textbf{W3 $A{+}T{+}$ ($n=6$)}.
 
-In our \emph{in silico} 4-region Braak connectome ($N=1{,}000$ virtual twins), a pure Braak-I-only amyloid trigger ($\gamma = 0$, zero cortical facilitation) yields only $0.13\%$ slowing at early symptomatic entry ($\mathrm{CDR\text{-}SB} \approx 3.2$), refuting an upstream-only Braak-I model and producing an inverted-U absolute benefit across stages (preclinical Braak~I--II: $47.9\%$ relative, $0.31$ points; early symptomatic Braak~III--IV: $28.5\%$ relative, $0.77$ points; late Braak~V--VI: $10.6\%$, $0.24$ points).
+\textbf{Frozen pre-test Wave~3 holdout.} Splitting subjects strictly before scoring (Table~\ref{tab:dlbs}; Figure~\ref{fig:dlbs}A), last-value carry-forward (\texttt{M0}, $R^2=0.679$) outperforms amyloid/cascade models (\texttt{M3}, $R^2=0.655$) for Wave~3 memory ($n_{\mathrm{test}}=34$) in healthy aging, whereas longitudinal MRI + amyloid + white-matter hyperintensities (\texttt{M2}) sharply improves cortical thickness prediction ($R^2=0.049 \to 0.675$, $n_{\mathrm{test}}=31$). Smooth quadratic vs.\ sharp-cliff hinge models tie on held-out memory (RMSE $0.697$ vs.\ $0.700$).
 
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=0.95\linewidth]{../figures/fig4_direct_toxicity_and_network_ceiling.pdf}
-  \caption{Tightening of the slowing ceiling under anatomical network relay (\texttt{AM11}) and ceiling-breaking via direct soluble A$\beta$ synaptotoxicity (\texttt{AM9}).}
-  \label{fig:am9_11}
-\end{figure}
-
-\section{Question A: Early Separation, Regional Tau, and Mechanism Identifiability}
-
-\subsection{Domain Traceability and the \texttt{fast}/\texttt{pulse}/\texttt{turnover} Puzzle}
-Tracing published 18-month outcomes by cognitive vs.\ functional domain (Table~\ref{tab:trace}) shows that endpoint percentages alone ($23.4\%\text{--}36.7\%$) are each individually attainable by upstream \texttt{AM1} ($D \in [1.30, 2.46]$\,yr). Notably, pure cognition in CLARITY~AD (ADAS-Cog14: $25.8\%$, $-1.442$ vs.\ $+5.581$) shows smaller relative slowing than daily function (ADCS-MCI-ADL: $36.7\%$, $+2.016$ vs.\ $-5.500$). In TRAILBLAZER-ALZ~2, absolute CDR-SB benefit in low/medium tau ($-0.67$, 95\% CI $-0.95$ to $-0.40$) and post hoc high tau ($-0.69$, $-1.19$ to $-0.20$) is nearly identical, showing how smaller placebo denominators inflate relative percentages \citep{TB2TauSubgroup2026}.
+\textbf{Real human connectome propagation test.} Across $30$ paired tau-PET subjects and $33$ matched bilateral Desikan--Killiany regions (Figure~\ref{fig:dlbs}B), leave-one-region-out correlation for Wave~2$\to$3 regional tau change is $r=0.3253$ (local only), $r=0.3150$ (ENIGMA SC), $r=0.3192$ (ENIGMA FC), $r=0.3350$ (uniform global), and $r=0.3337$ across 200 degree-preserving rewired SC nulls ($95$th percentile $0.3529$, \textbf{$p=0.9851$}). Thus, real connectome-guided tau spread cannot be validated in healthy aging cohorts with only $2\text{--}6$ $A{+}T{+}$ participants; individual-level $A{+}T{+}$ cohorts (ADNI, OASIS-3, BioFINDER) are required.
 
 \begin{table}[h]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{4.5pt}
-\caption{Traceable Phase~3 trial endpoints separated by domain (\texttt{OBSERVED\_PUBLISHED\_SUMMARY}).}
-\label{tab:trace}
-\begin{tabular}{llrrrrr}
+\caption{Strictly frozen pre-test Wave~3 holdout performance in DLBS (\texttt{OBSERVED\_DLBS\_HUMAN}).}
+\label{tab:dlbs}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrr}
 \toprule
-Trial \& Population & Outcome (Domain) & Wk & Placebo & Treat & Abs.\ Diff & \% Slowing \\
+Held-Out Wave~3 Target & $n_{\mathrm{train}}/n_{\mathrm{test}}$ & \texttt{M0} Last Value $R^2$ & \texttt{M1} Demo+Base $R^2$ & \texttt{M2} Longit.+A/WMH $R^2$ & \texttt{M3} Cascade $R^2$ \\
 \midrule
-CLARITY AD (FAS+, $N{=}1734$) & CDR-SB (cog+func) & 79 & 1.663 & 1.213 & 0.451 & 27.12\% \\
-CLARITY AD (FDA FAS, $N{=}1795$) & CDR-SB (cog+func) & 79 & 1.603 & 1.208 & 0.394 & 24.58\% \\
-CLARITY AD (FAS+, $N{=}738/703$) & ADAS-Cog14 (cog) & 79 & 5.581 & 4.139 & 1.442 & 25.84\% \\
-CLARITY AD (FAS+, $N{=}796/676$) & ADCS-MCI-ADL (func) & 79 & $-5.500$ & $-3.484$ & 2.016 & 36.65\% \\
-TRAILBLAZER-ALZ 2 (L/M, $N{=}1182$) & CDR-SB (cog+func) & 76 & 1.88 & 1.20 & 0.67 & 35.64\% \\
-TRAILBLAZER-ALZ 2 (All, $N{=}1736$) & CDR-SB (cog+func) & 76 & 2.42 & 1.72 & 0.70 & 28.93\% \\
-TRAILBLAZER-ALZ 2 (High, $N{=}552$) & CDR-SB (cog+func) & 76 & n/r & n/r & 0.69 & n/r \\
+Memory (\texttt{LetNumSeqTot5}) & $79 / 34$ & \textbf{0.679} & 0.670 & 0.634 & 0.655 \\
+Temporal Tau (SUVR) & $21 / 9$ & 0.797 & 0.748 & 0.733 & \textbf{0.807} \\
+Cortical Thickness (mm) & $71 / 31$ & 0.049 & 0.613 & \textbf{0.675} & 0.640 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
-Crucially, three mechanistically distinct ODE families---\texttt{fast} (direct injury-rate suppression, $\Delta T \equiv 0$), \texttt{pulse} (transient soluble pulse into tau, $U'=\alpha k e^{-ks}$), and \texttt{turnover} (relaxing downstream state, $U'=k(1-U)$)---produce the \emph{exact same} normalized clinical curve $B(s) \propto s - (1-e^{-ks})/k$ during treatment ($s\in[0,1]$, analytic discrepancy $0.00$). Measuring tau PET breaks \texttt{fast} immediately ($\Delta T=0$), while post-withdrawal follow-up breaks \texttt{pulse} (tau gap persists at $0.956$ at month~36) from \texttt{turnover} (decays to $0.042$; Figure~\ref{fig:qA}A).
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\linewidth]{../mechanism_discovery/figures/fig1_dlbs_human_validation.pdf}
+  \caption{Real human DLBS (\texttt{ds004856}) validation: (A) strictly frozen Wave~3 held-out $R^2$; (B) ENIGMA HCP $68\times 68$ connectome vs.\ rewired nulls on real longitudinal tau PET ($p=0.985$); (C) modality overlap and $A{+}T{+}$ scarcity.}
+  \label{fig:dlbs}
+\end{figure}
 
-\subsection{Early-Visit Timing Bound, Connectivity Tau Spread, and Model Recovery}
-For any pure two-stage cascade with nonnegative, nondecreasing amyloid reduction $q(t)$, $B''(t) = \beta[\alpha q(t)+\lambda U(t)]$ is nondecreasing, implying the exact inequality $B(s) \le (s/t)^2 B(t)$ for $0 < s \le t$ (nominal $B(6) - B(18)/9 \le 0$; actual CLARITY~AD weeks $(27/79)^2 = 0.1168$ and $(53/79)^2 = 0.4501$). Observed CLARITY~AD point estimates exceed this cap at every early visit (week~27: $0.172$ vs.\ $0.053$; week~53: $0.366$ vs.\ $0.203$; exact rational uniform discrepancy $153/1300 \approx 0.118$ checked in \texttt{trajectories/}\allowbreak\texttt{Certificate.lean}), and pure cognition ADAS-Cog14 is even more front-loaded ($0.641$ vs.\ $0.168$ at week~27; Figure~\ref{fig:qA}B). Across seven assumed arm-contrast covariance structures, simultaneous one-sided max-statistic p-values span $0.061\text{--}0.136$ under independent/moderate correlation and $0.001\text{--}0.013$ under stronger longitudinal correlation ($\mathrm{AR}(0.85)$, $\mathrm{CS}(0.8)$, Brownian). Concave scoring compression ($\psi(z)\sim z^p$, $p<1$) cannot rescue the cascade under realistic prior duration $D \ge 1\text{--}2$\,yr.
+\section{Question A: Direct Synaptotoxicity vs.\ Cortical Tau Propagation}
 
-In the open 93-person ADNI worksheet \citep{Franzmeier2024}, higher CSF GAP-43 strongly amplifies the amyloid-to-tau slope in highly connected regions ($\mathrm{Q1}: +0.0125$ SUVR/yr per 50\,CL, 95\% CI $0.0056\text{--}0.0188$) vs.\ weakly connected regions ($\mathrm{Q4}: +0.0014$, $-0.0002$ to $0.0031$), supporting connectivity-gated cortical tau spread (albeit unadjusted and non-randomized). Conversely, TRAILBLAZER-ALZ~2 frontal tau difference ($-0.0041$ SUVR, $P=0.45$) explains only $1.2\text{--}3.5\%$ of the $0.70$-point clinical gap under central tau-to-cognition slopes ($\beta=4.0$ pts/yr/SUVR), underscoring the need for regional temporal/parietal tau PET \citep{Shcherbinin2022}.
+\subsection{Trial Timing Bounds, Mayo Autopsy Floor, and Soluble-Assay Equivalence}
+Tracing published 18-month outcomes by domain shows pure cognition in CLARITY~AD (ADAS-Cog14: $25.8\%$, $-1.442$ vs.\ $+5.581$) exhibits smaller relative slowing than daily function (ADCS-MCI-ADL: $36.7\%$), while absolute CDR-SB benefit in TRAILBLAZER-ALZ~2 is nearly identical in low/medium ($-0.67$) and post hoc high tau ($-0.69$) \citep{vanDyck2023,Sims2023,TB2TauSubgroup2026}. For any pure two-stage cascade with nondecreasing amyloid reduction $q(t)$, $B(s) \le (s/t)^2 B(t)$ holds exactly; CLARITY~AD point estimates exceed this cap at weeks~27 ($0.172$ vs.\ $0.053$) and 53 ($0.366$ vs.\ $0.203$; exact rational lower bound $153/1300$ verified in \texttt{Certificate.lean}), and ADAS-Cog14 is even more front-loaded ($0.641$ vs.\ $0.168$). However, simultaneous one-sided p-values span $0.061\text{--}0.136$ under independent/moderate covariance and $0.001\text{--}0.013$ under stronger correlation, leaving exact arm-contrast covariance decisive.
 
-In our frozen-rule Monte Carlo model-recovery experiment ($400$ replicates per generator across \texttt{M1--M4} plus out-of-class PET-lagged and nonlinear-scale challengers, abstaining when $\Delta\mathrm{BIC}<4.0$; Figure~\ref{fig:qA}C), endpoint-only designs recover $0\%$ of mechanisms ($100\%$ undecided), joint 0/6/18-month memory plus Q1/Q4 tau PET (\texttt{D2}) recovers $43.1\%$, adding a 12-month visit (\texttt{D3}) reaches $55.7\%$ ($+12.6$\,pp), and adding a synaptic biomarker (\texttt{D4}) reaches $61.5\%$ ($+18.3$\,pp) while cutting out-of-class false-local calls to $0.9\%$.
+Three mechanistic obstructions prevent separating direct synaptic injury from tau propagation using published group averages alone:
+\begin{enumerate}[nosep]
+  \item \textbf{Regional PET floor (Mayo PET--autopsy, $N=248$ \citep{MayoTauAutopsy2024}):} GAM curves show superior frontal gyrus (SFG) Flortaucipir SUVR remains flat at $1.11\text{--}1.18$ through Braak~0--IV and rises steeply only at Braak~V--VI ($1.31\text{--}1.49$), whereas entorhinal cortex (ERC) rises earlier (Figure~\ref{fig:partA}A). Thus, TRAILBLAZER-ALZ~2's null frontal tau contrast ($-0.0041$ SUVR, $P=0.45$) cannot rule out earlier temporal or soluble tau modulation.
+  \item \textbf{Corrected tau-integral bounds:} For any monotone tau difference path $\Delta T(t) = \Delta T\,(t/\tau)^p$ ($p \ge 1$), the integrated area $\tau\Delta T/(p+1) \to 0$ as $p\to\infty$; hence the true monotone lower bound is $0$ (not $(1/3)\tau\Delta T$). Propagating both PET SE and slope uncertainty ($\beta \in [2,6]$ pts/yr/SUVR) on CLARITY~AD's FDA Table~12 meta-temporal tau contrast ($-0.071 \pm 0.028$ SUVR, $17\times$ larger than TRAILBLAZER-ALZ~2 frontal tau) yields a 95\% explained-benefit interval of $9.1\%\text{--}98.9\%$ under a linear path ($p=1$) and $3.6\%\text{--}39.6\%$ under a steep path ($p=4$).
+  \item \textbf{Total soluble-assay invariance (\texttt{trajectories/dual/}):} In the dual plaque/soluble ODE system, high antibody capture ($k_{\mathrm{cap}}=1.50$) and low capture ($0.05$) yield the \emph{exact same} $+58.3\%$ rise in total measured soluble amyloid at month~12 (absolute difference $1.11\times 10^{-15}$) while producing opposite free toxic pools ($F=0.366$ vs.\ $1.177$). Net soluble neutralization occurs if and only if $b(1-\rho) > 0.2516$ at month~12.
+\end{enumerate}
+
+\subsection{Paired Pathway Ablations and Corrected Model Recovery}
+In our synthetic twin ablations (Figure~\ref{fig:partA}B), refitting clinical weights on months~3--12 masks much of the withheld month~15--18 error when removing A$\beta\to$tau spread (\texttt{M2a} refit RMSE $0.155$ vs.\ sham $0.000$), whereas the withheld regional tau contrast breaks the tie cleanly ($3\times$ drop). Critically, when model-recovery simulations allow \textbf{separate modality-specific nuisance multipliers} for memory, tau PET, and synaptic protein (plus independent $D$/scale jitter across $250$ replicates/generator; Figure~\ref{fig:partA}C), endpoint-only designs recover $0\%$, 0/6/18-month memory + regional tau (\texttt{D2}) recovers $20.7\%$ ($78.1\%$ undecided), adding a 12-month visit (\texttt{D3}) reaches $30.3\%$, and adding a synaptic marker (\texttt{D4}) reaches $30.0\%$ ($67.5\%$ undecided, out-of-class false-local rate $1.2\%$). In the open 93-person ADNI worksheet \citep{Franzmeier2024}, higher CSF GAP-43 amplifies amyloid-to-tau slopes in connected regions ($\mathrm{Q1}: +0.0125$ vs.\ $\mathrm{Q4}: +0.0014$ SUVR/yr per 50\,CL), consistent with connectivity-gated spread, but randomized 6-month regional tau PET + synaptic/free-soluble assays are required to quantify the split.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.98\linewidth]{../three_questions/figures/fig1_joint_memory_tau.pdf}
-  \caption{Question~A synthesis: (A) \texttt{fast}/\texttt{pulse}/\texttt{turnover} clinical equivalence vs.\ tau and post-withdrawal divergence; (B) CLARITY~AD CDR-SB and ADAS-Cog14 timing vs.\ pure-cascade quadratic cap; (C) frozen-rule model-recovery accuracy comparing extra visit vs.\ synaptic biomarker.}
-  \label{fig:qA}
+  \includegraphics[width=0.98\linewidth]{../mechanism_discovery/figures/fig2_mechanism_ablations_recovery.pdf}
+  \caption{Question~A synthesis: (A) Mayo PET--autopsy GAM curves ($N=248$) showing frontal floor through Braak~0--IV; (B) fixed vs.\ refit paired pathway ablations; (C) realistic separate-multiplier model recovery.}
+  \label{fig:partA}
 \end{figure}
 
-\section{Question B: Theoretical Clearance Speed and Vascular Risk Trade-Offs}
+\section{Question B: Vascular Clearance Kinetics, Competing Models, and Regret}
 
-On normalized time $t \in [0,1]$ with fixed total parenchymal clearance $\int_0^1 u(t)\,dt = Q$, $u(t) \ge 0$, maximizing linear remaining-time benefit $J[u] = \int_0^1 (1-t)u(t)\,dt$ subject to static quadratic risk $\int_0^1 u(t)^2\,dt \le R$ admits an exact closed-form Euler--Lagrange solution:
-\begin{equation}
-  J^*(R) =
-  \begin{cases}
-    \text{infeasible}, & R < Q^2, \\
-    \frac{Q}{2} + \sqrt{\frac{R - Q^2}{12}}, & Q^2 \le R \le \frac{4}{3}Q^2, \\
-    Q - \frac{4Q^3}{9R}, & R > \frac{4}{3}Q^2,
-  \end{cases}
-\end{equation}
-attained uniquely by a front-loaded linear ramp $u^*(t) = Q + \sqrt{12(R-Q^2)}(\tfrac{1}{2}-t)$ on $[Q^2, \frac{4}{3}Q^2]$ and a truncated ramp on $(\frac{4}{3}Q^2,\infty)$ (verified against direct SLSQP discretization to max error $1.30\times 10^{-5}$; Figure~\ref{fig:qB}A). Under pure reversible direct benefit (\texttt{M2a}), however, the optimum is completely flat across all feasible curves achieving $Q$.
+On normalized time $t \in [0,1]$ with fixed clearance $\int_0^1 u(t)\,dt = Q$, maximizing remaining-time benefit $\int_0^1 (1-t)u(t)\,dt$ under static quadratic risk $\int_0^1 u(t)^2\,dt \le R$ yields a closed-form front-loaded ramp $J^*(R) = Q/2 + \sqrt{(R-Q^2)/12}$ on $[Q^2, \frac{4}{3}Q^2]$ (verified numerically to $1.87\times 10^{-5}$).
 
-Separating brain parenchymal amyloid $A_p$ ($\dot{A}_p = -u$) from cerebral amyloid angiopathy (CAA) vascular-wall amyloid $A_v$ ($\dot{A}_v = -\eta_v A_v u$) and endothelial wall stress $V(t)$ with finite healing rate $\rho > 0$,
-\begin{equation}
-  \dot{V}(t) = \chi_{\mathrm{CAA}}\,A_v(t)\,u(t) - \rho\,V(t),
-\end{equation}
-\textbf{reverses the optimal clearance shape} (Figure~\ref{fig:qB}B). Because vascular amyloid $A_v(0)$ is highest at initiation, front-loading triggers an immediate stress spike ($\max V = 0.143$ moderate CAA; $0.235$ high CAA), matching the empirical observation that $58.3\%$ of first ARIA-E events occur by the third infusion \citep{Zimmer2025}. A gradual ramp-up reduces peak vascular stress by $43\%$ ($\max V = 0.081$ moderate; $0.133$ high CAA) at equal endpoint clearance $Q$.
+In real trials, however, $58.3\%$ ($144/247$ among ARIA-E cases, not all treated participants; overall incidence $24.4\%$ \citep{Zimmer2025}) of first ARIA-E events occur by infusion~3, and gradual modified titration in TRAILBLAZER-ALZ~6 ($N=843$ \citep{Wang2025ALZ6_24w,Wang2025ALZ6_76w}) reduced ARIA-E from $23.7\%\to 13.7\%$ (24w) and $24.2\%\to 15.6\%$ (76w, RRR $34.6\%$) at comparable plaque removal ($-70.9$ vs.\ $-72.1$\,CL). Off-treatment plaque reaccumulation is slow ($2.4$\,CL/yr, 95\% CI $2.2\text{--}2.6$; $89\%$ below $24.1$\,CL at week~154 \citep{DonanemabOffTreatment2025}).
 
-Randomized safety data from TRAILBLAZER-ALZ~6 ($N=843$; \citep{Wang2025ALZ6_24w,Wang2025ALZ6_76w}; Figure~\ref{fig:qB}C) confirm the vascular prediction: gradual modified titration reduced ARIA-E from $23.7\%$ to $13.7\%$ at 24 weeks and $24.2\%$ to $15.6\%$ at 76 weeks (posterior RRR $34.6\%$, 95\% CrI $6.1\text{--}56.5\%$), symptomatic ARIA-E from $4.8\%$ to $2.8\%$, superficial siderosis from $15.0\%$ to $9.0\%$, and concurrent ARIA-E/H from $16.4\%$ to $11.3\%$, with comparable plaque removal ($-57.0$ vs.\ $-59.1$\,CL at 24w; $-70.9$ vs.\ $-72.1$\,CL at 76w) and plasma p-tau217 reduction. Because TRAILBLAZER-ALZ~6 did \emph{not} report clinical cognitive endpoints, equal plaque reduction cannot yet establish equal cognitive benefit (model-predicted difference spans $0\%$ under \texttt{M2a} to $-26\%$ to $-38\%$ under early-weighted \texttt{M2b}/\texttt{M1}).
+\textbf{Five-model vascular holdout (Figure~\ref{fig:partB}A).} Testing five dimensionless vascular hypotheses on TRAILBLAZER-ALZ~6 cleanly \textbf{refutes pure cumulative exposure (\texttt{M3})} (held-out w52$\to$76 RMSE $0.0514$). Crucially, however, \textbf{heterogeneous CAA frailty with zero vessel healing (\texttt{M2})} reproduces $70.4\%$ early concentration in the first 20\% of follow-up and achieves the \textbf{best held-out arm prediction} (\texttt{dose\_skipping} RMSE $0.0308$ vs.\ vascular healing \texttt{M1} $0.0328$), whereas on the \textbf{held-out $52\to 76$\,w time window}, early inflammatory window (\texttt{M5}, $0.0024$) and vascular healing (\texttt{M1}, $0.0070$) outperform pure frailty ($0.0404$). Existing 4-arm aggregate data therefore cannot uniquely separate vascular healing from depletion of CAA-fragile vessels.
+
+\textbf{Registry audit and minimax regret (Figure~\ref{fig:partB}B).} Auditing ClinicalTrials.gov \texttt{NCT05738486} \citep{NCT05738486} confirms all $8$ registered outcomes are ARIA-E, ARIA-H, amyloid PET, PK, and anti-drug antibodies---\textbf{zero longitudinal cognitive outcomes are registered}. Across four plausible disease-plus-vascular worlds, gradual ramp-up incurs worst-case theoretical utility regret $1.168$ (vs.\ $0.215$ for early front-loading) if early cascade interruption drives cognition. Establishing noninferiority requires a 2-arm randomized head-to-head trial ($N\approx 1{,}200\text{--}1{,}500$, 18-month CDR-SB margin $\le 0.15$) with identical MRI surveillance and baseline CAA/APOE4 stratification. \emph{(This is a theoretical mechanism analysis, not clinical dosing guidance.)}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.98\linewidth]{../three_questions/figures/fig2_benefit_risk_tradeoff.pdf}
-  \caption{Question~B synthesis: (A) exact Euler--Lagrange static Pareto frontier vs.\ SLSQP check; (B) dynamic vascular-amyloid healing reversal favoring gradual ramp-up; (C) randomized TRAILBLAZER-ALZ~6 ARIA-E and plaque-reduction contrasts ($N=843$; no cognitive endpoints reported).}
-  \label{fig:qB}
+  \includegraphics[width=0.98\linewidth]{../mechanism_discovery/figures/fig3_vascular_competing_regret.pdf}
+  \caption{Question~B synthesis: (A) five competing vascular hypotheses on TRAILBLAZER-ALZ~6 held-out arm and held-out $52\to 76$\,w window; (B) dimensionless minimax decision regret across four disease-plus-vascular worlds.}
+  \label{fig:partB}
 \end{figure}
 
-\section{Question C: Matched Resilient Brains, Biomarkers, and Extreme Old Age}
+\section{Question C: Real Human Visit-Hiding, Matched Brains, and Resilience}
 
-For impairment crossing time $T^* = R/v$, any rescaling $(kR, kv)$ produces the identical crossing time, rendering cognitive reserve ($R$) and synaptic loss velocity ($v$) non-identifiable from cross-sectional $(A,T,C)$ or $T^*$ alone. Matching three virtual $A{+}T{+}$ brains at age~78, $95$\,CL amyloid, temporal tau SUVR~$1.45$, and normal $\mathrm{PACC} = 0.0$ (Figure~\ref{fig:qC}A) demonstrates pre-decline separation at $t=1$\,yr:
-\begin{itemize}[nosep]
-  \item \textbf{Person~R (High Reserve):} intact cognition ($\mathrm{PACC}=-0.002$) despite active synaptic erosion ($\mathrm{SV2A}=0.874$, injury marker~$1.328$).
-  \item \textbf{Person~G (Adaptive Microglia):} early microglial shift ($\mathrm{sTREM2}=0.879$) preceding downstream synaptic sparing ($\mathrm{SV2A}=0.905$).
-  \item \textbf{Person~S (Intrinsically Slow Synaptic Loss):} baseline microglial state ($\mathrm{sTREM2}=0.0$) yet preserved synapses ($\mathrm{SV2A}=0.940$).
-\end{itemize}
-When mechanisms overlap, conditioning synaptic velocity on microglial state raises recovery of intrinsic synaptic protection from $R^2=0.501$ to $0.762$.
+For crossing time $T^* = R/v$, any rescaling $(kR, kv)$ preserves $T^*$, making cognitive reserve ($R$) and synaptic loss velocity ($v$) non-identifiable from a single snapshot. Three virtual exchanges on matched $A{+}T{+}$ brains show where mechanisms first diverge: cognitive reserve ($+R$) buffers only test scores while physical synapses fall identically; protective microglia ($+M$) shifts \texttt{sTREM2} ($\sim 0.3$\,yr) before synapses ($1.0$\,yr) and cognition ($2.5$\,yr); and slow synaptic loss ($+v$) protects synapses immediately ($0.5$\,yr). Relocating fixed total tau from medial temporal lobe to neocortex accelerates decline ($\Delta\mathrm{cog}_{4\mathrm{y}}=-0.38$), and adding vascular WMH causes additive decline ($-0.31$).
 
-Evaluating candidate biomarkers strictly from published human evidence highlights a clear hierarchy while separating postmortem tissue findings (microglial/astrocytic phagocytosis of tau-tagged synapses in Braak~III--IV visual cortex, $N=40$ \citep{Taddei2023}) from living measurements: CSF \textbf{YWHAG:NPTX2} ($N=3{,}397$ across six cohorts \citep{Oh2025YWHAG}) is currently the strongest replicated \emph{in vivo} resilience predictor (explaining $11\%$ variance beyond tau PET and $28\%$ beyond NfL, GAP-43, and neurogranin), whereas longitudinal \textbf{SV2A PET} is the most informative under-deployed living anchor. By contrast, CSF neurogranin lacks AD specificity \citep{Willemse2021Ng}, genetically predicted CSF sTREM2 shows null Mendelian randomization association with AD risk \citep{Liu2022MR} and stage-dependent longitudinal behavior \citep{sTREM2Long2024}, and amyloid-PET change rates fail to track longitudinal cognition \citep{ATNCompare2025}.
+\textbf{Real human visit-hiding validation (DLBS, $N=201$ 3-wave adults; Figure~\ref{fig:partC}A).} Among $153$ real adults who appeared cognitively stable from Wave~1 to Wave~2, artificially hiding Wave~3 (median $5.0$\,yr later) masked \textbf{$47.7\%$} flipping to $\ge 0.5$\,SD decline ($14.4\%$ flipping to $\ge 1.0$\,SD), rising to \textbf{$51.7\%$} in adults aged $70+$ ($n=58$). In the upper amyloid quartile ($n=29$), stable adults ($n=17$) showed thicker W2 cortex ($2.310$ vs.\ $2.243$\,mm) than decliners ($n=12$).
 
-In our strictly causal held-out benchmark (predictors restricted to $t \le 1.5$\,yr; Figure~\ref{fig:qC}B--C), adding longitudinal synaptic/microglial markers lifts $R^2$ from $0.144$ to $0.737\text{--}0.774$ in ages 66--86, but compresses to $0.465\text{--}0.518$ in an age $90+$ cohort anchored to NACC extreme longevity ($N=13{,}999$, $8{,}146$ autopsies, median last-visit-to-death interval $1.1\text{--}1.2$\,yr \citep{Li2025NACC}). At age $90+$, naive Kaplan--Meier overestimates 5-year impairment by $+26.2$ percentage points relative to Aalen--Johansen competing-risk incidence ($68.2\%$ vs.\ $42.0\%$, with $52.0\%$ competing mortality), and a last-visit-to-death gap $>1.5$\,yr produces $22.9\%$ false resilience near death.
+\textbf{Alive-at-landmark correction and predictor-vs-mechanism split (Figure~\ref{fig:partC}B).} In age $90+$ (anchored to NACC, $N=13{,}999$ \citep{Li2025NACC}), $38.0\%$ of simulated individuals die before the $1.5$-year landmark; restricting strictly to living, observable participants confirms that low-noise synaptic change ($\Delta\mathrm{SV2A}$, $\Delta\mathrm{YWHAG:NPTX2}$) lifts held-out $R^2$ sharply ($-0.231 \to +0.329\text{ to }+0.506$ in $90+$; $0.214 \to 0.643\text{ to }0.786$ in ages $66\text{--}86$), but reversing assay noise collapses \texttt{YWHAG} back to $-0.139$. Crucially, \textbf{prospective predictor rankings and mechanistic rankings diverge}: CSF \textbf{YWHAG:NPTX2} ranks \#1 as a living predictor ($N=3{,}397$, $+11\%$ beyond tau PET \citep{Oh2025YWHAG}) yet may largely be a downstream readout of active synaptic loss, whereas reduced glial synaptic engulfment ranks \#1 mechanistically in postmortem Braak~III--IV cortex ($N=40$ \citep{Taddei2023}) yet CSF \texttt{sTREM2} is weak as a single-timepoint predictor and null in AD Mendelian randomization \citep{Liu2022MR,sTREM2Long2024}.
+
+\section{Shared Mechanisms and Quantitative Value of Information}
+
+In our synthetic transfer test, vascular/CAA burden bridges Question~B (ARIA-E risk, $r=0.963$) and Question~C (additive decline, $r=0.359$), consistent with human DLBS WMH and ROSMAP co-pathology. By contrast, a frozen Question-C synaptic-vulnerability predictor transfers to Question-A treatment response only if vulnerability is genuinely shared ($r=0.468$), collapsing to $r=0.001$ under enrollment-stage/reserve confounding.
+
+Replacing qualitative scoring with \textbf{Monte Carlo Value-of-Information (VOI)} across six concrete designs and four priority weightings (Figure~\ref{fig:partC}C; Table~\ref{tab:voi}) yields a clear hierarchy: under equal A/B/C weights, a \textbf{randomized timing-plus-cognition trial} ranks \#1 ($0.343$, 95\% CI $[0.300,0.383]$), closely followed by \textbf{releasing linked existing CLARITY~AD + TRAILBLAZER-ALZ~2 data} ($0.309$, $[0.258,0.359]$), which ranks \#1 under Question-A priority ($0.330$) at zero new-trial cost. Crucially, existing data releases cannot create uncollected visits (6-month tau PET in TRAILBLAZER-ALZ~2 or cognition in TRAILBLAZER-ALZ~6).
+
+\begin{table}[h]
+\centering
+\footnotesize
+\caption{Quantitative Monte Carlo Value-of-Information across six designs (\texttt{INFERRED\_MC\_VOI}).}
+\label{tab:voi}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+Candidate Study / Data Design & Cost / Source & Equal VOI [95\% CI] & Q-A Prio. & Q-B Prio. & Q-C Prio. \\
+\midrule
+3. Randomized timing + cognition RCT & New Phase 3b/4 (high) & \textbf{0.343} [0.300, 0.383] & 0.274 & \textbf{0.517} & 0.238 \\
+1. Linked RCT release (CLARITY + TB2) & Existing data (DUA) & 0.309 [0.258, 0.359] & \textbf{0.330} & 0.323 & 0.273 \\
+4. Early 6m regional tau PET in RCT & New substudy (med-high) & 0.220 [0.175, 0.260] & 0.295 & 0.192 & 0.174 \\
+5. Paired SV2A + sTREM2 + YWHAG cohort & New cohort (med) & 0.191 [0.151, 0.230] & 0.164 & 0.127 & \textbf{0.283} \\
+6. Denser 6m follow-up age 90+ autopsy & Cohort ext.\ (med) & 0.155 [0.118, 0.188] & 0.105 & 0.113 & 0.246 \\
+2. CLARITY covariance + FDA Tables 8--9 & Existing data (low) & 0.097 [0.073, 0.122] & 0.150 & 0.075 & 0.067 \\
+\bottomrule
+\end{tabular}}
+\end{table}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.98\linewidth]{../three_questions/figures/fig3_matched_brains_before_decline.pdf}
-  \caption{Question~C synthesis: (A) three matched virtual $A{+}T{+}$ brains diverging in synapses before cognition; (B) Aalen--Johansen competing-risk mortality vs.\ naive Kaplan--Meier bias in age 90+; (C) strictly causal held-out predictive $R^2$ benchmark.}
-  \label{fig:qC}
+  \includegraphics[width=0.98\linewidth]{../mechanism_discovery/figures/fig4_resilience_rankings_voi.pdf}
+  \caption{Question~C and synthesis: (A) real human DLBS visit-hiding ($N=201$); (B) alive-at-landmark held-out $R^2$ and reversed-noise check; (C) quantitative Monte Carlo Value-of-Information with 95\% intervals.}
+  \label{fig:partC}
 \end{figure}
 
-\section{Unified Data Priority, Falsification Criteria, and Limitations}
+\section{Limitations and Reproducibility}
 
-Across all three questions, releasing \textbf{linked participant-level randomized trial trajectories} (CLARITY~AD and TRAILBLAZER-ALZ~2: 0/6/12/18-month memory subtests, regional tau PET, amyloid kinetics, ARIA MRI timing, and stored-sample synaptic proteomics) outperforms launching a new observational SV2A cohort ($9.2/10$ vs.\ $6.4/10$) because it simultaneously resolves Question~A's missing arm-contrast covariance and mediation, links achieved clearance speed to true cognition in Question~B, and provides randomized calibration for Question~C.
-
-Our leading conclusions would be explicitly revised if: (A) unrounded CLARITY~AD contrast covariance places early separation inside $(s/t)^2 B(t)$ and Q1 regional tau explains $\ge 80\%$ of memory benefit; (B) a randomized head-to-head cognitive trial shows gradual ramp-up loses $>20\%$ of 18-month efficacy or fails to cut symptomatic ARIA-E; or (C) longitudinal CSF YWHAG:NPTX2 and $\Delta$SV2A fail to add $\ge 0.05$ out-of-sample $R^2$ in an independent age $90+$ cohort. All simulation outputs are explicitly \emph{in silico} theoretical models requiring prospective clinical validation.
+All Lean~4 proofs, human cohort analyses (DLBS \texttt{ds004856}, Mayo \texttt{Zenodo 12706107}, ENIGMA HCP, \texttt{NCT05738486}), trial reanalyses, figures, and an offline interactive digital brain laboratory (\texttt{lab.html}) reproduce end-to-end via \texttt{./reproduce\_all.sh} and \texttt{sh mechanism\_discovery/run.sh} (37/37 automated tests passing). Extending individual-level validation from healthy aging ($n=2\text{--}6$ $A{+}T{+}$ in DLBS) to clinical $A{+}T{+}$ cohorts requires data-use applications to ADNI, OASIS-3, A4/LEARN, ROSMAP, and NACC. All \emph{in silico} models are explicitly labeled synthetic benchmarks requiring prospective human validation.
 
 \bibliographystyle{unsrtnat}
 \bibliography{../literature/verified_bibliography}

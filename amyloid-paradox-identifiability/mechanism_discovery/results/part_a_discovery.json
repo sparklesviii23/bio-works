@@ -1,0 +1,363 @@
+{
+  "provenance": "MIXED_LABELED_PER_SECTION",
+  "mayo_pet_autopsy": {
+    "provenance": "OBSERVED_MAYO_AUTOPSY_AND_GAM_ESTIMATES",
+    "source": "Zenodo 12706107 (Mayo Flortaucipir PET & Autopsy)",
+    "figure1_raw_autopsy_n": 248,
+    "figure1_braak_distribution": {
+      "0": 21,
+      "5": 39,
+      "6": 64,
+      "2": 38,
+      "3": 41,
+      "4": 31,
+      "1": 14
+    },
+    "figure2_is_fitted_gam_not_raw": true,
+    "figure2_mean_gam_suvr_ERC_by_braak": {
+      "0": 1.122,
+      "1": 1.118,
+      "2": 1.118,
+      "3": 1.147,
+      "4": 1.212,
+      "5": 1.323,
+      "6": 1.448
+    },
+    "figure2_mean_gam_suvr_SFG_by_braak": {
+      "0": 1.113,
+      "1": 1.12,
+      "2": 1.115,
+      "3": 1.123,
+      "4": 1.178,
+      "5": 1.305,
+      "6": 1.485
+    },
+    "measurement_constraint_implication": "Flortaucipir PET SUVR in superior frontal gyrus (SFG) stays flat near ~1.0-1.15 through Braak 0-IV and only rises steeply at Braak V-VI, whereas entorhinal cortex (ERC) rises earlier. Therefore, a null frontal tau PET difference (as in TRAILBLAZER-ALZ 2, -0.0041 SUVR) cannot rule out meaningful earlier-stage tau modulation in medial/lateral temporal cortex or soluble tau."
+  },
+  "dual_model_diagnosis": {
+    "provenance": "OBSERVED_SUMMARY_PLUS_DUAL_ODE_REPRODUCTION",
+    "shared_kinetic_settings_count": 14,
+    "soluble_neutralization_threshold_b_1_minus_rho": 0.25157,
+    "soluble_threshold_if_bound_50pct_active": 0.50314,
+    "total_assay_invariance_check_m12": {
+      "total_M_high_capture_1_50": 1.58279,
+      "total_M_low_capture_0_05": 1.58279,
+      "abs_diff_total_M": 1.1102230246251565e-15,
+      "free_F_high_capture": 0.3662,
+      "free_F_low_capture": 1.1771,
+      "active_H_high_capture": 0.7055,
+      "active_H_low_capture": -0.0243
+    },
+    "why_m12_fit_overpredicts_m18": "In CLARITY AD, the observed gap jumps steeply between months 9 and 12 (0.228 -> 0.366, +0.138 in 3m) then flattens sharply between months 12 and 18 (0.366 -> 0.451, only +0.085 in 6m). Smooth cumulative models fitted through month 12 extrapolate the steep 9-12m slope and overpredict month 18 (0.620-0.627 vs 0.451).",
+    "pmda_regional_tau_mismatch": "PMDA Tables 54-56 show medial/meta-temporal tau PET differences already reaching 97-114% of their 18m value by month 13, forcing dual ODE fits to require rapid tau-difference decay rather than autonomous self-amplification whenever regional PET is included.",
+    "ablations_loaded_keys": [
+      "intact",
+      "no_soluble_signal",
+      "no_direct_plaque_signal",
+      "no_synapse_drive_to_R",
+      "no_tau_entry",
+      "no_spread"
+    ],
+    "interventions_loaded": true
+  },
+  "corrected_tau_integral_bounds": {
+    "provenance": "INFERRED_BOUND_WITH_PROPAGATED_UNCERTAINTY",
+    "key_correction": "CLARITY AD's own FDA Table 12 meta-temporal tau PET difference (-0.071 SUVR, 95% CI -0.127 to -0.016) is 17x larger than TRAILBLAZER-ALZ 2's frontal tau difference (-0.0041). Under a linear path (p=1), meta-temporal tau alone spans 16% to 100%+ of CLARITY AD's 0.451-point benefit once beta uncertainty (2-6 pts/yr/SUVR) is propagated, whereas steeper paths (p=4, p=8) leave a substantial residual. Therefore, frontal tau alone CANNOT prove direct toxicity, and meta-temporal tau leaves pathway shares wide.",
+    "scenarios": [
+      {
+        "scenario": "CLARITY_AD_meta_temporal_FDA_Table12",
+        "observed_dT_suvr": 0.071,
+        "se_dT_suvr": 0.028,
+        "target_clinical_gap": 0.451,
+        "true_monotone_lower_bound": 0.0,
+        "power_family_uncertainty": {
+          "step_upper_p0": {
+            "explained_pts_med_iqr": [
+              0.3934,
+              0.267,
+              0.551
+            ],
+            "frac_of_benefit_med_95ci": [
+              0.872,
+              0.182,
+              1.978
+            ]
+          },
+          "linear_p1": {
+            "explained_pts_med_iqr": [
+              0.1967,
+              0.1335,
+              0.2755
+            ],
+            "frac_of_benefit_med_95ci": [
+              0.436,
+              0.091,
+              0.989
+            ]
+          },
+          "quadratic_p2": {
+            "explained_pts_med_iqr": [
+              0.1311,
+              0.089,
+              0.1837
+            ],
+            "frac_of_benefit_med_95ci": [
+              0.291,
+              0.061,
+              0.659
+            ]
+          },
+          "steep_p4": {
+            "explained_pts_med_iqr": [
+              0.0787,
+              0.0534,
+              0.1102
+            ],
+            "frac_of_benefit_med_95ci": [
+              0.174,
+              0.036,
+              0.396
+            ]
+          },
+          "delayed_p8": {
+            "explained_pts_med_iqr": [
+              0.0437,
+              0.0297,
+              0.0612
+            ],
+            "frac_of_benefit_med_95ci": [
+              0.097,
+              0.02,
+              0.22
+            ]
+          }
+        }
+      },
+      {
+        "scenario": "CLARITY_AD_whole_cortex_FDA_Table12",
+        "observed_dT_suvr": 0.035,
+        "se_dT_suvr": 0.021,
+        "target_clinical_gap": 0.451,
+        "true_monotone_lower_bound": 0.0,
+        "power_family_uncertainty": {
+          "step_upper_p0": {
+            "explained_pts_med_iqr": [
+              0.1941,
+              0.1102,
+              0.2942
+            ],
+            "frac_of_benefit_med_95ci": [
+              0.43,
+              0.0,
+              1.191
+            ]
+          },
+          "linear_p1": {
+            "explained_pts_med_iqr": [
+              0.097,
+              0.0551,
+              0.1471
+            ],
+            "frac_of_benefit_med_95ci": [
+              0.215,
+              0.0,
+              0.596
+            ]
+          },
+          "quadratic_p2": {
+            "explained_pts_med_iqr": [
+              0.0647,
+              0.0367,
+              0.0981
+            ],
+            "frac_of_benefit_med_95ci": [
+              0.143,
+              0.0,
+              0.397
+            ]
+          },
+          "steep_p4": {
+            "explained_pts_med_iqr": [
+              0.0388,
+              0.022,
+              0.0588
+            ],
+            "frac_of_benefit_med_95ci": [
+              0.086,
+              0.0,
+              0.238
+            ]
+          },
+          "delayed_p8": {
+            "explained_pts_med_iqr": [
+              0.0216,
+              0.0122,
+              0.0327
+            ],
+            "frac_of_benefit_med_95ci": [
+              0.048,
+              0.0,
+              0.132
+            ]
+          }
+        }
+      },
+      {
+        "scenario": "TRAILBLAZER_ALZ2_frontal_tau",
+        "observed_dT_suvr": 0.0041,
+        "se_dT_suvr": 0.0054,
+        "target_clinical_gap": 0.7,
+        "true_monotone_lower_bound": 0.0,
+        "power_family_uncertainty": {
+          "step_upper_p0": {
+            "explained_pts_med_iqr": [
+              0.0224,
+              0.0025,
+              0.0448
+            ],
+            "frac_of_benefit_med_95ci": [
+              0.032,
+              0.0,
+              0.143
+            ]
+          },
+          "linear_p1": {
+            "explained_pts_med_iqr": [
+              0.0112,
+              0.0013,
+              0.0224
+            ],
+            "frac_of_benefit_med_95ci": [
+              0.016,
+              0.0,
+              0.072
+            ]
+          },
+          "quadratic_p2": {
+            "explained_pts_med_iqr": [
+              0.0075,
+              0.0008,
+              0.0149
+            ],
+            "frac_of_benefit_med_95ci": [
+              0.011,
+              0.0,
+              0.048
+            ]
+          },
+          "steep_p4": {
+            "explained_pts_med_iqr": [
+              0.0045,
+              0.0005,
+              0.009
+            ],
+            "frac_of_benefit_med_95ci": [
+              0.006,
+              0.0,
+              0.029
+            ]
+          },
+          "delayed_p8": {
+            "explained_pts_med_iqr": [
+              0.0025,
+              0.0003,
+              0.005
+            ],
+            "frac_of_benefit_med_95ci": [
+              0.004,
+              0.0,
+              0.016
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "paired_pathway_ablations": {
+    "provenance": "SYNTHETIC_DIGITAL_BRAIN_NOT_HUMAN_DATA",
+    "rows": [
+      {
+        "ablation": "Sham_control_unchanged_M4",
+        "fixed_m18_B": 0.451,
+        "fixed_withheld_m15_18_rmse": 0.0,
+        "refit_multiplier": 1.0,
+        "refit_withheld_m15_18_rmse": 0.0,
+        "withheld_Q1_minus_Q4_tau_m18": 0.03387,
+        "tau_gap_ratio_vs_full": 1.0
+      },
+      {
+        "ablation": "Remove_Abeta_to_synapse_(M3a)",
+        "fixed_m18_B": 0.2706,
+        "fixed_withheld_m15_18_rmse": 0.1844,
+        "refit_multiplier": 2.224,
+        "refit_withheld_m15_18_rmse": 0.4332,
+        "withheld_Q1_minus_Q4_tau_m18": 0.03387,
+        "tau_gap_ratio_vs_full": 1.0
+      },
+      {
+        "ablation": "Remove_Abeta_to_tau_spread_(M2a)",
+        "fixed_m18_B": 0.2932,
+        "fixed_withheld_m15_18_rmse": 0.1225,
+        "refit_multiplier": 0.573,
+        "refit_withheld_m15_18_rmse": 0.1549,
+        "withheld_Q1_minus_Q4_tau_m18": 0.01129,
+        "tau_gap_ratio_vs_full": 0.333
+      },
+      {
+        "ablation": "Remove_both_local_links_(M1)",
+        "fixed_m18_B": 0.203,
+        "fixed_withheld_m15_18_rmse": 0.2477,
+        "refit_multiplier": 3.065,
+        "refit_withheld_m15_18_rmse": 0.7126,
+        "withheld_Q1_minus_Q4_tau_m18": 0.02107,
+        "tau_gap_ratio_vs_full": 0.622
+      },
+      {
+        "ablation": "Restored_M4_after_ablation",
+        "fixed_m18_B": 0.451,
+        "fixed_withheld_m15_18_rmse": 0.0,
+        "refit_multiplier": 1.0,
+        "refit_withheld_m15_18_rmse": 0.0,
+        "withheld_Q1_minus_Q4_tau_m18": 0.03387,
+        "tau_gap_ratio_vs_full": 1.0
+      }
+    ],
+    "key_lesson": "Refitting clinical weights on months 3-12 masks part of the clinical error when removing Abeta->tau propagation (M2a refit RMSE shrinks), exposing a replaceable assumption on clinical curves alone; the withheld regional Q1-Q4 tau PET contrast breaks the tie cleanly."
+  },
+  "corrected_model_recovery": {
+    "provenance": "SYNTHETIC_DIGITAL_BRAIN_NOT_HUMAN_DATA",
+    "seed": 20260428,
+    "reps_per_generator": 250,
+    "fix_applied": "Separate modality-specific multipliers (memory, tau PET, synaptic) + independent D/scale jitter.",
+    "designs": {
+      "D1_endpoint_only": {
+        "n_obs": 2,
+        "mean_accuracy": 0.0,
+        "mean_wrong": 0.0,
+        "mean_undecided": 1.0,
+        "out_of_class_false_local": 0.0
+      },
+      "D2_0_6_18_mem_regtau": {
+        "n_obs": 6,
+        "mean_accuracy": 0.2073,
+        "mean_wrong": 0.0113,
+        "mean_undecided": 0.7813,
+        "out_of_class_false_local": 0.004
+      },
+      "D3_plus_12m_visit": {
+        "n_obs": 9,
+        "mean_accuracy": 0.3033,
+        "mean_wrong": 0.0427,
+        "mean_undecided": 0.654,
+        "out_of_class_false_local": 0.002
+      },
+      "D4_plus_synaptic_marker": {
+        "n_obs": 8,
+        "mean_accuracy": 0.3,
+        "mean_wrong": 0.0253,
+        "mean_undecided": 0.6747,
+        "out_of_class_false_local": 0.012
+      }
+    }
+  }
+}

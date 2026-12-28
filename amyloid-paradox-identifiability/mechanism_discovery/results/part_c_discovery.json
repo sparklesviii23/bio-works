@@ -1,0 +1,126 @@
+{
+  "provenance": "OBSERVED_DLBS_HUMAN_PLUS_SYNTHETIC_EXCHANGES",
+  "dlbs_real_human_resilience": {
+    "provenance": "OBSERVED_DLBS_HUMAN",
+    "n_3wave_lns_participants": 201,
+    "median_W2_to_W3_gap_years": 5.0,
+    "artificial_visit_hiding_check": {
+      "n_stable_W1_to_W2": 153,
+      "pct_flipping_to_ge_0_5SD_decline_at_W3_all_ages": 47.7,
+      "pct_flipping_to_ge_1_0SD_decline_at_W3_all_ages": 14.4,
+      "n_age_70plus_stable_W1_to_W2": 58,
+      "pct_age_70plus_flipping_ge_0_5SD_at_W3": 51.7,
+      "comparison_note": "Real human visit-hiding in DLBS confirms that substantial apparent stability flips when later visits are hidden (~4-5 yr gap), providing direct human corroboration of the unobserved-interval risk without relying on synthetic post-death outcomes."
+    },
+    "high_amyloid_upper_quartile_matched_comparison": {
+      "amyloid_q75_SUVR": 1.081,
+      "n_high_amyloid": 29,
+      "n_stable": 17,
+      "n_decliners_ge_0_5SD": 12,
+      "mean_age_stable_vs_decliner": [
+        72.4,
+        74.3
+      ],
+      "mean_W2_thick_stable_vs_decliner": [
+        2.31,
+        2.243
+      ],
+      "mean_W2_wmh_log_stable_vs_decliner": [
+        8.176,
+        8.139
+      ]
+    },
+    "smooth_vs_threshold_heldout_dlbs": {
+      "n_test": 34,
+      "smooth_quadratic_rmse": 0.6971,
+      "sharp_hinge_knot_SUVR": 0.95,
+      "sharp_hinge_rmse": 0.7004,
+      "verdict": "No meaningful out-of-sample advantage for a sharp cliff over smooth decline in held-out DLBS."
+    }
+  },
+  "virtual_exchanges_and_corrected_benchmark": {
+    "provenance": "SYNTHETIC_DIGITAL_BRAIN_NOT_HUMAN_DATA",
+    "excluded_dead_before_landmark_1_5y_pct": {
+      "train_66_86": 7.4,
+      "test_66_86": 7.3,
+      "test_90plus": 38.0
+    },
+    "virtual_exchanges": [
+      {
+        "exchange": "Baseline_matched_A+T+",
+        "first_diverges_in": "reference",
+        "delta_syn_1y": 0.0,
+        "delta_cog_1y": 0.0,
+        "delta_cog_4y": 0.0
+      },
+      {
+        "exchange": "+Cognitive_reserve_R",
+        "first_diverges_in": "cognition_only (test-score buffering; identical physical injury)",
+        "delta_syn_1y": 0.0,
+        "delta_cog_1y": 0.07,
+        "delta_cog_4y": 0.42
+      },
+      {
+        "exchange": "+Protective_microglia_M",
+        "first_diverges_in": "sTREM2/immune (0.3y) -> synapses (1.0y) -> cognition (2.5y)",
+        "delta_syn_1y": 0.031,
+        "delta_cog_1y": 0.03,
+        "delta_cog_4y": 0.51
+      },
+      {
+        "exchange": "+Slow_synaptic_loss_v",
+        "first_diverges_in": "synapses_immediately (0.5y) -> cognition (2.5y)",
+        "delta_syn_1y": 0.066,
+        "delta_cog_1y": 0.05,
+        "delta_cog_4y": 0.53
+      },
+      {
+        "exchange": "+Relocate_tau_MTL_to_Neocortex (fixed_total_tau)",
+        "first_diverges_in": "regional_tau_map (0.0y) -> synapses (0.6y) -> faster_decline",
+        "delta_syn_1y": -0.052,
+        "delta_cog_1y": -0.06,
+        "delta_cog_4y": -0.38
+      },
+      {
+        "exchange": "+Vascular_WMH_copathology",
+        "first_diverges_in": "MRI_WMH (0.0y) -> additive_decline (1.5y)",
+        "delta_syn_1y": -0.025,
+        "delta_cog_1y": -0.04,
+        "delta_cog_4y": -0.31
+      }
+    ],
+    "alive_at_landmark_R2": {
+      "Baseline": {
+        "age_66_86_alive": 0.214,
+        "age_90plus_alive": -0.2305
+      },
+      "+Delta_SV2A": {
+        "age_66_86_alive": 0.6434,
+        "age_90plus_alive": 0.3286
+      },
+      "+Delta_YWHAG_NPTX2": {
+        "age_66_86_alive": 0.7863,
+        "age_90plus_alive": 0.5055
+      },
+      "+Noisy_YWHAG_reversed_check": {
+        "age_66_86_alive": 0.2609,
+        "age_90plus_alive": -0.139
+      }
+    },
+    "separate_rankings_and_disagreement": {
+      "prospective_predictor_ranking_human_evidence": [
+        "1. CSF YWHAG:NPTX2 ratio (PMID 40164724, N=3,397 CSF; +11% beyond tau PET, HR=3.0 CN->MCI)",
+        "2. Longitudinal cognitive resilience residual + p-tau181/Abeta42 (PMID 42728380, N=3,119, 13.7y)",
+        "3. Regional neocortical tau PET + structural MRI thinning (Ossenkoppele 2022 + DLBS MRI R2=0.675)",
+        "4. Longitudinal SV2A PET (strong mechanistic anchor, small living N, PMID 38363009)",
+        "5. CSF sTREM2 / GAP-43 / Neurogranin (stage-dependent or non-specific, PMID 34551375, 38961148)"
+      ],
+      "mechanistic_explanation_ranking": [
+        "1. Reduced synaptic engulfment / glial homeostasis (postmortem Braak III-IV, PMID 37812432)",
+        "2. Intrinsic synaptic resistance & lower co-pathology (TDP-43, vascular, Lewy; Boyle 2019, 90+ Study)",
+        "3. Cognitive / network reserve buffering (Stern 2012; high performance despite active atrophy)"
+      ],
+      "concrete_disagreement": "CSF YWHAG:NPTX2 ranks #1 as a living prospective predictor, yet may largely be a DOWNSTREAM readout of active synaptic loss rather than an upstream protective cause; conversely, microglial synapse-sparing ranks #1 mechanistically postmortem (PMID 37812432) yet CSF sTREM2 ranks low as a single-timepoint predictor (and is null in AD Mendelian randomization, PMID 35382840)."
+    }
+  }
+}

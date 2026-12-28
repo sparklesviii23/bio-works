@@ -1,0 +1,130 @@
+{
+  "provenance": "DIMENSIONLESS_THEORETICAL_PLUS_OBSERVED_NCT05738486",
+  "seed": 20260422,
+  "euler_lagrange_unit_check_max_err": 1.8711867580623043e-05,
+  "ctgov_nct05738486": {
+    "provenance": "OBSERVED_PUBLISHED_SUMMARY",
+    "nct_id": "NCT05738486",
+    "overall_status": "ACTIVE_NOT_RECRUITING",
+    "n_outcome_measures": 8,
+    "outcome_titles": [
+      "Percentage of Participants With Any Occurrence of Amyloid-Related Imaging Abnormality-Edema/Effusion (ARIA-E)",
+      "Percentage of Participants With Any Occurrence of ARIA-E",
+      "Change From Baseline in Brain Amyloid Plaque Deposition As Measured By Amyloid Positron Emission Tomography (PET) Scan",
+      "Percentage of Participants With Any Occurrence of Amyloid-Related Imaging Abnormality-Hemorrhage/Hemosiderin Deposits (ARIA-H)",
+      "Percentage of Participants With ARIA-H",
+      "Percentage of Participants With Maximum Severity of ARIA-E or ARIA-H",
+      "Pharmacokinetics (PK): Average Serum Concentration of Donanemab",
+      "Number of Participants With Anti-Drug Antibodies (ADAs) Against Donanemab, Including Treatment Emergent ADAs and Neutralizing Antibodies"
+    ],
+    "any_longitudinal_cognitive_outcome_registered": false,
+    "early_event_denominator_check_PMID_40063015": {
+      "first_aria_e_by_infusion_3_n": 144,
+      "total_aria_e_denominator_n": 247,
+      "exact_pct": 58.3,
+      "note": "58.3% is 144/247 AMONG participants with >=1 ARIA-E (NOT 58.3% of all treated participants; overall ARIA-E incidence is 24.4% in RCTs)."
+    },
+    "pooled_off_treatment_PMID_43150900": {
+      "median_reaccumulation_CL_per_yr": 2.4,
+      "ci95": [
+        2.2,
+        2.6
+      ],
+      "pct_stable_below_24_1_CL_at_w154": 89.0,
+      "pct_stable_extrapolated_w260": 67.0
+    }
+  },
+  "competing_vascular_analysis": {
+    "provenance": "OBSERVED_TRAILBLAZER_ALZ6_PLUS_COMPETING_DIMENSIONLESS_MODELS",
+    "competing_models_holdout": {
+      "M1_vascular_healing": {
+        "train_rmse": 0.0062,
+        "heldout_arm_dose_skipping_rmse": 0.0328,
+        "heldout_arm_preds_24_52_76": [
+          0.2188,
+          0.2188,
+          0.2188
+        ],
+        "heldout_w76_window_rmse": 0.007,
+        "predicted_std_w24_over_w76_ratio": 1.0
+      },
+      "M2_CAA_frailty_no_healing": {
+        "train_rmse": 0.0207,
+        "heldout_arm_dose_skipping_rmse": 0.0308,
+        "heldout_arm_preds_24_52_76": [
+          0.1885,
+          0.2196,
+          0.2273
+        ],
+        "heldout_w76_window_rmse": 0.0404,
+        "predicted_std_w24_over_w76_ratio": 0.882
+      },
+      "M3_cumulative_exposure": {
+        "train_rmse": 0.0305,
+        "heldout_arm_dose_skipping_rmse": 0.0323,
+        "heldout_arm_preds_24_52_76": [
+          0.1769,
+          0.2154,
+          0.2328
+        ],
+        "heldout_w76_window_rmse": 0.0514,
+        "predicted_std_w24_over_w76_ratio": 0.792
+      },
+      "M4_peak_clearance_rate": {
+        "train_rmse": 0.0087,
+        "heldout_arm_dose_skipping_rmse": 0.04,
+        "heldout_arm_preds_24_52_76": [
+          0.226,
+          0.226,
+          0.226
+        ],
+        "heldout_w76_window_rmse": 0.0093,
+        "predicted_std_w24_over_w76_ratio": 1.0
+      },
+      "M5_early_inflammatory_window": {
+        "train_rmse": 0.0034,
+        "heldout_arm_dose_skipping_rmse": 0.032,
+        "heldout_arm_preds_24_52_76": [
+          0.2093,
+          0.2213,
+          0.2219
+        ],
+        "heldout_w76_window_rmse": 0.0024,
+        "predicted_std_w24_over_w76_ratio": 0.952
+      }
+    },
+    "frailty_without_healing_early_20pct_share": 0.704,
+    "threshold_identifiability_verdict": "Existing 4-arm aggregate data do NOT uniquely separate vascular healing from heterogeneous CAA frailty (both predict low held-out error and strong early concentration) and do NOT identify a sharp biophysical threshold vs smooth hazard. Cumulative exposure (M3) is cleanly refuted because modified titration achieved similar plaque clearance with 35-42% lower ARIA-E.",
+    "decision_regret_table": [
+      {
+        "true_world": "M1_cascade + Healing_risk",
+        "optimal_curve": "early_front_loaded",
+        "regret_if_early": 0.0,
+        "regret_if_constant": 0.5496,
+        "regret_if_gradual": 0.9538
+      },
+      {
+        "true_world": "M2a_reversible + Healing_risk",
+        "optimal_curve": "gradual_ramp_up",
+        "regret_if_early": 0.2146,
+        "regret_if_constant": 0.0054,
+        "regret_if_gradual": 0.0
+      },
+      {
+        "true_world": "M2b_cum_direct + Frailty_risk",
+        "optimal_curve": "early_front_loaded",
+        "regret_if_early": 0.0,
+        "regret_if_constant": 0.3283,
+        "regret_if_gradual": 0.6238
+      },
+      {
+        "true_world": "M1_cascade + Cumulative_risk",
+        "optimal_curve": "early_front_loaded",
+        "regret_if_early": 0.0,
+        "regret_if_constant": 0.7588,
+        "regret_if_gradual": 1.1684
+      }
+    ],
+    "required_human_noninferiority_trial": "A 2-arm randomized head-to-head trial (standard vs gradual ramp-up) powered for 18-month CDR-SB and delayed-recall noninferiority (prespecified margin <= 0.15 CDR-SB points, ~N=1,200-1,500) with scheduled identical MRI surveillance and baseline CAA/APOE4 stratification."
+  }
+}

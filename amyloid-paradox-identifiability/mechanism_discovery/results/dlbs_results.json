@@ -1,0 +1,337 @@
+{
+  "provenance": "OBSERVED_DLBS_HUMAN",
+  "audit": {
+    "provenance": "OBSERVED_DLBS_HUMAN",
+    "dataset": "OpenNeuro ds004856 (Dallas Lifespan Brain Study)",
+    "n_participants_tsv": 464,
+    "modality_counts_by_wave": {
+      "amyloid": {
+        "1": 295,
+        "2": 180,
+        "3": 76
+      },
+      "tau": {
+        "2": 60,
+        "3": 124
+      },
+      "mri": {
+        "1": 464,
+        "2": 295,
+        "3": 190
+      },
+      "dms12_memory": {
+        "1": 463,
+        "2": 0,
+        "3": 0
+      }
+    },
+    "longitudinal_overlap": {
+      "paired_W2_W3_tau_PET": 30,
+      "paired_W2_W3_structural_MRI": 176,
+      "paired_W2_W3_DMS12_memory": 201,
+      "triple_W2_amy_tau_cog": 60
+    },
+    "biomarker_positivity_counts": {
+      "thresholds": {
+        "amyloid_GlobalSUVR": 1.11,
+        "tau_TemporalMetaSUVR": 1.22
+      },
+      "W2_A_plus": 39,
+      "W2_T_plus": 10,
+      "W2_A_plus_T_plus": 2,
+      "W3_A_plus_T_plus": 6
+    },
+    "wave_intervals_years": {
+      "W2_to_W3_cog_median_iqr": [
+        5.0,
+        4.0,
+        6.0
+      ],
+      "W2_to_W3_tau_median_iqr": [
+        5.0,
+        4.25,
+        5.0
+      ]
+    },
+    "ceiling_effects_W2": {
+      "MMSE_at_30_pct": 48.0,
+      "DMS12_at_max_pct": null
+    },
+    "duplicates_removed": {
+      "Amyloid_Wave1": 0,
+      "Amyloid_Wave2": 0,
+      "Amyloid_Wave3": 0,
+      "Tau_wave2": 0,
+      "Tau_wave3": 0,
+      "MRI_Global_W1": 0,
+      "MRI_Subcort_W1": 0,
+      "MRI_Global_W2": 0,
+      "MRI_Subcort_W2": 0,
+      "MRI_Global_W3": 0,
+      "MRI_Subcort_W3": 0,
+      "Cog_WorkingMemory_W1": 0,
+      "Cog_WorkingMemory_W2": 0,
+      "Cog_WorkingMemory_W3": 0
+    },
+    "upstream_schema_audit_note": "In OpenNeuro ds004856, Construct4_EpisodicMemory.xlsx contains WorkingMemory_W1/W2/W3 sheets (identical schema to Construct2_WorkingMemory.xlsx: CANTAB DMS12SecTot8 12-second delayed visual matching, SRMTot9 spatial recognition, LetNumSeqTot5, OSpanTot6, MMSE) rather than verbal paragraph recall. We therefore analyze DMS12SecTot8 and a standardized visual/recognition memory composite (DMS12 + SRM)."
+  },
+  "heldout_wave3_predictions": {
+    "provenance": "OBSERVED_DLBS_HUMAN",
+    "seed": 20260420,
+    "tasks": {
+      "wave3_memory_composite": {
+        "n_train": 79,
+        "n_test": 34,
+        "models": {
+          "M0_last_value": {
+            "n_test": 34,
+            "rmse": 0.5076,
+            "rmse_ci95": [
+              0.3932,
+              0.617
+            ],
+            "mae": 0.3779,
+            "r2": 0.6794,
+            "r2_ci95": [
+              0.3336,
+              0.8322
+            ],
+            "cal_slope": 0.883
+          },
+          "M1_demo_baseline": {
+            "n_test": 34,
+            "rmse": 0.5149,
+            "rmse_ci95": [
+              0.3893,
+              0.621
+            ],
+            "mae": 0.4012,
+            "r2": 0.6702,
+            "r2_ci95": [
+              0.3951,
+              0.8051
+            ],
+            "cal_slope": 1.266
+          },
+          "M2_longitudinal_reg": {
+            "n_test": 34,
+            "rmse": 0.5423,
+            "rmse_ci95": [
+              0.4324,
+              0.6375
+            ],
+            "mae": 0.4411,
+            "r2": 0.634,
+            "r2_ci95": [
+              0.3802,
+              0.7474
+            ],
+            "cal_slope": 1.185
+          },
+          "M3_cascade_model": {
+            "n_test": 34,
+            "rmse": 0.5266,
+            "rmse_ci95": [
+              0.4124,
+              0.6334
+            ],
+            "mae": 0.4122,
+            "r2": 0.6549,
+            "r2_ci95": [
+              0.4109,
+              0.7798
+            ],
+            "cal_slope": 1.336
+          }
+        }
+      },
+      "wave3_temporal_tau_SUVR": {
+        "n_train": 21,
+        "n_test": 9,
+        "models": {
+          "M0_last_value": {
+            "n_test": 9,
+            "rmse": 0.0357,
+            "rmse_ci95": [
+              0.0186,
+              0.0506
+            ],
+            "mae": 0.027,
+            "r2": 0.7967,
+            "r2_ci95": [
+              -1.2354,
+              0.9627
+            ],
+            "cal_slope": 0.918
+          },
+          "M1_demo_baseline": {
+            "n_test": 9,
+            "rmse": 0.0397,
+            "rmse_ci95": [
+              0.0184,
+              0.0613
+            ],
+            "mae": 0.0302,
+            "r2": 0.7476,
+            "r2_ci95": [
+              -2.445,
+              0.9449
+            ],
+            "cal_slope": 0.944
+          },
+          "M2_longitudinal_reg": {
+            "n_test": 9,
+            "rmse": 0.0409,
+            "rmse_ci95": [
+              0.0274,
+              0.0505
+            ],
+            "mae": 0.0349,
+            "r2": 0.7332,
+            "r2_ci95": [
+              -2.2879,
+              0.8695
+            ],
+            "cal_slope": 0.973
+          },
+          "M3_cascade_model": {
+            "n_test": 9,
+            "rmse": 0.0348,
+            "rmse_ci95": [
+              0.0243,
+              0.0428
+            ],
+            "mae": 0.0288,
+            "r2": 0.8071,
+            "r2_ci95": [
+              -1.5715,
+              0.9177
+            ],
+            "cal_slope": 1.057
+          }
+        }
+      },
+      "wave3_cortical_thickness_mm": {
+        "n_train": 71,
+        "n_test": 31,
+        "models": {
+          "M0_last_value": {
+            "n_test": 31,
+            "rmse": 0.1513,
+            "rmse_ci95": [
+              0.1244,
+              0.177
+            ],
+            "mae": 0.1257,
+            "r2": 0.0494,
+            "r2_ci95": [
+              -0.6959,
+              0.4313
+            ],
+            "cal_slope": 0.963
+          },
+          "M1_demo_baseline": {
+            "n_test": 31,
+            "rmse": 0.0966,
+            "rmse_ci95": [
+              0.0782,
+              0.1133
+            ],
+            "mae": 0.0813,
+            "r2": 0.6125,
+            "r2_ci95": [
+              0.2903,
+              0.7698
+            ],
+            "cal_slope": 0.828
+          },
+          "M2_longitudinal_reg": {
+            "n_test": 31,
+            "rmse": 0.0884,
+            "rmse_ci95": [
+              0.0726,
+              0.1042
+            ],
+            "mae": 0.074,
+            "r2": 0.6753,
+            "r2_ci95": [
+              0.464,
+              0.7868
+            ],
+            "cal_slope": 0.925
+          },
+          "M3_cascade_model": {
+            "n_test": 31,
+            "rmse": 0.0931,
+            "rmse_ci95": [
+              0.0759,
+              0.1069
+            ],
+            "mae": 0.078,
+            "r2": 0.6396,
+            "r2_ci95": [
+              0.3923,
+              0.7823
+            ],
+            "cal_slope": 0.86
+          }
+        }
+      }
+    }
+  },
+  "enigma_network_propagation": {
+    "provenance": "OBSERVED_DLBS_HUMAN_PLUS_ENIGMA_HCP",
+    "n_paired_tau_subjects": 30,
+    "n_matched_bilateral_DK_regions": 33,
+    "matched_regions": [
+      "caudalanteriorcingulate",
+      "caudalmiddlefrontal",
+      "cuneus",
+      "entorhinal",
+      "fusiform",
+      "inferiorparietal",
+      "inferiortemporal",
+      "isthmuscingulate",
+      "lateraloccipital",
+      "lateralorbitofrontal",
+      "lingual",
+      "medialorbitofrontal",
+      "middletemporal",
+      "parahippocampal",
+      "paracentral",
+      "parsopercularis",
+      "parsorbitalis",
+      "parstriangularis",
+      "pericalcarine",
+      "postcentral",
+      "posteriorcingulate",
+      "precentral",
+      "precuneus",
+      "rostralanteriorcingulate",
+      "rostralmiddlefrontal",
+      "superiorfrontal",
+      "superiorparietal",
+      "superiortemporal",
+      "supramarginal",
+      "frontalpole",
+      "temporalpole",
+      "transversetemporal",
+      "insula"
+    ],
+    "leave_one_subject_out_r": {
+      "local_only": 0.2496,
+      "ENIGMA_structural_SC": 0.2493,
+      "ENIGMA_functional_FC": 0.2414,
+      "uniform_global_mean": 0.2577
+    },
+    "leave_one_region_out_r": {
+      "local_only": 0.3253,
+      "ENIGMA_structural_SC": 0.315,
+      "ENIGMA_functional_FC": 0.3192,
+      "uniform_global_mean": 0.335,
+      "rewired_SC_null_mean": 0.3337,
+      "rewired_SC_null_p95": 0.3529,
+      "SC_vs_rewired_perm_p": 0.9851
+    }
+  }
+}

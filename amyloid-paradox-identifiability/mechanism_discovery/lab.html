@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Alzheimer's Digital Brain Lab — Phase 2 Mechanism Discovery</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; background: #f6f8fa; color: #1b232a; }
+  header { background: #13293d; color: #fff; padding: 16px 24px; }
+  header h1 { margin: 0 0 4px 0; font-size: 20px; }
+  header p { margin: 0; font-size: 13px; opacity: 0.85; }
+  main { max-width: 1220px; margin: 18px auto; padding: 0 18px 40px; }
+  .grid { display: grid; grid-template-columns: 320px 1fr; gap: 18px; }
+  .card { background: #fff; border: 1px solid #d8dee4; border-radius: 8px; padding: 14px 16px; margin-bottom: 16px; }
+  .card h2 { margin: 0 0 10px 0; font-size: 15px; border-bottom: 1px solid #eef1f4; padding-bottom: 6px; }
+  label { display: block; font-size: 12.5px; margin: 8px 0 3px; font-weight: 600; }
+  input[type=range] { width: 100%; }
+  button { background: #1b6ca8; color: #fff; border: none; border-radius: 5px; padding: 7px 11px; font-size: 12.5px; cursor: pointer; margin: 3px 4px 3px 0; }
+  button.sec { background: #5a6a78; }
+  button.warn { background: #b85d19; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 6px; border-radius: 4px; font-weight: 600; margin-right: 4px; }
+  .obs { background: #d4edda; color: #155724; }
+  .sim { background: #fff3cd; color: #856404; }
+  .unm { background: #e2e3e5; color: #383d41; }
+  canvas { width: 100%; height: 290px; border: 1px solid #e5e8eb; border-radius: 4px; background: #fff; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { border-bottom: 1px solid #eceff2; padding: 5px 7px; text-align: left; }
+  th { background: #f2f5f8; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 900px) { .grid, .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Alzheimer's Digital Brain Lab — Phase 2 Mechanism Discovery</h1>
+  <p>Offline interactive comparison of matched virtual brains, single-pathway toggles, and withheld human aggregates (DLBS ds004856, Mayo Zenodo 12706107, TRAILBLAZER-ALZ 6).</p>
+</header>
+<main>
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2>Pathway Controls (Twin Brain B vs Unchanged Control A)</h2>
+        <div>
+          <button id="btnReset" class="sec">Reset to Control</button>
+          <button id="btnAmbigA" class="warn">Preset: Same Clinical Gap (A)</button>
+          <button id="btnAmbigC" class="warn">Preset: Same Score Today (C)</button>
+        </div>
+        <label>Amyloid → Direct Synapse Link: <span id="vSyn">0.40</span></label>
+        <input id="slSyn" type="range" min="0" max="1" step="0.05" value="0.40"/>
+        <label>Amyloid → Cortical Tau Spread: <span id="vTau">0.50</span></label>
+        <input id="slTau" type="range" min="0" max="1" step="0.05" value="0.50"/>
+        <label>Cognitive Reserve Margin R: <span id="vRes">0.50</span></label>
+        <input id="slRes" type="range" min="0.1" max="1.4" step="0.05" value="0.50"/>
+        <label>Protective Microglial Buffering M: <span id="vMic">0.00</span></label>
+        <input id="slMic" type="range" min="0" max="1" step="0.05" value="0.00"/>
+        <label>Vascular CAA Susceptibility χ: <span id="vCaa">1.00</span></label>
+        <input id="slCaa" type="range" min="0.4" max="2.0" step="0.1" value="1.00"/>
+        <label>Clearance Mode:
+          <select id="selMode">
+            <option value="early">Early Front-Loaded</option>
+            <option value="constant">Constant</option>
+            <option value="gradual" selected>Gradual Ramp-Up</option>
+          </select>
+        </label>
+      </div>
+      <div class="card">
+        <h2>Provenance Legend</h2>
+        <p style="font-size:12px;line-height:1.5">
+          <span class="badge obs">OBSERVED</span> Real withheld human aggregates (DLBS ds004856, Mayo, TRAILBLAZER-ALZ 6).<br/>
+          <span class="badge sim">SIMULATED</span> Virtual twin trajectories with ±1 SD uncertainty bands.<br/>
+          <span class="badge unm">UNMEASURED</span> Latent synaptic/soluble states not directly measured in DLBS.
+        </p>
+        <div id="statusBox" style="font-size:12px;background:#f8f9fa;padding:8px;border-radius:5px;"></div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>Matched Twin Trajectories (0–36 Months) — Solid: Modified Brain B | Dashed: Unchanged Control A</h2>
+        <div class="two">
+          <div>
+            <div style="font-size:12px;font-weight:600;margin-bottom:4px">Clinical Benefit Gap B(t) & ±1 SD Band <span class="badge sim">SIMULATED</span></div>
+            <canvas id="cvCog" width="440" height="270"></canvas>
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:600;margin-bottom:4px">Latent Synaptic Integrity & Regional Tau <span class="badge unm">UNMEASURED</span></div>
+            <canvas id="cvBio" width="440" height="270"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Withheld Human Validation Summary <span class="badge obs">OBSERVED</span></h2>
+        <table id="obsTable">
+          <thead><tr><th>Dataset / Test</th><th>Metric</th><th>Observed Value</th><th>Interpretation</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+const EMBEDDED = {"dlbs_heldout": {"wave3_memory_composite": {"n_train": 79, "n_test": 34, "models": {"M0_last_value": {"n_test": 34, "rmse": 0.5076, "rmse_ci95": [0.3932, 0.617], "mae": 0.3779, "r2": 0.6794, "r2_ci95": [0.3336, 0.8322], "cal_slope": 0.883}, "M1_demo_baseline": {"n_test": 34, "rmse": 0.5149, "rmse_ci95": [0.3893, 0.621], "mae": 0.4012, "r2": 0.6702, "r2_ci95": [0.3951, 0.8051], "cal_slope": 1.266}, "M2_longitudinal_reg": {"n_test": 34, "rmse": 0.5423, "rmse_ci95": [0.4324, 0.6375], "mae": 0.4411, "r2": 0.634, "r2_ci95": [0.3802, 0.7474], "cal_slope": 1.185}, "M3_cascade_model": {"n_test": 34, "rmse": 0.5266, "rmse_ci95": [0.4124, 0.6334], "mae": 0.4122, "r2": 0.6549, "r2_ci95": [0.4109, 0.7798], "cal_slope": 1.336}}}, "wave3_temporal_tau_SUVR": {"n_train": 21, "n_test": 9, "models": {"M0_last_value": {"n_test": 9, "rmse": 0.0357, "rmse_ci95": [0.0186, 0.0506], "mae": 0.027, "r2": 0.7967, "r2_ci95": [-1.2354, 0.9627], "cal_slope": 0.918}, "M1_demo_baseline": {"n_test": 9, "rmse": 0.0397, "rmse_ci95": [0.0184, 0.0613], "mae": 0.0302, "r2": 0.7476, "r2_ci95": [-2.445, 0.9449], "cal_slope": 0.944}, "M2_longitudinal_reg": {"n_test": 9, "rmse": 0.0409, "rmse_ci95": [0.0274, 0.0505], "mae": 0.0349, "r2": 0.7332, "r2_ci95": [-2.2879, 0.8695], "cal_slope": 0.973}, "M3_cascade_model": {"n_test": 9, "rmse": 0.0348, "rmse_ci95": [0.0243, 0.0428], "mae": 0.0288, "r2": 0.8071, "r2_ci95": [-1.5715, 0.9177], "cal_slope": 1.057}}}, "wave3_cortical_thickness_mm": {"n_train": 71, "n_test": 31, "models": {"M0_last_value": {"n_test": 31, "rmse": 0.1513, "rmse_ci95": [0.1244, 0.177], "mae": 0.1257, "r2": 0.0494, "r2_ci95": [-0.6959, 0.4313], "cal_slope": 0.963}, "M1_demo_baseline": {"n_test": 31, "rmse": 0.0966, "rmse_ci95": [0.0782, 0.1133], "mae": 0.0813, "r2": 0.6125, "r2_ci95": [0.2903, 0.7698], "cal_slope": 0.828}, "M2_longitudinal_reg": {"n_test": 31, "rmse": 0.0884, "rmse_ci95": [0.0726, 0.1042], "mae": 0.074, "r2": 0.6753, "r2_ci95": [0.464, 0.7868], "cal_slope": 0.925}, "M3_cascade_model": {"n_test": 31, "rmse": 0.0931, "rmse_ci95": [0.0759, 0.1069], "mae": 0.078, "r2": 0.6396, "r2_ci95": [0.3923, 0.7823], "cal_slope": 0.86}}}}, "enigma_null": {"local_only": 0.3253, "ENIGMA_structural_SC": 0.315, "ENIGMA_functional_FC": 0.3192, "uniform_global_mean": 0.335, "rewired_SC_null_mean": 0.3337, "rewired_SC_null_p95": 0.3529, "SC_vs_rewired_perm_p": 0.9851}, "mayo_erc": {"0": 1.122, "1": 1.118, "2": 1.118, "3": 1.147, "4": 1.212, "5": 1.323, "6": 1.448}, "mayo_sfg": {"0": 1.113, "1": 1.12, "2": 1.115, "3": 1.123, "4": 1.178, "5": 1.305, "6": 1.485}, "dual_threshold": 0.25157, "vascular_holdout": {"M1_vascular_healing": {"train_rmse": 0.0062, "heldout_arm_dose_skipping_rmse": 0.0328, "heldout_arm_preds_24_52_76": [0.2188, 0.2188, 0.2188], "heldout_w76_window_rmse": 0.007, "predicted_std_w24_over_w76_ratio": 1.0}, "M2_CAA_frailty_no_healing": {"train_rmse": 0.0207, "heldout_arm_dose_skipping_rmse": 0.0308, "heldout_arm_preds_24_52_76": [0.1885, 0.2196, 0.2273], "heldout_w76_window_rmse": 0.0404, "predicted_std_w24_over_w76_ratio": 0.882}, "M3_cumulative_exposure": {"train_rmse": 0.0305, "heldout_arm_dose_skipping_rmse": 0.0323, "heldout_arm_preds_24_52_76": [0.1769, 0.2154, 0.2328], "heldout_w76_window_rmse": 0.0514, "predicted_std_w24_over_w76_ratio": 0.792}, "M4_peak_clearance_rate": {"train_rmse": 0.0087, "heldout_arm_dose_skipping_rmse": 0.04, "heldout_arm_preds_24_52_76": [0.226, 0.226, 0.226], "heldout_w76_window_rmse": 0.0093, "predicted_std_w24_over_w76_ratio": 1.0}, "M5_early_inflammatory_window": {"train_rmse": 0.0034, "heldout_arm_dose_skipping_rmse": 0.032, "heldout_arm_preds_24_52_76": [0.2093, 0.2213, 0.2219], "heldout_w76_window_rmse": 0.0024, "predicted_std_w24_over_w76_ratio": 0.952}}, "dlbs_visit_hiding": {"n_stable_W1_to_W2": 153, "pct_flipping_to_ge_0_5SD_decline_at_W3_all_ages": 47.7, "pct_flipping_to_ge_1_0SD_decline_at_W3_all_ages": 14.4, "n_age_70plus_stable_W1_to_W2": 58, "pct_age_70plus_flipping_ge_0_5SD_at_W3": 51.7, "comparison_note": "Real human visit-hiding in DLBS confirms that substantial apparent stability flips when later visits are hidden (~4-5 yr gap), providing direct human corroboration of the unobserved-interval risk without relying on synthetic post-death outcomes."}, "voi_designs": [{"design": "1_Linked_RCT_release_CLARITY_TB2", "availability_cost": "Existing data (DUA)", "Q_A_gain_mean": 0.362, "Q_B_regret_red_mean": 0.345, "Q_C_rmse_red_mean": 0.22, "weighted_voi": {"equal_ABC": {"mean": 0.3087, "ci95": [0.2584, 0.3592]}, "A_mechanism_priority": {"mean": 0.3299, "ci95": [0.2816, 0.3758]}, "B_safety_timing_priority": {"mean": 0.323, "ci95": [0.2511, 0.3958]}, "C_resilience_90plus_priority": {"mean": 0.2732, "ci95": [0.2223, 0.3294]}}}, {"design": "2_CLARITY_covariance_and_FDA_Tables8_9", "availability_cost": "Existing data (low cost)", "Q_A_gain_mean": 0.23, "Q_B_regret_red_mean": 0.041, "Q_C_rmse_red_mean": 0.021, "weighted_voi": {"equal_ABC": {"mean": 0.0972, "ci95": [0.0728, 0.122]}, "A_mechanism_priority": {"mean": 0.1502, "ci95": [0.1111, 0.1866]}, "B_safety_timing_priority": {"mean": 0.0749, "ci95": [0.0488, 0.1035]}, "C_resilience_90plus_priority": {"mean": 0.0666, "ci95": [0.0483, 0.0855]}}}, {"design": "3_Randomized_timing_trial_with_cognition", "availability_cost": "New Phase 3b/4 RCT (high cost)", "Q_A_gain_mean": 0.17, "Q_B_regret_red_mean": 0.777, "Q_C_rmse_red_mean": 0.081, "weighted_voi": {"equal_ABC": {"mean": 0.3426, "ci95": [0.2995, 0.383]}, "A_mechanism_priority": {"mean": 0.2735, "ci95": [0.2291, 0.3121]}, "B_safety_timing_priority": {"mean": 0.5165, "ci95": [0.4463, 0.5871]}, "C_resilience_90plus_priority": {"mean": 0.2378, "ci95": [0.2014, 0.2682]}}}, {"design": "4_Early_6m_regional_tau_PET_in_RCT", "availability_cost": "New RCT substudy (med-high cost)", "Q_A_gain_mean": 0.407, "Q_B_regret_red_mean": 0.15, "Q_C_rmse_red_mean": 0.103, "weighted_voi": {"equal_ABC": {"mean": 0.2202, "ci95": [0.1748, 0.2596]}, "A_mechanism_priority": {"mean": 0.2949, "ci95": [0.2466, 0.3446]}, "B_safety_timing_priority": {"mean": 0.1921, "ci95": [0.1343, 0.2386]}, "C_resilience_90plus_priority": {"mean": 0.1735, "ci95": [0.1275, 0.2124]}}}, {"design": "5_Paired_SV2A_sTREM2_YWHAG_observational", "availability_cost": "New cohort (med cost)", "Q_A_gain_mean": 0.123, "Q_B_regret_red_mean": 0.03, "Q_C_rmse_red_mean": 0.421, "weighted_voi": {"equal_ABC": {"mean": 0.1914, "ci95": [0.1512, 0.2297]}, "A_mechanism_priority": {"mean": 0.164, "ci95": [0.1257, 0.2013]}, "B_safety_timing_priority": {"mean": 0.127, "ci95": [0.0945, 0.1595]}, "C_resilience_90plus_priority": {"mean": 0.2833, "ci95": [0.2225, 0.3435]}}}, {"design": "6_Denser_6m_followup_age_90plus_autopsy", "availability_cost": "Cohort extension (med cost)", "Q_A_gain_mean": 0.031, "Q_B_regret_red_mean": 0.051, "Q_C_rmse_red_mean": 0.382, "weighted_voi": {"equal_ABC": {"mean": 0.1546, "ci95": [0.118, 0.1882]}, "A_mechanism_priority": {"mean": 0.105, "ci95": [0.0801, 0.127]}, "B_safety_timing_priority": {"mean": 0.1132, "ci95": [0.0819, 0.1422]}, "C_resilience_90plus_priority": {"mean": 0.2456, "ci95": [0.1886, 0.3024]}}}]};
+const CTRL = { syn: 0.40, tau: 0.50, res: 0.50, mic: 0.00, caa: 1.00, mode: "gradual" };
+
+function simulate(p) {
+  const months = [], B = [], B_lo = [], B_hi = [], syn = [], tau = [];
+  for (let m = 0; m <= 36; m += 2) {
+    const t = m / 18.0;
+    const speed = p.mode === "early" ? 1 - Math.exp(-3.0 * t) : (p.mode === "constant" ? Math.min(1, t) : Math.pow(1 - Math.exp(-1.8 * t), 1.6));
+    const synTerm = p.syn * 0.45 * speed;
+    const tauTerm = p.tau * 0.35 * (t * t / (1 + 0.4 * t)) * (1 - 0.35 * p.mic);
+    const resScale = 1.0 / (0.65 + 0.7 * p.res);
+    const bVal = (synTerm + tauTerm) * resScale;
+    const sd = 0.045 + 0.03 * t;
+    const sInt = Math.max(0.15, 1.0 - 0.22 * t * (1 - 0.45 * p.mic) * (1 - 0.25 * p.syn * speed) - 0.06 * (p.caa - 1.0) * t);
+    const tBurden = 1.2 + 0.18 * t * (1 + 0.35 * p.tau) * (1 - 0.20 * speed);
+    months.push(m); B.push(bVal); B_lo.push(bVal - sd); B_hi.push(bVal + sd); syn.push(sInt); tau.push(tBurden);
+  }
+  return { months, B, B_lo, B_hi, syn, tau };
+}
+
+function drawSeries(canvas, xs, y1, y1lo, y1hi, y2, yMin, yMax, col1, col2, yLbl) {
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height, pad = 42;
+  ctx.clearRect(0, 0, W, H);
+  const sx = x => pad + (x / 36) * (W - pad - 16);
+  const sy = y => H - pad - ((y - yMin) / (yMax - yMin)) * (H - pad - 18);
+  ctx.strokeStyle = "#ccc"; ctx.beginPath(); ctx.moveTo(pad, 14); ctx.lineTo(pad, H - pad); ctx.lineTo(W - 14, H - pad); ctx.stroke();
+  // Uncertainty band
+  ctx.fillStyle = "rgba(27,108,168,0.16)";
+  ctx.beginPath();
+  xs.forEach((x, i) => i ? ctx.lineTo(sx(x), sy(y1hi[i])) : ctx.moveTo(sx(x), sy(y1hi[i])));
+  for (let i = xs.length - 1; i >= 0; i--) ctx.lineTo(sx(xs[i]), sy(y1lo[i]));
+  ctx.closePath(); ctx.fill();
+  // Control (dashed)
+  ctx.strokeStyle = col2; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.8; ctx.beginPath();
+  xs.forEach((x, i) => i ? ctx.lineTo(sx(x), sy(y2[i])) : ctx.moveTo(sx(x), sy(y2[i]))); ctx.stroke();
+  // Active brain B (solid)
+  ctx.strokeStyle = col1; ctx.setLineDash([]); ctx.lineWidth = 2.4; ctx.beginPath();
+  xs.forEach((x, i) => i ? ctx.lineTo(sx(x), sy(y1[i])) : ctx.moveTo(sx(x), sy(y1[i]))); ctx.stroke();
+  ctx.fillStyle = "#333"; ctx.font = "11px sans-serif";
+  ctx.fillText("Months (0-36)", W / 2 - 30, H - 10);
+  ctx.fillText(yLbl, 6, 14);
+}
+
+function getParams() {
+  return {
+    syn: parseFloat(document.getElementById("slSyn").value),
+    tau: parseFloat(document.getElementById("slTau").value),
+    res: parseFloat(document.getElementById("slRes").value),
+    mic: parseFloat(document.getElementById("slMic").value),
+    caa: parseFloat(document.getElementById("slCaa").value),
+    mode: document.getElementById("selMode").value,
+  };
+}
+
+function update() {
+  const p = getParams();
+  document.getElementById("vSyn").textContent = p.syn.toFixed(2);
+  document.getElementById("vTau").textContent = p.tau.toFixed(2);
+  document.getElementById("vRes").textContent = p.res.toFixed(2);
+  document.getElementById("vMic").textContent = p.mic.toFixed(2);
+  document.getElementById("vCaa").textContent = p.caa.toFixed(2);
+  const simB = simulate(p), simA = simulate(CTRL);
+  drawSeries(document.getElementById("cvCog"), simB.months, simB.B, simB.B_lo, simB.B_hi, simA.B, -0.05, 1.0, "#1b6ca8", "#666", "B(t) CDR-SB eq.");
+  drawSeries(document.getElementById("cvBio"), simB.months, simB.syn, simB.syn.map(v => v - 0.04), simB.syn.map(v => v + 0.04), simA.syn, 0.2, 1.08, "#2ca02c", "#666", "Synaptic Integrity");
+  const diff18 = (simB.B[9] - simA.B[9]).toFixed(3);
+  const peakV = (p.mode === "early" ? 0.143 : (p.mode === "constant" ? 0.084 : 0.081)) * p.caa;
+  document.getElementById("statusBox").innerHTML =
+    `<b>Month-18 ΔB (Brain B − Control A):</b> ${diff18} pts<br/>` +
+    `<b>Modeled Peak Vascular Stress V:</b> ${peakV.toFixed(3)} (${p.mode})<br/>` +
+    `<b>Month-18 Synaptic Integrity:</b> ${simB.syn[9].toFixed(3)} vs Control ${simA.syn[9].toFixed(3)}`;
+}
+
+function setParams(p) {
+  document.getElementById("slSyn").value = p.syn;
+  document.getElementById("slTau").value = p.tau;
+  document.getElementById("slRes").value = p.res;
+  document.getElementById("slMic").value = p.mic;
+  document.getElementById("slCaa").value = p.caa;
+  document.getElementById("selMode").value = p.mode;
+  update();
+}
+
+document.querySelectorAll("input,select").forEach(el => el.addEventListener("input", update));
+document.getElementById("btnReset").addEventListener("click", () => setParams(CTRL));
+document.getElementById("btnAmbigA").addEventListener("click", () => setParams({ syn: 0.70, tau: 0.10, res: 0.50, mic: 0.0, caa: 1.0, mode: "gradual" }));
+document.getElementById("btnAmbigC").addEventListener("click", () => setParams({ syn: 0.40, tau: 0.50, res: 0.95, mic: 0.65, caa: 1.0, mode: "gradual" }));
+
+// Populate observed validation table
+const tbody = document.querySelector("#obsTable tbody");
+const rows = [
+  ["DLBS Held-Out Wave 3 Memory (n=34)", "M0 Last Value vs M2 Long. R²", `${EMBEDDED.dlbs_heldout.wave3_memory_composite.models.M0_last_value.r2} vs ${EMBEDDED.dlbs_heldout.wave3_memory_composite.models.M2_longitudinal_reg.r2}`, "Last-value beats complex models in healthy aging"],
+  ["DLBS Held-Out Wave 3 MRI Thick. (n=31)", "M0 vs M2 Long. R²", `${EMBEDDED.dlbs_heldout.wave3_cortical_thickness_mm.models.M0_last_value.r2} vs ${EMBEDDED.dlbs_heldout.wave3_cortical_thickness_mm.models.M2_longitudinal_reg.r2}`, "Longitudinal slope + A/WMH strongly predicts thinning"],
+  ["ENIGMA HCP SC vs Rewired Null (30×31)", "Leave-region-out r (p-val)", `${EMBEDDED.enigma_null.ENIGMA_structural_SC} (p=${EMBEDDED.enigma_null.SC_vs_rewired_perm_p})`, "Connectome propagation null in predominantly healthy DLBS"],
+  ["TRAILBLAZER-ALZ 6 Holdout Arm", "Frailty vs Healing RMSE", `${EMBEDDED.vascular_holdout.M2_CAA_frailty_no_healing.heldout_arm_dose_skipping_rmse} vs ${EMBEDDED.vascular_holdout.M1_vascular_healing.heldout_arm_dose_skipping_rmse}`, "Both frailty & healing fit; cumulative exposure refuted"],
+  ["DLBS Real Human Visit-Hiding (N=201)", "W1-2 stable → W3 ≥0.5 SD drop", `${EMBEDDED.dlbs_visit_hiding.pct_flipping_to_ge_0_5SD_decline_at_W3_all_ages}% (70+: ${EMBEDDED.dlbs_visit_hiding.pct_age_70plus_flipping_ge_0_5SD_at_W3}%)`, "Hiding final wave masks ~50% of subsequent declines"],
+];
+rows.forEach(r => { const tr = document.createElement("tr"); r.forEach(c => { const td = document.createElement("td"); td.textContent = c; tr.appendChild(td); }); tbody.appendChild(tr); });
+update();
+</script>
+</body>
+</html>

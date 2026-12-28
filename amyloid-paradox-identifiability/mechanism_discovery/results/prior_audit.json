@@ -1,0 +1,41 @@
+{
+  "provenance": "INFERRED_METHODOLOGICAL_AUDIT",
+  "prior_test_suites_verified": {
+    "trajectories/test_lab.py": "8/8 passed",
+    "trajectories/dual/test_dual.py": "12/12 passed",
+    "three_questions/test_three_questions.py": "5/5 passed",
+    "sex_difference_study/test_sex_difference.py": "4/4 passed"
+  },
+  "five_audited_issues": {
+    "1_arbitrary_two_region_weights": {
+      "prior_claim": "three_questions/part_a_mechanisms.py used fixed w_q1=0.85, w_q4=0.12 to generate Q1>Q4 divergence.",
+      "verdict": "CIRCULAR_PRIOR_ASSUMPTION",
+      "correction": "Replaced in dlbs_experiment.py with measured human ENIGMA HCP 68x68 Desikan-Killiany structural (SC) and functional (FC) connectomes tested against distance, no-connection, and 200 degree-preserving rewired nulls on real DLBS Wave 2->3 regional tau PET."
+    },
+    "2_scaled_template_recovery_and_bic": {
+      "prior_claim": "part_a_mechanisms.py fitted a single shared scalar multiplier alpha_hat across cognition, tau PET, and synaptic protein simultaneously, and gave D1 only n_obs=2.",
+      "verdict": "OVERCONSTRAINED_SHARED_MULTIPLIER",
+      "correction": "Replaced in part_a_discovery.py with modality-specific nuisance amplitudes/noise scales, independent parameter variation, and realistic out-of-class generators."
+    },
+    "3_tau_integral_lower_bound": {
+      "prior_claim": "part_a_mechanisms.py treated (1/3)*tau*dT (quadratic path) as the lower bound of tau-explained clinical benefit.",
+      "verdict": "MATHEMATICALLY_FALSE_AS_UNIVERSAL_MINIMUM",
+      "proof_counterexample": "For any monotone path Delta_T(t) = dT*(t/tau)^p (p >= 1), area = tau*dT/(p+1) -> 0 as p -> inf (and delayed step rises near t=tau have arbitrarily small area). Thus the true monotone lower bound is 0, not (1/3)*tau*dT. Power-family sensitivity (beta=4, dT=0.025, tau=1.5): {\"p=0.5\": 0.1, \"p=1\": 0.075, \"p=2\": 0.05, \"p=4\": 0.03, \"p=8\": 0.01667, \"p=16\": 0.00882}",
+      "correction": "Replaced with true monotone interval [0, tau*dT], power-family sensitivity (p=1,2,4,8), and propagated uncertainty in both dT and beta."
+    },
+    "4_vascular_and_biomarker_assumptions_plus_landmark_survival": {
+      "prior_claim": "part_b_clearance.py encoded a single vascular healing law as the reason for 58.3% early ARIA-E; part_c_resilience.py did not filter out individuals with t_death <= 1.5 yr before scoring landmark predictions.",
+      "verdict": "ENCODED_ASSUMPTIONS_AND_LANDMARK_FILTER_BUG",
+      "quantified_bug_impact": {
+        "est_dead_before_landmark_1_5y_age66_86_pct": 6.9,
+        "est_dead_before_landmark_1_5y_age90plus_pct": 36.2
+      },
+      "correction": "Part B now pits 5 competing vascular models (including heterogeneous CAA frailty/depletion of susceptibles without healing); Part C strictly filters alive & observable subjects at landmark t_pred and reverses assumed biomarker weights."
+    },
+    "5_hardcoded_voi_scores_and_22_9_near_death_claim": {
+      "prior_claim": "unified_decision.json hard-coded composite scores 9.2/10 and 6.4/10; 22.9% false resilience near death was simulation-only.",
+      "verdict": "HARDCODED_SCORES_AND_SIMULATION_ONLY_ERROR",
+      "correction": "Replaced with Monte Carlo Value-of-Information across 6 concrete designs (with weight sensitivity & uncertainty) and real human artificial visit-hiding validation in DLBS Wave 1->2->3."
+    }
+  }
+}
