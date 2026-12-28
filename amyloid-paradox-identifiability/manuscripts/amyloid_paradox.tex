@@ -1,0 +1,215 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{enumitem}
+
+\definecolor{accent}{HTML}{1B4F72}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{The Amyloid Paradox in Alzheimer's Disease:\\
+A Parameter-Free Slowing Ceiling, Competing-Mortality Prevalence, and Causal Identifiability}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two persistent empirical puzzles define the debate over the amyloid cascade hypothesis in Alzheimer's disease (AD). First, 24--44\% of cognitively unimpaired older adults harbor substantial cerebral amyloid-$\beta$ (A$\beta$) pathology on positron-emission tomography (PET) or cerebrospinal fluid (CSF) testing. Second, potent anti-amyloid monoclonal antibodies that remove most fibrillar plaque over 18 months slow clinical progression by only 22--36\%, while slower or non-plaque-clearing agents yield null or borderline results. These findings are frequently interpreted as evidence against a causal role for amyloid. Here we analyze both phenomena within a unified mathematical framework and formally verify every theorem in Lean~4 with Mathlib.
+
+We establish three principal results. First (\textbf{Theorem~AM1}), in any two-stage autonomous cascade $\dot{T} = \alpha A + \lambda T$, $\dot{Y} = \beta T$ ($\lambda \ge 0$) where baseline tau $T_0$ accumulated over $D > 0$ years of silent preclinical amyloid exposure prior to randomization, instantaneous 100\% amyloid clearance over a trial of duration $\tau$ yields relative clinical slowing strictly bounded by the parameter-free ceiling $\mathrm{RCS}(\tau; D, \lambda) < \tau / (2D + \tau)$ for all $\lambda > 0$. Over $\tau = 1.5$\,yr, this ceiling equals 27.3\% at $D = 2$\,yr and 20.0\% at $D = 3$\,yr, matching CLARITY~AD (lecanemab, 27.1\%) and TRAILBLAZER-ALZ~2 (donanemab, 28.9\% combined; 35.6\% low/medium tau) without invoking amyloid non-causality. Gradual clearance kinetics (\textbf{Theorem~AM7}) and non-AD co-pathologies accounting for $\omega \approx 50.8\%$ of dementia-attributable neuropathological risk (\textbf{Theorem~AM8}) depress achievable slowing further. Second (\textbf{Theorems~AM2--AM3}), under preclinical lag $L$ and competing non-AD mortality rate $\mu$, a fraction $1 - e^{-\mu L}$ of amyloid-positive individuals die cognitively normal even under 100\% causal penetrance (38.1\% at $\mu = 0.04\,\mathrm{yr}^{-1}$, $L = 12$\,yr), with higher cognitive reserve strictly lengthening the asymptomatic window. Third (\textbf{Theorems~AM4--AM6}), cross-sectional observational data on $(A, T, Y)$ cannot distinguish a causal cascade from a confounded bystander or a protective amyloid sink because all three generate identical $3 \times 3$ covariance matrices, whereas amyloid-lowering interventions separate them by sign alone; moreover, explaining observed lecanemab and donanemab benefits solely through ARIA-E functional unblinding requires per-patient assessment bias exceeding $4.13$ and $3.20$ CDR-SB points, respectively (1.3--2.5 times total 18-month placebo decline). Together, these results show that neither asymptomatic plaque prevalence nor 22--36\% 18-month slowing refutes an upstream causal role for amyloid; rather, both are quantitative consequences of intervening late in a two-stage cascade with competing mortality and mixed pathology.
+\end{abstract}
+
+\section{Introduction}
+
+The amyloid cascade hypothesis posits that cerebral accumulation of amyloid-$\beta$ (A$\beta$) initiates downstream tauopathy, synaptic dysfunction, and progressive cognitive decline \citep{Hardy1992,Jack2013}. Yet three decades of biomarker epidemiology and randomized clinical trials have produced an apparent paradox. Large pooled biomarker cohorts demonstrate that 24\% of cognitively unimpaired individuals overall---and up to 44\% by age 90---exhibit abnormal cerebral amyloid \citep{Jansen2015,Jansen2022}. Conversely, when rapid plaque-clearing monoclonal antibodies (lecanemab and donanemab) remove most fibrillar A$\beta$ over 18 months in early symptomatic AD, clinical decline on the Clinical Dementia Rating--Sum of Boxes (CDR-SB) slows by only 27--36\% \citep{vanDyck2023,Sims2023}, whereas slower or monomer-directed antibodies (gantenerumab and solanezumab) fail to achieve statistical significance \citep{Bateman2023,Sperling2023,Salloway2021}.
+
+This divergence has motivated three competing mechanistic interpretations:
+\begin{enumerate}[nosep]
+  \item \emph{Causal cascade with downstream decoupling ($H_{\mathrm{cascade}}$):} A$\beta$ initiates or accelerates tauopathy, but once tau becomes self-propagating or abundant, removing A$\beta$ can only prevent \emph{new} tau seeding while preexisting tau continues to drive decline.
+  \item \emph{Confounded bystander ($H_{\mathrm{bystander}}$):} An upstream aging or vascular process $U$ independently drives both A$\beta$ deposition and tau-mediated neurodegeneration, leaving A$\beta$ without causal effect on cognition.
+  \item \emph{Protective sink ($H_{\mathrm{sink}}$):} Fibrillar A$\beta$ plaques sequester toxic species and partially buffer downstream tauopathy ($\eta > 0$), so clearing plaques should worsen cognition.
+\end{enumerate}
+
+The purpose of this study is to establish exactly what mathematics permits one to infer from these observations. We derive eight theorems (\texttt{AM1--AM8}), verify every proof mechanically in Lean~4 with Mathlib (zero unproven obligations, standard axioms only), and evaluate each bound against published Phase~3 trial and cohort summaries verified directly against NCBI PubMed records.
+
+\section{Mathematical Framework and Main Theorems}
+
+\subsection{Two-Stage Autonomous Cascade and Parameter-Free Slowing Ceiling}
+
+Consider a two-stage continuous-time cascade describing amyloid burden $A(t) \ge 0$, downstream tau pathology $T(t) \ge 0$, and cumulative cognitive decline $Y(t)$:
+\begin{equation}
+  \dot{T}(t) = \alpha A(t) + \lambda T(t), \qquad T(0) = T_0 \ge 0, \qquad
+  \dot{Y}(t) = \beta T(t), \qquad Y(0) = Y_0,
+  \label{eq:cascade}
+\end{equation}
+where $\alpha > 0$ couples amyloid to tau seeding, $\lambda \ge 0$ is the autonomous tau self-amplification rate, and $\beta > 0$ couples tau burden to cognitive decline. Under placebo, $A(t) \equiv A_0 > 0$ over trial duration $\tau > 0$. Under an idealized instantaneous intervention removing a fraction $\delta \in (0, 1]$ of amyloid at $t = 0$, $A(t) \equiv (1 - \delta) A_0$. Relative clinical slowing is defined as
+\begin{equation}
+  \mathrm{RCS} \;:=\; 1 - \frac{\Delta Y_{\mathrm{treat}}(\tau)}{\Delta Y_{\mathrm{placebo}}(\tau)}.
+  \label{eq:rcs_def}
+\end{equation}
+
+\begin{theorem}[AM1: Exact Slowing Formula and Parameter-Free Ceiling]
+\label{thm:am1}
+For $\lambda > 0$, the exact solution of \eqref{eq:cascade} yields
+\begin{equation}
+  \mathrm{RCS}(\tau; T_0, \delta, \lambda)
+  = \frac{\delta\,\alpha A_0\,(e^{\lambda\tau} - 1 - \lambda\tau)}
+         {\lambda T_0 (e^{\lambda\tau} - 1) + \alpha A_0 (e^{\lambda\tau} - 1 - \lambda\tau)},
+  \label{eq:am1_exact}
+\end{equation}
+which is strictly decreasing in baseline tau $T_0$ (\texttt{am1\_strictAnti\_in\_T0}). Moreover, if baseline tau accumulated from $T(-D) = 0$ over $D > 0$ years of silent preclinical amyloid exposure $A_0$, so that $T_0 = (\alpha A_0 / \lambda)(e^{\lambda D} - 1)$, then $\alpha$, $\beta$, and $A_0$ cancel identically and for \emph{all} $\lambda > 0$, $D > 0$, $\tau > 0$, and $\delta \in (0, 1]$,
+\begin{equation}
+  \mathrm{RCS}(\tau; D, \delta, \lambda)
+  = \frac{\delta\,(e^{\lambda\tau} - 1 - \lambda\tau)}
+         {(e^{\lambda D} - 1)(e^{\lambda\tau} - 1) + (e^{\lambda\tau} - 1 - \lambda\tau)}
+  \;<\; \frac{\delta\,\tau}{2D + \tau}
+  \;\le\; \frac{\tau}{2D + \tau}.
+  \label{eq:am1_ceiling}
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof sketch (formally verified in \texttt{CascadeCeiling.lean})]
+Setting $u = \lambda D > 0$ and $v = \lambda \tau > 0$, the strict inequality in \eqref{eq:am1_ceiling} is equivalent to $2u(e^v - 1 - v) < v(e^u - 1)(e^v - 1)$. By convexity of $e^x$, $u < e^u - 1$ for all $u > 0$. Defining $g(v) = (v - 2)e^v + v + 2$, one verifies $g(0) = g'(0) = 0$ and $g''(v) = v e^v > 0$ on $(0, \infty)$, whence $g(v) > 0$ and $2(e^v - 1 - v) < v(e^v - 1)$. Multiplying the two strict inequalities yields the bound.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:am1} is entirely free of biological rate constants ($\alpha$, $\beta$, $\lambda$, $A_0$). Even if amyloid is 100\% causal for AD tauopathy and an antibody instantaneously eliminates 100\% of amyloid at randomization ($\delta = 1$), an 18-month trial ($\tau = 1.5$\,yr) initiated after $D = 2$\,yr of prior tau accumulation cannot exceed $1.5 / (4 + 1.5) = 27.3\%$ relative slowing; after $D = 3$\,yr, the ceiling drops to $20.0\%$; and after $D = 5$\,yr, to $13.0\%$. Autonomous tau amplification ($\lambda > 0$) depresses slowing strictly below this ceiling.
+\end{remark}
+
+\begin{theorem}[AM7: Gradual Exponential Clearance Penalty]
+\label{thm:am7}
+Under linear accumulation ($\lambda = 0$) and gradual exponential amyloid clearance $A(t) = A_0 e^{-\kappa t}$ with finite clearance rate $\kappa > 0$, the effective clearance fraction over duration $\tau > 0$ is
+\begin{equation}
+  \delta_{\mathrm{eff}}(\kappa, \tau)
+  = 1 - \frac{2(\kappa\tau - 1 + e^{-\kappa\tau})}{(\kappa\tau)^2}
+  \in (0, 1),
+\end{equation}
+so $\mathrm{RCS}_{\mathrm{gradual}}(\kappa, D, \tau) = \delta_{\mathrm{eff}}(\kappa, \tau)\,\tau / (2D + \tau)$ lies strictly below the instantaneous ceiling $\tau / (2D + \tau)$.
+\end{theorem}
+
+\begin{theorem}[AM8: Mixed-Pathology Attenuation Ceiling]
+\label{thm:am8}
+Suppose total placebo cognitive decline decomposes additively as $\Delta Y_{\mathrm{tot}} = \Delta Y_{\mathrm{AD}} + \Delta Y_{\mathrm{other}}$ with $\Delta Y_{\mathrm{AD}} > 0$, $\Delta Y_{\mathrm{other}} \ge 0$, and non-AD share $\omega := \Delta Y_{\mathrm{other}} / \Delta Y_{\mathrm{tot}} \in [0, 1)$. If an anti-amyloid therapy slows only $\Delta Y_{\mathrm{AD}}$ by $\mathrm{RCS}_{\mathrm{AD}}$, then overall clinical slowing satisfies
+\begin{equation}
+  \mathrm{RCS}_{\mathrm{tot}} = (1 - \omega)\,\mathrm{RCS}_{\mathrm{AD}}
+  \;\le\; (1 - \omega)\,\frac{\tau}{2D + \tau}.
+\end{equation}
+\end{theorem}
+
+\subsection{Asymptomatic Amyloid Prevalence and Cognitive Reserve}
+
+\begin{theorem}[AM2--AM3: Competing Mortality and Cognitive Reserve]
+\label{thm:am23}
+Let an amyloid-positive individual face a constant non-AD competing mortality hazard $\mu > 0$ during a deterministic preclinical amyloid-to-symptom lag $L > 0$. Even when amyloid is 100\% causal, the probability of dying cognitively unimpaired is $P_{\mathrm{asymp}}(\mu, L) = 1 - e^{-\mu L} \in (0, 1)$, strictly increasing in both $\mu$ and $L$. If symptoms manifest when quadratic cumulative loss $\frac{1}{2} c t^2$ ($c > 0$) crosses a cognitive reserve threshold $R > 0$, so $L(R) = \sqrt{2R/c}$, then higher reserve $R_2 > R_1 > 0$ strictly increases both $L(R)$ and $P_{\mathrm{asymp}}(\mu, L(R))$.
+\end{theorem}
+
+\subsection{Cross-Sectional Non-Identifiability, Interventional Separation, and ARIA-E Tipping Bounds}
+
+\begin{theorem}[AM4--AM5: Observational Equivalence and Interventional Separation]
+\label{thm:am45}
+Consider the three linear structural models on $(A, T, Y)$ with mutually independent zero-mean innovations:
+\begin{align*}
+  H_{\mathrm{cascade}} &: \; A = \varepsilon_A,\;\; T = c A + \varepsilon_T,\;\; Y = \beta T + \varepsilon_Y \quad (c > 0),\\
+  H_{\mathrm{bystander}} &: \; A = U + \tilde{\varepsilon}_A,\;\; T = \gamma U + \tilde{\varepsilon}_T,\;\; Y = \beta T + \varepsilon_Y,\\
+  H_{\mathrm{sink}} &: \; A = U + \hat{\varepsilon}_A,\;\; T = \gamma U - \eta A + \hat{\varepsilon}_T,\;\; Y = \beta T + \varepsilon_Y \quad (\eta > 0).
+\end{align*}
+For every strictly positive cascade parameter tuple $(v_A, c, v_T, \beta, v_Y)$, there exist strictly positive variance and coupling parameters for both $H_{\mathrm{bystander}}$ and $H_{\mathrm{sink}}$ (with $\eta = c/2 > 0$) that induce the \emph{exact same} $3 \times 3$ joint covariance matrix $\Sigma(A, T, Y)$ (verified in \texttt{CausalIdentifiability.lean}). Under an amyloid-lowering intervention $\mathrm{do}(A \mapsto A - \Delta)$ ($\Delta > 0$, $\beta > 0$), however, the three models separate strictly by sign:
+\begin{equation}
+  \Delta E_{\mathrm{cascade}}[Y] = -\beta c \Delta \;<\; 0 = \Delta E_{\mathrm{bystander}}[Y] \;<\; \beta \eta \Delta = \Delta E_{\mathrm{sink}}[Y].
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[AM6: ARIA-E Functional-Unblinding Tipping Point]
+\label{thm:am6}
+Let $p_T$ and $p_C < p_T$ denote treatment and placebo ARIA-E incidences, and let $\Delta_{\mathrm{obs}} > 0$ be the observed CDR-SB advantage. If ARIA-E induces at most a per-patient assessment or differential-dropout bias $B \ge 0$, then $(p_T - p_C) B \ge \Delta_{\mathrm{obs}}$ holds if and only if
+\begin{equation}
+  B \;\ge\; B^* \;:=\; \frac{\Delta_{\mathrm{obs}}}{p_T - p_C}.
+\end{equation}
+\end{theorem}
+
+\section{Empirical Evaluation Against Verified Clinical Studies}
+
+All clinical summary statistics were extracted directly from NCBI PubMed XML records and archived in \texttt{data/published\_trials.json}. Table~\ref{tab:trials} compares eight Phase~3 anti-amyloid trial cohorts against the \texttt{AM1}, \texttt{AM6}, and \texttt{AM8} bounds.
+
+\begin{table}[t]
+\centering
+\caption{Phase~3 anti-amyloid trial outcomes compared against the AM1 slowing ceiling and AM6 ARIA-E tipping point. All clinical figures verified directly from PubMed XML records.}
+\label{tab:trials}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Trial (Drug) & PMID & $N$ & $\tau$ (yr) & Obs.\ RCS & Clearance & $D_{\max}$ (yr) & $B^*$ \\
+\midrule
+TRAILBLAZER-ALZ~2 Low/Med Tau (Donanemab) & 37459141 & 1,182 & 1.46 & +35.6\% & Rapid & 1.32 & 3.06 \\
+TRAILBLAZER-ALZ~2 Combined (Donanemab)    & 37459141 & 1,736 & 1.46 & +28.9\% & Rapid & 1.80 & 3.20 \\
+CLARITY AD (Lecanemab)                    & 36449413 & 1,795 & 1.50 & +27.1\% & Rapid & 2.02 & 4.13 \\
+EMERGE High Dose (Aducanumab)             & 35542991 & 1,638 & 1.50 & +22.0\% & Partial & 2.66 & ---  \\
+GRADUATE I (Gantenerumab)                 & 37966285 &   985 & 2.23 &  +8.5\% & Slow & 12.02 & --- \\
+GRADUATE II (Gantenerumab)                & 37966285 &   980 & 2.23 &  +6.3\% & Slow & 16.56 & --- \\
+ENGAGE High Dose (Aducanumab)             & 35542991 & 1,647 & 1.50 &  $-$2.0\% & Partial & ---  & ---  \\
+A4 Preclinical (Solanezumab)              & 37458272 & 1,169 & 4.62 & $-$26.5\% & None & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig1_cascade_ceiling_and_trials.pdf}
+  \caption{\textbf{A.} Parameter-free 18-month slowing ceiling $\tau/(2D+\tau)$ (AM1), autonomous tau amplification ($\lambda > 0$), and mixed-pathology attenuation (AM8, $\omega = 0.51$) versus landmark trial outcomes. \textbf{B.} Phase~3 anti-amyloid trials grouped by plaque clearance kinetics.}
+  \label{fig:ceiling}
+\end{figure}
+
+\paragraph{1. Rapid plaque clearance saturates the AM1 ceiling.}
+As shown in Figure~\ref{fig:ceiling}, the three rapid, near-complete plaque-clearing cohorts---TRAILBLAZER-ALZ~2 low/medium tau (+35.6\% on CDR-SB; +35.1\% on iADRS), TRAILBLAZER-ALZ~2 combined (+28.9\% CDR-SB; +22.3\% iADRS), and CLARITY~AD (+27.1\% CDR-SB)---fall squarely inside the AM1 band corresponding to $D \in [1.3, 2.0]$\,yr of active preclinical tau accumulation prior to trial entry. Moreover, TRAILBLAZER-ALZ~2 directly confirms the stage-monotonicity prediction of Theorem~\ref{thm:am1}: adding the 552 high-tau participants (31.8\% of the cohort) reduced CDR-SB slowing from 35.6\% to 28.9\% (and iADRS slowing from 35.1\% to 22.3\%). Conversely, GRADUATE~I and~II achieved slow, incomplete plaque clearance (only 28.0\% and 26.8\% reaching amyloid negativity over 116 weeks \citep{Bateman2023}). Under Theorem~\ref{thm:am7}, an amyloid clearance half-life of 1.0--2.0\,yr reduces 18-month effective clearance $\delta_{\mathrm{eff}}$ to 15--27\%, compressing achievable slowing to 4--7\%---matching the observed 6.3--8.5\% point estimates. Solanezumab in A4 did not clear fibrillar plaques (+11.6 vs.\ +19.3 Centiloids \citep{Sperling2023}) and produced no clinical slowing.
+
+\paragraph{2. Competing mortality and tau staging resolve asymptomatic amyloid prevalence.}
+In the Amyloid Biomarker Study \citep{Jansen2015,Jansen2022} ($N = 19{,}097$ across 85 cohorts), abnormal amyloid prevalence in cognitively unimpaired adults is 24\% overall, rising from 10\% at age 50 to 44\% at age 90. By Theorem~\ref{thm:am23} (Figure~\ref{fig:lag}A), a preclinical lag of $L = 10\text{--}15$\,yr combined with typical older-adult non-AD mortality ($\mu = 0.04\text{--}0.06\,\mathrm{yr}^{-1}$) implies that 33--59\% of amyloid-positive individuals die cognitively unimpaired even if amyloid is 100\% causal. Consistent with a two-stage cascade in which tau is the proximal driver, Ossenkoppele et al.\ \citep{Ossenkoppele2022} ($N = 1{,}325$ cognitively unimpaired; Figure~\ref{fig:lag}B) observed progression-to-MCI hazard ratios of $19.2$ (95\% CI 10.9--33.7) for $\mathrm{A+T_{NEO}+}$ and $14.6$ (8.1--26.4) for $\mathrm{A+T_{MTL}+}$, compared with only $2.4$ (1.4--4.3) for $\mathrm{A+T-}$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig2_asymptomatic_lag_and_reserve.pdf}
+  \caption{\textbf{A.} Fraction of amyloid-positive individuals dying cognitively unimpaired under 100\% causal penetrance as a function of preclinical lag $L$ and competing mortality $\mu$ (AM2). \textbf{B.} Progression-to-MCI hazard ratios across AT PET profiles in cognitively unimpaired adults ($N=1{,}325$, Ossenkoppele et al.\ 2022).}
+  \label{fig:lag}
+\end{figure}
+
+\paragraph{3. Interventional sign rules out pure bystander and sink models; ARIA-E tipping points are large.}
+In our explicitly labeled synthetic covariance benchmark ($N = 200{,}000$; tagged \texttt{SYNTHETIC\_CASCADE\_BENCHMARK} in \texttt{results/amyloid\_analysis.json}), the Lean-verified \texttt{AM4} constructions for $H_{\mathrm{cascade}}$, $H_{\mathrm{bystander}}$, and $H_{\mathrm{sink}}$ matched all six covariance entries within Monte Carlo error ($\max|\Delta \hat{\Sigma}| \le 0.0088$), while yielding opposite-sign interventional effects ($\Delta Y = -0.90$, $0.00$, and $+0.45$, respectively). Empirically, the reproducible positive slowing across rapid plaque-clearing trials rejects $H_{\mathrm{sink}}$ and strongly disfavors pure $H_{\mathrm{bystander}}$. Under Theorem~\ref{thm:am6} (Figure~\ref{fig:tipping}A), attributing the entire CDR-SB benefit to ARIA-E functional unblinding or differential dropout would require an average per-patient bias of $B^* = 450/109 = 4.13$ CDR-SB points in CLARITY~AD (2.49 times total 18-month placebo decline of 1.66) and $B^* = 700/219 = 3.20$ points in TRAILBLAZER-ALZ~2 combined (1.32 times total placebo decline of 2.42). While partial unblinding bias cannot be excluded without patient-level sensitivity records, explaining 100\% of the signal through ARIA-E alone requires implausibly extreme distortion.
+
+\paragraph{4. Mixed neuropathology sets a hard population ceiling.}
+In the ROSMAP autopsy cohort ($N = 1{,}161$ decedents, 512 AD dementia \citep{Boyle2019}; Figure~\ref{fig:tipping}B), pathological AD accounted for 41.0\% of attributable dementia risk, while seven non-AD co-pathologies (TDP-43, Lewy bodies, macroinfarcts, cerebral amyloid angiopathy, atherosclerosis, hippocampal sclerosis, and arteriolosclerosis) accounted for 42.3\%, corresponding to a non-AD share $\omega \approx 42.3 / 83.3 = 50.8\%$ among pathology-attributable risk. By Theorem~\ref{thm:am8}, even an ideal anti-amyloid therapy applied to a community population with ROSMAP-like co-pathology burden cannot exceed $(1 - \omega)\,\mathrm{RCS}_{\mathrm{AD}} \approx 0.49\,\mathrm{RCS}_{\mathrm{AD}}$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig3_aria_tipping_and_mixed_pathology.pdf}
+  \caption{\textbf{A.} Exact ARIA-E functional-unblinding tipping points (AM6) for CLARITY~AD and TRAILBLAZER-ALZ~2. \textbf{B.} Neuropathology-attributable risk of AD dementia in ROSMAP ($N=1{,}161$, Boyle et al.\ 2019), yielding non-AD share $\omega \approx 50.8\%$ (AM8).}
+  \label{fig:tipping}
+\end{figure}
+
+\section{Formal Verification and Limitations}
+
+All eight theorems (\texttt{AM1--AM8}), ODE derivative identities, and exact rational ARIA-E certificates are formalized in Lean~4 (\texttt{v4.34.0-rc1}) with Mathlib across three library modules: \texttt{CascadeCeiling}, \texttt{AsymptomaticAndTipping}, and \texttt{CausalIdentifiability}. Every headline theorem compiles with zero \texttt{sorry}, zero compiler warnings, and depends solely on the standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}).
+
+Several limitations bound our conclusions. First, the two-stage ODE \eqref{eq:cascade} is a parsimonious population-level abstraction; nonlinear tau saturation, spatial network spread, or direct synaptic toxicity of soluble A$\beta$ oligomers could alter the quantitative constant in Theorem~\ref{thm:am1} (specifically, direct reversible A$\beta$ synaptotoxicity would allow slowing above $\tau/(2D+\tau)$). Second, empirical comparisons rely on published aggregate trial and cohort summaries rather than individual-participant longitudinal PET and cognitive trajectories. Third, while Theorem~\ref{thm:am6} bounds 100\% unblinding artifacts, modest partial unblinding (e.g., 5--10\% of the observed effect) remains empirically unidentifiable without access to blinded vs.\ unblinded rater records.
+
+\section{Conclusion}
+
+The amyloid paradox is not a logical contradiction of amyloid causality. Within a formally verified two-stage cascade framework, 22--36\% relative slowing over 18 months is the quantitative expectation of rapid plaque removal initiated after 1.3--2.0 years of established tau accumulation, while 24--44\% asymptomatic amyloid prevalence follows directly from a decade-scale preclinical lag acting under older-adult competing mortality. Cross-sectional biomarker studies cannot distinguish causal cascades from bystanders or protective sinks, but rapid-clearance Phase~3 trials separate them by sign and confirm tau-stage dependence. Achieving substantially larger clinical slowing than 35\% therefore requires either pre-tau primary/secondary prevention ($D \to 0$), longer follow-up ($\tau \gg D$), or combination therapies targeting autonomous tau propagation and non-AD co-pathologies.
+
+\bibliographystyle{unsrtnat}
+\bibliography{../literature/verified_bibliography}
+
+\end{document}
