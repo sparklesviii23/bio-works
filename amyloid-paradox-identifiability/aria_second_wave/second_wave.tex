@@ -1,0 +1,163 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.88in,headheight=15pt,headsep=14pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,graphicx,fancyhdr,microtype}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={ARIA-E and the second wave}]{hyperref}
+\definecolor{ink}{HTML}{17283B}
+\definecolor{ocean}{HTML}{006F71}
+\definecolor{slate}{HTML}{455F76}
+\definecolor{wash}{HTML}{EFF6F6}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ocean}BIO WORKS\quad /\quad NEUROVASCULAR RESEARCH}
+\fancyhead[R]{\sffamily\small\color{slate}ARIA-E \quad /\quad RECHALLENGE}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Mathematical study and synthetic experiments \enspace $\cdot$ \enspace Research use only}
+\fancyfoot[R]{\small\sffamily\color{ocean}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\heading}[1]{\par{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{ocean}#1\par}\nopagebreak}
+\newcommand{\note}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-18pt\relax}{\color{ink}\sffamily\small #1}}\par\endgroup}
+\newcommand{\capline}[1]{{\color{slate}\sffamily\footnotesize #1\par}}
+\newcommand{\jsup}{\href{https://pmc-oa-opendata.s3.amazonaws.com/PMC11894547.1/jamaneurol-e250065-s002.pdf}{Supplement 2}}
+\newcommand{\zimmer}{\href{https://doi.org/10.1001/jamaneurol.2025.0065}{Zimmer et al.}}
+\newcommand{\petpaper}{\href{https://doi.org/10.1002/alz.72066}{Gueorguieva et al.}}
+\newcommand{\trial}{\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12413699/}{TRAILBLAZER-ALZ 6}}
+\begin{document}
+\color{ink}\raggedbottom
+\heading{ARIA-E and the second wave}
+{\large\sffamily Why the timing of brain edema leaves two mechanisms open\par}
+\note{\textbf{Main finding.} A population can show the same first-event curve if vessels acquire protection or if persistently susceptible people experience events first. Repeating a known challenge can separate these idealized mechanisms. The published rechallenge cohort lacks the matched exposure and observation needed to make that comparison.}
+\sub{What happened in people}
+ARIA-E refers to imaging evidence of vasogenic edema or sulcal effusions, sometimes without symptoms. In pooled donanemab trials and an open-label addendum, \zimmer{} found that \textbf{259 of 444} first MRI episodes occurred by infusion three. The 58.3\% describes timing among cases. In the controlled trials, 240 of 984 treated participants (24.4\%) had ARIA-E by imaging or adverse-event criteria.
+
+Among 315 people given at least one further dose after MRI resolution, 99 had another episode (31.4\%, Wilson 95\% interval 26.6--36.8\%). Fourteen second episodes were symptomatic. Rechallenge included some participants who continued treatment. The study does not estimate risk after a multi-year interruption following plaque clearance.
+\begin{center}\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+$APOE$ $\varepsilon4$ copies & First MRI episode & Rechallenged & Second episode \\
+\midrule
+0 & 86/682 (12.6\%) & 55/86 & 19/55 (34.5\%) \\
+1 & 239/1,057 (22.6\%) & 178/239 & 52/178 (29.2\%) \\
+2 & 117/282 (41.5\%) & 82/117 & 28/82 (34.1\%) \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capline{\jsup{}, eTables 10 and 13. Ten participants had unknown genotype. The narrative uses 315/443 for rechallenge. Table 13 includes a questionable episode, giving 444 cases. The recurrence comparison is conditional on returning.}
+First-event proportions differ across genotypes ($\chi^2_2=98.09$). The recurrence counts give $\chi^2_2=0.93$, $p=0.63$. Wide intervals and selection make equivalence unjustified. After symptomatic versus asymptomatic first events, 42/78 versus 273/366 returned, and 19/42 versus 80/273 of those returning had a recurrence.
+
+In a separate trial, \trial{}, modified titration changed cumulative ARIA-E from 49/207 to 29/212 by week 24 and from 50/207 to 33/212 by week 76. These are crude relative reductions of 42.2\% and 35.6\%. Similar mean PET reductions leave open the time course of vascular exposure. The trial did not assess cognition.
+\sub{Can the observed markers alone explain the timing?}
+Group the initial MRI counts by genotype and four MRI categories (0, 1, or 2--4 microbleeds without superficial siderosis, or any siderosis), plus one unknown-genotype group. Let $p_j$ be the observed case fraction in group $j$. Under constant risk per unit challenge within each group, equal exposure, complete observation and no further heterogeneity, the expected early count is
+\[
+  N(a)=\sum_j n_j[1-(1-p_j)^a].
+\]
+At $a=3/19$, this is \textbf{81.1 of 444 cases} (18.3\%). Matching 259 requires $a=0.541$. The equal-interval benchmark misses the timing. A stronger early challenge, variable surveillance or stopping, hidden susceptibility and within-person change remain possible. Neither infusion counts nor PET specify $a$.
+
+\newpage
+\heading{Sharp limits under fixed susceptibility}
+Scale total initial biological challenge to 1. Let $a\in(0,1)$ denote the early fraction. Under persistent nonnegative frailty $Z$, define $S(t)=\mathbb E[e^{-tZ}]$, $p=1-S(1)$ and $e=[1-S(a)]/p$. Imagine everyone receives another challenge of size $a$ after resolution, with independent event draws conditional on unchanged $Z$. Assume the first event does not alter exposure, injury or surveillance.
+
+\sub{A distribution-free test}
+Let $R$ be repeat risk among prior cases and $Q$ the corresponding risk among those who were event-free. With $U=1-e^{-Z}$ and $V=1-e^{-aZ}$, conditioning gives
+\[
+ Q=1-\frac{S(1+a)}{S(1)},\quad R=e-\frac{1-p}{p}Q,\qquad
+ R-Q=\frac{\operatorname{Cov}(U,V)}{p(1-p)}\ge0.
+\]
+The covariance is positive for nonconstant $Z$, by taking two independent copies and multiplying the differences of two strictly increasing functions. Within a homogeneous, uniformly protected group with equal history-independent replay risk, $R=Q$.
+
+\textbf{Lower limit for $R$.} Write $s=1-p$ and $s_a=1-pe$. By H\"older's inequality $\log S$ is convex. The secant slope from $a$ to 1 is at most that from 1 to $1+a$. Hence
+\[
+ Q\le 1-(s/s_a)^{a/(1-a)},\qquad
+ R\ge e-\frac{s}{p}\left[1-(s/s_a)^{a/(1-a)}\right].
+\]
+This is sharp in the closure. Place mass $s_a(s_a/s)^{a/(1-a)}$ at $Z=\log(s_a/s)/(1-a)$ and the rest at infinite hazard, understood as a limit. Feasibility requires $s_a\le s^a$.
+
+\textbf{Upper limit for $R$.} Among first cases put $Y=e^{-aZ}$ and $v=1/a$. Then $e=\mathbb E_{\rm case}h(Y)$, with $h(y)=(1-y)/(1-y^v)$, and $R=1-\mathbb E_{\rm case}Y$. The function decreases and is convex. The sign of $h''$ equals the sign of
+$(v-1)-(v+1)y+(v+1)y^v-(v-1)y^{v+1}$, which decreases to zero on $[0,1]$. Jensen gives $R\le 1-y_*$ for $h(y_*)=e$. Equality holds with mass $p/(1-y_*^v)$ at $Z=-\log(y_*)/a$ and the rest at zero. Feasibility ensures this mass is at most one.
+\par\smallskip
+\includegraphics[width=\linewidth]{results/bounds.pdf}
+\capline{Plug-in limits at $p=444/2031$, $e=259/444$. Bands describe possible distributions at a fixed clock. They are not confidence intervals. The selected 99/315 observation has no matching replay window.}
+
+
+\small In 5,000 multinomial resamples of the three pooled count categories, the 2.5th and 97.5th percentiles for the lower bound on $R$ at $3/19$ were 45.6\% and 56.4\%. These percentiles omit uncertainty about the clock and observation process. A separate numerical moment optimization over 51 clocks reproduced both analytic endpoints to within $1.2\times10^{-7}$ in probability on a fixed grid.\normalsize
+\newpage
+\heading{A continuum of identical first courses}
+The following construction separates biological assumptions from observed summaries. For a chosen interior feasible early share $a$, fit $D,\theta>0$ to $S(a)=1-259/2031$ and $S(1)=1-444/2031$ using $S(t)=(1+Dt)^{-1/\theta}$. At $a=3/19$, $D=48.412$ and $\theta=15.811$. This large inferred heterogeneity depends strongly on treating the 19 opportunities as equally challenging.
+
+\sub{Move the decline from protection to selection}
+Index the decomposition by $k\in[0,1]$. Let $Z_k$ be mean-one gamma frailty with variance $k\theta$, degenerate at one when $k=0$. Define its Laplace transform $L_k$ and the individual cumulative hazard before multiplying by frailty,
+\[
+ L_k(u)=(1+k\theta u)^{-1/(k\theta)},\qquad
+ H_k(t)=\frac{(1+Dt)^k-1}{k\theta}.
+\]
+At zero use $L_0(u)=e^{-u}$ and $H_0(t)=\log(1+Dt)/\theta$. Substitution proves $L_k(H_k(t))=S(t)$ for every $k,t$. In A ($k=0$) the individual hazard $H'_k=(D/\theta)(1+Dt)^{k-1}$ declines. In B ($k=1$) it stays constant while frailer people leave the first-event risk set. They can still recur. Among those yet to experience an event, $\mathbb E[Z_k\mid T>t]=(1+Dt)^{-k}$. Thus $k$ is the share of the decline in log marginal hazard attributable to selection in this family. A declining hazard can also reflect an early inflammatory window or substrate loss.
+
+\sub{Use the MRI interval, then predict the repeat}
+A first detection in $(l,u]$ contributes weight $e^{-ZH_k(l)}-e^{-ZH_k(u)}$. For event-free participants set $l=1$, $u=\infty$. Write $M(x)=L_k(H_k(l)+x)-L_k(H_k(u)+x)$. For retained protection clock $r$, replay challenge $b$, residual injury multiplier $c$, and selection weight $e^{-sZ}$, the conditional risk is
+\[
+  1-\frac{M(s+\delta)}{M(s)},\qquad \delta=c[H_k(r+b)-H_k(r)].
+\]
+Here selection is a sensitivity assumption. The UI sets $s$ equal to the tilt times $H_k(1)$. Stratified runs scale $1/\theta$ by $\log(1-p_j)/\log(1-p)$ with $D$ fixed. These individual reference curves use observed final fractions and assume a common shape. They are separate sensitivity analyses, without a joint fit to early subgroup counts.
+
+\textbf{Identification in this family.} At $r=c=1$ and $s=0$, event-free risk $1-S(1+b)/S(1)$ is invariant. For prior cases, $R=1-[L_k(\delta)-S(1+b)]/p$ increases strictly with $k$ when $b>0$. Put $A=1+D(1+b)>B=1+D$. Then $L_k(\delta)=(1+A^k-B^k)^{-1/(k\theta)}$. For $m>1$ and $d=A^k-B^k>0$, convexity gives $(B^k+d)^m-(B^k)^m>(1+d)^m-1$. Thus $(1+A^k-B^k)^{1/k}$ increases, extending by continuity to zero. A matched repeat identifies $k$ in this restricted model.
+\note{At $b=3/19$, A gives 0.91\% for each history. B gives 73.13\% after an early event, 29.85\% after a late one and 0.91\% after none. These are hypothetical extremes. Unknown challenge or injury breaks the inversion.}
+
+
+\sub{A controlled failure of recovery}
+For each of 2,000 simulated samples of 315 prior cases, invert the recurrence proportion for $k$ with all other parameters fixed. Under pure persistent frailty and correctly specified replay, the median estimate is 1.00 (central 95\% range 0.91--1.00). If actual replay supplies a quarter of the assumed challenge, the same analysis gives 0.62 (0.55--0.69). More participants alone cannot repair a misspecified exposure clock.
+\newpage
+\heading{What the arteriole can and cannot tell us}
+In cerebral amyloid angiopathy (CAA), amyloid accumulates in vessel walls. One plausible pathway links amyloid mobilization and an inflammatory response to transient barrier injury, fluid leakage and impaired drainage. \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC13099593/}{The ARIA workgroup} discusses competing explanations. We model a local fluid component, omitting immune-cell dynamics, brain deformation, rupture, sulcal fluid and the MRI detection process.
+
+\sub{A local balance around a 36-micrometre lumen}
+In the vessel experiment $P$ is plaque in Centiloids (CL), $C$ is wall burden, and $u$ is a dimensionless clearance drive. During exposure the weekly losses are $q_P=0.044uP$ and $q_C=0.035uC$. Protection $h$ grows at $1.7q_C(1-h)$ in A and stays zero in B. Both permit acute stress $w$ to dissipate. With relative pressure $m$, wall flux $J$ and fluid fraction $f$ satisfy
+\[
+ \dot w=7(0.75q_C+0.25q_P/80)(1-h)-w/4,\qquad
+ J=14\{1-\exp[-5m(1-e^{-w})^2]\},
+\]
+\[
+ \partial_t f=\mathcal D\,r^{-1}\partial_r(r\partial_r f)-\lambda f,\qquad
+ -\mathcal D\partial_r f(22)=J,\quad \partial_r f(222)=0.
+\]
+Lengths are in $\mu$m, time in weeks and $J$ in $\mu$m/week. These coefficients are illustrative. Forty finite volumes use $\mathcal D=6000$ and $\lambda=0.35$ by default. Area averaging gives $\dot{\bar f}=44J/(222^2-22^2)-\lambda\bar f$. Even perfect knowledge of the mean cannot identify $\mathcal D$. The renderer illustrates this model with a slowed blood column. It does not solve cellular fluid mechanics.
+\par\smallskip
+\includegraphics[width=\linewidth]{results/peaks.pdf}
+\capline{Simulated fluid as a percentage of reference tissue volume. Curves on the right are evaluated at each model's first peak. Clinical MRI cannot resolve these microscopic shells.}
+\sub{Counterexample with the same two mean peaks}
+With 52 weeks of exposure, a three-year gap and 24 further weeks, the protected run peaks at 1.661\% then 0.178\%. With protection off, the peaks are 2.051\% and 0.392\%. Increasing drainage to $1.25835\times$ and changing wall return from 0.10 to 0.03255/year matches both original peaks without protection. First peak timing shifts from week 11 to 12. The mean in the inner 20 $\mu$m changes from 4.251\% to 4.851\%. These are constructed examples of nonuniqueness. No fluid value is interpreted as ARIA-E risk.
+
+
+\sub{Pressure and drainage}
+For assumed viscosity $0.0035$ Pa s, mean axial gradient $400{,}000$ Pa/m and radius 18 $\mu$m, the rigid-tube estimate is 4.63 mm/s with wall shear 3.60 Pa. The effective spreading and sink terms are uncalibrated. If $J$ is free to vary, a change in drainage can be offset by a matching change in influx to keep the entire mean time series fixed. This is why the model reports spatial and temporal information separately.
+\newpage
+\heading{Restarting after years off treatment}
+\petpaper{} estimated a median off-treatment plaque drift of 2.4 CL/year (95\% CI 2.2--2.6). A linear three-year extension adds 7.2 CL. The wall return rate and protective memory remain unknown. For gap $g$ in years, the illustrative cohort uses
+\[
+ P_g=80e^{-0.044(52)}+2.4g,\quad
+ W_g=1-(1-e^{-0.035(52)})e^{-0.1g},\quad r=2^{-g/3}.
+\]
+Here $W_g$ is a fraction of initial wall load. We separately test $b=aW_g$, $b=a$, and $b=aP_g/80$. Only the last forces challenge to track PET. The table uses the first, $a=3/19$, no selection, no persistent injury and any first-course case. It transfers a week-52 substrate assumption to a normalized event clock. No patient-level time course connects the two.
+\begin{center}\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+Gap (years) & PET (CL) & Wall load & Protection & Mixed $k=0.5$ & Fixed frailty\\
+\midrule
+1 & 10.52 & 24.2\% & 0.29\% & 6.87\% & 28.47\% \\
+3 & 15.32 & 37.9\% & 0.69\% & 12.33\% & 36.43\% \\
+5 & 20.12 & 49.2\% & 1.31\% & 17.95\% & 41.33\% \\
+10 & 32.12 & 69.2\% & 4.01\% & 30.74\% & 47.93\% \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\capline{Synthetic probabilities over a single scaled repeat window. Values are sensitive to the assumed clock. Long gaps extrapolate beyond follow-up and ignore death, progression, additional disease and eligibility changes.}
+
+\sub{Why recurrence alone cannot select the mechanism}
+The scalar 99/315 can be reproduced by $k=0.653$ under full retention and equal early replay. Pure frailty also reproduces it with 28.73\% of the assumed early challenge, or with a different early fraction $a=0.4744$ and matched replay. For a hypothetical matched rate of 99/315, the sharp limits on page 2 permit fixed frailty exactly when $0.4151\lesssim a\lesssim0.4875$. These inversions reproduce one summary only. Even if the window did match, arbitrary outcomes for 129 nonreturners would allow an all-case fraction from 99/444 to 228/444. Using the fixed-frailty lower limit at $3/19$ would require 98.9\% among nonreturners at the point estimates. That sensitivity calculation cannot serve as a clinical test.
+
+\sub{The informative comparison}
+Use linked records of clinically occurring exposures. Separate post-resolution continuation from retreatment after clearance. Compare prior early cases, later cases and event-free participants at the same accumulated exposure, current plaque and wall markers, elapsed gap and scan schedule. Record baseline and new microbleeds separately. Track symptoms, severity, drug exposure, protocol amendments, competing deaths and why people did not return. Estimate risks in a common follow-up window over the overlapping eligible population. A history gradient supports persistent heterogeneity or injury. Gap-related change under matched substrate motivates a test for reversible protection. Neither contrast alone proves vessel repair.
+For a prespecified comparison, define time zero at eligible re-exposure, require resolution of the index lesion and use an analogous landmark for event-free controls. Treat onset as interval-censored between scans. Standardize the early--late difference to a common covariate distribution, report confidence intervals and repeat under differential loss to follow-up. Unmeasured vessel load and lack of comparable returners limit the causal interpretation.
+\note{\textbf{Clinical boundary.} The trial data document serious events, including a death following rechallenge. The models are tools for testing assumptions. They provide no safe interval, treatment decision or individual forecast.}
+\end{document}

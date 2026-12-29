@@ -1,115 +1,94 @@
-# Mathematical Foundations of the Amyloid–Tau Cascade, Vascular Clearance Kinetics, and Cognitive Resilience in Alzheimer's Disease
+# Multi-Scale Mathematical & Empirical Foundations of Alzheimer's Disease
 
-**Formal Verification (Lean 4 + Mathlib), Real Human Longitudinal Validation, and Digital Brain Identifiability Study**
+**From 1-Minute Synaptic Tagging (`ANO3`) and Circuit Hyperactivity to Blood-Vessel Swelling (`ARIA-E`) and 15-Year Clinical Trial Ceilings**
 
----
-
-## Plain-Language Summary (What We Asked & What We Found)
-
-Imagine **Alzheimer's disease is a house fire**, where **amyloid** is the **box of matches / gasoline** and **tau** is the **fire** spreading through the brain (**memory loss**).
-
-We combined **exact computer-verified mathematics (Lean 4 + Mathlib)**, **real human brain data** (**464 people** in the Dallas Lifespan Brain Study `OpenNeuro ds004856`, **248 real autopsies** from the Mayo Clinic `Zenodo 12706107`, the **ENIGMA HCP `68×68` human brain wiring map**, and official **FDA / ClinicalTrials.gov** records), and an **offline interactive digital brain lab** to answer four mysteries that have confused Alzheimer's research for years.
-
-> **Honest provenance note:** This is a mathematical, human-data reanalysis, and *in silico* identifiability study — **not** a wet-lab discovery and **not** medical or dosing advice. Every simulated number is explicitly labeled synthetic and separated from real human observations.
+> **Honest provenance note:** Every claim in this repository is explicitly separated into **Formal Lean 4 Proofs**, **Real Observed Human Data** (millions of human brain cells, longitudinal cohorts, GWAS genetics, and FDA trial records), **Inferred Analytical Bounds**, and **In-Silico Digital Brain Simulations**. Nothing here is medical or dosing advice.
 
 ---
 
-### 1. Why ~27–36% Slowing Is a Mathematical Speed Limit (Not Proof Amyloid Is Fake)
-- **The Fire-vs-Matches Speed Limit (`AM1`, `AM7`, `AM8`):** If a fire has been burning for **$D$ years** before firefighters arrive, and they instantly confiscate 100% of the matches on Day 1, the fire already burning keeps burning for the next 18 months ($\tau = 1.5\text{ yr}$). We proved a universal speed limit:
-  $$\text{Max possible slowing} < \frac{\tau}{2D + \tau}$$
-  With $D = 2\text{ yr}$ of prior tau buildup, that ceiling is **`27.3%`** — matching **lecanemab (`27.1%`)** and **donanemab (`28.9%` overall; `35.6%` in lower-tau patients)**, while slow clearance compresses slowing to ~6–8% (matching **gantenerumab**).
-- **Why 24–44% of healthy older adults carry heavy amyloid (`AM2`, `AM3`):** Amyloid has a 10–15 year slow fuse. Under normal age-75 competing mortality ($1 - e^{-\mu L}$), **~38% of amyloid-positive people pass away cognitively sharp before the fuse finishes burning**.
-- **Why one-time brain scans can't settle causality (`AM4`, `AM5`, `AM6`):** A causal trigger, an innocent bystander, and a protective sponge produce the **exact same** one-time scan statistics — only removing amyloid separates them. And erasing the trial benefit purely through ARIA-E unblinding would require an implausible **3.2–4.1 CDR-SB points of bias per affected patient**.
-- **Adding real brain wiring (`AM9–AM12`):** Adding even one anatomical relay hop tightens the speed limit to $\tau^2/(3D^2+3D\tau+\tau^2)$, crushing a "Braak-I-only match" to **`0.13%`** slowing at early symptomatic AD.
+## The Complete Story in Plain English (From 1 Minute to 15 Years)
+
+Picture your brain as a **living city of electrical phone lines (synapses)** kept clean by **road crews (microglia)** and fed by **water pipes (blood vessels)**. Across **twelve formally verified Lean 4 theorems**, **over 6.6 million real adult human brain cells**, **3D protein structures**, **massive human DNA databases (`Bellenguez` + `FinnGen`)**, and **every major human clinical trial**, here is the unified story:
+
+### 1. Why Current Amyloid Drugs Hit a ~27–36% Slowing Ceiling (`AM1–AM12`, `DLBS`, `Mayo`)
+- **The Fire-vs.-Matches Speed Limit (`AM1`–`AM12`):** If tau (the fire) has already been burning for $D = 2$ years before a drug removes 100% of amyloid (the matches), the fire already burning caps 18-month slowing at **$\tau/(2D+\tau) = 27.3\%$** — right on top of **lecanemab (`27.1%`)** and **donanemab (`28.9%–35.6%`)**. Adding a single brain relay hop tightens the ceiling to $\tau^2/(3D^2+3D\tau+\tau^2)$ (`0.13%` for a pure Braak-I trigger).
+- **Competing clocks & "fake resilience":** Normal late-life mortality ($1 - e^{-\mu L}$) explains why ~38% of amyloid-loaded seniors pass away sharp before a 12-year fuse ends. In **201 real 3-wave adults** from the Dallas Lifespan Brain Study (`OpenNeuro ds004856`, `N=464`), hiding Wave 3 (`~5 yr` later) masked **`47.7%`** of "stable" adults (**`51.7%`** in age `70+`) actually declining — showing half of apparent resilience is sparse follow-up. Meanwhile, testing the real **ENIGMA HCP `68×68` connectome** on real healthy-aging DLBS tau PET yielded a clean null (`p = 0.985`, only `2–6` `A+T+` subjects).
+- **The CLARITY AD sex gap & soluble-fluid illusion:** Verbal-memory screening without tau PET let women enter CLARITY AD biologically later on a saturating curve (vanishing when tau PET was balanced in TRAILBLAZER-ALZ 2). On fluid biomarkers, antibody-bound complexes clearing slowly can make **total** CSF protofibrils jump **`+59%`** with **zero plaque release** while **free toxic** protofibrils plunge **`−68.2%`** ($\theta(1-\eta) > 25.16\%$ for net neutralization).
+
+### 2. The Fast 1-Hour Synaptic Hit & the `1-in-3,020` Flicker-to-Pruning Bridge
+- **Slow tangles are ~9× too slow for Month 6:** Plugging real human tau-tangle growth (`0.14/yr`) and human CSF lecanemab (`1.38 nM`) into a biophysical model yields at most **`0.020`** CDR-SB points at 6 months — nearly **9× below** CLARITY AD's **`0.172`**.
+- **What happens in Hour 1:** In human stem-cell neurons (`Buchholz 2025`), amyloid drops activity inside **1 hour**, and removing tau blocks **`93.5%`** of that hit. Real human hippocampi carry **`51%` less MAPT Exon 3 (`2N`)** than cerebellums (`127/156` paired GTEx donors), and `MAPT H2` doubles `2N` tau (`−6%` AD odds) — yet cross-species auditing (fly protein abundance + a 3-hour mouse spine-loss reversal + `PDB 8KDX/9GHK`) refutes universal `2N4R` protection.
+- **Bridging 1 hour to 15 years:** A synapse can get stunned and bounce back thousands of times — permanent loss after just **`1 in 3,020` silencing flickers** matches human multi-year synaptic loss. Human microglia engulf AD synapses within 1 hour in `10/11` donors, and demented brains show ~5× more engulfment than resilient brains (`11.6%` vs. `6.8%`).
+
+### 3. The `ANO3` Four-Way Human Hit & the Telephone-Noise Trap (`PS → TREM2`)
+- **Flagged ≠ Dead:** Raw microscopy and `910` individual spine survival tracks show **`61.8%`** of phosphatidylserine (`PS+`) tagged spines remain calcium-active and **`59.7%`** are still alive 24 hours later. Masking `PS` boosts mature mushroom spines **`+57%`** and electrical firing **`+82%`** via **`TREM2`** (`+0.3%` without `TREM2`) — **yet across `2,524` amyloid recordings leaves circuits abnormally hyperactive at 48 hours!**
+- **`ANO3` four-way human convergence (and honest disproofs):**
+  1. Knocking down **`ANO3`** halves synaptic `PS` in human neurons (`Shroff`, whereas `ANO6` failed).
+  2. `ANO3` ranked `#1` of `18` signals in vulnerable excitatory neurons in **`SEA-AD`** (`5.28M` nuclei).
+  3. `ANO3` replicated in vulnerable excitatory neurons in independent **`ROSMAP`** data.
+  4. Lower genetically predicted brain `ANO3` showed protective direction in **both** **`Bellenguez` (`−15.9%` odds)** and **`FinnGen` (`−6.4%` odds)** *(not surviving strict multiple testing)*.
+  - *Honest falsifications:* **`ITPR1`** ran in the *opposite* direction across all `9` `SEA-AD` regions, and **`KCNT1`-only** electrical braking predicted the **wrong sign** (`+42%` across all `348` tests vs. `−50%` observed) and failed `33/33` tests across **`1,027,282` human excitatory nuclei** (`405` donors).
+- **Why blindly shutting off microglia fails `93.75%` of the time:** Across `1,024` circuit tests, indiscriminate pruning blockade succeeded in only **`6.25%`** without worsening hyperactivity, vs. **`55.7%–100%`** for selective sparing + calming electrical hyperactivity. Consistent with this, `5.28M` real human `SEA-AD` nuclei show resilient Braak V brains do **not** turn microglia off (`microglial C3 +29%`, `astrocyte C3 −31%`).
+
+### 4. Electrical Calming Tips Tau Below `R₀ = 1` & Hidden Silent Wiring Survives Into Moderate AD
+- **Autonomous tau tipping point:** Unchecked abnormal firing yields modeled $R_0^{\mathrm{tau}} = 1.095$ (runaway); amyloid clearance alone stays at **`1.038`**; calming abnormal firing tips below unity (**`0.978`**); combining both reaches **`0.953 → 0.886`** — aligning with real human trials where unselected `HOPE4MCI` missed while epileptiform-positive AD patients (`LEV-AD`) responded.
+- **Memory recovery cliff (`50% → 75%`) & breaking the `0.50` scan coin flip:** Across `192` neural networks (`2,112` memories), random synapse regrowth **worsens** memory (`93.2% → 83.1%`), while inferring weights from surviving clues recovers **`83.3%`** at `50%` loss (and `2.3%–97.3%` at `75%` loss depending on silent-trace survival). Real living-human cholinesterase trials (zero new synapses grown!) lift memory **`1.83`** ADAS-Cog points in mild AD and **`3.97`** in **moderate AD**, challenging an early erasure cliff — and active **`TMS-EEG P30`** perturbation theoretically lifts silent-vs.-erased discrimination from the `0.500` static-scan floor to **`0.754`**.
+
+### 5. Blood-Vessel Swelling (`ARIA-E`): Anatomy Beats Plaque Overload
+- **The Missing 178 Early Cases:** Measured risk factors (`APOE4`, microbleeds, plaques, blood pressure) predict only **`81–85`** of **`259`** real early ARIA-E cases.
+- **Simple plaque-drainage overload knocked down:** In `TRAILBLAZER-ALZ 4`, donanemab cleared **`3.78×`** more plaque than aducanumab (`62.1` vs `16.4 CL`) yet caused identical swelling (`21.0%` vs `22.4%`, not `61.7%`). Through 3 doses (`FDA Tables 36 & 137`), **`≥69%`** of early swelling occurred without any systemic infusion reaction.
+- **The Brainshuttle clincher (`319,449` real human vessel cells):** Roche's **trontinemab** achieved **`54/59`** amyloid negativity with **`≤1.64%`** ARIA-E — and real human brain vessel single-cell data (`Yang GSE163577`) confirm its shuttle door (`TFRC`) sits **`2.4×` higher on capillaries (`30.47%` vs `12.71%` arterial)** while perivascular macrophages carry `FcγR` (`24.4%`) and `C1q` (`28.7%`).
+- **Math proofs on timing, order & slower dosing:** Linear immune and drainage filters commute ($L_D L_I = L_I L_D$) while nonlinear capacity-limited filters separate ($128/65 \neq 128/73$). Donanemab's `136` cases in doses 4–6 exceed the `108.53` equal-exposure fragility limit, and a **zero-healing** model fits all timing + `31.43%` recurrence data. Finally, `TRAILBLAZER-ALZ 6` (`NCT05738486`) registers **zero cognitive outcomes**, though bridging its 4-arm plaque/`p-tau217` curves predicts **`97.5%–102.1%`** 18-month clinical retention.
 
 ---
 
-### 2. Question A — Does Amyloid Poison Synapses Directly, Speed Up Tau Spread, or Both?
-- **Plain-English answer:** **Both local routes are still alive, and published group averages alone cannot split the exact percentage between them.**
-- **What real human data showed:**
-  - In **CLARITY AD**, drug and placebo memory curves separate much earlier (weeks 27 and 53) than a pure slow cascade allows (`0.172` vs ceiling `0.053` at week 27; pure cognition `ADAS-Cog14`: `0.641` vs `0.168`).
-  - In **Mayo PET–Autopsy (`N = 248`)**, the **frontal lobe** stays flat on tau PET through Braak stages 0–IV and only jumps at Braak V–VI, while the **temporal/memory area** rises earlier. So a near-zero frontal tau change in TRAILBLAZER-ALZ 2 (`-0.0041`) **cannot** rule out earlier temporal or soluble tau effects.
-  - In **CLARITY AD**, meta-temporal tau PET dropped by **`-0.071 SUVR`** (`17×` larger than TRAILBLAZER-ALZ 2's frontal number). Propagating scan and slope uncertainty spans **`9%–99%`** of the benefit under a linear path (and down to **`0%`** if tau separates late).
-  - **The invisible fluid trick:** Total soluble-amyloid assays are mathematically blind (verified to `1.11 × 10⁻¹⁵`) to whether a drug lets free toxic amyloid drop while antibody-bound amyloid swells by **`+59%`**.
-  - **Real human wiring check (honest null):** Testing the real **ENIGMA HCP `68×68` connectome** on real 5-year longitudinal tau PET (**Dallas Lifespan Brain Study `ds004856`, `N = 464`**, `30` paired tau subjects) gave `r = 0.315` vs `0.334` for randomly rewired brains (**`p = 0.985`**) — because healthy aging cohorts have only **2 to 6** active `A+T+` spreaders.
-  - **Realistic model recovery:** Once memory, tau PET, and synaptic markers have separate scaling/noise, 0/6/18-month group curves recover the right mechanism only **`21%–30%`** of the time (`65%–78%` undecided).
-- **What settles it:** Individual-level **Month 3–6 temporal-lobe tau PET** + a **synapse marker** (`SV2A` PET or `YWHAG:NPTX2`) + a **free-vs-antibody-bound soluble amyloid assay** in a randomized trial.
+## Interactive Offline Digital Brain Laboratories
+
+Open any of these self-contained HTML labs directly in your browser (zero internet or external CDN requests):
+
+| Interactive Lab | What You Can Explore |
+|---|---|
+| [unified_ad_mechanism/lab.html](unified_ad_mechanism/lab.html) | Rotatable 3D protein coordinates (`ANO3/ANO6`, `Tau`, `TREM2`, `APOE`), electrical stabilization, $R_0^{\mathrm{tau}}$, MRI accounting & 18m cognition |
+| [full_mechanism_lab/lab.html](full_mechanism_lab/lab.html) | Coupled 6-layer cross-species brain lab (isoforms → calcium → `PS` → pruning → hyperactivity → memory cliff → trials) |
+| [ano3_kcnt1_hub/lab.html](ano3_kcnt1_hub/lab.html) | `ANO3` 3D structural variant mapper & `KCNT1`-vs-direct-lipid single-spine electrophysiology simulator |
+| [aria_resolution/lab.html](aria_resolution/lab.html) | Capillary (`Trontinemab`) vs. arterial (`IgG1`) ARIA-E route, nonlinear non-commutation & rechallenge bounds |
+| [aria_second_wave/lab.html](aria_second_wave/lab.html) | Interactive 3D blood-vessel simulator (RBCs, vascular amyloid, astrocytes, 40 tissue layers & 10-year restart) |
+| [gap_workarounds/lab.html](gap_workarounds/lab.html) | `ANO3` GWAS MR, 4 off-drug trial gap curves, `TRAILBLAZER-ALZ 6` efficacy bridge & `TMS-EEG` perturbation ROC |
+| [mechanism_discovery/lab.html](mechanism_discovery/lab.html) | Real human `DLBS` / `Mayo` / `TRAILBLAZER-ALZ 6` twin controls & Monte Carlo VOI explorer |
+| [trajectories/biophysics/lab.html](trajectories/biophysics/lab.html) · [factorial/lab.html](trajectories/factorial/lab.html) · [washout/lab.html](trajectories/washout/lab.html) · [restoration/lab.html](trajectories/restoration/lab.html) | Focused biophysical kinetics, 4-arm factorial, protofibril washout & 192-network memory restoration labs |
 
 ---
 
-### 3. Question B — What Causes Brain Swelling (ARIA-E), and Does Going Slower Keep the Full Memory Benefit?
-- **Plain-English answer:** **Total plaque removed is NOT what causes ARIA-E — early clearance speed / early fragile blood vessels is.** But **we cannot yet tell** whether swelling drops after month 3 because **blood vessels heal** or because **the most fragile vessels (CAA) get hit first and drop out**, and **we still have zero randomized human proof that going slower keeps the full memory benefit**.
-- **What real human data showed:**
-  - In pooled donanemab trials (`PMID 40063015`), **`58.3%`** (`144 / 247` among ARIA-E cases) of first ARIA-E events hit by infusion 3.
-  - In **TRAILBLAZER-ALZ 6 (`N = 843`)**, gradual modified titration cut ARIA-E from **`23.7% → 13.7%`** (24w) and **`24.2% → 15.6%`** (76w, RRR `34.6%`) at nearly identical plaque removal (`-70.9` vs `-72.1 CL`) — cleanly **refuting** pure cumulative-exposure risk (`held-out w52→76 RMSE = 0.0514`).
-  - **Competing-model tie:** A **zero-healing CAA frailty model** reproduces **`70.4%`** early clustering and wins the **held-out arm** test (`RMSE 0.0308` vs healing `0.0328`), while **early inflammatory window (`0.0024`)** and **vascular healing (`0.0070`)** win the **held-out `52→76w` window**.
-  - **ClinicalTrials.gov audit (`NCT05738486`):** All `8` registered outcomes are ARIA-E, ARIA-H, amyloid PET, PK, and anti-drug antibodies — **zero longitudinal cognitive outcomes are registered**.
-  - **Minimax regret:** Under model uncertainty, gradual ramp-up carries higher worst-case theoretical regret (`1.17` vs `0.21`) if early cascade interruption drives cognition — proving why a **2-arm randomized cognitive noninferiority trial (`N ≈ 1,200–1,500`)** is essential.
+## Key Manuscripts & Complete Repository Map
 
----
-
-### 4. Question C — Why Do Some People Stay Sharp Despite Heavy Pathology?
-- **Plain-English answer:** **True biological resilience exists, but almost half of "apparent stability" in real longitudinal studies is just a multi-year gap between visits hiding decline.**
-- **What real human data showed (`DLBS ds004856`, `N = 201` 3-wave adults):**
-  - **Real human visit-hiding check:** Among `153` real adults who looked stable from Wave 1 to Wave 2, hiding Wave 3 (`~5 yr` later) masked **`47.7%`** flipping to `≥ 0.5 SD` decline — and **`51.7%`** in adults aged `70+`.
-  - **Real human held-out Wave 3 prediction:** In healthy aging, carrying forward a person's last memory score (`R² = 0.679`) beat the amyloid/cascade model (`0.655`), while longitudinal MRI + amyloid + white-matter lesions lifted **cortical thickness** prediction from `0.049` to **`0.675`**.
-  - **Alive-at-landmark age-90+ benchmark:** Filtering strictly to living participants (`38.0%` of simulated 90+ adults die before the `1.5`-yr landmark), low-noise synaptic markers (`ΔSV2A`, `ΔYWHAG:NPTX2`) still lift held-out $R^2$ sharply (`-0.23 → +0.33` to `+0.51`), unless assay noise is high.
-  - **Smoke alarm ≠ firefighter:** CSF **`YWHAG:NPTX2`** (`PMID 40164724`, `N = 3,397`) ranks **`#1` as a living predictor** (likely a downstream readout of active synaptic loss), whereas **reduced glial synaptic engulfment** (`PMID 37812432`) ranks **`#1` mechanistically postmortem** while `sTREM2` is weak as a single-timepoint predictor (and null in AD Mendelian randomization).
-
----
-
-### 5. What Should Scientists Do Next? (Quantitative Monte Carlo VOI)
-Evaluating six concrete study designs with Monte Carlo Value-of-Information across four priority weightings:
-1. **Highest overall VOI (equal A/B/C weights):** A **randomized timing + cognition trial** (`0.343`, 95% CI `[0.300, 0.383]`), decisive for Question B (`0.517`).
-2. **Highest zero-new-trial VOI (#1 under Question-A priority):** **Unlocking and linking existing individual-level CLARITY AD + TRAILBLAZER-ALZ 2 data** (`0.309`, `[0.258, 0.359]`; `0.330` under A-priority) — though an existing release cannot create uncollected visits (like 6-month tau PET in TRAILBLAZER-ALZ 2 or cognition in TRAILBLAZER-ALZ 6).
-
----
-
-## Key Deliverables & Interactive Lab
-
-- **Unified Publication Manuscript:** [manuscripts/alzheimer_unified_study.pdf](manuscripts/alzheimer_unified_study.pdf) ([LaTeX source](manuscripts/alzheimer_unified_study.tex))
-- **Offline Interactive Digital Brain Lab:** [mechanism_discovery/lab.html](mechanism_discovery/lab.html) *(open directly in any browser — zero internet calls; includes real human DLBS/Mayo/TRAILBLAZER-ALZ 6 anchors + interactive virtual twin sliders)*
-- **Full Mechanism Discovery Report & Decision Table:** [mechanism_discovery/REPORT.md](mechanism_discovery/REPORT.md)
-- **Formally Verified Lean 4 + Mathlib Proofs (`AM1–AM12` + `Certificate.lean`):** `formal_verification/AmyloidResearch/` and `trajectories/Certificate.lean` (zero `sorry`, zero warnings, standard axioms only)
-
----
-
-## Repository Structure
+- **Unified Publication Manuscript (PDF):** [manuscripts/alzheimer_unified_study.pdf](manuscripts/alzheimer_unified_study.pdf) ([LaTeX](manuscripts/alzheimer_unified_study.tex))
+- **Formal Lean 4 + Mathlib Proofs (`AM1–AM12` + `Certificate.lean`):** `formal_verification/` & `trajectories/Certificate.lean`
 
 ```text
 amyloid-paradox-identifiability/
-├── README.md                                    # Unified plain-language guide & reproduction instructions
-├── reproduce_all.sh                             # End-to-end Lean + Part I/II + Three Questions runner
-├── manuscripts/
-│   └── alzheimer_unified_study.{tex,pdf}        # Unified single-version manuscript combining all results
-├── formal_verification/                         # Lean 4 + Mathlib proofs (AM1-AM12)
-├── mechanism_discovery/
-│   ├── REPORT.md                                # Plain-English answers, 5-point audit & Decision Table
-│   ├── lab.html                                 # Self-contained offline interactive digital brain lab
-│   ├── run.sh                                   # One-command runner for all human data + models + 37 tests
-│   ├── data/                                    # Public human datasets (DLBS ds004856, Mayo 12706107, ENIGMA HCP, CT.gov NCT05738486)
-│   ├── audit_and_ingest.py                      # 5-point audit + SHA-256 source provenance ledger
-│   ├── dlbs_experiment.py                       # Frozen pre-test Wave 3 DLBS holdout + ENIGMA connectome test
-│   ├── part_a_discovery.py                      # Mayo PET-autopsy, dual soluble invariance, tau bounds, ablations, recovery
-│   ├── part_b_discovery.py                      # CT.gov audit, 5 competing vascular models, minimax regret
-│   ├── part_c_discovery.py                      # Real DLBS visit-hiding, virtual exchanges, alive-at-landmark 90+ benchmark
-│   ├── part_d_synthesis.py                      # Shared-mechanism transfer test + Monte Carlo VOI
-│   ├── make_figures.py & figures/fig1-fig4.*    # Publication figures (PNG + PDF)
-│   ├── build_lab.py                             # Offline lab.html generator
-│   └── test_mechanism_discovery.py              # Automated regression test suite
-├── trajectories/                                # 93-person ADNI GAP-43 reanalysis, dual soluble ODEs, Certificate.lean
-├── three_questions/                             # Core Question A/B/C derivations, figures & tests
-├── scripts/ & figures/ & results/               # Part I & II empirical reanalyses and Braak connectome simulator
-└── literature/verified_bibliography.bib         # Verified PubMed/PMC/OpenNeuro/Zenodo/CT.gov bibliography
+├── README.md                                  # Unified plain-English story, labs & reproduction guide
+├── manuscripts/alzheimer_unified_study.*      # Unified publication manuscript combining all tracks
+├── formal_verification/                       # Lean 4 + Mathlib proofs (AM1-AM12, zero sorry)
+├── mechanism_discovery/                       # DLBS ds004856, ENIGMA HCP, Mayo N=248, CT.gov NCT05738486, MC VOI
+├── trajectories/                              # Biophysics, discrimination, 4-arm factorial, human neurons, local tau,
+│                                              #   tau sites/pair/tyr29, exon3_shield (+adult_brain, baseline_match),
+│                                              #   flicker_to_pruning (+ps_recovery), washout, restoration
+├── full_mechanism_lab/                        # 6-layer cross-species brain lab (45 tests)
+├── unified_ad_mechanism/                      # 5-module 3D structure + SEA-AD/ROSMAP + LEV-AD/HOPE4MCI + R0^tau (48 tests)
+├── ano3_kcnt1_hub/                            # 330 ANO3 variants + 1.03M human nuclei disproving KCNT1-only (37 tests)
+├── aria_second_wave/                          # 3D blood-vessel simulator, continuum theory & PDF manuscript (21 tests)
+├── aria_missing_178/                          # 81 vs 259 gap, recurrence bound, TRAILBLAZER-ALZ 4 & L_D L_I proof (60 tests)
+├── aria_resolution/                           # Trontinemab, 319k Yang vessel cells, CAA-ri, nonlinear separation (46 tests)
+├── gap_workarounds/                           # Bellenguez/FinnGen MR, 4 drug-pause curves, ALZ 6 bridge & TMS-EEG (44 tests)
+├── sex_difference_study/                      # CLARITY AD verbal-memory screening gate vs TRAILBLAZER-ALZ 2
+├── three_questions/ & scripts/ & tests/       # Core Part I-III derivations, Braak simulator & base tests
+└── literature/verified_bibliography.bib       # Verified PubMed/PMC/OpenNeuro/Zenodo/GWAS/FDA bibliography
 ```
 
-## One-Command Reproduction
+## Reproduction
 
+Each module includes its own self-contained runner (`run.sh` or `pytest`), and the core suite runs via:
 ```sh
 sh mechanism_discovery/run.sh
-```
-
-To also rebuild the Lean 4 proofs and compile the unified LaTeX manuscript:
-```sh
 ./reproduce_all.sh
 ```

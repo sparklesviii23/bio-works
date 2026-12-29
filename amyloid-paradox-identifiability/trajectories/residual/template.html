@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What remains active after lecanemab binds?</title>
+<style>/*THEME*/
+select{max-width:100%;margin-top:7px}label{display:block;font-weight:600;font-size:14px}
+aside .label{margin-top:22px}aside small{margin-top:6px}
+.rail{display:flex;border-radius:6px;background:#ecefeb;overflow:hidden;height:28px;margin:6px 0 15px}
+.rail div{height:100%}.dark{color:#102e33}strong{font-weight:620}.bars{margin:18px 0}
+.legend{gap:7px 17px}.tag{border-top:1px solid #d5dfd9;padding:14px 0 0;margin-top:18px}
+.numbers{display:flex;gap:12px;flex-wrap:wrap;margin-top:15px}.numbers div{flex:1;min-width:72px}
+.numbers strong{display:block;font-size:24px;color:#114c48}.numbers small{margin-top:0}
+svg{overflow:visible}.chart{margin-top:19px}#pause select{width:100%}
+@media(max-width:500px){.rail{height:24px}.row{gap:5px}.actions button{font-size:13px}.big{font-size:36px}svg text{font-size:12px}.numbers strong{font-size:20px}}
+</style></head>
+<body><main>
+<header><span>AMYLOID PARADOX　 /　 STUDY 04</span><span>IN SILICO　 ·　 LECANEMAB</span></header>
+<h1>What remains active after binding?</h1>
+<nav aria-label="Investigations">
+<button aria-pressed="true" data-page="mix">01　Synaptic effect</button>
+<button aria-pressed="false" data-page="timing">02　Tau timing</button>
+<button aria-pressed="false" data-page="screen">03　Clinical fit</button>
+<button aria-pressed="false" data-page="pause">04　Pause &amp; restart</button>
+</nav>
+<section id="mix" class="grid">
+<article>
+<div class="eyebrow">Measured in mouse hippocampal slices</div>
+<h2>How much impairment remained?</h2>
+<p>Lecanemab partially restored long-term potentiation, a measure of synaptic plasticity. At the higher exposure, <strong id="remaining"></strong> of the original deficit remained in the mixture.</p>
+<div class="small">Residual deficit relative to amyloid alone</div>
+<div class="bars" id="bars"></div>
+<div class="eyebrow tag synthetic">One possible explanation for the higher exposure</div>
+<div class="legend"><span class="key" style="--key:#b65027">Free activity</span><span class="key" style="--key:#694b8c">Bound activity</span><span class="key" style="--key:#dce7e2">Neutralized</span></div>
+<div id="partition" aria-live="polite"></div>
+<small>Each share refers to the original harmful activity. With a curved response, a given level of activity can produce a different percentage of impairment.</small>
+<details><summary>Read the measurements and derivation</summary>
+<p>Mean change in the field response at 90 minutes was +62.8% with vehicle, +18.3% with amyloid, +36.8% with lower antibody exposure and +47.4% with higher exposure. The remaining deficit is (62.8 − 47.4) / (62.8 − 18.3). Only the higher exposure showed a reported significant improvement over amyloid alone.</p>
+<p>The model assumes residual deficit = [1 − b(1 − ρ)]<sup>h</sup>. The captured share b weights each species by its original activity. Each captured unit retains fraction ρ. We assume fixed amount, unchanged free activity and no other antibody effect.</p>
+<a href="https://www.pmda.go.jp/files/000267068.pdf#page=16">PMDA review, section 3.1.1.7 · 4–7 slices per group</a></details>
+</article>
+<aside>
+<div class="eyebrow synthetic">Conditional calculation</div>
+<h2>Could free amyloid explain it all?</h2>
+<label class="label" for="shape">Synaptic response to activity</label>
+<select id="shape"><option value="1">Linear</option><option value=".5">Square root</option><option value="1.5">Power 1.5</option><option value="2">Squared</option></select>
+<div class="row label"><label for="capture">Activity captured</label><output id="share"></output></div>
+<input type="range" min="0" max="1000" value="0" step="1" id="capture">
+<div class="actions"><button id="minimum">Minimum capture</button><button id="maximum">Full capture</button></div>
+<div class="pad"><small>Activity retained per bound unit</small><div class="big" id="rho" aria-live="polite"></div><p id="desc"></p></div>
+<small>All slider positions reproduce the same higher-exposure result. The study measured neither the captured share nor the isolated complex.</small>
+</aside>
+</section>
+<section id="timing" class="grid" hidden>
+<article><div class="eyebrow synthetic">Simulated loss of protection · 14 paired settings</div>
+<h2>How quickly does a change reach tau?</h2>
+<p id="timeDesc"></p>
+<div class="legend" id="timeLegend"></div>
+<svg id="timePlot" role="img" aria-label="Median normalized responses over time"></svg>
+<small id="timeFoot"></small>
+<table id="times"></table>
+<div id="cutSection" class="tag">
+<div class="eyebrow synthetic">Separate experiment · sustained exposure</div>
+<label for="cut" class="label">Which link should the model change?</label>
+<select id="cut"><option value="original">Keep the original pathways</option><option value="no_synaptic_drive">Disconnect synapses from tau</option><option value="no_feedback">Remove tau feedback to synapses</option><option value="fast_transfer">Double the regional transfer rate</option><option value="slow_transfer">Halve the regional transfer rate</option></select>
+<div id="cutStats" class="numbers" aria-live="polite"></div>
+<small>Median loss of modeled protection at month 18 relative to fully inactive complexes. Each percentage uses the corresponding scenario’s own baseline protection. Values above 100% imply a reversal. The plot above always uses the original pathways.</small>
+<p id="cutNote"></p>
+</div>
+</article>
+<aside>
+<div class="eyebrow">Isolate one link</div><h2>Change bound activity</h2>
+<p>Compare two simulated arms with identical free and bound concentrations. Only the harmful activity retained after binding differs.</p>
+<label for="duration">Experiment</label><select id="duration"><option value="sustained">Continuous from month 0</option><option value="pulse">Pulse from month 6 to 7</option></select>
+<div class="row label"><label for="dose">Retained fraction</label><output id="doseVal"></output></div>
+<input id="dose" type="range" min="0" max="100" step="1" value="10">
+<div class="pad"><strong>Why do both models agree?</strong>
+<p>They share the same biological equations. The clinical score is the only difference. The equations make the size of the loss proportional to activity, so timing stays fixed for any nonzero fraction.</p>
+<small>The connected region is a simplified compartment. These time scales depend on assumed rates. There is no measured human transmission speed here.</small></div>
+</aside></section>
+<section id="screen" class="grid" hidden><article>
+<div class="eyebrow synthetic">Simulation · 4,096 kinetic settings at each level</div><h2>Which assumptions fit the clinical data?</h2>
+<p>At each level of retained activity, we refit the clinical weights. The plot counts settings compatible with the selected CLARITY AD checks.</p>
+<div class="legend" id="fitLegend"></div><svg id="fitPlot" role="img" aria-label="Count of parameter sets passing the clinical and biomarker screen"></svg>
+<small>Horizontal axis shows activity retained per bound unit. Vertical axis counts compatible settings. The highlighted point is selected below or alongside the graph.</small>
+<div class="numbers" id="fitStats"></div>
+<p class="small tag">Selection requires a modeled reduction in harmful activity. The parameter ranges and cutoffs influence these counts. They cannot establish the probability of either explanation.</p>
+</article>
+<aside>
+<div class="eyebrow">Explore the sensitivity</div>
+<h2>Two routes to slower decline</h2>
+<p><strong>A · Synaptic preservation</strong> allows prior synaptic protection to accumulate.</p>
+<p><strong>B · Tau accumulation</strong> combines a current response with accumulated protection against tau-related injury.</p>
+<div class="row label"><label for="level">Retained fraction</label><output id="levelVal"></output></div>
+<input type="range" id="level" min="0" max="21" value="6">
+<label class="label" for="filter">Screen tolerances</label><select id="filter"><option value="all">Original</option><option value="relaxed">Relaxed</option></select>
+<p class="small pad">The two models use the same molecular and synaptic equations. They can assign very different clinical importance to the same changes.</p>
+</aside></section>
+<section id="pause" class="grid" hidden>
+<article><div class="eyebrow">Study 201 · selected returners · figure estimates</div>
+<h2>Does a treatment gap separate the models?</h2>
+<p>After month 18, one group stopped and the other remained untreated. Both groups received lecanemab in the extension. The gap lasted 9–59 months. We simulate its 24-month average.</p>
+<div id="gapLegend" class="legend"></div>
+<svg id="gapPlot" role="img" aria-label="Clinical group differences at the six phase 2 visits and median predictions"></svg>
+<small>Months from trial start. The shaded interval represents the pause. Positive CDR-SB gaps favor the earlier start. Lines join visit medians. Points are approximate differences from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9768996/#Fig9">McDade et al., Figure 9A</a>.</small>
+<details><summary>Visit estimates and approximate uncertainty</summary><table id="visits"></table><small>SE combines the two plotted arm errors assuming independence. Individual follow-up lengths and repeated-visit covariances were unavailable.</small></details>
+</article>
+<aside><div class="eyebrow synthetic">Test a prediction</div><h2>What counts as a match?</h2>
+<label for="scale">Starting gap at month 18</label>
+<select id="scale"><option value="anchored">Match the phase 2 gap</option><option value="raw">Use phase 3 predictions</option></select>
+<label class="label" for="wash">Plaque contrast retained at restart</label>
+<select id="wash"><option value="6">6% · fast return</option><option value="18">40%</option><option value="36">63% · earlier assumption</option><option value="72">79%</option><option value="158" selected>90% · slow return</option><option value="923">98% · near figure estimate</option></select>
+<div class="pad"><strong>Prediction error in CDR-SB points</strong><div class="numbers" id="gapStats" aria-live="polite"></div>
+<small>Median root mean squared error over five subsequent visits. Smaller is better. The constant benchmark holds the phase 2 starting gap fixed.</small></div>
+<p id="gapNote" class="tag"></p>
+<small>These 14 pairs were selected in the earlier CLARITY AD study. Phase 2 had a different population and a small returning subset. Neither comparison establishes a mechanism.</small>
+</aside></section>
+<footer>Exploratory analysis of group averages and nonclinical experiments. All model parameters require independent evaluation. No treatment decisions can be inferred from these scenarios. <a href="README.md">Report and sources</a> · <a href="../dual/lab.html">Earlier dual-pathway lab</a></footer>
+</main>
+<script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id),put=(id,v)=>el(id).textContent=v,html=(id,v)=>el(id).innerHTML=v,
+pct=x=>(100*x).toFixed(1)+'%',fmt=(x,n=2)=>x.toFixed(n);
+const colors=['#00766b','#b65027','#714f9c','#2967a0'], names=['Synaptic function','Mixed response','Local tau','Connected tau'], keys=['S','R','L','D'];
+const rail=(a,cs)=>'<div class="rail">'+a.map((v,i)=>'<div style="width:'+100*v+'%;background:'+cs[i]+'"></div>').join('')+'</div>';
+function mix(){
+ const v=data.assays[1].remaining,h=+el('shape').value,min=1-v**(1/h),b=min+(1-min)*el('capture').value/1000,r=1-min/b;
+ put('remaining',pct(v));put('share',pct(b));put('rho',pct(r));
+ el('capture').setAttribute('aria-valuetext',pct(b));
+ html('bars',[['Amyloid alone',1],['Lower antibody exposure',data.assays[0].remaining],['Higher antibody exposure',v]].map(([label,x],i)=>'<div class="row"><span>'+label+'</span><strong>'+pct(x)+'</strong></div>'+rail([x],['#204e52'])).join(''));
+ html('partition',rail([1-b,b*r,min],['#b65027','#694b8c','#dce7e2'])+'<p>'+pct(1-b)+' free + '+pct(b*r)+' bound = <strong>'+pct(1-min)+' active</strong></p>');
+ put('desc',r<1e-8?'Yes. At minimum capture, all of the remaining effect comes from unbound material.':'With this much capture, the bound pool would need to retain some activity to match the measured deficit.');
+}
+function legend(id,labels,dot=false){
+ html(id,labels.map((n,i)=>'<span class="key '+(dot&&i===labels.length-1?'':'line')+'" style="--key:'+(dot&&i===labels.length-1?'#152f38':colors[i])+'">'+n+'</span>').join(''));
+}
+function metrics(id,rows){html(id,rows.map(([t,v])=>'<div><small>'+t+'</small><strong>'+v+'</strong></div>').join(''))}
+function plot(id,xs,series,xt,yt,options={}){
+ const svg=el(id),w=Math.max(268,svg.clientWidth),h=w<460?227:286,L=40,R=w-17,B=h-30,T=16;
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ const X=v=>L+(R-L)*(v-xs[0])/(xs.at(-1)-xs[0]),Y=v=>B-(B-T)*(v-yt[0])/(yt.at(-1)-yt[0]);
+ const line=(x,y,x2,y2,c='#d8e1de')=>'<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'"/>';
+ const label=(x,y,s,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+s+'</text>';
+ let out=options.shade?'<rect x="'+L+'" y="'+T+'" width="'+(X(42)-L)+'" height="'+(B-T)+'" fill="#ecf2f0"/>':'';
+ for(let v of yt)out+=line(L,Y(v),R,Y(v))+label(L-6,Y(v)+4,v+(options.yp?'%':''),'end');
+ for(let v of xt)out+=label(X(v),B+20,v+(options.xp?'%':''));
+ if(options.at!==undefined)out+=line(X(options.at),T,X(options.at),B,'#638789');
+ series.forEach((ys,i)=>{
+ const path=ys.map((y,j)=>X(xs[j])+','+Y(y)).join(' ');
+ if(!(options.dot&&i===series.length-1))out+='<polyline points="'+path+'" stroke="'+colors[i]+'" stroke-width="2.7" fill="none" stroke-linejoin="round" '+(i===2&&options.dot?'stroke-dasharray="6 4"':'')+'/>';
+ ys.forEach((y,j)=>{if(options.dot&&i===series.length-1||xs[j]===options.at)out+='<circle cx="'+X(xs[j])+'" cy="'+Y(y)+'" r="4.3" stroke="white" fill="'+(options.dot?'#152f38':colors[i])+'"><title>'+fmt(y)+'</title></circle>'});
+ });
+ svg.innerHTML=out;
+}
+function timing(){
+ const pulse=el('duration').value==='pulse',v=+el('dose').value,curves=data[pulse?'pulse_fraction':'sustained_fraction'];
+ el('cutSection').hidden=pulse;
+ const trial=data.coupling[el('cut').value];
+ metrics('cutStats',['S','L','D'].map((k,i)=>[['Synaptic','Local tau','Connected tau'][i],pct(trial[k].proportion[1]*v/10)]));
+ put('cutNote','With clinical weights fixed, the simulated month-18 CDR-SB advantage falls by '+fmt(trial.A[1]*v/10,3)+' points in A and '+fmt(trial.B[1]*v/10,3)+' in B.');
+ put('doseVal',v+'%');legend('timeLegend',names);
+ put('timeDesc',pulse?'Raise residual activity for one month. Follow the response for two years from the start of the pulse.':'Sustain the same residual activity from the start of exposure. Track how much synaptic and tau protection is lost.');
+ const rows=keys.map(k=>curves[k].slice(pulse?24:0).map(x=>x*v));
+ const top=Math.max(1,...rows.flat()),tick=Math.ceil(top/4);
+ plot('timePlot',rows[0].map((_,i)=>i/4),rows,pulse?[0,4,8,12,16,20,24]:[0,3,6,9,12,15,18],[0,tick,tick*2,tick*3,tick*4],{yp:true});
+ put('timeFoot',v===0?'At zero residual activity there is no incremental loss and no timing to estimate.':'Months from '+(pulse?'pulse start':'treatment start')+'. Each curve shows the median loss as a percentage of its own '+(pulse?'peak loss':'month-18 loss')+' under 100% retained activity. The table gives timing in months.');
+ html('times',v===0?'':'<tr><th>Response</th><th>'+(pulse?'Peak':'Half of 18-mo loss')+'</th><th>Range</th></tr>'+keys.map((k,i)=>{const a=data.timing[k][pulse?'pulse_peak':'t50'];return '<tr><td>'+names[i]+'</td><td>'+fmt(a[1],1)+'</td><td>'+fmt(a[0],1)+'–'+fmt(a[2],1)+'</td></tr>'}).join(''));
+}
+function fit(){
+ let m=el('filter').value,x=data.screen,s=x[+el('level').value],fields=['A_'+m,'B_'+m],labels=['A · Synaptic','B · Tau'];
+ if(m==='all'){fields.push('shared');labels.push('Both')}
+ put('levelVal',pct(s.rho));el('level').setAttribute('aria-valuetext',pct(s.rho));legend('fitLegend',labels);
+ plot('fitPlot',x.map(r=>r.rho*100),fields.map(k=>x.map(r=>r[k])),[0,20,40,60,80,100],m==='all'?[0,25,50,75,100]:[0,75,150,225,300],{at:s.rho*100,xp:true});
+ metrics('fitStats',fields.map((k,i)=>[labels[i],s[k]]));
+}
+function pause(){
+ let mode=el('scale').value,q=data.cases[el('wash').value][mode],s=q.scores,anchored=mode==='anchored',x=[18,21,42,48,54,60];
+ let names=['A · Synaptic','B · Tau'],lines=[q.A,q.B];
+ if(anchored){lines.push(x.map(()=>data.obs[0]));names.push('Constant')}
+ legend('gapLegend',[...names,'Study 201'],true);
+ plot('gapPlot',x,[...lines,data.obs],[18,24,30,36,42,48,54,60],[0,.4,.8,1.2,1.6],{dot:true,shade:true});
+ metrics('gapStats',names.map((n,i)=>[n,fmt([s.a[1],s.b[1],data.constant][i],3)]));
+ const a=s.a[1]<s.b[1]?'A':'B';
+ put('gapNote','Model '+a+' has the smaller median error. '+(anchored?'Both curves start at the observed gap. This tests how the advantage changes.':'Both curves start well below the phase 2 gap. A larger subsequent rise can offset that initial error.'));
+ html('visits','<tr><th>Month</th><th>Gap</th><th>SE</th><th>A</th><th>B</th></tr>'+x.map((t,i)=>'<tr><td>'+t+'</td>'+[data.obs,data.se,q.A,q.B].map(r=>'<td>'+fmt(r[i])+'</td>').join('')+'</tr>').join(''));
+}
+const views={mix,timing,screen:fit,pause};let active='mix';
+function render(){views[active]()}
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{
+ active=b.dataset.page;
+ for(const n of document.querySelectorAll('nav button'))n.setAttribute('aria-pressed',String(n===b));
+ for(const section of document.querySelectorAll('section'))section.hidden=section.id!==active;
+ render();
+};
+for(const input of document.querySelectorAll('input,select'))input.oninput=render;
+el('minimum').onclick=()=>{el('capture').value=0;mix()};el('maximum').onclick=()=>{el('capture').value=1000;mix()};
+window.addEventListener('resize',render);render();
+</script></body></html>

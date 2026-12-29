@@ -1,0 +1,4 @@
+# Independent subtype test
+[INFERRED PHYSICAL BOUND] Specification added 2026-12-29 05:07:31 UTC after finding the ROSMAP subtype table and inspecting headers and published methods, before looking up target rows.
+
+[INFERRED PHYSICAL BOUND] In Mathys et al. 2024 Supplementary Table 8, take ANO3 and ITPR1 published tests for vulnerability in both excitatory and inhibitory cells. Orient by reported vulnerability marker genes RELN and DAB1. A direct, conservative joint test for both effects in the vulnerability direction uses max(two raw two-sided p values) if both signs agree with the prediction, otherwise one. BH across two individual and one conjunction p value per cell group, six total. Missing tests treated as p = 1 for correction. Preserve published adjusted values, include RELN, DAB1 as published positive controls and ANO6 as comparator. This is a separate addendum to the initial plan. If possible retain Table 9 glial estimates for secondary context.

@@ -1,0 +1,110 @@
+# How each comparison was made
+
+[INFERRED PHYSICAL BOUND] The target is identification. Which explanations remain possible after imposing the actual observations? An observation, a statistical interval conditional on a design, a physical identity conditional on a rate law and a simulated sensitivity range answer different questions. None alone measures a human causal pathway.
+
+## Inputs and audit trail
+
+[INFERRED PHYSICAL BOUND] We first inspected the requested ANO3/KCNT1, unified mechanism, flicker-to-pruning, restoration, ARIA and mechanism-discovery reports. All calculations here run from local snapshots. The genetic plan and its checksum are in [genetics](genetics/PLAN.md). Only that selection step has a time-ordered local plan. The remaining analyses are exploratory. No individual trial records were obtained. The search focused on primary articles, supplements, regulatory tables, registries, GTEx and full public disease summaries. It was targeted and cannot guarantee capture of every unpublished or unindexed measurement.
+
+[INFERRED PHYSICAL BOUND] Observed labels denote the origin of the numbers, including explicitly marked readings from plots. The trial label includes named observational treatment cohorts in the vascular audit. The neurophysiology label includes living-human imaging. The bound label also identifies statistical derivations and nonhuman calibration inputs. Experimental species and assay endpoints are stated below. Model outputs carry the simulation label. In tables the header label applies to the whole table. The shorthand pp means percentage points.
+
+| Question | Data and detailed derivations | Rebuild |
+|---|---|---|
+| Genetic instruments | [GTEx, FinnGen, Bellenguez, LD, coding and shared-signal checks](genetics/README.md) | [Genetic analysis](genetics/run.py) and [locus test](genetics/coloc.py) |
+| Direction of membrane flux | [Anchors](energy/data/anchors.csv) and [ATP constants](energy/data/kinetics.csv) | [Energy model](bioenergy.py) |
+| Treatment interruption | [Source audit](pauses/README.md), [source registry](pauses/data/sources.csv) and [aggregate data](pauses/results/observations.csv) | [Extraction](pauses/run.py) and [joint fit](dynamics.py) |
+| Clinical extrapolation | [Four laws, parameters and stress tests](bridge/README.md) | [Bridge](bridge/run.py) |
+| Blood before MRI | [Event timing, assays and four products](vascular/README.md) | [Sampling bounds](vascular/run.py) |
+| Symptom and stimulation responses | [Severity, challenge, ROC proof and limitations](circuits/README.md) | [Circuit analysis](circuit.py) |
+
+## 1 · Direction of phosphatidylserine movement
+
+[INFERRED PHYSICAL BOUND] The human genetics estimand is a log odds effect per unit of normalized transcript expression. The [full analysis](genetics/README.md) specifies harmonization, strength, power, LD, FDR families, weak-instrument intervals and locus priors. Genetic disease liability neither measures the external fraction of phosphatidylserine (PS) nor tests its interaction with amyloid. Inward ATP-dependent return and bidirectional scrambling are separate quantities.
+
+[INFERRED PHYSICAL BOUND] In [mouse W3 cells](https://pmc.ncbi.nlm.nih.gov/articles/PMC9597894/), approximate PS recovery half-times are 4 minutes in wild type and 15 minutes lacking both ATP11A and ATP11C at 37 °C. The double knockout loses rapid recovery at 15 °C. The wild type retains it. An exponential surrogate gives effective rates 0.173 and 0.046 per minute and a difference of 0.127 per minute. This is a population assay with residual return routes. Neither rate is a purified neuronal constant. [Recovery curves](energy/results/recovery.csv)
+
+[INFERRED PHYSICAL BOUND] [Purified enzyme ATPase measurements, Table 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC6050252/#Tab2) give ATP Michaelis constants in mM. ATP11A is 0.200 ±0.050, ATP11B 0.730 ±0.190, ATP11C 1.440 ±0.110, ATP8A2 0.704 ±0.007 and ATP8A1 0.267 ±0.005 (SEM). These are ATP, not lipid, constants. The constructs include human ATP11A/B and mouse ATP11C. The calculation assumes that the normalized ATPase rate transfers to lipid return with fixed substrate, coupling and temperature.
+
+[INFERRED PHYSICAL BOUND] The [presynaptic estimate](https://pmc.ncbi.nlm.nih.gov/articles/PMC3955179/) is 1.4 mM with 29% variation in rat hippocampal neurons. The [amyloid experiment](https://pmc.ncbi.nlm.nih.gov/articles/PMC3002973/) measured whole-cell ATP normalized to protein in cultured rat cortical neurons after 12 hours. From [Fig 2C](https://pmc-oa-opendata.s3.amazonaws.com/PMC3002973.1/pone.0015230.g002.jpg) the ratio is (206−159.5)/(206−77.5) ≈ 0.362 with an error bar of about 0.113. This is neither a mitochondrial free-ATP assay nor an acute human bouton measurement. Multiplying across experiments gives a **hypothetical** 0.507 mM.
+
+[INFERRED PHYSICAL BOUND] An independent [mitochondrial production experiment](https://pubmed.ncbi.nlm.nih.gov/41843841/) found reduced ATP synthesis rate and yield in mitochondria isolated from amyloid-exposed human SH-SY5Y neuroblastoma cells. These transformed cells are a laboratory model. Production is a flux. Local available ATP also depends on glycolysis, consumption, buffering and exchange. No quantitative transfer from production to free synaptic ATP was imposed. The amyloid preparation and timing also differ across sources.
+
+[INFERRED PHYSICAL BOUND] Define relative activity R(A,K) = [A/(A+K)]/[A₀/(A₀+K)]. The ATP level giving fraction q is qA₀K/[K+(1−q)A₀]. At the rat stress proxy, residual activity ranges from 52.8% to 81.9%. ATP11A and ATP11C reach 10% at 0.0192 and 0.0747 mM respectively, far below the proxy. This challenges an automatic complete failure of inward transport under that stress scenario. [Per-enzyme bounds](energy/results/capacity.csv)
+
+### Exact symmetry and the measurement that breaks it
+
+[INFERRED PHYSICAL BOUND] In equal accessible leaflet pools at fixed calcium, take outer fraction x, symmetric passive rate k and inward rate f = f₀R. Then dx/dt = k(1−2x)−fx. The equilibrium is k/(2k+f) and x(t) = x∞ + (x₀−x∞)exp[−(2k+f)t]. The two candidates (bk,f) and (k,f/b), for 0 < b < 1, have **identical equilibrium at every A**, even at A = 0. The second runs 1/b times faster. For x₀ = 0 its initial velocity is k versus bk. At equilibrium there is no separation at any time. Different ATP affinities, leaflet geometries or varying rates can break the symmetry.
+
+[INFERRED PHYSICAL BOUND] For two known starting fractions x₁ ≠ x₂ and follow-ups y₁,y₂ at the same time t, compute Q = (y₂−y₁)/(x₂−x₁). If 0 < Q < 1, λ = −ln(Q)/t, k = λ(y₁−Qx₁)/(1−Q) and f = λ−2k. Reject a negative rate. For the two candidate paths the maximum separation occurs at ln(1/b)/[(2bk+f)(1/b−1)] if the initial fraction differs from equilibrium. Measuring just a single final abundance discards the speed information.
+
+[IN-SILICO SIMULATION] We carried over k = 0.12396 per minute and b = 0.19089 from the prior ANO3/KCNT1 matched example, using a new recovery scale. At baseline the maximum gap is 5.87 pp at 1.77 minutes. At the ATP11A proxy it is 6.84 pp at 2.06 minutes. [Time courses](energy/results/curves.csv) · [Peaks](energy/results/peak.csv) · [Alternate affinities](energy/results/symmetry.csv).
+
+[IN-SILICO SIMULATION] With seed 59, draw 30,000 lognormal resting ATP values (mean 1.4, CV .29), independent normal K values floored at .001, remaining ATP uniformly 20–60% and a uniform simplex mixture of ATP11A, ATP11C and ATP8A1. At one minute from zero, the fast-return minus slow-outward gap is 5.95 pp (middle 90% 5.54–6.67). At 60 minutes its median is below 0.001 pp. Reducing the second model's calcium-driven k to 12% reverses the early sign. Reducing its f to 4% leaves an apparent late benefit of the first model. [Stress and shams](energy/results/uncertainty.csv)
+
+[IN-SILICO SIMULATION] The [noisy inversion](energy/results/inversion.csv) uses starting fractions 0.01 and 0.20, known without error, and 10,000 independent measurement pairs with 0.003 SD at each condition. The valid column measures contraction only. RMSE retains negative inferred rates within that set to avoid favorable censoring. Short windows amplify noise. A matched test would compare amyloid and vehicle at each genotype with the same initial conditions, concurrent calcium, ATP and integrity readouts, an independent inward-flux assay and rescue controls for the outward and return pathways. A genotype-dependent change in k after clamping f would support an outward effect. A change confined to f would favor return. Both changing rejects the simple two-choice explanation.
+
+## 2 · What the interruption data identify
+
+[OBSERVED HUMAN TRIAL] [The trial audit](pauses/README.md) contains 217 contrasts. [The journal supplement](https://mediacenteratypon.nejmgroup-production.org/NEJMoa2212948_appendix.pdf#page=32) gives approximate month 6 differences +0.00344 in Aβ42/40, −0.454 pg/mL in p-tau181 and −55.4 pg/mL in GFAP from our [independent graph read](dynamics/results/appendix.csv). The rounded PMDA ratio contrast is +0.004. A 4-pixel contrast tolerance plus half a printed unit covers this difference. The scheduled week 13 plasma panel requested in the brief could not be substantiated. A missing measurement contributes no datum.
+
+[IN-SILICO SIMULATION] The joint objective uses 147 aggregate contrasts, comprising 28 CLARITY, 52 Study 201, 29 donanemab and 38 BACE rows. Primary Study 201 uses adjusted extension clinical series and Figure 8 biomarker series. Figure 7 unadjusted returnees replace them in sensitivity analyses. Use the original early-stop and continuing-at-week-24 groups for ALZ 1. Substitute edema-excluded groups as a sensitivity. The pooled trial rows serve the vascular analysis. The external ADNI comparison in ALZ 2 is switchable. BACE contributions use available between-arm levels, excluding changes already represented and within-arm changes. Thus neither the paired GENERATION improvement nor EARLY within-arm washout is counted twice. These are aggregate overlapping measurements, far fewer than 147 independent experiments.
+
+### Three states with a closed solution
+
+[IN-SILICO SIMULATION] We use the earlier healthy ↔ silenced → pruned topology with a new exactly solvable rate family. H, S and P sum to one. N = H+S. The reversible fraction among survivors is s = S/N. Let the input z be one during exposure and zero otherwise. Effective relief u follows u′ = γ(z−u), with γ = ln(2)/half-time, separately on and off. A long off half-time represents persistent downstream benefit after dosing ends. It does not imply the drug molecule remains.
+
+[OBSERVED HUMAN NEUROPHYSIOLOGY] [Vanderlinden et al., Fig 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC11848342/#alz14412-fig-0001) provide a two-year, approximately 6% Braak II change in a synaptic PET signal among 21 people with amnestic MCI. This is a tracer measurement. It does not establish a rate of irreversible pruning.
+
+[IN-SILICO SIMULATION] Take h = −ln(.94)/24 per month as a loss scale only. Set s₀ = .05, s* = s₀(1−wz), λ = h(1−pu). Use the following nonnegative rates per origin state along each modeled trajectory.
+
+- [IN-SILICO SIMULATION] H→S at λ+γs*.
+- [IN-SILICO SIMULATION] S→H at γ(1−s*).
+- [IN-SILICO SIMULATION] S→P at λ/s whenever s > 0. P is absorbing.
+
+[INFERRED PHYSICAL BOUND] Substitution gives N′ = −λN and s′ = γ(s*−s). For equal starting states, s = s₀(1−wu) and N = exp[−h(t−pJ)], where J is integrated u. Each constant-input segment of length t adds zt + (u_start−z)(1−exp(−γt))/γ to J, including the continuous γ=0 limit. This rate family allows the removal flux to decouple from the proportion temporarily stalled. It is an identification stress test. It does not estimate microscopic transition rates.
+
+[IN-SILICO SIMULATION] Split the treated minus comparator H contrast exactly into saved B = (1−s₀)(Nₜ−N꜀) and awake W = s₀w(uₜNₜ−u꜀N꜀). This convention puts the interaction in W. Saved connections remain at risk subsequently. To parameterize month 18 share F, set p = .5(1−F) and solve W/(W+B) = F for w on uninterrupted exposure using the continuous endpoint limit. F runs 0–1 by .01. An unknown positive score gain absorbs the absolute scale. Neither the 5% starting share nor p is fitted to human anatomy. Reassigning the interaction or imposing a minimum pruning rate would change the conditional results.
+
+[IN-SILICO SIMULATION] Study 201 follows 18 months on, three months off at F90, an average **total** interruption of 24 months at return, then both groups on. We evaluate 9 and 59 months separately as extreme stand-ins. ALZ 1 uses the actual week 24 switch, and treats the other stratum as continuing, an approximation because some stopped later. The ALZ 2 selected group's last exposure is approximated as month 12, with week 24 as a sensitivity. GENERATION uses seven months on and a 3.5-month washout proxy. The irregular gap distribution, re-entry and informative dropout cannot be reconstructed from averages.
+
+### Joint fit and deliberate attempts to break it
+
+[IN-SILICO SIMULATION] The clinical predictor is W+B. A biomarker is proportional to the treatment difference in u. BACE harm enters as a reversible increase in the stalled fraction, proportional to −u exp(−ht), with its own timescale. For each study, subgroup and endpoint separately the nonnegative gain is max(0, xᵀV⁻¹y / xᵀV⁻¹x). Minimize summed quadratic residuals. Use reported or reconstructed SEs on the diagonal and re-fit with within-series correlation .5. Cross-visit covariance, correlated scales and shared placebo arms are incompletely known. Pooling drugs by a single signed effect would be biologically unsupported.
+
+[IN-SILICO SIMULATION] On half-times in months are .25, .5, 1.5, 3, 4.5, 6, 9, 12, 18, 24 and 48. Off half-times are .25, .5, 1, 1.5, 3, 6, 12, 24, 48, 120 and infinity. Each 18-month share has 121 possible clinical clocks. Separate clocks are profiled independently when allowed. BACE and plasma data then contribute to the total score but cannot narrow F by construction. We use 3.84 additional weighted squared-error units as a common sensitivity allowance. **These are grid ranges, not confidence intervals.** Six-month support projects every admitted clock and share. Profile plots use the optimum clock at each share.
+
+| [IN-SILICO SIMULATION] Timing restriction | Best share at month 6 | Range | Best share at month 18 | Range | Extra error for all reversible |
+|---|---:|---:|---:|---:|---:|
+| Antibody markers and cognition share timing | 85% | 71–92% | 61% | 41–77% | 22.03 |
+| Separate marker clock | 73% | 0–96% | 42% | 0–89% | 8.40 |
+| Separate and remove external ADNI comparison | 82% | 0–100% | 56% | 0–100% | 2.26 |
+| Separate and force reversal half-time ≤1 month | 3% | 0–38% | 1% | 0–14% | 86.44 |
+| Same rapid reversal without external comparison | 23% | 0–72% | 9% | 0–40% | 32.60 |
+
+[IN-SILICO SIMULATION] The linked minimum is 64.28 at a 6-month rise and **120-month** off half-time, compared with 64.06 for separate timing. This very slow optimum can mimic permanence and has no independent synaptic validation. BACE favors much faster dynamics (0.25 month rise at the grid boundary and one month off). Forcing all branches to share off timing raises the score to 79.83. The linked 18-month optimum moves to 53–73% if all returnees are assigned the shortest or longest gap. At correlation .5 it is 57%. With rounding uncertainty on Aβ it is 61%. Comparisons of absolute scores require the same rows and weights. [Optima](dynamics/results/best.csv) · [Profile](dynamics/results/profile.csv) · [Fitted values and residuals](dynamics/results/fitted.csv) · [Ten scenarios](dynamics/results/stress.csv).
+
+### Direct refit of the earlier generator
+
+[IN-SILICO SIMULATION] To check that the new rate family did not create the result, [prior_fit.py](prior_fit.py) also implements the original flicker-to-pruning B1 generator with the same 147-row objective. Use its on-rate j(1−u)+b x(1−u)/[1−x(1−u)], return b, removal j/x, and independent background hazard growing at 0.14/year. Here x is initial stalled share, j = h times the removable fraction, b is ln(2) divided by the recovery half-time and u is effective relief scaled by peak amplitude. Background loss is normalized to the remainder of two-year log loss. Stop at month 18 for Study 201 and restart both groups at 42. The external-comparator branch stops at 12. Assays and BACE contribute as above. Identical multipliers in the observed-marker branch are absorbed by the profiled gains.
+
+[IN-SILICO SIMULATION] Cross 121 timing pairs with x in .0005, .002, .01, .04, .08, removable fraction .35, .65, .95, recovery half-time 1 or 24 hours and peak relief .3, .6, .9. The 10,890 settings use exact exponentials within midpoint blocks of 1/8 and 1/16 month. At each visit set W = Nₜ(s꜀−sₜ) and B = (1−s꜀)(Nₜ−N꜀). The independent step test compares against a full matrix exponential. The [refit](dynamics/results/original_generator.csv) with linked clocks gives best shares 83.5% and 58.9%, with ranges 76–91% and 47–75%. Separate timing gives 3.5–94.5% and 1.2–84.7%. After removing the external comparison too, support reaches **both endpoints of the input grid** at both visits, 3.5–97.0% and 1.2–91.1%. Pure mechanisms were absent from this grid before seeing the data. Halving the time step moves each best 18-month share by less than 0.2 percentage points.
+
+### What can be proved without those clocks?
+
+[INFERRED PHYSICAL BOUND] Suppose, much more restrictively, that the saved component stays constant, the awake component retains a fraction r and comparison groups remain unbiased. The gap ratio L satisfies L = 1−F(1−r). Then F = (1−L)/(1−r). At r=0, the CDR-SB point ratios imply F=3.5% at F90 and 23.3% at return. Their disagreement and the selected samples caution against treating them as one exact trajectory. Under assumed within-person correlation .5, Fieller inversion allows 0–90.1% and 0–100%, respectively. Let just 10% of the awake effect persist at F90 and its range also reaches 100%. The 90-day result is fragile to a 10% SE change. [Conditional inversion](dynamics/results/conditional.csv) · [Six off-treatment checks](pauses/results/retention.csv).
+
+[INFERRED PHYSICAL BOUND] Here is an explicit counterexample to unique attribution. For an observed positive CDR-SB gap y at each visit choose any f₆,f₁₈ in [0,1] and interpolate f linearly between them, holding it fixed outside. Set gain G = 200 points per unit fraction for the small observed contrasts only. Choose N꜀ = exp(−ht), Nₜ = N꜀+(1−f)y/[G(1−s₀)], S꜀ = s₀N꜀ and Sₜ = s₀Nₜ−fy/G. Then G(Hₜ−H꜀)=y exactly. This is a local scale choice, with no extrapolation of the CDR range.
+
+[INFERRED PHYSICAL BOUND] At all four corners, H and S are positive, P is nonnegative and **never decreases** in either arm. The [witness table](dynamics/results/witnesses.csv) includes those corners and midpoint checks for CLARITY, both Study 201 series and ALZ 2 early completers, each treated as a separate cohort. All state constraints are affine in the two shares, so every interior pair works by convexity. Between visits use linear state interpolation from the common baseline. Send flux P′ from S to P, positive H′ from S to H, and negative H′ in magnitude from H to S. Dividing by each positive origin state gives valid rates. The saved advantage may narrow off treatment without regrowth. The reversible difference may decay after observation ends.
+
+[INFERRED PHYSICAL BOUND] The sharp square **[0,1] × [0,1]** refers to two nonnegative contributions to the measured CDR-SB advantage, with flexible rates and no calibrated observation law for the other outcomes. Those other outcomes can keep their marginal trajectories under either decomposition. The witness is not a simultaneous exact fit to every noisy scale under one gain. If opposing effects or unrelated score pathways are allowed, even a percentage partition loses meaning. A randomized interruption after a common response landmark, repeated blood and synaptic measures, blinded function and repeated testing on restart could challenge these alternatives. Direct evidence of target washout and independent measurements of surviving connections are essential.
+
+## 3 and 4 · Transportability and circuit validation
+
+[INFERRED PHYSICAL BOUND] The [efficacy model specifications](bridge/README.md) include incomplete exposure calibration, alternative data locks, clinical anchor uncertainty, intervisit shape bounds and omitted direct pathways. [Blood sampling constraints](vascular/README.md) solve integer feasibility from rounded summaries. The [living-circuit report](circuits/README.md) gives pooling, reanalysis, rank bounds, proofs, sham checks and required signal sizes. Observed outcomes never serve as ground truth for latent memory or the cause of MRI change.
+
+## Reproduction
+
+Run `./run.sh` from this folder. It checks `INPUTS.sha256`, regenerates all derived CSVs, PNGs, PDFs and the offline HTML, then runs the tests. The interpreter lookup is PYTHON, local .venv, the existing trajectories environment, then python3. No previous results directory is read by the analysis. Python 3.12 with [pinned packages](requirements.txt) was used. To install into an empty copy, use `python3.12 -m venv .venv` and `.venv/bin/python -m pip install -r requirements.txt`. Network access is needed for a new environment only if the dependencies are unavailable locally.
+
+Run `CHECK_BROWSER=1 ./run.sh` with local Chrome on macOS or Playwright Chromium available via PLAYWRIGHT_BROWSERS_PATH. The browser test blocks network access, records requests, exercises all controls and checks JavaScript values against Python. The source refresh scripts are optional, require network access and may need extra packages such as PyMuPDF. Keep frozen data intact for the default build. The supplied checksums cover frozen inputs and a separate distribution manifest. Use `python bundle.py` to regenerate the archive after intentional changes.

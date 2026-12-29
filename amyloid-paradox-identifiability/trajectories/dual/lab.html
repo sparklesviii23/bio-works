@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soluble amyloid, synapses and tau | Mechanism lab</title>
+<style>
+
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#102e33;font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1190px,93%);margin:26px auto 42px}header,.row,nav,.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,.row{justify-content:space-between}header{font-weight:600;letter-spacing:1.55px;font-size:12px;border-top:3px solid #163b40;padding:16px 0}
+h1,h2,.big{font-family:Georgia,serif;font-weight:400;line-height:1.12;letter-spacing:-.03em}
+h1{font-size:clamp(34px,4.4vw,60px);margin:13px 0 23px}h2{font-size:clamp(26px,3vw,34px);margin:12px 0}
+nav{border-bottom:1px solid #bac9c6;gap:0 12px;margin-bottom:20px}
+button,select{cursor:pointer;background:white;font:inherit;color:inherit;font-size:14px;border:1px solid #b2c3c0;border-radius:6px;padding:8px 11px;font-weight:550}
+button:hover,select:hover{background:#e8f4ef}button[aria-pressed=true]{color:white;background:#164e50;border-color:#164e50}
+nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;font-size:16px;padding:10px 12px}
+nav button[aria-pressed=true]{background:none;color:#07695e;border-bottom-color:#087563}
+[hidden]{display:none!important}.grid{display:grid;grid-template-columns: minmax(0,1.98fr) minmax(286px,1fr);gap:20px}
+article,aside{background:white;border:1px solid #dae1da;border-radius:12px;padding:clamp(16px,2.1vw,28px)}
+aside{background:#eef3ed}p{margin:8px 0 14px}small,.small,footer,details{display:block;color:#465f62;font-size:14px;line-height:1.5}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;font-weight:700;color:#116758}.synthetic{color:#8f451e}
+.legend{font-size:13px;margin:15px 0 2px}.key:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--key);margin-right:6px}
+.key.line:before{height:3px;width:19px;border-radius:0;vertical-align:middle}
+svg{display:block;width:100%;margin:12px 0}svg text{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#3a595d}
+svg circle:hover{stroke:#112c32;stroke-width:2px}.label{font-size:14px;margin-top:13px;font-weight:540}output{color:#07695e;font-weight:650}
+input[type=range]{width:100%;accent-color:#077366;display:block;margin:7px 0 0}.pad{margin:17px 0 0;border-top:1px solid #bfd2ce;padding-top:16px}
+.big{font-size:42px;color:#0a6659;margin:6px 0}footer{margin-top:20px}a{color:#07695e;text-underline-offset:3px}
+summary{font-weight:550;cursor:pointer}details{margin-top:14px}table{border-collapse:collapse;font-size:14px;width:100%;text-align:right}
+td,th{padding:9px 5px;border-bottom:1px solid #dae1da}th:first-child,td:first-child{text-align:left}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.metrics{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:850px){.grid{grid-template-columns:1fr}nav button{font-size:14px;padding:9px 3px}nav{display:grid;grid-template-columns:1fr 1fr;gap:0 4px}nav button{text-align:left}main{margin-top:10px}.legend{gap:8px 15px}th,td{font-size:13px}header{gap:4px}svg text{font-size:14px}}
+
+:root{--ink:#16364a;--sea:#006d65;--ember:#b44927;--violet:#735697;--line:#cbd9d5}
+body{color:var(--ink)}header{color:#1d5654}h1{font-size:clamp(34px,4.2vw,56px);margin-bottom:13px}
+.lead{max-width:880px;margin:0 0 16px;font-size:17px}
+.grid>*{min-width:0}article,aside{padding:clamp(14px,1.8vw,25px)}
+article{display:flex;flex-direction:column}aside p,.small{font-size:14px}
+h2{font-size:clamp(24px,2.5vw,32px);line-height:1.2}
+#title{margin-bottom:4px}select{font-size:14px;padding:8px;max-width:100%;margin-bottom:6px}
+legend,label{font-size:14px}label,select{cursor:pointer}select{width:100%}
+.ctl{margin:12px 0}.ctl label{font-weight:550}
+button{font-size:13px}nav button{font-size:15px}.actions{margin:14px 0 3px}
+output{font-variant-numeric:tabular-nums}
+#sub{font-size:15px}.legend{gap:7px 16px;font-weight:550;margin-top:8px}.swatch{display:inline-block;width:19px;border-top:3px solid;margin-right:5px;vertical-align:middle}
+#chart{width:100%}svg{margin:8px 0 0}#chart svg text{font-size:12px}
+#callout{border-left:3px solid #679f98;padding:12px 16px;background:#f0f6f3;font-size:15px;margin-top:13px}
+.metrics{gap:12px;margin:15px 0 0}.metrics>div{flex:1;min-width:85px}.big{font-size:33px;margin:4px 0}
+details{margin-top:16px}.scroll{overflow-x:auto}table{white-space:nowrap}th,td{padding:7px 9px}
+footer{border-top:1px solid var(--line);padding-top:12px}
+#changer{font-size:13px;font-weight:600;color:#81501b}
+.lower{margin-top:18px;padding:16px 21px;background:#e8eee8;border-radius:10px;font-size:15px}
+@media(min-width:851px){#switches{display:grid;grid-template-columns:1fr 1fr;gap:15px}}
+@media(max-width:600px){header{font-size:10px}.lead{font-size:15px}nav button{font-size:13px}.big{font-size:27px}.metrics small{font-size:12px}#chart svg text{font-size:11px}}
+</style></head>
+<body><main>
+<header><span>AMYLOID PARADOX　 /　 STUDY 03</span><span>CLARITY AD　 ·　 IN SILICO</span></header>
+<h1>What happens to bound amyloid?</h1>
+<p class="lead">The trial measured free and antibody-bound protofibrils together. Change their binding or activity to see how the same measured total can produce different effects on synapses, tau and clinical decline.</p>
+<nav aria-label="Select experiment">
+<button data-tab="pools" aria-pressed="true">01　Free &amp; bound</button>
+<button data-tab="tau" aria-pressed="false">02　Synapses &amp; tau</button>
+<button data-tab="gap" aria-pressed="false">03　Clinical gap</button>
+<button data-tab="arms" aria-pressed="false">04　Both groups</button>
+<button data-tab="stop" aria-pressed="false">05　Interruption</button>
+</nav>
+<div class="grid"><article>
+<div class="row"><span id="unit" class="eyebrow"></span><span id="changer" role="status"></span></div>
+<h2 id="title"></h2><p id="sub"></p>
+<div id="switches" hidden><label>Clinical model<select id="arm"><option value="stress_tau">Mixed response + tau injury</option><option value="primary">Synaptic preservation</option></select></label>
+<label>Background decline<select id="base"><option value="switch">Slope changes at month 18</option><option value="smooth">Smooth acceleration</option><option value="core_linear">Linear from placebo only</option></select></label></div>
+<div class="legend" id="legend"></div>
+<div id="chart"></div><small style="text-align:center">Months from baseline</small>
+<div class="metrics" id="numbers"></div><div id="callout" aria-live="polite"></div>
+<details><summary>Inspect values at each visit</summary><div id="values" class="scroll"></div></details>
+</article>
+<aside>
+<div class="eyebrow">Experiment settings</div>
+<label for="case" class="label">Kinetic assumptions</label>
+<select id="case"><option value="matched">Shared example · 306</option><option value="reference">Reference · no feedback</option></select>
+<small id="selection"></small>
+<label for="cut" class="label">Disable a pathway</label>
+<select id="cut"><option value="intact">All pathways enabled</option><option value="no_soluble_signal">Soluble activity → synapses</option><option value="no_direct_plaque_signal">Plaque → mixed response</option><option value="no_synapse_drive_to_R">Synapses → mixed response</option><option value="no_tau_entry">Mixed response → local tau</option><option value="no_spread">Local tau → connected tau</option><option value="no_tau_feedback">Tau → synapses</option><option value="both_inputs_off">Both upstream signals</option></select>
+<div id="sliders"></div>
+<div class="actions"><button id="inactive">Inert complex</button><button id="same">Fully active</button><button id="weak">Weak binding</button><button id="reset">Reset</button></div>
+<small class="pad">Changes rerun the equations with the fitted clinical weights held fixed. These settings are illustrative. No individual patient records or dosing recommendations are involved.</small>
+</aside></div>
+<div class="lower"><b>Two explanations for a persistent gap</b>　Synaptic preservation counts immediate relief and previously avoided injury. The alternative lets a mixed plaque and synaptic response affect current function while slower tau-related injury accumulates. Both models simulate tau. They differ in how the states influence the clinical score.</div>
+<footer>Exploratory research requiring clinical evaluation. Data from <a href="https://www.eisaimedicalinformation.com/-/media/Files/EisaiMedicalInformation/Neurology/Congress-Materials/CTAD-2025/Horie-et-al_Effects-of-LEC-on-PF_CTAD25-final.pdf?hash=304348d8-7554-4f86-97fb-c184adfe48ae#page=8">soluble amyloid results</a>, <a href="https://www.pmda.go.jp/files/000267068.pdf#page=73">biomarker tables</a>, <a href="https://www.accessdata.fda.gov/drugsatfda_docs/nda/2024/761269Orig1s001.pdf#page=144">FDA clinical results</a> and published extension figures. <a href="README.md">Study report</a> · <a href="METHODS.md">Equations and sources</a> · <a href="results/scores.csv">Model scores</a></footer>
+</main><script>
+const data={"examples":{"index":306,"shared_indices":[306,414,679,1008,1182,1196,1512,1687,1768,1817,1873,1931,1964,2292],"matched":{"params":{"rf":0.45692431360830066,"rc":0.45692431360830066,"capture":1.5042478006079985,"release":0.22319127293916385,"eta":0.01952523833089148,"rho":0.011724813150912894,"hs":0.8744588423748192,"hr":0.6744613353893498,"ht":5.720665038026243,"plaque":0.5920667251259868,"growth":-4.891432978521801,"feedback":0.25964324512876563,"after":0.0,"wash":36.0,"link":1.0,"kp":0.13425864254823008,"m":4.781166899710339},"markers":{"CSF neurogranin":{"month":[12,18],"observed":[0.7056212357796119,1.0],"modeled":[0.8262721235853736,1.0]},"Plasma p-tau181":{"month":[6,12,18],"observed":[0.5773195876288659,0.9587628865979381,1.0],"modeled":[0.5409629948135652,0.8399178863343043,1.0]},"CSF p-tau181":{"month":[12,18],"observed":[0.7776489600899382,1.0],"modeled":[0.8399178863343043,1.0]},"Medial temporal tau PET":{"month":[13,18],"observed":[0.9705882352941176,1.0],"modeled":[0.788112421860205,1.0]},"Temporal tau PET":{"month":[13,18],"observed":[1.1384615384615384,1.0],"modeled":[0.7708462050603502,1.0]},"Meta-temporal tau PET":{"month":[13,18],"observed":[1.0704225352112677,1.0],"modeled":[0.7708462050603502,1.0]}},"models":{"primary":{"coefficients":[0.2500067385386093,0.48504814763229837,0.0],"components":[0.2064414083973722,0.2660617177340701,0.0],"core":[0.10130586839207043,0.16799599468555307,0.23869622091572198,0.31398435060953367,0.3920810217477956,0.4725031261314423],"core_rmse":0.02732421597844891,"loo":[0.11567050734847359,0.16613725045504413,0.24233580486559417,0.3007235299050805,0.3929143234510137,0.5115472834777143],"loo_rmse":0.04192093706150868,"forward":[0.48439909256958946,0.6200317467114805],"forward_rmse":0.13689945228943765,"ole":[0.40052556539994727,0.3991942839127667,0.3963604758636249],"ole_rmse":0.031118230381011594,"interruption":[0.10130586839207043,0.16799599468555307,0.23869622091572198,0.31398435060953367,0.3920810217477956,0.4725031261314423,0.3421992949580119,0.33518255149921466,0.33710691434709505,0.3389848972664519,0.3406844072280809,0.34220598794039747,0.3435633135268486],"early_vs_never":[0.10130586839207043,0.16799599468555307,0.23869622091572198,0.31398435060953367,0.3920810217477956,0.4725031261314423,0.6255814664033765,0.7738133445689088,0.921542344808416,1.0690646122735534,1.216495809254466,1.363886631174293,1.511259484719271],"delayed_vs_never":[1.9704911014275858e-19,8.074152862076316e-19,1.0948826036672662e-18,6.855070291295105e-19,2.8829203774104973e-19,2.823378912287604e-18,0.22505590100342926,0.37461906065614214,0.5251818689447911,0.6742346112235741,0.8223827142264803,0.9700993998638464,1.117618939697297],"arms":{"switch":{"early":[0.2387997770447198,0.45154410380230525,0.6451105325267738,0.8302971082634918,1.0117271551747327,1.1905947719953325,1.8189763970180286,2.452181339923958,3.085887714241963,3.7198007309272167,4.35380481244625,4.987849268673216,5.62191169325296],"late":[0.3401056454367902,0.6195400984878583,0.8838067534424957,1.1442814588730255,1.4038081769225284,1.6630978981267748,2.2195019624179757,2.8513756238367245,3.482248190105588],"co":[1.5552643335349636,0.7890415008347855,0.10785989757461734],"rmse_0_36":0.027408312191290144,"rmse_42_60":0.211377131710793},"smooth":{"early":[0.2509187585355853,0.44346079632062796,0.6251896137213453,0.8170747428111538,1.0262823795093396,1.2546423404899907,1.7846556041661603,2.4071781331936606,3.1179074416732124,3.91654995309573,4.802990165711226,5.777177394130326,6.839089232293902],"late":[0.35222462692765577,0.611456791006181,0.8638858346370673,1.1310590934206874,1.4183634012571351,1.727145466621433,2.1851811695661074,2.8063724171064273,3.5142679175368374],"co":[1.1282147948914487,0.3946798863514493,0.2043006634702025],"rmse_0_36":0.036975074834941946,"rmse_42_60":0.959583136651378},"core_linear":{"early":[0.1820128129266109,0.3986413679518096,0.6112598230403221,0.8192903746651916,1.024512384845611,1.2274089617806458,1.640967984146074,2.0593734686179044,2.47828183101576,2.8973969261879855,3.316603091844435,3.735849632561971,4.155114141654356],"late":[0.2833186813186813,0.5666373626373626,0.8499560439560441,1.1332747252747253,1.4165934065934067,1.6999120879120881,2.041493549546021,2.458567752530671,2.874642306879385],"rmse_ole":0.4303466435167791}},"terms":["S","IS","IT"],"relative_ole_components":[[0.06413207817697755,0.33639348722296974,0.0],[0.03237385627236095,0.36682042764040573,0.0],[0.01492005714067342,0.3814404187229514,0.0]],"off_month36":{"6":0.33260773709339075,"18":0.33581180609240496,"36":0.33710691434709505,"72":0.33786518440097874}},"stress_tau":{"coefficients":[0.0,0.35452670943491427,3.2281987006837833],"components":[0.0,0.3048348573403469,0.15840415497740626],"core":[0.08845650037629027,0.17548231010336526,0.2496261120747408,0.32117898694283076,0.39208750989871977,0.4632390123177531],"core_rmse":0.022742291540524574,"loo":[0.09122390090925453,0.17705533803130744,0.26027473297972653,0.3067127188532913,0.39290292089415785,0.4946737485131828],"loo_rmse":0.03436281219444494,"forward":[0.4864155401882327,0.6270263691682603],"forward_rmse":0.1419176504744025,"ole":[0.4030237172513299,0.3962711909772794,0.39631539266118787],"ole_rmse":0.03223370112739777,"interruption":[0.08845650037629027,0.17548231010336526,0.2496261120747408,0.32117898694283076,0.39208750989871977,0.4632390123177531,0.458770887325279,0.5117059106490849,0.5630394164655923,0.6069052835038695,0.6455300782797424,0.6798451686790583,0.7103964283672303],"early_vs_never":[0.08845650037629027,0.17548231010336526,0.2496261120747408,0.32117898694283076,0.39208750989871977,0.4632390123177531,0.6024745035289745,0.7399062927542598,0.8780999413415065,1.0166031764580574,1.1552277864941995,1.2939027934749872,1.4325994962820363],"delayed_vs_never":[3.594855569478098e-20,4.323856683462304e-19,5.380013502110684e-19,2.0632965982221676e-19,2.091305638947459e-19,9.421141867288075e-19,0.1994507862776446,0.34363510177698037,0.4817845486803186,0.6193725423100369,0.7573552815763329,0.8956910972648837,1.0342249917502426],"arms":{"switch":{"early":[0.2540006237196799,0.4459521330829467,0.6349156989505056,0.8225027041084985,1.0097421892254794,1.1964907268910125,1.8244802788680086,2.4542493172070836,3.0832549827077056,3.7119509670867425,4.3405255706341705,4.969049776867453,5.597552287251379],"late":[0.3424571240959702,0.6214344431863119,0.8845418110252464,1.1436816910513292,1.4018296991241992,1.6597297392087658,2.2275039961193386,2.850520508184363,3.479570375368893],"co":[1.5469043045307933,0.7546933350375147,0.1128529866766728],"rmse_0_36":0.024268494069498714,"rmse_42_60":0.19502206860947413},"smooth":{"early":[0.2657423784821932,0.43832332843110955,0.6158846265604337,0.8098078071195522,1.0235644486428306,1.2576217581862852,1.7915353958254863,2.411189283577829,3.114059197327818,3.900599993485138,4.77100004513306,5.725330340338633,6.763619580850999],"late":[0.35419887885848345,0.6138056385344748,0.8655107386351746,1.130986794062383,1.4156519585415503,1.7208607705040384,2.1945591130768163,2.8074604745551084,3.510374589989006],"co":[1.1375095564594346,0.37791288528795663,0.20548849684669782],"rmse_0_36":0.033622553126490456,"rmse_42_60":0.9104923966446862},"core_linear":{"early":[0.19486218094239105,0.3911550525339974,0.6003299318813032,0.8120957383318945,1.024505896694687,1.236673075594335,1.664074947020476,2.0932805204325535,2.5217242344826696,2.9498583620034813,3.3778711146047016,3.805833470261277,4.23377413009159],"late":[0.2833186813186813,0.5666373626373626,0.8499560439560441,1.1332747252747253,1.4165934065934067,1.6999120879120881,2.067098664271806,2.489551711409833,2.9180396271438576],"rmse_ole":0.3967019524956942}},"terms":["S","R","IT"],"relative_ole_components":[[0.0,0.14009746745400917,0.2629262497973207],[0.0,0.06514782411253485,0.33112336686474453],[0.0,0.02951086881400627,0.3668045238471815]],"off_month36":{"6":0.3883661170206022,"18":0.5071022301503662,"36":0.5630394164655923,"72":0.5975631264048342}}}},"reference":{"params":{"rf":0.5,"rc":0.5,"capture":1.5,"release":0.1,"eta":1.0,"rho":0.1,"hs":0.75,"hr":3.0,"ht":9.0,"plaque":0.5,"growth":0.0,"feedback":0.0,"after":0.0,"wash":36.0,"link":1.0,"kp":0.13425864254823008,"m":5.380277752408485},"markers":{"CSF neurogranin":{"month":[12,18],"observed":[0.7056212357796119,1.0],"modeled":[0.8751395431148069,1.0]},"Plasma p-tau181":{"month":[6,12,18],"observed":[0.5773195876288659,0.9587628865979381,1.0],"modeled":[0.4173682678711887,0.7792373030918143,1.0]},"CSF p-tau181":{"month":[12,18],"observed":[0.7776489600899382,1.0],"modeled":[0.7792373030918143,1.0]},"Medial temporal tau PET":{"month":[13,18],"observed":[0.9705882352941176,1.0],"modeled":[0.5475814799779031,1.0]},"Temporal tau PET":{"month":[13,18],"observed":[1.1384615384615384,1.0],"modeled":[0.5124460041596965,1.0]},"Meta-temporal tau PET":{"month":[13,18],"observed":[1.0704225352112677,1.0],"modeled":[0.5124460041596965,1.0]}},"models":{"primary":{"coefficients":[0.13695849003115726,0.6258452875861162,0.0],"components":[0.10726248141189831,0.370756440589404,0.0],"core":[0.09801016188287011,0.16403141772429533,0.23445670540093821,0.3109992758310235,0.39240465648957706,0.4780189220013023],"core_rmse":0.028365770646379847,"loo":[0.12166508650544479,0.16045663575744226,0.23610849439042453,0.2987560883679246,0.393384737376534,0.5156774740536366],"loo_rmse":0.04454144955471808,"forward":[0.5062552039208554,0.6835324193142444],"forward_rmse":0.1838295385279733,"ole":[0.44238606922188706,0.45308274114739266,0.45732133937062913],"ole_rmse":0.07851370907684035,"interruption":[0.09801016188287011,0.16403141772429533,0.23445670540093821,0.3109992758310235,0.39240465648957706,0.4780189220013023,0.44855063097210646,0.444561996814212,0.44446588997209124,0.4444645745401316,0.44446460646191244,0.4444646107231168,0.44446461100831625],"early_vs_never":[0.09801016188287011,0.16403141772429533,0.23445670540093821,0.3109992758310235,0.39240465648957706,0.4780189220013023,0.6505003994393671,0.8226029788801074,0.9951994935245089,1.1680200315907434,1.3409406809289859,1.5139060639194424,1.6868914357396143],"delayed_vs_never":[1.0265831752236413e-19,5.727344015408953e-19,9.036887856858573e-19,7.253844998043325e-19,5.16461752383982e-19,2.178713934600893e-18,0.20811433021748005,0.3695202377327147,0.5378781541538797,0.7088458860217489,0.8809407306690681,1.0535372150930133,1.2263577530411982],"arms":{"switch":{"early":[0.2406945894945814,0.45376744976046146,0.6475336193735873,0.8314568415288869,1.0095858372796218,1.1832730941331613,1.8056831264850142,2.4284493171814554,3.0507201514459394,3.672766873461822,4.294713478654022,4.916615349847029,5.538497232188636],"late":[0.3387047513774515,0.6177988674847568,0.8819903247745255,1.1424561173599104,1.401990493769199,1.6612920161344635,2.248069195706901,2.8815320583288484,3.5080414908165682],"co":[1.5553434261035397,0.8292583363774566,0.10597446270248204],"rmse_0_36":0.03472808817412092,"rmse_42_60":0.14580279696974638},"smooth":{"early":[0.2545695004612929,0.4460491652164128,0.6267689084992126,0.8171961924190961,1.0241306677579447,1.249612554455282,1.7687186344037573,2.381032063172322,3.0857223139126564,3.883061942553633,4.773175026504265,5.756116953713047,6.831912469648019],"late":[0.352579662344163,0.6100805829407081,0.8612256139001508,1.1281954682501196,1.4165353242475218,1.7276314764565843,2.211104703625644,2.8341148043197144,3.543043653283285],"co":[1.0994457016869408,0.41793109919524546,0.21030601981751773],"rmse_0_36":0.04126780081763114,"rmse_42_60":0.9430640522945553},"core_linear":{"early":[0.18530851943581123,0.40260594491306734,0.6154993385551059,0.8222754494437018,1.0241887501038296,1.221893165910786,1.6160490511100836,2.010583834306706,2.4046246822996675,2.7984415068707955,3.1921582201699152,3.5858301998168214,3.9794821906340125],"late":[0.2833186813186813,0.5666373626373626,0.8499560439560441,1.1332747252747253,1.4165934065934067,1.6999120879120881,2.0584351203319704,2.4636665754540985,2.8619460216702963],"rmse_ole":0.4592513896232204}},"terms":["S","IS","IT"],"relative_ole_components":[[0.015161912046765737,0.4272241571751212,0.0],[0.00816560767003968,0.444917133477353,0.0],[0.0037376692297649144,0.4535836701408642,0.0]],"off_month36":{"6":0.44446588997209124,"18":0.44446588997209124,"36":0.44446588997209124,"72":0.44446588997209124}},"stress_tau":{"coefficients":[0.0,0.5410286444958857,0.4959086932263018],"components":[0.0,0.40874493215880225,0.04572448938667553],"core":[0.07053204871122977,0.17178336718661333,0.25784471424758765,0.3310639783988927,0.39526757541655916,0.45446942154547776],"core_rmse":0.01898920354805548,"loo":[0.07068265779982841,0.17172588127122132,0.2731917255795352,0.31280190621837844,0.39724561397071523,0.47072015289016056],"loo_rmse":0.029797510254567276,"forward":[0.5192458841769644,0.7311512337998107],"forward_rmse":0.21816188069440717,"ole":[0.36906945206661335,0.33095351920694727,0.37023851784204875],"ole_rmse":0.03626484721271748,"interruption":[0.07053204871122977,0.17178336718661333,0.25784471424758765,0.3310639783988927,0.39526757541655916,0.45446942154547776,0.4350087934291203,0.4400491130029274,0.5192735060515128,0.6368977387176917,0.7802653964788995,0.94442286408097,1.12656669844044],"early_vs_never":[0.07053204871122977,0.17178336718661333,0.25784471424758765,0.3310639783988927,0.39526757541655916,0.45446942154547776,0.5678810651414035,0.6913942729293062,0.845413288597245,1.0397524882921392,1.2791246257649975,1.5659258116222556,1.9014310361109479],"delayed_vs_never":[-3.028573945884043e-20,3.58908901163531e-19,6.163530315490396e-19,3.9900673942369267e-19,3.239847821951474e-19,6.527831747683542e-19,0.19881161307479012,0.36044075372235895,0.4751747707551962,0.5830685615091385,0.709733984311921,0.8697909716408994,1.0710861589716458],"arms":{"switch":{"early":[0.2712409520601343,0.4486160380690478,0.625394446420604,0.8110682754138876,1.0047711059738245,1.2032290210307628,1.8501795220095565,2.487004370281554,3.0933219051413396,3.6593191618784093,4.180283474956528,4.653818739282687,5.078649964954439],"late":[0.3417730007713641,0.6203994052556612,0.8832391606681916,1.1421322538127803,1.4000386813903836,1.6576984425762404,2.21924897407617,2.8179578894885013,3.4635604229833885],"co":[1.5454652343316488,0.7355441161450887,0.1122606156214524],"rmse_0_36":0.022292960599080713,"rmse_42_60":0.1811123676496098},"smooth":{"early":[0.2827698304514237,0.4412388650459973,0.6068590788782591,0.7986682669224632,1.0181864342723275,1.2627362699003974,1.8180037337259927,2.4450279339229395,3.1234454167573236,3.84344435545436,4.600312155598798,5.391652716542689,6.2161910486614005],"late":[0.35330187916265343,0.6130222322326107,0.8647037931258468,1.1297322453213559,1.4134540096888866,1.7172056914458753,2.187073185792606,2.7759814531298868,3.4936839345993724],"co":[1.1459290891530376,0.3685581443148752,0.2027679618749046],"rmse_0_36":0.03161072296924454,"rmse_42_60":0.5845608050281182},"core_linear":{"early":[0.21278663260745156,0.3948539954507493,0.5921113297084564,0.8022107468758326,1.0213258311768476,1.2454426663666105,1.698668385408047,2.1417925402575073,2.5544108872269313,2.9267090501693995,3.2539742753339036,3.5338104521140083,3.764942590262679],"late":[0.2833186813186813,0.5666373626373626,0.8499560439560441,1.1332747252747253,1.4165934065934067,1.6999120879120881,2.0677378374746604,2.4727460594644546,2.92464940506898],"rmse_ole":0.38040198680889187}},"terms":["S","R","IT"],"relative_ole_components":[[0.0,0.2603494330942935,0.10872001897231995],[0.0,0.13284362813704553,0.1981098910699018],[0.0,0.06403593453938754,0.30620258330266115]],"off_month36":{"6":0.37346424703272496,"18":0.47307392423494166,"36":0.5192735060515128,"72":0.5475634796345946}}}}},"cap":64.97115415616459,"slope":0.016111111111111114,"t":[3,6,9,12,15,18,24,30,36,42,48,54,60],"gaps":[0.067,0.172,0.228,0.366,0.39,0.451],"lo":[-0.035,0.049,0.084,0.199,0.193,0.233],"hi":[0.17,0.294,0.372,0.533,0.586,0.669],"early":[0.296,0.454,0.595,0.802,1.018,1.213,1.85,2.46,3.09,3.53,4.14,4.78,5.39],"delayed":[0.364,0.626,0.824,1.169,1.408,1.663,2.2,2.85,3.47],"extension":[0.3500000000000001,0.3900000000000001,0.38000000000000034],"untreated":[1.19,1.29],"total":[1.5899999999999999,1.45]};
+const el=id=>document.getElementById(id),put=(id,html)=>el(id).innerHTML=html,fmt=(n,i=3)=>Number.isFinite(n)?n.toFixed(i):'—';
+const green='#00776a',orange='#b54a27',purple='#765394',ink='#17374b',blue='#2573a9';
+const controls=[['capture','Binding rate per month',0,4,.01],['rho','Activity retained when bound',0,1,.01],['hs','Synaptic half-time in months',.25,6,.01],['growth','Net tau growth per 18 months',-5,.6,.01],['ht','Spread half-time in months',2,36,.01],['feedback','Tau feedback to synapses',0,.4,.01],['wash','Plaque return half-time',6,72,1]];
+const names=['primary','stress_tau'],labels=['Synaptic preservation','Mixed response + tau injury'];
+let tab='pools',p,orig,ex,state;
+put('sliders',controls.map(([id,n,min,max,step])=>'<div class="ctl" id="group_'+id+'"><div class="row"><label for="'+id+'">'+n+'</label><output id="v_'+id+'"></output></div><input id="'+id+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'"></div>').join(''));
+function U(t){return 1+data.slope*(Math.min(t,18)+p.after*Math.max(t-18))}
+function simulate(start,stop){
+ const dt=.125,l=Math.LN2,arr=[],cut=el('cut').value;
+ const link=+(cut!=='no_soluble_signal'&&cut!=='both_inputs_off'),plaque=+(cut!=='no_direct_plaque_signal'&&cut!=='both_inputs_off'),entry=+(cut!=='no_tau_entry'),spread=+(cut!=='no_spread'),syn=+(cut!=='no_synapse_drive_to_R'),back=+(cut!=='no_tau_feedback');
+ let z=[0,1,0,0,0,0,0,0,0];
+ for(let i=0;i<=480;i++){
+  const t=i*dt,on=+(start<=t&&t<stop),drift=U(t+dt)-U(t);
+  if(i%8===0){
+   const [P,F,C,S,R,L,D,IS,IT]=z;
+   const obj={P,F,C,S,R,L,D,IS,IT,M:F+C,H:U(t)-F-p.rho*C,U:U(t),active:F+p.rho*C,T:(L+D)/2};
+   for(let name of names){
+    const r=ex.models[name];
+    obj[name]=r.terms.reduce((s,k,j)=>s+obj[k]*r.coefficients[j],0);
+   }
+   arr.push(obj);
+  }
+  function inc(u,[P,F,C,S,R,L,D]){
+   const dep=p.kp*on*(1-P),transfer=on*p.capture*F-p.release*C,mob=p.m*dep,T=(L+D)/2;
+   return [dt*(dep-(1-on)*P*l/p.wash),drift+dt*(p.rf*(U(u)-F)-transfer+(1-p.eta)*mob),
+    dt*(transfer-p.rc*C+p.eta*mob),dt*l/p.hs*(link*p.link*(U(u)-F-p.rho*C)+back*p.feedback*T-S),
+    dt*l/p.hr*(syn*(1-p.plaque)*S+plaque*p.plaque*P-R),dt*(entry*R+p.growth*L)/18,
+    dt*(spread*l/p.ht*(L-D)+p.growth*D/18),dt*S/18,dt*T/18];
+  }
+  const add=(a,f)=>z.map((v,j)=>v+f*a[j]);
+  const a=inc(t,z),b=inc(t+dt/2,add(a,.5)),c=inc(t+dt/2,add(b,.5)),d=inc(t+dt,add(c,1));
+  z=z.map((v,j)=>v+(a[j]+2*b[j]+2*c[j]+d[j])/6);
+ }
+ return arr;
+}
+const range=n=>Array.from({length:n+1},(_,i)=>i);
+function line(name,c,t,ys,dash=false){return {name,c,t,ys,dash}}
+function chart(series,obs,end,band,bandText){
+ const width=Math.max(290,el('chart').clientWidth),height=width<470?278:310,left=42,right=width-17,top=32,bot=height-28;
+ const vals=series.flatMap(r=>r.ys).concat(obs.flatMap(r=>[r.v,r.lo??r.v,r.hi??r.v]),[0]);
+ const high=Math.max(...vals),low=Math.min(...vals);
+ const raw=Math.max(.001,(high-low)/6),unit=10**Math.floor(Math.log10(raw)),step=unit*[1,1.5,2,2.5,3,4,5,6,8,10].find(u=>unit*u>=raw);
+ const max=Math.ceil(high/step)*step,min=Math.floor(low/step)*step;
+ const x=t=>left+t/end*(right-left),y=v=>bot-(v-min)/(max-min)*(bot-top);
+ const txt=(u,v,str,align='middle')=>'<text x="'+u+'" y="'+v+'" text-anchor="'+align+'">'+str+'</text>';
+ let svg='<svg role="img" aria-label="'+el('title').textContent+'" viewBox="0 0 '+width+' '+height+'">';
+ if(band)svg+='<rect x="'+x(band)+'" y="23" width="'+(right-x(band))+'" height="'+(bot-23)+'" fill="#ecf1ed"/>'+txt((x(band)+right)/2,15,bandText);
+ for(let i=min;i<max+step*.1;i+=step)svg+='<path d="M'+left+' '+y(i)+' H'+right+'" stroke="'+(Math.abs(i)<1e-8?'#98aca7':'#dce4e2')+'"/>'+txt(left-6,y(i)+4,+i.toFixed(4),'end');
+ const jump=end===18?3:end===60&&width<445?12:6;
+ for(let i=0;i<=end;i+=jump)svg+=txt(x(i),bot+19,i);
+ if(end===60)svg+='<path d="M'+x(18)+' 21 V'+bot+'" stroke="#b5bfbe" stroke-dasharray="3 4"/>'+txt(x(18),15,'Switch');
+ for(let r of series){
+  const path=r.ys.map((v,i)=>(i?'L':'M')+x(r.t[i])+' '+y(v)).join(' ');
+  svg+='<path d="'+path+'" stroke="'+r.c+'" fill="none" stroke-width="2.7" '+(r.dash?'stroke-dasharray="6 4"':'')+'><title>'+r.name+'</title></path>';
+ }
+ for(let r of obs){const u=x(r.t),v=y(r.v),title='<title>Month '+r.t+' · '+fmt(r.v)+'</title>';
+ if(r.lo!=null)svg+='<path d="M'+u+' '+y(r.lo)+' V'+y(r.hi)+' m-4 0 h8 M'+(u-4)+' '+y(r.lo)+'h8" stroke="#647987" stroke-width="1.25"/>';
+ svg+=r.t<=18?'<circle cx="'+u+'" cy="'+v+'" r="4.6" fill="'+r.c+'" stroke="white">'+title+'</circle>':'<rect x="'+(u-4)+'" y="'+(v-4)+'" width="8" height="8" fill="white" stroke="'+r.c+'" stroke-width="2">'+title+'</rect>';
+ }
+ put('chart',svg+'</svg>');
+}
+function show(){
+ const a=state.early,b=state.late,s=state.off;
+ const g=tab==='gap',f=tab==='pools',tau=tab==='tau',arms=tab==='arms',off=tab==='stop';
+ el('switches').hidden=!arms;el('group_wash').hidden=!off;
+ const changed=el("cut").value!=="intact"||controls.some(([k])=>p[k]!==orig[k]);
+ put('changer',changed?'Modified simulation':'');
+ for(let [k] of controls)put('v_'+k,k==='rho'?fmt(p[k]*100,1)+'%':fmt(p[k],2));
+ let curves=[],obs=[],numbers=[],message='',key='',title='',sub='',unit='',end=18,band=0,shade='';
+ if(f){
+  title='How can the total rise while activity falls?';unit='Soluble pool · baseline = 1';
+  sub='Dots show the reported changes expressed relative to each group’s baseline. The split between free and bound material is simulated.';
+  curves=[['Total',ink,'M'],['Free',green,'F'],['Bound',orange,'C'],['Activity',purple,'active'],['Placebo',blue,'U']].map(([n,c,k],i)=>line(n,c,range(18),a.slice(0,19).map(v=>v[k]),i>=3));
+  obs=[12,18].flatMap((t,i)=>[{t,v:data.total[i],c:ink},{t,v:data.untreated[i],c:blue}]);
+  const v=a[12];
+  numbers=[['Total at 12 mo',fmt(v.M),ink],['Free at 12 mo',fmt(v.F),green],['Bound share',fmt(100*v.C/v.M,1)+'%',orange]];
+  message='At month 12, effective activity is <b>'+fmt(v.active)+'</b> versus '+fmt(v.U)+' on placebo. Try “Fully active” and watch the purple curve. Equal clearance rates in these examples keep the measured total fixed when you change binding.';
+ }else if(tau){
+  title='How quickly do effects reach the second region?';unit='Simulated reductions versus untreated';
+  sub='Positive values mean less modeled dysfunction or pathology. The states use different units. Only timing is comparable across lines.';
+  curves=[['Synaptic relief',green,'S'],['Mixed response',blue,'R'],['Local tau',orange,'L'],['Connected tau',purple,'D']].map(([n,c,k],i)=>line(n,c,range(18),a.slice(0,19).map(v=>v[k]),i===3));
+  const pct=(v,w)=>w>1e-6?fmt(100*v/w,0)+'%':'—';
+  numbers=[['Synaptic · 12/18',pct(a[12].S,a[18].S),green],['Response · 12/18',pct(a[12].R,a[18].R),blue],['Local tau · 13/18',pct(a[13].L,a[18].L),orange]];
+  message='Reported fractions of the month-18 biomarker differences were 71% for CSF neurogranin at month 12, 96% for plasma p-tau181 at month 12 and 97% for medial temporal tau PET at month 13. These proxy comparisons involve different samples. Negative net growth lets a tau difference decay when its input stops.';
+ }else if(arms){
+  const name=el('arm').value,base=el('base').value,r=ex.models[name],q=r.arms[base];
+  title='Can the model track both groups?';unit='CDR-SB change · Higher is worse';
+  sub='The slope-change and acceleration options use both groups through month 36. The linear option uses only the randomized placebo course. Each background stays fixed when you move a slider.';
+  end=60;band=36;shade='Projection';
+  curves=[line('Early start',green,[0,...data.t],[0,...q.early.map((v,i)=>v+r.early_vs_never[i]-a[data.t[i]][name])]),line('Delayed start',orange,[0,...data.t.slice(0,9)],[0,...q.late.map((v,i)=>v+r.delayed_vs_never[i]-b[data.t[i]][name])],true)];
+  obs=[...data.early.map((v,i)=>({t:data.t[i],v,c:green})),...data.delayed.map((v,i)=>({t:data.t[i],v,c:orange}))];
+  const val=curves[0].ys.at(-1);
+  numbers=[['Month 60 figure','≈5.39',ink],['Projected',fmt(val,2),green],['Difference',fmt(val-5.39,2),orange]];
+  message='The two groups were offered treatment after month 18. The plotted month-60 observation comes from 351 early starters. There is no continuing placebo arm to establish the long-term treatment effect.';
+  key='● Trial　□ Extension';
+ }else{
+  end=36;band=18;shade=g?'Both treated':'Input off';
+  title=g?'Why does the gap persist?':'What remains if exposure ends?';
+  unit=g?'CDR-SB difference · Positive favors early start':'CDR-SB difference versus never treated';
+  sub=g?'The placebo group begins treatment at month 18. The squares are approximate readings from the extension.':'In this hypothetical experiment, binding stops at month 18. Existing complexes clear and plaque can return. No treatment change is suggested.';
+  curves=names.map((k,i)=>line(labels[i],i?orange:green,range(36),range(36).map(t=>g?a[t][k]-b[t][k]:s[t][k]),i===1));
+  obs=data.gaps.map((v,i)=>({t:data.t[i],v,c:ink,lo:data.lo[i],hi:data.hi[i]}));
+  if(g)obs.push(...data.extension.map((v,i)=>({t:data.t[6+i],v,c:ink})));
+  key='● Trial and 95% CI'+(g?'　□ Extension':'');
+  numbers=[['Synaptic · 36 mo',fmt(curves[0].ys[36]),green],['Mixed · 36 mo',fmt(curves[1].ys[36]),orange],['Model split',fmt(Math.abs(curves[1].ys[36]-curves[0].ys[36])),ink]];
+  message=g?'The month-36 gap was about <b>0.38</b> points. Two models can reproduce it for different reasons. Open “Interruption” to test whether that agreement persists.':'The mixed model can keep gaining ground if reduced plaque continues to affect tau. Shorten the assumed plaque return half-time to see how much the result depends on that assumption.';
+ }
+ put('title',title);put('unit',unit);put('sub',sub);
+ put('legend',curves.map(r=>'<span><i class="swatch" style="border-color:'+r.c+';border-top-style:'+(r.dash?'dashed':'solid')+'"></i>'+r.name+'</span>').join('')+'<span>'+key+'</span>');
+ chart(curves,obs,end,band,shade);
+ put('numbers',numbers.map(([l,v,c])=>'<div><small>'+l+'</small><div class="big" style="color:'+c+'">'+v+'</div></div>').join(''));
+ put('callout',message);
+ const cell=(tag,v)=>'<'+tag+'>'+v+'</'+tag+'>';
+ const rows=data.t.filter(t=>t<=end);
+ if(tau)rows.splice(4,0,13);
+ put('values','<table><thead><tr>'+['Month',...curves.map(r=>r.name),'Observed'].map(n=>cell('th',n)).join('')+'</tr></thead><tbody>'+rows.map(t=>'<tr>'+[t,...curves.map(r=>fmt(r.ys[r.t.indexOf(t)])),obs.filter(r=>r.t===t).map(r=>fmt(r.v)).join(' / ')||'—'].map(v=>cell('td',v)).join('')+'</tr>').join('')+'</tbody></table>');
+}
+function refresh(){state={early:simulate(0,99),late:simulate(18,99),off:simulate(0,18)};show()}
+function set(k,v){p[k]=v;el(k).value=v}
+function reset(){
+ el('cut').value='intact';
+ ex=data.examples[el('case').value];orig=ex.params;p={...orig};
+ controls.forEach(([k])=>set(k,p[k]));
+ put('selection',el('case').value==='matched'?'First of 14 shared settings selected using clinical, biomarker and follow-up checks. This is a retrospective example.':'Illustrative kinetic rates. Clinical weights use the six randomized visits. The late data test extrapolation.');
+ refresh();
+}
+for(let [k] of controls)el(k).oninput=()=>{p[k]=Number(el(k).value);refresh()};
+for(let b of document.querySelectorAll('nav button'))b.onclick=()=>{
+ tab=b.dataset.tab;
+ document.querySelectorAll('nav button').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));show();
+};
+el('cut').onchange=refresh;el('case').onchange=reset;el('reset').onclick=reset;
+el('base').onchange=show;el('arm').onchange=show;
+el('same').onclick=()=>{set('rho',1);refresh()};el('inactive').onclick=()=>{set('rho',0);refresh()};el('weak').onclick=()=>{set('capture',.05);refresh()};
+window.addEventListener('resize',show);reset();
+</script></body></html>

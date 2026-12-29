@@ -1,0 +1,186 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline'; img-src data:">
+<title>Synapse to memory · Mechanism laboratory</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e38;background:#f3f5f2;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e38;color:#fcfcf7;padding:32px max(5%,calc((100vw - 1300px)/2)) 40px}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(38px,5vw,71px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:13px 0}
+header p{max-width:810px;color:#c5dcd9}h2{font:normal 28px/1.13 Georgia,serif;margin:7px 0 16px}h3{font-size:15px;margin-bottom:8px}
+.eyebrow,small,.badge{font:bold 10px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:#52706f}.eyebrow{color:#8fddc9;font-size:12px}
+button,input,select{font:inherit;accent-color:#047969;cursor:pointer}select,button{background:white;border:1px solid #c9d6d4;border-radius:7px;padding:8px 10px;color:#12333d;max-width:100%}button{font-weight:600;font-size:13px}button:hover,button.sel{background:#115c55;color:white}select{font-size:14px;width:100%}
+main{width:min(1300px,93%);margin:-18px auto 50px}.toolbar{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:12px;border-radius:12px;background:white;box-shadow:0 4px 14px #143b4212}
+.totals{display:grid;grid-template-columns:repeat(5,1fr);margin:14px 0;gap:8px}.totals div{padding:10px 15px;background:#dfece7;border-radius:10px;font-size:12px}.totals b{font:normal 26px Georgia;display:block;margin-top:3px}
+section{min-width:0;background:#fff;border:1px solid #dde4de;padding:22px;border-radius:14px}article{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.wide{grid-column:1/-1}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 18px}.trio{grid-template-columns:1.04fr 1fr 1fr;gap:18px}.trio>div{min-width:0}
+label{display:block;color:#385159;font-weight:550;font-size:13px;margin:6px 0}output{color:#036c63;float:right;font-weight:700}
+input[type=range]{width:100%;margin:7px 0 2px}
+figure{margin:12px 0 5px}svg{display:block;width:100%;overflow:visible}figcaption,.note,.key{font-size:13px;color:#52666b;margin:8px 0 3px}.note{border-left:3px solid #9bbfb4;padding:5px 10px;background:#f3f8f6}.key{display:flex;gap:12px;flex-wrap:wrap}.key span:before{content:'●';color:var(--ink);margin-right:5px}
+canvas{width:100%;height:265px;display:block;background:radial-gradient(ellipse at 42% 42%,#244956,#102e38);border-radius:11px;cursor:grab;touch-action:none}
+.flex{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+b{color:#006e62}strong{font-size:20px}a{color:inherit}footer{margin-top:24px;color:#4a6669;font-size:13px}
+#caption{font-size:13px;overflow-wrap:anywhere}#atom{min-height:20px;font-size:13px;color:#276961}
+@media(max-width:950px){.trio{grid-template-columns:1fr 1fr}.trio>div:last-child{grid-column:1/-1}.totals{grid-template-columns:repeat(3,1fr)}article{grid-template-columns:1fr}}
+@media(max-width:590px){main{width:95%}.trio,.grid{grid-template-columns:1fr}.totals{grid-template-columns:1fr 1fr}.totals div:last-child{grid-column:1/-1}section{padding:16px}.totals b{font-size:23px}.toolbar{gap:4px}h2{font-size:24px}.toolbar button{font-size:12px;padding:7px}header{padding-top:22px}}
+</style>
+<header><div class="eyebrow">Mechanism laboratory &nbsp; / &nbsp; Alzheimer's disease</div><h1>From a synapse to a memory</h1>
+<p>[IN-SILICO SIMULATION] Change one assumption and follow its effects through a spine, a circuit and an 18-month projection. The clinical scale has one calibration point. No individual forecasts.</p></header>
+<main><div class="toolbar" id="presets"><small>Compare with reference</small></div>
+<div class="totals" id="stats"></div>
+<article>
+<section class="wide"><small>01 &nbsp; / &nbsp; Structure and local stress</small><h2>Which molecular details change the prediction?</h2>
+<div class="grid trio"><div>
+<label for="scene">Coordinate viewer · drag to rotate</label><select id="scene"></select>
+<figure><canvas id="mol" tabindex="0" aria-label="Rotatable protein coordinates. Use arrow keys or drag to rotate."></canvas></figure><div id="atom"></div><div id="caption"></div>
+</div><div>
+<label for="paper">Tau charge profile · alignment by sequence</label><select id="paper"></select>
+<figure id="qplot"></figure><p id="papertext" class="note"></p>
+<div id="tauControls"></div></div><div><h3>Endoplasmic reticulum release</h3><div id="pulseControls"></div><figure id="pulse"></figure><p id="pulseText" class="note"></p></div></div>
+</section>
+<section><small>02 &nbsp; / &nbsp; Glutamate and recognition</small><h2>What does a microglial cell see?</h2>
+<div class="grid" id="glia"></div><figure id="occupied"></figure>
+<p class="note" id="pocket"></p>
+<p class="note">[INFERRED PHYSICAL BOUND] In 25 high-pathology Braak V donors the adjusted astrocyte C3 ratio was 0.70 and the Micro-PVM ratio was 1.27. Neither passed correction. RNA does not measure activity.</p>
+</section>
+<section><small>03 &nbsp; / &nbsp; Circuit and braking</small><h2>Do retained contacts work?</h2>
+<div class="grid" id="braking"></div><figure id="contacts"></figure><figure id="activityTrend"></figure><p class="note" id="fate"></p></section>
+<section><small>04 &nbsp; / &nbsp; Propagation</small><h2>Could tau persist on its own?</h2>
+<div class="grid" id="spread"></div><figure id="tau"></figure><p id="tauText" class="note"></p><p class="note">[OBSERVED HUMAN GENETICS/CASE] Median onset of cognitive impairment was 52 versus 47 years in Christchurch heterozygotes versus matched noncarriers in a PSEN1 kindred. No human reproduction number was measured.</p></section>
+<section><small>05 &nbsp; / &nbsp; Structural loss and stored information</small><h2>What is still recoverable?</h2><div class="grid" id="engram"></div><figure id="recall"></figure>
+<p class="note" id="engramText"></p><figure id="volume"></figure><p class="note" id="mriText"></p>
+</section>
+<section class="wide"><small>Clinical comparison &nbsp; / &nbsp; Assumption sensitivity</small><h2>Can these signals distinguish two explanations?</h2>
+<div class="grid"><div><h3>Clinical change from baseline · CDR-SB</h3><figure id="clinical"></figure><p id="clinicalText" class="note"></p><p class="note">[OBSERVED HUMAN TRIAL] HOPE4MCI missed its primary outcome. The treatment difference was −0.10 points (95% CI −0.85 to 0.58). The braking slider is hypothetical.</p></div>
+<div><div class="grid"><div><label for="task">Classification task</label><select id="task"><option value="A">MRI · neural loss</option><option value="B">Memory · erased</option></select></div>
+<div><label for="problem">Stress test</label><select id="problem"><option value="reference">Reference</option><option value="weak">Weak association</option><option value="noisy">Double noise</option><option value="occupancy">SV2A occupancy</option><option value="reverse">Altered biology</option><option value="twins">Identical distributions</option><option value="shuffled">Shuffled labels</option></select></div></div>
+<label for="panel">Measurements · ratio is CSF YWHAG:NPTX2</label><select id="panel"></select><figure id="perf"></figure><p class="note" id="rocText"></p></div></div>
+</section></article>
+<footer>[IN-SILICO SIMULATION] All controls and outputs are illustrative unless separately labeled. The structure viewer uses deposited or predicted backbone coordinates. It does not infer a rate from a distance. The tau profile uses sequence coordinates. Diagnostic summaries are frozen tests on synthetic samples. See METHODS.md for inputs and qualifications.</footer></main>
+<script>
+const D=___DATA___
+___SOLVER___
+const $=id=>document.getElementById(id),sim='[IN-SILICO SIMULATION] ',fmt=(x,n=2)=>Number(x).toFixed(n),pc=x=>fmt(100*x,1)+'%', palette=['#00786b','#c15a2c','#4963a4','#7d548e']
+const options=(id,names)=>$(id).replaceChildren(...Object.entries(names).map(([v,n])=>new Option(n,v)))
+let p={...D.default},controls=[]
+function field(group,key,label,limits){
+ let node=document.createElement('div'),select=!Array.isArray(limits)
+ node.innerHTML='<label for="'+key+'">'+label+'<output id="v'+key+'"></output></label>'+(select?'<select id="'+key+'"></select>':'<input id="'+key+'" type="range" min="'+limits[0]+'" max="'+limits[1]+'" step="'+limits[2]+'">')
+ $(group).append(node);controls.push(key)
+ if(select)options(key,limits)
+ $(key).oninput=()=>{p[key]=typeof p[key]=='number'?+$(key).value:$(key).value;if(key=='apo'||key=='r47'){$('scene').value=key=='apo'?p.apo:(p.r47?'R47H':'WT');draw()}refresh('')}
+}
+field('tauControls','iso','Assumed tau coupling',[0.1,1.4,.01])
+field('tauControls','route','Proposed ANO3 role',{lipid:'Direct lipid step',calcium:'Indirect calcium step',null:'No contribution'})
+field('tauControls','ano','ANO3 remaining',[0,1,.01])
+field('pulseControls','psen','Channel opening proxy',{control:'Reference lymphoblasts',M146L:'PSEN1 M146L',A246E:'PSEN1 A246E',N141I:'PSEN2 N141I'})
+field('pulseControls','ip','ITPR1 gain',[0,1.3,.01])
+field('pulseControls','recovery','Inward recovery · min',[2,25,.5])
+field('glia','eaat','EAAT2 capacity',[.4,1.3,.01])
+field('glia','c3','Astrocyte C3 gain',[0,2,.01])
+field('glia','ambient','Free APOE · nM',[0,1500,10])
+field('glia','oligomer','Oligomer proxy · nM',[0,200,1])
+field('glia','r47','TREM2 scenario',{0:'Common variant',1:'R47H proxy'})
+field('glia','ps_factor','R47H PS penalty',[.5,4,.1])
+field('glia','overlap','PS site overlap',[0,1,.01])
+field('glia','gate','Recognition gain',[0,1.5,.01])
+field('braking','brake','E/I braking',[0,.85,.01])
+field('braking','clearance','Amyloid reduction',[0,.95,.01])
+field('braking','activity','Excitability',[.1,1.5,.01])
+field('braking','tax','Transmission cost',[0,.4,.01])
+field('spread','apo','APOE background',{E3:'APOE3',E4:'APOE4',Ch:'Christchurch proxy'})
+field('spread','assay','Christchurch transfer',{field:'Charge proxy · 1.22×',SPR:'Heparin SPR · 8.00×',BLI:'Heparin BLI · 0.57×'})
+field('spread','coupling','HSPG role',{assist:'Facilitates entry',compete:'Competes for uptake',null:'No genotype effect'})
+field('spread','release','Release multiplier',[0,1,.01])
+field('spread','uptake','Uptake multiplier',[0,1.8,.01])
+field('spread','template','Local growth / year',[0,.85,.01])
+field('engram','loss','Functional loss',[.5,.95,.01])
+field('engram','archive','Silent template share',[0,1,.01])
+field('engram','neural','Neural share of MRI loss',[0,1,.01])
+function plot(id,sets,desc,mark=null){
+ let vals=sets.flatMap(s=>s[1]),lo=Math.min(0,...vals),hi=Math.max(.001,...vals),X=x=>44+x*360,Y=y=>120-106*(y-lo)/(hi-lo)
+ let s='<svg viewBox="0 0 420 146" role="img" aria-label="'+desc+'">'
+ for(let i=0;i<3;i++){let y=lo+i*(hi-lo)/2;s+='<path d="M44 '+Y(y)+'h360" stroke="#dbe4e3"/><text x="39" y="'+(Y(y)+4)+'" fill="#627781" text-anchor="end" font-size="12">'+fmt(y,hi-lo>10?0:2)+'</text>'}
+ if(mark!==null)s+='<path d="M'+X(mark)+' 14v106" stroke="#152f38" stroke-dasharray="3 4"/>'
+ for(let [i,[name,v,xx]] of sets.entries()){let line=v.map((y,j)=>[X(xx?xx[j]:j/(v.length-1)),Y(y)].join(',')).join(' ');s+='<polyline fill="none" stroke="'+palette[i]+'" stroke-linejoin="round" stroke-width="2.6" points="'+line+'"/>'}
+ $(id).innerHTML=s+'<text x="44" y="140" font-size="12" fill="#52666b">'+desc+'</text></svg><div class="key">'+sets.map(([n,v],i)=>'<span style="--ink:'+palette[i]+'">'+n+'</span>').join('')+'</div>'
+}
+function bars(id,items,max=1){
+ $(id).innerHTML=items.map(([name,v],i)=>'<div style="font-size:13px;margin:7px 0">'+name+'<b style="float:right">'+pc(v)+'</b><div style="background:#edf1ef;height:7px;margin-top:3px;border-radius:4px"><div style="width:'+100*v/max+'%;background:'+palette[i]+';height:7px;border-radius:4px"></div></div></div>').join('')
+}
+options('scene',Object.fromEntries(['ANO3','ANO6','ITPR1','9O1M','9O1N','9O1I','6QP6','5OYB','WT','R47H','E3','E4','Ch','I','II'].map(k=>[k,({WT:'TREM2 · reference',R47H:'TREM2 · R47H',I:'Aβ42 · Type I',II:'Aβ42 · Type II',E3:'APOE3',E4:'APOE4',Ch:'APOE3 · Christchurch','9O1M':'9O1M · closed','9O1N':'9O1N · active'})[k]||k])))
+let az=.25,el=.17,projected=[],drag=null
+function draw(){
+ const key=$('scene').value,z=D.scenes[key],pts=z.points,c=$('mol'),w=c.clientWidth,h=c.clientHeight,ctx=c.getContext('2d')
+ c.width=2*w;c.height=2*h;ctx.scale(2,2)
+ let center=[0,1,2].map(j=>pts.reduce((a,t)=>a+t[j],0)/pts.length)
+ let shifted=pts.map(t=>t.slice(0,3).map((a,i)=>a-center[i]))
+ let radius=Math.max(...shifted.map(t=>Math.hypot(...t))),k=.455*Math.min(w,h)/radius
+ let mode=['WT','R47H'].includes(key)?0:['E3','E4','Ch'].includes(key)?1:['I','II'].includes(key)?2:3
+ projected=shifted.map(([x,y,z],i)=>{
+  let u=x*Math.cos(az)-z*Math.sin(az),v=x*Math.sin(az)+z*Math.cos(az),score=pts[i][5]
+  let hot=score!=null&&(mode==0?score<=5:mode==1?score>20:mode==2?score>25:score>0)
+  let cold=score!=null&&(mode==3?score<0:mode==1?score<0:false)
+  return [w/2+u*k,h/2+(y*Math.cos(el)-v*Math.sin(el))*k,y*Math.sin(el)+v*Math.cos(el),i,hot?'#ffbf6a':cold?'#87c6ff':'#8bd4c8',hot||cold]
+ })
+ for(let t of projected){let [x,y,z,i]=t,next=projected[i+1];if(next&&pts[i+1][3]-pts[i][3]==1&&Math.hypot(...shifted[i].map((v,j)=>v-shifted[i+1][j]))<5){
+  ctx.strokeStyle='#69989c';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(next[0],next[1]);ctx.stroke()}}
+ for(let [x,y,z,i,color,lit] of [...projected].sort((a,b)=>a[2]-b[2])){
+  ctx.globalAlpha=.72+.27*z/radius;ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,lit?4.7:2.6,0,Math.PI*2);ctx.fill()
+ }
+ ctx.globalAlpha=1;ctx.font='12px monospace';ctx.fillStyle='#cef0ed';ctx.fillText('Cα  /  '+z.chain,12,20)
+ $('caption').innerHTML='<b>'+z.metric+' · '+fmt(z.value)+' '+z.unit+'</b><br>'+z.evidence+' '+z.pdb+' · '+z.summary
+ $('atom').textContent=['Gold · PS proximity ≤ 5 Å','Gold · potential above 20 mV','Gold · exposed area above 25 Å²','Gold · Lys / Arg   ·   Blue · Asp / Glu'][mode]
+}
+$('scene').onchange=draw;window.addEventListener('resize',draw)
+$('mol').onpointerdown=e=>{drag=[e.clientX,e.clientY];$('mol').setPointerCapture(e.pointerId)}
+$('mol').onlostpointercapture=()=>drag=null
+$('mol').onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();az+=.15*((e.key=='ArrowLeft')-(e.key=='ArrowRight'));el+=.15*((e.key=='ArrowUp')-(e.key=='ArrowDown'));draw()}}
+$('mol').onpointermove=e=>{if(drag){az-=(e.clientX-drag[0])*.012;el-=(e.clientY-drag[1])*.012;drag=[e.clientX,e.clientY];draw();return}
+ let t=projected.find(t=>Math.hypot(t[0]-e.offsetX,t[1]-e.offsetY)<6)
+ if(t){let z=D.scenes[$('scene').value],r=z.points[t[3]];$('atom').textContent=r[4]+' '+r[3]+' · '+(r[5]==null?'unscored':fmt(r[5])+(z.metric.includes('gap')?' charge class':' '+z.unit))}}
+options('paper',D.tau.map(r=>r.species+' · '+r.form))
+function charge(){
+ let z=D.tau[+$('paper').value]
+ plot('qplot',[['11-residue net charge',z.q]],'Residues 1–'+z.n+' · elementary charges')
+ $('papertext').textContent=sim+'N-terminal '+fmt(z.charge_N)+' e. Ideal-chain chance of Tyr29 equivalent within 2 nm of Pro216 is '+fmt(z.contact_P216*100,2)+'%. Coupling below is independent.'
+}
+$('paper').onchange=charge
+function panels(){
+ let a=D.roc.filter(r=>r.task==$('task').value&&r.scenario=='reference').map(r=>r.panel)
+ options('panel',Object.fromEntries(a.map(k=>[k,k.replaceAll('+',' + ')])))
+ $('panel').value=$('task').value=='A'?'dMRI+PET+NfL':'PET+ratio+FC';perf()
+}
+function perf(){
+ let r=D.roc.find(r=>r.task==$('task').value&&r.scenario==$('problem').value&&r.panel==$('panel').value)
+ bars('perf',[['AUROC',r.auc],['Sensitivity',r.tpr],['False positive rate',r.fpr]])
+ $('rocText').textContent=sim+'Test AUROC '+fmt(r.auc,3)+'. Threshold fixed on separate reference draws. '+(r.task=='B'?'No panel observes the original stored message.':'Unknown water and tracer responses can reverse the ranking.')
+}
+$('task').onchange=panels;$('problem').onchange=perf;$('panel').onchange=perf
+const base=solve(D.default)
+function refresh(which){
+ for(let key of controls){$(key).value=p[key];if($(key).tagName=='INPUT')$('v'+key).textContent=fmt(p[key],key=='ambient'||key=='oligomer'?0:2)}
+ $('assay').disabled=p.apo!=='Ch';$('coupling').disabled=p.apo!=='Ch';
+ document.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b.textContent===which))
+ const z=compare(p,D.default);window.labState=z
+ $('stats').innerHTML=[['Mean exposed PS',pc(z.ps)],['Healthy at 48 h',pc(z.healthy)],['Tau R₀ · fixed activity',fmt(z.r0,3)],['Conditional recall',pc(z.recover)],['Modeled slowing',pc(z.slow)]].map(([n,v])=>'<div>'+n+'<b>'+v+'</b></div>').join('')
+ plot('pulse',[['Ca²⁺ excess · µM',z.cal],['Exposed PS fraction',z.lip]],'First 10 minutes')
+ $('pulseText').textContent=sim+'Peak '+fmt(z.ca_peak)+' µM. Mean PS '+pc(z.ps)+' over an hour. ANO3 kinetics remain unknown.'
+ bars('occupied',[['PS recognition',z.ps_occ],['APOE occupancy',z.apo_occ],['Oligomer occupancy',z.ab_occ]])
+ $('pocket').textContent=sim+'Recognition drive '+fmt(z.signal)+'. APOE and amyloid compete. PS can bind simultaneously unless overlap reaches 1. R47H uses an assumed PS penalty.'
+ plot('contacts',[['Healthy',z.hist],['Quiet',z.qs],['Noisy',z.xs]],'0–48 h · fraction of starting contacts')
+ plot('activityTrend',[['Selected',z.act],['Reference',base.act]],'0–48 h · excess activity index')
+ $('fate').textContent=sim+'Removed '+pc(z.loss_q+z.loss_x)+'. Excess activity at 48 h is '+fmt(z.excess)+' versus '+fmt(base.excess)+' for reference. Activity alone cannot identify a rescued contact.'
+ plot('tau',[['Selected',[.1,...z.t]],['Reference',[.1,...base.t]]],'0–18 months · modeled seed burden')
+ $('tauText').textContent=sim+'R₀ = '+fmt(z.r0,3)+' at fixed activity and '+fmt(z.unforced,3)+' if excess activity ends. '+(z.unforced>1?'Growth can continue after withdrawal.':'The unforced state has no positive linear growth.')+' The threshold applies near zero seeds.'
+ plot('recall',['silent','core','copies','tags'].map((k,i)=>[['Silent','Core','Copies','Tags'][i],D.mem[k].map(a=>a[1]),D.mem[k].map(a=>(a[0]-.5)/.45)]),'50–95% functional loss · selected value marked',(p.loss-.5)/.45)
+ $('engramText').textContent=sim+pc(z.recover)+' recovered among previously inaccessible items under this silent / core mixture. No human cutoff.'
+ bars('volume',[['Assigned neural loss',p.neural],['Other volume change',1-p.neural]])
+ $('mriText').textContent=sim+fmt(z.neural_ml,3)+' mL neural contribution. [OBSERVED HUMAN TRIAL] CLARITY showed 4.077 mL extra whole-brain loss at week 79.'
+ plot('clinical',[['Projection',[0,...z.cdr]],['Placebo',[0,...D.placebo]],['Lecanemab',[0,...D.observed]]],'0–18 months · higher means more decline')
+ $('clinicalText').textContent=sim+'Selected change '+fmt(z.cdr[5],3)+' points. '+(z.slow>1?'Extrapolation beyond the decline range. ':'')+'[OBSERVED HUMAN TRIAL] The last two curves are CLARITY arm means. Projected effects are relative to the fixed reference.'
+}
+const presets={'Reference':{},'PSEN1':{psen:'M146L'},'R47H':{r47:1},'Preserve EAAT2':{eaat:1,c3:.70},'Block pruning':{gate:0},'Clear amyloid':{clearance:.4},'Brake':{brake:.2},'Combine':{brake:.2,clearance:.4},'Christchurch':{apo:'Ch'}}
+for(let [n,v] of Object.entries(presets)){
+ let b=document.createElement('button');b.textContent=n;b.onclick=()=>{p={...D.default,...v};$('scene').value=({'R47H':'R47H','Christchurch':'Ch','PSEN1':'ITPR1','Clear amyloid':'I','Block pruning':'WT'})[n]||'ANO3';draw();refresh(n)};$('presets').append(b)
+}
+charge();draw();panels();refresh('Reference')
+</script></html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After synaptic function returns</title>
+<style>/*THEME*/
+label{display:block;font-weight:600;font-size:14px;margin:17px 0 6px}
+select{max-width:100%;width:100%;padding-right:4px}aside p{font-size:15px}
+.tag{border-top:1px solid #d5dfd9;padding:14px 0 0;margin-top:18px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 10px}
+.nums strong{display:block;font-weight:500;line-height:1.12;font-family:Georgia,serif;font-size:clamp(23px,3vw,34px);color:var(--ink);margin:7px 0 2px}
+.nums>div{border-top:3px solid var(--ink);padding-top:8px;font-size:14px}
+.legend{gap:7px 14px}svg{overflow:visible;margin:12px 0 4px}svg text{font-size:12px}
+#mat td{border:3px solid white;padding:12px 7px;text-align:center}#mat td:first-child{text-align:left}
+#mat th{text-align:center}#mat th:first-child{text-align:left}
+#mat .cell{font-weight:550;border-radius:4px}#mat tr:nth-child(5) td{border-top-width:14px}
+.mini{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.mini .big{margin:0}.check{margin-top:20px;display:flex;gap:7px;align-items:baseline;font-weight:500}
+input[type=checkbox]{accent-color:#07695e}select{font-size:14px}
+@media(max-width:500px){.nums>div,.nums small{font-size:12px}.nums{gap:7px}td,th{padding:7px 3px}#mat td{font-size:12px;padding:8px 2px}#mat th{font-size:11px}svg text{font-size:11px}.row{gap:4px}}
+</style></head>
+<body><main>
+<header><span>AMYLOID PARADOX　 /　 STUDY 06</span><span>RECOVERY　 ·　 IN SILICO</span></header>
+<h1>What persists after synaptic recovery?</h1>
+<nav aria-label="Experiments">
+<button aria-pressed="true" data-page="time">01　Recovery curves</button>
+<button aria-pressed="false" data-page="memory">02　Memory test</button>
+<button aria-pressed="false" data-page="blind">03　Identify the cause</button>
+<button aria-pressed="false" data-page="human">04　Human evidence</button>
+</nav>
+<section id="time" class="grid">
+<article>
+<div class="eyebrow synthetic">Simulated histories · equal amyloid exposure</div>
+<h2>One episode, three explanations</h2>
+<p id="setup"></p>
+<div class="legend" id="plotKey"></div>
+<svg id="plot" role="img" aria-label="Relative residual impairment after the temporary synaptic disruption"></svg>
+<small id="plotFoot"></small>
+<div class="nums" id="levels" aria-live="polite"></div>
+<p class="small" id="summary"></p>
+<details><summary>What makes a lasting effect possible?</summary>
+<p>The structural model accumulates permanent contact loss. The network model allows disrupted connections to recover slowly. In the tau model a temporary change in regional tau can leave accumulated injury after the tau difference subsides. These are assumptions we test.</p>
+<p>The earlier biological model supplies 14 paired settings. Tau curves show their pointwise median. Each pathway uses its own starting scale. The models impose a return of the original synaptic input to zero. Other parts of the circuit can remain impaired.</p></details>
+</article>
+<aside>
+<div class="eyebrow">Experiment controls</div>
+<label for="pulse">Temporary dysfunction</label>
+<select id="pulse"><option value="single">One episode · 0–12 months</option><option value="short">Shorter · 6–12 months</option><option value="two">Two episodes · 0–6 and 12–18</option></select>
+<small>All three inputs have equal area. The shorter single episode has twice the peak.</small>
+<label for="half">Network recovery half-life</label>
+<select id="half"><option value="3">3 months</option><option value="6">6 months</option><option value="12">12 months</option><option value="24" selected>24 months</option><option value="60">5 years</option><option value="120">10 years</option><option value="240">20 years</option><option value="480">40 years</option><option value="inf">No recovery</option></select>
+<div class="row"><label for="visit">Read at month</label><output id="visitOut"></output></div><input id="visit" type="range" min="12" max="60" step="1" value="36">
+<label class="check"><input id="delay" type="checkbox">Allow delayed structural loss</label>
+<label for="tauMode">How does tau affect cognition?</label>
+<select id="tauMode"><option value="tau">Lasting injury</option><option value="previous_B">Injury + reversible response</option><option value="repair">Injury fades · 24-month half-life</option></select>
+<div class="pad"><strong>Try a slow network recovery.</strong><p id="lesson"></p></div>
+</aside></section>
+<section id="memory" class="grid" hidden>
+<article><div class="eyebrow synthetic">192 held-out associative memory networks · 128 units each</div>
+<h2>Can the network still learn?</h2>
+<p>We tuned each simulated injury to give about a 10 percentage point drop in recall at month 18. We then asked the network to store and retrieve four new patterns.</p>
+<div class="legend" id="testPlotKey"></div>
+<svg id="testPlot" role="img" aria-label="Percentage point reduction in recall accuracy for previously learned patterns"></svg>
+<small>Months since the episode began. Lines show the average drop in accuracy for old patterns compared with the same uninjured network.</small>
+<table id="recallNumbers"></table>
+<small>Month-18 change in the percentage of correctly recalled bits. Positive values indicate worse performance. A negative drop can arise from reduced interference. These task scores have no conversion to clinical points.</small>
+<div class="tag"><strong>Could a memory be missing even if the circuit recovers?</strong>
+<p id="encoding"></p></div>
+</article>
+<aside><div class="eyebrow">Challenge the assumptions</div>
+<label for="encodingMode">New learning after disruption</label>
+<select id="encodingMode"><option value="network">New patterns stored normally</option><option value="ongoing">New weights disrupted too</option></select>
+<label for="contact">Connections in the first model</label>
+<select id="contact"><option value="loss">Deleted permanently</option><option value="silent">Still present but silent</option></select>
+<p class="pad" id="memoryNote"></p>
+<small>The other models scramble learned connections or silence a subset of units according to accumulated tau injury. These are illustrative mappings. The pattern memory is a simplified mathematical network.</small>
+</aside></section>
+<section id="blind" class="grid" hidden>
+<article><div class="eyebrow synthetic">Classification exercise · 4,200 noisy simulations per row</div>
+<h2>Can cognitive scores identify the cause?</h2>
+<div class="mini"><div class="big" id="accuracy"></div><span>mean accuracy across the three original models</span></div>
+<p>Rows show the simulated cause. Columns show the explanation chosen from cognitive scores alone. A darker cell means the classifier picked that explanation more often.</p>
+<table id="mat" aria-live="polite"></table>
+<small>The last three rows deliberately violate the classifier’s assumptions. They are excluded from the accuracy above. Percentages may differ from 100 by rounding.</small>
+<p id="blindNote" class="tag"></p>
+</article>
+<aside><div class="eyebrow">Observation design</div>
+<label for="schedule">Assessment months</label><select id="schedule"></select>
+<label for="noise">Noise as a share of the month-18 gap</label>
+<select id="noise"><option value="0.05">5%</option><option value="0.1" selected>10%</option><option value="0.25">25%</option><option value="0.5">50%</option><option value="1.0">100%</option><option value="3.0">300%</option></select>
+<small>Each visit has independent Gaussian error with the selected standard deviation. The true month-18 gap equals one for every model.</small>
+<p class="pad">The classifier fits the scale separately for each proposed curve. It must choose one cause. Real observations can involve several causes or none of these.</p>
+<small>The episode ends at month 12 in this experiment. Try two schedules with five visits each to isolate the value of observing recovery.</small>
+</aside></section>
+<section id="human" class="grid" hidden>
+<article><div class="eyebrow">Human trials · a different drug and population</div>
+<h2>Can a cognitive disadvantage shrink?</h2>
+<p>In the Generation prevention studies, cognitively unimpaired APOE ε4 carriers receiving umibecestat had a worse cognitive change than placebo participants. The gap was smaller after treatment stopped.</p>
+<table id="washout"></table>
+<small>Recalculated differences in RBANS change, umibecestat minus placebo, with approximate 95% intervals. Higher scores are better. The first two comparisons involve different samples.</small>
+<div class="tag"><div class="eyebrow">Participants with paired changes</div><div class="big">+2.3 RBANS points</div>
+<p>The former treatment group improved by 0.9 points between assessments while the placebo group declined by 1.4 points. The median interval was 3.5 months. The approximate interval for the difference is +0.94 to +3.66.</p></div>
+<p class="small">This result supports a reversible component. The trial did not confirm recovery of synaptic function or rule out residual damage. The table and study text differ by one on the paired treatment count. We used the pooled table row. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11567862/">Tariot et al., Table 2</a>.</p>
+</article>
+<aside><div class="eyebrow">Two-year PET follow-up</div><h2>Do the markers move together?</h2>
+<p>Among 21 people with amnestic mild cognitive impairment, the synaptic marker fell across all six regions. Tau PET rose significantly in regions III–VI. The early-region tau changes were uncertain.</p>
+<table><tr><th>Braak region</th><th>SV2A</th><th>Tau</th></tr>
+<tr><td>I</td><td>−7.2%</td><td>−8%</td></tr><tr><td>II</td><td>−6.0%</td><td>−8%</td></tr><tr><td>III</td><td>−6.0%</td><td>+9%</td></tr><tr><td>IV</td><td>−5.6%</td><td>+16%</td></tr><tr><td>V</td><td>−5.7%</td><td>+15%</td></tr><tr><td>VI</td><td>−6.3%</td><td>+9%</td></tr></table>
+<p class="small">SV2A binding is a proxy for presynaptic density. Two measurements cannot establish permanent loss or exclude earlier tau injury. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11848342/">Vanderlinden et al., Figure 1</a>.</p>
+</aside></section>
+<footer>Exploratory research. The simulated effects require clinical validation. <a href="README.md">Findings and sources</a> · <a href="METHODS.md">Equations and reproducibility</a> · <a href="../synaptic/lab.html">Previous study</a></footer>
+</main><script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id),put=(id,v)=>el(id).textContent=v,html=(id,v)=>el(id).innerHTML=v,
+f=(v,n=1)=>v.toFixed(n),pct=(v,n=1)=>f(100*v,n)+'%',colors=['#067769','#b85027','#694f9b'],names=['Synapse loss','Network disruption','Hidden tau injury'];
+function plot(id,labels,xs,series,xt,at,anchor,suffix){
+ const svg=el(id),w=Math.max(266,svg.clientWidth),h=w<460?216:262,L=43,R=w-13,T=16,B=h-30;
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ const values=series.flat(),low=Math.min(0,...values),high=Math.max(0,...values),range=high-low;
+ const spacing=range<1e-8?.01:Math.pow(10,Math.floor(Math.log10(range/4)));
+ const tick=range<1e-8?.01:Math.ceil(range/(spacing*4))*spacing;
+ const min=Math.floor(low/tick+1e-7)*tick,max=Math.max(tick,Math.ceil(high/tick-1e-7)*tick);
+ const X=t=>L+(R-L)*(t-xs[0])/(xs.at(-1)-xs[0]),Y=v=>B-(B-T)*(v-min)/(max-min);
+ const line=(x,y,x2,y2,c='#d8e1de')=>'<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'"/>';
+ const label=(x,y,s,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+s+'</text>';
+ let out='';
+ for(let i=0;i<=Math.round((max-min)/tick);i++){
+  let y=min+tick*i;out+=line(L,Y(y),R,Y(y),Math.abs(y)<1e-9?'#778e8c':'#d8e1de')+label(L-6,Y(y)+4,+f(y,6)+suffix,'end')
+ }
+ for(let x of xt)out+=label(X(x),B+20,x);
+ if(anchor)out+=line(X(anchor),T,X(anchor),B,'#bac9c6');
+ if(at!==null)out+=line(X(at),T,X(at),B,'#638789');
+ series.forEach((s,i)=>{
+ const pts=s.map((v,t)=>[xs[t],v]);
+ const path=pts.map(([t,v])=>X(t)+','+Y(v)).join(' ');
+ out+='<polyline points="'+path+'" stroke="'+colors[i]+'" stroke-width="2.7" fill="none" stroke-linejoin="round" '+(i===1?'stroke-dasharray="7 3"':'')+'/>';
+ pts.forEach(([t,y])=>{if(t===at||xs.length<10)out+='<circle cx="'+X(t)+'" cy="'+Y(y)+'" r="'+(5-i*.7)+'" stroke="white" fill="'+colors[i]+'"><title>Month '+t+' · '+f(y,2)+'</title></circle>'});
+ });
+ svg.innerHTML=out;
+ html(id+'Key',labels.map((n,i)=>'<span class="key line" style="--key:'+colors[i]+'">'+n+'</span>').join(''));
+}
+function time(){
+ let z=data.time[el('pulse').value],h=el('half').value,d=el('delay').checked,m=el('tauMode').value;
+ el('visit').min=z.stop;
+ const at=+el('visit').value;
+ put('visitOut',at);
+ const set=[d?z.delayed[1]:z.structure,h==='inf'?z.structure:z.network[h],z.cases[m][1]];
+ const labels=[d?'Delayed loss':names[0],names[1],m==='tau'?names[2]:(m==='repair'?'Fading tau injury':'Tau + response')];
+ put('setup','The temporary disruption ends at month '+z.stop+'. We set each remaining deficit to 100% at month '+z.anchor+' so that the later shape can tell the models apart.');
+ const tick=z.stop===12?[12,18,24,36,48,60]:[18,24,36,48,60];
+ plot('plot',labels,z.time.slice(z.stop,61),set.map(y=>y.slice(z.stop,61).map(v=>100*v)),tick,at,z.anchor,'%');
+ put('plotFoot','Months since study start. Values above 100% indicate a larger residual deficit than at month '+z.anchor+'. Full recovery would leave zero deficit.');
+ html('levels',labels.map((v,i)=>'<div style="--ink:'+colors[i]+'">'+v+'<strong>'+pct(set[i][at])+'</strong><small>at month '+at+'</small></div>').join(''));
+ put('summary',m==='repair'?'When the effect of past tau exposure can fade, even tau-related impairment can improve over time.':d?'Delayed loss can continue after the initial disruption ends, mimicking tau injury. Its delay was fitted to the simulated tau curve at two other visits.':'A stable gap is compatible with permanent loss. The network can look equally stable if it recovers very slowly.');
+ put('lesson',h==='inf'?'The persistent network trace now has the same time course as immediate irreversible loss.':'After 24 months without new disruption, this network retains '+pct(2**(-24/(+h)))+' of its starting deficit. A finite follow-up cannot prove that a flat gap will last forever.');
+}
+function memory(){
+ let d=data.recall,m=el('encodingMode').value,c=el('contact').value,items=[c,m,'tau'].map(k=>d.cases[k]);
+ const labels=[c==='loss'?'Deleted links':'Silent links','Disrupted network','Tau-linked injury'];
+ plot('testPlot',labels,d.times,items.map(r=>r.old.map(x=>100*x.mean)),d.times,18,null,'');
+ html('recallNumbers','<tr><th>Month 18</th><th>Old patterns</th><th>New patterns</th></tr>'+items.map((r,i)=>'<tr><td>'+labels[i]+'</td><td>'+f(100*r.old[1].mean)+' pp</td><td>'+f(100*r.new.mean)+' pp</td></tr>').join(''));
+ put('memoryNote',(m==='ongoing'?'Disrupting new learning too makes the network model look much like contact loss.':'When new learning recovers, old memories can stay impaired while new learning is spared.')+(c==='silent'?' A silent contact and a missing contact give exactly the same output in this model.':' Toggle silent connections to test whether recall can identify physical loss.'));
+ put('encoding','Yes. In a separate test, halving learning strength only during the episode reduced later recall of those items by '+f(100*d.encoding_only.during.mean)+' percentage points. Items learned before and after remained intact or slightly improved in this network.');
+}
+function blind(){
+ const z=data.blind.results[el('schedule').value][el('noise').value];
+ put('accuracy',pct(z.mean_accuracy));
+ const models=['Contact loss','Network change','Tau injury','Delayed loss','Slow network','Loss + tau'];
+ html('mat','<tr><th>Simulated cause</th><th>Loss</th><th>Network</th><th>Tau</th></tr>'+z.matrix.map((row,i)=>'<tr><td>'+models[i]+'</td>'+row.map(v=>'<td class="cell" style="background:rgba(7,101,93,'+(.055+.945*v)+');color:'+(v>.50?'white':'#13393b')+'">'+pct(v)+'</td>').join('')+'</tr>').join(''));
+ put('blindNote','The classifier labeled '+pct(z.matrix[3][2])+' of delayed structural loss cases as tau injury. It had no delayed-loss option. The delayed curve was deliberately fitted to resemble tau injury.');
+}
+function human(){
+ html('washout','<tr><th>Assessment</th><th>Difference</th><th>95% interval</th></tr>'+data.clinical.slice(0,2).map((v,i)=>'<tr><td>'+(i?'After washout':'Last on treatment')+'</td><td>'+f(v.diff)+'</td><td>'+v.interval.map(x=>f(x,2)).join(' to ')+'</td></tr>').join(''));
+}
+html('schedule',Object.entries(data.blind.schedules).map(([k,v])=>'<option value="'+k+'" '+(k==='recovery'?'selected':'')+'>'+v.join(', ')+'</option>').join(''));
+const views={time,memory,blind,human};let active='time';
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{
+ active=b.dataset.page;
+ for(const n of document.querySelectorAll('nav button'))n.setAttribute('aria-pressed',String(n===b));
+ for(const section of document.querySelectorAll('section'))section.hidden=section.id!==active;
+ views[active]();
+};
+for(const input of document.querySelectorAll('input,select'))input.oninput=()=>views[active]();
+window.addEventListener('resize',()=>views[active]());time();
+</script></body></html>

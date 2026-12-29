@@ -1,5 +1,35 @@
 # Patient trajectories and the timing of clinical benefit
 
+**Binding and washout** · [Why a higher CSF protofibril total can accompany less free material](washout/README.md) · [Explore a transient rise](washout/lab.html) · [Test for functional neutralization](washout/HUMAN.md)
+
+**Restoring connections and old memories** · [Explore the network experiment](restoration/lab.html) · [Results and biological evidence](restoration/README.md)
+
+**Tyr29 in 1N4R and 2N4R** · [Does the phosphorylation response explain the activity gap?](tyr29/README.md) · [Human measurements and simulations](tyr29/comparison.png)
+
+**Two tau sites in the first hour** · [Does pre-existing pSer262 enable a pTyr29 trigger?](tau_pair/README.md) · [Predictions and human observations](tau_pair/comparison.png)
+
+**First-hour tau modifications** · [Which sites could explain the early activity loss?](tau_sites/README.md) · [Human measurements and simulated interventions](tau_sites/comparison.png)
+
+**Local tau in the first hour** · [Can amyloid change tau fast enough at synapses?](local_tau/README.md) · [Timing predictions](local_tau/comparison.png)
+
+**Does amyloid have to change tau?** · [Selective tau changes and human data](tau_state/README.md) · [Simulator and evidence figure](tau_state/comparison.png)
+
+**Four-group human evidence** · [What happens to the amyloid response without tau?](human_factorial/README.md) · [Neuron experiments and patient comparisons](human_factorial/comparison.png)
+
+**Independent amyloid and tau suppression** · [Run four matched conditions](factorial/lab.html) · [Which measurements distinguish the pathways?](factorial/README.md)
+
+**Human trial comparison** · [Can human data distinguish direct amyloid injury from fast tau injury?](discrimination/README.md) · [Clinical predictions and tests](discrimination/comparison.png)
+
+**Six-month biophysical study** · [Test antibody exposure, binding and tau timing](biophysics/lab.html) · [Read the findings and limits](biophysics/README.md)
+
+**After synaptic recovery** · [Compare three explanations for a lasting deficit](recovery/lab.html) · [Evidence and results](recovery/README.md)
+
+**Synaptic function and prognosis** · [Explore matched human scans and simulated recovery](synaptic/lab.html) · [Read the evidence and model comparison](synaptic/README.md)
+
+**Bound amyloid follow-up** · [Explore residual activity and tau timing](residual/lab.html) · [Read the evidence and pause–restart comparison](residual/README.md)
+
+**Dual-pathway follow-up** · [Simulate free and antibody-bound amyloid, synaptic dysfunction and tau](dual/lab.html) · [Read the evidence and limitations](dual/README.md). Two models reproduce similar clinical curves but diverge when the simulation removes specific pathways.
+
 [Open the offline simulator](lab.html) · [Data sources and case reports](SOURCES.md) · [Access requests and analysis protocol](PROTOCOL.md) · [Selected case observations](cases.csv)
 
 **New timing analysis** · [Compare 26 scenarios](mechanisms/compare.html) · [Results and interpretation](mechanisms/README.md) · [Visit estimates from FDA Table 6](mechanisms/visits.csv). The follow-up replaces the rounded readings below with published adjusted contrasts, tests both groups through month 36 and checks early-start projections through month 60. The original calculations below retain their original inputs for reproducibility.

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soluble amyloid, synapses and tau | Mechanism lab</title>
+<style>
+/*THEME*/
+:root{--ink:#16364a;--sea:#006d65;--ember:#b44927;--violet:#735697;--line:#cbd9d5}
+body{color:var(--ink)}header{color:#1d5654}h1{font-size:clamp(34px,4.2vw,56px);margin-bottom:13px}
+.lead{max-width:880px;margin:0 0 16px;font-size:17px}
+.grid>*{min-width:0}article,aside{padding:clamp(14px,1.8vw,25px)}
+article{display:flex;flex-direction:column}aside p,.small{font-size:14px}
+h2{font-size:clamp(24px,2.5vw,32px);line-height:1.2}
+#title{margin-bottom:4px}select{font-size:14px;padding:8px;max-width:100%;margin-bottom:6px}
+legend,label{font-size:14px}label,select{cursor:pointer}select{width:100%}
+.ctl{margin:12px 0}.ctl label{font-weight:550}
+button{font-size:13px}nav button{font-size:15px}.actions{margin:14px 0 3px}
+output{font-variant-numeric:tabular-nums}
+#sub{font-size:15px}.legend{gap:7px 16px;font-weight:550;margin-top:8px}.swatch{display:inline-block;width:19px;border-top:3px solid;margin-right:5px;vertical-align:middle}
+#chart{width:100%}svg{margin:8px 0 0}#chart svg text{font-size:12px}
+#callout{border-left:3px solid #679f98;padding:12px 16px;background:#f0f6f3;font-size:15px;margin-top:13px}
+.metrics{gap:12px;margin:15px 0 0}.metrics>div{flex:1;min-width:85px}.big{font-size:33px;margin:4px 0}
+details{margin-top:16px}.scroll{overflow-x:auto}table{white-space:nowrap}th,td{padding:7px 9px}
+footer{border-top:1px solid var(--line);padding-top:12px}
+#changer{font-size:13px;font-weight:600;color:#81501b}
+.lower{margin-top:18px;padding:16px 21px;background:#e8eee8;border-radius:10px;font-size:15px}
+@media(min-width:851px){#switches{display:grid;grid-template-columns:1fr 1fr;gap:15px}}
+@media(max-width:600px){header{font-size:10px}.lead{font-size:15px}nav button{font-size:13px}.big{font-size:27px}.metrics small{font-size:12px}#chart svg text{font-size:11px}}
+</style></head>
+<body><main>
+<header><span>AMYLOID PARADOX　 /　 STUDY 03</span><span>CLARITY AD　 ·　 IN SILICO</span></header>
+<h1>What happens to bound amyloid?</h1>
+<p class="lead">The trial measured free and antibody-bound protofibrils together. Change their binding or activity to see how the same measured total can produce different effects on synapses, tau and clinical decline.</p>
+<nav aria-label="Select experiment">
+<button data-tab="pools" aria-pressed="true">01　Free &amp; bound</button>
+<button data-tab="tau" aria-pressed="false">02　Synapses &amp; tau</button>
+<button data-tab="gap" aria-pressed="false">03　Clinical gap</button>
+<button data-tab="arms" aria-pressed="false">04　Both groups</button>
+<button data-tab="stop" aria-pressed="false">05　Interruption</button>
+</nav>
+<div class="grid"><article>
+<div class="row"><span id="unit" class="eyebrow"></span><span id="changer" role="status"></span></div>
+<h2 id="title"></h2><p id="sub"></p>
+<div id="switches" hidden><label>Clinical model<select id="arm"><option value="stress_tau">Mixed response + tau injury</option><option value="primary">Synaptic preservation</option></select></label>
+<label>Background decline<select id="base"><option value="switch">Slope changes at month 18</option><option value="smooth">Smooth acceleration</option><option value="core_linear">Linear from placebo only</option></select></label></div>
+<div class="legend" id="legend"></div>
+<div id="chart"></div><small style="text-align:center">Months from baseline</small>
+<div class="metrics" id="numbers"></div><div id="callout" aria-live="polite"></div>
+<details><summary>Inspect values at each visit</summary><div id="values" class="scroll"></div></details>
+</article>
+<aside>
+<div class="eyebrow">Experiment settings</div>
+<label for="case" class="label">Kinetic assumptions</label>
+<select id="case"><option value="matched">Shared example · 306</option><option value="reference">Reference · no feedback</option></select>
+<small id="selection"></small>
+<label for="cut" class="label">Disable a pathway</label>
+<select id="cut"><option value="intact">All pathways enabled</option><option value="no_soluble_signal">Soluble activity → synapses</option><option value="no_direct_plaque_signal">Plaque → mixed response</option><option value="no_synapse_drive_to_R">Synapses → mixed response</option><option value="no_tau_entry">Mixed response → local tau</option><option value="no_spread">Local tau → connected tau</option><option value="no_tau_feedback">Tau → synapses</option><option value="both_inputs_off">Both upstream signals</option></select>
+<div id="sliders"></div>
+<div class="actions"><button id="inactive">Inert complex</button><button id="same">Fully active</button><button id="weak">Weak binding</button><button id="reset">Reset</button></div>
+<small class="pad">Changes rerun the equations with the fitted clinical weights held fixed. These settings are illustrative. No individual patient records or dosing recommendations are involved.</small>
+</aside></div>
+<div class="lower"><b>Two explanations for a persistent gap</b>　Synaptic preservation counts immediate relief and previously avoided injury. The alternative lets a mixed plaque and synaptic response affect current function while slower tau-related injury accumulates. Both models simulate tau. They differ in how the states influence the clinical score.</div>
+<footer>Exploratory research requiring clinical evaluation. Data from <a href="https://www.eisaimedicalinformation.com/-/media/Files/EisaiMedicalInformation/Neurology/Congress-Materials/CTAD-2025/Horie-et-al_Effects-of-LEC-on-PF_CTAD25-final.pdf?hash=304348d8-7554-4f86-97fb-c184adfe48ae#page=8">soluble amyloid results</a>, <a href="https://www.pmda.go.jp/files/000267068.pdf#page=73">biomarker tables</a>, <a href="https://www.accessdata.fda.gov/drugsatfda_docs/nda/2024/761269Orig1s001.pdf#page=144">FDA clinical results</a> and published extension figures. <a href="README.md">Study report</a> · <a href="METHODS.md">Equations and sources</a> · <a href="results/scores.csv">Model scores</a></footer>
+</main><script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id),put=(id,html)=>el(id).innerHTML=html,fmt=(n,i=3)=>Number.isFinite(n)?n.toFixed(i):'—';
+const green='#00776a',orange='#b54a27',purple='#765394',ink='#17374b',blue='#2573a9';
+const controls=[['capture','Binding rate per month',0,4,.01],['rho','Activity retained when bound',0,1,.01],['hs','Synaptic half-time in months',.25,6,.01],['growth','Net tau growth per 18 months',-5,.6,.01],['ht','Spread half-time in months',2,36,.01],['feedback','Tau feedback to synapses',0,.4,.01],['wash','Plaque return half-time',6,72,1]];
+const names=['primary','stress_tau'],labels=['Synaptic preservation','Mixed response + tau injury'];
+let tab='pools',p,orig,ex,state;
+put('sliders',controls.map(([id,n,min,max,step])=>'<div class="ctl" id="group_'+id+'"><div class="row"><label for="'+id+'">'+n+'</label><output id="v_'+id+'"></output></div><input id="'+id+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'"></div>').join(''));
+function U(t){return 1+data.slope*(Math.min(t,18)+p.after*Math.max(t-18))}
+function simulate(start,stop){
+ const dt=.125,l=Math.LN2,arr=[],cut=el('cut').value;
+ const link=+(cut!=='no_soluble_signal'&&cut!=='both_inputs_off'),plaque=+(cut!=='no_direct_plaque_signal'&&cut!=='both_inputs_off'),entry=+(cut!=='no_tau_entry'),spread=+(cut!=='no_spread'),syn=+(cut!=='no_synapse_drive_to_R'),back=+(cut!=='no_tau_feedback');
+ let z=[0,1,0,0,0,0,0,0,0];
+ for(let i=0;i<=480;i++){
+  const t=i*dt,on=+(start<=t&&t<stop),drift=U(t+dt)-U(t);
+  if(i%8===0){
+   const [P,F,C,S,R,L,D,IS,IT]=z;
+   const obj={P,F,C,S,R,L,D,IS,IT,M:F+C,H:U(t)-F-p.rho*C,U:U(t),active:F+p.rho*C,T:(L+D)/2};
+   for(let name of names){
+    const r=ex.models[name];
+    obj[name]=r.terms.reduce((s,k,j)=>s+obj[k]*r.coefficients[j],0);
+   }
+   arr.push(obj);
+  }
+  function inc(u,[P,F,C,S,R,L,D]){
+   const dep=p.kp*on*(1-P),transfer=on*p.capture*F-p.release*C,mob=p.m*dep,T=(L+D)/2;
+   return [dt*(dep-(1-on)*P*l/p.wash),drift+dt*(p.rf*(U(u)-F)-transfer+(1-p.eta)*mob),
+    dt*(transfer-p.rc*C+p.eta*mob),dt*l/p.hs*(link*p.link*(U(u)-F-p.rho*C)+back*p.feedback*T-S),
+    dt*l/p.hr*(syn*(1-p.plaque)*S+plaque*p.plaque*P-R),dt*(entry*R+p.growth*L)/18,
+    dt*(spread*l/p.ht*(L-D)+p.growth*D/18),dt*S/18,dt*T/18];
+  }
+  const add=(a,f)=>z.map((v,j)=>v+f*a[j]);
+  const a=inc(t,z),b=inc(t+dt/2,add(a,.5)),c=inc(t+dt/2,add(b,.5)),d=inc(t+dt,add(c,1));
+  z=z.map((v,j)=>v+(a[j]+2*b[j]+2*c[j]+d[j])/6);
+ }
+ return arr;
+}
+const range=n=>Array.from({length:n+1},(_,i)=>i);
+function line(name,c,t,ys,dash=false){return {name,c,t,ys,dash}}
+function chart(series,obs,end,band,bandText){
+ const width=Math.max(290,el('chart').clientWidth),height=width<470?278:310,left=42,right=width-17,top=32,bot=height-28;
+ const vals=series.flatMap(r=>r.ys).concat(obs.flatMap(r=>[r.v,r.lo??r.v,r.hi??r.v]),[0]);
+ const high=Math.max(...vals),low=Math.min(...vals);
+ const raw=Math.max(.001,(high-low)/6),unit=10**Math.floor(Math.log10(raw)),step=unit*[1,1.5,2,2.5,3,4,5,6,8,10].find(u=>unit*u>=raw);
+ const max=Math.ceil(high/step)*step,min=Math.floor(low/step)*step;
+ const x=t=>left+t/end*(right-left),y=v=>bot-(v-min)/(max-min)*(bot-top);
+ const txt=(u,v,str,align='middle')=>'<text x="'+u+'" y="'+v+'" text-anchor="'+align+'">'+str+'</text>';
+ let svg='<svg role="img" aria-label="'+el('title').textContent+'" viewBox="0 0 '+width+' '+height+'">';
+ if(band)svg+='<rect x="'+x(band)+'" y="23" width="'+(right-x(band))+'" height="'+(bot-23)+'" fill="#ecf1ed"/>'+txt((x(band)+right)/2,15,bandText);
+ for(let i=min;i<max+step*.1;i+=step)svg+='<path d="M'+left+' '+y(i)+' H'+right+'" stroke="'+(Math.abs(i)<1e-8?'#98aca7':'#dce4e2')+'"/>'+txt(left-6,y(i)+4,+i.toFixed(4),'end');
+ const jump=end===18?3:end===60&&width<445?12:6;
+ for(let i=0;i<=end;i+=jump)svg+=txt(x(i),bot+19,i);
+ if(end===60)svg+='<path d="M'+x(18)+' 21 V'+bot+'" stroke="#b5bfbe" stroke-dasharray="3 4"/>'+txt(x(18),15,'Switch');
+ for(let r of series){
+  const path=r.ys.map((v,i)=>(i?'L':'M')+x(r.t[i])+' '+y(v)).join(' ');
+  svg+='<path d="'+path+'" stroke="'+r.c+'" fill="none" stroke-width="2.7" '+(r.dash?'stroke-dasharray="6 4"':'')+'><title>'+r.name+'</title></path>';
+ }
+ for(let r of obs){const u=x(r.t),v=y(r.v),title='<title>Month '+r.t+' · '+fmt(r.v)+'</title>';
+ if(r.lo!=null)svg+='<path d="M'+u+' '+y(r.lo)+' V'+y(r.hi)+' m-4 0 h8 M'+(u-4)+' '+y(r.lo)+'h8" stroke="#647987" stroke-width="1.25"/>';
+ svg+=r.t<=18?'<circle cx="'+u+'" cy="'+v+'" r="4.6" fill="'+r.c+'" stroke="white">'+title+'</circle>':'<rect x="'+(u-4)+'" y="'+(v-4)+'" width="8" height="8" fill="white" stroke="'+r.c+'" stroke-width="2">'+title+'</rect>';
+ }
+ put('chart',svg+'</svg>');
+}
+function show(){
+ const a=state.early,b=state.late,s=state.off;
+ const g=tab==='gap',f=tab==='pools',tau=tab==='tau',arms=tab==='arms',off=tab==='stop';
+ el('switches').hidden=!arms;el('group_wash').hidden=!off;
+ const changed=el("cut").value!=="intact"||controls.some(([k])=>p[k]!==orig[k]);
+ put('changer',changed?'Modified simulation':'');
+ for(let [k] of controls)put('v_'+k,k==='rho'?fmt(p[k]*100,1)+'%':fmt(p[k],2));
+ let curves=[],obs=[],numbers=[],message='',key='',title='',sub='',unit='',end=18,band=0,shade='';
+ if(f){
+  title='How can the total rise while activity falls?';unit='Soluble pool · baseline = 1';
+  sub='Dots show the reported changes expressed relative to each group’s baseline. The split between free and bound material is simulated.';
+  curves=[['Total',ink,'M'],['Free',green,'F'],['Bound',orange,'C'],['Activity',purple,'active'],['Placebo',blue,'U']].map(([n,c,k],i)=>line(n,c,range(18),a.slice(0,19).map(v=>v[k]),i>=3));
+  obs=[12,18].flatMap((t,i)=>[{t,v:data.total[i],c:ink},{t,v:data.untreated[i],c:blue}]);
+  const v=a[12];
+  numbers=[['Total at 12 mo',fmt(v.M),ink],['Free at 12 mo',fmt(v.F),green],['Bound share',fmt(100*v.C/v.M,1)+'%',orange]];
+  message='At month 12, effective activity is <b>'+fmt(v.active)+'</b> versus '+fmt(v.U)+' on placebo. Try “Fully active” and watch the purple curve. Equal clearance rates in these examples keep the measured total fixed when you change binding.';
+ }else if(tau){
+  title='How quickly do effects reach the second region?';unit='Simulated reductions versus untreated';
+  sub='Positive values mean less modeled dysfunction or pathology. The states use different units. Only timing is comparable across lines.';
+  curves=[['Synaptic relief',green,'S'],['Mixed response',blue,'R'],['Local tau',orange,'L'],['Connected tau',purple,'D']].map(([n,c,k],i)=>line(n,c,range(18),a.slice(0,19).map(v=>v[k]),i===3));
+  const pct=(v,w)=>w>1e-6?fmt(100*v/w,0)+'%':'—';
+  numbers=[['Synaptic · 12/18',pct(a[12].S,a[18].S),green],['Response · 12/18',pct(a[12].R,a[18].R),blue],['Local tau · 13/18',pct(a[13].L,a[18].L),orange]];
+  message='Reported fractions of the month-18 biomarker differences were 71% for CSF neurogranin at month 12, 96% for plasma p-tau181 at month 12 and 97% for medial temporal tau PET at month 13. These proxy comparisons involve different samples. Negative net growth lets a tau difference decay when its input stops.';
+ }else if(arms){
+  const name=el('arm').value,base=el('base').value,r=ex.models[name],q=r.arms[base];
+  title='Can the model track both groups?';unit='CDR-SB change · Higher is worse';
+  sub='The slope-change and acceleration options use both groups through month 36. The linear option uses only the randomized placebo course. Each background stays fixed when you move a slider.';
+  end=60;band=36;shade='Projection';
+  curves=[line('Early start',green,[0,...data.t],[0,...q.early.map((v,i)=>v+r.early_vs_never[i]-a[data.t[i]][name])]),line('Delayed start',orange,[0,...data.t.slice(0,9)],[0,...q.late.map((v,i)=>v+r.delayed_vs_never[i]-b[data.t[i]][name])],true)];
+  obs=[...data.early.map((v,i)=>({t:data.t[i],v,c:green})),...data.delayed.map((v,i)=>({t:data.t[i],v,c:orange}))];
+  const val=curves[0].ys.at(-1);
+  numbers=[['Month 60 figure','≈5.39',ink],['Projected',fmt(val,2),green],['Difference',fmt(val-5.39,2),orange]];
+  message='The two groups were offered treatment after month 18. The plotted month-60 observation comes from 351 early starters. There is no continuing placebo arm to establish the long-term treatment effect.';
+  key='● Trial　□ Extension';
+ }else{
+  end=36;band=18;shade=g?'Both treated':'Input off';
+  title=g?'Why does the gap persist?':'What remains if exposure ends?';
+  unit=g?'CDR-SB difference · Positive favors early start':'CDR-SB difference versus never treated';
+  sub=g?'The placebo group begins treatment at month 18. The squares are approximate readings from the extension.':'In this hypothetical experiment, binding stops at month 18. Existing complexes clear and plaque can return. No treatment change is suggested.';
+  curves=names.map((k,i)=>line(labels[i],i?orange:green,range(36),range(36).map(t=>g?a[t][k]-b[t][k]:s[t][k]),i===1));
+  obs=data.gaps.map((v,i)=>({t:data.t[i],v,c:ink,lo:data.lo[i],hi:data.hi[i]}));
+  if(g)obs.push(...data.extension.map((v,i)=>({t:data.t[6+i],v,c:ink})));
+  key='● Trial and 95% CI'+(g?'　□ Extension':'');
+  numbers=[['Synaptic · 36 mo',fmt(curves[0].ys[36]),green],['Mixed · 36 mo',fmt(curves[1].ys[36]),orange],['Model split',fmt(Math.abs(curves[1].ys[36]-curves[0].ys[36])),ink]];
+  message=g?'The month-36 gap was about <b>0.38</b> points. Two models can reproduce it for different reasons. Open “Interruption” to test whether that agreement persists.':'The mixed model can keep gaining ground if reduced plaque continues to affect tau. Shorten the assumed plaque return half-time to see how much the result depends on that assumption.';
+ }
+ put('title',title);put('unit',unit);put('sub',sub);
+ put('legend',curves.map(r=>'<span><i class="swatch" style="border-color:'+r.c+';border-top-style:'+(r.dash?'dashed':'solid')+'"></i>'+r.name+'</span>').join('')+'<span>'+key+'</span>');
+ chart(curves,obs,end,band,shade);
+ put('numbers',numbers.map(([l,v,c])=>'<div><small>'+l+'</small><div class="big" style="color:'+c+'">'+v+'</div></div>').join(''));
+ put('callout',message);
+ const cell=(tag,v)=>'<'+tag+'>'+v+'</'+tag+'>';
+ const rows=data.t.filter(t=>t<=end);
+ if(tau)rows.splice(4,0,13);
+ put('values','<table><thead><tr>'+['Month',...curves.map(r=>r.name),'Observed'].map(n=>cell('th',n)).join('')+'</tr></thead><tbody>'+rows.map(t=>'<tr>'+[t,...curves.map(r=>fmt(r.ys[r.t.indexOf(t)])),obs.filter(r=>r.t===t).map(r=>fmt(r.v)).join(' / ')||'—'].map(v=>cell('td',v)).join('')+'</tr>').join('')+'</tbody></table>');
+}
+function refresh(){state={early:simulate(0,99),late:simulate(18,99),off:simulate(0,18)};show()}
+function set(k,v){p[k]=v;el(k).value=v}
+function reset(){
+ el('cut').value='intact';
+ ex=data.examples[el('case').value];orig=ex.params;p={...orig};
+ controls.forEach(([k])=>set(k,p[k]));
+ put('selection',el('case').value==='matched'?'First of 14 shared settings selected using clinical, biomarker and follow-up checks. This is a retrospective example.':'Illustrative kinetic rates. Clinical weights use the six randomized visits. The late data test extrapolation.');
+ refresh();
+}
+for(let [k] of controls)el(k).oninput=()=>{p[k]=Number(el(k).value);refresh()};
+for(let b of document.querySelectorAll('nav button'))b.onclick=()=>{
+ tab=b.dataset.tab;
+ document.querySelectorAll('nav button').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));show();
+};
+el('cut').onchange=refresh;el('case').onchange=reset;el('reset').onclick=reset;
+el('base').onchange=show;el('arm').onchange=show;
+el('same').onclick=()=>{set('rho',1);refresh()};el('inactive').onclick=()=>{set('rho',0);refresh()};el('weak').onclick=()=>{set('capture',.05);refresh()};
+window.addEventListener('resize',show);reset();
+</script></body></html>

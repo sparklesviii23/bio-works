@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARIA-E · The second wave</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap top">
+<div class="wordmark"><svg width="35" height="32" viewBox="0 0 35 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 22Q8 23 14 14T34 6M1 26Q10 27 17 17T34 10M1 30Q13 31 21 20T34 14M1 13Q7 14 10 18M1 9Q9 9 13 15M1 5Q10 4 16 12"/><circle cx="27" cy="24" r="3"/></svg>Bio Works<span class="divider"></span><span class="subbrand">Neurovascular lab</span></div>
+<div class="tools"><span class="tag">Research simulation</span><button id="reset" class="quiet" title="Reset models and camera">↺ &nbsp;Reset</button></div>
+</div></header>
+<main class="wrap">
+<div class="headline"><div><div class="eyebrow">Alzheimer’s disease &nbsp;/&nbsp; Donanemab</div><h1>ARIA-E and the second wave</h1></div>
+<nav aria-label="Experiments"><button data-page="local" aria-pressed="true">Vessel explorer</button><button data-page="cohort">Rechallenge</button><button data-page="human">Trial evidence</button></nav>
+</div>
+<section id="local">
+<div class="layout">
+<article class="card simulation">
+<div class="scope">
+<div id="vessel" role="img" aria-label="Illustrative cerebral arteriole in brain tissue"></div>
+<div id="slice" hidden>
+<canvas id="fieldmap" aria-label="Radial fluid fraction in tissue surrounding a model vessel"></canvas>
+<div class="slicePanel"><div class="eyebrow">Excess fluid</div><b id="localProbe"></b>
+<div class="ramp"></div><div class="row"><small>0%</small><small id="scaleMax"></small></div>
+<label for="depth">From wall <output id="depthLabel" for="depth"></output></label>
+<input type="range" min="0" max="39" step="1" value="6" id="depth" aria-label="Tissue shell">
+</div>
+</div>
+<div class="camera"><div class="segments" aria-label="Camera"><button data-view="cutaway" aria-pressed="true">Cutaway</button><button data-view="lumen">Lumen</button><button data-view="tissue">Tissue</button><button data-view="slice">Slice</button></div>
+<div class="segments" id="cameraActions"><button id="play" aria-label="Pause flow" title="Pause flow"></button><button id="orient" aria-label="Reset camera" title="Reset camera"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="6.8"/><path d="M10 0v5m0 10v5M0 10h5m10 0h5"/></svg></button></div></div>
+<div class="overlay"><span id="phase"></span><span id="hint">Drag to rotate &nbsp;·&nbsp; Scroll to zoom</span></div>
+</div>
+<div class="legend" id="legend"></div>
+<div class="readouts" id="localdata"></div>
+</article>
+<aside class="card controls">
+<div class="row"><h2>Vessel conditions</h2><span class="small mono">Ø 36 μm</span></div>
+<div class="field"><label for="repair">Protection after clearance</label><select id="repair"><option value="yes">A · Acquired resistance</option><option value="no">B · No lasting protection</option></select></div>
+<div class="field"><label for="profile">Clearance pattern</label><select id="profile"><option value="flat">Steady drive</option><option value="ramp">Ramp + catch-up</option></select></div>
+<div id="localSliders"></div>
+<details id="moreLocal"><summary>Plaque and recovery</summary><div id="moreSliders"></div></details>
+<label class="switch"><input id="paired" type="checkbox"> Match both peaks without protection</label>
+</aside>
+</div>
+<article class="card padded">
+<div class="row"><h2>Fluid around the vessel</h2><span class="key"><i></i> Mean excess fluid<span class="key alt"><i></i> <span id="altLegend">Other protection model</span></span></span></div>
+<div id="fluid" class="plot"></div>
+<div class="scrub"><button id="timelinePlay" class="quiet" title="Advance the model one week at a time">▶ Run</button><input id="week" aria-label="Simulation week" type="range" min="0" max="232" value="7"><output id="weekOut" for="week"></output></div>
+<div class="row jump"><div class="buttons"><button data-time="0">Baseline</button><button data-time="peak">First peak</button><button data-time="52">Course end</button><button data-time="restart">Restart</button><button data-time="again">Restart maximum</button></div><button id="localExport" class="quiet">↓ Weekly CSV</button></div>
+</article>
+<div class="pair">
+<article class="card padded"><h2>Fluid by distance from the wall</h2><div class="plot" id="radial"></div><p class="small">Excess fluid as a percentage of local tissue volume. Forty cylindrical layers extend 200 μm from the vessel. The curve shows a transport model, without an MRI detection threshold.</p></article>
+<article class="card padded"><div class="eyebrow">Model interpretation</div><h2 id="insightTitle"></h2><p id="insight"></p><p id="vesselText" class="small"></p><button class="link" data-go="cohort">Explore the cohort model →</button></article>
+</div>
+<p class="notice">The anatomy and flow are illustrative. CAA means cerebral amyloid angiopathy, in which amyloid accumulates in vessel walls. Clearance, leakage and fluid are simulated. No scan or individual event probability is inferred from this vessel.</p>
+</section>
+<section id="cohort" hidden>
+<div class="layout">
+<div class="card padded">
+<div class="row"><h2>What returns after a pause?</h2><span class="tag">Synthetic cohorts</span></div>
+<p class="small" id="endpoint"></p>
+<div aria-live="polite" id="compare" class="readouts plain"></div>
+<div id="wave" class="plot"></div>
+<div class="scrub"><label for="gap2">Years off</label><input id="gap2" type="range" min="0" max="10" step=".25" value="3"><output for="gap2" id="gapOut"></output></div>
+<div id="substrate"></div>
+<p id="waveNote"></p>
+<div class="row"><button id="waveExport" class="quiet">↓ Scenario CSV</button><button class="link" data-go="human">See trial observations →</button></div>
+</div>
+<aside class="card controls">
+<h2>Replay assumptions</h2>
+<div class="field"><label for="history">First-course MRI history</label><select id="history"><option value="case">Any prior ARIA-E</option><option value="early">First event by infusion 3</option><option value="late">First event later</option><option value="free">No prior ARIA-E</option></select></div>
+<div class="field"><label for="copies">APOE ε4 reference</label><select id="copies"><option value="all">Pooled cohort</option><option value="0">0 copies</option><option value="1">1 copy</option><option value="2">2 copies</option></select></div>
+<div class="field"><label for="marker">Baseline MRI reference</label><select id="marker"><option value="all">All MRI findings</option><option value="zero">0 microbleeds, no siderosis</option><option value="one">1 microbleed, no siderosis</option><option value="multiple">2–4 microbleeds, no siderosis</option><option value="ss">Superficial siderosis present</option></select></div>
+<div class="field"><label for="bridge">What drives re-exposure?</label><select id="bridge"><option value="wall">Fraction of initial wall amyloid</option><option value="matched">Same early challenge</option><option value="pet">PET fraction alone</option></select></div>
+<div id="waveSliders"></div><details><summary>Plaque and recovery</summary><div id="sharedSliders"></div><p class="small">The cohort uses a fixed 80 CL starting reference. These rates also update the vessel experiment.</p></details>
+<details><summary>Selection and injury</summary><div id="biasSliders"></div><p class="small">Higher selection removes fragile returners preferentially. Injury multiplies the second challenge in prior cases only. Both effects are hypothetical.</p></details>
+</aside>
+</div>
+<div class="pair">
+<article class="card padded"><h2>Identical first-event curves</h2><div id="first" class="plot"></div><p id="tie"></p><p class="small">The early drive share converts the first three infusions to a fraction of total challenge. Equal challenge over 19 intervals is just one possible clock. Strata use published first-event proportions. The model assumes a common curve shape. The joint recurrence rates are unknown.</p></article>
+<article class="card padded"><div class="eyebrow">Mathematical test · Fixed frailty</div><h2>Replay the same early challenge</h2><div id="bounds"></div><p class="small">Bounds use the pooled first-event data and the chosen early share only. They assume stable susceptibility, equal observation, no residual injury and representative return. The reported 99/315 recurrences used a different window.</p><details><summary>Why a repeat can separate the models</summary><p>In the fixed-frailty model a first event enriches the group for high underlying susceptibility. With equal exposure, the history gap is a covariance divided by the product of the two group proportions. If every vessel instead acquires the same protection within a stratum, that covariance vanishes.</p><p>New damage can also raise recurrence. Unequal MRI surveillance, selection and substrate loss can hide it. Neither the biological cause nor the early challenge fraction is identified here.</p></details></article>
+</div>
+<p class="notice">The cohort model uses observed first-event proportions and an assumed exposure clock. It does not convert the fluid simulation to ARIA-E. Gap length, PET regrowth, wall return and memory half-life are shared between the two experiments. No clinical prediction or restart guidance.</p>
+</section>
+<section id="human" hidden>
+<article class="card padded">
+<div class="row"><h2>First episodes and recurrence</h2><span class="tag human">Published groups</span></div>
+<div class="readouts plain" id="humanStats"></div>
+<div class="pair humanPlots"><div><h3>First event among treated participants</h3><div id="genFirst"></div></div><div><h3>Recurrence among those rechallenged</h3><div id="genAgain"></div></div></div>
+<p>APOE ε4 copies track the first-event proportion. The recurrence estimates overlap widely. Only selected participants received more treatment after resolution, and they had different amounts of follow-up. Neither a flat recurrence pattern nor MRI resolution establishes vessel repair.</p>
+<p class="small">Bars show observed proportions with 95% Wilson intervals. Ten participants had unknown genotype. The article reports 315 of 443 rechallenged. Its genotype table includes one questionable episode in 444 cases. Rechallenge meant at least one dose after resolution, even if treatment continued throughout.</p>
+<a target="_blank" rel="noopener" href="https://doi.org/10.1001/jamaneurol.2025.0065">Zimmer et al. · Pooled trial analysis ↗</a> &nbsp; <a target="_blank" rel="noopener" href="https://pmc-oa-opendata.s3.amazonaws.com/PMC11894547.1/jamaneurol-e250065-s002.pdf">Supplement 2 · eTables 10, 12–13 ↗</a>
+</article>
+<article class="card padded"><h2>First episodes by baseline MRI and APOE ε4</h2><div id="mriTable"></div><p id="benchmark"></p><p class="small">Shown as cases / treated in Supplement 2, eTable 10. The first three rows exclude superficial siderosis. The last row includes it at any microbleed count. Small groups give imprecise rates. These counts describe the first course only.</p></article>
+<div class="pair">
+<article class="card padded"><h2>Modified titration</h2><div id="arms"></div><p>Across 842 treated participants, raw incidence fell by 42.2% relatively at week 24 and 35.6% at week 76 for modified versus standard titration. The corresponding absolute differences were 10.0 and 8.6 percentage points.</p><p class="small">Cumulative case counts share participants across visits. Similar average PET reduction cannot establish equal vascular challenge or cognitive benefit.</p><a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12413699/">TRAILBLAZER-ALZ 6 · Table 2 ↗</a></article>
+<article class="card padded"><h2>Years after clearance</h2><p class="big">2.4 <small>CL / year</small></p><p>Estimated median PET reaccumulation after completion, with a 95% confidence interval of 2.2–2.6. A linear extension adds 7.2 Centiloids over three years. Vascular amyloid may follow a different trajectory.</p><p class="small">This is a fitted population rate. Years-later re-exposure after clearance is a different question from continued treatment after an MRI event. The simulator extrapolates beyond observed follow-up.</p><a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13845715/">Gueorguieva et al. · Exposure–response analysis ↗</a></article>
+</div>
+</section>
+<footer>ARIA-E refers to imaging evidence of edema or sulcal effusions. This research tool cannot guide individual treatment or determine when restarting is safe.</footer>
+</main>
+<script>/*THEORY*/</script>
+<script>/*MICRO*/</script>
+<script>/*VESSEL*/</script>
+<script>const DATA=/*EVIDENCE*/;</script>
+<script>/*APP*/</script>
+</body></html>

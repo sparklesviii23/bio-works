@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline'; img-src data:">
+<title>ANO3 and KCNT1 · Synaptic signals</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e38;background:#f3f5f2;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e38;color:#fcfcf7;padding:32px max(5%,calc((100vw - 1300px)/2)) 40px}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(38px,5vw,71px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:13px 0}
+header p{max-width:810px;color:#c5dcd9}h2{font:normal 28px/1.13 Georgia,serif;margin:7px 0 16px}h3{font-size:15px;margin-bottom:8px}
+.eyebrow,small,.badge{font:bold 10px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:#52706f}.eyebrow{color:#8fddc9;font-size:12px}
+button,input,select{font:inherit;accent-color:#047969;cursor:pointer}select,button{background:white;border:1px solid #c9d6d4;border-radius:7px;padding:8px 10px;color:#12333d;max-width:100%}button{font-weight:600;font-size:13px}button:hover,button.sel{background:#115c55;color:white}select{font-size:14px;width:100%}
+main{width:min(1300px,93%);margin:-18px auto 50px}.toolbar{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:12px;border-radius:12px;background:white;box-shadow:0 4px 14px #143b4212}
+.totals{display:grid;grid-template-columns:repeat(5,1fr);margin:14px 0;gap:8px}.totals div{padding:10px 15px;background:#dfece7;border-radius:10px;font-size:12px}.totals b{font:normal 26px Georgia;display:block;margin-top:3px}
+section{min-width:0;background:#fff;border:1px solid #dde4de;padding:22px;border-radius:14px}article{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.wide{grid-column:1/-1}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 18px}.trio{grid-template-columns:1.04fr 1fr 1fr;gap:18px}.trio>div{min-width:0}
+label{display:block;color:#385159;font-weight:550;font-size:13px;margin:6px 0}output{color:#036c63;float:right;font-weight:700}
+input[type=range]{width:100%;margin:7px 0 2px}
+figure{margin:12px 0 5px}svg{display:block;width:100%;overflow:visible}figcaption,.note,.key{font-size:13px;color:#52666b;margin:8px 0 3px}.note{border-left:3px solid #9bbfb4;padding:5px 10px;background:#f3f8f6}.key{display:flex;gap:12px;flex-wrap:wrap}.key span:before{content:'●';color:var(--ink);margin-right:5px}
+canvas{width:100%;height:265px;display:block;background:radial-gradient(ellipse at 42% 42%,#244956,#102e38);border-radius:11px;cursor:grab;touch-action:none}
+.flex{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+b{color:#006e62}strong{font-size:20px}a{color:inherit}footer{margin-top:24px;color:#4a6669;font-size:13px}
+#caption{font-size:13px;overflow-wrap:anywhere}#atom{min-height:20px;font-size:13px;color:#276961}
+@media(max-width:950px){.trio{grid-template-columns:1fr 1fr}.trio>div:last-child{grid-column:1/-1}.totals{grid-template-columns:repeat(3,1fr)}article{grid-template-columns:1fr}}
+@media(max-width:590px){main{width:95%}.trio,.grid{grid-template-columns:1fr}.totals{grid-template-columns:1fr 1fr}.totals div:last-child{grid-column:1/-1}section{padding:16px}.totals b{font-size:23px}.toolbar{gap:4px}h2{font-size:24px}.toolbar button{font-size:12px;padding:7px}header{padding-top:22px}}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:right}td,th{padding:7px 4px;border-bottom:1px solid #e4e9e9}td:first-child,th:first-child{text-align:left}th{color:#567273;font-weight:550}
+.nav{flex:1;min-width:140px}.nav:first-child{flex:1.55}.toolbar{padding:9px 16px}.toolbar label{margin:0 0 3px}.toolbar button{align-self:flex-end}.totals b{font-size:23px}
+#mol{height:310px}#matrix td{white-space:nowrap}#matrix{overflow:auto}#matrix tr.on{background:#e8f4ef}
+@media(max-width:590px){.nav{flex:1 1 43%!important}.nav:first-child{flex-basis:100%!important}td,th{font-size:11px;padding:8px 1px}.badge{font-size:9px}.toolbar{padding:12px}.toolbar button{width:100%;margin-top:5px}}
+</style>
+<header><div class="eyebrow">Synaptic signals &nbsp; / &nbsp; ANO3 + KCNT1</div>
+<h1>One switch or two?</h1>
+<p>[INFERRED PHYSICAL BOUND] A cell can change its firing and the signal it puts on its surface. Test whether the same electrical brake explains both changes.</p></header>
+<main><div class="toolbar">
+<div class="nav"><label for="model">Mechanism</label><select id="model"></select></div>
+<div class="nav"><label for="block">KCNT1 current</label><select id="block"><option value="0">Intact</option><option value="0.5">Half blocked</option><option value="1">Fully blocked</option></select></div>
+<div class="nav"><label for="drive">Drive · pA/pF</label><select id="drive"><option>4</option><option selected>7</option><option>12</option></select></div>
+<button id="reset">Reset</button></div>
+<div id="totals" class="totals"></div>
+<article>
+<section><div class="badge">[IN-SILICO SIMULATION] · 01 / current clamp</div>
+<h2>Do spikes speed up?</h2>
+<div class="flex"><label for="variable">Signal</label><select id="variable" style="width:auto"></select></div>
+<figure id="voltage"></figure><figure id="calcium"></figure>
+<div class="note">[IN-SILICO SIMULATION] The first spike tests a brief pulse. Repeated drive starts at 100 ms. Firing counts use the last 380 ms. These are stored electrical solutions for the selected conditions.</div>
+</section>
+<section><div class="badge">[IN-SILICO SIMULATION] · 02 / membrane</div>
+<h2>Does the removal signal fall?</h2>
+<label for="direct">Loss of outward activity <output id="directV"></output></label>
+<input id="direct" type="range" min="-50" max="100" step="any">
+<label for="flip">Inward return half-time <output id="flipV"></output></label>
+<input id="flip" type="range" min="1" max="16" step=".25" value="4">
+<label for="match"><input type="checkbox" id="match"> Match calcium at the lipid sensor</label>
+<figure id="lipid"></figure><div class="note" id="interpret"></div>
+<p class="key">[OBSERVED HUMAN SINGLE-CELL/TISSUE] The Shroff preprint reports roughly half as much synaptic PS with ANO3 knockdown. Its fluorescence scale differs from the modeled outer fraction.</p></section>
+<section><div class="badge">[IN-SILICO SIMULATION] · 03 / four arms</div><h2>Remove the brake</h2>
+<p class="key">ANO3 loss versus control, using the current drive and return time. Each row uses its original lipid parameter. The two middle columns measure the change in current with loss and the PS ratio after complete KCNT1 block.</p>
+<div id="matrix"></div>
+<p class="note">[INFERRED PHYSICAL BOUND] A persisting PS change implicates a second route. It could also come from faster inward transport. Measuring early PS movement can separate these possibilities.</p>
+<figure id="fake"></figure>
+</section>
+<section><div class="badge">04 / [OBSERVED 3D STRUCTURE] · [IN-SILICO SIMULATION]</div>
+<h2>Inspect the gate</h2>
+<div class="grid"><div><label for="scene">Coordinate set</label><select id="scene"></select></div>
+<div><label for="variant">ANO3 position</label><select id="variant"></select></div></div>
+<p class="key">Drag to rotate, or focus the view and use arrow keys. Gold marks the gate, pink the selected position.</p>
+<canvas id="mol" tabindex="0" aria-label="Rotatable protein backbone"></canvas><div id="atom"></div><div id="caption"></div>
+<p class="note">[INFERRED PHYSICAL BOUND] Separate proteins. These coordinates cannot locate a contact between them.</p></section>
+<section><div class="badge">[INFERRED PHYSICAL BOUND] · 05 / adult tissue</div><h2>Compare human brain regions</h2>
+<label for="region">Excitatory neurons</label><select id="region"></select><div id="regional"></div>
+<p class="key">Ranks compare RNA across subtypes. Fold change compares expression per half-unit of pathology score or by pathological AD diagnosis in ROSMAP. Adjusted q covers 33 planned cells. A dash means insufficient data.</p>
+<div class="grid"><div><label for="pool">SEA-AD population</label><select id="pool"></select></div><div><label for="gene">Pooled RNA</label><select id="gene"></select></div></div><p id="pooled" class="note"></p>
+</section>
+<section><div class="badge">[INFERRED PHYSICAL BOUND] · 06 / ROSMAP</div><h2>Are both RNAs in one nucleus?</h2>
+<div class="grid"><div><label for="partner">ANO3 partner</label><select id="partner"></select></div><div><label for="subset">Excitatory subtypes</label><select id="subset"></select></div></div>
+<div id="depth"></div>
+<p class="key">The excess is the average across donors in percentage points. The expected count assumes independent detection within donor and subtype, optionally matched for RNA depth.</p>
+<p class="note">[INFERRED PHYSICAL BOUND] Sequencing more RNA can make two genes appear together more often. RNA detection cannot establish physical binding.</p>
+</section></article>
+<footer>[IN-SILICO SIMULATION] Electrical input comes from rat sensory neurons and cell assays. The models explore transfer to a single spine. M4 substitutes a calcium-sensitive potassium current for the ANO3-dependent electrical effect. Quantitative details and source links are in the companion report.</footer></main>
+<script>
+const D=___DATA___
+const $=id=>document.getElementById(id),fmt=(x,n=2)=>x==null?'—':Number(x).toFixed(n),pv=x=>x==null?'—':x<.001?x.toExponential(1):fmt(x,3),palette=['#007868','#bf4c29','#685397']
+function options(id,o){if(Array.isArray(o))o=Object.fromEntries(o.map(x=>[x,x]));for(let [k,v] of Object.entries(o)) $(id).add(new Option(v,k))}
+function table(id,head,rows,on=null){$(id).innerHTML='<table><thead><tr>'+head.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+(on==r[0]?'on':'')+'">'+r.map(z=>'<td>'+z+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function plot(id,sets,desc,mark=null){
+ let vals=sets.flatMap(s=>s[1]),lo=Math.min(0,...vals),hi=Math.max(.001,...vals),X=x=>44+x*360,Y=y=>120-106*(y-lo)/(hi-lo)
+ let s='<svg viewBox="0 0 420 146" role="img" aria-label="'+desc+'">'
+ for(let i=0;i<3;i++){let y=lo+i*(hi-lo)/2;s+='<path d="M44 '+Y(y)+'h360" stroke="#dbe4e3"/><text x="39" y="'+(Y(y)+4)+'" fill="#627781" text-anchor="end" font-size="12">'+fmt(y,hi-lo>10?0:2)+'</text>'}
+ if(mark!==null)s+='<path d="M'+X(mark)+' 14v106" stroke="#152f38" stroke-dasharray="3 4"/>'
+ for(let [i,[name,v,xx]] of sets.entries()){let line=v.map((y,j)=>[X(xx?xx[j]:j/(v.length-1)),Y(y)].join(',')).join(' ');s+='<polyline fill="none" stroke="'+palette[i]+'" stroke-linejoin="round" stroke-width="1.7" points="'+line+'"/>'}
+ $(id).innerHTML=s+'<text x="44" y="140" font-size="12" fill="#52666b">'+desc+'</text></svg><div class="key">'+sets.map(([n,v],i)=>'<span style="--ink:'+palette[i]+'">'+n+'</span>').join('')+'</div>'
+}
+const models={M1:'M1 · Lipid route alone',M2:'M2 · Electrical route alone',M3:'M3 · Both routes',M4:'M4 · Alternative K⁺ current'}
+options('model',models)
+const units=['Soma voltage · mV','Spine voltage · mV','Local sodium · mM','KCNT1 · pA/pF']
+options('variable',units)
+const pair=(m,b,drive)=>D.rows.filter(r=>r.model===m&&r.block==b&&r.drive==drive)
+const ps=(k,h,t=60)=>-k*Math.expm1(-(2*k+Math.LN2/h)*t)/(2*k+Math.LN2/h)
+function calculate(m,b,drive,d,flip,match){
+ let [w,l]=pair(m,b,drive)
+ const wk=.16*w.occ,lk=.16*(match?w:l).occ*(1-d)
+ return {w,l,wk,lk,ratio:ps(lk,flip)/ps(wk,flip),dc:l.clamp-w.clamp}
+}
+function selectModel(){ $('direct').value=pair($('model').value,0,7)[0].direct*100;update() }
+function update(){
+ const m=$('model').value,b=+$('block').value,u=+$('drive').value,flip=+$('flip').value,d=+$('direct').value/100
+ const {w,l,wk,lk,ratio,dc}=calculate(m,b,u,d,flip,$('match').checked)
+ $('directV').textContent=fmt(100*d,1)+'%';$('flipV').textContent=fmt(flip,2)+' min'
+ $('totals').innerHTML=[['[IN-SILICO SIMULATION]','Control → loss'],['K⁺ change · pA/pF',fmt(dc)],['Firing · Hz',fmt(w.rate,1)+' → '+fmt(l.rate,1)],['Mean spine Ca²⁺ · µM',fmt(w.ca)+' → '+fmt(l.ca)],['Outer PS · loss / control',fmt(ratio,3)+'×']].map(([n,v])=>'<div>'+n+'<b>'+v+'</b></div>').join('')
+ const i=$('variable').selectedIndex
+ for(let [panel,j,label] of [['voltage',i,units[i]],['calcium',4,'Spine calcium · µM']])plot(panel,[['Control',w.trace[j]],['ANO3 loss',l.trace[j]]],'0–480 ms  /  '+label,100/480)
+ const curve=(k,h,end=60)=>Array.from({length:241},(_,j)=>100*ps(k,h,end*j/240))
+ plot('lipid',[['Control',curve(wk,flip)],['ANO3 loss',curve(lk,flip)]],'0–60 min  /  outer PS · %')
+ const custom=Math.abs(w.direct-d)>1e-6
+ $('interpret').textContent='[IN-SILICO SIMULATION] '+(custom?'Custom lipid setting. ':'')+(ratio>.65?'The predicted signal stays above the observed approximate half-signal.':ratio<.4?'The predicted reduction exceeds the approximate human signal change.':'Close to the human direction and size. Direct routes were calibrated to this target at drive 7 and intact KCNT1.')+' Matching changes only the lipid calculation.'
+ table('matrix',['Model','ΔK⁺ intact','PS blocked','ΔHz blocked'],Object.keys(models).map(k=>{
+    const d=pair(k,0,u)[0].direct,x=calculate(k,0,u,d,flip,false),y=calculate(k,1,u,d,flip,false)
+    return [k,fmt(x.dc),fmt(y.ratio,3)+'×',fmt(y.l.rate-y.w.rate,1)]}),m)
+ let z=pair('M3',1,u)[1],base=.16*z.occ
+ plot('fake',[['Slower outward',curve(base*(1-z.direct),flip,10)],['Faster inward',curve(base,flip*(1-z.direct),10)]],'0–10 min  /  M3 loss, KCNT1 blocked · outer PS %')
+}
+options('scene',Object.fromEntries(Object.keys(D.scenes).map(k=>[k,({ANO3:'ANO3 · predicted',ANO6:'ANO6 · predicted','9O1M':'ANO6 · 9O1M','9O1N':'ANO6 · 9O1N',KCNT1:'KCNT1 · 8HIR'})[k]||'KCNT1 · '+k])))
+options('variant',D.variants.map(x=>x.key))
+let az=.25,el=.17,projected=[],drag=null
+function draw(){
+ const key=$('scene').value,z=D.scenes[key],pts=z.points,c=$('mol'),w=c.clientWidth,h=c.clientHeight,ctx=c.getContext('2d')
+ c.width=2*w;c.height=2*h;ctx.scale(2,2)
+ let center=[0,1,2].map(j=>pts.reduce((a,t)=>a+t[j],0)/pts.length)
+ let shifted=pts.map(t=>t.slice(0,3).map((a,i)=>a-center[i]))
+ let radius=Math.max(...shifted.map(t=>Math.hypot(...t))),k=.455*Math.min(w,h)/radius
+ let sel=key==='ANO3'?D.variants.find(x=>x.key==$('variant').value):null
+ let gold=({ANO3:[604,649,698],ANO6:[517,562,611],'9O1M':[518,563,612],'9O1N':[518,563,612]})[key]||[key.startsWith('5')?333:354]
+ projected=shifted.map(([x,y,z],i)=>{
+  let u=x*Math.cos(az)-z*Math.sin(az),v=x*Math.sin(az)+z*Math.cos(az),score=pts[i][5]
+  let hot=gold.includes(pts[i][3]),pick=sel&&pts[i][3]==sel.position
+  return [w/2+u*k,h/2+(y*Math.cos(el)-v*Math.sin(el))*k,y*Math.sin(el)+v*Math.cos(el),i,pick?'#ff8baf':hot?'#ffbf6a':score!=null&&score<50?'#69838d':'#8bd4c8',pick?2:hot?1:0]
+ })
+ for(let t of projected){let [x,y,z,i]=t,next=projected[i+1];if(next&&pts[i+1][3]-pts[i][3]==1&&Math.hypot(...shifted[i].map((v,j)=>v-shifted[i+1][j]))<5){
+  ctx.strokeStyle='#69989c';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(next[0],next[1]);ctx.stroke()}}
+ for(let [x,y,z,i,color,lit] of [...projected].sort((a,b)=>a[5]-b[5]||a[2]-b[2])){
+  ctx.globalAlpha=lit?1:.72+.27*z/radius;ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,lit==2?7:lit?5:2.3,0,Math.PI*2);ctx.fill()
+ }
+ ctx.globalAlpha=1;ctx.font='12px monospace';ctx.fillStyle='#cef0ed';ctx.fillText('Cα  /  '+z.chain,12,20)
+ $('caption').innerHTML='<b>'+z.metric+' · '+fmt(z.value)+' '+z.unit+'</b><br>'+z.evidence+' '+z.pdb+' · '+z.summary
+ $('variant').disabled=!sel
+ if(sel)$('caption').append(' '+sel.key+' · '+sel.region+' · confidence '+fmt(sel.plddt,1)+'/100 · nearest WT distances in Å to gate '+fmt(sel.gate_A)+', groove '+fmt(sel.groove_A)+', acidic site '+fmt(sel.acid_A)+', candidate motif '+fmt(sel.motif_A)+'.')
+ $('atom').textContent=sel?'Muted blue · lower confidence than 50':'Cα markers · one chain'
+}
+$('scene').onchange=draw;window.addEventListener('resize',draw)
+$('mol').onpointerdown=e=>{drag=[e.clientX,e.clientY];$('mol').setPointerCapture(e.pointerId)}
+$('mol').onlostpointercapture=()=>drag=null
+$('mol').onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();az+=.15*((e.key=='ArrowLeft')-(e.key=='ArrowRight'));el+=.15*((e.key=='ArrowUp')-(e.key=='ArrowDown'));draw()}}
+$('mol').onpointermove=e=>{if(drag){az-=(e.clientX-drag[0])*.012;el-=(e.clientY-drag[1])*.012;drag=[e.clientX,e.clientY];draw();return}
+ let t=projected.find(t=>Math.hypot(t[0]-e.offsetX,t[1]-e.offsetY)<6)
+ if(t){let z=D.scenes[$('scene').value],r=z.points[t[3]];$('atom').textContent=r[4]+' '+r[3]+(r[5]==null?'':' · pLDDT '+fmt(r[5]))}}
+const unique=(data,k)=>[...new Set(data.map(r=>r[k]))]
+options('region',unique(D.primary,'region'))
+options('pool',unique(D.pooled,'pool'))
+options('gene',unique(D.pooled,'feature'))
+options('partner',unique(D.nuclei,'partner'))
+options('subset',{all:'All',declining:'Steepest third',others:'Remaining'})
+function stats(){
+ const q=D.primary.filter(x=>x.region==$('region').value)
+ const lines=['ANO3_KCNT1','decline_KCNT1','disease_KCNT1'].map((k,i)=>{
+ let r=q.find(x=>x.contrast==k)
+ return [['ANO3 × KCNT1','KCNT1 × decline','KCNT1 fold'][i],fmt(i<2?r?.estimate:r?.ratio,3),pv(r?.p),pv(r?.q)]})
+ table('regional',['Test','r or fold','p','q'],lines)
+ const r=D.pooled.find(x=>x.feature==$('gene').value&&x.pool==$('pool').value&&x.model==='base')
+ $('pooled').textContent=r?'[INFERRED PHYSICAL BOUND] '+fmt(r.ratio,3)+'× per 0.5 pathology · 95% interval '+fmt(r.lower,3)+'–'+fmt(r.upper,3)+' · p '+pv(r.p)+' · q '+pv(r.q)+' · '+r.n+' donors.':'Insufficient data'
+ let a=D.nuclei.filter(x=>x.pool==='Exc'&&x.partner==$('partner').value&&x.subset==$('subset').value)
+ table('depth',['Matching','Observed','Expected','Excess','p','q'],a.map(x=>[x.depth_bins?'Depth':'Basic',x.both.toLocaleString('en-US'),Math.round(x.expected).toLocaleString('en-US'),fmt(x.beta,3),pv(x.p),pv(x.q)]))
+}
+$('model').onchange=selectModel
+$('variant').onchange=draw
+for(let k of ['drive','block','direct','flip','match','variable'])$(k).oninput=update
+for(let k of ['gene','pool','region','partner','subset'])$(k).onchange=stats
+function reset(){
+ for(let [k,v] of Object.entries({model:'M3',drive:'7',block:'0',flip:'4',variable:units[0],variant:'S651N',scene:'ANO3',gene:'KCNT1',pool:'Exc',region:'ITG',partner:'KCNT1',subset:'all'}))$(k).value=v
+ $('match').checked=false;az=.25;el=.17;selectModel();stats();draw()
+}
+$('reset').onclick=reset;reset()
+</script></html>

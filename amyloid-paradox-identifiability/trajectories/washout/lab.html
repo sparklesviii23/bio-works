@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amyloid binding and washout · Interactive model</title>
+<style>
+:root{--ink:#102e33;--muted:#465f62;--teal:#006a5d;--rust:#ac451b;--rule:#d3deda;--wash:#eef3ed;--sand:#faecd3}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f7f6f1;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1190px,93%);margin:24px auto 40px}
+header,.row,.keys,.actions,footer{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+header,.row,footer{justify-content:space-between}
+header{border-top:3px solid #163b40;padding:15px 0}
+header,.tag{font-size:12px;letter-spacing:1.35px;text-transform:uppercase;font-weight:650}
+.tag{color:var(--teal);font-size:11px}
+.model .tag{color:#8f451e}
+h1,h2,.big{font-family:Georgia,serif;line-height:1.1;letter-spacing:-.03em;font-weight:400}
+h1{font-size:clamp(34px,4.35vw,58px);margin:10px 0}
+h2{font-size:clamp(26px,3vw,34px);margin:10px 0}
+p{margin:7px 0 14px}
+.lead{max-width:79ch;font-size:clamp(16px,1.5vw,19px);color:var(--muted);margin:12px 0 22px}
+a{color:var(--teal);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1568ab;outline-offset:3px}
+section{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(316px,1fr);gap:18px;margin:0 0 21px}
+article,aside{min-width:0;background:white;border:1px solid #dae1da;border-radius:12px;padding:clamp(16px,2.1vw,28px)}
+aside{background:var(--wash)}
+aside h2{font-size:25px;margin:0}
+small,footer,details,.small,caption{display:block;color:var(--muted);font-size:14px;line-height:1.5}
+small{font-size:13px}
+label,summary{font-size:15px;font-weight:600}
+label{flex:1}
+output{color:var(--teal);font-weight:650}
+.control{margin:16px 0 0}
+input[type=range]{display:block;width:100%;margin:1px 0;height:26px;cursor:pointer;accent-color:var(--teal)}
+button,select{cursor:pointer;background:white;font:inherit;color:inherit;font-size:14px;border:1px solid #b2c3c0;border-radius:6px;padding:8px 11px;font-weight:550;min-height:40px}
+button:hover,select:hover{background:#e8f4ef}
+.actions{margin-top:16px;gap:8px}
+.keys{font-size:13px;gap:6px 15px;margin-top:16px}
+.keys span{display:inline-flex;align-items:center;gap:6px}
+.keys span::before{content:"";width:21px;border-top:3px solid var(--teal)}
+.keys .act::before{border-top:3px dashed var(--rust)}
+.keys .ref::before{border-top:2px dotted #627779}
+.keys .window::before{background:var(--sand);height:12px;width:13px;border:1px solid #c6a061}
+svg{display:block;width:100%;height:auto;margin:8px 0 3px}
+svg text{font:12px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:var(--muted)}
+table{border-collapse:collapse;font-size:14px;text-align:right;width:100%;margin:12px 0}
+th,td{font-variant-numeric:tabular-nums;padding:7px 4px;border-bottom:1px solid var(--rule)}
+th{font-weight:600;line-height:1.25}
+th:first-child{text-align:left}
+tbody tr:first-child th{color:var(--teal)}
+tbody tr:last-child th{color:var(--rust)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#interpret{font-size:15px;background:#f4f7f5;border-left:3px solid var(--teal);padding:11px 14px;margin:15px 0 0}
+details{border-top:1px solid var(--rule);padding-top:12px;margin:16px 0 0}
+summary{cursor:pointer;color:var(--teal)}
+.formula{font:17px/1.45 Georgia,serif;color:var(--ink)}
+.rule{border-top:1px solid #bcd0ca;padding-top:14px;margin-top:19px}
+.big{font-size:clamp(30px,3vw,40px);margin:6px 0 8px;color:var(--teal)}
+.readouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+.readouts div{border-top:2px solid #72938c;padding:11px 0 3px}
+.readouts strong{display:block;font:normal 30px Georgia,serif;color:var(--teal)}
+#pfSummary{font-size:15px;margin-bottom:0}
+footer{display:flex;border-top:1px solid var(--rule);padding-top:16px}
+.jump{display:none}
+p:last-child{margin-bottom:0}
+@media(max-width:850px){
+ main{margin-top:10px}
+ section{grid-template-columns:1fr;gap:12px}
+ .jump{display:inline-block;font-size:14px}
+ .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+}
+@media(max-width:560px){
+ .controls{display:block}
+ main{width:94%}
+ header{gap:4px;font-size:11px}
+ th,td{font-size:12.5px;padding:7px 2px}
+ .keys{gap:6px 11px}
+ .row{gap:6px 10px}
+ .readouts{gap:9px}
+ .readouts strong{font-size:27px}
+ .actions button{flex-grow:1}
+}
+@media print{body{background:white}main{width:100%;margin-top:0}section{display:block}aside{margin-top:12px}.actions,button{display:none}svg,table,aside{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header><span>Amyloid paradox &nbsp; / &nbsp; Binding &amp; washout</span><a href="README.md">Study notes ↗</a></header>
+<h1>When can free oligomers rise?</h1>
+<p class="lead">Binding can lower the free pool immediately. A burst of new oligomers can reverse that drop if it lasts long enough. Explore the timing, then test what a separate spinal fluid measurement can tell us.</p>
+<noscript>Enable JavaScript to calculate the curves and thresholds locally.</noscript>
+
+<section aria-labelledby="pulseTitle" class="model">
+<article>
+<div class="row"><div class="tag">01 &nbsp; Hypothetical oligomer pulse</div><a class="jump" href="#settings">Pulse settings ↓</a></div>
+<h2 id="pulseTitle">Can the source outpace removal?</h2>
+<p id="setup"></p>
+<div class="keys" aria-hidden="true">
+<span>Free oligomers</span><span class="act">Modeled activity</span><span class="ref">Baseline</span><span class="window">Source interval</span>
+</div>
+<svg id="plot" role="img" aria-labelledby="plotTitle plotDesc"></svg>
+<small>Time zero marks rapid binding. The source returns to its original rate at the end of the shaded interval. Binding continues. One time unit is the mean lifetime of an unbound oligomer.</small>
+<table>
+<caption class="visually-hidden">Concentration and modeled activity relative to their original levels</caption>
+<thead><tr><th scope="col">Relative to<br>baseline</th><th scope="col">Just after<br>binding</th><th scope="col">At interval<br>end</th><th scope="col">Long<br>run</th></tr></thead>
+<tbody id="levels"></tbody>
+</table>
+<div id="interpret" role="status" aria-atomic="true"></div>
+<details>
+<summary>Exact solution and crossing times</summary>
+<p>Start with one free oligomer pool at steady state. Assume rapid 1-to-1 binding, a constant free antibody concentration after time zero, linear removal, and additive activity. All concentrations are divided by the original free concentration. The time scale sets the free loss rate L to 1.</p>
+<p class="formula">B = 1 + b &nbsp; · &nbsp; D = 1 + (c/L)b &nbsp; · &nbsp; λ = D/B<br>
+Free x(0⁺) = 1/B &nbsp; · &nbsp; Bound = bx &nbsp; · &nbsp; Activity = (1 + ηb)x</p>
+<p>During the pulse the normalized source is s. The total Bx changes at rate s − Dx. For pulse duration T the exact solution is</p>
+<p class="formula">x(t) = s/D + (1/B − s/D) exp(−λt) &nbsp; for 0 ≤ t ≤ T<br>
+x(t) = 1/D + [x(T) − 1/D] exp[−λ(t − T)] &nbsp; for t &gt; T.</p>
+<p>For a signal gx, set g = 1 for free oligomers or g = 1 + ηb for activity. Starting at or below baseline, the signal exceeds it during the pulse only when gs &gt; D and T exceeds the crossing time</p>
+<p class="formula">t* = ln[(gs/D − g/B) / (gs/D − 1)] / λ.</p>
+<p id="times"></p>
+<p>The long-run activity is g/D. If complexes retain enough activity, it can exceed baseline even after the pulse ends. Activity is a model assumption, with no calibrated relation to symptoms or injury.</p>
+</details>
+</article>
+
+<aside aria-labelledby="settings">
+<div class="row"><h2 id="settings">Pulse settings</h2><button type="button" id="reset">Reset</button></div>
+<div class="controls">
+<div class="control">
+<div class="row"><label for="b">Binding ratio · b</label><output for="b" id="bOut"></output></div>
+<input type="range" min="0" max="8" value="2" step="0.1" id="b" aria-describedby="bindingNote">
+<small id="bindingNote">Free antibody / K<sub>d</sub>. <span id="bound"></span></small>
+</div>
+<div class="control">
+<div class="row"><label for="c">Bound loss rate · c/L</label><output for="c" id="cOut"></output></div>
+<input type="range" min="0" max="2" value="0.2" step="0.05" id="c" aria-describedby="lossNote">
+<small id="lossNote">1 means free and bound forms clear equally fast.</small>
+</div>
+<div class="control">
+<div class="row"><label for="s">Oligomer source · s</label><output for="s" id="sOut"></output></div>
+<input type="range" min="1" max="6" value="3" step="0.1" id="s" aria-describedby="sourceNote">
+<small id="sourceNote">Multiple of the original production rate.</small>
+</div>
+<div class="control">
+<div class="row"><label for="T">Pulse duration · T</label><output for="T" id="TOut"></output></div>
+<input type="range" min="0.1" max="8" value="2" step="0.1" id="T" aria-describedby="durationNote">
+<small id="durationNote">Measured in free oligomer lifetimes.</small>
+</div>
+<div class="control">
+<div class="row"><label for="eta">Retained activity · η</label><output for="eta" id="etaOut"></output></div>
+<input type="range" min="0" max="1" value="0.1" step="0.01" id="eta" aria-describedby="activityNote">
+<small id="activityNote">Activity per bound unit relative to a free unit.</small>
+</div>
+</div>
+<div class="rule">
+<div class="tag">Free oligomer threshold</div>
+<div class="big" id="threshold"></div>
+<div id="condition" class="small"></div>
+</div>
+<div class="actions">
+<button type="button" id="brief">Short pulse</button><button type="button" id="retained">Active complexes</button><a href="#pulseTitle" class="jump">Updated plot ↑</a>
+</div>
+</aside>
+</section>
+
+<section aria-labelledby="pfTitle">
+<article>
+<div class="tag">02 &nbsp; Human CSF data &nbsp; / &nbsp; Separate calculation</div>
+<h2 id="pfTitle">How much binding would offset a higher total?</h2>
+<p>The Clarity AD substudy measured total amyloid-β protofibrils (PF) in cerebrospinal fluid (CSF), combining free and lecanemab-bound PF. It did not resolve the oligomer pulse above. The two calculations use independent assumptions.</p>
+<div class="row">
+<label for="visit">Reported visit</label>
+<select id="visit"><option value="12">Month 12</option><option value="18">Month 18</option></select>
+</div>
+<div class="readouts">
+<div><small>Lecanemab · total PF</small><strong id="treated"></strong></div>
+<div><small>Placebo · total PF</small><strong id="placebo"></strong></div>
+</div>
+<p class="small" id="observed"></p>
+<p>For modeled activity to fall below placebo, the fraction of total PF activity lost to binding, θ(1 − η<sub>PF</sub>), must exceed <span id="test"></span></p>
+<p class="small">This calculation treats adjusted group changes as representative concentrations, with equal starting levels, equal recovery of free and bound PF, unbound placebo PF and linear activity. The trial totals alone establish neither the fraction bound nor the biological activity of either form.</p>
+<small>Source &nbsp; <a href="https://www.eisaimedicalinformation.com/-/media/Files/EisaiMedicalInformation/Neurology/Congress-Materials/CTAD-2025/Horie-et-al_Effects-of-LEC-on-PF_CTAD25-final.pdf?hash=304348d8-7554-4f86-97fb-c184adfe48ae#page=8">Horie et al., CTAD 2025, slides 5 and 8</a> · <a href="../dual/soluble.csv">Local data</a></small>
+</article>
+<aside aria-labelledby="assumptions">
+<h2 id="assumptions">PF assumptions</h2>
+<div class="control">
+<div class="row"><label for="theta">Bound fraction · θ</label><output for="theta" id="thetaOut"></output></div>
+<input type="range" min="0" max="1" value="0.4" step="0.01" id="theta">
+</div>
+<div class="control">
+<div class="row"><label for="pfEta">Retained PF activity · η<sub>PF</sub></label><output for="pfEta" id="pfEtaOut"></output></div>
+<input type="range" min="0" max="1" value="0.1" step="0.01" id="pfEta">
+</div>
+<div class="rule">
+<div class="tag">Modeled PF activity vs placebo</div>
+<div role="status" aria-atomic="true">
+<div class="big" id="pfRatio"></div>
+<p id="pfSummary"></p>
+</div>
+</div>
+<details>
+<summary>Why the comparator matters</summary>
+<p id="comparator"></p>
+<p>To compare free PF alone, set retained PF activity to zero. A drop in free PF could coexist with substantial activity in the bound pool.</p>
+</details>
+</aside>
+</section>
+<footer><span>This simulation cannot establish a flare in patients or guide dosing.</span><a href="README.md">Methods and limitations ↗</a></footer>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const read = id => Number(el(id).value);
+const put = (id,text) => { el(id).textContent = text; };
+const pct = (v,places=1) => (v*100).toFixed(places)+"%";
+const fold = v => v.toFixed(3)+"×";
+const fmt = v => v.toFixed(v>0 && v<0.01 ? 4 : 2);
+const eps = 1e-11;
+const pulseInputs = ["b","c","s","T","eta"];
+function output(id,text) {
+  put(id+"Out",text);
+  el(id).setAttribute("aria-valuetext",text);
+}
+
+function solve(b,c,s,T,eta) {
+  const B=1+b, D=1+c*b, g=1+eta*b, lambda=D/B;
+  const x0=1/B, plateau=s/D, late=1/D;
+  const during=t=>x0+(plateau-x0)*(-Math.expm1(-lambda*t));
+  const end=during(T);
+  const x=t=>t<=T ? during(t) : late+(end-late)*Math.exp(-lambda*(t-T));
+  const crossing=gain=>gain*plateau<=1+eps ? Infinity :
+    Math.log1p(Math.max(0,1-gain*x0)/(gain*plateau-1))/lambda;
+  return {b,c,s,T,eta,B,D,g,lambda,x0,end,late,x,crossing};
+}
+
+function describe(name,gain,m) {
+  const end=gain*m.end, limit=gain*m.late;
+  if(end>1+eps) {
+    const start=m.crossing(gain);
+    const onset=start<eps ? "rises above baseline immediately" : "crosses above baseline at t ≈ "+fmt(start);
+    if(limit<1-eps) {
+      const back=m.T+Math.log((end-limit)/(1-limit))/m.lambda;
+      return name+" "+onset+" and falls back through it at t ≈ "+fmt(back)+".";
+    }
+    return name+" "+onset+(limit>1+eps ? " and stays above it." : " and approaches it from above.");
+  }
+  if(limit>1+eps) {
+    const at=m.T+Math.log((limit-end)/(limit-1))/m.lambda;
+    return name+" rises above baseline after the interval, crossing at t ≈ "+fmt(at)+".";
+  }
+  return name+" never exceeds baseline.";
+}
+
+function draw(m) {
+  const plot=el("plot");
+  const w=Math.max(225,Math.round(plot.getBoundingClientRect().width)), h=w<460 ? 258 : 284;
+  const left=35, right=w-13, top=30, bottom=h-46, origin=left+Math.min(32,(right-left)*.07);
+  const tMax=m.T+4/m.lambda;
+  const ymax=1.09*Math.max(1,m.g*m.x0,m.g*m.end,m.g*m.late);
+  const X=t=>origin+t/tMax*(right-origin), Y=v=>bottom-v/ymax*(bottom-top);
+  const line=(x,y,x2,y2,stroke,dash="",width=1)=>
+    `<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${width}" stroke-dasharray="${dash}"/>`;
+  const label=(x,y,text,anchor="middle")=>`<text x="${x}" y="${y}" text-anchor="${anchor}">${text}</text>`;
+  const step=[.25,.5,1,2,4,5,10,20].find(n=>ymax/n<=6);
+  const description=`After binding, free oligomers start at ${fold(m.x0)} and modeled activity at ${fold(m.g*m.x0)}. At time ${m.T} their values are ${fold(m.end)} and ${fold(m.g*m.end)}. Long-run levels are ${fold(m.late)} and ${fold(m.g*m.late)}.`;
+  let svg=`<title id="plotTitle">Oligomer concentration and activity relative to baseline</title><desc id="plotDesc">${description}</desc>`;
+  svg+=label(left,15,"× baseline","start")+label(right,15,"Interval ends at "+m.T.toFixed(1),"end");
+  svg+=`<rect x="${origin}" y="${top}" width="${X(m.T)-origin}" height="${bottom-top}" fill="var(--sand)"/>`;
+  for(let n=0;n<ymax;n+=step) {
+    if(n===1 || (n!==0 && Math.abs(Y(n)-Y(1))<15))continue;
+    svg+=line(left,Y(n),right,Y(n),"#dfe7e5")+label(left-6,Y(n)+4,n,"end");
+  }
+  svg+=line(left,Y(1),right,Y(1),"#627779","2 4",1.5);
+  if(Y(0)-Y(1)>14)svg+=label(left-6,Y(1)+4,"1","end");
+  svg+=line(origin,top,origin,bottom,"#a3b5ae")+line(X(m.T),top,X(m.T),bottom,"#b29055","4 3");
+  const tick=[.5,1,2,4,5,10,20].find(n=>tMax/n<=(right-origin)/48);
+  for(let n=0;n<=tMax;n+=tick)svg+=line(X(n),bottom,X(n),bottom+4,"#90a5a4")+label(X(n),bottom+18,n);
+  svg+=label((left+right)/2,h-5,"Time in free oligomer lifetimes");
+  const curve=(gain,color,dash)=>{
+    let d=`M ${left} ${Y(1)} H ${origin} V ${Y(m.x0*gain)}`;
+    for(const [a,b] of [[0,m.T],[m.T,tMax]]) {
+      for(let i=1;i<=180;i++){
+        const t=a+(b-a)*i/180;
+        d+=" L "+X(t).toFixed(2)+" "+Y(m.x(t)*gain).toFixed(2);
+      }
+    }
+    return `<path d="${d}" fill="none" stroke="${color}" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="${dash}"/>`;
+  };
+  svg+=curve(1,"var(--teal)","")+curve(m.g,"var(--rust)","8 5");
+  svg+=`<circle cx="${X(m.T)}" cy="${Y(m.end)}" r="4" fill="var(--teal)" stroke="white"/>`;
+  svg+=`<circle cx="${X(m.T)}" cy="${Y(m.g*m.end)}" r="4" fill="white" stroke="var(--rust)" stroke-width="2"/>`;
+  plot.setAttribute("viewBox",`0 0 ${w} ${h}`);
+  plot.innerHTML=svg;
+}
+
+function refreshPulse() {
+  const m=solve(...pulseInputs.map(read));
+  output("b",m.b.toFixed(1)); output("c",m.c.toFixed(2));
+  output("s",m.s.toFixed(1)+"×"); output("T",m.T.toFixed(1));
+  output("eta",pct(m.eta,0));
+  put("bound",pct(m.b/m.B)+" bound at equilibrium.");
+  put("setup",(m.s===1 ? "The source stays at baseline throughout." :
+    "The source rises to "+m.s.toFixed(1)+"× baseline for "+m.T.toFixed(1)+" free lifetimes.")+
+    " Modeled activity counts all free oligomers plus "+pct(m.eta,0)+" of the bound pool.");
+  const row=(name,gain)=>`<tr><th scope="row">${name}</th>${[m.x0,m.end,m.late].map(x=>"<td>"+fold(gain*x)+"</td>").join("")}</tr>`;
+  el("levels").innerHTML=row("Free",1)+row("Activity",m.g);
+  put("interpret",describe("Free concentration",1,m)+" "+
+    (m.g===1 ? "Modeled activity follows the same curve." : describe("Modeled activity",m.g,m)));
+  const tf=m.crossing(1), ta=m.crossing(m.g);
+  put("threshold",Number.isFinite(tf) ? "T > "+fmt(tf) : "No crossing");
+  put("condition",Number.isFinite(tf)
+    ? "The source exceeds the required "+m.D.toFixed(3)+"× baseline. The duration must also exceed the crossing time shown in free lifetimes, rounded here."
+    : "The source must exceed "+m.D.toFixed(3)+"× baseline before any duration can push the free pool above baseline.");
+  const time=t=>Number.isFinite(t) ? "t* ≈ "+fmt(t) : "no finite crossing";
+  put("times","If the source were sustained, free oligomers would have "+time(tf)+" and activity would have "+time(ta)+".");
+  draw(m);
+}
+
+const visits={12:[1.59,1.19,"0.0126"],18:[1.45,1.29,"0.2774"]};
+function refreshPF() {
+  const [a,p,pvalue]=visits[read("visit")], theta=read("theta"), eta=read("pfEta");
+  output("theta",pct(theta,0)); output("pfEta",pct(eta,0));
+  const total=v=>v.toFixed(2)+"× (+"+pct(v-1,0)+")";
+  put("treated",total(a)); put("placebo",total(p));
+  put("observed","Adjusted change from each arm’s baseline. The reported comparison gave p = "+pvalue+
+    (read("visit")===18 ? ". The month 18 difference was statistically inconclusive." : "."));
+  const cut=1-p/a, reduction=theta*(1-eta), ratio=a*(1-reduction)/p;
+  put("test","1 − "+p.toFixed(2)+" / "+a.toFixed(2)+" ≈ "+pct(cut,2)+".");
+  put("pfRatio",fold(ratio));
+  const direction=ratio<1-eps ? "below" : ratio>1+eps ? "above" : "equal to";
+  const requirement=1-eta<=cut+eps
+    ? "Even complete binding cannot lower modeled activity below placebo at this retained activity."
+    : "To bring activity below placebo, the bound fraction must exceed approximately "+pct(cut/(1-eta),2)+".";
+  put("pfSummary","Binding reduces activity by "+pct(reduction,2)+" relative to the same amount of unbound PF. Modeled activity is "+direction+" placebo. "+requirement);
+  put("comparator","For activity below the treated arm’s own baseline, replace placebo with 1. The required activity loss then exceeds 1 − 1 / "+a.toFixed(2)+" ≈ "+pct(1-1/a,2)+".");
+}
+
+for(const id of pulseInputs) el(id).addEventListener("input",refreshPulse);
+for(const id of ["theta","pfEta","visit"]) el(id).addEventListener("input",refreshPF);
+function preset(changes) {
+  for(const id of pulseInputs)el(id).value=changes[id] ?? el(id).defaultValue;
+  refreshPulse();
+}
+el("reset").onclick=()=>preset({});
+el("brief").onclick=()=>preset({T:.5});
+el("retained").onclick=()=>preset({eta:.6,T:.5});
+window.addEventListener("resize",refreshPulse);
+refreshPulse();
+refreshPF();
+</script>
+</body>
+</html>

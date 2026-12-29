@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How early can a benefit appear? · Clarity AD</title>
+<style>
+:root{--ink:#172e37;--muted:#52666e;--paper:#f6f5f0;--line:#d3dcd9;--a:#006e66;--b:#a34421;--gold:#ffdf80}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1200px,94%);margin:28px auto 50px}
+a{color:var(--a);text-underline-offset:3px}header,.row,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid #93a6a4;padding-bottom:14px}.eyebrow,h4{font:bold 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em;margin:0}
+button,select{font:inherit;color:inherit;background:white;border:1px solid #b5c5c4;border-radius:6px;cursor:pointer;min-height:37px;padding:6px 10px}
+button:hover{background:#e5efeb}h1{font:normal clamp(31px,4vw,48px)/1.07 Georgia,serif;letter-spacing:-.03em;margin:26px 0 12px}
+p{margin:6px 0 12px}.lead{max-width:900px;color:var(--muted);font-size:16px;margin-bottom:22px}
+.scores,.work,.pair{display:grid;gap:15px}.scores{grid-template-columns:repeat(3,1fr)}
+section,article,.card{border:1px solid var(--line);border-radius:11px;background:white;padding:19px 22px}
+.card{border-top:4px solid currentColor}.card:first-child{background:var(--ink);color:white;border-color:var(--ink)}
+.big{font:500 38px/1.15 Georgia,serif;margin:5px 0 7px}.card div:last-child{font-size:14px}.direct{color:var(--a)}.tau{color:var(--b)}
+.work{grid-template-columns:minmax(0,1.9fr) minmax(330px,1fr);margin:15px 0;align-items:start}
+h2{font:600 19px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0 0 4px}h3{margin:8px 0}
+.note,small{font-size:13px;color:var(--muted)}small{display:block}.legend{justify-content:flex-start;flex-wrap:wrap;font-size:13px;gap:6px 20px;font-weight:650;margin-top:14px}
+svg{display:block;width:100%;font-family:inherit}
+.pair{grid-template-columns:1fr 1fr}.guide{border-top:1px solid var(--line);padding-top:15px;margin-top:15px}
+label{display:block;font-size:13px;font-weight:600;margin-top:10px}select,input{font-size:14px;width:100%;display:block;min-width:0;margin:4px 0 0}input{accent-color:var(--a)}output{float:right}select:disabled,input:disabled{opacity:.55}
+details{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}summary{cursor:pointer;font-weight:650}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:right}td,th{padding:7px 4px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}
+tr:nth-child(2) td{background:#fff5d5}footer{margin-top:20px}a+ a{margin-left:10px}
+#chem{padding:10px 0;margin-top:12px;border-top:1px solid var(--line)}
+#cue{padding:10px 14px;background:#edf5f2;border-radius:6px;margin:12px 0}
+@media(max-width:850px){.work{grid-template-columns:1fr}.scores{gap:7px}article,section,.card{padding:14px}h4,.eyebrow{font-size:11px}.big{font-size:31px}}
+@media(max-width:560px){.scores{grid-template-columns:1fr 1fr}.card:first-child{grid-column:span 2}.card:first-child .big{display:inline-block;margin:3px 14px 0 0}.card:first-child div:last-child{display:inline}.card div:last-child{font-size:13px}.big{font-size:28px}main{margin-top:14px}table{font-size:12px}td,th{padding:6px 2px}.legend{gap:6px 12px}header button{font-size:13px}.jump{display:block!important}.eyebrow{max-width:210px}.pair{gap:10px}}
+</style></head>
+<body><main>
+<header><div class="eyebrow">Clarity AD &nbsp;/&nbsp; Mechanism study</div><button id="reset">Reset assumptions</button></header><div class="jump" style="display:none;margin-top:8px"><a href="#controls">Adjust assumptions ↓</a></div>
+<h1>How early can a benefit appear?</h1>
+<p class="lead">Both trial groups worsened. At week 27 the difference in cognition and daily function favored lecanemab by 0.172 CDR-SB points. Test how much of that gap each pathway could produce on its own.</p>
+<div class="scores" aria-live="polite">
+<div class="card"><h4>Trial · Week 27</h4><div class="big">0.172</div><div>95% interval &nbsp; 0.049 to 0.294</div></div>
+<div class="card direct"><h4>1 &nbsp; Direct injury</h4><div id="a" class="big"></div><div id="needA"></div></div>
+<div class="card tau"><h4>2 &nbsp; Tau injury</h4><div id="b" class="big"></div><div id="needB"></div></div>
+</div>
+<div class="work">
+<div>
+<article>
+<h2>Less worsening with treatment</h2>
+<small>CDR-SB points · Positive values favor treatment</small>
+<div class="legend"><span>● Trial mean &amp; 95% CI</span><span class="direct">━ Direct model</span><span class="tau">┅ Tau model</span></div>
+<svg id="plot" role="img" aria-label="Clinical gaps by trial week. Numerical values follow."></svg>
+<div id="cue"></div>
+<table><thead><tr><th>Week</th><th>Trial mean (95% CI)</th><th class="direct">Direct</th><th class="tau">Tau</th></tr></thead><tbody id="visits"></tbody></table>
+<p class="note">Each curve assumes the selected fraction of placebo worsening comes from that pathway. They are separate experiments. Lines connect visits. The intervals apply to individual trial estimates. A curve inside them does not establish a mechanism.</p>
+</article>
+<article style="margin-top:15px">
+<h2>Antibody exposure through week 27</h2>
+<small>Modeled spinal fluid concentration (nM) · Points show observed means after dose seven</small>
+<svg id="pk" role="img" aria-label="Simulated CSF antibody exposure with two observed means"></svg>
+<p id="chem"></p><small>Spinal fluid is a proxy. The ratio of free antibody at synapses to the modeled exposure remains unknown. Mean binding refers to the selected synthetic target. It does not measure protection.</small>
+</article>
+</div>
+<section><form id="controls">
+<h2>Change the assumptions</h2><a href="#reset" class="jump" style="display:none">Back to results ↑</a>
+<label>Share of placebo worsening <output id="shareLabel"></output><input type="range" min="0" max="100" step="1" value="100" id="share"></label>
+<small>100% gives each single pathway its best chance within a linear model. The share needed above refers to the trial mean.</small>
+<h4 class="direct guide">1 &nbsp; Direct synaptic injury</h4>
+<label>Laboratory target or response<select id="target">
+<option value="small">Small protofibril</option><option value="large">Large protofibril</option>
+<option value="dimer">Stabilized Aβ40 dimer</option><option value="low">Crosslinked Aβ42 · 2–3 units</option><option value="mid">Crosslinked Aβ42 · 6–8 units</option><option value="high">Crosslinked Aβ42 · 8–12 units</option>
+<option value="spine8.2">Rat spine attachment · 8.2 nM</option><option value="spine2.3">Rat spine attachment · 2.3 nM</option><option value="spine30">Rat spine attachment · 30 nM</option></select></label>
+<div class="pair"><label>Local supply vs CSF<select id="access"><option>0.03</option><option>0.1</option><option>0.3</option><option selected>1</option><option>3</option></select></label>
+<label>CSF half-time<select id="kinetic"><option value="fit">1 day · fitted</option><option value="slow">3 days</option><option value="bulk">Bulk flow · 0.58 d</option></select></label></div>
+<label>Extra soluble protofibrils<select id="source"><option value="replay">Linear rise to month 12</option><option value="early">Rise by month 3</option><option value="late">Rise after month 6</option><option value="common">No additional release</option></select></label>
+<label>Activity retained after binding <output id="rhoLabel"></output><input type="range" id="rho" min="0" max="100" value="0" step="1"></label>
+<small id="sourceNote"></small>
+<h4 class="tau guide">2 &nbsp; Tau-mediated injury</h4>
+<label>What causes the injury?<select id="mode"><option value="stock">Total accumulated tau</option><option value="events">New seeding events</option><option value="soluble">Soluble tau · 23-day half-life</option></select></label>
+<label>Suppression of new tau input<select id="drive"><option value="instant">Complete from day one</option><option value="plaque">Follows plaque removal</option><option value="small">Follows free small protofibrils</option><option value="large">Follows free large protofibrils</option></select></label>
+<div class="pair"><label>Annual growth<select id="growth"><option>0.08</option><option selected>0.14</option><option>0.22</option></select></label>
+<label>Delay<select id="delay"><option value="0">None</option><option value="10">10 days</option><option value="28">28 days</option><option value="61">10 mm + 28 d</option><option value="195">50 mm + 28 d</option></select></label></div>
+<p class="note" id="tauNote"></p>
+<details><summary>Test transient side effects</summary>
+<label>Points per unit of clearance response<select id="micro"><option value="0">0 · No effect</option><option value="0.5">0.5 · Penalty</option><option value="-0.5">0.5 · Benefit</option></select></label>
+<label>Penalty per active MRI case<select id="aria"><option value="0">0 · No effect</option><option value="0.5">0.5 points</option><option value="1">1 point</option></select></label>
+<p class="note" id="safety"></p><small>These hypothetical effects apply equally to both curves. A clearance unit represents the whole removable plaque contrast before recovery. The MRI estimate includes asymptomatic ARIA-E, with no placebo correction.</small>
+</details>
+</form></section>
+</div>
+<footer class="note"><b>Exploratory simulation.</b> Only the trial estimates and two exposure markers are observations on these plots. Animal and laboratory inputs have uncertain relevance to patients. No individual forecasts or dosing recommendations.
+<p><a href="README.md">Study report</a> <a href="METHODS.md">Equations and sources</a> <a href="results/summary.json">Numerical results</a> <a href="https://www.accessdata.fda.gov/drugsatfda_docs/nda/2024/761269Orig1s001.pdf#page=144">FDA Table 6</a></p></footer>
+</main>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id), val=id=>el(id).value;
+const fmt=x=>x.toFixed(3).replace("-","−"), pct=x=>(x*100).toFixed(1)+"%";
+function draw(a,b,pk){
+  const clin=!!a, svg=el(clin?'plot':'pk'), w=Math.max(300,svg.clientWidth), h=clin?(w>480?306:261):170;
+  const left=40, end=w-18, top=19, bottom=h-29;
+  const min=clin?Math.min(...a,...b,-.035):0,max=clin?Math.max(...a,...b,.669):Math.max(2.22,...pk.csf);
+  const step=clin?(max-min>1.3?.4:.2):.5;
+  const lo=clin?Math.min(-.095,Math.floor(min/step)*step*.5,min-.04):0;
+  const hi=Math.ceil(max/step)*step;
+  const X=d=>left+d/(clin?79:189)*(end-left), Y=y=>bottom-(y-lo)/(hi-lo)*(bottom-top);
+  const stroke=(x,y,x2,y2,c,sw=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+sw+'"/>';
+  const label=(x,y,txt,anchor='middle')=>'<text x="'+x+'" y="'+y+'" font-size="12" fill="#46606b" text-anchor="'+anchor+'">'+txt+'</text>';
+  const dot=(x,y,color,r=4)=>'<circle cx="'+x+'" cy="'+y+'" fill="'+color+'" r="'+r+'" stroke="#fff" stroke-width="1.3"/>';
+  const path=(xs,ys,color,dash='')=>'<polyline points="'+xs.map((x,i)=>X(x)+','+Y(ys[i])).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="2.6" stroke-dasharray="'+dash+'"/>';
+  let str='';
+  if(clin)str+='<rect x="'+(X(27)-12)+'" y="'+(top-6)+'" width="24" height="'+(bottom-top+12)+'" fill="#fff5d5"/>';
+  for(let n=Math.ceil(lo/step);n<=Math.round(hi/step);n++){
+    str+=stroke(left,Y(n*step),end,Y(n*step),n===0?'#99acb1':'#dce4e4')+label(left-8,Y(n*step)+4,(n*step).toFixed(1),'end');
+  }
+  if(clin){
+    const xs=[0,...data.week];
+    for(const x of xs)str+=label(X(x),h-7,x);
+    str+=path(xs,[0,...a],'#006e66')+path(xs,[0,...b],'#a34421','6 4');
+    data.week.forEach((v,i)=>{
+      const x=X(v),l=Y(data.lo[i]),u=Y(data.hi[i]),c='#172e37';
+      str+=stroke(x,l,x,u,c,1.4)+stroke(x-4,l,x+4,l,c)+stroke(x-4,u,x+4,u,c)+dot(x,Y(data.gap[i]),c,4.6);
+    })
+  }else{
+    str+=path(pk.csf.map((_,i)=>i),pk.csf,'#357190');
+    for(let i=0;i<=6;i++)str+=label(X(i*189/6),h-7,i===0?'Start':'M'+i);
+    str+=dot(X(85),Y(263/150),'#172e37',5)+dot(X(98),Y(116/150),'#172e37',5);
+  }
+  svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.innerHTML=str;
+}
+function update(){
+  const target=val("target"),access=val("access"),kin=val('kinetic'),mode=val('mode');
+  const spine=target.startsWith('spine'), pf=['small','large'].includes(target);
+  const source=pf?val("source"):"common", r=spine?0:val("rho")/100, share=val('share')/100;
+  const pk=data.pk[kin], dir=data.pathways[[kin,target,access,source].join('|')];
+  el("source").disabled=!pf;el('rho').disabled=spine;el('growth').disabled=mode==='soluble';
+  el('shareLabel').textContent=val('share')+'%';el('rhoLabel').textContent=spine?'N/A':val('rho')+'%';
+  el('sourceNote').textContent=spine?'A separate rat cell assay estimates attachment inhibition at the selected half-maximal concentration.':pf?'The first three scenarios match month 12 and 18 total CSF measurements. Earlier totals and toxicity are unknown.':'Oligomer supply is constant in both groups. These laboratory preparations differ from one another and from native human material.';
+  el("tauNote").textContent=({stock:'Existing tau remains injurious. The blockable rate is set equal to net growth.',events:'Injury follows new events, so the input change can act immediately.',soluble:'A fast soluble pool responds to input. Its turnover is distinct from aggregate growth.'})[mode]+' Distances use a mouse transport proxy of 0.3 mm/day. The plaque and protofibril inputs use fixed reference curves, independent of the direct settings.';
+  const A=dir.caps[0].map((c,i)=>c*(1-r)+r*dir.caps[1][i]);
+  const B=data.tau[[val("drive"),mode,mode==='soluble'?'0.14':val('growth'),val("delay")].join('|')];
+  const fee=pk.micro.map((z,i)=>z*val('micro')+pk.aria[i]*val('aria'));
+  const net=c=>c.map((x,i)=>share*x-fee[i]);
+  const a=net(A), b=net(B), goal=.172+fee[1];
+  function need(x){return x<=0?'No positive effect at this setting':x<goal?'Would need '+(100*goal/x).toFixed(1)+'% of decline':'Needs '+pct(goal/x)+' of decline'}
+  el("a").textContent=fmt(a[1]);el("b").textContent=fmt(b[1]);el("needA").textContent=need(A[1]);el("needB").textContent=need(B[1]);
+  el('cue').textContent=(a[1]>=.172 ? b[1]>=.172?'Both scenarios reach':'Only the direct scenario reaches':b[1]>=.172?'Only the tau scenario reaches':'Neither scenario reaches')+' the week 27 mean at the selected share. The trial does not measure that share.';
+  el('visits').innerHTML=data.week.map((w,i)=>'<tr><td>'+w+'</td><td>'+fmt(data.gap[i])+' ('+fmt(data.lo[i])+' to '+fmt(data.hi[i])+')</td><td class="direct">'+fmt(a[i])+'</td><td class="tau">'+fmt(b[i])+'</td></tr>').join('');
+  el('chem').textContent='Through week 27 the modeled site concentration averages '+dir.nm.toFixed(2)+' nM.'+(spine?' The assay response depends on the selected half-maximal concentration.':' Mean target binding is '+pct(dir.bound)+'. Free material at week 27 is '+pct(dir.free)+' of placebo.');
+  el('safety').textContent='Week 27 active MRI fraction '+pct(pk.aria[1])+'. Net change to each curve '+fmt(-fee[1])+' points.';
+  draw(a,b,pk);draw(null,null,pk);
+}
+el("reset").onclick=()=>{el("controls").reset();update()};
+el("controls").oninput=update;window.addEventListener("resize",update);update();
+</script></body></html>

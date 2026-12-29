@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Synapses and memory · Mechanism lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163342;background:#f3f5f4;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:#102f3c;color:white}header>div,main{max-width:1450px;margin:auto;padding:20px 30px}.row,header>div{display:flex;align-items:center;justify-content:space-between;gap:12px}h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,34px);font-weight:550;letter-spacing:-.8px}h2{font-size:17px;font-weight:650}small,.small{font-size:12px;color:#516c77}header p{font-size:12px;color:#a6e3d8;letter-spacing:1.55px;font-weight:600}button,select{background:white;border:1px solid #c8d3d4;border-radius:7px;padding:8px;color:#173646;font:inherit;font-size:14px;cursor:pointer;min-width:0}button:hover{background:#e8f4f3}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e8a730}select{width:100%;margin:5px 0 0}.layout{display:grid;grid-template-columns:296px minmax(0,1fr);gap:20px}.box,.side{border-radius:13px;border:1px solid #dde4e3;background:white;min-width:0}.side{padding:0 18px;align-self:start}.section{border-bottom:1px solid #e2e8e7;padding:15px 0}.section:last-child{border:0}.section b{display:block;color:#12695e;font-size:12px;text-transform:uppercase;letter-spacing:1.1px;margin-bottom:8px}input{width:100%;accent-color:#08796d;margin:6px 0 3px}input[type=checkbox]{width:auto;margin:0 5px 0 0}label{display:block;margin:7px 0 2px;font-size:13px}output{float:right;font-weight:650;color:#10695e;font-variant-numeric:tabular-nums}.grid,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:15px}.stat{background:white;padding:13px 15px;border-top:3px solid #138075;border-radius:4px 4px 10px 10px}.stat strong{font-size:clamp(22px,2.4vw,32px);font-weight:550;display:block;font-variant-numeric:tabular-nums;letter-spacing:-.6px}.stat span{font-size:12px;color:#49626b}.box{padding:16px 18px;overflow:hidden}.tag{font-size:10px;letter-spacing:.5px;color:#14776c;font-weight:700;margin-bottom:5px;display:block}.note{font-size:13px;color:#435e6c;margin:5px 0 0}.box svg{display:block;width:100%;margin-top:7px}.wide{grid-column:1/-1}.legend{font-size:12px;display:flex;flex-wrap:wrap;gap:12px;margin:6px 0}.legend span:before{display:inline-block;width:9px;height:9px;background:var(--sw);content:"";border-radius:50%;margin-right:5px}.intro{padding:0 0 16px;flex-wrap:wrap}.intro span{font-size:13px}.intro strong{color:#08796d}.evidence{background:#e5efeb;border-color:#cddfdb}.evidence ul{padding-left:17px;margin-bottom:0;font-size:13px}.evidence li+li{margin-top:7px}b{font-weight:650}.controls{display:flex;gap:8px}.pill{font-size:12px;color:#bee6dd;white-space:nowrap}#take{font-size:14px;margin-bottom:13px;padding:12px 15px;background:#dfece7;border-radius:8px}.foot{padding:15px 0;color:#5a7079;font-size:12px}svg text{font-family:inherit;font-size:11.5px;fill:#536d77}#arm{font-weight:650;background:#e8f4f0}summary{cursor:pointer;font-size:13px}
+@media(max-width:1020px){.layout{grid-template-columns:252px minmax(0,1fr)}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.side{padding:0 12px}.box svg{max-height:230px}header>div,main{padding:15px}}
+@media(max-width:710px){.layout{display:flex;flex-direction:column}.side{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:0 14px}.section{min-width:0}.section b{font-size:11px}.section label{font-size:12px}.main{width:100%}.pill{display:none}.stat{padding:9px}.stats{gap:9px}.box{padding:13px}header>div,main{padding:12px}select{font-size:13px}}@media(max-width:370px){.side{grid-template-columns:1fr}}
+</style>
+<header><div><div><p>NEUROSCIENCE  /  MECHANISM LAB</p><h1>From a synapse to a memory</h1></div><div class="controls"><span class="pill">Offline · six layers</span><button id="reset">Reset</button></div></div></header>
+<main><div class="intro row"><span><strong>[IN-SILICO SIMULATION]</strong> Change a mechanism to recompute the curves. The measurements stay fixed.</span><span>Hypotheses only · no personal predictions</span></div>
+<div class="layout"><form class="side" id="settings">
+<div class="section"><b>01  /  Tau and amyloid</b>
+<label>Tau mechanism<select id="iso"><option value="one">1N4R reference</option><option value="local">2N4R · less local tau</option><option value="kinase">2N4R · less kinase access</option><option value="partner">2N4R · less coupling</option><option value="equal">2N4R · equal response</option><option value="reverse">2N4R · stronger response</option></select></label>
+<label>Active amyloid <output id="amyO"></output><input type="range" id="amy" min="0" max="1.5" step=".05" value="1"></label></div>
+<div class="section"><b>02  /  Lipid asymmetry</b>
+<label>Effective Ca²⁺ (µM) <output id="caO"></output><input id="ca" type="range" min="0" max="4" step=".05" value=".8"></label>
+<label>Pulse (minutes) <output id="durO"></output><input id="dur" type="range" min=".05" max="3" step=".05" value=".45"></label>
+<label>Scrambling <output id="scrO"></output><input id="scr" type="range" min="0" max="2" step=".05" value="1"></label>
+<label>Flipping <output id="flO"></output><input id="fl" type="range" min=".1" max="3" step=".05" value="1"></label></div>
+<div class="section"><b>03  /  Activity and pruning</b>
+<label>TREM2 recognition <output id="trO"></output><input id="tr" type="range" min="0" max="1.3" step=".05" value="1"></label>
+<label>Complement <output id="coO"></output><input id="co" type="range" min="0" max="1.3" step=".05" value="1"></label>
+<label>Extra inhibitory brake <output id="brO"></output><input id="br" type="range" min="0" max="1" step=".05" value="0"></label>
+<label><input type="checkbox" id="feed" checked>Activity → amyloid and tau</label></div>
+<div class="section"><b>04  /  Surviving information</b>
+<label>Wiring<select id="graph"><option value="human">HCP · 68 parcels</option><option value="mouse">Allen mouse · 18 areas</option><option value="fly">FlyWire · 78 neuropils</option></select></label>
+<label>Memory substrate<select id="store"><option value="core">Surviving subgraph</option><option value="silent">Silent contacts</option><option value="copies">Redundant copy</option><option value="tags">Excitability tags</option><option value="shuffled">Shuffled strengths</option><option value="damage">No repair</option></select></label>
+<label>Starting loss <output id="lossO"></output><input id="loss" type="range" min="0" max=".9" step=".01" value=".2"></label></div>
+<div class="section"><b>05  /  Adult tissue</b>
+<label>RNA to recognition assumption<select id="rna"><option value="1">No imposed link</option><option value=".8791353467">Low bound · 0.879×</option><option value=".9917932099">Point estimate · 0.992×</option><option value="1.118887751">High bound · 1.119×</option></select></label></div>
+<div class="section"><b>06  /  Trial model</b>
+<label>Strategy<select id="arm"><option value="clear">Amyloid clearance</option><option value="untreated">No intervention</option><option value="block">Broad recognition block</option><option value="select">Brake + selective rescue</option><option value="gate">Stabilize lipid flipping</option><option value="combo">Combination</option><option value="bace">BACE · on then off</option><option value="tau">Anti-tau antibody</option></select></label>
+<label>Active amyloid reduction <output id="redO"></output><input id="red" type="range" min="0" max=".8" value=".40" step=".01"></label>
+<label>MRI interpretation<select id="mri"><option value="0">Fluid, plaque and glia</option><option value=".70">70% neural loss</option><option value="-.15">Neural preservation</option><option value="1.25">Swelling + neural loss</option></select></label></div></form>
+<section class="main">
+<div id="take" aria-live="polite"></div><div class="stats" id="stats"></div>
+<div class="grid">
+<article class="box"><span class="tag">[IN-SILICO SIMULATION] · MINUTES</span><h2>PS on the outer membrane</h2><div id="lip"></div><p class="note" id="lipNote"></p></article>
+<article class="box"><span class="tag">[IN-SILICO SIMULATION] · HOURS</span><h2>Contacts after a challenge</h2><div id="states"></div><p class="note" id="stateNote"></p></article>
+<article class="box"><span class="tag">[IN-SILICO SIMULATION] · HOURS</span><h2>Excess activity above baseline</h2><div id="over"></div><p class="note" id="overNote"></p></article>
+<article class="box"><span class="tag">[IN-SILICO SIMULATION] · MODEL YEARS</span><h2>Activity-dependent spread</h2><div id="diffusion"></div><p class="note" id="netNote"></p></article>
+<article class="box"><span class="tag">[IN-SILICO SIMULATION] · RANDOM LESIONS</span><h2>Hidden memory details recalled</h2><div id="memory"></div><p class="note" id="memNote"></p></article>
+<article class="box"><span class="tag">[IN-SILICO SIMULATION] · WEEKS</span><h2>Modeled CDR-SB advantage</h2><div id="trial"></div><p class="note" id="trialNote"></p></article>
+<article class="box"><span class="tag">[IN-SILICO SIMULATION] · VOLUME ACCOUNTING</span><h2>One MRI change, several explanations</h2><div id="vol"></div><p class="note" id="volNote"></p></article>
+<article class="box evidence"><h2>Measurements held fixed</h2><ul>
+<li><b>[OBSERVED HUMAN SINGLE-CELL/TISSUE]</b> The 1N4R cultures had fewer active cells after exposure. Spine calcium amplitude was unmeasured.</li>
+<li><b>[OBSERVED MOUSE/FLY EXPERIMENT]</b> Of 157 PS-positive spines, 97 had a calcium transient during one minute.</li>
+<li><b>[INFERRED PHYSICAL BOUND]</b> The adjusted SEA-AD engulfment RNA ratio was 0.992 (0.879–1.119) for no dementia versus dementia.</li>
+<li><b>[OBSERVED HUMAN TRIAL]</b> Lecanemab slowed worsening by 0.172 CDR-SB points at week 27 and 0.451 at week 79. Excess whole-brain volume loss at week 79 was 4.077 mL.</li>
+</ul></article></div>
+<div class="foot">[IN-SILICO SIMULATION] The PS example uses a fast ANO6-like rate. All trial strategies share the week 79 calibration. The BACE switch at week 53 is hypothetical. Memory lookup uses network averages. For sources, uncertainty and counterexamples see the accompanying report.</div>
+</section></div></main>
+<script>
+'use strict';
+const data=##DATA##;
+const $=id=>document.getElementById(id), num=id=>Number($(id).value), val=id=>$(id).value;
+const colors=['#067869','#b35028','#4b65a3','#7c8794','#985178'];
+const pct=x=>(100*x).toFixed(1)+'%', fmt=x=>x.toFixed(2), sum=a=>a.reduce((b,c)=>b+c,0);
+function chart(id,series,xmax,unit,low=0,high=1,mark=null){
+const L=43,R=402,U=13,D=158;const X=x=>L+(R-L)*x/xmax,Y=y=>D-(D-U)*(y-low)/(high-low);
+let s='<svg viewBox="0 0 420 187" role="img" aria-label="'+id+' graph">';
+for(let i=0;i<5;i++){let y=low+i*(high-low)/4;s+='<path d="M43 '+Y(y)+' H402" stroke="#dce6e6"/><text x="37" y="'+(Y(y)+4)+'" text-anchor="end">'+parseFloat(y.toFixed(2))+'</text>'}
+for(let i=0;i<5;i++){let x=i*xmax/4;s+='<text x="'+X(x)+'" y="177" text-anchor="'+(i===4?'end':'middle')+'">'+(+x.toFixed(1))+(i===4?' '+unit:'')+'</text>'}
+if(mark!==null)s+='<path d="M'+X(mark)+' 12 V158" stroke="#a15029" stroke-dasharray="3,3"/>';
+series.forEach(([name,a],j)=>{s+='<polyline stroke="'+colors[j]+'" fill="none" stroke-width="2.6" stroke-linejoin="round" points="'+a.map(([x,y])=>X(x)+','+Y(y)).join(' ')+'"/>';if(a.length<15)for(let [x,y] of a)s+='<circle r="3" cx="'+X(x)+'" cy="'+Y(y)+'" fill="'+colors[j]+'"><title>'+name+' · '+x+' · '+y.toFixed(3)+'</title></circle>'});
+$(id).innerHTML=s+'</svg><div class="legend">'+series.map(([name],i)=>'<span style="--sw:'+colors[i]+'">'+name+'</span>').join('')+'</div>';
+}
+function lipid(ca,t,s,f){let k=s*ca/(1.1+ca),r=2*k+Math.LN2*f/4;return k*(-Math.expm1(-r*t))/Math.max(r,1e-14)}
+function fast(arm,ref=false){
+let v=(id,initial)=>ref?initial:num(id),iso=ref?1:({one:1,equal:1,reverse:1/data.iso}[val('iso')]??data.iso);
+let isClear=['combo','bace','clear'].includes(arm),sel=['combo','select'].includes(arm);
+let init=v('amy',1)*(isClear?1-v('red',.4):1),a=init,k=v('scr',1)*(arm==='gate'?.35:1),f=v('fl',1)*(arm==='gate'?2:1),b=Math.max(v('br',0),sel?.85:0);
+let fb=ref||$('feed').checked?.22:0,rec=arm==='block'?0:v('rna',1)*(.78*v('tr',1)+.22*v('co',1));
+let h=1,q=0,x=0,e=0,p=0,s=0,area=0,drive=0,rows=[];
+for(let i=0;i<=96;i++){
+let t=i/2,d=(.15+.85*iso)*a,c=v('ca',.8)*d*(1+fb*e),ps=lipid(c,v('dur',.45),k,f),m=ps*ps/(ps*ps+.01);
+e=Math.max(0,(4*x-.9*q)/(h+q+x)+.67*p+.33*s)*(1-b);
+rows.push({t,h,q,x,e,ps,c,l:1-h-q-x});if(i===96)break;
+a+=(1-Math.exp(-.5/6))*(init*(1+fb*e/(1+e))-a);
+p+=(1-Math.exp(-.5/16))*(.32*e/(1+e)-p);s+=(1-Math.exp(-.5/24))*(.11*e/(1+e)-s);
+let turn=.18*(1-Math.exp(-Math.max(t-15,0)/7))*rec*m,L=.002+turn*.18*(sel?.15:1),T=.002+turn;
+let enter=h*(-Math.expm1(-.013*d*(1+fb*e))),r=.34*(1+.4*e/(1+e));
+let Q=q*(-Math.expm1(-.5*(L+.042))),Z=x*(-Math.expm1(-.5*(T+.01344+.06*b)));
+h=h-enter+Q*.042/(L+.042)+Z*(.01344+.06*b)/(T+.01344+.06*b);q+=enter*(1-r)-Q;x+=enter*r-Z;
+area+=e/96;drive+=d/96}
+return {h,q,x,area,drive,rows,k,f,e,l:1-h-q-x,release:1+(fb?.7*area:0)}}
+const standard=fast('untreated',true);
+function risk(v){let r=v.drive/standard.drive,l=.5*v.l/standard.l+.25*r+.25*(v.area+.1)/(standard.area+.1);return {l,m:.55*(.55*r+.45*(1-v.h)/(1-standard.h))+.45*l}}
+function spread(v){
+const g=data.graphs[val('graph')],n=g.w.length;let a=Array(n).fill(.05);a[g.seed]=.6;
+let init=sum(a)/n,S=Array(n).fill(1-num('loss')),series=[],c50=null,c75=null;
+for(let i=0;i<=360;i++){let L=1-sum(S)/n;if(c50===null&&L>=.5)c50=i/12;if(c75===null&&L>=.75)c75=i/12;
+if(i%6===0)series.push([i/12,L,sum(a)/n]);
+let mix=Array(n).fill(0);for(let j=0;j<n;j++){let w=g.w[j];for(let k=0;k<n;k++)mix[k]+=a[j]*w[k]}
+let cost=risk(v).l;S=S.map((s,j)=>s*Math.exp(Math.log(.928)/24*(.65*cost+.35*a[j]/init)));
+a=a.map((z,j)=>z+v.release*(.12*z*(1-z)+.16*(mix[j]-z))/12)}
+return {series,c50,c75}}
+function rescueAt(x){
+let rows=data.profile.filter(r=>r.species===val('graph')&&r.method===val('store')&&r.eligible>=20);
+for(let i=1;i<rows.length;i++){let p=rows[i-1],q=rows[i];if(p.loss<=x&&x<=q.loss)return p.fraction+(q.fraction-p.fraction)*(x-p.loss)/(q.loss-p.loss)}
+return null}
+function refresh(){
+for(let id of ['amy','ca','dur','scr','fl','tr','co','br','red','loss'])$(id+'O').value=['red','loss','br'].includes(id)?pct(num(id)):fmt(num(id));
+let arm=val('arm'),v=fast(arm),u=fast('untreated'),s=spread(v),F=v.rows[0],M=risk(u).m-risk(v).m;
+let curve=data.obs.map(z=>{let lag=arm==='tau'?(1-data.share)*.926*.08*z.week/79:0;
+let cost=arm==='bace'?.55*(1-Math.exp(-Math.min(z.week,53)/5))*Math.exp(-Math.max(0,z.week-53)/8):0;
+let active=arm==='bace'?Math.min(z.placebo,1.169):z.placebo;
+return [z.week,(data.share*M+lag)*active-cost]});
+const gap=curve.at(-1)[1];
+let limited=null;
+if(arm==='combo'){const res=rescueAt(s.series[3][1]),A=data.share*(risk(u).m-risk(fast('clear')).m);
+if(res!==null)limited=A+(gap/1.663-A)*res;}
+window.labState={limited:limited??-1,h:v.h,q:v.q,x:v.x,loss:v.l,area:v.area,e:v.e,gap,spread:s.series[20][1],release:v.release};
+$('take').innerHTML='<b>'+ $('arm').selectedOptions[0].text+'</b> · Compared with the same untreated circuit, healthy contacts change by '+((v.h-u.h)*100).toFixed(1)+' points and excess activity by '+(v.e-u.e).toFixed(2)+' units at 48 h.';
+$('stats').innerHTML=[['Outer PS',pct(F.ps),'First pulse'],['Healthy contacts',pct(v.h),'After 48 hours'],['Tau release index',fmt(v.release)+'×','Activity-dependent'],['CDR-SB gap',gap.toFixed(3),'Week 79 · model']].map(([a,b,c])=>'<div class="stat"><span>'+a+'</span><strong>'+b+'</strong><span>'+c+'</span></div>').join('');
+const dur=num('dur'),ts=[...Array.from({length:161},(_,i)=>i/10),dur].sort((a,b)=>a-b);
+chart('lip',[['Exposed PS',ts.map(t=>[t,100*lipid(F.c,Math.min(t,dur),v.k,v.f)*2**(-Math.max(0,t-dur)*v.f/4)])],['Example 10% line',[[0,10],[16,10]]]],16,'min',0,50);
+$('lipNote').textContent='First-pulse peak '+pct(F.ps)+'. The 10% line is a chosen recognition threshold. It is not a measured commitment point.';
+chart('states',[['Healthy','h'],['Quiet','q'],['Hyperactive','x'],['Removed','l']].map(([n,k])=>[n,v.rows.map(r=>[r.t,100*r[k]])]),48,'h',0,100);
+$('stateNote').textContent=pct(1-v.l)+' structurally retained. The healthy fraction excludes both types of impaired contact.';
+chart('over',[['Selected',v.rows.map(r=>[r.t,r.e])],['Untreated',u.rows.map(r=>[r.t,r.e])]],48,'h',0,Math.max(1,...v.rows.map(r=>r.e),...u.rows.map(r=>r.e)));
+$('overNote').textContent='Time-averaged excess '+fmt(v.area)+'. The model allows PV and SST reserve to fall during excessive firing.';
+chart('diffusion',[['Loss (%)',s.series.map(r=>[r[0],100*r[1]])],['Tau index ×100',s.series.map(r=>[r[0],100*r[2]])]],30,'yr',0,100);
+let clock=v=>v===null?'over 30 y':fmt(v)+' y';
+$('netNote').textContent='50% loss at '+clock(s.c50)+' and 75% at '+clock(s.c75)+'. This clock uses hypothetical hazards.';
+let lines=['damage',val('store')].filter((x,i,a)=>a.indexOf(x)===i).map((m,i)=>[i?$('store').selectedOptions[0].text:'No repair',data.profile.filter(r=>r.species===val('graph')&&r.method===m).map(r=>[r.loss*100,r.accuracy*100])]);
+chart('memory',lines,100,'% lost',45,100,100*s.series[20][1]);$('memNote').textContent='Vertical line at model year 10. Simulated lookup from 48 networks per level. Recall scores exclude the cue.';
+let series=[['Scenario',curve]];if(arm==='clear')series.push(['CLARITY · observed',data.obs.map(z=>[z.week,z.gap])]);
+chart('trial',series,80,'wk',Math.min(-.2,...curve.map(r=>r[1])),Math.max(.7,...curve.map(r=>r[1])));
+$('trialNote').textContent=(arm==='bace'?'Model withdrawal at week 53. The directly observed umibecestat outcome used a different scale. ':arm==='tau'?'Only 8% coupling of the measured target to the residual pathway is assumed. ':'')+'Positive means less worsening. The scale uses one fitted clinical endpoint.'+(arm==='combo'?(limited===null?' No rescue estimate at this loss level.':' If extra benefit requires memory rescue, modeled slowing is '+pct(limited)+' instead of '+pct(gap/1.663)+'.'):'');
+let neural=4.077*num('mri'),other=4.077-neural-.4077;
+$('vol').innerHTML=[['Plaque',.4077],['Fluid',other*.6],['Glia',other*.4],['Neuropil',neural*.85],['Soma',neural*.15]].map(([label,v])=>'<div style="display:grid;grid-template-columns:75px 1fr 78px;align-items:center;margin:14px 0;font-size:13px"><span>'+label+'</span><div style="background:#edf1f0"><div style="height:12px;background:'+(v<0?colors[1]:colors[0])+';width:'+Math.abs(v)*22+'%"></div></div><span style="text-align:right">'+v.toFixed(2)+' mL</span></div>').join('');
+$('volNote').textContent='Fixed CLARITY example, independent of selected strategy. All five terms sum to 4.077 mL. Negative terms indicate a relative volume increase.'}
+$('settings').addEventListener('input',refresh);$('reset').onclick=()=>{$('settings').reset();refresh()};refresh();
+</script></html>

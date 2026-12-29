@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amyloid and tau · Four-arm simulation</title>
+<style>
+:root{--ink:#122f38;--muted:#52686c;--paper:#f6f7f3;--line:#d5dfd9;--a:#006e64;--t:#aa4723;--gold:#a76a1b;--panel:#fff;--f:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:15px/1.53 var(--f);background:var(--paper);font-variant-numeric:tabular-nums}main{max-width:1250px;margin:auto;padding:21px 38px 40px}header,.row,.top,.legend,.stats,.pills,nav{display:flex;align-items:center;gap:12px;justify-content:space-between}header{font-weight:620;font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}header span{display:flex;align-items:center;gap:9px}header em,.eyebrow{letter-spacing:.11em;text-transform:uppercase;font:650 11px var(--f);color:var(--a)}a{color:var(--a);text-underline-offset:3px}button,select{background:white;color:var(--ink);border:1px solid #bbcfc8;font:550 13px var(--f);padding:9px 13px;border-radius:7px;cursor:pointer}button:hover,select:hover{border-color:var(--a)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #d87f4c;outline-offset:3px}.top{margin:23px 0 20px;align-items:end}h1{font:normal clamp(31px,3.55vw,49px)/1.07 Georgia,serif;letter-spacing:-.034em;margin:0 0 10px}p{margin:0;color:var(--muted)}h2{font-size:19px;letter-spacing:-.025em;margin:0}h3{margin:0;font-size:16px;letter-spacing:-.01em}.pills{gap:5px;flex-shrink:0}.pills button.active{background:var(--ink);color:white;border-color:var(--ink)}
+.shell{display:grid;grid-template-columns:282px 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:white}aside{padding:24px;background:#edf3ee;border-right:1px solid var(--line)}label,.lbl{font-weight:600;display:block;font-size:13px}aside>label,aside>.row{margin-top:19px}select{width:100%;margin-top:6px;max-width:100%;padding-right:7px}output{color:var(--a);font-weight:650}input[type=range]{width:100%;accent-color:var(--a);margin:7px 0 2px;cursor:pointer}.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.light{background:none;border:0;text-decoration:underline;text-underline-offset:3px;color:var(--a);padding:3px 0}
+.chart{padding:22px 26px;min-width:0}.chart .row{align-items:center;flex-wrap:wrap}.chart select{width:auto;margin:0}.legend{font-size:13px;flex-wrap:wrap;justify-content:flex-start;gap:8px 20px;margin-top:12px}.legend span:before{content:"";display:inline-block;width:25px;border-top:3px solid var(--a);vertical-align:middle;margin-right:8px}.legend span:last-child:before{border-top:3px dashed var(--t)}#plot{display:block;width:100%;height:238px;cursor:crosshair;touch-action:pan-y}#time{margin:0}.stats{border-top:1px solid var(--line);padding-top:15px;margin-top:12px}.stats>div{flex:1}.stats span{display:block;font-size:12px;font-weight:600;color:var(--muted)}.stats strong{font:normal 31px/1.23 Georgia,serif;display:block;letter-spacing:-.02em}.chart p,aside p{font-size:13px;margin-top:10px}.a{color:var(--a)}.t{color:var(--t)}.call{color:var(--muted);font-size:13px;background:#faf5eb;border-left:3px solid #ce853e;padding:12px 15px;margin-top:15px}#sub{font-size:12px;margin:6px 0 0;color:var(--muted)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px}.box p{font-size:14px;margin:8px 0 0}table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}td,th{text-align:right;font-weight:500;padding:7px 0}th{font-size:12px;color:var(--muted)}td:first-child,th:first-child{text-align:left}td{border-top:1px solid #e6ebe7}td:last-child{font-weight:650}#numbers tr:last-child{color:var(--t)}.mark{display:flex;gap:8px;align-items:baseline;margin:12px 0}.mark strong{font:34px Georgia,serif;letter-spacing:-.04em}.mark span{font-size:13px;color:var(--muted)}.rule{border-top:1px solid var(--line);padding-top:13px;margin-top:14px}#context{font-size:12px;color:var(--muted)}
+nav{font-size:13px;flex-wrap:wrap;margin:18px 0 0}nav p{max-width:740px}.capgrid{display:grid;grid-template-columns:1fr .95fr;gap:30px;align-items:center}.capgrid .row{justify-content:flex-start;margin-top:10px}.capgrid select{max-width:180px}.capgrid table{font-size:13px}.capgrid td{padding:5px}.capgrid tr.focus{background:#e8f3eb}.capgrid h2{margin-top:5px} #save{padding:5px 9px}
+@media(max-width:950px){.top{align-items:start;flex-direction:column}.shell{grid-template-columns:230px 1fr}aside,.chart,.box{padding:18px}main{padding:18px}.stats strong{font-size:26px}}
+@media(max-width:710px){.shell,.capgrid,.pair{grid-template-columns:1fr}.capgrid{gap:9px}.shell{display:flex;flex-direction:column}aside{border-right:none;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:12px}aside .row,aside p,aside .wide{grid-column:span 2}aside>label,aside>.row,aside p{margin:0}aside label{min-width:0}aside select{font-size:12px;padding-left:6px}.stats span{font-size:11.5px}.stats{gap:7px}.stats strong{font-size:24px}.legend{font-size:12px}.top{margin-top:18px}.pills button{padding:8px 11px}.pills{flex-wrap:wrap}main{padding:13px}.chart,.box{padding:16px}#plot{height:205px}header em{letter-spacing:0;font-size:10px}header{font-size:12px}.pair{gap:12px}}
+</style></head>
+<body><main>
+<header><span><svg width="35" height="23" viewBox="0 0 35 23" aria-hidden="true"><path d="M4 12H13L22 4H31M13 12L22 19H31" stroke="#006e64" stroke-width="2" fill="none"/><circle cx="4" cy="12" r="3" fill="#122f38"/><circle cx="31" cy="4" r="3.2" fill="#006e64"/><circle cx="31" cy="19" r="3.2" fill="#aa4723"/></svg> Amyloid &amp; tau</span><em>In silico experiment</em></header>
+<div class="top"><div><h1>Does amyloid protection persist?</h1><p>Four copies of one simulated brain. Change tau activity and measure what amyloid suppression still adds.</p></div>
+<div class="pills"><button id="steady">Continuous</button><button id="pulse">On then off</button><button id="late">Delayed start</button></div></div>
+<div class="shell">
+<aside><div class="row"><h3>Interventions</h3><button class="light" id="reset">Reset</button></div>
+<label>Local antibody exposure<select id="access"><option value="100">Reference</option><option value="50">Half reference</option><option value="25">Quarter reference</option></select></label>
+<label>Time to half tau effect<select id="half"><option value="7">7 days</option><option value="42">42 days</option></select></label>
+<label class="wide"><span class="row">Tau activity blocked <output id="effTxt"></output></span><input id="eff" type="range" min="0" max="100" step="5" value="80"><span class="ends"><span>None</span><span>Complete</span></span></label>
+<div class="row rule"><h3>Assumed mechanism</h3></div>
+<label class="wide"><span class="row">Amyloid effect via tau <output id="wtTxt"></output></span><input id="wt" type="range" min="0" max="100" step="5" value="100"><span class="ends"><span>Direct</span><span>Via tau</span></span></label>
+<label class="wide">Tau response<select id="path"><option value="events">Fast tau events</option><option value="matched">Identical timing</option><option value="soluble">23-day soluble pool</option></select></label>
+<p id="schedule"></p>
+</aside>
+<section class="chart">
+<div class="row"><h2>Added benefit from amyloid suppression</h2>
+<select id="out" aria-label="Readout"><option value="ng">CSF neurogranin</option><option value="injury">Current injury</option><option value="cdr">CDR-SB</option><option value="sv2a">SV2A proxy</option></select></div>
+<div id="sub"></div>
+<div class="legend"><span>Without tau treatment</span><span>With tau treatment</span></div>
+<svg id="plot" role="img" aria-label="Amyloid benefit with and without tau suppression over time"></svg>
+<div class="row"><label for="time" id="today">Day 84</label><div class="pills" id="jumps"><button data-day="56">8 wk</button><button data-day="84">12 wk</button><button data-day="189">27 wk</button><button data-day="553">79 wk</button></div></div>
+<input type="range" id="time" min="1" max="553" value="84" aria-label="Observation day">
+<div class="stats" aria-live="polite">
+<div><span>Without tau treatment</span><strong id="before" class="a"></strong></div>
+<div><span>With tau treatment</span><strong id="after" class="t"></strong></div>
+<div><span>Benefit retained</span><strong id="kept"></strong></div>
+</div>
+<p id="explain"></p>
+</section>
+</div>
+<div class="pair">
+<section class="box"><div class="row"><h2>Four matched conditions</h2><button id="save">Export CSV</button></div>
+<table><thead><tr><th>Suppression</th><th>Amyloid</th><th>Tau</th><th id="measure"></th></tr></thead><tbody id="numbers"></tbody></table>
+<p id="context"></p></section>
+<section class="box"><h2>Could noise hide the interaction?</h2>
+<div class="mark"><strong id="sep" class="a"></strong><span id="units"></span></div>
+<p id="noise"></p><div class="call">Equating a CSF signal with injury is an assumption. Changes in total tau or plaque alone cannot select a mechanism here.</div>
+</section>
+</div>
+<section class="box capgrid"><div>
+<div class="eyebrow">Separate test · Week 12</div><h2>When a ceiling mimics tau dependence</h2>
+<p>Even an independent amyloid effect can look small if both treatments together exhaust the preventable injury. Compare the retained neurogranin response across suppression levels.</p>
+<div class="row"><label for="capAcc">Local exposure</label><select id="capAcc"><option value="1">Reference</option><option value="0.5">Half</option><option value="0.25">Quarter</option></select></div>
+<p id="capText"></p></div>
+<table><thead><tr><th>Tau block</th><th>Direct</th><th>Direct + ceiling</th><th>Via tau</th></tr></thead><tbody id="capRows"></tbody></table>
+</section>
+<nav><p>Exploratory simulation. The tau intervention is hypothetical. No patient response or validated trial size is inferred.</p><span><a href="README.md">Findings</a> &nbsp;·&nbsp; <a href="METHODS.md">Equations and inputs</a></span></nav>
+</main><script>
+"use strict";
+const data=__PRECOMPUTED__;
+const $=id=>document.getElementById(id);
+const bounds={ng:["Less CSF neurogranin","pg/mL",1],injury:["Ongoing injury prevented","percentage points",1],cdr:["Less worsening on CDR-SB","points",3],sv2a:["SV2A tracer signal preserved","points per 100 baseline units",3]};
+let sched="continuous",xStart=0,xEnd=0,current=[];
+const days=Array.from({length:554},(_,i)=>i);
+const set=(id,x)=>$(id).textContent=x;
+const pct=v=>(v*100).toFixed(1)+"%";
+const neat=(v,p=1)=>Math.abs(v)<.5*10**(-p)?(0).toFixed(p):v.toFixed(p);
+function values(a,t,w,z,key){
+ const b=a[key==="sv2a"?"cdr":key],s=b[0][t]*(1-w)+b[1][t]*w,u=b[2][t]*z;
+ let x=[0,s,u,s+u-b[3][t]*z*w];
+ if(key==="sv2a")x=x.map(v=>100*Math.exp(-data.svRate*t)*Math.expm1(data.svRate*v/data.clock));
+ return [x[1],x[3]-x[2],x[2],x[3]];
+}
+function render(){
+ const z=+$("eff").value/100, w=+$("wt").value/100, d=+$("time").value,key=$("out").value;
+ const a=data.series[$("path").value+"_"+$("access").value][sched+"_"+$("half").value];
+ const [title,unit,prec]=bounds[key];
+ set("effTxt",Math.round(100*z)+"%");set("wtTxt",Math.round(100*w)+"%");
+ set("schedule",({continuous:"Tau treatment starts on day 0 and stays on.",pulse:"Tau treatment starts on day 56 and stops on day 140. Its effect then decays.",late:"Tau treatment starts on day 84 and stays on."})[sched]+" Amyloid treatment begins on day 0.");
+ for(const [id,mode] of [["steady","continuous"],["pulse","pulse"],["late","late"]]){
+  $(id).classList.toggle("active",sched===mode);$(id).setAttribute("aria-pressed",sched===mode);
+ }
+ document.querySelectorAll("[data-day]").forEach(b=>b.classList.toggle("active",+b.dataset.day===d));
+ set("sub",title+" · "+unit+" · simulated through week 79");
+ set("today","Day "+d);
+ current=days.map(t=>values(a,t,w,z,key));
+ const [X,Y,U,B]=current[d],effect=a.block[d]*z;
+ const f=v=>neat(v,prec);
+ set("before",f(X));set("after",f(Y));set("kept",X>1e-7?pct(Y/X):"—");
+ set("explain","The model compares both treatments minus tau alone against amyloid alone minus neither. The difference between these benefits is "+f(X-Y)+" "+unit+".");
+ set("measure",key==="ng"?"pg/mL":key==="cdr"?"Points":key==="sv2a"?"Per 100":"Injury (pp)");
+ const group=[["Neither",0,0,0],["Amyloid only",a.x[d],0,X],["Tau only",0,effect,U],["Both",a.x[d],effect,B]];
+ $("numbers").innerHTML=group.map(r=>"<tr><td>"+r[0]+"</td><td>"+pct(r[1]/100)+"</td><td>"+pct(r[2]/100)+"</td><td>"+f(r[3])+"</td></tr>").join("");
+ set("context","Amyloid shows the fall in free protofibrils. Tau shows the independent block of remaining activity. The final column shows benefit versus neither. Each state starts from the same baseline.");
+ const r= t=>values(a,t,0,z,key),s=t=>values(a,t,1,z,key);
+ const noiseDay=key==="cdr"?Object.keys(data.cdr).map(Number).reduce((j,k)=>Math.abs(j-d)<Math.abs(k-d)?j:k):d;
+ const sd=key==="ng"?data.sdNg:key==="sv2a"?data.sdSv:key==="cdr"?data.cdr[noiseDay]:undefined;
+ const [x0,y0]=r(noiseDay),[x1,y1]=s(noiseDay);
+ const R=x0>1e-7?y0/x0:1,delta=Math.abs(y1-R*x1),need=Math.ceil((2.801585*sd*Math.sqrt(2*(1+R*R))/delta)**2);
+ if(!sd){
+ set("sep","Latent");set("units","no measured noise scale");
+ set("noise","Injury rate is an internal model state. Use an observable marker to test the timing. A fast readout responds sooner than cumulative clinical change.");
+ }else if(delta<1e-7||!Number.isFinite(need)){
+ set("sep","No separation");set("units","on day "+noiseDay);set("noise","The simulated interaction cannot distinguish the pure pathways here. Check whether the tau intervention has taken effect.");
+ }else{
+ set("sep",need>1e7?">10 million":need.toLocaleString("en-US"));
+ set("units","per arm · day "+noiseDay);
+ set("noise","Illustrative number for 80% power to reject the direct model if the pure tau model is true. This compares the two extremes regardless of the mixture slider. Assumed SD "+sd.toFixed(2)+" "+unit+". "+(noiseDay!==d?"Nearest clinical visit used. ":"")+"Halving the signal would need about four times as many observations.");
+ }
+ plot(d,key,prec);
+}
+function plot(d,key,prec){
+ const el=$("plot"),W=el.clientWidth,H=el.clientHeight;
+ xStart=key==="cdr"||key==="sv2a"?54:39;xEnd=W-12;
+ const X=t=>xStart+(xEnd-xStart)*t/553;
+ const hi=Math.max(...current.map(x=>Math.max(x[0],x[1])))*1.12;
+ const Y=y=>H-29-(H-49)*y/hi;
+ const label=(x,y,v,an="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+an+'" fill="#52686c" font-size="11">'+v+'</text>';
+ let html="";
+ if(sched!=="continuous"){
+ const left=X(sched==="pulse"?56:84),right=X(sched==="pulse"?140:553);
+ html+='<rect x="'+left+'" y="12" width="'+(right-left)+'" height="'+(H-41)+'" fill="#faf2e7"/>';
+ }
+ for(let i=0;i<5;i++){
+ let v=hi*i/4;
+ html+='<line x1="'+xStart+'" y1="'+Y(v)+'" x2="'+xEnd+'" y2="'+Y(v)+'" stroke="#dfe7e4"/>'+label(xStart-8,Y(v)+4,neat(v,prec===1?0:2),"end");
+ }
+ for(let t of (W<420?[0,84,189,371,553]:[0,84,189,273,371,455,553]))html+=label(X(t),H-8,t+"d",t===553?"end":"middle");
+ const colors=["#006e64","#aa4723"];
+ const coords=[0,1].map(j=>days.map(t=>X(t).toFixed(1)+","+Y(current[t][j]).toFixed(1)));
+ html+='<polygon points="'+coords[0].join(" ")+" "+coords[1].slice().reverse().join(" ")+'" fill="#dcdfce" opacity=".44"/>';
+ for(let j=0;j<2;j++)html+='<polyline fill="none" stroke="'+colors[j]+'" stroke-width="'+(j?2.4:3)+'" stroke-linejoin="round" stroke-dasharray="'+(j?"6 4":"none")+'" points="'+coords[j].join(" ")+'"/>';
+ html+='<line x1="'+X(d)+'" y1="8" x2="'+X(d)+'" y2="'+(H-29)+'" stroke="#60787d" stroke-dasharray="3 3"/>';
+ for(let j=0;j<2;j++)html+='<circle cx="'+X(d)+'" cy="'+Y(current[d][j])+'" r="'+(j?4.3:5.7)+'" stroke="#fff" stroke-width="1.5" fill="'+colors[j]+'"/>';
+ el.innerHTML=html;
+}
+function caps(){
+ const c=data.caps.filter(v=>+v.access===+$("capAcc").value);
+ const at=(s,v)=>+c.find(x=>x.scenario===s&&+x.tau_strength===v).retained;
+ $("capRows").innerHTML=[0,.2,.4,.6,.8,1].map(v=>'<tr class="'+(v===.8?"focus":"")+'"><td>'+Math.round(100*v)+'%</td>'+["direct","ceiling_direct","tau"].map(s=>"<td>"+pct(at(s,v))+"</td>").join("")+"</tr>").join("");
+ set("capText","At 40% tau suppression, a direct mechanism with a ceiling retains "+pct(at("ceiling_direct",.4))+" versus "+pct(at("tau",.4))+" via tau. This separate test holds the onset half-time at 7 days and uses continuous suppression.");
+}
+$("capAcc").onchange=caps;
+for(const id of ["eff","wt","time","out","access","half","path"])$(id).oninput=render;
+for(const [id,m] of [["steady","continuous"],["pulse","pulse"],["late","late"]])$(id).onclick=()=>{sched=m;$("time").value=m==="pulse"?140:m==="late"?189:84; render()};
+$("reset").onclick=()=>{sched="continuous";for(const [k,v] of Object.entries({eff:80,wt:100,time:84,out:"ng",access:100,half:7,path:"events",capAcc:1}))$(k).value=v;render();caps()};
+for(const b of document.querySelectorAll("[data-day]"))b.onclick=()=>{$("time").value=b.dataset.day;render()};
+$("plot").onpointerdown=e=>{$("time").value=Math.round(553*(e.clientX-$("plot").getBoundingClientRect().left-xStart)/(xEnd-xStart));render()};
+$("save").onclick=()=>{
+ const v=["day,readout,schedule,tau_block_target_pct,mediated_pct,exposure_pct,onset_half_days,model,untreated_benefit,amyloid_benefit,tau_benefit,both_benefit,added_on_tau,lost_benefit"];
+ current.forEach(([x,y,u,b],i)=>v.push([i,$("out").value,sched,$("eff").value,$("wt").value,$("access").value,$("half").value,$("path").value,0,x,u,b,y,x-y].join(",")));
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([v.join("\n")],{type:"text/csv"}));a.download="matched-brain.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+window.onresize=render;render();caps();
+</script></body></html>

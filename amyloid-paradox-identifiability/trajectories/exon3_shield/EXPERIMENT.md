@@ -1,0 +1,45 @@
+# The smallest comparison that can separate the mechanisms
+
+**[INFERRED BOUND] Measure the local tau denominator first.** A smaller amount of phosphorylated tau in a spine can arise from fewer tau molecules, a smaller fraction phosphorylated, or faster phosphate removal. Only the second is direct evidence for reduced phosphorylation per local tau, and even that needs an independent kinase-access test.
+
+## Stage 1 · Replicate the functional difference and locate the first change
+
+[INFERRED BOUND] Use a blocked 2 × 2 design in human neurons. Within each independent donor background compare matched 1N4R and 2N4R expression, each with vehicle and the same characterized full-length amyloid preparation. Keep the 4R sequence, expression context, maturation, glial support and analysis window fixed. Reciprocal exon 3 deletion from 2N4R and insertion into 1N4R yield the same two protein sequences. Use independently derived lines as checks on background effects. Counting the reciprocal edits as additional isoforms would inflate the design.
+
+[INFERRED BOUND] Randomize and blind condition labels within donor and batch. Estimate activity before treatment in the same recorded units. Predefine an overlapping baseline range, balance groups within it, and report both the unadjusted total contrast and the contrast standardized to that range. Matching can remove a real baseline-mediated tau effect. If the distributions do not overlap, the standardized comparison is unresolved. Retain KO + GFP and WT with both exposures as reference controls. The 1N3R/2N3R vehicle and amyloid comparison tests repeat dependence if the focal contrast reproduces.
+
+| [INFERRED BOUND] Time from exposure | Measurement | Essential denominator or control |
+|---|---|---|
+| Before exposure | Total isoform abundance, basal pSer262, spine/shaft tau, dwell time, spontaneous activity, resting membrane properties and synaptic currents | Equivalent expression, cell type and maturity. Measure local and whole-cell tau separately. |
+| Baseline, 0.5, 1, 2 and 5 min | Local pTyr18 and pTyr29 separately, total local tau and available kinase activity | Quantify phospho/total tau and absolute phospho signal in parallel. Validate site specificity and ability to measure the low end. Use matched sister cultures for destructive sampling. |
+| Baseline, 2, 5 and 15 min | Tau–Fyn and Fyn–PSD-95 co-immunoprecipitation, PSD-95–GluN2B association, GluN2B pTyr1472, local calcium | Normalize to recovered input and partner abundance. Confirm localization independently. Assess receptor abundance and amyloid engagement. |
+| Through 60 min | Evoked excitatory postsynaptic current (EPSC) amplitude, with spontaneous event frequency and amplitude, paired-pulse ratio, intrinsic excitability and calcium activity as secondary outcomes | Prespecify the stimulus and unit of measurement. Track recording stability and vehicle drift. Repeat the published active-fraction readout on its own timeline. |
+
+[INFERRED BOUND] The primary physiological endpoint is the average evoked EPSC magnitude in minutes 50–60 divided by its own pretreatment magnitude. For each isoform define loss as 100 times the vehicle-minus-amyloid difference in that ratio. The primary contrast is loss₁N₄R − loss₂N₄R. Estimate the same difference in differences for active fractions, in pp. Report these as separate endpoints. A change only in calcium activity would narrow the claim to network activity.
+
+[INFERRED BOUND] For each site, compare the vehicle-corrected change in phospho/total local tau from baseline, including both early peak and 0–5 minute area. Analyze local tau amount and residence independently. Coupling is the downstream response for matched local input, assessed by comparing response curves at shared input levels. Avoid ratios with a nearly zero denominator. Analyze donor-level contrasts with donor and batch effects, and treat cells as nested replicates. Report uncertainty at the independent donor level.
+
+## Stage 2 · Test necessity with one targeted equalization
+
+[INFERRED BOUND] Keep the four reference arms. Add the intervention and matched vehicle exposure for the implicated arm plus a matched intervention control in the other isoform. When both isoforms receive a real or sham intervention, the full confirmatory design has eight conditions per donor. Choose the intervention using Stage 1 and test it in independent material. An intervention is interpretable only if the intended local variable changes and the other candidate mediators remain comparable before the response.
+
+| [INFERRED BOUND] Pure mechanism | Expected first difference in 2N4R | Falsification test |
+|---|---|---|
+| H1 · Kinase access | Lower induced pY18 or pY29 per local tau, with comparable local tau | Compare intact isoforms at equal available kinase in an orthogonal phosphorylation assay. Equalize the implicated site’s local trajectory. If both sites were equivalent with adequate sensitivity, or selective restoration leaves the full gap, reject this pure access model. A smaller peak caused by faster removal weakens the access assignment. |
+| H2 · Coupling | Equivalent local tau and phosphorylation, lower downstream response at a given input | Restore the specific missing association or receptor response at fixed local tau and phospho trajectory. Equivalent downstream input–response curves, or persistence of the gap after verified restoration, rejects the specified coupling route. |
+| H3 · Residence | Lower local abundance or shorter residence before altered signaling, similar phosphorylation per local tau | Equalize local spine/PSD tau exposure at fixed overall abundance and matched per-tau chemistry. Persistence of the gap, or equivalence of both local amount and dwell time throughout, rejects pure residence. |
+| H4 · Baseline or sampling | The gap disappears at a common starting activity or fails to recur across donors | A repeatable functional contrast in the shared baseline range that survives sham controls and follows a selective molecular intervention rejects a pure artifact. A wide interval is inconclusive. |
+
+[INFERRED BOUND] In H1, test Y18 and Y29 independently. A site-blocking comparison with a matched reference can test necessity but can also alter interactions or turnover. A charge substitution should not be assumed to reproduce phosphotyrosine. A broad kinase inhibitor affects several branches. A co-precipitation result alone cannot show mediation. If no selective equalization tool is validated, Stage 1 can falsify pure models but cannot demonstrate sufficiency. A composition- and length-matched insert control can separate sequence specificity from chain length if an exon effect first reproduces.
+
+[IN-SILICO SIMULATION] With starting activity standardized to 60% and the basal gate matched, the primary model predicts a **15.16 pp** gap. Restoring the correct property closes it, while either unrelated restoration leaves 15.16 pp. With the observed unequal pSer262 gates, the simulated gap falls from **15.33 to 3.96 pp** under correct restoration. These predictions concern the simulated active fraction only. A residual functional gap can be compatible with partial mediation. [Predictions](results/rescue_test.csv)
+
+## Illustrative decision rules and precision
+
+[INFERRED BOUND] Before unblinding, specify the smallest meaningful effect for each assay and calibrate precision from pilot variability. An illustrative equivalence range for a well-measured molecular ratio is 0.80–1.25, with its entire 90% interval inside the range. Require both induced signals to be quantifiable. This range cannot exclude smaller causal effects. For a nearly absent induced signal use an independently calibrated absolute margin or record the result as unresolved. Control multiplicity across the two sites and prespecify primary versus secondary times.
+
+[INFERRED BOUND] For the calcium replication, an illustrative decision threshold is 5 pp. Evidence for a persistent contrast requires its 95% interval to lie above 5 pp in the predicted direction. A 90% interval inside ±5 pp supports equivalence at that resolution. For restoration, estimate the decrease in the gap relative to sham with its confidence interval. Under matched basal conditions, require a decrease and equivalence of the residual to zero before claiming full mediation. A comparable EPSC margin needs separate physiological calibration.
+
+[IN-SILICO SIMULATION] A two-sided paired t-test calculation at 5% size and 90% power to detect 8 pp against zero needs 9, 19 or 39 independent donor blocks if the donor-level contrast SD is 6, 10 or 15 pp. This uses the noncentral t distribution. It does not power equivalence, the 5 pp superiority rule, molecular panels or the EPSC endpoint. [Precision scenarios](results/precision.csv)
+
+[INFERRED BOUND] The decisive uncertainty is whether a validated selective change **moves the direct physiological endpoint** after baseline, local abundance and phosphorylation are accounted for. Multiple differences, incomplete restoration or discordant readouts warrant a mixed-mechanism analysis.

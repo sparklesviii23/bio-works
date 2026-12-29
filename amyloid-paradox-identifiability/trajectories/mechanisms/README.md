@@ -1,5 +1,7 @@
 # Why did lecanemab’s clinical benefit appear so early?
 
+**Dual-pathway follow-up** · [Simulate free and antibody-bound amyloid, synaptic dysfunction and tau](../dual/lab.html) · [Read the evidence and limitations](../dual/README.md). Two models reproduce similar clinical curves but diverge when the simulation removes specific pathways.
+
 [Open the offline lab](compare.html) · [Trial estimates](visits.csv) · [26 scenario scores](results/scores.csv) · [Methods and reproducibility](METHODS.md) · [Original timing analysis](../README.md)
 
 **The most economical explanation is an early reduction in the rate of clinical worsening that leaves a lasting head start.** The clinical gap grew roughly in proportion to time during the randomized trial. Later, when both groups received lecanemab, the gap stayed roughly level. A slowly fading response and several combinations of mechanisms also reproduce these features. A simple chain from plaque removal to less accumulated tau to less accumulated disability takes too long to open the gap. A rapidly reversible symptom effect alone closes it too quickly after the other group starts.

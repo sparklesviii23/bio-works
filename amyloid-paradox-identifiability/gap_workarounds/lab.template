@@ -1,0 +1,177 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline'; img-src data:">
+<title>Alzheimer’s research · Four tests</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e38;background:#f3f5f2;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e38;color:#fcfcf7;padding:32px max(5%,calc((100vw - 1300px)/2)) 40px}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(38px,5vw,71px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:13px 0}
+header p{max-width:810px;color:#c5dcd9}h2{font:normal 28px/1.13 Georgia,serif;margin:7px 0 16px}h3{font-size:15px;margin-bottom:8px}
+.eyebrow,small,.badge{font:bold 10px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:#52706f}.eyebrow{color:#8fddc9;font-size:12px}
+button,input,select{font:inherit;accent-color:#047969;cursor:pointer}select,button{background:white;border:1px solid #c9d6d4;border-radius:7px;padding:8px 10px;color:#12333d;max-width:100%}button{font-weight:600;font-size:13px}button:hover,button.sel{background:#115c55;color:white}select{font-size:14px;width:100%}
+main{width:min(1300px,93%);margin:-18px auto 50px}.toolbar{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:12px;border-radius:12px;background:white;box-shadow:0 4px 14px #143b4212}
+.totals{display:grid;grid-template-columns:repeat(5,1fr);margin:14px 0;gap:8px}.totals div{padding:10px 15px;background:#dfece7;border-radius:10px;font-size:12px}.totals b{font:normal 26px Georgia;display:block;margin-top:3px}
+section{min-width:0;background:#fff;border:1px solid #dde4de;padding:22px;border-radius:14px}article{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.wide{grid-column:1/-1}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 18px}.trio{grid-template-columns:1.04fr 1fr 1fr;gap:18px}.trio>div{min-width:0}
+label{display:block;color:#385159;font-weight:550;font-size:13px;margin:6px 0}output{color:#036c63;float:right;font-weight:700}
+input[type=range]{width:100%;margin:7px 0 2px}
+figure{margin:12px 0 5px}svg{display:block;width:100%;overflow:visible}figcaption,.note,.key{font-size:13px;color:#52666b;margin:8px 0 3px}.note{border-left:3px solid #9bbfb4;padding:5px 10px;background:#f3f8f6}.key{display:flex;gap:12px;flex-wrap:wrap}.key span:before{content:'●';color:var(--ink);margin-right:5px}
+canvas{width:100%;height:265px;display:block;background:radial-gradient(ellipse at 42% 42%,#244956,#102e38);border-radius:11px;cursor:grab;touch-action:none}
+.flex{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+b{color:#006e62}strong{font-size:20px}a{color:inherit}footer{margin-top:24px;color:#4a6669;font-size:13px}
+#caption{font-size:13px;overflow-wrap:anywhere}#atom{min-height:20px;font-size:13px;color:#276961}
+@media(max-width:950px){.trio{grid-template-columns:1fr 1fr}.trio>div:last-child{grid-column:1/-1}.totals{grid-template-columns:repeat(3,1fr)}article{grid-template-columns:1fr}}
+@media(max-width:590px){main{width:95%}.trio,.grid{grid-template-columns:1fr}.totals{grid-template-columns:1fr 1fr}.totals div:last-child{grid-column:1/-1}section{padding:16px}.totals b{font-size:23px}.toolbar{gap:4px}h2{font-size:24px}.toolbar button{font-size:12px;padding:7px}header{padding-top:22px}}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:right}td,th{padding:7px 4px;border-bottom:1px solid #e4e9e9}td:first-child,th:first-child{text-align:left}th{color:#567273;font-weight:550}
+.nav{flex:1;min-width:140px}.nav:first-child{flex:1.55}.toolbar{padding:9px 16px}.toolbar label{margin:0 0 3px}.toolbar button{align-self:flex-end}.totals b{font-size:23px}
+[hidden]{display:none!important}.toolbar button{flex:1;white-space:nowrap}.toolbar button:last-child{flex:0}
+article{margin-top:16px}.strip{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.strip>div{flex:1;min-width:105px;background:#edf4f1;padding:10px 12px;border-radius:8px;color:#425960;font-size:12px}.strip b{font:normal 23px Georgia;display:block;margin-top:3px}.scroll{overflow:auto}tr.on{background:#e8f4ef}
+.hint{font-size:13px;color:#485f62}.badge{display:block;color:#12695e}.warn{color:#aa4723}small{display:block;margin-top:20px}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #ba4d30}
+</style>
+<body><header><div class="eyebrow">Alzheimer’s disease  /  Evidence explorer</div>
+<h1>What can the data settle?</h1>
+<p>Choose a question. Change an assumption and watch which conclusions survive. Every calculation runs locally.</p></header>
+<main><nav class="toolbar" aria-label="Research questions"><button data-i="0">01 · Genes &amp; lipids</button><button data-i="1">02 · Treatment pauses</button><button data-i="2">03 · Clinical benefit</button><button data-i="3">04 · Hidden circuits</button><button id="reset">Reset</button></nav>
+<article><section>
+<span class="badge">[INFERRED PHYSICAL BOUND]</span><h2>Do protective genes stand out?</h2>
+<label>Alzheimer’s outcome<select id="cohort"></select></label>
+<div class="scroll" id="geneTable"></div>
+<p class="hint">Odds ratios per normalized expression unit, with nominal 95% intervals. Power assumes a true odds ratio of 0.90. A dash means no paired outcome.</p>
+<p class="note">[INFERRED PHYSICAL BOUND] Small effects through other genes can explain the ANO3 signal. Rare expression leads for ATP11C, ATP8A1 and ANO6 rely on two or three carriers.</p>
+<small>[OBSERVED HUMAN GENETICS]</small><div id="variants" class="scroll"></div>
+</section><section>
+<span class="badge warn">[IN-SILICO SIMULATION]</span><h2>Which way did the lipid move?</h2>
+<div class="grid"><label>Return enzyme<select id="pump"></select></label><label>ATP remaining <output id="ap"></output><input type="range" min="0" max="100" value="36" id="fuel"></label></div>
+<label>Sample time <output id="tm"></output><input type="range" min="0" max="30" value="2" step=".1" id="time"></label>
+<div class="strip" id="lipid"></div><figure id="transport"></figure>
+<p class="note">[INFERRED PHYSICAL BOUND] The two models reach the same endpoint at every ATP level. Two different starting lipid fractions can reveal the rates if calcium stays fixed. All cell kinetics are proxy values.</p>
+</section></article>
+<article hidden><section><span class="badge">[OBSERVED HUMAN TRIAL]</span><h2>What changed after the pause?</h2>
+<div class="grid"><label>Study or subset<select id="study"></select></label><label>Measure<select id="measure"></select></label></div>
+<div class="scroll" id="trialTable"></div><p class="hint" id="unit"></p>
+<p class="note">[INFERRED PHYSICAL BOUND] Positive contrasts favor earlier treatment. Paired and within-group changes have different comparators. Returnees and early stoppers were selected.</p>
+<small>[OBSERVED HUMAN TRIAL]</small><p class="hint">M18 is the end of the randomized period in Study 201. F90 is 90 days off. OLE marks return after a mean 24 months. R visits follow restart.</p>
+</section><section>
+<span class="badge warn">[IN-SILICO SIMULATION]</span><h2>How much might be reversible?</h2>
+<label>Assumption about timing<select id="model"></select></label>
+<div id="support" class="strip"></div>
+<label>Proposed share at 18 months <output id="chosen"></output><input type="range" min="0" max="100" value="61" id="share"></label>
+<figure id="profile"></figure><p class="hint" id="cost"></p>
+<p class="note">[INFERRED PHYSICAL BOUND] Shown ranges use a 3.84 error allowance. They describe the model grid. Without the timing restrictions, the full 0–100% range is possible at both visits.</p>
+</section></article>
+<article hidden>
+<section><span class="badge">[OBSERVED HUMAN TRIAL]</span><h2>How similar were the scans?</h2><div class="grid"><label>ALZ 6 group<select id="arm"></select></label><label>Measurement<select id="marker"></select></label></div><figure id="trajectory"></figure><div id="arms" class="scroll"></div>
+<p class="hint">No week 12 PET scan. Lines connect visits. Plasma p-tau217 is in log₁₀ units. ALZ 6 collected no comparative cognitive outcome.</p>
+<small class="warn">[IN-SILICO SIMULATION]</small><h3>Projected benefit relative to standard</h3><div id="retained" class="scroll"></div><p class="hint">Central 95% ranges within each law. Positive loss means fewer CDR-SB points preserved.</p></section>
+<section><span class="badge">[INFERRED PHYSICAL BOUND]</span><h2>Could a blood signal slip by?</h2>
+<label>Signal interval before the MRI<select id="window"></select></label><div class="strip" id="coverage"></div>
+<p class="hint">Bounds for the nearest blood draws in 14 cases. Days are inclusive. These count sampling opportunities. They cannot establish when leakage began.</p>
+<small>[OBSERVED HUMAN TRIAL]</small><p class="hint">In the observational series, the median gap to the first positive MRI was 11.5 days. The biomarkers showed no significant change from baseline.</p>
+<small>[INFERRED PHYSICAL BOUND]</small><p class="note">The clinical projection on this page is conditional. Even with the measured plaque averages fixed, changing the timing between scans allows 42–224% retention in the cascade model for the modified group.</p>
+</section></article>
+<article hidden><section><span class="badge">[INFERRED PHYSICAL BOUND]</span><h2>Does benefit disappear with severity?</h2>
+<label>Cholinesterase inhibitor<select id="drug"></select></label><div id="severity" class="scroll"></div><p class="hint">Placebo-adjusted score advantage with 95% intervals. The 10–14 subset overlaps the 10–20 group. Advanced disease uses a separate scale.</p>
+<small class="warn">[IN-SILICO SIMULATION]</small><h3>Recall after repair in the earlier network model</h3>
+<figure id="repair"></figure><p class="note">[INFERRED PHYSICAL BOUND] The severity scores have no established conversion to the fraction of deleted connections. A temporary score advantage cannot identify recovered memories.</p>
+</section>
+<section><span class="badge warn">[IN-SILICO SIMULATION]</span><h2>Can a challenge beat chance?</h2>
+<div class="grid"><label>Hidden difference<select id="target"></select></label><label>Signal scale<select id="probe"></select></label></div>
+<label>Transfer from reference contrast <output id="transfer"></output><input type="range" id="fraction" min="0" max="5" value="4"></label>
+<label>Noise and repeats<select id="noise"></select></label><div id="classification" class="strip"></div><figure id="auc"></figure><p id="reps" class="hint"></p>
+<p class="note">[INFERRED PHYSICAL BOUND] Both hidden differences use the same hypothetical effects. None of the human studies supplied the target labels. A reversed response can rank worse than chance.</p>
+</section></article>
+<footer>Read README.md and METHODS.md for definitions, source links, assumptions and checks. This file works offline.</footer></main>
+<script>
+const D=___DATA___
+const $=id=>document.getElementById(id),fmt=(x,n=2)=>x==null?'—':Number(x).toFixed(n),pv=x=>x==null?'—':x<.001?x.toExponential(1):fmt(x,3),palette=['#007868','#bf4c29','#685397']
+function options(id,o){if(Array.isArray(o))o=Object.fromEntries(o.map(x=>[x,x]));for(let [k,v] of Object.entries(o)) $(id).add(new Option(v,k))}
+function table(id,head,rows,on=null){$(id).innerHTML='<table><thead><tr>'+head.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+(on==r[0]?'on':'')+'">'+r.map(z=>'<td>'+z+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function plot(id,sets,desc,mark=null){
+ let vals=sets.flatMap(s=>s[1]),lo=Math.min(0,...vals),hi=Math.max(.001,...vals),X=x=>44+x*360,Y=y=>120-106*(y-lo)/(hi-lo)
+ let s='<svg viewBox="0 0 420 146" role="img" aria-label="'+desc+'">'
+ for(let i=0;i<3;i++){let y=lo+i*(hi-lo)/2;s+='<path d="M44 '+Y(y)+'h360" stroke="#dbe4e3"/><text x="39" y="'+(Y(y)+4)+'" fill="#627781" text-anchor="end" font-size="12">'+fmt(y,hi-lo>10?0:2)+'</text>'}
+ if(mark!==null)s+='<path d="M'+X(mark)+' 14v106" stroke="#152f38" stroke-dasharray="3 4"/>'
+ for(let [i,[name,v,xx]] of sets.entries()){let line=v.map((y,j)=>[X(xx?xx[j]:j/(v.length-1)),Y(y)].join(',')).join(' ');s+='<polyline fill="none" stroke="'+palette[i]+'" stroke-linejoin="round" stroke-width="1.7" points="'+line+'"/>'}
+ $(id).innerHTML=s+'<text x="44" y="140" font-size="12" fill="#52666b">'+desc+'</text></svg><div class="key">'+sets.map(([n,v],i)=>'<span style="--ink:'+palette[i]+'">'+n+'</span>').join('')+'</div>'
+}
+const uniq=a=>[...new Set(a)],v=id=>$(id).value,pct=(x,n=1)=>x==null?'—':fmt(100*x,n)+'%',interval=(a,b,n=2)=>a==null?'—':fmt(a,n)+' to '+fmt(b,n)
+function strip(id,items){$(id).innerHTML=items.map(([a,b])=>'<div>'+a+'<b>'+b+'</b></div>').join('')}
+options('cohort',{Bellenguez:'Bellenguez · diagnosed and proxy',G6_ALZHEIMER:'FinnGen · G6_ALZHEIMER'})
+options('pump',D.atp.map(t=>t.protein))
+options('study',uniq(D.trials.map(t=>t.study)))
+options('model',{linked:'Blood, scans and cognition share timing',separate:'Cognition has separate timing',no_external:'Separate timing without external controls',fast_reset:'Reversal half-life ≤1 month',fast_no_external:'Fast reversal without external controls',common_wash:'All drugs share off-treatment timing',randomized_only:'CLARITY alone for antibody cognition'})
+options('arm',['Modified','Skipping','Cmax'])
+options('marker',{cl:'Plaque load · CL',ptau:'Plasma p-tau217'})
+const windows=D.pulse.concat(D.lag)
+options('window',Object.fromEntries(windows.map((r,i)=>[i,r.lag+' to '+(r.lag+r.days)+' days before detection'])))
+options('drug',uniq(D.strata.map(t=>t.drug)))
+options('probe',{P30:'P30 amplitude',PCI:'Complexity index',acute:'Acute cognitive test'})
+options('target',{memory:'Recoverable vs erased',volume:'Deflation vs tissue loss'})
+options('noise',{0:'One measurement',1:'Four · correlation 0.6',2:'Four · independent',3:'One · double noise'})
+const params=Object.fromEntries(D.anchors.map(t=>[t.variable,t.estimate]))
+function lipid(K,r,t){
+ const a=params.A0,k=params.k,b=params.b,rate=Math.LN2/params.WT*r*(a+K)/(a*r+K)
+ function out(y,f){return -100*y/(2*y+f)*Math.expm1(-(2*y+f)*t)}
+ return [out(k*b,rate),out(k,rate/b)]
+}
+function molecules(){
+ let g=D.genes.filter(t=>t.endpoint==v('cohort'))
+ table('geneTable',['Gene','F','Odds ratio','95% interval','Power'],g.map(t=>[t.gene+(t.gene.startsWith('ANO')?' ↓':' ↑'),fmt(t.F,1),fmt(t.OR,3),interval(t.lower,t.upper),pct(t.power90,0)]))
+ table('variants',['Lead','GTEx brain region'],g.map(t=>[t.rsid,t.tissue.replace('Brain_','').replaceAll('_',' ')]))
+ let K=D.atp.find(t=>t.protein==v('pump')).km_mM,r=+v('fuel')/100,t=+v('time'),[a,b]=lipid(K,r,t)
+ $('ap').value=pct(r,0);$('tm').value=fmt(t,1)+' min'
+ strip('lipid',[['Less outward',fmt(a)+'%'],['Faster inward',fmt(b)+'%'],['Difference',fmt(b-a)+' pp']])
+ let x=Array.from({length:121},(_,i)=>lipid(K,r,i/4))
+ plot('transport',[['Less outward',x.map(t=>t[0])],['Faster inward',x.map(t=>t[1])]],'Outer fraction (%) over 0–30 minutes',t/30)
+}
+function trials(reset=false){
+ const q=D.trials.filter(t=>t.study==v('study'))
+ if(reset){$('measure').innerHTML='';options('measure',uniq(q.map(t=>t.endpoint)))}
+ const x=q.filter(t=>t.endpoint==v('measure'))
+ const n=x[0].endpoint=='Ab42/40'?5:3
+ table('trialTable',['Visit','Gap','SE','Comparator'],x.map(t=>[t.visit,fmt(t.gap,n),fmt(t.se,n),t.comparison]))
+ $('unit').textContent=x[0].unit+' · '+uniq(x.map(t=>t.source)).join(', ')
+ let s=D.best.find(t=>t.model==v('model')),z=D.profile.filter(t=>t.model==v('model')),p=z[+v('share')]
+ strip('support',[['Month 6',pct(s.f6_lo,0)+'–'+pct(s.f6_hi,0)],['Month 18',pct(s.f18_lo,0)+'–'+pct(s.f18_hi,0)]])
+ $('chosen').value=v('share')+'%'
+ plot('profile',[['Excess error',z.map(t=>t.delta)],['Allowance',[3.84,3.84]]],'Proposed reversible share from 0% to 100%',+v('share')/100)
+ $('cost').textContent='Excess error '+fmt(p.delta)+' · '+(p.supported?'inside':'outside')+' model range. Best month 18 share '+pct(s.f18,0)+'.'
+}
+function clinical(){
+ const y=v('marker'),n=y=='cl'?1:3
+ const g=a=>D.curves.filter(t=>t.arm==a&&t[y]!=null)
+ plot('trajectory',['Standard',v('arm')].map(a=>[a,g(a).map(t=>t[y]),g(a).map(t=>t.week/76)]),'Change from baseline through week 76')
+ table('arms',['Week','Standard',v('arm')],D.curves.filter(t=>t.arm==v('arm')&&[12,24,52,76].includes(t.week)).map(t=>[t.week,fmt(D.curves.find(s=>s.arm=='Standard'&&s.week==t.week)[y],n),fmt(t[y],n)]))
+ table('retained',['Model','Ratio','Range','Loss'],D.bridge.filter(t=>t.arm==v('arm')).map(t=>[{'FDA':'PK gate','AM1':'Cascade','AM9':'Soluble','HSP':'3 states'}[t.model],pct(t.ratio),pct(t.lo,0)+'–'+pct(t.hi,0),fmt(t.lost,3)]))
+ let w=windows[+v('window')]
+ strip('coverage',[['Minimum',w.n_min+' of 14'],['Maximum',w.n_max+' of 14'],['Possible coverage',fmt(w.pct_min,0)+'–'+fmt(w.pct_max,0)+'%']])
+}
+function probes(){
+ const x=D.strata.filter(t=>t.drug==v('drug')),u=D.severe.find(t=>t.drug==v('drug'))
+ table('severity',['MMSE','Test','Benefit','95% interval'],x.map(t=>[t.mmse,'ADAS-Cog',fmt(t.mean),interval(t.lo,t.hi)]).concat([[u.mmse,'SIB',fmt(u.lift),interval(u.lo,u.hi)]]))
+ const z=D.simulated
+ plot('repair',[['Change in recall (pp)',z.map(t=>t.lift),z.map(t=>(t.loss-25)/65)],['No change',[0,0]]],'Deleted connections from 25% to 90%')
+ const rows=D.roc.filter(t=>t.target==v('target')&&t.probe==v('probe')).filter((_,i)=>i%4==+v('noise')),r=rows[+v('fraction')]
+ $('transfer').value=pct(r.fraction,0)
+ strip('classification',[['Static AUROC','0.500'],['Challenge AUROC',fmt(r.auc,3)],['Sensitivity at 90% specificity',pct(r.sensitivity90)]])
+ plot('auc',[['Challenge',rows.map(t=>t.auc),rows.map(t=>(t.fraction+.25)/1.25)],['Chance',[.5,.5]]],'Transfer from −25% to 100%',(r.fraction+.25)/1.25)
+ $('reps').textContent='350 simulated samples of 100 per group. Average AUROC '+fmt(r.mc,3)+', middle 95% from '+interval(r.lo,r.hi,3)+'.'
+}
+function show(k){
+ document.querySelectorAll('article').forEach((a,i)=>a.hidden=i!=k)
+ document.querySelectorAll('[data-i]').forEach((a,i)=>{a.classList.toggle('sel',i==k);a.setAttribute('aria-pressed',i==k)})
+}
+function refresh(e){
+ if(e?.target.id=='model')$('share').value=Math.round(100*D.best.find(t=>t.model==v('model')).f18)
+ molecules();trials(!e||e.target.id=='study');clinical();probes()
+}
+function reset(){
+ document.querySelectorAll('select').forEach(a=>a.selectedIndex=0)
+ document.querySelectorAll('input').forEach(a=>a.value=a.defaultValue)
+ $('study').value='S201';$('window').value='2';refresh()
+}
+document.querySelectorAll('[data-i]').forEach(a=>a.onclick=()=>show(a.dataset.i))
+$('reset').onclick=reset
+document.addEventListener('input',refresh)
+document.addEventListener('change',e=>{if(e.target.tagName=='SELECT')refresh(e)})
+reset();show(0)
+</script></body></html>

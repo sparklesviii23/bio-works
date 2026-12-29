@@ -1,0 +1,232 @@
+{
+  "observed": {
+    "label": "[OBSERVED HUMAN TRIAL]",
+    "n": 2031,
+    "cases": 444,
+    "early": 259,
+    "source": "https://doi.org/10.1001/jamaneurol.2025.0065"
+  },
+  "aliases": {
+    "label": "[INFERRED BOUND]",
+    "shape": 0.06324878980762438,
+    "scale": 2.548013741554029,
+    "m3_retention": 0.15,
+    "max_retention": 0.42739619768652,
+    "anchors_only_late_early_detection_ratio": 0.15155018190438913,
+    "anchors_only_min_latent_incidence": 0.5785228549749392,
+    "m4_max_last_detection": 0.041806719691794204,
+    "m4_min_latent_incidence": 0.7816929203191444,
+    "max_cdf_discrepancy": 5.551115123125783e-17
+  },
+  "calibration_attack": {
+    "label": "[INFERRED BOUND]",
+    "first": [
+      0.1,
+      0.45,
+      0.35,
+      0.1
+    ],
+    "second": [
+      0.1,
+      0.35,
+      0.45,
+      0.1
+    ],
+    "calibration1": [
+      [
+        1.0,
+        0.2,
+        0.2,
+        0.0
+      ],
+      [
+        0.2,
+        1.0,
+        0.2857142857142857,
+        0.0
+      ],
+      [
+        0.2,
+        0.4444444444444444,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "calibration2": [
+      [
+        1.0,
+        0.2,
+        0.2,
+        0.0
+      ],
+      [
+        0.2,
+        1.0,
+        0.4444444444444444,
+        0.0
+      ],
+      [
+        0.2,
+        0.2857142857142857,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "full_rank_both": true,
+    "contrast": [
+      0.26,
+      0.5700000000000001,
+      0.57,
+      0.1
+    ],
+    "max_difference": 1.1102230246251565e-16
+  },
+  "bounded_examples": [
+    {
+      "label": "[IN-SILICO SIMULATION]",
+      "immune": 0.55,
+      "solute": 0.55,
+      "coupling_cap": 0.5,
+      "error": 0.02,
+      "result": "unresolved"
+    },
+    {
+      "label": "[IN-SILICO SIMULATION]",
+      "immune": 0.8,
+      "solute": 0.4,
+      "coupling_cap": 0.5,
+      "error": 0.02,
+      "result": "immune"
+    },
+    {
+      "label": "[IN-SILICO SIMULATION]",
+      "immune": 0.4,
+      "solute": 0.8,
+      "coupling_cap": 0.5,
+      "error": 0.02,
+      "result": "drainage"
+    }
+  ],
+  "design": {
+    "label": "[IN-SILICO SIMULATION]",
+    "seed": 17841,
+    "n": 10000,
+    "raw_rows": [
+      "baseline",
+      "complement",
+      "systemic",
+      "total",
+      "bound",
+      "schedule",
+      "reference"
+    ],
+    "nuisance": [
+      "systemic_shift",
+      "bound_shift",
+      "reference_offset"
+    ],
+    "raw_default": [
+      [
+        1.0,
+        0.2,
+        0.2,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        1.0,
+        0.3,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.3,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "corrected_default": [
+      [
+        1.0,
+        0.2,
+        0.2,
+        0.0
+      ],
+      [
+        0.2,
+        1.0,
+        0.3,
+        0.0
+      ],
+      [
+        0.2,
+        0.3,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  }
+}
