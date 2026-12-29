@@ -51,6 +51,8 @@ The [studies directory](studies/) is organised by **field → topic → study**.
 
 | Study | Scope |
 | :--- | :--- |
+| [Alzheimer's multi-scale cascade, synaptic pruning and ARIA-E identifiability](studies/neuroscience/alzheimers-disease/amyloid-paradox-identifiability/) | Twelve Lean 4 cascade ceilings (AM1--AM12), real human brain atlases (DLBS, Mayo, GTEx, 5.28M SEA-AD, 1.03M ROSMAP, 319k Yang vascular cells), ANO3 and synaptic-flicker scaling bounds, neural-network memory recovery, and nonlinear ARIA-E timing and capillary-route analysis. |
+| [CLARITY AD sex-difference screening-gate mechanism](studies/neuroscience/alzheimers-disease/sex-difference-clarity-ad/) | Mathematical and simulation analysis of how verbal-memory enrollment without tau PET shifts baseline biological stage on a saturating tau curve, contrasting CLARITY AD with tau-stratified TRAILBLAZER-ALZ 2. |
 | [Synaptic memory](studies/neuroscience/synaptic-plasticity/synaptic-memory-limit/) | How much information a synapse retains about one input as later inputs arrive. |
 
 ### Theoretical biology
