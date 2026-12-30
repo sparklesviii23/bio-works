@@ -22,7 +22,7 @@ Picture your brain as a **living city of electrical phone lines (synapses)** kep
 
 ### 3. The `ANO3` Four-Way Human Hit & the Telephone-Noise Trap (`PS → TREM2`)
 - **Flagged ≠ Dead:** Raw microscopy and `910` individual spine survival tracks show **`61.8%`** of phosphatidylserine (`PS+`) tagged spines remain calcium-active and **`59.7%`** are still alive 24 hours later. Masking `PS` boosts mature mushroom spines **`+57%`** and electrical firing **`+82%`** via **`TREM2`** (`+0.3%` without `TREM2`) — **yet across `2,524` amyloid recordings leaves circuits abnormally hyperactive at 48 hours!**
-- **`ANO3` four-way human convergence (and honest disproofs):**
+- **`ANO3` four-way human convergence (and negative tests):**
   1. Knocking down **`ANO3`** halves synaptic `PS` in human neurons (`Shroff`, whereas `ANO6` failed).
   2. `ANO3` ranked `#1` of `18` signals in vulnerable excitatory neurons in **`SEA-AD`** (`5.28M` nuclei).
   3. `ANO3` replicated in vulnerable excitatory neurons in independent **`ROSMAP`** data.

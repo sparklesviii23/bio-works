@@ -1,6 +1,6 @@
 # What a leaking cortical arteriole could look like
 
-This is a **synthetic, axisymmetric model of one vessel**. Its purpose is to test how assumed wall biology, pressure and tissue drainage affect a local fluid signal. An output of 1% means 1 volume of excess fluid per 100 volumes of reference tissue. It has no established mapping to an MRI lesion, a whole-brain volume change, a probability of ARIA-E, or a treatment decision.
+This is a **synthetic, axisymmetric model of one vessel**. Its purpose is to test how assumed wall biology, pressure and tissue drainage affect a local fluid signal. An output of 1% means 1 volume of excess fluid per 100 volumes of reference tissue. It has no reported mapping to an MRI lesion, a whole-brain volume change, a probability of ARIA-E, or a treatment decision.
 
 ## What the simulation reveals
 

@@ -21,7 +21,7 @@
 - **Honest limit:** Direct cryo-ET nanometer spacing measurements of human hippocampal MAMs alongside local PS/Aβ42 are needed to fix exact physical tether constants.
 
 ## Problem 6: Gamma-Secretase Processivity Markov Clock (Abeta42/40 & Abeta38/42 Physics)
-- **Finding:** Across 6 published PSEN1 FAD mutants (12 ratios), pure ε-site shifting (H6A) is FALSIFIED (RMSE=1.21, AIC=16.6) because it cannot move Aβ38/Aβ42. A single physical knob — E–S complex stability ΔΔG_ES (H6B) — slashes error by ×3.4 (RMSE=0.35, AIC=-12.9). Stabilizing E–S by −1.8 k_BT (GSM mechanism) boosts benign Aβ37+Aβ38 from 56.2% to 89.6%!
+- **Finding:** Across 6 published PSEN1 FAD mutants (12 ratios), pure ε-site shifting (H6A) is INCONSISTENT (RMSE=1.21, AIC=16.6) because it cannot move Aβ38/Aβ42. A single physical knob — E–S complex stability ΔΔG_ES (H6B) — slashes error by ×3.4 (RMSE=0.35, AIC=-12.9). Stabilizing E–S by −1.8 k_BT (GSM mechanism) boosts benign Aβ37+Aβ38 from 56.2% to 89.6%!
 - **Honest limit:** Published mutant ratios are literature-level summary anchors (exact assay lipid/detergent buffer shifts baseline c0 slightly).
 
 ## Problem 7: Tripartite Synapse Astrocyte Switch (Bodyguard → Reactive Killer)

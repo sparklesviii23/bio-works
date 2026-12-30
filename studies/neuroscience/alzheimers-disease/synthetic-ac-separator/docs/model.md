@@ -2,7 +2,7 @@
 
 [SYNTHETIC PATIENT CHART — OPTIMAL EXPERIMENTAL DESIGN]
 
-The simulation starts after regular input has already established a reference response. It asks which temporary changes would expose memory in the system. Every time pattern is a mathematical perturbation. No clinical use, individual treatment recommendation or claim of a validated human mechanism follows.
+The simulation starts after regular input has already set a reference response. It asks which temporary changes would expose memory in the system. Every time pattern is a mathematical perturbation. No clinical use, individual treatment recommendation or claim of a validated human mechanism follows.
 
 ## Three different meanings of “benefit”
 
@@ -74,7 +74,7 @@ Within-channel error covariance at distinct times s and t is proportional to the
 
 ## Measurement kernels and negative controls
 
-The main rapid channel is a first-order filter of the modeled **rate**, with a 0.75-day half-time. A second linear filter acts after the state in A. The code integrates the cascade exactly per input piece, including the coincident-rate limit. The sensor’s own timing must be established separately from any response half-time.
+The main rapid channel is a first-order filter of the modeled **rate**, with a 0.75-day half-time. A second linear filter acts after the state in A. The code integrates the cascade exactly per input piece, including the coincident-rate limit. The sensor’s own timing must be reported separately from any response half-time.
 
 | Illustrative paired measurement | Assumed measurement half-time | Gain | Visit SD |
 |---|---:|---:|---:|

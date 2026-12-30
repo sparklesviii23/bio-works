@@ -76,7 +76,7 @@ The lab opens on the first shared setting in reproducible draw order, index 306.
 
 The [FDA clinical review, Table 6](https://www.accessdata.fda.gov/drugsatfda_docs/nda/2024/761269Orig1s001.pdf#page=144) gives placebo minus treated worsening through month 18. Higher CDR-SB means worse cognition and daily function. Both groups declined on average. After switching, the [extension](https://pmc.ncbi.nlm.nih.gov/articles/PMC12682705/) comparison is delayed minus early start. There was no continuing randomized placebo arm. Participants opted into follow-up, and the later gaps are approximate readings from Figure 3.
 
-**Same gap, different explanation.** At month 36, synaptic preservation assigns 0.015 points to current relief and 0.381 to prior injury avoided. The second model assigns 0.030 to the current mixed response and 0.367 to accumulated tau-related effects. These model decompositions use unobserved quantities. They are not percentages of benefit established in patients.
+**Same gap, different explanation.** At month 36, synaptic preservation assigns 0.015 points to current relief and 0.381 to prior injury avoided. The second model assigns 0.030 to the current mixed response and 0.367 to accumulated tau-related effects. These model decompositions use unobserved quantities. They are not percentages of benefit reported in patients.
 
 ### Where prediction fails
 

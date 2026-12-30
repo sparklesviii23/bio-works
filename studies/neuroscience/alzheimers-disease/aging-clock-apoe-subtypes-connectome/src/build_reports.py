@@ -75,19 +75,19 @@ def build_scorecard(f1, f2, f3, f4, f5) -> str:
 ---
 
 ## Frontier 1: Why Does Age Itself Double Alzheimer's Risk Every ~5 Years?
-- **Proved:** From age 67 to 102, human AD/dementia incidence climbs **{f1['epidemiology_fits']['fold_rise_age_67_to_102']:.0f}×** along a clean Gompertz exponential (`R² = {g['r2_log_space']:.4f}`, doubling time **`{g['doubling_time_yr']:.2f}` yr**). Two physical clocks match it without bending:
+- **Model finding:** From age 67 to 102, human AD/dementia incidence climbs **{f1['epidemiology_fits']['fold_rise_age_67_to_102']:.0f}×** along a clean Gompertz exponential (`R² = {g['r2_log_space']:.4f}`, doubling time **`{g['doubling_time_yr']:.2f}` yr**). Two physical clocks match it without bending:
   - Lysosomal/proteostasis barrier erosion (Kramers escape): `RMSE = {c1['rmse_log']:.3f}`, `R² = {c1['r2_log']:.3f}`, `T_d = {_fmt_td(c1['effective_doubling_yr'])}`.
   - Saturating-removal cellular senescence (Karin & Alon 2019 published human-scaled constants): `RMSE = {c2['rmse_log']:.3f}`, `R² = {c2['r2_log']:.3f}`, `T_d = {_fmt_td(c2['effective_doubling_yr'])}`.
   - APOE genotypes act like a horizontal clock shift without changing the doubling rate: `ε2/ε2 = {sh['e2/e2 (OR=0.13)']:+.1f} yr`, `ε2/ε3 = {sh['e2/e3 (OR=0.34)']:+.1f} yr`, `ε3/ε4 = {sh['e3/e4 (OR=3.20)']:+.1f} yr`, `ε4/ε4 = {sh['e4/e4 (OR=14.9)']:+.1f} yr`.
-- **Disproved:** Pure linear aging (`ΔAIC = +{f1['epidemiology_fits']['delta_aic_linear_minus_gompertz']:.1f}`), neutral mtDNA deletion drift (`RMSE = {c3a['rmse_log']:.3f}`), quadratic arterial stiffening (`RMSE = {c4a['rmse_log']:.3f}`, `T_d = {_fmt_td(c4a['effective_doubling_yr'])}`), and quartic pulse-energy stiffening (`RMSE = {c4b['rmse_log']:.3f}`, `T_d = {_fmt_td(c4b['effective_doubling_yr'])}`).
+- **Inconsistent:** Pure linear aging (`ΔAIC = +{f1['epidemiology_fits']['delta_aic_linear_minus_gompertz']:.1f}`), neutral mtDNA deletion drift (`RMSE = {c3a['rmse_log']:.3f}`), quadratic arterial stiffening (`RMSE = {c4a['rmse_log']:.3f}`, `T_d = {_fmt_td(c4a['effective_doubling_yr'])}`), and quartic pulse-energy stiffening (`RMSE = {c4b['rmse_log']:.3f}`, `T_d = {_fmt_td(c4b['effective_doubling_yr'])}`).
 - **Real human data (DLBS, `N = {wmh['n']}`, ages 21–89):** White-matter lesion burden (`WMH/TIV`) accelerates strongly exponentially (`ΔAIC = +{wmh['delta_aic_lin_minus_exp']:.2f}`, doubling `{wmh['exp_doubling_yr']:.1f}` yr nonlinear / `{wmh['log_WMH_doubling_yr']:.1f}` yr log-fit, `R² = {wmh['log_WMH_r2']:.3f}`, `p = {_fmt_sci(wmh['log_WMH_p'])}`), and cortical thinning favors exponential (`ΔAIC = +{cth['delta_aic_lin_minus_exp']:.2f}`). **Honest null:** population-mean amyloid SUVR does *not* beat linear (`ΔAIC = {amy['delta_aic_lin_minus_exp']:.2f}`).
 - **Still open:** Which clock (lysosomal barrier erosion vs. saturating senescent-cell removal) dominates inside living human brain tissue.
 
 ---
 
 ## Frontier 2: The 3D Atomic Secret of APOE2 & APOE3 Christchurch (`R136S`) + FDA Generic Screen
-- **Proved:** On the real APOE3 crystal (`1NFN`), the Christchurch mutation (`R136S`) drops the local HSPG-binding patch electrostatic potential by **`Δψ = {d_r136s:.3f} k_B T/e`**, versus only **`{d_distal:.3f} k_B T/e`** for a distal `-1` mutation with the exact same global net charge — **`{ratio_f2:.1f}×` stronger locally**. That collapses multivalent HSPG binding by **`{kd['z=4']['APOE3ch_R136S']:.2f}×` (`z=4`)** to **`{kd['z=6']['APOE3ch_R136S']:.2f}×` (`z=6`)**, and in full-length NMR APOE3 (`2L7B`) flips the patch potential from `{dh['APOE3_full_2L7B_WT']['mean_psi_kbt_e']:+.3f}` to `{dh['APOE3_full_2L7B_R136S']['mean_psi_kbt_e']:+.3f} k_B T/e`.
-- **Disproved:** Global net protein charge alone cannot explain APOE3ch protection (distal `-1` shifts `K_d` by only `{kd['z=4']['distal_ctrl']:.2f}×`). Direct polyanionic HSPG blockers fail oral BBB penetration.
+- **Model finding:** On the real APOE3 crystal (`1NFN`), the Christchurch mutation (`R136S`) drops the local HSPG-binding patch electrostatic potential by **`Δψ = {d_r136s:.3f} k_B T/e`**, versus only **`{d_distal:.3f} k_B T/e`** for a distal `-1` mutation with the exact same global net charge — **`{ratio_f2:.1f}×` stronger locally**. That collapses multivalent HSPG binding by **`{kd['z=4']['APOE3ch_R136S']:.2f}×` (`z=4`)** to **`{kd['z=6']['APOE3ch_R136S']:.2f}×` (`z=6`)**, and in full-length NMR APOE3 (`2L7B`) flips the patch potential from `{dh['APOE3_full_2L7B_WT']['mean_psi_kbt_e']:+.3f}` to `{dh['APOE3_full_2L7B_R136S']['mean_psi_kbt_e']:+.3f} k_B T/e`.
+- **Inconsistent:** Global net protein charge alone cannot explain APOE3ch protection (distal `-1` shifts `K_d` by only `{kd['z=4']['distal_ctrl']:.2f}×`). Direct polyanionic HSPG blockers fail oral BBB penetration.
 - **Honest crystal surprise:** In the isolated N-terminal crystal (`1NFO`), APOE2's *static* HSPG-patch potential (`{dh['APOE2_1NFO_WT']['mean_psi_kbt_e']:.3f}`) is **not** lower than APOE3 (`{dh['APOE3_1NFN_WT']['mean_psi_kbt_e']:.3f}`) or APOE4 (`{dh['APOE4_1GS9_WT']['mean_psi_kbt_e']:.3f}`). Real crystal salt bridges (`1NFO` Arg150–Asp154 = `{c2_d['APOE2_1NFO']['150-154']:.2f} Å`; `1NFN` Arg158–Asp154 = `{c2_d['APOE3_1NFN']['158-154']:.2f} Å`; `1GS9` Arg112–Glu109 = `{c2_d['APOE4_1GS9']['112-109']:.2f} Å`) show APOE2's shield likely requires dynamic salt-bridge switching and/or lipidation, not static isolated N-terminal charge reduction.
 - **Live PubChem screen (18 FDA generics, exploratory only):**
   - Top CNS-penetrant computational candidates: **{top_drugs}**.
@@ -97,29 +97,29 @@ def build_scorecard(f1, f2, f3, f4, f5) -> str:
 ---
 
 ## Frontier 3: The Five Hidden Molecular Subtypes of Alzheimer's
-- **Proved:** Anchored to Tijms et al. (*Nature Aging* 2024, `n = 419` AD patients: S1 Hyperplasticity `32.7%`, S2 Innate Immune `29.6%`, S3 RNA Dysreg. `5.7%`, S4 Choroid Plexus `18.6%`, S5 BBB Impairment `13.4%`), pooling heterogeneous subtypes attenuates single-drug slowing by **26–69%**. Best one-size-fits-all therapy hits **`{mt['best_one_size_fits_all_pct']:.1f}%`**, whereas subtype-matched therapy reaches **`{mt['precision_matched_oracle_pct']:.1f}%` (`+{mt['precision_gain_percentage_points']:.1f} pp`)** and avoids backfire (IgG1 `-12%` in S5; broad microglial/C1q block `-6%` in S1). A minimal 4-marker CSF/imaging panel hits **`{clf65:.1f}%`** accuracy at `0.65 SD` assay noise.
-- **Disproved:** The one-size-fits-all AD treatment model.
+- **Model finding:** Anchored to Tijms et al. (*Nature Aging* 2024, `n = 419` AD patients: S1 Hyperplasticity `32.7%`, S2 Innate Immune `29.6%`, S3 RNA Dysreg. `5.7%`, S4 Choroid Plexus `18.6%`, S5 BBB Impairment `13.4%`), pooling heterogeneous subtypes attenuates single-drug slowing by **26–69%**. Best one-size-fits-all therapy hits **`{mt['best_one_size_fits_all_pct']:.1f}%`**, whereas subtype-matched therapy reaches **`{mt['precision_matched_oracle_pct']:.1f}%` (`+{mt['precision_gain_percentage_points']:.1f} pp`)** and avoids backfire (IgG1 `-12%` in S5; broad microglial/C1q block `-6%` in S1). A minimal 4-marker CSF/imaging panel hits **`{clf65:.1f}%`** accuracy at `0.65 SD` assay noise.
+- **Inconsistent:** The one-size-fits-all AD treatment model.
 - **Real human data (DLBS, `n = {dl3['n_older_adults_age60plus']}`, age 60+):** Age-adjusted amyloid, WMH (BBB), CSF/ventricle volume (choroid plexus), and cortical thickness span **`{dl3['effective_dimensionality_participation_ratio']:.2f} / 4.00`** effective independent dimensions — proving real older brains vary along multiple nearly orthogonal biological axes, not a single 1D amyloid line.
 - **Still open:** Prospective CSF/plasma proteomic subtyping of Phase 3 anti-amyloid RCT participants to measure empirical S1–S5 treatment interactions.
 
 ---
 
 ## Frontier 4: Ground Zero Neurons & the Real Day-1 Spine-Collapse Gap
-- **Proved:** Axonal ATP demand per soma volume × pacemaker burden ranks the earliest-hit human nuclei at the very top of fragility relative to L2/3 association neurons:
+- **Model finding:** Axonal ATP demand per soma volume × pacemaker burden ranks the earliest-hit human nuclei at the very top of fragility relative to L2/3 association neurons:
   - **NBM Cholinergic:** **`{neu['NBM Cholinergic']['fragility_rel_L23']:.1f}×`**
   - **LC Noradrenergic:** **`{neu['LC Noradrenergic']['fragility_rel_L23']:.1f}×`**
   - **EC-LII Stellate:** **`{neu['EC-LII Stellate']['fragility_rel_L23']:.1f}×`**
   - **CA1 Pyramidal:** **`{neu['CA1 Pyramidal']['fragility_rel_L23']:.1f}×`**
   - Rank correlation vs. canonical Braak vulnerability: **`ρ = {sp_frag['rho']:+.3f}` (`p = {sp_frag['p']:.4f}`)**. Heavy myelination saves 1-m M1 Betz motor axons **`{f4['ground_zero_neurons']['m1_betz_myelin_savings_pct']:.1f}%`** of ATP.
-- **Disproved:** Pure "axon length alone" (`ρ = {sp_len['rho']:+.3f}`, `p = {sp_len['p']:.3f}`). And in real Edinburgh Day-1 slice data (`{ed['n_spines_total']}` spines, `{ed['n_animals']}` mice), the clean-start slow-pruning null (`H1`) fails badly (LOAO log-loss **`{m_map['H1_clean_start_slow_pruning_null']['loao_logloss']:.3f}`**, AUROC `{m_map['H1_clean_start_slow_pruning_null']['loao_auroc']:.3f}`).
+- **Inconsistent:** Pure "axon length alone" (`ρ = {sp_len['rho']:+.3f}`, `p = {sp_len['p']:.3f}`). And in real Edinburgh Day-1 slice data (`{ed['n_spines_total']}` spines, `{ed['n_animals']}` mice), the clean-start slow-pruning null (`H1`) fails badly (LOAO log-loss **`{m_map['H1_clean_start_slow_pruning_null']['loao_logloss']:.3f}`**, AUROC `{m_map['H1_clean_start_slow_pruning_null']['loao_auroc']:.3f}`).
 - **Real mouse data (Edinburgh):** Baseline depleted churn is **`{ed['day1_loss_depleted_churn']*100:.1f}%`** vs. Aβ+ total loss **`{ed['day1_loss_abeta_pos']*100:.1f}%`** (**`+{ed['abeta_excess_pp']:.1f} pp`** Aβ excess). Astrocyte contact in Aβ+ reduces loss by **`{ed['astrocyte_rescue_in_abeta_pos']['reduction_pp']:.1f} pp`** (`p = {_fmt_sci(ed['astrocyte_rescue_in_abeta_pos']['fisher_p'])}`). The full competing-risk model (`H4`: Aβ + pre-existing PS + 2 h PS surge + astrocyte contact) wins LOAO CV (`log-loss = {m_map['H4_full_competing_risk']['loao_logloss']:.4f}`, modest **AUROC = `{m_map['H4_full_competing_risk']['loao_auroc']:.3f}`** — honestly far from deterministic!).
 - **Still open:** Dual-color live imaging separating physical spine elimination from temporary optical invisibility inside the first 24 h.
 
 ---
 
 ## Frontier 5: Brain Power-Grid Percolation & Early-Warning Flickers
-- **Proved:** On the real **`{ac['n_nodes']}`-region human structural connectome** (`{ac['n_edges_backbone']}` backbone edges), removing nodes in peripheral AD-tau order stays buffered until **`f₅₀ = {ac['A2_AD_tau_order']['f_50']:.3f}`** (`32.4%` removed) — explaining the long silent preclinical phase. By contrast, attacking hubs cuts global efficiency in half at **`f₅₀ = {ac['A3_hub_attack']['f_50']:.3f}`** (`11.8%`), and a **hub-seeded Motter–Lai cascade collapses 50% efficiency at just `f₅₀ = {ac['A4b_hub_cascade']['f_50_seed_frac']:.4f}`** (just **2 hub nodes = 2.9%** seed loss triggers cascade to `{ac['A4b_hub_cascade']['total_removed_frac'][1]*100:.1f}%` removed, efficiency `{ac['A4b_hub_cascade']['eff'][1]:.3f}`!). Random loss sits in between at **`f₅₀ = {ac['A1_random']['f_50']:.3f}`** (`23.5%`).
-- **Disproved:** Linear cognition-vs-loss scaling fails sharply under hub and cascading failure.
+- **Model finding:** On the real **`{ac['n_nodes']}`-region human structural connectome** (`{ac['n_edges_backbone']}` backbone edges), removing nodes in peripheral AD-tau order stays buffered until **`f₅₀ = {ac['A2_AD_tau_order']['f_50']:.3f}`** (`32.4%` removed) — explaining the long silent preclinical phase. By contrast, attacking hubs cuts global efficiency in half at **`f₅₀ = {ac['A3_hub_attack']['f_50']:.3f}`** (`11.8%`), and a **hub-seeded Motter–Lai cascade collapses 50% efficiency at just `f₅₀ = {ac['A4b_hub_cascade']['f_50_seed_frac']:.4f}`** (just **2 hub nodes = 2.9%** seed loss triggers cascade to `{ac['A4b_hub_cascade']['total_removed_frac'][1]*100:.1f}%` removed, efficiency `{ac['A4b_hub_cascade']['eff'][1]:.3f}`!). Random loss sits in between at **`f₅₀ = {ac['A1_random']['f_50']:.3f}`** (`23.5%`).
+- **Inconsistent:** Linear cognition-vs-loss scaling fails sharply under hub and cascading failure.
 - **Real human data (DLBS, `N = {dl5['n_cross_sectional']}`):** Cortical thickness predicts memory (`r = {dl5['linear_thick_to_mem']['r']:.3f}`, `p = {_fmt_sci(dl5['linear_thick_to_mem']['p'])}`), and a **plateau-plus-cliff hinge at `{dl5['hinge_cliff_thick_to_mem']['xc']:.2f} mm`** decisively beats linear regression (**`ΔAIC = +{dl5['delta_aic_lin_minus_hinge']:.2f}`**). **Honest null:** among intact W1 adults (`n = {dl5['longitudinal_intact_W1_to_W3']['n']}`), age-adjusted baseline thickness heterogeneity (CV) did *not* predict W1→W3 decline (`r = {cv5['partial_r_age_adj']:.3f}`, `p = {cv5['p']:.3f}`).
 - **Still open:** Prospective resting-state fMRI/EEG autocorrelation (critical slowing-down) monitoring in asymptomatic Aβ+ adults to test whether network flicker predicts MCI conversion years in advance.
 """
@@ -233,7 +233,7 @@ Beyond synaptic hysteresis and anti-amyloid trial design, five fundamental myste
 \end{{abstract}}
 
 \section{{Overview and Epistemic Scope}}
-Each frontier was solved strictly sequentially, audited against real public data, and distilled into testable predictions. No synthetic placeholder values or fabricated wet-lab numbers are used. Real-data limitations—including isolated crystal artifacts for \textit{{APOE}} $\varepsilon$2, non-exponential population-mean amyloid SUVR in DLBS, modest single-spine predictability in Edinburgh Day-1 slices, and null baseline thickness-CV prediction in intact DLBS adults—are reported alongside positive findings.
+Each frontier was analyzed strictly sequentially, audited against real public data, and distilled into testable predictions. No synthetic placeholder values or fabricated wet-lab numbers are used. Real-data limitations—including isolated crystal artifacts for \textit{{APOE}} $\varepsilon$2, non-exponential population-mean amyloid SUVR in DLBS, modest single-spine predictability in Edinburgh Day-1 slices, and null baseline thickness-CV prediction in intact DLBS adults—are reported alongside positive findings.
 
 \section{{Frontier 1: The Aging-Clock Mystery}}
 Human AD/dementia incidence from age 67 to 102 (Jorm \& Jolley 1998; Corrada et al.\ 2010) climbs \textbf{{{f1['epidemiology_fits']['fold_rise_age_67_to_102']:.0f}$\times$}} and obeys a pure Gompertz exponential with doubling time $T_d = {g['doubling_time_yr']:.2f}$~yr ($R^2 = {g['r2_log_space']:.4f}$ in log-incidence space; Weibull comparison $\Delta\mathrm{{AIC}} = {f1['epidemiology_fits']['delta_aic_weibull_minus_gompertz']:.2f}$, linear null rejected by $\Delta\mathrm{{AIC}} = +{f1['epidemiology_fits']['delta_aic_linear_minus_gompertz']:.1f}$). Mapped onto the Gompertz slope $\alpha = {g['alpha_per_yr']:.4f}$~yr$^{{-1}}$, \textit{{APOE}} genotypes act as exact horizontal age shifts: $\varepsilon2/\varepsilon2$ ($+{sh['e2/e2 (OR=0.13)']:.1f}$~yr), $\varepsilon2/\varepsilon3$ ($+{sh['e2/e3 (OR=0.34)']:.1f}$~yr), $\varepsilon3/\varepsilon4$ (${sh['e3/e4 (OR=3.20)']:.1f}$~yr), and $\varepsilon4/\varepsilon4$ (${sh['e4/e4 (OR=14.9)']:.1f}$~yr).
@@ -363,7 +363,7 @@ Taken together, AD behaves as a coupled multi-scale failure: exponential aging c
 \begin{{figure}}[h]
 \centering
 \includegraphics[width=0.95\textwidth]{{../figures/F6_five_frontiers_synthesis.pdf}}
-\caption{{Cross-frontier synthesis dashboard summarizing verified theorems, disproved hypotheses, real human/mouse anchors, and remaining open experiments.}}
+\caption{{Cross-frontier synthesis dashboard summarizing model derivations, challenged hypotheses, real human/mouse anchors, and remaining open experiments.}}
 \end{{figure}}
 
 \paragraph{{Priority wet-lab and clinical checks.}}
@@ -405,7 +405,7 @@ End-to-end biophysical modeling and real-data testing across five open frontiers
 | --- | --- |
 | `interactive/five_frontiers_lab.html` | Single-file offline interactive explorer (zero CDNs) |
 | `paper/alzheimer_five_frontiers.pdf` | Compiled research paper with 6 vector PDF figures |
-| `paper/SUMMARY.md` | Concise summary of established bounds, falsified hypotheses, and open tests |
+| `paper/SUMMARY.md` | Concise summary of computed bounds, hypotheses inconsistent with model or data, and open tests |
 | `figures/F1_*.pdf` – `F6_*.pdf` | Vector SVG + PDF figures for all 5 frontiers + synthesis |
 | `results/*.json` | Structured, finite-JSON outputs and PubChem cache |
 | `audit/independent_verify.py` | Integrity, JSON-purity, zero-CDN, and disk-budget (`< 30 MB`) audit |

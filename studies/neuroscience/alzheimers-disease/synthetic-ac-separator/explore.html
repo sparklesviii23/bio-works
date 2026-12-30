@@ -484,7 +484,7 @@ function records(){
   }
   p.finish(z);
   const names={cdr:"CDR-SB points, rounded to the nearest half point. Higher is worse.",digital:"Digital score in point-equivalents. Higher is better.",weekly:"Weekly digital score in point-equivalents. Higher is better.",rapid:"Hypothetical rapid readout in units of full modulation."};
-  $("recordNote").textContent=(names[name]||"Illustrative signed change index in percentage points with assumed gain and delay. These are simulated values, with no established conversion to a human biomarker.")+" A, B and C reuse the same person and noise to show what only the mechanism changes.";
+  $("recordNote").textContent=(names[name]||"Illustrative signed change index in percentage points with assumed gain and delay. These are simulated values, with no validated conversion to a human biomarker.")+" A, B and C reuse the same person and noise to show what only the mechanism changes.";
   $("recordTable").innerHTML='<table><thead><tr><th>Day</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody>'+record.map(row=>"<tr>"+row.map((x,j)=>"<td>"+(x==null?"Missing":fmt(x,j?3:1))+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
 }
 

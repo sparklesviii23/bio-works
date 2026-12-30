@@ -73,7 +73,7 @@
 
 [OBSERVED BIOCHEMISTRY] [Sakai et al.](https://pubmed.ncbi.nlm.nih.gov/36565118/) describe a cross-sectional study of 15 CAA-ri and 15 Alzheimer disease with CAA cases. Pretreatment medians did not differ significantly from the Alzheimer disease with CAA comparison (7,669 and 355 pg/mL, P = 0.345 and 0.760). Post-treatment versus pretreatment P values were 0.056 for Aβ40 and 0.006 for Aβ42.
 
-[INFERRED PHYSICAL BOUND] The medians compare stages, without a paired trajectory established by the abstract. A spinal-fluid concentration depends on production, binding, transport to the sample site and clearance. A low downstream concentration could accompany upstream retention. The tissue findings preclude equating spontaneous illness with an experiment in which endogenous plaque mobilization was held at zero.
+[INFERRED PHYSICAL BOUND] The medians compare stages, without a paired trajectory shown by the abstract. A spinal-fluid concentration depends on production, binding, transport to the sample site and clearance. A low downstream concentration could accompany upstream retention. The tissue findings preclude equating spontaneous illness with an experiment in which endogenous plaque mobilization was held at zero.
 
 ## 4. Does response to steroids settle the order?
 

@@ -4,7 +4,7 @@ Observe how quickly a score changes when exposure rises and falls. At the same e
 
 **Takeaway.** Match the input on the outward and return legs, compare local rates, then inspect a low plateau. Entire cycles can have identical total benefit under A and C even when the path between the endpoints separates them perfectly in the absence of noise.
 
-These are mathematical results for synthetic experiments. They do not determine the mechanism in any person. A signal in a biomarker only transfers to these conclusions if its relationship to the modeled state is established.
+These are mathematical results for synthetic experiments. They do not determine the mechanism in any person. A signal in a biomarker only transfers to these conclusions if its relationship to the modeled state is validated.
 
 ## 1. Definitions and scope
 
@@ -297,5 +297,5 @@ From the experiment directory run
 python -B proof/check.py
 ```
 
-The check uses the installed Lean 4.34.0-rc1 compiler and prebuilt Mathlib. It performs no dependency installation or project build. On another machine set `SEPARATOR_LEAN` to the compatible Lean executable and `SEPARATOR_PACKAGES` to the prebuilt packages directory with each package's `.lake/build/lib/lean` inside. The checker sends each source directly to Lean with warnings treated as errors, inspects the dependencies of all 113 theorems, and accepts only the standard foundational dependencies `propext`, `Classical.choice` and `Quot.sound`. Numerical checks independently evaluate timing constants, two-channel cancellation, the mismatch boundary, the speed-band margin and the return example. No claims about patient data, simulated accuracy, power, proxy validity or realized effective-input schedules are proved by these files.
+The check uses the installed Lean 4.34.0-rc1 compiler and prebuilt Mathlib. It performs no dependency installation or project build. On another machine set `SEPARATOR_LEAN` to the compatible Lean executable and `SEPARATOR_PACKAGES` to the prebuilt packages directory with each package's `.lake/build/lib/lean` inside. The checker sends each source directly to Lean with warnings treated as errors, inspects the dependencies of all 113 theorems, and accepts only the standard foundational dependencies `propext`, `Classical.choice` and `Quot.sound`. Numerical checks independently evaluate timing constants, two-channel cancellation, the mismatch boundary, the speed-band margin and the return example. No claims about patient data, simulated accuracy, power, proxy validity or realized effective-input schedules are derived by these files.
 

@@ -89,7 +89,7 @@
 
 [IN-SILICO SIMULATION] Cross 121 timing pairs with x in .0005, .002, .01, .04, .08, removable fraction .35, .65, .95, recovery half-time 1 or 24 hours and peak relief .3, .6, .9. The 10,890 settings use exact exponentials within midpoint blocks of 1/8 and 1/16 month. At each visit set W = Nₜ(s꜀−sₜ) and B = (1−s꜀)(Nₜ−N꜀). The independent step test compares against a full matrix exponential. The [refit](dynamics/results/original_generator.csv) with linked clocks gives best shares 83.5% and 58.9%, with ranges 76–91% and 47–75%. Separate timing gives 3.5–94.5% and 1.2–84.7%. After removing the external comparison too, support reaches **both endpoints of the input grid** at both visits, 3.5–97.0% and 1.2–91.1%. Pure mechanisms were absent from this grid before seeing the data. Halving the time step moves each best 18-month share by less than 0.2 percentage points.
 
-### What can be proved without those clocks?
+### What can be bounded without those clocks?
 
 [INFERRED PHYSICAL BOUND] Suppose, much more restrictively, that the saved component stays constant, the awake component retains a fraction r and comparison groups remain unbiased. The gap ratio L satisfies L = 1−F(1−r). Then F = (1−L)/(1−r). At r=0, the CDR-SB point ratios imply F=3.5% at F90 and 23.3% at return. Their disagreement and the selected samples caution against treating them as one exact trajectory. Under assumed within-person correlation .5, Fieller inversion allows 0–90.1% and 0–100%, respectively. Let just 10% of the awake effect persist at F90 and its range also reaches 100%. The 90-day result is fragile to a 10% SE change. [Conditional inversion](dynamics/results/conditional.csv) · [Six off-treatment checks](pauses/results/retention.csv).
 

@@ -83,7 +83,7 @@ The [AuTonomy trial, NCT04619420](https://clinicaltrials.gov/study/NCT04619420?t
 | Primary iADRS-MCI benefit, points (95% interval) | +1.00 [−2.01, +4.08] | 0.00 [−3.09, +3.04] |
 | CDR-SB benefit, points (95% interval) | +0.33 [−0.22, +0.89] | −0.14 [−0.70, +0.42] |
 
-Free tau measured in cerebrospinal fluid fell, with just **5, 10 and 12 people** contributing those changes in the two treatment groups and placebo respectively. The clinical analyses had many more contributors. Neither dose established clinical benefit. An antibody can reduce free measurable protein by binding it. This trial did not verify blockade of the proposed intracellular event at a synapse or independently manipulate amyloid. [Inputs](patients.csv) · [Contrasts](results/patients.csv)
+Free tau measured in cerebrospinal fluid fell, with just **5, 10 and 12 people** contributing those changes in the two treatment groups and placebo respectively. The clinical analyses had many more contributors. Neither dose reported clinical benefit. An antibody can reduce free measurable protein by binding it. This trial did not verify blockade of the proposed intracellular event at a synapse or independently manipulate amyloid. [Inputs](patients.csv) · [Contrasts](results/patients.csv)
 
 There is independent evidence that some tau species can be toxic. [Ondrejcak et al. (2025), Figures 3–4](https://doi.org/10.1007/s00401-025-02897-0) found that antibodies against particular tau fragments prevented or reversed impaired synaptic plasticity caused by material from human brains in a **rat** assay. This establishes biological plausibility for toxic human tau. It cannot show when that tau became harmful or whether amyloid generated it during the acute response.
 

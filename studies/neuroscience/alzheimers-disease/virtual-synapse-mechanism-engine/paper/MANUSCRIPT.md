@@ -22,7 +22,7 @@
 
 ## Scope of inference
 
-- **Tier 1 · Established physics and known biology.** This includes charge conservation, stoichiometric accounting, reported proteins and findings in the specific preparations cited. See the [physical source ledger](PHYSICAL_SOURCES.md) and [biological source ledger](BIOLOGICAL_SOURCES.md). Findings from an animal or a purified pump retain that scope.
+- **Tier 1 · Reported physics and known biology.** This includes charge conservation, stoichiometric accounting, reported proteins and findings in the specific preparations cited. See the [physical source ledger](PHYSICAL_SOURCES.md) and [biological source ledger](BIOLOGICAL_SOURCES.md). Findings from an animal or a purified pump retain that scope.
 - **Tier 2 · Coupled model, mathematical consequences and empirical reanalysis.** All equations used to approximate unresolved rates, all simulated trajectories, numerical cutoffs, new summaries of public data, functional sketches and proof applications in this manuscript have this status unless explicitly marked Tier 1. This includes the proposed ANO3 coupling based on a [preprint](https://pubmed.ncbi.nlm.nih.gov/42427633/).
 - **Tier 3 · Required new operator.** Admission would require a demonstrated obstruction in a specified admissible class, elimination of plausible known implementations and observation errors, and a necessary quantitative correction. The admitted set here is empty.
 
@@ -245,7 +245,7 @@ Across 60 perturbations of load, activity half-time and clearance strength, 49 c
 
 We copied the full state just before restart and continued the pause in one branch. At day 1.5, with 5 nM nominal Aβ, gain in the restarted branch was **-3.44 percentage points relative to early pause but +15.54 points relative to continued pause**. The first contrast describes incomplete recovery relative to an earlier state. Only the second compares alternative actions at the same time under these equations. The negative reading against early pause cannot by itself establish that resuming clearance caused harm.
 
-We then made the external drive revisit an earlier binding level in the same contact. At 1.338 min into the return pulse, both readings had 5.366% occupied sites. Gain rose by 19.88 points and electrical charge by 19.60 points of control. Of 512 broad parameter draws, 219 retained measurable pairs. A conservative bound covering the entire intervening pulse established separation in 207. See [interval proofs, missing endpoints and sensitivity](RETURN_TESTS.md).
+We then made the external drive revisit an earlier binding level in the same contact. At 1.338 min into the return pulse, both readings had 5.366% occupied sites. Gain rose by 19.88 points and electrical charge by 19.60 points of control. Of 512 broad parameter draws, 219 retained measurable pairs. A conservative bound covering the entire intervening pulse reported separation in 207. See [interval proofs, missing endpoints and sensitivity](RETURN_TESTS.md).
 
 ![Paired comparisons after restart and the equal-binding return](../figures/Fig12_return.svg)
 

@@ -1,6 +1,6 @@
 # Complete model equations and numerical conventions
 
-This technical supplement belongs to the [manuscript](MANUSCRIPT.md). **Tier 1** denotes the conservation identities and established physical quantities. **Tier 2** denotes all numerical parameterizations, mappings and simulated states. The expressions below come from the same scalar functions used by the compiled solver. The [state dictionary](MANUSCRIPT.md#state-and-input-dictionary) gives units and initial values. [Source anchors](PHYSICAL_SOURCES.md) distinguish measured scales from model choices.
+This technical supplement belongs to the [manuscript](MANUSCRIPT.md). **Tier 1** denotes the conservation identities and reported physical quantities. **Tier 2** denotes all numerical parameterizations, mappings and simulated states. The expressions below come from the same scalar functions used by the compiled solver. The [state dictionary](MANUSCRIPT.md#state-and-input-dictionary) gives units and initial values. [Source anchors](PHYSICAL_SOURCES.md) distinguish measured scales from model choices.
 
 ## How to read the equations
 

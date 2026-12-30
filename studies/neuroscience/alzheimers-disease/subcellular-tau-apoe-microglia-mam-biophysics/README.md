@@ -1,6 +1,6 @@
 # Subcellular AD Biophysics: Cryo-EM Tau Strains, LLPS, Endosomal APOE, Microglial Lipid Choke, MAMs, γ-Secretase & Endosomal Escape
 
-All **8 open lab-based / preclinical theoretical problems** of Alzheimer's disease — solved sequentially with competing hypotheses, adversarial falsification sweeps, real cryo-EM/crystal PDBs, Edinburgh spines, 414 human brain transcriptomes, and **17 logged taste & design decisions**.
+All **8 open lab-based / preclinical theoretical problems** of Alzheimer's disease — analyzed sequentially with competing hypotheses, adversarial falsification sweeps, real cryo-EM/crystal PDBs, Edinburgh spines, 414 human brain transcriptomes, and **17 logged taste & design decisions**.
 
 | # | Problem | Headline Result |
 | ---: | :--- | :--- |

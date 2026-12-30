@@ -18,7 +18,7 @@
 
 ## Was a microglial process present at the moment of disappearance?
 
-[OBSERVED NEURON/PRECLINICAL] [Weinhard et al., Fig. 6a–c, PMID 29581545](https://pmc.ncbi.nlm.nih.gov/articles/PMC5964317/#Fig6) plotted all 31 selected spines contacted at least once in four developing mouse hippocampal slice cultures. These are ex vivo timelines. The text reports three disappearing established spines and four transient spines. The authors report similar disappearance percentages for established spines in the contacted group and nearby uncontacted comparison (10% vs 11%).
+[OBSERVED NEURON/PRECLINICAL] [Weinhard et al., Fig. 6a–c, PMID 29581545](https://pmc.ncbi.nlm.nih.gov/articles/PMC5964317/#Fig6) plotted all 31 selected spines contacted at least once in four developing mouse hippocampal slice cultures. These are ex vivo timelines. The text reports three disappearing reported spines and four transient spines. The authors report similar disappearance percentages for reported spines in the contacted group and nearby uncontacted comparison (10% vs 11%).
 
 [INFERRED BOUND] Reading the [published timelines, PDF p. 8](sources/PMC5964317.1.pdf#page=8) yields 174 red segments and seven disappearance marks. **Zero marks overlap contact.** The interval from the end of the last red segment to the disappearance mark was roughly 3–130 minutes, median 30. One of seven was within five minutes, two within 15 and six within 60. The other 24 rows terminate at 120 or 180 minutes without a disappearance mark. These are censored observations. This distribution conditions on observed disappearance and prior contact. It measures neither time from silencing nor a causal latency. [Segments](data/contacts.csv) · [Spines](data/spines.csv) · [Row calculations](results/timing.csv)
 

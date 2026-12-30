@@ -81,7 +81,7 @@ $$
 
 Any matching in the complement extends to $K$ pairs in the full rectangle. A maximal count of non-hits therefore leaves exactly the stated minimum. Avoiding bad assignments instead and making every missing eligible outcome favorable gives the upper limit. Summing over blocks preserves attainability because blocks share no rows or readings. The maximum using only assigned successful readings in the slice-only analysis is 38. The larger upper limit includes missing outcomes. Restricting pairing by proximity can widen the interval because the number of assignments drops from 330 to 318. This changes which missing outcomes are free.
 
-We solved the original problem by linear assignment. The independent graph audit recomputes all 132 saved primary-band blocks across both arms and both directions, including their union. It uses only interval ranks and block sizes. The slice-only lower limit stays at zero even with the widest tested band.
+We computed the linear-assignment bound. The independent graph audit recomputes all 132 saved primary-band blocks across both arms and both directions, including their union. It uses only interval ranks and block sizes. The slice-only lower limit stays at zero even with the widest tested band.
 
 ## A separate test of the astrocyte hypothesis
 

@@ -2,7 +2,7 @@
 
 [Open the offline lab](lab.html) · [Read the five-page mathematical study](second_wave.pdf) · [Check the human evidence](EVIDENCE.md) · [Inspect the vessel equations](micro/METHODS.md)
 
-**What can be solved?** Under explicit conditions, recurrence separates persistent susceptibility from uniform acquired protection. The published counts lack the exposure histories, matched comparison group and observation windows needed to decide which biology dominates. A lower second peak by itself cannot establish healing.
+**What can be resolved within the model?** Under explicit conditions, recurrence separates persistent susceptibility from uniform acquired protection. The published counts lack the exposure histories, matched comparison group and observation windows needed to decide which biology dominates. A lower second peak by itself cannot establish healing.
 
 ## Explore the experiments
 

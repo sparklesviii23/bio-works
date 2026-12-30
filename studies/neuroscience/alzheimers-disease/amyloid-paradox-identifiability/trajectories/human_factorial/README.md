@@ -24,7 +24,7 @@ I digitized the figure and checked the four means against its 16 plotted symbols
 
 ## Comparing the real four groups with the simulator
 
-I reran the [same four-arm model](../factorial/model.py) with matched single-treatment responses. I held the modeled harmful tau activity identical in the tau-only and combined arms. I used the model’s ratio of amyloid effects with and without this constraint, scaled by the measured 15.96-point loss with tau present. **This tests response patterns only.** Avoiding exposure in a culture differs from reversing established disease. The code never converts an hour of calcium activity to a clinical time course or a spinal fluid concentration.
+I reran the [same four-arm model](../factorial/model.py) with matched single-treatment responses. I held the modeled harmful tau activity identical in the tau-only and combined arms. I used the model’s ratio of amyloid effects with and without this constraint, scaled by the measured 15.96-point loss with tau present. **This tests response patterns only.** Avoiding exposure in a culture differs from reversing reported disease. The code never converts an hour of calcium activity to a clinical time course or a spinal fluid concentration.
 
 | Assumption | Response retained | Predicted loss with tau held fixed |
 |---|---:|---:|

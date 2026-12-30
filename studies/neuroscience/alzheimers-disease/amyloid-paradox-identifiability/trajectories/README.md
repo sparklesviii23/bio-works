@@ -57,7 +57,7 @@ The first five gaps are approximate differences between marker centers on the [s
 
 ### Why there is a bound
 
-For each person, assume identical initial states under the two potential assignments, constant nonnegative coefficients, a linear clinical readout and a nonnegative, nondecreasing treatment-induced gap in effective amyloid input, q(t). Neither the existence of this input nor its equivalence to measured plaque burden is established by PET. In the model, with U the difference in tau and B the difference in cumulative clinical loss,
+For each person, assume identical initial states under the two potential assignments, constant nonnegative coefficients, a linear clinical readout and a nonnegative, nondecreasing treatment-induced gap in effective amyloid input, q(t). Neither the existence of this input nor its equivalence to measured plaque burden is validated by PET. In the model, with U the difference in tau and B the difference in cumulative clinical loss,
 
 ```text
 U′ = α q(t) + λ U        B′ = β U        U(0) = B(0) = 0 .

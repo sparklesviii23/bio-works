@@ -156,7 +156,7 @@ def build_readme(ps: list[dict], dec: list[dict]) -> str:
     p1, p2, p3, p4, p5, p6, p7, p8 = ps
     return f"""# Alzheimer's Nanoscale Biophysics Lab (`alzheimer-nanoscale-biophysics`)
 
-All **8 open lab-based / preclinical theoretical problems** of Alzheimer's disease — solved sequentially with competing hypotheses, adversarial falsification sweeps, real cryo-EM/crystal PDBs, Edinburgh spines, 414 human brain transcriptomes, and **{len(dec)} logged taste & design decisions**.
+All **8 open lab-based / preclinical theoretical problems** of Alzheimer's disease — analyzed sequentially with competing hypotheses, adversarial falsification sweeps, real cryo-EM/crystal PDBs, Edinburgh spines, 414 human brain transcriptomes, and **{len(dec)} logged taste & design decisions**.
 
 | # | Problem | Headline Result |
 | ---: | :--- | :--- |

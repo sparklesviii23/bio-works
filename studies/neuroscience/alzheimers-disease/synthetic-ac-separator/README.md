@@ -83,7 +83,7 @@ The [complete scorecard](docs/scorecard.md) gives A/C and three-way accuracy, pa
 
 ## What breaks the design?
 
-The main assumption is a fast, calibrated measure of the **rate of protection**. The reference instrument has a 0.75-day response half-time and noise SD equal to 0.8 times the full change. None of the four named measures in the [evidence review](evidence/README.md) is established here as such an instrument. The model includes illustrative plasma p-tau217, plasma GFAP, CSF YWHAG:NPTX2 and TMS-EEG P30 channels. Their assumed timings and gains are not measured test performance.
+The main assumption is a fast, calibrated measure of the **rate of protection**. The reference instrument has a 0.75-day response half-time and noise SD equal to 0.8 times the full change. None of the four named measures in the [evidence review](evidence/README.md) is validated here as such an instrument. The model includes illustrative plasma p-tau217, plasma GFAP, CSF YWHAG:NPTX2 and TMS-EEG P30 channels. Their assumed timings and gains are not measured test performance.
 
 - **Remove the sensor.** At the same 12 dates, digital readings alone gave [43.2–45.2%](results/channels.csv) three-way accuracy. The sensor alone nearly matched the paired result.
 - **Measure only exposure.** The rapid-only rules return exactly 50% for A/C and 33⅓% for all three. A hidden measurement delay that makes C copy A also gives 50% A/C.
@@ -92,7 +92,7 @@ The main assumption is a fast, calibrated measure of the **rate of protection**.
 - **Share an error across people.** A visit-specific measurement shift with SD 0.20 shared by the whole group reduced the lowest three-way accuracy at 128 to 81.5%. Splitting those same people across 16 independently drifting batches gave 98.1%. [Batch and timing experiment](docs/compact.md)
 - **Check the delay independently.** Under a three-day sensor delay, replacing the incorrect reference calibration with one learned from separate, correctly specified simulations raised the worst-speed paired result from 62.4% to 96.0% at 256. With indistinguishable rapid A and C, the paired A/C result still reached only about 53% in the hardest case. [Calibration experiment](results/recalibrated.csv)
 
-## What is proved?
+## What do the model bounds show?
 
 The [113 checked mathematical results](proof/README.md) include the signed area and the necessary initial conditions. With a nonconstant closed excursion, a time-invariant direct effect retraces its curve and has zero area. A linear lag from equilibrium or on a periodic orbit has strictly positive area. A retained, saturated rate has zero area too and stays high on a low plateau. The plateau supplies the missing distinction. These statements concern a true effective input and a true local benefit rate. A delayed or time-dependent measurement can generate its own loop.
 

@@ -6,7 +6,7 @@
 
 [IN-SILICO SIMULATION] With 19 opportunities carrying constant risk within each of 13 starting groups, the same final totals predict **81.06** early cases. The difference is **177.94**. The original groups already included superficial siderosis, a sign of previous bleeding, alongside microbleeds and APOE ε4. In a balanced scenario, adding starting plaque levels, blood pressure and antihypertensive use changes the expectation to **81.99**.
 
-[INFERRED BOUND] If the extra factors can change full-course odds by at most 3.91-fold within a group, the ceiling is **84.69**, closing at most 2.04% of the discrepancy. That cap is an explicit assumption. Published summaries do not show how all these factors occur together. Antithrombotic use includes later exposure and cannot be treated as an established independent baseline predictor. [Baseline audit and proof](BASELINE.md)
+[INFERRED BOUND] If the extra factors can change full-course odds by at most 3.91-fold within a group, the ceiling is **84.69**, closing at most 2.04% of the discrepancy. That cap is an explicit assumption. Published summaries do not show how all these factors occur together. Antithrombotic use includes later exposure and cannot be treated as an reported independent baseline predictor. [Baseline audit and proof](BASELINE.md)
 
 ![Comparison of pooled early counts and FDA first detections by prior infusion](figures/01_gap.png)
 

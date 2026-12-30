@@ -4,7 +4,7 @@
 
 The [source ledger and replay code](../src/biological_sources.py) record the observations, their limits, the twelve questions and the aggregate calculations. The [physical ledger](PHYSICAL_SOURCES.md) covers the scales and transport laws. Three distinctions determine what these studies can support.
 
-- **Tier 1 · Established physics and known biology** covers reported measurements or recognized mechanisms in the named preparation. A reported observation can be specific to the preparation.
+- **Tier 1 · Reported physics and known biology** covers reported measurements or recognized mechanisms in the named preparation. A reported observation can be specific to the preparation.
 - **Tier 2 · Model mechanism or gap** covers translation between preparations, all numerical thresholds selected for a simulation, and the independent analyses here. A provisional ANO3 coupling based on a [preprint](https://pubmed.ncbi.nlm.nih.gov/42427633/) is included at this level.
 - **Tier 3 · Theoretical molecular prediction** would require additional evidence. These records establish no need for a new protein.
 

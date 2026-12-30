@@ -40,7 +40,7 @@ For a proposed upper bound $J_{max}$ and target steady deficit $\Delta C>0$, any
 
 **Tier 2.** A published simulation yielded similar electrical losses after changes in alignment, transmitter content or receptor packing [P16](https://pmc.ncbi.nlm.nih.gov/articles/PMC6070337/). A smaller response by itself therefore cannot identify physical elimination. Likewise, purified ATP11A and ATP11C have different ATP sensitivities [P60–P62](https://doi.org/10.1038/s41598-018-29108-z). Under the simple saturation law $v/V_{max}=c/(K_m+c)$, at $c=0.5$ mM a calculation gives about 71% for ATP11A and 26% for ATP11C. Those are illustrative normalized hydrolysis rates. The endogenous mix of enzymes, local membrane composition and lipid transport per ATP remain open.
 
-**Tier 2.** ANO3 is TMEM16C. The mouse TMEM16F result [P64](https://elifesciences.org/articles/44365) concerns ANO6, a different protein. A provisional ANO3–ITPR1 connection [P65](https://doi.org/10.64898/2026.06.26.734915) is a reason to compare signaling models. Importing the ANO6 calcium affinity as an established ANO3 parameter would conflate the two.
+**Tier 2.** ANO3 is TMEM16C. The mouse TMEM16F result [P64](https://elifesciences.org/articles/44365) concerns ANO6, a different protein. A provisional ANO3–ITPR1 connection [P65](https://doi.org/10.64898/2026.06.26.734915) is a reason to compare signaling models. Importing the ANO6 calcium affinity as an reported ANO3 parameter would conflate the two.
 
 ## Source ledger
 

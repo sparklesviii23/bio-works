@@ -13,7 +13,7 @@ End-to-end biophysical modeling and real-data testing across five open frontiers
 | --- | --- |
 | `interactive/five_frontiers_lab.html` | Single-file offline interactive explorer (zero CDNs) |
 | `paper/alzheimer_five_frontiers.pdf` | Compiled research paper with 6 vector PDF figures |
-| `paper/SUMMARY.md` | Concise summary of established bounds, falsified hypotheses, and open tests |
+| `paper/SUMMARY.md` | Concise summary of computed bounds, hypotheses inconsistent with model or data, and open tests |
 | `figures/F1_*.pdf` – `F6_*.pdf` | Vector SVG + PDF figures for all 5 frontiers + synthesis |
 | `results/*.json` | Structured, finite-JSON outputs and PubChem cache |
 | `audit/independent_verify.py` | Integrity, JSON-purity, zero-CDN, and disk-budget (`< 30 MB`) audit |

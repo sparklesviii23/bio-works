@@ -27,7 +27,7 @@
 | Half, β = 0.5 | 13.60 pp | 1.82 to 25.38 |
 | One for one, β = 1 | 17.47 pp | 3.70 to 31.24 |
 
-[INFERRED BOUND] To explain the central values entirely through starting activity, each extra control point would have to predict **1.26 fewer points after exposure**. Such an inverted response is logically possible. No such slope is established in these cultures. With sampling error, even a flat true response is compatible with the exposed means. Intervals assume independent arm means and a fixed slope. [Calculations](results/contrasts.csv) · [Slope sweep](results/slopes.csv)
+[INFERRED BOUND] To explain the central values entirely through starting activity, each extra control point would have to predict **1.26 fewer points after exposure**. Such an inverted response is logically possible. No such slope is validated in these cultures. With sampling error, even a flat true response is compatible with the exposed means. Intervals assume independent arm means and a fixed slope. [Calculations](results/contrasts.csv) · [Slope sweep](results/slopes.csv)
 
 [INFERRED BOUND] The exposed-only result is the most useful check against complete convergence. In 14 of 16 cross-group comparisons, the plotted 1N4R value was lower. These comparisons reuse eight observations. Of 70 ways to allocate the eight exposed symbols to two groups of four, six were at least as extreme as observed (**two-sided permutation P = 0.086**, assuming exchangeable independent experiments). Removing the lowest 1N4R point shrinks the 9.74 pp difference to 5.92 pp. No single point reverses its sign. [Permutation test](results/label_test.csv) · [Influence of individual observations](results/leverage.csv)
 

@@ -21,7 +21,7 @@ Long-term potentiation (LTP) measures how much a synaptic response strengthens a
 | Amyloid and lower antibody exposure | +36.8% | 58.4% | 41.6% |
 | Amyloid and higher antibody exposure | +47.4% | **34.6%** | **65.4%** |
 
-The study included 4–7 slices per group. Only the higher exposure had a reported significant improvement over amyloid alone. A detectable residual difference from vehicle was not established. The [European assessment, p. 27](https://www.ema.europa.eu/en/documents/assessment-report/leqembi-epar-public-assessment-report_en.pdf#page=27) discusses the same experiment. These percentages are descriptive calculations from means.
+The study included 4–7 slices per group. Only the higher exposure had a reported significant improvement over amyloid alone. A detectable residual difference from vehicle was not demonstrated. The [European assessment, p. 27](https://www.ema.europa.eu/en/documents/assessment-report/leqembi-epar-public-assessment-report_en.pdf#page=27) discusses the same experiment. These percentages are descriptive calculations from means.
 
 The key ambiguity is visible in the arithmetic. Let **b** be the fraction of the original harmful activity captured and **ρ** the fraction of that activity each captured unit retains. Assume equal total material, unchanged activity of the free portion, linear response and no other antibody effects. The higher-exposure result gives
 

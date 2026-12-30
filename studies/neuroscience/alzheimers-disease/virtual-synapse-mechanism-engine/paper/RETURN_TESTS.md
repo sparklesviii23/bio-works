@@ -55,7 +55,7 @@ $$
 
 The result applies while the computed radius keeps the denominators positive. At the radius the null fits. A stated error strictly below it excludes the null. See the [integer order proofs](../formal/Residual.lean) and [independent linear program and bisection](../audit/returns.py).
 
-We sample at restart and after 1.5, 2.5, 3.5, 4.5, 5.5, 14, 28, 56 days. The floor $\rho=0.72$ follows from the model’s assumed direct rule. It has not been established in tissue. A direct-factor reading is available to the simulator. No clinical assay is assumed to measure it. The last column gives the largest floor still compatible with nonincreasing capacity at ±1 point per gain reading.
+We sample at restart and after 1.5, 2.5, 3.5, 4.5, 5.5, 14, 28, 56 days. The floor $\rho=0.72$ follows from the model’s assumed direct rule. It has not been validated in tissue. A direct-factor reading is available to the simulator. No clinical assay is assumed to measure it. The last column gives the largest floor still compatible with nonincreasing capacity at ±1 point per gain reading.
 
 | Nominal nM | Minimum gain-only error (points) | Without the pre-restart reading | With a direct reading (points) | Largest compatible floor |
 |---|---:|---:|---:|---:|

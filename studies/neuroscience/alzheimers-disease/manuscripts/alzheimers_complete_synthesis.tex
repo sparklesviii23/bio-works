@@ -25,7 +25,7 @@
 \begin{abstract}
 Alzheimer's disease (AD) spans eight orders of magnitude in time---from minute-scale synaptic lipid flipping and ion-channel trafficking to 18-month Phase~3 clinical trials and 50-year human lifespans---and resists single-scale explanations. Here we synthesize six integrated theoretical, experimental-design, and real-human-data studies into one cohesive framework covering: (1) \textbf{macroscopic trial ceilings and sex differences} (\texttt{amyloid-paradox-identifiability}, \texttt{sex-difference-clarity-ad}), (2) \textbf{human pause-and-restart causal separation} (\texttt{synthetic-ac-separator}), (3) \textbf{single-synapse dish rescue protocols and mechanistic biophysics} (\texttt{synapse-rescue-control}, \texttt{virtual-synapse-mechanism-engine}), (4) \textbf{vascular swelling (ARIA-E) and capillary Brainshuttle anatomy}, and (5) \textbf{theoretical and empirical resolution of the seven grand unsolved mysteries of AD} (\texttt{alzheimer-seven-mysteries}).
 
-Across real human datasets---including the Dallas Lifespan Brain Study (\texttt{DLBS}, $N=464$ longitudinal 3-wave PET/MRI/memory), Mayo Clinic Flortaucipir PET--autopsy ($N=248$), the ENIGMA HCP $68\times 68$ cortical connectome, paired GTEx brains ($N=156$), Allen SEA-AD ($5.28\text{M}$ nuclei), ROSMAP ($1.03\text{M}$ excitatory nuclei and Boyle et al.\ 11-index co-pathology), the Yang human brain vascular atlas ($319{,}449$ cells), Bellenguez/FinnGen/Reiman \emph{APOE} genetics, Edinburgh mouse hippocampal slices (\texttt{PMC13032744}), optical A$\beta$ washout (\texttt{PMC8687484}), and Phase~3 trial records---we establish which biological hypotheses survive physical conservation laws and human data, which popular assumptions are mathematically disproved, and the exact minimal dish and clinical experiments still required to settle the remaining real-world questions. No simulation output is presented as clinical dosing advice or proven in vivo human causality.
+Across real human datasets---including the Dallas Lifespan Brain Study (\texttt{DLBS}, $N=464$ longitudinal 3-wave PET/MRI/memory), Mayo Clinic Flortaucipir PET--autopsy ($N=248$), the ENIGMA HCP $68\times 68$ cortical connectome, paired GTEx brains ($N=156$), Allen SEA-AD ($5.28\text{M}$ nuclei), ROSMAP ($1.03\text{M}$ excitatory nuclei and Boyle et al.\ 11-index co-pathology), the Yang human brain vascular atlas ($319{,}449$ cells), Bellenguez/FinnGen/Reiman \emph{APOE} genetics, Edinburgh mouse hippocampal slices (\texttt{PMC13032744}), optical A$\beta$ washout (\texttt{PMC8687484}), and Phase~3 trial records---the analysis tests which biological hypotheses survive physical conservation laws and human data, which popular assumptions are inconsistent with the model bounds, and the exact minimal dish and clinical experiments still required to settle the remaining real-world questions. No simulation output is presented as clinical dosing advice or demonstrated in vivo human causality.
 \end{abstract}
 
 \tableofcontents
@@ -35,7 +35,7 @@ Across real human datasets---including the Dallas Lifespan Brain Study (\texttt{
 
 \section{Program Architecture and Evidence Provenance}
 
-Debates in Alzheimer's research frequently talk past one another because measurements from single spines, postmortem brain slices, fluid biomarkers, MRI edema scans, and 18-month memory scales are combined without checking whether the underlying hypotheses are mathematically distinguishable. Our six-study program enforces strict separation between \emph{established real-world observations}, \emph{exact mathematical bounds and disproofs}, and \emph{exploratory simulations} used to test identifiability and design decisive experiments (Table~\ref{tab:studies}).
+Debates in Alzheimer's research frequently talk past one another because measurements from single spines, postmortem brain slices, fluid biomarkers, MRI edema scans, and 18-month memory scales are combined without checking whether the underlying hypotheses are mathematically distinguishable. Our six-study program enforces strict separation between \emph{reported experimental observations}, \emph{exact mathematical bounds and negative tests}, and \emph{exploratory simulations} used to test identifiability and design decisive experiments (Table~\ref{tab:studies}).
 
 \begin{table}[h]
 \centering
@@ -46,7 +46,7 @@ Debates in Alzheimer's research frequently talk past one another because measure
 \toprule
 \textbf{Study Folder} & \textbf{Timescale} & \textbf{Primary Scientific Contribution} \\
 \midrule
-\texttt{amyloid-paradox-} \texttt{identifiability} & 1\,h -- 15\,yr & Cascade ceilings ($27.3\%$), \texttt{ANO3} 4-way human hit, \texttt{KCNT1}-only disproof, $R_0^{\text{tau}}$, memory cliff, and \texttt{ARIA-E} anatomy/Brainshuttle resolution. \\
+\texttt{amyloid-paradox-} \texttt{identifiability} & 1\,h -- 15\,yr & Cascade ceilings ($27.3\%$), \texttt{ANO3} 4-way human hit, \texttt{KCNT1}-only negative test, $R_0^{\text{tau}}$, memory cliff, and \texttt{ARIA-E} anatomy/Brainshuttle resolution. \\
 \addlinespace[2pt]
 \texttt{sex-difference-} \texttt{clarity-ad} & 18\,mo -- 5\,yr & Screening-gate selection model showing verbal-memory entry without tau PET pushes women further onto a saturating tau curve in CLARITY~AD. \\
 \addlinespace[2pt]
@@ -56,7 +56,7 @@ Debates in Alzheimer's research frequently talk past one another because measure
 \addlinespace[2pt]
 \texttt{virtual-synapse-} \texttt{mechanism-engine} & ms -- 28\,d & Coupled single-spine biophysical engine audited against real Edinburgh mouse slices (\texttt{PMC13032744}) and optical A$\beta$ washout (\texttt{PMC8687484}). \\
 \addlinespace[2pt]
-\texttt{alzheimer-seven-} \texttt{mysteries} & Age 40 -- 95 & Theoretical proofs, disproofs, and real-human-data checks across all 7 grand field-wide AD mysteries plus unified lifespan intervention map. \\
+\texttt{alzheimer-seven-} \texttt{mysteries} & Age 40 -- 95 & Model derivations, negative tests, and real-human-data checks across all 7 grand field-wide AD mysteries plus unified lifespan intervention map. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -73,7 +73,7 @@ Debates in Alzheimer's research frequently talk past one another because measure
 DLBS (\texttt{ds004856}) & $N=464$, 3 waves & Longitudinal amyloid/tau PET, 68-region MRI thickness, WMH, cortical WM, and memory (sparse-visit masking, M1, M3, M5, M7). \\
 Mayo Clinic (\texttt{Zenodo 12706107}) & $N=248$ & Autopsy/PET Thal phase, Braak stage, CERAD, and entorhinal tau (PART$\to$AD 18.1$\times$ invasion jump). \\
 ENIGMA HCP Connectome & $68\times 68$ cortex & Real human structural white-matter and resting-state functional networks (M3, M4). \\
-Allen SEA-AD \& ROSMAP & $5.28\text{M}+1.03\text{M}$ & Single-nucleus human brain validation of \texttt{ANO3}, microglial \texttt{C3}, and disproof of \texttt{KCNT1}-only across 33/33 tests. \\
+Allen SEA-AD \& ROSMAP & $5.28\text{M}+1.03\text{M}$ & Single-nucleus human brain validation of \texttt{ANO3}, microglial \texttt{C3}, and negative test of \texttt{KCNT1}-only across 33/33 tests. \\
 Yang Vascular Atlas & $319{,}449$ cells & Human brain capillary \texttt{TFRC} ($30.5\%$ vs.\ $12.7\%$ arterial) and macrophage \texttt{Fc$\gamma$R}/\texttt{C1q} enrichment. \\
 GTEx / Bellenguez / FinnGen & $N=156$ + GWAS & \emph{MAPT} Exon~3 ($51\%$ lower in hippocampus), \texttt{ANO3} MR directionality ($-15.9\%$, $-6.4\%$), and Reiman/Farrer \emph{APOE} odds ladder. \\
 ROSMAP Neuropathology & 11 indices & Boyle et al.\ (2021) variance decomposition (43\% explained; AD + TDP-43 + Lewy + vascular co-pathologies). \\
@@ -139,7 +139,7 @@ Moving beyond the amyloid-synapse-trial axis, \texttt{alzheimer-seven-mysteries}
 \label{tab:seven}
 \begin{tabular}{@{}p{0.35cm}p{2.35cm}p{3.9cm}p{3.45cm}p{3.8cm}@{}}
 \toprule
-\textbf{\#} & \textbf{Mystery} & \textbf{Proved / Established} & \textbf{Disproved} & \textbf{Real Human Data Check} \\
+\textbf{\#} & \textbf{Mystery} & \textbf{Model Finding / Bound} & \textbf{Inconsistent} & \textbf{Real Human Data Check} \\
 \midrule
 1 & 15--20\,yr Trigger & Saddle-node cliff yields $T_{\text{ghost}} \propto (V_c - V)^{-1/2}$ (fit $-0.501$, $16.6$\,yr delay). & Mild isolated infection pulses in healthy young brains decay back below cliff. & DLBS ($N=295$): \textbf{23.7$\times$} amyloid variance surge ($65+$ vs.\ $<55$, $p<10^{-10}$). \\
 \addlinespace[2pt]
@@ -153,7 +153,7 @@ Moving beyond the amyloid-synapse-trial axis, \texttt{alzheimer-seven-mysteries}
 \addlinespace[2pt]
 6 & Co-Pathologies & Dual ceiling caps ideal symptomatic monotherapy ($D=1$\,yr) at \textbf{31.1\%} (38.0\% w/ 25\% cross-seed). & Perfecting anti-amyloid monotherapy alone cannot break $>50\%$ in mixed 75+ dementia. & CLARITY~AD un-slowed 72.9\% splits into \textbf{45.5\%} tau lag + \textbf{27.4\%} non-AD co-path. \\
 \addlinespace[2pt]
-7 & Sleep, BBB, Myelin & Clearance drops separate C1 ($0\%$), C2 ($38.4\%$), and C3 ($68.5\%$) at 10\,yr. & ``Abnormal before amyloid PET $\Rightarrow$ cause'' disproved (pure bystander leads \textbf{+11.2\,yr}). & DLBS A$\beta-$: WMH rises ($\rho=+0.604$) and CortWM drops ($\rho=-0.407$) with zero amyloid. \\
+7 & Sleep, BBB, Myelin & Clearance drops separate C1 ($0\%$), C2 ($38.4\%$), and C3 ($68.5\%$) at 10\,yr. & ``Abnormal before amyloid PET $\Rightarrow$ cause'' inconsistent with the model (pure bystander leads \textbf{+11.2\,yr}). & DLBS A$\beta-$: WMH rises ($\rho=+0.604$) and CortWM drops ($\rho=-0.407$) with zero amyloid. \\
 \bottomrule
 \end{tabular}
 \end{table}

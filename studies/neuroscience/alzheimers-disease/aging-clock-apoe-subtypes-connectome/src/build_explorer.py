@@ -100,25 +100,25 @@ def run() -> Path:
 </nav>
 <main>
 <section id="tab-f1" class="panel active"><div class="card">
-  <span class="badge ok">PROVED: Kramers & SR Senescence (R²=0.995–0.998)</span><span class="badge no">DISPROVED: Linear / Neutral mtDNA / PWV²</span><span class="badge real">DLBS WMH ΔAIC=+{payload["f1"]["wmhDaic"]}</span>
+  <span class="badge ok">MODEL FINDING: Kramers & SR Senescence (R²=0.995–0.998)</span><span class="badge no">INCONSISTENT: Linear / Neutral mtDNA / PWV²</span><span class="badge real">DLBS WMH ΔAIC=+{payload["f1"]["wmhDaic"]}</span>
   <div class="ctrl"><label>Doubling time T<sub>d</sub>: <b id="f1-td-lbl">{payload["f1"]["td"]} yr</b> <input id="f1-td" type="range" min="3.5" max="10" step="0.1" value="{payload["f1"]["td"]}"></label><span id="f1-shift"></span></div>
   <div class="grid"><svg id="s-f1-a" class="plot" viewBox="0 0 540 270"></svg><svg id="s-f1-b" class="plot" viewBox="0 0 500 270"></svg></div>
 </div></section>
 <section id="tab-f2" class="panel"><div class="card">
-  <span class="badge ok">REAL 3D PDBs: 1NFO, 1NFN, 1GS9, 2L7B</span><span class="badge no">DISPROVED: Global Charge Alone & Polyanion BBB Access</span><span class="badge real">LIVE PUBCHEM (n=18)</span>
+  <span class="badge ok">REAL 3D PDBs: 1NFO, 1NFN, 1GS9, 2L7B</span><span class="badge no">INCONSISTENT: Global Charge Alone & Polyanion BBB Access</span><span class="badge real">LIVE PUBCHEM (n=18)</span>
   <div class="grid"><svg id="s-f2-a" class="plot" viewBox="0 0 540 270"></svg><div id="f2-tbl" style="max-height:270px;overflow:auto"></div></div>
 </div></section>
 <section id="tab-f3" class="panel"><div class="card">
-  <span class="badge ok">PROVED: Precision Matching +{round(payload["f3"]["oracle"]-payload["f3"]["oneSize"],1)} pp</span><span class="badge real">DLBS 4-Axis PR = {payload["f3"]["pr"]}/4.00</span>
+  <span class="badge ok">MODEL FINDING: Precision Matching +{round(payload["f3"]["oracle"]-payload["f3"]["oneSize"],1)} pp</span><span class="badge real">DLBS 4-Axis PR = {payload["f3"]["pr"]}/4.00</span>
   <div class="ctrl"><label>Pick Subtype: <select id="f3-sel"><option value="0">S1 Hyperplasticity (32.7%)</option><option value="1">S2 Innate Immune (29.6%)</option><option value="2">S3 RNA Dysreg. (5.7%)</option><option value="3">S4 Choroid Plexus (18.6%)</option><option value="4">S5 BBB Impairment (13.4%)</option></select></label></div>
   <div class="grid"><svg id="s-f3-a" class="plot" viewBox="0 0 540 270"></svg><svg id="s-f3-b" class="plot" viewBox="0 0 500 270"></svg></div>
 </div></section>
 <section id="tab-f4" class="panel"><div class="card">
-  <span class="badge ok">PROVED: Unmyelinated Energy Trap (ρ=+{payload["f4"]["rho"]})</span><span class="badge real">REAL EDINBURGH DAY-1 GAP SOLVED</span>
+  <span class="badge ok">MODEL FINDING: Unmyelinated Energy Trap (ρ=+{payload["f4"]["rho"]})</span><span class="badge real">REAL EDINBURGH DAY-1 GAP ANALYZED</span>
   <div class="grid"><svg id="s-f4-a" class="plot" viewBox="0 0 540 270"></svg><svg id="s-f4-b" class="plot" viewBox="0 0 500 270"></svg></div>
 </div></section>
 <section id="tab-f5" class="panel"><div class="card">
-  <span class="badge ok">PROVED: Hub Cliff vs Peripheral Buffer</span><span class="badge real">REAL DLBS HINGE x_c={payload["f5"]["hinge"]} mm (ΔAIC=+{payload["f5"]["daic"]})</span>
+  <span class="badge ok">MODEL FINDING: Hub Cliff vs Peripheral Buffer</span><span class="badge real">REAL DLBS HINGE x_c={payload["f5"]["hinge"]} mm (ΔAIC=+{payload["f5"]["daic"]})</span>
   <div class="grid"><svg id="s-f5-a" class="plot" viewBox="0 0 540 270"></svg><svg id="s-f5-b" class="plot" viewBox="0 0 500 270"></svg></div>
 </div></section>
 </main>

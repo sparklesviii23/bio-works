@@ -49,7 +49,7 @@ Denote the amyloid-induced loss with ordinary tau by X, the loss with tau absent
 
 ### Reversible models
 
-The normalized induced signal M rises toward 1 with half-time h1 under sustained exposure. The response R follows M according to dR/dt = ln(2)(M − R)/h2. Both states start at zero. A zero half-time denotes an instantaneous step. Predicted additional loss is H × q × R, with q from 0 to 1 representing the susceptible fraction of remaining activity. With equal half-times h and z = ln(2)t/h, R = 1 − (1 + z)exp(−z). I solved for the largest equal half-time compatible with the target at each assumed capacity and onset delay. Rates need not actually be equal.
+The normalized induced signal M rises toward 1 with half-time h1 under sustained exposure. The response R follows M according to dR/dt = ln(2)(M − R)/h2. Both states start at zero. A zero half-time denotes an instantaneous step. Predicted additional loss is H × q × R, with q from 0 to 1 representing the susceptible fraction of remaining activity. With equal half-times h and z = ln(2)t/h, R = 1 − (1 + z)exp(−z). I analyzed for the largest equal half-time compatible with the target at each assumed capacity and onset delay. Rates need not actually be equal.
 
 The short-pulse alternative rises linearly from zero to one in the first minute and then decays exponentially. I maximized R at the readout over nonnegative downstream half-times for each candidate decay rate. The implementation uses bounded numerical optimization over log half-time, checks the instantaneous case and independently tests a fine grid and direct numerical integration. Bounds are specific to a linear first-order response. Rapid saturation, lags, recurrent firing and other nonlinearities can alter them.
 
@@ -57,7 +57,7 @@ I also considered 20 further minutes of continuing input and, separately, remova
 
 ### Lasting downstream effects and connections
 
-A persistent response follows dR/dt = k M(1 − R) − ln(2)R/b. Here k is a peak activation rate and b the downstream recovery half-time. I integrated the midpoint value of the drive exactly within each 0.025-minute interval, then solved for k given the target. An independent differential equation solver and the analytic no-recovery limit check accuracy. The fitted rates illustrate what would be required. They have no measured human prior.
+A persistent response follows dR/dt = k M(1 − R) − ln(2)R/b. Here k is a peak activation rate and b the downstream recovery half-time. I integrated the midpoint value of the drive exactly within each 0.025-minute interval, then analyzed for k given the target. An independent differential equation solver and the analytic no-recovery limit check accuracy. The fitted rates illustrate what would be required. They have no measured human prior.
 
 The contact calculation assumes n independent effective contacts with equal probability a × R × e of being affected, where a is availability and e is an unknown efficacy from 0 to 1. I evaluated the probability that at least k contacts were affected using the binomial survival function, then inverted it to get the required e. This treats a continuous response as a per-contact probability for a separate sensitivity test. Anatomical connectivity, independence, threshold and efficacy were not measured. The exercise demonstrates which conclusions rely on the mapping from a local contact to a neuron.
 

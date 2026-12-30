@@ -65,7 +65,7 @@ def main():
 const DATA = {payload};
 const tabs = [
   ["b1", "1. Aging-Clock Tie-Breaker"],
-  ["b2", "2. APOE2 Lipid Paradox Solved"],
+  ["b2", "2. APOE2 Lipid Paradox Analyzed"],
   ["b3", "3. Phase 3 LP Bounds"],
   ["b4", "4. Optical vs Real Death"],
   ["b5", "5. Pre-MCI Flicker & Power"],
@@ -124,7 +124,7 @@ function renderB2() {{
   }}).join("");
   document.getElementById("panel-b2").innerHTML = `
     <div class="card">
-      <strong>Major Discovery — 1NFO Crystal Paradox Solved:</strong> ${{d.major_pdb_correction}}
+      <strong>Major Discovery — 1NFO Crystal Paradox Analyzed:</strong> ${{d.major_pdb_correction}}
       <table><tr><th>Structure</th><th>112/154/158</th><th>Arg150–Asp154 (polar)</th><th>ψ Aqueous</th><th>ψ Lipid-Disc</th><th>Kd / Kd(E3) @ z=4</th></tr>${{rows}}</table>
       <div style="margin-top:12px;">
         <strong>Interactive Salt-Bridge / SPR Explorer:</strong> NaCl = <span id="salt-val">150</span> mM

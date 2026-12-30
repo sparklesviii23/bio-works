@@ -41,7 +41,7 @@
 ---
 
 ## 4. Day-1 Spine Reality Check (Without Dual-Color Live Imaging)
-- **Optical fading / bleaching is refuted in sign inside real Edinburgh data (`N = 2959` spines):**
+- **Optical fading / bleaching runs opposite in sign inside real Edinburgh data (`N = 2959` spines):**
   - Brightest Aβ+ spines (`Q4`) die **`+9.6 pp` MORE** than dimmest (`Q1`), **`p = 2.648e-03`**.
   - Spines that **brightened** over 2 h are **`3.53×` more likely** to disappear within 24 h **inside the exact same microscope slice** (CMH **`p = 5.01e-14`**).
   - Strictly inside the **brightest + largest top 50%** of spines (farthest above the detection floor!), astrocyte contact cuts loss by **`−21.6 pp` (`p = 2.02e-04`)**; top 25% very bright: **`−16.3 pp` (`p = 5.23e-04`)**.

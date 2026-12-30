@@ -34,7 +34,7 @@
 
 [OBSERVED HUMAN SINGLE-CELL/TISSUE] [Cheung et al., Fig. 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC2898196/) reported IP₃ receptor open probabilities of 0.18 and 0.23 in two control lymphoblast lines versus 0.62, 0.67 and 0.50 in PSEN1 M146L, PSEN1 A246E and PSEN2 N141I lines. The measurements do not identify spine ITPR1 kinetics.
 
-[IN-SILICO SIMULATION] Transferring those probabilities changes the normalized stress required to reach a hypothetical peak of 10% exposed PS from 0.78 to 0.38, 0.36 and 0.43 respectively. This supplies a testable direction, with no established threshold for engulfment or irreversible damage. [Threshold sweep](results/recognition_threshold.csv)
+[IN-SILICO SIMULATION] Transferring those probabilities changes the normalized stress required to reach a hypothetical peak of 10% exposed PS from 0.78 to 0.38, 0.36 and 0.43 respectively. This supplies a testable direction, with no reported threshold for engulfment or irreversible damage. [Threshold sweep](results/recognition_threshold.csv)
 
 ## 2. What survived in adult brains?
 

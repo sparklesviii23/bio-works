@@ -1,10 +1,10 @@
 # The Seven Grand Mysteries of Alzheimer's Disease
 
-**Theoretical Proofs, Disproofs, Real Human Data Validation, and Unified Lifespan Synthesis**
+**Theoretical Proofs, Negative tests, Real Human Data Validation, and Unified Lifespan Synthesis**
 
 [Open Offline Interactive Lab](interactive/seven_mysteries_lab.html) · [Paper (PDF)](paper/alzheimer_seven_mysteries.pdf) · [Summary](paper/SUMMARY.md) · [Technical Manuscript](paper/TECHNICAL_MANUSCRIPT.md)
 
-Attacks the seven biggest field-wide unresolved questions in Alzheimer's disease using conservation-law dynamical models, explicit impossibility/disproof tests, and direct checks against real human datasets (`DLBS N=464`, `ENIGMA HCP 68×68 connectome`, `Mayo Clinic N=248 autopsies`, and pooled Phase 3 trial records).
+Attacks the seven biggest field-wide unresolved questions in Alzheimer's disease using conservation-law dynamical models, explicit impossibility/negative tests, and direct checks against real human datasets (`DLBS N=464`, `ENIGMA HCP 68×68 connectome`, `Mayo Clinic N=248 autopsies`, and pooled Phase 3 trial records).
 
 ## Highlights
 

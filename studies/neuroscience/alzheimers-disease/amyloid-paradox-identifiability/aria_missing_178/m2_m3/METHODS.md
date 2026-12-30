@@ -1,6 +1,6 @@
 # How far can these records identify a cause?
 
-[INFERRED BOUND] The target is **initiation of leakage leading to ARIA-E**. Participation in an established lesion, temporal precedence, prediction and a causal contribution under an intervention are different targets. This is a targeted secondary analysis of public summaries, figures and deposited counts. Hypotheses, curve times and sensitivity settings were selected after publication. No individual trial records or tissue were obtained.
+[INFERRED BOUND] The target is **initiation of leakage leading to ARIA-E**. Participation in an existing lesion, temporal precedence, prediction and a causal contribution under an intervention are different targets. This is a targeted secondary analysis of public summaries, figures and deposited counts. Hypotheses, curve times and sensitivity settings were selected after publication. No individual trial records or tissue were obtained.
 
 ## 1. An exact limit on inferring the order of events
 
