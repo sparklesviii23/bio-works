@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; base-uri 'none'">
+<title>A living synapse · An interactive model</title>
+<style>
+*{box-sizing:border-box} :root{--bg:#090f18;--card:#101925;--alt:#162230;--dim:#a1b3c2;--ink:#f3f6f7;--green:#73e1d0;--violet:#c0aaff;--hot:#ffab87;--gold:#ffcd76;--edge:#283544;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:"SFMono-Regular",Consolas,monospace}
+body{margin:0;background:radial-gradient(ellipse at 42% 22%,#14233066,transparent 58%),var(--bg);color:var(--ink);font:14px/1.48 var(--font);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit;accent-color:var(--green)}button,select{cursor:pointer;border:none;background:none}button{padding:0;text-align:left}button:hover{color:white}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid #fff;outline-offset:3px}input[type=range]{margin:0;width:100%;height:18px;cursor:pointer}select{font-size:12px;background:#182736;border:1px solid #354558;padding:6px;border-radius:6px}p,h1,h2,h3{margin:0}h2,h3{font-weight:550}b,strong{font-weight:600}small{font-size:12px}
+#app{max-width:1640px;margin:0 auto;padding:0 clamp(14px,2.4vw,36px) 25px}
+header,.brand,.headside,.hor,.row,.transport,.toolbar,.eyebrow,.infohead,.st,.badge,.axis,.statline{display:flex;align-items:center}
+header{height:75px;justify-content:space-between;border-bottom:1px solid var(--edge);margin-bottom:20px}
+.brand{gap:12px}.brand svg{width:37px;height:40px;color:var(--green)}
+h1{font:normal clamp(23px,2.25vw,35px)/1.1 Georgia,serif;letter-spacing:-.7px}
+.headside,.toolbar,.hor{gap:12px}.quiet{color:var(--dim)}.badge{color:#a7e8db;font-size:12px;gap:7px;letter-spacing:.03em}.badge:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px #73e1d076}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#e3edf4;font-size:12px;line-height:1.55;border:1px solid #39495b;background:#13202c;border-radius:7px;padding:7px 12px;white-space:nowrap;transition:.15s}
+.pill:hover,.pill[aria-pressed=true]{background:#223c46;border-color:#509c98;color:#a6f5e5}
+.pill svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6}
+.workspace{display:grid;grid-template-columns:clamp(195px,16vw,238px) minmax(0,1fr) clamp(254px,22vw,330px);gap:clamp(12px,1.35vw,22px);align-items:start}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:10px;font-weight:650;color:var(--dim);line-height:1.4;gap:8px}.eyebrow em{color:var(--green);font:inherit}.row,.statline,.infohead{justify-content:space-between;gap:8px}
+.rail{display:flex;flex-direction:column;gap:19px;min-width:0}.rail .eyebrow{margin-bottom:10px}
+#steps{display:grid;gap:3px}.scenario{display:flex;gap:11px;align-items:center;border:1px solid transparent;padding:8px 8px;border-radius:9px;color:#d4dde5;line-height:1.25;transition:.17s}
+.scenario:hover{background:#152230}.scenario[aria-pressed=true]{background:linear-gradient(100deg,#13423f88,#12363765);border-color:#326460;color:#a7f6e5}
+.scenario .num{font:11px var(--mono);letter-spacing:.03em;color:#8499ab}.scenario[aria-pressed=true] .num{color:#79e0cd}
+.scenario b{font-size:13px;font-weight:550;display:block}.scenario small{font-size:11px;display:block;color:#9daebd;margin-top:3px}
+.form{display:grid;gap:11px;border-top:1px solid var(--edge);padding-top:16px}.form .row{font-size:12px}.form .eyebrow{margin:0}.form output{font:12px var(--mono);color:var(--green)}
+.mini{font-size:12px;color:#9ec8cf;white-space:nowrap}.mini:hover{text-decoration:underline}
+.range{display:grid;gap:4px}
+.panel{background:var(--card);border:1px solid var(--edge);border-radius:16px;min-width:0;overflow:hidden}
+.center{min-width:0}.scope{position:relative;background:#07131f;isolation:isolate}
+canvas{display:block;width:100%}#scene{aspect-ratio:840/546;touch-action:pan-y}
+
+.titlebar{padding:15px 19px 14px;background:linear-gradient(180deg,#172535,#111d2b);border-bottom:1px solid var(--edge)}
+#sceneTitle{font-size:clamp(18px,1.52vw,25px);letter-spacing:-.03em}.titlebar .eyebrow{margin-bottom:3px;color:#8bb3bf}.titlebar .toolbar{gap:7px}.titlebar .pill{padding:6px 9px}
+#clock{font:500 clamp(13px,1.12vw,18px) var(--mono);letter-spacing:-.04em;color:#e0e9f4;white-space:nowrap}#segment{font-size:12px;color:#a8cdcf}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);background:#101f2d;border-block:1px solid #243b4b;padding:12px 0}
+.stat{padding:0 10%;border-right:1px solid var(--edge)}.stat:last-child{border:0}.stat small{color:#a7bac9;font-size:11px;display:block;margin-bottom:3px}
+.stat b{font:500 clamp(15px,1.38vw,22px) var(--mono);letter-spacing:-.04em;white-space:nowrap}.stat:nth-child(2) b{color:var(--green)}.stat:nth-child(4) b{color:var(--gold)}
+.transport{gap:12px;padding:14px 18px}.transport button.primary{display:grid;place-items:center;min-height:38px;min-width:38px;border-radius:50%;background:var(--green);color:#082325}.primary svg{height:20px;fill:currentColor}#again svg{width:20px;display:block}
+.seek{width:100%;min-width:0}.axis{justify-content:space-between;font:10px var(--mono);color:var(--dim);margin-top:0}.seek input{display:block}
+.explain{padding:16px 19px 17px;border-top:1px solid var(--edge);background:#12202e}
+#note{font-size:13px;color:#c5d4de;margin-top:6px;max-width:80ch;min-height:38px}
+#prompt{color:#e6f4f1;font-size:15px;letter-spacing:-.01em}
+#comparison{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px 18px;color:#c8dfef;font:12px/1.5 var(--mono)}
+#comparison:empty{display:none}#fork{margin-top:11px}#fork .row{margin-bottom:5px}
+#fork button{width:108px;padding:4px}#fork progress{min-width:40px;height:7px;flex:1}
+#fork #rb{accent-color:var(--hot)}#fork output{width:50px;text-align:right;font:12px var(--mono)}#forkNote{font-size:12px;margin-top:8px}#comparison i{font-style:normal;color:var(--hot)}
+.railR{padding:0 13px}.railR h2{font-size:15px}.railR .infohead{padding:13px 0 11px}.railR .quiet{font-size:11px;line-height:1.55}.railR select{font-size:11px;max-width:125px}
+.trace{border-top:1px solid #243242;padding:8px 0 7px;min-width:0}
+.trace .statline{font-size:12px;line-height:1.25;color:#cad9e5}
+.trace output{font:12px var(--mono);letter-spacing:-.015em;white-space:nowrap}
+.trace canvas{height:45px;margin-top:4px}.trace.loop canvas{height:95px}
+.trace small{color:var(--dim);font-size:10px}
+.probesplit{padding:8px 0;border-top:1px solid var(--edge);display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#abc0d2}
+.legend{display:flex;align-items:center;gap:5px;color:var(--green);font:11px var(--mono)}.legend span{color:var(--violet)}
+.below{margin-top:20px;display:grid;grid-template-columns:1.08fr 2.92fr;gap:28px;padding:20px 21px;background:linear-gradient(115deg,#101c28,#111928)}
+.below h2{font-size:18px;margin:6px 0}.below p{font-size:12px}.toggles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.option{position:relative;text-align:left;background:#182433;border:1px solid #2e3b4c;border-radius:9px;padding:10px 12px 10px 40px;line-height:1.32}.option b{font-size:13px}.option small{display:block;color:#a5b5c5;font-size:11px;margin-top:2px}.option:hover{border-color:#63949d}
+.option:before,.option:after{content:"";position:absolute;top:15px;left:10px;width:22px;height:13px;border-radius:7px;background:#3c4a59}
+.option:after{background:#a4b2c4;width:9px;height:9px;left:12px;top:17px;transition:.18s}
+.option[aria-pressed=true]{border-color:#52978d;background:#153532}.option[aria-pressed=true]:before{background:#48a492}.option[aria-pressed=true]:after{background:#d2fcf5;transform:translateX(9px)}
+footer{color:#91a5b5;font-size:11px;padding:16px 0;display:flex;justify-content:space-between;gap:15px}
+dialog{background:#132231;color:#e5f1f8;padding:26px 28px;border:1px solid #486378;border-radius:16px;max-width:min(560px,92vw);max-height:88vh}
+dialog::backdrop{background:#030911b8;backdrop-filter:blur(6px)}dialog h2{letter-spacing:-.03em;font-size:23px}
+dialog h3{margin:18px 0 5px;color:#9be2d6;font-size:15px}dialog p{color:#c3d4de;font-size:14px}
+#loading{position:absolute;inset:0;display:grid;place-items:center;background:#08121bd8;z-index:3;font-size:14px;color:var(--green)}
+[hidden]{display:none!important}.compact{display:none}
+
+@media(min-width:1500px){.trace canvas{height:56px}.trace.loop canvas{height:117px}.scenario{padding:10px}.scenario b,.form .row{font-size:14px}.scenario small{font-size:12px}.rail{gap:25px}.form{gap:17px}}
+@media(max-width:1190px){.workspace{grid-template-columns:192px minmax(0,1fr) 239px;gap:12px}#app{padding-inline:15px}.stat{padding-inline:9%}.trace canvas{height:39px}.railR{padding-inline:11px}.titlebar{padding:13px 15px}.titlebar .pill{font-size:11px;padding:5px 7px}.below{gap:17px;padding:17px}.scenario{padding:7px;gap:8px}.headside{gap:8px}.rail{gap:14px}.form{gap:9px}.scenario small{font-size:10px}.option{padding-block:8px}.option b{font-size:12px}}
+@media(max-width:1010px){
+.workspace{grid-template-columns:minmax(0,1fr) 260px;gap:15px}.rail{display:contents}.presets,.form{grid-column:1/-1}.presets{min-width:0}.presets>.eyebrow{display:none}.form{grid-row:3;grid-template-columns:repeat(4,1fr);padding-top:12px;gap:16px}.form>.row{grid-column:1/-1}
+#steps{display:flex;overflow:auto;gap:5px;scrollbar-width:thin;padding:2px 0 5px}.scenario{flex-shrink:0;border-color:var(--edge);background:#111c29;padding:8px 11px}.scenario small{display:none}
+header{height:62px;margin-bottom:12px}.below{grid-template-columns:1fr;margin-top:12px}.trace canvas{height:38px}.trace.loop canvas{height:80px}.compact{display:inline}
+}
+@media(max-width:775px){
+.workspace{grid-template-columns:1fr;gap:12px}.center{grid-row:2}.railR{grid-row:4}.form{grid-template-columns:1fr 1fr;gap:9px 16px}.railR #plots{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}.trace canvas{height:58px}.trace.loop canvas{height:100px}.trace.ei canvas{height:82px}
+.probesplit{grid-column:1/-1}.badge{display:none}.brand{gap:7px}.brand svg{width:26px}.toggles{grid-template-columns:repeat(2,minmax(0,1fr))}.headside .pill{padding:6px 9px}.headside select{max-width:118px}
+footer{display:block}footer span{display:block;margin-bottom:5px}#app{padding-inline:12px}
+}
+@media(max-width:540px){
+h1{font-size:21px}.brand svg{width:24px}.wide{display:none}.headside{gap:5px}.headside select{width:94px;font-size:11px}.headside .pill{font-size:11px}
+.titlebar{padding:11px 12px}.titlebar .eyebrow{font-size:9px}
+#sceneTitle{font-size:16px}.toolbar{gap:6px}.stat small{font-size:10px}.stat b{font-size:14px}.stat{padding-inline:7px}.metrics{padding:10px 0}
+#scene{aspect-ratio:840/585}.axis{font-size:9px}.transport{padding:11px;gap:9px}
+#clock{font-size:12px}#segment{font-size:10px}.explain{padding:12px}
+#note{font-size:12px}.trace .statline{display:grid;gap:3px}.railR #plots{column-gap:12px}.trace canvas{height:44px}.trace.ei canvas{height:67px}.trace.loop canvas{height:80px}
+.option small{font-size:10px}.below{padding:13px;gap:12px}.option{padding-left:34px;padding-right:6px}.option:before{left:6px}.option:after{left:8px}#app{padding-inline:9px}.panel{border-radius:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#identify{margin-top:16px;padding:20px;display:grid;grid-template-columns: minmax(270px,.94fr) 1.4fr;gap:24px;align-items:center}
+#identify h2{font:normal 24px/1.2 Georgia,serif;margin:8px 0}
+#identify small{display:block;color:var(--dim);margin-top:8px}
+#identify .buttons{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0}
+#identify .pill[aria-pressed=true]{color:var(--green);background:#193635;border-color:#42716b}
+#identify .pairControls{display:flex;gap:18px}
+#identify label{display:block;flex:1}
+#identify .pairControls b{display:block;font:13px var(--mono);color:var(--green)}
+#identify input[type=checkbox]{vertical-align:middle;margin:0 6px 0 0}
+#cutTable{display:grid;grid-template-columns:110px 1fr 66px 66px;align-items:center;gap:9px 10px}
+#cutTable .rail{display:flex;flex-direction:column;gap:4px;background:#1f303f;border-radius:4px;overflow:hidden}
+#cutTable .rail i{display:block;height:6px;border-radius:0 5px 5px 0}
+#cutTable b,#cutTable output{text-align:right;font:13px var(--mono)}
+#cutTable b{font:600 13px var(--font)}
+#cutTable span{font-size:13px}
+#cutTable .leftVal{color:var(--green)}#cutTable .rightVal{color:#c3abff}
+#cutTable i.leftVal{background:var(--green)}#cutTable i.rightVal{background:#c3abff}
+#separation{margin-top:12px;padding:9px 12px;color:#c6d6e0;font-size:13px;background:#192838;border-radius:8px}
+@media(max-width:900px){#identify{grid-template-columns:1fr}}
+@media(max-width:540px){#identify{padding:14px;gap:15px}#cutTable{grid-template-columns:81px 1fr 54px 60px;column-gap:4px}#cutTable b,#cutTable span,#cutTable output{font-size:11px}}
+#evoked{padding:16px 20px;margin-top:16px}
+#evoked summary{cursor:pointer;font-size:15px;letter-spacing:-.02em;color:var(--green)}
+#evoked summary span{color:var(--dim);font-size:13px;margin-left:12px}
+#evoked .experiment{display:grid;grid-template-columns: minmax(265px,.88fr) 1.8fr;gap:26px;margin-top:14px}
+#evoked p{font-size:13px}
+#evoked label{font-size:13px;display:block;margin-top:12px}
+#evoked label b{float:right;color:var(--green);font:13px var(--mono)}
+#evoked select{margin-top:5px;width:100%}
+#evoked .waveBox{display:grid;align-content:center;align-items:center;grid-template-columns:100px 1fr}
+#evoked .waveBox svg{width:100%;height:auto;overflow:visible}
+#evoked .count{display:grid;grid-template-rows:repeat(4,1fr);height:73%;font:12px var(--mono);color:var(--green);margin-top:1%}
+#evoked .count span{display:flex;align-self:center;justify-content:space-between;white-space:nowrap}
+#evoked .count span:nth-child(even){color:#ffaf92}
+#evoked .count b{font-weight:550;float:right}
+#evoked .driveFoot{grid-column:span 2;color:var(--dim);font-size:12px;margin:6px 0}
+#driveStatus{margin-top:8px;color:#cde2ee;display:block}
+#testDrive{margin-top:7px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){#evoked .experiment{grid-template-columns:1fr}}
+@media(max-width:550px){#evoked{padding:14px}#evoked summary span{display:block;margin:6px 0 0}#evoked .waveBox{grid-template-columns:76px 1fr}#driveGraph text{font-size:26px}#driveGraph text:first-of-type{visibility:hidden}#evoked .count{font-size:10px;height:76%}#evoked .waveBox svg{height:170px}#evoked .count b{margin-right:5px}#driveGraph path{stroke-width:2.1}}
+#testReturn{margin-top:7px;text-decoration:underline;text-underline-offset:3px}
+:is(#returnTest,#pulseTest){margin-top:16px;padding:16px 20px}
+:is(#returnTest,#pulseTest) summary{color:var(--green);font-size:15px;cursor:pointer}
+:is(#returnTest,#pulseTest) summary span{color:var(--dim);font-size:13px;margin-left:12px}
+.returnGrid{display:grid;grid-template-columns:minmax(240px,.85fr) minmax(0,1.65fr);gap:30px;margin:18px 0 5px}
+:is(#returnTest,#pulseTest) p{font-size:13px;margin-top:8px;max-width:76ch}
+:is(#returnTest,#pulseTest) label{display:block;font-size:13px;margin-top:15px}
+:is(#returnTest,#pulseTest) label b{float:right;color:var(--green);font:13px var(--mono)}
+:is(#returnTest,#pulseTest) .buttonRow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+:is(#returnTest,#pulseTest) .keys{font-size:12px;justify-content:center;gap:20px}
+:is(#returnTest,#pulseTest) .keys i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.earlyMark{background:var(--hot)}.lateMark{background:var(--green)}
+#returnChart{width:100%;display:block;max-height:300px;overflow:visible}
+:is(#returnTable,#pulseTable){display:grid;grid-template-columns:1.5fr 1fr 1fr 1.15fr;gap:6px;margin-top:4px;text-align:right;font-size:13px}
+:is(#returnTable,#pulseTable) span,:is(#returnTable,#pulseTable) strong:first-child{text-align:left}
+:is(#returnTable,#pulseTable) output{font:13px var(--mono);letter-spacing:-.03em}
+:is(#returnTable,#pulseTable) output:nth-child(4n+2){color:var(--hot)}
+:is(#returnTable,#pulseTable) output:nth-child(4n+3){color:var(--green)}
+:is(#returnVerdict,#pulseVerdict){color:#d7e8ef;background:#1a2a3a;padding:10px 12px;border-radius:7px;margin-top:12px;font-size:13px}
+@media(max-width:900px){.returnGrid{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:540px){:is(#returnTest,#pulseTest){padding:13px}:is(#returnTest,#pulseTest) summary span{display:block;margin-left:16px}:is(#returnTable,#pulseTable){gap:6px 2px;font-size:11px}:is(#returnTable,#pulseTable) output{font-size:11px}.returnGrid{gap:12px}}
+@media(max-width:370px){:is(#returnTable,#pulseTable) output,:is(#returnTable,#pulseTable){font-size:10px}:is(#returnTest,#pulseTest) .keys{font-size:10px;gap:10px}}
+#pulseTest select{display:block;width:100%;margin-top:5px;font-size:13px}
+#pulseTest .pulsePic{min-width:0}
+#pulsePlot{display:block;width:100%;height:auto}
+#pulseChange{color:var(--green);font-size:20px;letter-spacing:-.03em}
+#pulseNotes{min-height:3em}
+@media(max-width:540px){#pulseChange{font-size:17px}#pulseTest select{font-size:12px}}
+</style>
+</head>
+<body>
+<main id="app">
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M22 4v5c0 3-10 5-10 10q0 3 10 3t10-3c0-5-10-7-10-10M21 41v-6c0-5-12-3-12-8m14 14v-6c0-5 12-3 12-8M3 19c0-5 2-8 7-11m30 11c0-5-2-8-7-11"/><path stroke-dasharray=".1 5" stroke-width="2.7" d="M14 26h17"/></g></svg>
+    <h1>The living synapse</h1>
+  </div>
+  <div class="headside"><span class="badge">Tier 2 · numerical model</span>
+    <select aria-label="Model parameters" id="regime"><option value="locked">Selected</option><option value="structure">Scaffold</option><option value="mobility">ATP test</option><option value="initial">Reference</option></select>
+    <button class="pill" id="openGuide"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 9v6m0-10v2"/></svg> Guide</button>
+  </div>
+</header>
+<div class="workspace">
+<aside class="rail">
+  <nav class="presets"><h2 class="eyebrow">Run an experiment</h2><div id="steps"></div></nav>
+  <section class="form"><div class="row"><h2 class="eyebrow">Change the slice</h2><button class="mini" id="reset">Reset</button></div>
+    <label class="range"><span class="row">Aβ load <output id="oLevel"></output></span><input type="range" min="0" max="200" step="1" id="level"></label>
+    <label class="range"><span class="row"><span id="neckLabel">Neck radius</span><output id="oRadius"></output></span><input type="range" min="19" max="85" step="1" id="radius"></label>
+    <label class="range"><span class="row">Mitochondrial reserve <output id="oReserve"></output></span><input type="range" min="0.35" max="1.55" step="0.05" id="reserve"></label>
+    <label class="range"><span class="row">GABA brake <output id="oGaba"></output></span><input type="range" min=".25" max="1.5" step=".05" id="gaba"></label>
+  </section>
+</aside>
+
+<section class="center panel" aria-label="Simulation">
+  <div class="titlebar row">
+    <div><p class="eyebrow"><em id="sliceId">01</em> <span id="tierTag">Model experiment · Tier 2</span></p><h2 id="sceneTitle">A synapse under stress</h2></div>
+    <div class="toolbar"><select id="focus" aria-label="Which contact is visible" hidden></select>
+      <button class="pill" id="labels" aria-pressed="true" title="Toggle anatomy labels">Labels</button>
+    </div>
+  </div>
+  <div class="scope">
+    <canvas id="scene" width="840" height="546" role="img" aria-label="A simulated synaptic contact and its neighboring cells"></canvas>
+    <div id="loading" role="status">Solving the slice…</div>
+  </div>
+  <div class="metrics">
+    <div class="stat"><small id="m1">Bath Aβ</small><b id="vLoad"></b></div>
+    <div class="stat"><small>Synaptic gain</small><b id="vGain"></b></div>
+    <div class="stat"><small>E rate</small><b id="vE"></b></div>
+    <div class="stat"><small id="m4">Removal</small><b id="vProgress"></b></div>
+  </div>
+  <div class="transport">
+    <button class="primary" id="play" aria-label="Play simulation"></button>
+    <button id="again" class="quiet" title="Replay from start" aria-label="Replay from start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6"/></svg></button>
+    <div class="seek">
+      <div class="row"><b id="clock"></b><span id="segment"></span></div>
+      <input id="time" type="range" min="0" max="100" step="1" value="0" aria-label="Scrub experimental time">
+      <div class="axis"><span id="start"></span><span id="units"></span><span id="end"></span></div>
+    </div>
+    <select id="speed" title="Playback speed" aria-label="Playback speed"><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+  </div>
+  <section class="explain"><div class="row"><h3 id="prompt"></h3><button class="mini" id="jump">Jump to event</button></div><p id="note"></p><div id="comparison"></div><button hidden class="mini" id="testDrive">Count simulated spikes ↓</button><button hidden class="mini" id="testReturn">Repeat the binding test ↓</button><div id="fork" hidden>
+      <div class="row"><button id="mainArm" type="button" class="pill" aria-pressed="true">Immune → PV</button><progress id="fb" max="1" value=".0" aria-label="Removal progress if immune brake first"></progress><output id="fo"></output></div>
+      <div class="row"><button id="otherArm" type="button" class="pill" aria-pressed="false">PV → immune</button><progress id="rb" max="1" value=".0" aria-label="Removal progress if PV support first"></progress><output id="ro"></output></div>
+      <p class="quiet" id="forkNote"></p></div></section>
+</section>
+<aside class="railR panel" aria-label="Live traces">
+  <div class="infohead"><h2>Live traces</h2><select id="probe" aria-label="Electrical test"><option value="paired">Paired pulse</option><option value="single">Release only</option></select></div>
+  <div id="plots"></div>
+</aside>
+</div>
+<details class="panel" id="pulseTest">
+ <summary>Same exposure, different spacing <span>Can slow binding alone explain a stronger signal? · Tier 2</span></summary>
+ <div class="returnGrid">
+  <div>
+   <div class="row"><strong>One spine, one history</strong><button class="mini" id="pulseReset">Reset</button></div>
+   <p class="quiet">Give the same 200 nM exposure twice. Separate the first pulses with gaps. After 24 hours in a clean bath, run them back to back. Give both readings the same final wash.</p>
+   <label>Binding model<select id="pulseModel">
+    <option value="reference">Original · fast binding</option>
+    <option value="off_only">Slower release only</option>
+    <option value="single">Optical fit · one pool</option>
+    <option value="within">Optical fit · two pools</option>
+    <option value="outside">Optical fit · very tight sites</option>
+    <option value="adjusted">Optical fit · corrected signal</option>
+   </select></label>
+   <p id="pulseNotes" class="quiet"></p>
+   <label>Timing<select id="pulseOrder">
+     <option value="compact">Spaced, then continuous</option><option value="repeat">Spaced twice</option><option value="reverse">Continuous, then spaced</option>
+   </select></label>
+   <div class="buttonRow"><button class="pill" id="pulseLarge" aria-pressed="true">64 pulses</button><button class="pill" id="pulseSmall" aria-pressed="false">8 pulses</button></div>
+   <label>Final wash <b id="pwDisplay"></b><input type="range" min="0" max="30" step="0.5" id="pulseWash" value="3"></label>
+   <label>Error per reading <b id="peDisplay"></b><input type="range" min="0" max="10" step=".25" id="pulseError" value="1"></label>
+  </div>
+  <div class="pulsePic">
+   <div class="row"><strong>Change in gain</strong><strong id="pulseChange"></strong></div>
+   <svg id="pulsePlot" role="img" aria-label="Two timing patterns aligned at the final wash, and the strength of the two responses"></svg>
+   <div id="pulseTable">
+    <strong>Reading</strong><strong>First</strong><strong>Later</strong><strong>Change</strong>
+    <span>Sites bound</span><output id="poA"></output><output id="poB"></output><output id="poD"></output>
+    <span>AMPA at site</span><output id="prA"></output><output id="prB"></output><output id="prD"></output>
+    <span>Gain</span><output id="pgA"></output><output id="pgB"></output><output id="pgD"></output>
+    <span>AMPA charge</span><output id="pqA"></output><output id="pqB"></output><output id="pqD"></output>
+   </div>
+   <div id="pulseVerdict" role="status">Solving the two exposures…</div>
+   <p class="quiet" id="pulseSwap"></p>
+   <p class="quiet">Sites bound is a fraction. The other readings use this spine’s healthy baseline. The test assumes a stable response, no replacement, initially empty sites and gaps that never increase the harmful burden. The measured optical signal may include inactive material.</p>
+  </div>
+ </div>
+</details>
+<details class="panel" id="returnTest">
+ <summary>Find the same binding twice <span>What can an immediate effect explain? · Tier 2</span></summary>
+ <div class="returnGrid">
+  <div>
+   <div class="row"><strong>One spine, two readings</strong><button class="mini" id="returnReset">Reset</button></div>
+   <p class="quiet">Run the selected 5 nM simulation separately. Read the spine after clearance restarts. On a later day, briefly return the bath to its original level.</p>
+   <label>First reading after restart <b id="earlyTxt"></b><input type="range" min="5" max="120" value="10" step="1" id="earlyMinute"></label>
+   <label>Day of second challenge <b id="lateTxt"></b><input type="range" min="1" max="28" value="14" step="1" id="lateDay"></label>
+   <label>Time in second challenge <b id="pulseTxt"></b><input type="range" min="0" max="360" step=".1" value="80" id="repeatSec"></label>
+   <label>Error per reading <b id="errorTxt"></b><input type="range" min="0" max="10" value="1" step=".25" id="returnError"></label>
+   <div class="buttonRow"><button class="pill" id="matchBinding">Match binding</button><button class="pill" id="repeatSix">Try more binding</button></div>
+   <p class="quiet">One point means 1% of the scale. Binding is a fraction of sites. Gain and AMPA charge are relative to this spine’s healthy response.</p>
+  </div>
+  <div class="returnRight">
+   <div class="row keys"><b><i class="earlyMark"></i>First reading</b><b><i class="lateMark"></i>Second challenge</b></div>
+   <svg id="returnChart" role="img" aria-label="Response versus occupied sites during a second amyloid challenge"></svg>
+   <div id="returnTable">
+    <strong>Reading</strong><strong>First</strong><strong>Later</strong><strong>Change</strong>
+    <span>Sites bound</span><output id="oA"></output><output id="oB"></output><output id="oDelta"></output>
+    <span>Gain</span><output id="gA"></output><output id="gB"></output><output id="gDelta"></output>
+    <span>AMPA charge</span><output id="qA"></output><output id="qB"></output><output id="qDelta"></output>
+   </div>
+   <div id="returnVerdict" role="status">Solving the two readings…</div>
+   <p class="quiet">The curve shows the modeled return. Whiskers show allowed error, clipped at the axes. Matching binding tests a single acute input. A second unmeasured input, replacement or repair could also change the signal.</p>
+  </div>
+ </div>
+</details>
+<details class="panel" id="evoked">
+ <summary>Drive the two cells <span>Count excitatory and inhibitory spikes · Tier 2</span></summary>
+ <div class="experiment">
+  <div>
+   <div class="row"><strong>Matched electrical inputs</strong><button class="mini" id="driveReset">Reset</button></div>
+   <p class="quiet">Compare two identical inputs after 72 hours with or without Aβ. Each cell pair receives one transmitter packet. Try lowering the PV current to zero.</p>
+   <label>Excitatory current <b><span id="driveEval">7</span> pA/pF</b><input type="range" min="0" max="16" step="1" value="7" id="driveE"></label>
+   <label>Inhibitory PV current <b><span id="drivePVval">16</span> pA/pF</b><input type="range" min="0" max="24" step="1" value="16" id="drivePV"></label>
+   <label>Restore in the exposed model<select id="fixPV">
+   <option value="none">Neither</option><option value="sodium">PV sodium conductance</option>
+   <option value="gaba">GABA conductance</option><option value="both">Both conductances</option></select></label>
+  </div>
+  <div class="waveBox">
+   <div class="count"><span>E · ctrl <b id="n_e0"></b></span><span>E · Aβ <b id="n_e1"></b></span>
+   <span>PV · ctrl <b id="n_pv0"></b></span><span>PV · Aβ <b id="n_pv1"></b></span></div>
+   <svg id="driveGraph" viewBox="-16 0 736 237" preserveAspectRatio="none" role="img" aria-label="Excitatory and PV voltage in control and exposed cells over 100 milliseconds"></svg>
+   <div class="driveFoot"><strong id="driveStatus" aria-live="polite"></strong>
+   Time in ms · Same voltage scale · Counts use upward crossings of 0 mV. E drive runs from 3 to 90 ms. PV drive is constant. These are evoked responses in the selected model at 0 and 50 nM, independent of the controls above.</div>
+  </div>
+ </div>
+</details>
+<section class="panel" id="identify" aria-label="Discriminate two synthetic mechanisms">
+ <div>
+  <div class="eyebrow"><em>Paired experiment</em> · Tier 2</div>
+  <h2>One snapshot, two explanations</h2>
+  <p class="quiet">These two models have identical tau kinetics. In a separate restart test, restoring tau reverses the deficit in one. Restoring the scaffold works in the other. Can you tell them apart here?</p>
+  <div class="buttons" id="trialButtons">
+   <button class="pill" data-load="50" data-hours="24">Original pulse</button>
+   <button class="pill" data-load="10" data-hours="120">Equal nM × h</button>
+   <button class="pill" data-load="10" data-hours="168">One week</button>
+   <button class="pill" data-load="10" data-hours="240">Ten days</button>
+  </div>
+  <div class="pairControls">
+    <label>Soluble Aβ <b id="trialLevel"></b><input type="range" id="testLoad" min="0" max="60" step="1" value="50"></label>
+    <label>Duration <b id="trialHours"></b><input type="range" id="testHours" min="1" max="336" step="1" value="24"></label>
+  </div>
+  <label><input id="timed" type="checkbox">Use a time-matched untreated control</label>
+  <small>Separate fixed models. The main panel’s settings do not affect this test.</small>
+ </div>
+ <div>
+   <div id="cutTable" aria-label="Simulated measurements by mechanism"></div>
+   <div id="separation" aria-live="polite"></div>
+   <small>First four rows use the baseline or untreated control. Outer PS and tag are fractions. The last row subtracts the two normalized readings. Bars show magnitude.</small>
+ </div>
+</section>
+<section class="panel below">
+  <div><p class="eyebrow"><em>Neptune</em> · Tier 2</p><h2>What could be missing?</h2>
+  <p class="quiet">Switch on a hypothetical coupling to rerun this experiment. The selected model passed all twelve internal tests with these off. No new protein was required.</p></div>
+  <div class="toggles" id="toggles"></div>
+</section>
+<footer><span>Tier 2 · Coupled model of one small circuit. All input levels are simulation settings. This is not a treatment guide.</span>
+<span>Schematic geometry · Two time scales · Runs offline</span></footer>
+</main>
+<dialog id="guide">
+<div class="row"><h2>Reading the slice</h2><form method="dialog"><button class="pill">Close</button></form></div>
+<h3>One contact, two clocks</h3>
+<p>The long timeline follows a contact over hours or days. The two upper traces replay a new 20 ms electrical test of its current state. The paired test adds a dendritic pulse from 3 to 6 ms. “Release only” sends one glutamate packet without the pulse. The animation slows this short test to make the spike visible.</p>
+<h3>Follow the warning</h3>
+<p>Blue lipids sit inside the membrane. Amber lipids face outward. A pink glial process advances when a persistent warning outweighs protection. The removal bar accumulates that balance. A warning can fade. Once removal reaches 100%, this model cannot rebuild the same contact.</p>
+<h3>Test a return</h3><p>Choose A · Delayed return. Compare the gain to a second run in which clearance stays paused. Then open Find the same binding twice. Move the time slider to see how much the gain changes while occupied binding sites approach the earlier fraction. The separate experiment keeps its own selected settings.</p>
+<h3>Read the traces</h3>
+<p>Green gain means how strongly a standard input is transmitted relative to the starting contact. A high excitatory rate can coexist with weak transmission. The rate is a population estimate and does not by itself establish bursting. The bottom curve shows response against unoccupied binding sites. Switch from C to A to see the effect of memory.</p>
+<h3>Two explanations pass the same tests</h3><p>In the selector at the top, both Selected and Scaffold meet the same twelve internal criteria. The selected model retains most of its delay in tau. The other gives more influence to the scaffold around the receptors. Compare A at the same time with both settings. Reference shows the earlier parameter vector.</p>
+<h3>Test a different explanation</h3>
+<p>Each change starts again from the same warm-up rule. Input reserve and GABA adjustments start after warm-up. In the pause experiments, the agent decays during 90 days off. Slow segments are expanded near restart. The 12-contact scenario scales all radii together. Select either order button in the rescue demo to view that contact. The two bars show removal progress. A lost contact has no valid electrical test.</p>
+<h3>Change the spacing</h3><p>Open Same exposure, different spacing. Compare Optical fit · one pool with Optical fit · very tight sites. Both match the same two optical summaries. Try a longer wash and see which predictions change. This panel has its own settings.</p>
+<h3>Reading colors and axes</h3><p>Pale lines show the rest of the calculated trace. Bright lines run to the current sample. The fast test cycles while the long clock can be held still. Slow charts use elapsed time even where playback expands a short event. Gold and coral surface markers represent exposed PS. Pink forks indicate complement tags. Violet and coral tau markers show bound and detached fractions.</p>
+<h3>Can you tell the models apart?</h3><p>In the paired experiment below the main slice, compare Original pulse with One week. A lower, sustained exposure can reveal a hidden difference in scaffold response. The two examples were deliberately chosen to agree under the original pulse. Across other models this test may fail.</p><h3>What is known?</h3><p>Tier 1 covers established biology and physical laws. All generated traces and the six optional mechanisms are Tier 2 examples. No Tier 3 molecule was identified. Particle motion and shape are explanatory illustrations driven by calculated states, not measured molecular trajectories. None of these timings predicts an individual’s disease or response.</p>
+</dialog>
+<script>
+"use strict";
+/*EQUATIONS*/
+/*DRAWING*/
+/*CONTROL*/
+</script>
+</body>
+</html>

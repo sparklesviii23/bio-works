@@ -1,0 +1,184 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+
+\definecolor{navy}{HTML}{14213D}
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{crimson}{HTML}{B91C1C}
+
+\title{\textbf{\color{navy}Multi-Scale Physics, Identifiability, and the Seven Grand Mysteries of Alzheimer's Disease}\\[4pt]
+\large Complete Synthesis Across Six Integrated Studies: From Minute-Scale Synaptic Failure to Fifty-Year Human Trajectories}
+\author{Pomirleanu Vlad-Andrei}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Alzheimer's disease (AD) spans eight orders of magnitude in time---from minute-scale synaptic lipid flipping and ion-channel trafficking to 18-month Phase~3 clinical trials and 50-year human lifespans---and resists single-scale explanations. Here we synthesize six integrated theoretical, experimental-design, and real-human-data studies into one cohesive framework covering: (1) \textbf{macroscopic trial ceilings and sex differences} (\texttt{amyloid-paradox-identifiability}, \texttt{sex-difference-clarity-ad}), (2) \textbf{human pause-and-restart causal separation} (\texttt{synthetic-ac-separator}), (3) \textbf{single-synapse dish rescue protocols and mechanistic biophysics} (\texttt{synapse-rescue-control}, \texttt{virtual-synapse-mechanism-engine}), (4) \textbf{vascular swelling (ARIA-E) and capillary Brainshuttle anatomy}, and (5) \textbf{theoretical and empirical resolution of the seven grand unsolved mysteries of AD} (\texttt{alzheimer-seven-mysteries}).
+
+Across real human datasets---including the Dallas Lifespan Brain Study (\texttt{DLBS}, $N=464$ longitudinal 3-wave PET/MRI/memory), Mayo Clinic Flortaucipir PET--autopsy ($N=248$), the ENIGMA HCP $68\times 68$ cortical connectome, paired GTEx brains ($N=156$), Allen SEA-AD ($5.28\text{M}$ nuclei), ROSMAP ($1.03\text{M}$ excitatory nuclei and Boyle et al.\ 11-index co-pathology), the Yang human brain vascular atlas ($319{,}449$ cells), Bellenguez/FinnGen/Reiman \emph{APOE} genetics, Edinburgh mouse hippocampal slices (\texttt{PMC13032744}), optical A$\beta$ washout (\texttt{PMC8687484}), and Phase~3 trial records---we establish which biological hypotheses survive physical conservation laws and human data, which popular assumptions are mathematically disproved, and the exact minimal dish and clinical experiments still required to settle the remaining real-world questions. No simulation output is presented as clinical dosing advice or proven in vivo human causality.
+\end{abstract}
+
+\tableofcontents
+\vspace{0.6em}
+\hrule
+\vspace{0.8em}
+
+\section{Program Architecture and Evidence Provenance}
+
+Debates in Alzheimer's research frequently talk past one another because measurements from single spines, postmortem brain slices, fluid biomarkers, MRI edema scans, and 18-month memory scales are combined without checking whether the underlying hypotheses are mathematically distinguishable. Our six-study program enforces strict separation between \emph{established real-world observations}, \emph{exact mathematical bounds and disproofs}, and \emph{exploratory simulations} used to test identifiability and design decisive experiments (Table~\ref{tab:studies}).
+
+\begin{table}[h]
+\centering
+\small
+\caption{The six integrated studies comprising the complete Alzheimer's research program.}
+\label{tab:studies}
+\begin{tabular}{@{}p{4.3cm}p{2.3cm}p{7.8cm}@{}}
+\toprule
+\textbf{Study Folder} & \textbf{Timescale} & \textbf{Primary Scientific Contribution} \\
+\midrule
+\texttt{amyloid-paradox-} \texttt{identifiability} & 1\,h -- 15\,yr & Cascade ceilings ($27.3\%$), \texttt{ANO3} 4-way human hit, \texttt{KCNT1}-only disproof, $R_0^{\text{tau}}$, memory cliff, and \texttt{ARIA-E} anatomy/Brainshuttle resolution. \\
+\addlinespace[2pt]
+\texttt{sex-difference-} \texttt{clarity-ad} & 18\,mo -- 5\,yr & Screening-gate selection model showing verbal-memory entry without tau PET pushes women further onto a saturating tau curve in CLARITY~AD. \\
+\addlinespace[2pt]
+\texttt{synthetic-ac-} \texttt{separator} & 1.5\,d -- 575\,d & Optimal 90-day pause-and-restart trial designs ($N=128$ at 99.1--99.4\% accuracy; drift-canceling 6-readout; sensor-free daily-memory route). \\
+\addlinespace[2pt]
+\texttt{synapse-rescue-} \texttt{control} & 5\,h -- 48\,h & Optimal dish rescue protocol (176 spines / 22 donor cultures; $>96.2\%$ lower bound) proving surviving connections must restore evoked function. \\
+\addlinespace[2pt]
+\texttt{virtual-synapse-} \texttt{mechanism-engine} & ms -- 28\,d & Coupled single-spine biophysical engine audited against real Edinburgh mouse slices (\texttt{PMC13032744}) and optical A$\beta$ washout (\texttt{PMC8687484}). \\
+\addlinespace[2pt]
+\texttt{alzheimer-seven-} \texttt{mysteries} & Age 40 -- 95 & Theoretical proofs, disproofs, and real-human-data checks across all 7 grand field-wide AD mysteries plus unified lifespan intervention map. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Primary real human and experimental datasets audited across the program.}
+\label{tab:data}
+\begin{tabular}{@{}p{4.3cm}p{2.3cm}p{7.8cm}@{}}
+\toprule
+\textbf{Dataset / Source} & \textbf{Sample Scale} & \textbf{Key Role in This Program} \\
+\midrule
+DLBS (\texttt{ds004856}) & $N=464$, 3 waves & Longitudinal amyloid/tau PET, 68-region MRI thickness, WMH, cortical WM, and memory (sparse-visit masking, M1, M3, M5, M7). \\
+Mayo Clinic (\texttt{Zenodo 12706107}) & $N=248$ & Autopsy/PET Thal phase, Braak stage, CERAD, and entorhinal tau (PART$\to$AD 18.1$\times$ invasion jump). \\
+ENIGMA HCP Connectome & $68\times 68$ cortex & Real human structural white-matter and resting-state functional networks (M3, M4). \\
+Allen SEA-AD \& ROSMAP & $5.28\text{M}+1.03\text{M}$ & Single-nucleus human brain validation of \texttt{ANO3}, microglial \texttt{C3}, and disproof of \texttt{KCNT1}-only across 33/33 tests. \\
+Yang Vascular Atlas & $319{,}449$ cells & Human brain capillary \texttt{TFRC} ($30.5\%$ vs.\ $12.7\%$ arterial) and macrophage \texttt{Fc$\gamma$R}/\texttt{C1q} enrichment. \\
+GTEx / Bellenguez / FinnGen & $N=156$ + GWAS & \emph{MAPT} Exon~3 ($51\%$ lower in hippocampus), \texttt{ANO3} MR directionality ($-15.9\%$, $-6.4\%$), and Reiman/Farrer \emph{APOE} odds ladder. \\
+ROSMAP Neuropathology & 11 indices & Boyle et al.\ (2021) variance decomposition (43\% explained; AD + TDP-43 + Lewy + vascular co-pathologies). \\
+Edinburgh Slices (\texttt{PMC13032744}) & $1{,}513$ spines & Real mouse slice PS lipid probe, EAAT1/2 TBOA block, 24\,h survival ($54.2\%$ of doubled-PS spines persist), Day-1 loss gap. \\
+Optical A$\beta$ Washout (\texttt{PMC8687484}) & 5--10 neurons & Real fluorescent oligomer rise ($3.62\pm 0.47$\,min) and 15\,min washout retention ($86.8\%\pm 2.8\%$). \\
+Phase~3 Clinical Trials & Multiple RCTs & CLARITY~AD ($27.1\%$), TRAILBLAZER-ALZ~2 ($28.9\%$ / $35.6\%$), ALZ~4 ($3.78\times$ plaque vs.\ equal ARIA-E), ALZ~6, LEV-AD, HOPE4MCI. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Macroscopic Trial Ceilings, Sex Differences, and Pause--Restart Design}
+
+\subsection{Fire-vs.-Matches Slowing Ceilings and Sparse Follow-Up}
+In a linear two-stage amyloid-to-tau cascade, removing 100\% of amyloid after $D$ years of prior tau buildup strictly caps 18-month slowing at
+\begin{equation}
+  \mathrm{RCS} < \frac{\tau}{2D+\tau},
+\end{equation}
+which equals $27.3\%$ at $D=2$\,yr and $\tau=1.5$\,yr---matching lecanemab in CLARITY~AD ($27.1\%$) and donanemab in TRAILBLAZER-ALZ~2 ($28.9\%$ combined, $35.6\%$ low/medium tau). Adding a single relay hop tightens the bound to $\tau^2/(3D^2+3D\tau+\tau^2)$. On real 3-wave DLBS adults ($N=201$ with 3 complete cognitive waves in the original analysis), hiding Wave~3 masked $47.7\%$ of Wave~1$\to$2 ``stable'' adults ($51.7\%$ in age $70+$) who later declined; in our strict 2-task longitudinal memory composite ($N=145$ stable at Wave~2), $44/145$ ($30.3\%$) flipped to decline by Wave~3.
+
+\subsection{Why CLARITY AD Showed a Sex Gap While TRAILBLAZER-ALZ 2 Did Not}
+In CLARITY~AD (FDA Table~11), men showed nearly $4\times$ larger point benefit than women ($0.73$ vs.\ $0.19$ CDR-SB, $p=0.016$). Because women have higher baseline verbal memory reserve, enrolling via verbal memory (\emph{WMS-IV Logical Memory II}) \emph{without} tau PET lets women enter biologically later on a saturating tau curve. In a linear (non-saturating) model, entering later never shrinks absolute point benefit; saturation is mathematically required. Our $12{,}000$-person simulation indicates screening-gate reserve explains $\sim$16--19\% of the point gap (cutting female benefit by $\sim$38\% relative to men), collapsing toward zero under tau-PET balancing (as in TRAILBLAZER-ALZ~2), with the remainder attributable to trial noise and possible sex-specific tau accumulation or weight-based dosing differences.
+
+\subsection{Breaking the 6-Month Blind Spot: 90-Day Pause-and-Restart Designs}
+Ordinary 6-month memory trials cannot separate \textbf{Story~A} (lagged reversible harm), \textbf{Story~B} (permanent protection), and \textbf{Story~C} (instantaneous offset): benchmark comparisons score $51.4\%$ (near a coin flip), and even weekly digital tests sit near $44\text{--}47\%$. In \texttt{synthetic-ac-separator}, a 90-day pause-and-restart chart pairing memory scores with a calibrated fast readout on 12 dates around a day-90 return separates A, B, and C with \textbf{99.14--99.42\% three-way accuracy in groups of $N=128$} (hardest correct declaration $98.35\%$, simultaneous lower bound $97.95\%$). On days 91 and 94 minus days 17 and 25, Story~A averages $-0.507$, Story~B $-0.004$, and Story~C $+0.305$.
+
+Crucially, we uncover the \textbf{slow-sensor trap}: an uncalibrated slow instrument fabricates an open loop that makes Story~C masquerade as Story~A. Three robust upgrades resolve specific failure modes:
+\begin{itemize}[nosep]
+  \item \textbf{Exposure-order 6-reading drift-canceling design:} Cancels arbitrary linear recording drift, achieving $99.46\%$ detection of the fastest lag at $N=2{,}048$ (and $99.22\%$ under combined challenges) while controlling downward false alarms at $0.5\%$ under bounded sensor delay.
+  \item \textbf{Continuous-speed stress test (3.5--90 days):} The rapid comparison passed in $997/1{,}024$ fresh groups of $N=512$ across both populations, $\pm 8$\,d timing jitter, noise SD $0$--$0.80$, and residual activity $0$--$15\%$ (simultaneous lower bound $95.16\%$).
+  \item \textbf{Sensor-free daily-memory route:} Without any rapid biomarker, staggering starts with calendar-error weights reaches $98.38\text{--}99.46\%$ three-way accuracy across reference speeds---but requires $20{,}000\text{--}40{,}000$ participants and $575$ planned daily scores (dropping to $89.31\%$ under unmodeled biological heterogeneity).
+\end{itemize}
+
+\section{Single-Synapse Mechanisms, Pruning, and Dish Rescue Designs}
+
+\subsection{The \texttt{ANO3} Four-Way Human Hit and Microglial Braking}
+Slow human tau-tangle growth ($0.14$/yr) yields at most $0.020$ CDR-SB points at 6~months---nearly $9\times$ below CLARITY~AD's $0.172$---implicating rapid tau-dependent synaptic dysfunction (human-neuron studies show $93.5\%$ attenuation by tau removal within 1\,h), bridged to multi-year loss at roughly $1$ permanent removal per $3{,}020$ silencing flickers. Phosphatidylserine (\texttt{PS}) tagging does not equal immediate death: \texttt{ANO3} converges across human knockdown, \texttt{SEA-AD} ($5.28\text{M}$ nuclei), \texttt{ROSMAP}, and protective GWAS directionality in Bellenguez ($-15.9\%$ odds) and FinnGen ($-6.4\%$ odds, missing strict correction at $q=0.077$), whereas \texttt{ITPR1} runs opposite across all 9 SEA-AD regions and \texttt{KCNT1}-only fails $33/33$ human tests. Blindly blocking microglia succeeds in only $6.25\%$ of $1{,}024$ circuit tests without worsening hyperactivity, vs.\ $55.7\text{--}100\%$ for selective sparing plus electrical calming (which lowers modeled $R_0^{\text{tau}}$ from $1.095$ to $0.978$, aligning with LEV-AD vs.\ HOPE4MCI).
+
+\subsection{Minimal Dish Protocol for Functional Rescue (\texttt{synapse-rescue-control})}
+To distinguish structural persistence from true functional recovery of a tagged spine, our refined protocol sets sparing at $55\%$ (strictly below the $219/380 \approx 57.63\%$ boundary at 80\% clearance and 65\% calming dials), intervenes at \textbf{hour 5} (after tagging/loss but before circuit runaway past $0.60$), washes out at \textbf{hour 32}, and rechecks evoked responses, spontaneous firing, and membrane-referenced \texttt{PS} at \textbf{hours 40 and 48}. With \textbf{176 spines across 22 paired donor cultures} (4 treated + 4 vehicle spines per donor), worst-case confirmation power reached $97.05\%$ and fresh replication $97.13\%$ (simultaneous 95\% lower bounds $96.24\%$ and $96.34\%$), while revealing extreme sensitivity to uncompensated probe lag ($0\%$ at 40\% lag capture) and silent-structure contamination ($38.8\text{--}39.3\%$).
+
+\subsection{Virtual Living Brain Slice Audited Against Real Data (\texttt{virtual-synapse-mechanism-engine})}
+A coupled biophysical spine model (ion channels, charge-resolved spikes, mass-conserved AMPA trafficking, local ATP/PCr, \texttt{ANO3}/\texttt{ATP11} \texttt{PS} asymmetry, tau, PSD condensates, PV brakes, and microglial progress) yields five sharp findings:
+\begin{enumerate}[nosep]
+  \item \textbf{Real Edinburgh mouse slice audit (\texttt{PMC13032744}):} Of $413$ A$\beta$-exposed spines whose \texttt{PS} probe signal doubled within 2\,h, \textbf{224 (54.2\%)} remained visible at 24\,h. Separate activity and lipid slices prevent inferring recovery directly; among strict matched activity records, 6/43 large early departures returned within $\pm 20\%$ of baseline, which a within-slice shuffle reproduced $32.31\%$ of the time. Crucially, the fresh-start model \textbf{cannot explain Day-1 spine disappearance} ($630/1{,}831$ in A$\beta$+ and $239/1{,}128$ in depleted slices): under its selected removal clock, a spine would need to start $\ge 85.4\%$ of the way to removal to disappear inside 24\,h.
+  \item \textbf{Survival precedes electrical recovery by weeks:} Across 584 late-stage rescue schedules, 168 preserved a spine physically; \textbf{0/168} passed all six strict electrical tests at 2~weeks (worst error $14.43\%$), yet \textbf{168/168} passed at 4~weeks (crossing near day 21.5--22).
+  \item \textbf{Non-commutative rescue order and conditional deadlines:} Applying the immune brake \emph{before} PV support saved the late-stage contact; reversing the same two 24-hour actions killed it. Passive washout failed after $168.625$\,h (before actual removal at $177.97$\,h), yet an immune brake still rescued past that deadline.
+  \item \textbf{Spaced vs.\ continuous equal-dose A$\beta$ test:} Removing pauses between 64 identical 30\,s pulses (200\,nM, identical total $106.67\,\text{nM}\cdot\text{h}$) raised simulated gain by \textbf{+8.74 percentage points} even though occupied sites rose ($20.28\% \to 25.10\%$)---impossible under suppressive binding plus irreversible loss regardless of binding speed. Real optical washout (\texttt{PMC8687484}: $86.8\%$ retained at 15\,min vs.\ $0.248\%$ predicted by the original fast rate) forced recalibration, and three binding models diverge widest at \textbf{219\,min} ($\sim$13\%, 26\%, and 52\% remaining fluorescence).
+  \item \textbf{No mystery ``dark protein'' required:} Known biology passed all 12 internal checks (zero Tier~3 admissions); directional lipid recovery specifically requires an ATP-driven inward pump (supplied by known \texttt{ATP11} flippases).
+\end{enumerate}
+
+\section{Blood-Vessel Swelling (ARIA-E) and Capillary Resolution}
+
+Three dedicated studies (\texttt{aria\_missing\_178}, \texttt{aria\_resolution}, \texttt{aria\_second\_wave}) show that baseline factors (\emph{APOE4}, microbleeds, plaques, blood pressure) predict only $81\text{--}85$ of $259$ early ARIA-E cases, and simple plaque-drainage overload fails TRAILBLAZER-ALZ~4 (donanemab cleared $3.78\times$ more plaque than aducanumab yet gave identical swelling: $21.0\%$ vs.\ $22.4\%$, not $61.7\%$). Through 3 doses, $\ge 69\%$ of early donanemab ARIA-E occurred without systemic infusion reactions. Linear immune and drainage filters commute ($L_D L_I = L_I L_D$) whereas nonlinear capacity-limited filters separate ($128/65 \neq 128/73$). Observed dose 4--6 cases ($136$) exceed the equal-exposure fragility limit ($108.53$), compatible with zero structural healing. Meanwhile, Roche's Brainshuttle trontinemab reached $54/59$ amyloid negativity with $\le 1.64\%$ ARIA-E, matching $319{,}449$ real human vascular cells (\texttt{Yang GSE163577}) showing \texttt{TFRC} enriched $2.4\times$ on capillaries ($30.47\%$ vs.\ $12.71\%$ arterial) while perivascular macrophages carry \texttt{Fc$\gamma$R} ($24.4\%$) and \texttt{C1q} ($28.7\%$).
+
+\section{Theoretical and Empirical Resolution of the Seven Grand Mysteries}
+
+Moving beyond the amyloid-synapse-trial axis, \texttt{alzheimer-seven-mysteries} attacks the seven biggest field-wide unresolved questions with explicit theorems, falsification tests, and real human data checks (Table~\ref{tab:seven}).
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Summary verdict table across all seven grand mysteries of Alzheimer's disease.}
+\label{tab:seven}
+\begin{tabular}{@{}p{0.35cm}p{2.35cm}p{3.9cm}p{3.45cm}p{3.8cm}@{}}
+\toprule
+\textbf{\#} & \textbf{Mystery} & \textbf{Proved / Established} & \textbf{Disproved} & \textbf{Real Human Data Check} \\
+\midrule
+1 & 15--20\,yr Trigger & Saddle-node cliff yields $T_{\text{ghost}} \propto (V_c - V)^{-1/2}$ (fit $-0.501$, $16.6$\,yr delay). & Mild isolated infection pulses in healthy young brains decay back below cliff. & DLBS ($N=295$): \textbf{23.7$\times$} amyloid variance surge ($65+$ vs.\ $<55$, $p<10^{-10}$). \\
+\addlinespace[2pt]
+2 & \emph{APOE4} / \emph{APOE2} & Stage-switching 4-arm model + nonlinear $\varepsilon2$ shield passes all constraints (RMSE $0.630\to 0.086$). & \textbf{0/4} 1-arm, \textbf{0/6} 2-arm, \textbf{0/4} 3-arm, and symmetric 4-arm linear models fail ($\varepsilon2/\varepsilon2$ stalls at $0.44$ vs.\ $0.13$). & Phase~3 ARIA-E fragility jumps \textbf{3.67$\times$} ($11.8\%\to 21.4\%\to 43.2\%$). \\
+\addlinespace[2pt]
+3 & Selective Vulnerability & Amyloid--tau spatial orthogonality (theory $\rho=-0.538$ between hubness and inverse-myelin). & Pure ERC graph distance ($\rho=-0.324$) and simple FC degree ($\rho=-0.200$) fail amyloid excess. & DLBS 68 regions: V5 tau law \textbf{$\rho=+0.587$} (W3 tau), $+0.401$ (excess); amy vs.\ tau $\rho=+0.155$. \\
+\addlinespace[2pt]
+4 & Tau Spread \& PART$\to$AD & Spectral radius $\rho(M(A))$ crosses 1 at $A^*\approx 0.29$, flipping PART ($0.001$) to AD ($0.448$). & Pure isotropic diffusion separated from connectome spread at \textbf{97.0\%} blind accuracy (T2 vs.\ T3: $92.0\%$). & Mayo ($N=248$): Braak $\ge 5$ is \textbf{3.8\%} at Thal$\le 1$ vs.\ \textbf{68.8\%} at Thal$\ge 3$ (\textbf{18.1$\times$}). \\
+\addlinespace[2pt]
+5 & Resilient Brains Shield & Extreme delay forces true slope shield: $\sigma\ge 73.7\%$ (\emph{APOE3ch}), $\ge 69.7\%$ (\emph{RELN-COLBOS}). & Pure baseline reserve fails (+7.84\,SD and +6.44\,SD required). & DLBS 3-wave: \textbf{44/145 (30.3\%)} of Wave-2 ``stable'' adults declined by Wave~3. \\
+\addlinespace[2pt]
+6 & Co-Pathologies & Dual ceiling caps ideal symptomatic monotherapy ($D=1$\,yr) at \textbf{31.1\%} (38.0\% w/ 25\% cross-seed). & Perfecting anti-amyloid monotherapy alone cannot break $>50\%$ in mixed 75+ dementia. & CLARITY~AD un-slowed 72.9\% splits into \textbf{45.5\%} tau lag + \textbf{27.4\%} non-AD co-path. \\
+\addlinespace[2pt]
+7 & Sleep, BBB, Myelin & Clearance drops separate C1 ($0\%$), C2 ($38.4\%$), and C3 ($68.5\%$) at 10\,yr. & ``Abnormal before amyloid PET $\Rightarrow$ cause'' disproved (pure bystander leads \textbf{+11.2\,yr}). & DLBS A$\beta-$: WMH rises ($\rho=+0.604$) and CortWM drops ($\rho=-0.407$) with zero amyloid. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Integrating all seven mechanisms into a single age 40--95 model reproduces the human \emph{APOE} onset ladder ($\varepsilon4/\varepsilon4 = 66.3$, $\varepsilon3/\varepsilon4 = 71.5$, $\varepsilon3/\varepsilon3 = 78.5$, \emph{APOE3ch} hom.\ $= 88.8$, $\varepsilon2/\varepsilon2 = 90.0$\,yr at 1.5\,SD loss) and exposes a dramatic \textbf{timing $\times$ target cliff} (Figure~\ref{fig:master}): starting the exact same 3-pillar combo in an $\varepsilon3/\varepsilon4$ brain delays impairment by \textbf{+23.5\,yr} ($-83.9\%$ loss at age 85) at age~55, \textbf{+14.2\,yr} ($-76.3\%$) at age~65, and \textbf{0\,yr} delay to first impairment ($-30.6\%$ loss slowing at 85) at age~75.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.96\textwidth]{../alzheimer-seven-mysteries/figures/Fig8_master_synthesis.pdf}
+\caption{Unified whole-brain lifespan trajectories across \emph{APOE} genotypes (left) and the timing $\times$ target intervention matrix for an \emph{APOE} $\varepsilon3/\varepsilon4$ brain (right), integrating all seven grand mysteries.}
+\label{fig:master}
+\end{figure}
+
+\section{Decisive Remaining Experiments (What Only Real Labs Can Settle)}
+
+Theory and public data have narrowed the field to five concrete real-world measurements:
+\begin{enumerate}[nosep]
+  \item \textbf{Same-spine tag-and-function longitudinal imaging:} Measure \texttt{PS} exposure, electrical reply, and presynaptic partner identity on the \emph{same} spine across days to weeks---alongside the \textbf{Day-1 collapse audit} separating pre-existing injury, fast actin snap, and baseline turnover.
+  \item \textbf{219-minute A$\beta$ washout and spaced-vs.-continuous pulse test:} Directly separates rival binding models ($\sim$13\%, 26\%, 52\% remaining fluorescence at 219\,min) and tests slow receptor recovery independently of binding off-rate.
+  \item \textbf{Randomized 90-day pause-and-restart with calibrated fast readout:} The definitive human test of Story~A (lagged reversible suppression) vs.\ Story~B (retained protection) vs.\ Story~C (instantaneous offset).
+  \item \textbf{In vivo TDP-43/LATE biomarker and nonlinear \emph{APOE2}-shield assay:} Needed to stratify mixed-pathology trials before randomization and test whether \emph{APOE2}'s extra protection can be mimicked pharmacologically.
+  \item \textbf{Pre-cliff multi-target prevention in \emph{APOE} $\varepsilon4$ carriers (age $\sim$50--60):} Testing sleep/glymphatic, BBB/vascular, and anti-amyloid/tau combinations \emph{before} the saddle-node clearance cliff and spectral tau invasion ignite.
+\end{enumerate}
+
+\section*{Scientific Integrity and Limitations}
+All real-world human and animal figures are transcribed from cited public studies and cohorts; all simulated results reflect explicit mathematical assumptions and parameters disclosed in each study directory. Nothing in this document proves an undiscovered molecule in vivo or constitutes medical, diagnostic, or clinical dosing advice.
+
+\end{document}

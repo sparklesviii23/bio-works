@@ -1,0 +1,566 @@
+# Reversibility, removal and the limits of mechanistic inference at an amyloid-exposed synapse
+
+*A conservation-constrained virtual slice, a public-data reanalysis and a formal study of state-dependent rescue*
+
+[Interactive slice](../interactive/virtual_brain_slice.html) · [Plain-English guide](PLAIN_ENGLISH_GUIDE.md) · [Equation supplement](MODEL_EQUATIONS.md) · [Public holdout analysis](PUBLIC_HOLDOUT.md) · [Reproduction](../README.md)
+
+[Activity linkage](ACTIVITY_LINKAGE.md) · [Return tests](RETURN_TESTS.md) · [Exposure timing and optics](PULSE_ORDER.md) · [Energy and removal](ENERGY_AUDIT.md)
+
+## Abstract
+
+**Question.** Can a biophysical model reproduce delayed synaptic dysfunction, elevated excitatory activity and loss of selected contacts together? If it can, which conclusions survive an adversarial reanalysis?
+
+**Methods.** We linked a compartmental electrical and chemical event solver to a slower circuit and remodeling model. A single parameter vector was required across twelve prespecified-in-code challenges. We compared conditional threshold predictions with direct simulation, examined every ordered schedule of up to three actions with replacement, and reanalyzed independent public slice measurements.
+
+**Tier 2 findings.** After a short exposure, the same modeled contact went from «report/derived/tag_gain|.1%» of baseline gain with elevated surface lipid and complement to a maximum deviation of «selected_contact/worst_fraction|.2%» across six responses after two weeks. A model using no optional molecular operator passed «candidate/count» of twelve challenges. Only «sensitivity/tests/all_12/pass_count» of «sensitivity/draws» simultaneous parameter perturbations retained all passes. At a late state, «report/derived/proxy_recovered» of «report/derived/all_schedules» schedules kept the contact alive and met a reduced gain and lipid criterion after two weeks. At that time «report/derived/strict_at_14» passed a stricter six-readout test. After four weeks «report/derived/strict_at_28» passed. We derive a conditional removal boundary for arbitrary signed inputs and an exact interval of starting damage for which the order of two actions changes the modeled outcome. Sampling at equal bound occupancy separates the direct and delayed contributions inside this model. Two mechanisms with identical tau kinetics match seven endpoint measurements to numerical precision and respond oppositely to selective state restoration. A different input exposes their scaffold divergence.
+
+**Distinguishing an immediate effect.** We derive a test that can exclude a class of direct suppressive responses with arbitrary binding rates and irreversible loss. Compressing a spaced exposure into the same duration of uninterrupted contact with Aβ raised modeled transmission by «pulse_order/variants/reference/main/points|.2f» percentage points despite greater occupancy. Substituting the earlier receptor distribution abolished this gain. Independent optical summaries alone allow opposing predictions when very tight binding is admitted.
+
+**External check.** Of «report/public/+/signal_rise/1/1» spines in amyloid-containing homogenate with at least doubled PSVue signal at two hours, «report/public/+/signal_rise/1/0» remained visible at «report/protocol/observation_h» hours. Their later electrical responses are unobserved. The model's removal clock precludes all first-day loss from a healthy zero-progress start. The public data contain substantial first-day disappearance in both arms. Resolving spikes individually also overturns two of four energy checks at the original parameters. An exploratory second fit restores those threshold decisions but misses the two-week recovery criterion. The internal score is therefore insufficient for empirical validation.
+
+**Conclusion.** The calculations establish possible behavior under declared constitutive assumptions. They separate membership in a survival basin from recovery of a previously measured response. They do not identify a unique cause of human Alzheimer’s disease, a patient-specific treatment window, or an unknown molecule.
+
+## Scope of inference
+
+- **Tier 1 · Established physics and known biology.** This includes charge conservation, stoichiometric accounting, reported proteins and findings in the specific preparations cited. See the [physical source ledger](PHYSICAL_SOURCES.md) and [biological source ledger](BIOLOGICAL_SOURCES.md). Findings from an animal or a purified pump retain that scope.
+- **Tier 2 · Coupled model, mathematical consequences and empirical reanalysis.** All equations used to approximate unresolved rates, all simulated trajectories, numerical cutoffs, new summaries of public data, functional sketches and proof applications in this manuscript have this status unless explicitly marked Tier 1. This includes the proposed ANO3 coupling based on a [preprint](https://pubmed.ncbi.nlm.nih.gov/42427633/).
+- **Tier 3 · Required new operator.** Admission would require a demonstrated obstruction in a specified admissible class, elimination of plausible known implementations and observation errors, and a necessary quantitative correction. The admitted set here is empty.
+
+The virtual slice is an open, reduced model. It includes a parent dendrite, postsynaptic head, an inhibitory cell, a transmitter bath, glial variables and a small shared circuit. It does not resolve a full tissue volume, a patient, amyloid preparation chemistry, spatial electrodiffusion fields, protein folding or a microscopic phagocytic cup. Its use is to find counterexamples, derive conditional limits and design measurements.
+
+## Principal results
+
+### An early warning is compatible with later structural retention
+
+**Tier 1 observations.** [Gobbo et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC13032744/) followed mouse organotypic hippocampal slices exposed to human brain homogenate. [The deposited tables](https://doi.org/10.7488/ds/8077) contain activity, PSVue and structural observations. For the initial structural analysis we verified the three table hashes, checked the relative-change calculation and reconciled group counts against the structural summary. The Aβ-immunodepleted condition is a comparison preparation with its own loss rate.
+
+**Tier 2 analysis.** We examined «report/public/ps_records|,d» fluorescence records. Among «report/public/+/retained_total/1|,d» records in the amyloid-containing arm, «report/derived/lost» disappeared. Of those with a twofold or larger rise, «report/public/+/signal_rise/1/0» of «report/public/+/signal_rise/1/1» remained visible. A probe rise alone cannot establish the fraction of PS on the outer leaflet or a commitment to removal. A monotone rule of the form “disappears if measured relative change exceeds a cutoff” makes at least «report/public/+/metrics/DelPsVue_Pre/errors» errors, even choosing the best cutoff on the same records. Giving each slice its own cutoff leaves at least «report/public/+/min_errors_allowing_one_cut_per_slice» errors. Sorting distinct values and scanning every possible cut proves these empirical minima for that rule class.
+
+A penalized classifier using baseline log intensity, log change and pretreatment astrocyte proximity reached a mouse-averaged AUC of «public_holdout/amyloid/averages/8/0|.3f» and balanced accuracy of «public_holdout/amyloid/averages/8/1|.1%» on «public_holdout/amyloid/mice» held-out mice. The rise-plus-proximity model reached AUC «public_holdout/amyloid/averages/6/0|.3f». These are exploratory comparisons on the same study. [The holdout supplement](PUBLIC_HOLDOUT.md) reports paired comparisons, within-slice rankings, dependence, measurement limitations and deletion tests. The models predict disappearance. Electrical recovery was unmeasured.
+
+The «report/public/activity_records|,d» activity records share «report/public/common_slices» animal–slice pairs with the lipid table. Let $K$ denote the number of retained, doubled-signal spines that recovered a baseline response at «report/protocol/observation_h» hours. If functional recovery requires continued structural visibility, then
+
+$$
+0\le K\le «report/public/+/signal_rise/1/0».
+$$
+
+For any integer in this interval, assign that many retained spines to recovery and the remainder to silent or altered function. The observed structural data are unchanged. This sharp bound concerns recorded visibility. Imaging error or transient loss of visibility would weaken the premise. Without same-spine follow-up there is no positive lower bound. Analogously, [paired recordings](https://pmc.ncbi.nlm.nih.gov/articles/PMC3759796/) and [population recovery after washout](https://pmc.ncbi.nlm.nih.gov/articles/PMC6672572/) cannot supply the missing lipid and contact histories.
+
+![Public slice reanalysis](../figures/Fig7_observations.svg)
+
+*Figure 7. A fluorescence cutoff cannot determine individual fate. Structural retention only supplies an upper bound under the stated premise.*
+
+### Can the extra calcium files close the gap?
+
+A separate analysis of the [late activity tables](ACTIVITY_LINKAGE.md) found «public_activity/late» rows carrying observations from baseline through the next day. Of «public_activity/common» shared early and late keys, «public_activity/lost» point to early records labeled lost. Another ambiguity concerns dates, which differ on «public_activity/date_mismatch» keys and can overlap the first discrepancy. Matching by label alone is insufficient to certify identity.
+
+In the Aβ-containing arm, among rows with matching dates, a retained label and at least a doubling or halving from positive baseline, «public_activity/amyloid/either/consistent/hits» of «public_activity/amyloid/either/consistent/eligible» had late frequencies within ±«public_activity/band»% of baseline. Permuting late frequencies within slice gave at least this many matches in «public_activity/amyloid/permutation/at_least|.2%» of assignments. Event frequency reflects both inputs and responsiveness. Neither a return in frequency nor a solution to the linkage problem would supply the missing functional measurements for the lipid-labeled spines.
+
+![Return of recorded event frequency, linkage ambiguities and matching bounds](../figures/Fig11_activity.svg)
+
+*Figure «report/protocol/figures/11». The linkage rule matters. The permutation reference quantifies accidental near matches under an explicit exchangeability assumption.*
+
+### One vector fits the internal objectives, with a large external miss
+
+The reference vector passed «constraints/count» of twelve tests. Its failure was the restart signature. The selected vector changes only effective ATP mobility from «constraints/parameters/diff|.0f» to «candidate/parameters/diff|.0f» µm²/s and the tau transfer time from «constraints/parameters/tauHours|.0f» to «candidate/parameters/tauHours|.0f» h. It was chosen using these challenges, including the direction and order tests. Success on them is a calibration result. The public records were excluded from fitting. They motivated the question and were available during development, so this is not a prospectively blinded validation.
+
+@@benchmarks@@
+
+The measurements are in the order of the [decision rules](#benchmark-decision-rules). Each row is a separately specified input experiment using the same parameters. A negative induction fraction represents a sign change relative to control. For the structural part of the restart test, the selected criterion is differential persistence under a matched high exposure. It does not demand a flat pause trajectory.
+
+**A quantitative incompatibility.** With normalized pro-removal activity at most one, a nonnegative brake and a removal time scale $T_z$, a healthy contact satisfies $z(t)\le z(0)+t/T_z$ before absorption. At «report/protocol/observation_h» h, $T_z=«candidate/parameters/eatHours|.0f»$ h permits an increase of at most «obstructions/timing/max_added|.2f». Loss from zero is impossible irrespective of calcium or lipid rate tuning at that fixed clock. Starting progress would have to be at least «obstructions/timing/min_initial_for_loss|.2f», and possibly higher. In the actual public tables, loss was «obstructions/timing/observed_loss|.1%» with Aβ-containing material and «obstructions/timing/control_loss|.1%» in the comparison. The present healthy-start removal readout cannot account for either. Disappearance could include turnover, injury, loss of a visible protrusion, registration limits or pathways outside this model.
+
+@@clock@@
+
+The table varies only the removal clock under one illustrative exposure. It shows that shortening an already modeled process changes the timing. A separate constant background hazard that reproduces comparison-arm disappearance would have rate «obstructions/timing/constant_hazard_control_per_h|.5f» per hour. If background and excess hazards were independent, the implied additional disappearance probability would be «obstructions/timing/if_independent_excess_probability|.2%». These alternative descriptions do not identify separate hazards. No new protein follows from the mismatch.
+
+Other external checks also failed. The model’s induction increment at «candidate/external/low_dose/nM|.1f» nM was «candidate/external/low_dose/paired_increment|.4f» versus «candidate/external/low_dose/control|.4f» in control. This misses the enhancement reported under [a specific picomolar preparation](https://pmc.ncbi.nlm.nih.gov/articles/PMC2673049/). The glutamate residence proxy was «candidate/external/glia/reference_ms|.2f» ms at reference uptake and «candidate/external/glia/half_ms|.2f» ms at half uptake. [Reported clearance measurements](https://pmc.ncbi.nlm.nih.gov/articles/PMC3866500/) were «candidate/external/glia/published_means_ms/0» and «candidate/external/glia/published_means_ms/1» ms under their own protocol. The readouts and experimental interventions differ. This is a direction and scale check only.
+
+### Rechallenging the same modeled contact
+
+We stored the reference state, exposed that contact to «selected_contact/protocol/nominal_nM» nM for «selected_contact/protocol/short_hours» h, then followed the same state through «selected_contact/protocol/wash_hours» h of washout. There is no birth or replacement event. At the end of exposure, outer PS was «selected_contact/tag/outer|.2%», the complement-like tag was «selected_contact/tag/comp|.4f» and gain was «report/derived/tag_gain|.2%» of baseline. Each probe copies the current state so that measuring it cannot change the later simulated trajectory.
+
+@@probe@@
+
+The maximum relative deviation was «selected_contact/worst_fraction|.3%». A second protocol carrying the slow bulk and local calcium estimates into the fast solver gave «rechallenge/states/after_short_wash/carry_max|.3%». The standard probe otherwise resets fast calcium to its resting initial value. Both protocols reinitialize unresolved fast gates, voltage, ER and matrix conditions. A paired imposed spike is less sensitive to receptor loss than a spontaneous event. The induction increment uses a paired-minus-sham comparison divided by the gain immediately before the train. Its large value while tagged partly reflects that small denominator and the transfer into a clean test bath. It should not be read as enhanced normal plasticity.
+
+This is recovery within a tolerance over six observables. It leaves vesicle identity, presynaptic reliability, ultrastructure, information content and complete biological function untested. After prolonged «selected_contact/protocol/long_hours» h exposure the model crossed its removal boundary. No electrical probe is issued for a lost contact.
+
+### Which boundary is irreversible?
+
+![Energy, lipids and the conditional boundary](../figures/Fig2_boundaries.svg)
+
+*Figure 2. Radius changes the energy gradient continuously. The discontinuous outcome comes from the explicit removal rule.*
+
+With a «report/geometry/neck_R_MOhm|.2f» MΩ standard electrical neck and an external shaft ATP clamp of «report/vectors/C/shaft|.0f» mM, the steady ATP balance contains a diffusive supply $K(A_s-A)$, $K=D\pi r^2/(LV)$. Under the high-load test with a long neck, the narrow case fell to «candidate/rows/6/metrics/at_radii/0/atp|.3f» mM at «report/protocol/exposed_h» h. The wider reference-radius case retained «candidate/rows/6/metrics/at_radii/2/atp|.3f» mM. Relative to their own starting activities, the narrow pump and inward lipid factor fell to «candidate/rows/6/metrics/narrow_pump|.1%» and «candidate/rows/6/metrics/narrow_flip|.1%». The finite-difference slope ratio across equal radius changes was «candidate/rows/6/metrics/slope_ratio|.2f». This tests a nonlinear gradient, without evidence for a common sharp ATP threshold.
+
+The full steady residual is strictly decreasing in ATP when the other states are fixed. The diffusive derivative is $-K<0$, ADP-supported production decreases and each saturating demand is nondecreasing. Opposite endpoint signs imply one interior root. The net sink determines only $D\pi r^2(A_s-A)/L$. Multiple source–sink decompositions can support the same measured gradient. [The local sodium-loading results summarized in B23](BIOLOGICAL_SOURCES.md) caution that a measurable ATP drop is not assured.
+
+Changing only radius from «report/protocol/wide_radius_nm» to «report/protocol/small_radius_nm» nm within a shared two-spine circuit gave loss at «selected_landscape/pair/loss/0|.2f» h in the narrower contact. The other remained at «report/protocol/spatial_h» h. This is a fixed-horizon difference. Wider-neck survival beyond that horizon is unspecified.
+
+**Exact conditional boundary.** Let $z$ be normalized progress toward removal. With all other initial variables and future controls fixed, the one-contact system has no feedback from $z$ before absorption. Use the same signed increments $d_i$ from a walk initialized at zero. Write $S_0=0$, $S_k=\sum_{i=1}^{k}d_i$, $m_k=\min_{0\le i\le k}S_i$, $G=\max_k S_k$ and $R=\max_k(S_k-m_k)$. The free walk reflected at zero has
+
+$$
+z_k=\max(z_0+S_k,\ S_k-m_k).
+$$
+
+This follows by induction from $z_{k+1}=\max(0,z_k+d_{k+1})$. A path that reaches one is subsequently absorbed. Taking the maximum over prefixes gives the following necessary and sufficient test for survival through step $N$.
+
+$$
+R<1 \quad\text{and}\quad z_0<1-G.
+$$
+
+If the zero-start run absorbs, every higher initial state also absorbs. Otherwise the zero-start trace is available throughout. If $G>0$ and $R<1$, two intact starting values can have opposite fates. If a surviving endpoint must also satisfy $z_N<q$, require $S_N-m_N<q$ and $z_0<q-S_N$ as well. A failed independent terminal gain or lipid condition empties the functional interval. The bound concerns a finite horizon and the fixed non-progress history. Changing neck geometry, input, neighboring contacts or the removal rule changes the problem.
+
+We exhaustively scanned «selected_landscape/boundary/1/stop_count|,d» candidate stopping times on a «selected_landscape/boundary/1/step_h|.2f» h grid. For the standard contact at «report/protocol/nominal_nM» nM, the last passing and first failing stops for passive clearance were «selected_landscape/boundary/1/last_safe_h|.2f» and «selected_landscape/boundary/1/first_unsafe_h|.2f» h. Refinement bracketed the change between «selected_landscape/boundary/2/last_safe_h|.3f» and «selected_landscape/boundary/2/first_unsafe_h|.3f» h. Continued exposure reached absorption at «selected_landscape/boundary/2/absorption_h|.3f» h. Adding the immune brake at the first missed stop saved the contact. Consequently the passive boundary is not a universal point of no return. In this model, only absorption guarantees failure of every allowed action regardless of horizon.
+
+### The removal rule is too slow and the energy test depends on resolution
+
+The [energy and removal supplement](ENERGY_AUDIT.md) tightens the duration bound by letting outer lipid, complement and actin evolve at their respective most adverse permitted rates. For the original selected coefficients, healthy initial fields other than progress, and integration steps no larger than «kinetic_bound/constants/variable_cap_h» h, first-day removal requires **at least «kinetic_bound/reference/summary/variable/necessary_z|.2%» initial progress** at the reference contact. Starting from zero requires at least «kinetic_bound/reference/summary/variable/no_loss_before_h|.2f» h. These lower bounds describe an assumed removal rule. They are not estimates of hidden injury in the public sample.
+
+The internal score also depends on the way spikes enter energy balance. Freezing the slow state at «periodic/protocol/hours|.0f» h and resolving individual electrical events for «periodic/protocol/run_s|.0f» s preserves only «periodic/standard/scores/late/passed» of four C7 checks. At the narrowest neck, resolving events decreases control ATP and increases stressed ATP. Differences in demand account for most of this shift. Halving the time step leaves both failed thresholds unchanged.
+
+![A bound on removal and a resolution test of energy supply](../figures/Fig14_energy.svg)
+
+*Figure «report/protocol/figures/14». The internal energy result depends on the effective transport coefficient. The early removal bound uses the original rates.*
+
+**Joint sensitivity check.** After incorporating the single-site optical estimate described below, «joint_check/primary/suite/diff|.0f» µm²/s yields «joint_check/primary/suite/passed» passes. A subsequent search finds one vector at «joint_check/alternatives/0/parameters/diff|.0f» µm²/s meeting all «joint_check/alternatives/0/suite/passed» internal checks and all four late resolved checks for both impulse tables and step sizes. The worst short-exposure functional deviation is then «joint_check/alternatives/0/short_extension/1/trials/0/max_gap|.2%» after two weeks and «joint_check/alternatives/0/short_extension/1/trials/1/max_gap|.2%» after four. The earlier reading fails our original recovery tolerance. We keep the original parameter set for the primary results and treat this [joint challenge](../results/joint_check.json) as exploratory.
+
+### Weak transmission and excess activity
+
+![E/I responses at matched loads and inhibition](../figures/Fig3_circuit.svg)
+
+*Figure 3. E and I denote excitatory and inhibitory population rates. The map is a set of paired outputs on an input grid.*
+
+After «report/protocol/exposed_h» h at «report/protocol/nominal_nM» nM, transmission was «candidate/rows/2/metrics/function|.2%» of reference and the mean E rate was «candidate/rows/2/metrics/E_ratio|.3f» times reference in the same model state. This combination appeared at «selected_landscape/grid/dual_cells» of «selected_landscape/grid/cell_count» input grid points. Grid occupancy depends on the selected ranges and spacing. It is not a prevalence estimate.
+
+Removing the tau pool from initialization with the same extracellular exposure gave E and extrasynaptic activity ratios of «candidate/rows/3/metrics/KO_E_ratio|.3f» and «candidate/rows/3/metrics/KO_extra_ratio|.3f» relative to the exposed tau-containing run. Under the original exposure, extrasynaptic block, a PV clamp, and both together gave «obstructions/ablations/circuit/1/eRate|.3f», «obstructions/ablations/circuit/2/eRate|.3f» and «obstructions/ablations/circuit/3/eRate|.3f» Hz against «obstructions/ablations/circuit/0/eRate|.3f» Hz without either. These effects depend on the modeled coupling. Establishing an in-vivo pathway requires additional data. [PV impairment](https://pubmed.ncbi.nlm.nih.gov/22541439/), [tau-dependent responses](https://pubmed.ncbi.nlm.nih.gov/21228179/) and [selection of hyperactive synapses](https://pmc.ncbi.nlm.nih.gov/articles/PMC10548173/) motivate separate circuit and contact outcomes.
+
+**A falsification of the stronger burst interpretation.** We projected the matched unexposed and exposed states into the full electrical model. Across «rechallenge/evoked/grid_n» common current inputs, the exposed cell produced a higher spike count at «rechallenge/evoked/more» inputs. A local search for a transition to at least three spikes found a bracket of «rechallenge/evoked/control/crossing/0/drive|.4f»–«rechallenge/evoked/control/crossing/1/drive|.4f» pA/pF in control and «rechallenge/evoked/exposed/crossing/0/drive|.4f»–«rechallenge/evoked/exposed/crossing/1/drive|.4f» pA/pF after exposure. Radau confirmed both sides. A higher fixed-point rate in a driven population and a small change in an evoked threshold are both compatible with unchanged spike counts on the coarse grid. Spontaneous synchronized bursts were not demonstrated.
+
+### A controlled electrical challenge unmasks a conditional increase in spikes
+
+The identical counts in the first sweep prompted a second, exploratory test. We used the same slow states after «spiking/protocol/hours» h of control or «spiking/protocol/load_nM» nM exposure, the same single glutamate packet, and the same ion-channel equations in both arms. We drove the parent dendrite from «spiking/protocol/command_ms/0» to «spiking/protocol/command_ms/1» ms and drove the PV cell independently throughout «spiking/protocol/horizon_ms» ms. The two axes span «spiking/protocol/e/0» to «spiking/protocol/e/16» and «spiking/protocol/pv/0» to «spiking/protocol/pv/24» pA/pF in unit increments. Each spike is an upward crossing of zero mV. No firing-rate target was used to generate these spike counts.
+
+![Matched input spike map, event raster, channel controls and sensitivity](../figures/Fig10_spiking.svg)
+
+Across «spiking/metrics/total» current pairs, the exposed parent fired more spikes in «spiking/metrics/more» and fewer in «spiking/metrics/fewer». We called an excess substantial when it included at least two extra spikes and a rise of at least one half. This happened at «spiking/metrics/dual» pairs. Neither axis alone produced a substantial excess. The shortest interspike interval in either primary arm over this grid was «spiking/metrics/min_isi_ms|.3f» ms. The zero-current tests had no spikes.
+
+At the illustrative pair of «spiking/protocol/focus/0|.0f» and «spiking/protocol/focus/1|.0f» pA/pF, inhibitory spikes fell from «spiking/focal/healthy/counts/1» to «spiking/focal/exposed/counts/1» and excitatory spikes rose from «spiking/focal/healthy/counts/0» to «spiking/focal/exposed/counts/0». At this point transmission in the exposed slow state was «spiking/state/gain|.1%» of baseline. Restoring PV sodium conductance during the fast test returned excitatory spikes to «spiking/focal/PV_sodium/counts/0». Restoring only GABA conductance left «spiking/focal/PV_inhibition/counts/0». Eliminating tau from initialization also left «spiking/focal/tau_zero/counts/0». The protective tau result for the mean-rate endpoint does not carry over to every fast stimulus.
+
+Across substantial-excess pairs the effect disappeared in «spiking/metrics/removed_by/PV_both» after restoring both PV factors, «spiking/metrics/removed_by/PV_sodium» after restoring PV sodium alone, «spiking/metrics/removed_by/PV_inhibition» after restoring GABA alone and «spiking/metrics/removed_by/tau_zero» after removing tau from initialization. The first three tests change the fast observation while preserving the previous injury. The last changes the history. A [published hAPP study](https://pubmed.ncbi.nlm.nih.gov/22541439/) supports an inhibitory Nav1.1 route in that model. [A different mouse study](https://pmc.ncbi.nlm.nih.gov/articles/PMC7714697/) reported increased PV excitability in an early interval. These results rule out using a single inhibitory trajectory as a general account.
+
+The illustrative inputs were identified after examining responses. With currents fixed, «spiking/sensitivity/weak_and_more» of «spiking/sensitivity/eligible» parameter draws gave both substantial evoked excess and transmission at or below one quarter. Of those, «spiking/sensitivity/both_readouts» also met the mean-rate condition. Independently varying both current amplitudes by up to «report/protocol/spread|.0%» reduced the joint count for excess and weak transmission to «spiking/sensitivity/jittered_and_weak». This change quantifies the cost of selecting a favorable operating point.
+
+**Numerical challenge.** A compensated midpoint integrator with implicit treatment of the neck predictor used «spiking/protocol/dt_ms» ms steps. Relative to «spiking/protocol/coarse_ms» ms, counts changed in «spiking/metrics/changed» grid cells. Halving again to «spiking/protocol/fine_ms» ms changed «spiking/metrics/changed_fine» cells for the primary comparison. Independent short-block BDF and Radau checks on «spiking/metrics/checked» traces agreed on counts. Maximum interpolated crossing disagreement was «spiking/metrics/max_crossing_error_ms|.3g» ms. The largest balance residuals were «spiking/metrics/max_drift|.3g» for the midpoint trials and «spiking/metrics/adaptive_drift|.3g» for the short-block checks. The browser independently reproduced «browser/evoked_arm_comparisons» count comparisons. [Numerical details and all synthetic trials](../results/spiking.json) support an input-dependent increase in **evoked** spikes, without a claim of spontaneous bursts, seizures or a measured disease stage.
+
+### Pause and restart separate mechanisms only under a specified observation model
+
+![Direct and delayed phase paths and structural retention](../figures/Fig4_restart.svg)
+
+*Figure 4. In the first two panels the input axis is the fraction of unoccupied sites. The paired markers are taken during the pause and after restart. Structural retention is an ensemble outcome.*
+
+A normalized clearance activity is held at one for «report/protocol/on_days» days, allowed to decay during a «selected_pause/protocol/restart_day|.0f»-day pause and reset at restart. The run ends on pause-relative day «selected_pause/protocol/end_day|.0f». Its clearance activity half-time is «selected_pause/protocol/agent_half_days|.0f» days. The unmodified soluble pool half-time is «selected_pause/protocol/bath_half_hours|.0f» h. Active clearance adds «selected_pause/protocol/extra_clearance_ratio|.0f» times the baseline rate. The plasma scale is motivated by [drug-label pharmacokinetics](https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761269s005lbl.pdf) and the bath scale by [mouse interstitial-fluid kinetics](https://pubmed.ncbi.nlm.nih.gov/14523085/). A plasma half-life cannot establish residual brain activity. The multiplier, reset and effect compartment are hypothetical. These are perturbation experiments, with no doses or treatment recommendations.
+
+**Story C.** For bound fraction $o$, the direct response is $D=1-0.28o$. This is single-valued by construction. The trapezoidal area of a retraced direct path is zero. Even with different knots, the affine rule gives zero area on any closed path in $u=1-o$. The bound fraction has its own kinetics, so this statement does not extend to an arbitrary proxy for exposure.
+
+**Story A.** The synaptic receptor fraction and total gain retain history. Define the early-pause comparison as the average of days «report/protocol/reference_days/0» and «report/protocol/reference_days/1». Subtract this average from each post-restart reading. The table shows changes in percentage points at a nominal «report/protocol/mid_nM» nM. Areas are signed, dimensionless $-\oint y\,du$ with a closing chord. The selected display schedule uses steps no larger than «report/protocol/display_step» h. The criterion matrix uses a finer grid, which explains small differences in the final digits.
+
+@@restart_values@@
+
+The direct and receptor rows have opposite signs at all five samples. The gain row crosses at «selected_landscape/signatures/viability/crossing_day|.3f» days under the separate refinement. A sign measured for one readout does not transfer to another.
+
+**Matched-input test.** On each side of restart we interpolated the two branches to «report/derived/rank_axes» identical levels spanning their common interior. At equal occupancy the largest direct discrepancy was «rechallenge/matched/occ/rows/direct/maximum_abs|.2e». The largest total-gain discrepancy was «report/derived/matched_gap_points|.3f» percentage points. For a memoryless model $f(x)$ and two responses $a,b$ at exactly the same input,
+
+$$
+\max\{|a-f(x)|,|b-f(x)|\} \ge |a-b|/2.
+$$
+
+The triangle inequality gives the lower bound. Choosing their midpoint attains it for the pair. Thus any single-valued function of this occupancy alone misses at least one member of the simulated pair by «report/derived/bound_points|.3f» points. Step refinement changed the interpolated gain differences by at most «rechallenge/changes_upon_refinement/occ/function|.3g» in fractional units. This is a numerical observation with no rigorous continuous-time error enclosure. If inputs only agree within $\delta$ and the hypothesized direct response has Lipschitz bound $L$, replace the numerator by $\max(0,|a-b|-L\delta)$. With no input-error or slope bound, the test can lose all power.
+
+At equal **free** bath concentration even the direct factor differed by «report/derived/matched_bath_points|.3f» points. This counterexample is why observed lag alone cannot localize a hidden state or identify its molecular carrier. A direct mechanism with residual binding can mimic downstream memory. The matched-occupancy test is a model-based diagnostic. It cannot reconstruct an unobserved concentration from clinical scores.
+
+**Story B.** The heterogeneous arm had «report/derived/protected/90», «report/derived/pause/90» and «report/derived/unprotected/90» retained contacts at restart with continuous, paused and absent activity, respectively. At the final time the corresponding counts were «report/derived/protected/146», «report/derived/pause/146» and «report/derived/unprotected/146». The pause arm lost contacts during the pause. The difference persisted through this observation period. Permanence is enforced only for an individual removal event. A perfectly flat pause, absence of later turnover and permanent clinical benefit are not deductions.
+
+**Single-contact decomposition.** Let $F$ be normalized gain, $L$ an intact indicator and $J=F/D$. We used
+$$
+1-F=J(1-D)+(L-J)+(1-L).
+$$
+These are respectively the chosen direct, residual slow and structural contributions. Under a fixed high load the first dominant samples above the reporting floor were «selected_pause/same_contact/first_dominant_h/instantaneous|.3f», «selected_pause/same_contact/first_dominant_h/lagged|.3f» and «selected_pause/same_contact/first_dominant_h/removed|.3f» h. This decomposition allocates multiplicative interactions in a particular order. A different allocation could shift the first crossover. It establishes a possible change in dominant contribution in one simulated contact. It does not show three patient stages or prove three bifurcations.
+
+The next table compares mean response on days «report/protocol/return_days/0» and «report/protocol/return_days/3» after restart with the early-pause baseline, in **fractional units**. Loss day is relative to the beginning of the pause. After removal, molecular readouts are archived and unavailable for a restart contrast.
+
+@@loads@@
+
+Across «report/derived/protocol_total» perturbations of load, activity half-time and clearance strength, «obstructions/held_out/alive» contacts survived. The five-day sign separation held for the receptor readout in «obstructions/held_out/receptor_all» runs and for total gain in «obstructions/held_out/function_all». This grid includes the selected protocol. It is not an independent trial cohort.
+
+### An explicit control changes the meaning of the restart signal
+
+We copied the full state just before restart and continued the pause in one branch. At day «residual_bounds/protocol/days/1», with «residual_bounds/protocol/loads/0|.0f» nM nominal Aβ, gain in the restarted branch was **«residual_bounds/selected/5/contrast/gain/early_pp/1|+.2f» percentage points relative to early pause but «residual_bounds/selected/5/contrast/gain/continued_pp/1|+.2f» points relative to continued pause**. The first contrast describes incomplete recovery relative to an earlier state. Only the second compares alternative actions at the same time under these equations. The negative reading against early pause cannot by itself establish that resuming clearance caused harm.
+
+We then made the external drive revisit an earlier binding level in the same contact. At «crossing/selected/crossing_min|.3f» min into the return pulse, both readings had «crossing/selected/early/0|.3%» occupied sites. Gain rose by «crossing/selected/gain_change_pp|.2f» points and electrical charge by «crossing/selected/electrical/Radau_carry/points/0|.2f» points of control. Of «crossing/protocol/draws» broad parameter draws, «crossing/stress/available/count» retained measurable pairs. A conservative bound covering the entire intervening pulse established separation in «crossing/stress/tube/count». See [interval proofs, missing endpoints and sensitivity](RETURN_TESTS.md).
+
+![Paired comparisons after restart and the equal-binding return](../figures/Fig12_return.svg)
+
+*Figure «report/protocol/figures/12». A restart contrast requires a comparator. Matching occupied sites addresses a different question about current versus prior exposure.*
+
+**Unmeasured pools remain a counterexample.** Holding both free Aβ and modeled occupancy constant gave a further gain increase of «stationary/selected/exact/points|.2f» points. Yet a single extra binding pool with off rate «stationary/nuisance/off_rate_h» per hour and a flexible decreasing response can fit all «stationary/nuisance/tests/0/n» gain readings across three protocols exactly. Attributing the excess to an intracellular state depends on what else is allowed to retain the exposure history.
+
+![Order, constant occupancy and the hidden-binding counterexample](../figures/Fig13_history.svg)
+
+*Figure «report/protocol/figures/13». The bound on how long earlier input must matter is conditional on the chosen history and response class.*
+
+### Removing the gaps tests a larger class of direct explanations
+
+We next sought a comparison valid without specifying binding rates. Deliver «pulse_order/variants/reference/main/protocol/pulses» identical «pulse_order/variants/reference/main/protocol/on_s|.0f» s segments separated by «pulse_order/variants/reference/main/protocol/gap_s|.0f» s clean intervals, wait «pulse_order/protocol/delay_h|.0f» h and repeat on the same contact with the intervals removed. Both responses use an identical «pulse_order/protocol/read_min|.0f» min final wash and a common baseline.
+
+Assume that later starting burdens dominate earlier ones, that identical exposure segments preserve this order, that clean intervals can only reduce each burden and that the final wash preserves order. Then the uninterrupted train ends under at least as much burden in every coordinate, by induction. If all burdens suppress the response and remaining capacity cannot increase, **a larger later response beyond measurement error is impossible**. This includes any number of slow binding pools satisfying these conditions. It excludes pools that accumulate during the gaps, facilitation, changing probes and replacement. The [proof and controls](PULSE_ORDER.md) make these scope restrictions explicit.
+
+![Compressing the same total exposure tests direct suppression](../figures/Fig15_pulses.svg)
+
+*Figure «report/protocol/figures/15». More occupied sites coincide with a larger response in the coupled model. Substitution of the earlier receptor distribution removes the advantage.*
+
+In the original simulation, occupancy rose from «pulse_order/variants/reference/main/first/2/1|.2%» to «pulse_order/variants/reference/main/second/2/1|.2%» and gain rose by **«pulse_order/variants/reference/main/points|.2f» points**. Transferring only the earlier distribution of AMPA receptors across the three conserved pools to the later readout changed the gain contrast to «pulse_order/variants/reference/main/exchange/points|+.2f» points. In «pulse_order/stress/joint/count» of «pulse_order/stress/joint/tested» perturbed settings, the gain test passed at both tested rates. This supplies a way to challenge an ordered direct-plus-permanent explanation without observing every pool. A positive result in the simulation does not establish a biological response.
+
+### Optical evidence narrows the kinetics but leaves a sign ambiguity
+
+[Tier 1 fluorescence measurements](https://pmc.ncbi.nlm.nih.gov/articles/PMC8687484/#F1) motivate a quantitative check. Under a common population of independently binding sites, consistent plateau weights and no rebinding, the reported central association and washout summaries imply at least one pool with $K_d\le«optical_bridge/timepoint/raw/ceiling_nM|.3f»$ nM. This bound depends on the optical interpretation and is sensitive to measurement error.
+
+The same normalized association curve and early optical retention can give a gain difference of «optical_bridge/variants/single/main/points|+.2f» points for a single pool and «optical_bridge/variants/outside/main/points|+.2f» points for a two-pool alternative allowing much tighter binding **outside the original range**. Among the three fixed alternatives in the [optical comparison](PULSE_ORDER.md), a further washout reading at «optical_bridge/design/winner_min» min maximizes the smallest predicted separation on the specified grid. This timing is conditional on those fits. Other mixtures may agree there.
+
+![Three kinetic explanations of two optical summaries](../figures/Fig16_optical.svg)
+
+*Figure «report/protocol/figures/16». The threshold for rejecting the ordered null and the chance that an actual system will cross it are distinct questions.*
+
+### Order effects and a stricter definition of rescue
+
+![Ordered interventions](../figures/Fig5_rescue.svg)
+
+*Figure 5. The two late trajectories start from a common state. The paired table compares strict recovery after identical washout intervals. A preserved contact can remain functionally abnormal.*
+
+Each active slot lasted «selected_orders/slot_h|.0f» h in continued «selected_orders/load_nM|.0f» nM exposure except where the action itself cleared the bath. We counted all eight single inputs, ordered pairs and ordered triples with replacement, and tracked the subset containing distinct actions. The three starting states were exposure at «selected_orders/stages/early/hour|.2f» h, the first quarter-hour sample at or above $z=0.85$ («selected_orders/stages/late/hour|.2f» h), and a sample after absorption («selected_orders/stages/removed/hour|.2f» h). Each length has a time-matched sham. Pass counts alone cannot be called incremental benefit when the sham also passes.
+
+| Code | Perturbation | Exact change during its slot |
+|---|---|---|
+| 0 | Aβ clearance | Set free input to zero. Bound occupancy relaxes. |
+| 1 | Energy support | Add «report/protocol/energy_gain» to the oxidative support multiplier and «report/protocol/energy_recovery» to the clipped transport target. |
+| 2 | Reduce scrambling | Suppress the candidate ANO3-like contribution. Retain the basal and other calcium response. |
+| 3 | Boost inward transport | Multiply the inward rate and corresponding maximal fuel cost by four. |
+| 4 | PV support | Set the shared inhibitory brake to one. The underlying slow PV state still evolves. |
+| 5 | Extrasynaptic block | Set the extrasynaptic component of the event table to zero in the slow calculation. |
+| 6 | Uncouple tau and Fyn | Set the effective Fyn signal to zero. The tau pools remain. |
+| 7 | Immune brake | Suppress the positive term in the removal drive. The protective term remains. |
+
+The proxy requires a surviving contact, normalized gain within «report/protocol/min_gain|.0%» to «report/protocol/max_gain|.0%», outer PS below «report/protocol/PS_pass|.0%» and progress below «report/protocol/PS|.0%». Strict success adds six relative deviations all below «report/protocol/health_tolerance|.0%» against the original baseline. The strict test carries cycle-mean calcium into the probe. It was repeated from unperturbed copies at «report/protocol/wash_days» and «report/protocol/later_days» days after the final slot. A removed contact fails without stimulation. The proxy uses a coarser recovery step initially. Replaying all schedules at a uniform «report/protocol/step_h» h confirmed the same proxy classifications.
+
+@@orders@@
+
+“Distinct” requires no action repeated within an order. “Order flips” counts a passing proxy code if reading that code backwards fails. It compares an order to its reverse, not all permutations of a triple. [All schedules](../results/selected_orders.json) and [the electrical deviations for each survivor](../results/strict_orders.json) are included. The late proxy passes split into «selected_orders/stages/late/lengths/1/passed» singles, «selected_orders/stages/late/lengths/2/passed» pairs and «selected_orders/stages/late/lengths/3/passed» triples. The early sham met the proxy for all lengths.
+
+**A mechanistic witness.** At initial $z=«order_window/main/initial|.6f»$, the immune brake first decreases progress by about «order_window/proof/thousandths/down|.2f» thousandths. The following PV intervention adds «order_window/proof/thousandths/second|.2f» thousandths. The washout then adds at most «order_window/proof/thousandths/peak|.2f» thousandths before retreat. PV support alone in the first slot would add «order_window/proof/thousandths/first|.2f» thousandths in the unconstrained replay. The actual trajectory is absorbed before that slot ends. Early suppression of the positive drive prevents the absorbing event while lipid recovery is incomplete. Under this model the actions need not act on one molecular switch to exhibit order dependence.
+
+Let $B_j$ be the exact terminal proxy cutoff derived from the reflected walk for a schedule $j$, including its gain and PS tests. Holding the non-progress state fixed, success of $j$, failure of its reverse $r$, and failure of the sham $s$ occur together exactly for
+
+$$
+\max(B_r,B_s)\le z_0 < B_j .
+$$
+
+This interval can be empty. The next table lists the nonempty intervals containing the late witness. The final column tests the same order against its reverse and sham when the trigger is reached under joint parameter variation. It does not impose the exact same clock time.
+
+@@order_bands@@
+
+For code `74` the interval width is only «report/derived/order_span|.6f». Refining the step to «order_window/refined/step|.3f» h gave [«order_window/refined/bands/74/0|.6f», «order_window/refined/bands/74/1|.6f»). The independent replay tested «independent_results/cutoffs/trials» points across all «independent_results/cutoffs/pairs» pairs. The largest terminal progress discrepancy was «independent_results/cutoffs/terminal_error|.3g». The analytic interval is a proxy boundary. It does not automatically imply a six-response or therapeutic boundary.
+
+**Time to function.** In the late group, extrasynaptic calcium remained outside tolerance in every retained arm at day «report/protocol/wash_days». For immune brake then PV support, its deviation was «report/derived/immune_14|.3%» at day «report/protocol/wash_days» and the largest of the six deviations at day «report/protocol/later_days» was «report/derived/immune_28|.3%». In the «sensitivity/tests/C12/pass_count» joint perturbations that met the specific reversal criterion, «sensitivity/tests/strict_reversal_14/pass_count» passed the strict test at day «report/protocol/wash_days» and «sensitivity/tests/strict_reversal_28/pass_count» passed at day «report/protocol/later_days». In all of these the reversed contact had already been removed. These two time points do not determine the first instant of recovery. The focused scan below refines a crossing for a single order.
+
+Any qualifying reversal at the stage trigger was found in «order_window/distribution/any_reversal/pass_count» of «sensitivity/draws» variations. The specified `74` advantage occurred at a fixed «selected_orders/stages/late/hour|.1f» h in only «sensitivity/tests/clock_reversal/pass_count». In many settings both orders succeed or both fail. The exact window depends on the state, the chosen release kinetics of the interventions and the absorbing rule.
+
+### Where does the delayed effect reside?
+
+The restart signature is a behavioral constraint. It may be created by different physical states. To test that possibility we changed which internal state retains history, holding the soluble bath and occupancy fixed at restart. A swap replaces an entire conserved group with its healthy pre-exposure allocation. We refresh algebraic readouts without advancing time, resume the same input and compare total normalized gain at day «memory/days/0» after restart with the same early-pause reference. The swap is a simulated intervention on state variables. It need not be physically executable in isolation.
+
+We first enumerated all «memory/subsets» combinations of six blocks, with actin and condensed scaffold together. For a response $v(S)$ after resetting blocks $S$, the average marginal contribution of block $i$ is
+
+$$
+\phi_i=\sum_{S\subseteq N\setminus\{i\}}\frac{v(S\cup\{i\})-v(S)}
+{|N|\binom{|N|-1}{|S|}}.
+$$
+
+These Shapley values sum to the change between replacing everything and replacing nothing. They allocate interactions by convention. The selected no-reset cohort had gain contrast «memory/selected/control/0/2|+.5f». Resetting the receptor, kinase and plasticity block changed it to «memory/selected/one_reset/receptors/0/2|+.5f». Resetting tau alone changed it to «memory/selected/one_reset/tau/0/2|+.5f». The maximum change in any allocation after halving the time step was «memory/refinement_max|.3g». Across «memory/sensitivity/usable» complete cases within «memory/sensitivity/total» joint perturbations, tau had the largest absolute allocation in «memory/sensitivity/counts/tau_largest». This holds inside a model family with fixed scaffold kinetics.
+
+**An adversarial change in constitutive assumptions.** We screened «structural_screen/screened» combinations of the scaffold response threshold, common time multiplier, stress sensitivity and tau time. These values represent stress tests of unmeasured rates, without an empirical prior. We required each vector to pass all original decision rules after numerical refinement and have absolute unchallenged gain drift below «report/protocol/drift_limit» over «report/protocol/slow_check_days» days. Of «structural_fine/count» accepted cases, the combined actin–scaffold contribution exceeded the tau contribution in «structural_fine/structure_larger». In «structural_fine/reversed» cases, a reset of the structural block alone turned a negative contrast positive while a tau reset did not. After splitting actin from the scaffold and replaying «separate/subsets» subsets, «separate/isolated_reversals» still reversed with a scaffold-only reset and failed to reverse with a tau-only reset.
+
+We chose the counterexample closest to the primary day-«memory/days/0» contrast among the combined-block reversals. In this alternative the threshold is «structural_fine/selected/coeff/0», exchange times are multiplied by «structural_fine/selected/coeff/1|.0f», the coefficient on stress is «structural_fine/selected/coeff/2|.2f» and the tau scale is «structural_fine/selected/coeff/3|.0f» h. It passes «structural_fine/matrix/count» of twelve challenges using the same vector throughout. Without a reset the alternative gives «structural_fine/memory/control/0/2|+.5f». The table uses the separated blocks. Δ means the resulting fractional contrast. Contribution means the average marginal change in that contrast. A positive contribution can leave an initial deficit negative.
+
+@@swaps@@
+
+**Interpretation.** The two regimes match the benchmark decisions. They make distinguishable quantitative predictions. The evidence does not establish exact observational equivalence, let alone one mechanism common to humans. In particular, the alternate E-rate ratio is «structural_fine/selected/C3|.3f» against «candidate/rows/2/metrics/E_ratio|.3f» in the primary regime. Direct measurements of either state, or quantitative traces under a matched preparation, can test these alternatives. A binary checklist alone cannot choose the memory carrier.
+
+### What keeps a retained contact from passing the electrical test?
+
+For immune brake followed by PV support, we sampled daily after washout through day «report/derived/day_42|.0f». At each tolerance we located a daily fail-to-pass pair, then used bisection on the common time grid. These are local brackets for the first observed daily transition. The sampled pass pattern was monotone. No assertion is made about unobserved between-step behavior. The two regimes start each order at their own matched progress trigger.
+
+@@crossings@@
+
+The final limiting measurement in the primary regime was integrated extrasynaptic calcium entry. At day «report/protocol/wash_days» its excess was «memory/recovery/probe_swaps/0/unmodified|+.3%». Setting only the fast extrasynaptic sensitivity back to its reference value changed that residual to «memory/recovery/probe_swaps/0/isolated_reset/sensitization|+.3%». Restoring glial uptake alone left «memory/recovery/probe_swaps/0/isolated_reset/glia|+.3%». In the alternative regime the unmodified residual was already «structural_fine/recovery/probe_swaps/0/unmodified|+.3%» and the last limiting response was the induction increment. This isolated readout test assigns an error to one mathematical gain term. It neither models a corrective intervention nor identifies a molecular target.
+
+![Competing memory carriers and functional timing](../figures/Fig8_memory.svg)
+
+*Figure 8. At equal restart exposure, different constitutive assumptions move the delay between tau and the scaffold. A supportable claim must specify the state replaced, the readout and the time.*
+### A one-reading discrimination test and why a perfect score can mislead
+
+We labeled a model “tau” if the day-«report/protocol/return_days/0» deficit reversed after resetting tau alone and persisted after resetting the joint actin–scaffold block. We labeled it “structural” if the converse held. The remaining cases were mixed. This classification depends on the readout, test time and definition of a reset. It is not a diagnosis. The target label comes from a second simulation, never from a measured molecule.
+
+On the alternate screen we evaluated seven candidate readings at eleven sampling times in a separate «report/protocol/observation_h» h, «report/protocol/nominal_nM» nM exposure followed by a wash. The candidates were bound tau, scaffold, synaptic receptors and gain divided by their own starting values, outer PS, the complement-like tag, and normalized bound tau minus normalized scaffold. A cut was chosen among adjacent training values by balanced accuracy, then by worst-case balanced accuracy under ±«discriminator_plan/epsilon» readout error, minimum signed margin and AUC. The selected rule calls the model structural at or below «challenge_rule/threshold|.6f» of baseline bound tau immediately after the exposure, otherwise tau. It has no option for mixed states.
+
+- The screen contained «discriminator_plan/training_counts/tau» tau, «discriminator_plan/training_counts/scaffold» structural and «discriminator_plan/training_counts/mixed» mixed cases. Several different readings could separate the exclusive training classes.
+- We locked the prediction rule, drew «discriminator/total|,d» perturbations around the screened families and varied «report/derived/parameter_axes» parameters by up to «report/protocol/spread|.0%» simultaneously. The unchallenged-drift check excluded «discriminator/statuses/drift» and the benchmark rules excluded «discriminator/statuses/benchmarks|,d». Of the «discriminator/retained» retained vectors, «discriminator/statuses/mixed» were mixed. Among the remaining «report/derived/test_labeled» the rule was correct in «report/derived/labeled_success». Forced three-way accuracy over all retained cases was only «report/derived/test_blind|.1%» because the rule cannot identify mixed cases.
+- A negative control thresholding the *input* tau clock at «report/protocol/clock_control_h» h gave «challenge_rule/clock_control/balanced|.1%» balanced accuracy in the exclusive subset. The time constants ranged from «challenge_rule/clock_ranges/tau/0|.2f» to «challenge_rule/clock_ranges/tau/1|.2f» h in one family and «challenge_rule/clock_ranges/scaffold/0|.2f» to «challenge_rule/clock_ranges/scaffold/1|.2f» h in the other. The candidate measurement can therefore be reporting a parameter shared by the simulator and its own labels.
+- A second Latin hypercube independently varied the axes across «challenge_rule/count|,d» vectors. It retained «challenge_rule/statuses/tau» tau, «challenge_rule/statuses/scaffold» structural and «challenge_rule/statuses/mixed» mixed cases. The exclusive-class balanced accuracy was «challenge_rule/broad/balanced|.1%». The input-clock comparator still achieved «challenge_rule/broad_control/balanced|.1%». The unchanged rule dropped to «challenge_rule/altered/0/0/balanced|.1%» on the first perturbation set if exposure was reduced to «report/protocol/short_load» nM for «report/protocol/short_h» h.
+
+**Untying the rates broke the perfect separation.** Each accepted model from the second design received «rate_challenge/per_parent» Latin-hypercube draws varying the phosphorylation, dephosphorylation, recruitment and return rates independently by up to «report/protocol/spread|.0%». Of «rate_challenge/samples|,d» resulting vectors, «rate_challenge/counts/tau» were tau, «rate_challenge/counts/scaffold» structural, and «rate_challenge/counts/mixed» mixed after the same quality and benchmark filters. The fixed rule classified «rate_challenge/score/tau_correct» of «rate_challenge/score/tau» tau cases and «rate_challenge/score/scaffold_correct» of «rate_challenge/score/scaffold» structural cases correctly. It made **«rate_challenge/error_count» errors** with «rate_challenge/score/balanced|.1%» balanced accuracy. The input-clock comparator reached «rate_challenge/control/balanced|.1%». Bound tau ranged from «rate_challenge/intervals/tau/0|.4f» to «rate_challenge/intervals/tau/1|.4f» in one class and «rate_challenge/intervals/scaffold/0|.4f» to «rate_challenge/intervals/scaffold/1|.4f» in the other. The directions of both kinds of error survived time-step refinement in the [counterexamples](../results/rate_challenge.json). These are clustered synthetic draws from an already screened set.
+
+### Does a second observation help?
+
+We trained new one- and two-reading rules on «two_readings/training|,d» accepted cases from the independent-rate stress test. The next design varied «two_readings/axes» axes simultaneously from the start in a new Latin hypercube with «two_readings/draws|,d» points. Of these, «two_readings/status/drift|,d» failed the drift check, «two_readings/status/benchmarks|,d» failed the benchmarks and «two_readings/accepted» entered the evaluation. The latter included «two_readings/status/tau» tau, «two_readings/status/scaffold» structural and «two_readings/status/mixed» mixed cases. These are simulations selected by baseline and benchmark performance.
+
+The first input is normalized bound tau as the pulse ends. For a second reading we allowed bound tau, scaffold, synaptic receptors, gain, outer PS or tag at pulse end or after «matched_readings/wash_h/2», «matched_readings/wash_h/4», «matched_readings/wash_h/6» or «matched_readings/wash_h/8» h of washout. The score is a weighted sum. Absolute weights sum to one, with the second coefficient on a grid in units of $1/24$. A single-read design uses one nonzero weight. We chose the cut or ordered cuts maximizing mean class recall in training, using a cumulative count over sorted scores. Lower scores call structural, higher scores call tau. The inclusive classifier allocates the middle interval to mixed. The error column is the worst balanced accuracy under ±«two_readings/errors» absolute error per observed input for fixed class labels. It does not account for uncertainty in the simulated labels themselves.
+
+@@score_table@@
+
+The delayed single measurement reached «two_readings/plans/2_single/holdout/balanced|.2%» balanced accuracy for the «two_readings/plans/2_single/holdout/accepted» exclusive cases. Adding immediate bound tau achieved «two_readings/plans/2_pair/holdout/balanced|.2%». The flexible pair classified all three groups with only «two_readings/plans/3_pair/holdout/balanced|.2%» balanced accuracy. The unchanged original pulse rule scored «two_readings/controls/locked/balanced|.2%» in the exclusive comparison. Its «report/protocol/clock_control_h» h clock control scored «two_readings/controls/clock/balanced|.2%». Later sampling can help on average, while knowing in advance whether a response is exclusive remains a strong, unobserved assumption. See [confusion matrices and held-out predictions](../results/two_readings.json).
+
+### A counterexample with the same tau kinetics
+
+We went beyond overlap of empirical ranges. [A root search](../src/matched_readings.py) constructed pairs with deliberately contrasting responses to the diagnostic state replacements. Within each vector all tests used the same parameters. We matched five coordinates of a separate «report/protocol/observation_h» h pulse. The difference between bound tau and scaffold follows from those two readings, and gain divided by synaptic receptor fraction is common at the matched occupancy, uptake and alignment. The seven readings therefore do not provide seven independent equations. Selection of these examples gives no estimate of their frequency.
+
+In the strongest endpoint comparison, tau transfer time was «matched_readings/cases/same_rates/tau/axes/tau_h|.0f» h in both models. All four tau rate multipliers were identical. Both passed all twelve benchmarks. The largest absolute difference across seven endpoints was «matched_readings/cases/same_rates/gap/pulse_max|.3g». Halving time steps **without refitting** increased that discrepancy to «matched_readings/cases/same_rates/fixed_fine/pulse_max|.3g». Re-solving the matching equations on the finer grid reduced it to «matched_readings/cases/same_rates/refit_gap/pulse_max|.3g». The latter is a different fit. These are numerical results on discrete grids, without a claim of continuous-time identity.
+
+The table reports the day-«report/protocol/return_days/0» gain contrast after the independent pause experiment, calculated with the original parameters and refined time grid. These are fractions of reference function. Small positive values indicate reversals of sign, which can be fragile under error.
+
+@@matched_contrasts@@
+
+The maximum difference across all seven readings at all eleven times was «matched_readings/cases/same_rates/gap/panel_max|.6f». For two fixed vectors of ideal readings $x$ and $y$ with independent bounded absolute errors $r_i$, an observation can fit both if and only if $|x_i-y_i|\le2r_i$ on **every** coordinate. The coordinatewise midpoint is a witness over the reals. A coordinate exceeding this bound provides a separating threshold. For the common-rate pair the minimum uniform error radius is «matched_readings/cases/same_rates/gap/midpoint_radius|.7f». If only the scaffold stress coefficient changes, from «matched_readings/cases/slope_only/tau/axes/slope» to «matched_readings/cases/slope_only/scaffold/axes/slope», the maximum difference across the panel is still just «matched_readings/cases/slope_only/gap/panel_max|.6f», with opposite responses. Thus ±«report/protocol/handling_bound» in each reported unit suffices to admit an ambiguous panel for either pair. This is an assumed coordinate error bound, not an instrument specification or a statistical error rate.
+
+The midpoint also respects the linear difference relationship. Correlated errors, an added observation, independent knowledge of one parameter or additional experimental inputs can change identifiability. The restart deficits themselves differ in size. The examples concern a limited observation design, not all possible observations.
+
+### Changing the input can reveal what the original pulse conceals
+
+The modeled scaffold response is nearly saturated during the original strong pulse in both common-rate examples. The phase drives at its end are «redesign/challenge/same_rates/tau/pulse/refined/phase|.6f» and «redesign/challenge/same_rates/scaffold/pulse/refined/phase|.6f». A smaller stimulus places the two contacts on different parts of the gate. Over more time their scaffold and receptor pools diverge. This suggested a direct [change of experiment](../src/redesign.py).
+
+We simulated «redesign/design/candidates» combinations of concentration and duration from matched healthy baselines, retaining «redesign/design/eligible» for which all contacts in the three pairs were still present. Because the pairs share some parameters and endpoints, they are not independent replications. For a chosen reading we maximize the smallest value among the tau examples minus the largest value among structural examples. The optimization is over the stated grid and the direction is fixed in advance. Here T and S identify the two **common-rate** examples. These values use a concurrent untreated control, whereas the original endpoint fit used the pre-exposure reference.
+
+@@protocol_table@@
+
+Nominal input multiplied by duration ignores binding saturation. To control this, we also matched $\int o(t)\,dt$ using the exact constant-input value $H_1(B;K_d)[t-(1-e^{-\lambda t})/\lambda]$, $\lambda=24(1+B/K_d)$ h⁻¹ from an unoccupied start. At equal occupancy integrals the normalized scaffold was «redesign/challenge/same_rates/tau/equal_occupancy/refined/psd|.3f» versus «redesign/challenge/same_rates/scaffold/equal_occupancy/refined/psd|.3f». The duration and path still differ. The discrepancy does not require more integrated occupancy.
+
+Across the three pairs, the largest worst-case scaffold separation was found at «redesign/design/winners/psd/level» nM for «redesign/design/winners/psd/h» h. It remained «redesign/refined_gap/psd/refined|.5f» with a finer time step. A separate single-release electrical rechallenge under this condition gave a peak depolarization at least «redesign/refined_gap/psd/min_voltage|.1%» of the time-matched control for the tau examples and at most «redesign/refined_gap/psd/max_voltage|.1%» for structural examples. Normalized gain was best separated at «redesign/design/winners/viability/level» nM for «redesign/design/winners/viability/h» h with refined gap «redesign/refined_gap/viability/refined|.5f».
+
+We locked the midpoint of each training gap and applied it to the same independent simulation set used for the two-reading study. The scaffold cutoff of «redesign/design/winners/psd/threshold|.5f» yielded «redesign/scores/psd/with_losses|.2%» balanced accuracy. The gain cutoff of «redesign/design/winners/viability/threshold|.5f» yielded «redesign/scores/viability/with_losses|.2%». Removed contacts would count as failures in these rates. Mixed cases were outside both binary calculations. For example, the scaffold classifier called «redesign/scores/psd/groups/mixed/low» of «redesign/scores/psd/groups/mixed/n» mixed cases structural. Thus the changed input separates specific matched models without universally diagnosing the reset response. The late tau measurement performed better on the broader exclusive subset.
+
+![Ambiguity of the first pulse and separation under a second input](../figures/Fig9_discrimination.svg)
+
+In [the explorer](../interactive/virtual_brain_slice.html), open **Paired experiment** and compare **Original pulse**, **Equal nM × h** and **One week**. The browser recalculates both models. It displays the initial reference for the original pulse and a concurrent control for the longer presets. The checkbox allows either convention.
+
+## Model and methods
+
+![Architecture, voltage and calcium](../figures/Fig1_architecture.svg)
+
+*Figure 1. The schematic indicates dependencies. The plots come from an adaptive electrical solve. Details of the projections and all numerical coefficients are given in the [equation supplement](MODEL_EQUATIONS.md).*
+
+### Geometry, current and ion inventories
+
+A spherical head of volume $V$ has membrane area $A=(36\pi V^2)^{1/3}$ and capacitance $0.01A$ pF for area in µm². A cylindrical neck of radius $r$ and length $L$ has resistance $R=\rho L/(\pi r^2)$ MΩ for $\rho$ in Ω m and lengths in µm. Its conductance is $1000/R$ nS. A release-site offset $\ell$ multiplies the aligned receptor conductances by $\exp[-(\ell/0.115)^2/2]$. This is an effective coupling kernel. No nanoscale image was inferred.
+
+The resolved solver uses outward positive current. With $I_n=g_n(V_h-V_d)$, the coupled balances are
+
+$$
+C_h\dot V_h=-I_h-I_n,\qquad
+C_d\dot V_d=-I_d+I_n,\qquad
+C_i\dot V_i=-I_i.
+$$
+
+Head currents comprise leak, AMPA, synaptic NMDA and extrasynaptic GluN2B-like components, voltage-gated calcium entry, excess cation leak, sodium pump, exchanger and basal calcium entry. The NMDA unblock factor is $[1+\exp(-0.062V_h)/3.57]^{-1}$. The parent and PV cell include Hodgkin–Huxley sodium and potassium activation, sodium inactivation and leak. The PV cell has faster gating and receives an excitatory conductance from the parent. Its output gates a GABA conductance on the parent. Fast gates use $\dot x=\alpha(V)(1-x)-\beta(V)x$. The parent is the excitable compartment. The head is a small electrically coupled compartment without its own regenerative sodium or potassium spike.
+
+The Na⁺/K⁺ pump exports three Na⁺ and imports two K⁺ per ATP. The exchanger imports three Na⁺ for each Ca²⁺ exported. The plasma membrane calcium pump exchanges one Ca²⁺ for two protons as an electroneutral approximation. Sodium content and the calcium reservoirs have explicit exchange ledgers. Other ionic inventories are recorded as net transfers to fixed-potential reservoirs. Electrical neck current and electroneutral chemical diffusion with counterions are distinct. These equations do not solve the full Poisson–Nernst–Planck problem.
+
+Cleft, annular and cleared glutamate amounts satisfy
+$$
+\dot G_c=-J_{ca},\quad\dot G_a=J_{ca}-J_u,\quad\dot G_u=J_u.
+$$
+Here $J_{ca}$ denotes *cleft-to-annulus* exchange proportional to the concentration difference. $J_u$ combines a saturable EAAT-like term with linear escape. The astrocyte ledger charges three sodium ions and one restoration ATP per transported glutamate. This energy is outside the spine budget. Each receptor gate sees the corresponding local glutamate concentration. The table for synaptic, extrasynaptic and voltage-gated calcium entry is recomputed from one unforced release at each uptake setting and one isolated spike. The slow model interpolates and rescales those integrals. It does not integrate every millisecond of a months-long run.
+
+### Calcium, mitochondria and energy
+
+For each calcium domain let $B_j$ be its effective buffered volume and $c_j$ its free concentration. The five inventories are $B_j\dot c_j=\sum J_{\rm in}-\sum J_{\rm out}$. Nanodomain entry exchanges with bulk cytosol. Bulk exchanges with the shaft, membrane, ER and the ER–mitochondria junction. SERCA loads the ER. RyR returns calcium to bulk. IP3R releases it toward a contact site. The uniporter loads the matrix, with potential dependence. A smooth calcium and oxidant gate increases mitochondrial exit and depresses polarization. Matrix calcium, potential and oxidant variables are phenomenological. This is not a resolved pore transition. Fast and cycle-mean stress use distinct closures.
+
+For a channel carrying signed current $I$ in pA, influx of a positive species with valence $z$ is $-I\,Q/z$ µM µm³ per ms. The factor $Q$ is derived from the Faraday constant in the unit module. Exchange through the neck uses $D\pi r^2(c_s-c_h)/L$ with time and concentration conversion. A verification failure during development revealed why flux direction needs its own test. Equal and opposite entries can conserve total mass even when a passive flux points up its gradient. Direction perturbations on both sides of equilibrium now test calcium, sodium and ATP.
+
+ATP synthesis and neck exchange enter with equal and opposite ADP changes. The fast model includes active use by ion restoration, actin and lipid traffic together with a reversible creatine kinase flux. It preserves adenylate and creatine totals and accumulates the separate production, hydrolysis and transport ledgers. In the slow model ATP $A$ solves a quasi-steady balance. Write $h_K(x)=x/(K+x)$, $p=h_{0.21}(A)$ and $f=w h_{0.20}(A)+(1-w)h_{1.44}(A)$. Concentrations are mM. The equation is
+
+$$
+0=K_n(A_s-A)+M h_{0.32}(3-A)
+-(N+Q_c)p-C h_{0.32}(A)-U h_{0.15}(A)-F f.
+$$
+
+$M$ comprises glycolytic and oxidative capacity. $N,C,U,F,Q_c$ are maximal demand terms for sodium restoration, calcium restoration, actin, inward lipid transport and the optional checkpoint. These rates are mM/s. $K_n=D\pi r^2/(LV)$ is in s⁻¹. ADP is $3-A$ and phosphocreatine is $10A/(3+A)$ at rapid exchange equilibrium. The flippase terms use assay-scale Michaelis values from [purified ATP11 complexes](https://pmc.ncbi.nlm.nih.gov/articles/PMC6050252/). Copy numbers and substrate access in a particular spine remain unknown.
+
+Fuel scarcity feeds a stress variable. A buffered cycle-mean calcium estimate divides the averaged influx by an effective volume, scales by an assumed residence time and adjusts for pump availability. A faster local term adds nanodomain exposure. In the isolated dendritic-pulse check the bulk peak increment was «physics/isolated/peak_delta_uM|.3f» µM and the e-fold decay estimate was «physics/isolated/time_to_e_ms|.2f» ms. The assumed residence time does not imply a fitted calcium transient for every geometry.
+
+### How fast events drive the slower variables
+
+See the [equation supplement](MODEL_EQUATIONS.md) for all scalar assignments, constants, code, units and order of evaluation. Time in this subsection is in hours unless specified. Define $H_n(x;k)=x^n/(x^n+k^n)$ for nonnegative $x$, $G(a)=1/(1+e^{-a})$ and $[a]_0^1=\max(0,\min(a,1))$. All fractions below are dimensionless. Multipliers of a concentration inside a gate carry the reciprocal unit.
+
+The extracellular concentration $B$ in nM is the effective soluble stimulus after clearance. The bound fraction $o$ approaches $H_1(B;K_d)$ at $24(1+B/K_d)$ h⁻¹. This is a reduced binding law with a finite lag. The gain factor $d=1-0.28o$ responds instantaneously to **occupancy**. Effective insult $x=[o p_{\rm pack}]_0^1$ includes a packing control. Astrocyte uptake $g$ relaxes in «report/protocol/glia_h» h towards an input-scaled $1-0.82x$, clipped to the interval from «report/protocol/glia_min» to «report/protocol/glia_max». This represents loss of clearance capacity. The model also includes a small nonselective membrane conductance proportional to insult and head area. It cannot infer a pore stoichiometry from this average.
+
+We integrate single events across a range of uptake values and interpolate the charge and calcium integrals. Calcium through synaptic receptors is scaled by alignment, condensed scaffold and $1-0.26x$. The extrasynaptic component increases with a dendritic tau–Fyn proxy. Releases per second are $0.11E$ times the spontaneous activity control, plus the induction rate weighted by its duty fraction. We convert ionic amounts per event to demand per second before solving the local fuel balance. This is a separation of time scales. It does not propagate every millisecond of a months-long exposure.
+
+### Circuit feedback
+
+Let $w$ be mean AMPA efficacy across the original contacts, capped at «report/protocol/wMax», $b$ the surviving PV support times the GABA control with optional restoration, and $q$ mean tonic excitation in Hz from the insult, extrasynaptic input and tau–Fyn proxy. Lost contacts contribute zero to $w$ and $q$. The uncapped equations are $E=8+q+0.52wE-1.4I$ and $I=b(2+1.4E)$, with both rates in Hz. Consequently
+
+$$
+E=\operatorname{clip}_{[0,60]}\frac{8+q-2.8b}{1-0.52w+1.96b}.
+$$
+
+The denominator is positive throughout this domain. PV support approaches one minus a bounded vulnerability score over «report/protocol/PV_h» h. Its inputs are $x$, dendritic tau and pump scarcity. The score is a proxy for an inhibitory cell losing reserve. Nav1.1, the extracellular net and PV fuel demand are plausible biological contributors. Their individual kinetics are unresolved. Separating this rate calculation from a fast electrical rechallenge prevents an increase in the rate variable from being mistaken for a measured burst train.
+
+### Conservative exchanges, cytoskeleton and membrane
+
+For a pair of fractions $a,b$ with forward and reverse rates $k_f,k_b$ in h⁻¹ we use
+
+$$
+J(a,b)=\frac{a k_f-b k_b}{k_f+k_b}
+          \left[1-\exp\{-\Delta t(k_f+k_b)\}\right],
+\quad (a',b')=(a-J,b+J).
+$$
+
+At zero combined rate $J=0$. Every exchange preserves the sum and nonnegativity in exact arithmetic. Individual exchanges use the exact frozen-rate solution. The sequence of exchanges has splitting error because their rates interact.
+
+1. **Tau.** Bound, phosphorylated and dendritic pools exchange in two steps. The first is biased by GSK3β-like and CDK5-like terms, overload and a Fyn feedback, opposed by PP2A-like activity. The second biases relocation towards dendrites under insult. Both use a common scale $T_\tau$ in the primary model. The rate challenge gives all four directions independent multipliers. Dendritic tau lowers the target for local mitochondrial support and increases extrasynaptic sensitivity. This represents transport impairment without resolving individual moving organelles.
+2. **Induction and structure.** High calcium peaks favor a CaMKII-like variable. Lower peaks and stress recruit a calcineurin-like variable. A signed plasticity coordinate affects receptor capture. Actin assembly depends on ATP and competes with a stress-squared cofilin-like loss. For crowding $c$, actin $a$, kinase $k$ and stress $s$, the phase drive is $G((c+0.29a+0.18k-\kappa s-\theta)/0.068)$. Condensation exchanges free and condensed material at rates $G/(38l)$ and $(1-G)/(16l)$ h⁻¹, where $G$ denotes that evaluated drive. A smooth gate approximates a PSD-95/SynGAP network. It does not establish coexistence of thermodynamic phases or hysteresis of a purified condensate.
+3. **Receptors.** Synaptic and extrasynaptic surface pools exchange for a half step. Surface reserve and endosomes then exchange for a full step before a second half step. Capture increases with condensed scaffold, polymerized actin and potentiation. Release and internalization increase with phosphatase activity. ATP and kinase favor exocytosis. The sum of the three AMPA pools remains fixed. NMDA conductance is modeled separately.
+4. **Lipids.** For outer PS fraction $p$, $\dot p=k_s(1-2p)-k_f p$. Scrambling $k_s$ includes basal exchange, a calcium-dependent term and a provisional ANO3–IP₃R-associated gate. The inward ATP11-like term $k_f$ uses ATP availability. The assumed accessible population is $250{,}000$ lipids/µm² with one ATP per inward event. This copy density sets a demand scale. It is not a measured PS count in the imaged spines.
+5. **Recognition.** An opsonization variable $c_q$ approaches $H_2(p;0.115)$ at inverse time $1/T_{\rm tag}$. The usual pro-removal score is $(0.74c_q+0.26 H_1(p;0.18))H_1(p;0.085)$. The opposing score is a local defense weight times $(0.52+0.48a)$. Multiplying the positive score by the remaining immune activity and subtracting the opposing score gives the signed drive used in the reflection and absorption rule. C1q/C3, CR3, TREM2 and CD47/SIRPα motivate the competing terms. The weights do not quantify their molecular contributions.
+
+### Coefficients and initial conditions
+
+All parameters below apply across experiments within each model. The [bounds and calibrations](BOUNDS.md) distinguish assay-scale constraints from exploratory intervals. The complete [state and input dictionary](#state-and-input-dictionary) gives the initial vector and units. We integrate without insult for «report/protocol/warm_h» h before the challenges. Fractions and gains are referenced to the corresponding untreated contact wherever normalization is indicated.
+
+@@parameters@@
+
+## Benchmark decision rules
+
+The [evaluation code](../src/empirical_constraints.py) returns measurements, thresholds and signed margins. A check with lower target $t$, value $v$ and penalty scale $s>0$ incurs $\max(0,(t-v)/s)$. An upper target reverses the numerator. The largest violation within a row is its residual. Rows are jointly satisfied only at zero residual. The threshold values are operational choices informed by experimental directions. They are neither universal physiological cutoffs nor confidence limits from a fitted cohort. The letter B in a source key points to the [biology ledger](BIOLOGICAL_SOURCES.md).
+
+@@thresholds@@
+
+### What was simulated
+
+- **C1 and C2.** Contrast a «report/protocol/train_Hz» Hz induction with a no-train arm after «report/protocol/pre_min» min of exposure. Stimulate for «report/protocol/train_min» min, read «report/protocol/test_min» min later, and divide the difference by pre-train efficacy. Compare zero with «report/protocol/high_nM» nM. Separately expose at «report/protocol/nominal_nM» nM for one day or «report/protocol/late_h» h, then withdraw and remeasure. The early readout is contact retention, with no explicit cell-death pathway.
+- **C3 and C4.** Use «report/protocol/exposed_h» h at «report/protocol/nominal_nM» nM. Compare normalized gain and the mean E rate on the same contact. Then remove the available tau pool from initialization while holding the external stimulus fixed. Reduced mean activity and extrasynaptic calcium here cannot establish rescue of neurons in an animal.
+- **C5 and C6.** Compare adjacent outcomes in a shared heterogeneous dendrite after a two-week challenge at «selected_pause/protocol/ensemble_nM|.0f» nM. Independently compare the integral of extrasynaptic calcium and its ratio to synaptic entry at full versus quarter uptake in the resolved event solver. This tests a spillover mechanism. It does not measure a survival transcription program.
+- **C7 and C8.** Compare ATP changes over equal neck-radius increments from «report/protocol/energy_radii_nm/0» to «report/protocol/energy_radii_nm/1» and from «report/protocol/energy_radii_nm/2» to «report/protocol/energy_radii_nm/3» nm at fixed length after exposure at «report/protocol/high_nM» nM. The narrow-to-wide ratio of absolute changes is «candidate/rows/6/metrics/slope_ratio|.3f». Use brief and prolonged exposures in C2 to score warning, tag, washout and loss. Repeat prolonged exposure with the immune brake. Its ability to stop removal follows from how it changes the drive.
+- **C9.** At «report/protocol/lipid_load» nM, change the packing factor from «report/protocol/packing/0» through «report/protocol/packing/1» to «report/protocol/packing/2», leaving nominal Aβ unchanged. Time to removal falls from «candidate/rows/8/metrics/low_h|.2f» through «candidate/rows/8/metrics/normal_h|.2f» to «candidate/rows/8/metrics/high_h|.2f» h. Times are capped at «candidate/rows/8/metrics/censor_h|.0f» h. A packing multiplier is an environmental sensitivity test. It cannot represent the full APOE genotype.
+- **C10.** Compare the receptor component with the direct component under the specified pause. Use a separate prolonged challenge with and without clearance for structural protection. A zero score does not require continuous preservation through every interruption or a negative total response throughout the restart window.
+- **C11 and C12.** Use a resolved electrical spike and sample slower receptor and tag changes every «report/protocol/sample_h» h through «report/protocol/cutoff_h» h. Compare with time to absorption on the longer challenge. The final row uses the immune and PV ordering at the late trigger and includes a matched sham. This particular ordering is an objective of the search. Other orders, strict tests and variations are additional diagnostics.
+
+### Inverse search and robustness
+
+We evaluated a «neptune/axis_total» point grid in ATP diffusivity and tau transfer time, a «neptune/latin» point Latin hypercube on «neptune/global_dimension» axes, and «report/derived/de_trials|,d» differential-evolution trials in «neptune/generations» generations with population «neptune/population». The three screens contained «neptune/screen_counts/0», «neptune/screen_counts/1» and «neptune/screen_counts/2» simultaneous passes. They share seeds and selected ancestors. Their pass rates cannot be pooled as an estimate of the prevalence of a mechanism.
+
+For exploration only, clip each row deficit $d_j$ at «report/protocol/score_cap». Let $D$ be the mean squared displacement from the reference in unit-interval coordinates and $m$ the minimum signed C10 margin. Selection minimizes
+
+$$
+3\#\{j:d_j>0\}+\max_j d_j+\operatorname{mean}_j d_j
++0.15D-0.08\operatorname{clip}_{[-1,1]}(m/0.005).
+$$
+
+A contact that fails the starting-viability check receives a fixed penalty. The [search code](../src/neptune_discovery.py) reflects out-of-range mutations and keeps an accepted trial only if it improves the scalar score. The initial evaluation uses a coarser clock. Of «neptune/fine_confirmations» leading settings rerun on the finer benchmark grid, «neptune/fine_passing» passed. A separate Pareto comparison minimizes the C10 violation and the largest of the other eleven. Both can reach zero simultaneously. This existence witness rules out a positive Pareto barrier **for these objectives in this model**. It does not show that biology obeys every constitutive equation.
+
+For sensitivity we varied all thirteen calibration parameters together by up to «report/protocol/spread|.0%» around the selected vector. Individual changes are also stored in [the results](../results/sensitivity.json). Additional challenges varied radius, length, alignment, volume and the turnover settings. The first «sensitivity/full_probe_draws» draws received the full electrical tests. Intervals quantify Monte Carlo counting uncertainty under the chosen draw law. They do not measure clinical uncertainty.
+
+@@sensitivity@@
+
+The broadest robust finding is coexistence of multiple possible fates. The precise intervention time and the joint benchmark fit are especially sensitive. Numerical refinement, kinetic uncertainty and a different choice of response measure test distinct assumptions.
+
+## The Neptune audit and structural atlas
+
+![Pareto comparison and six conditional implementations](../figures/Fig6_neptune.svg)
+
+### Which assumptions actually fail?
+
+**Passive relaxation alone.** With only symmetric scrambling, $\dot p=k_s(1-2p)\ge0$ below half occupancy. No nonnegative value of this rate can lower an already sub-half outer fraction. From «obstructions/ablations/initial_PS|.5f», outer PS rose to «obstructions/ablations/passive_PS|.5f» over a «report/protocol/cutoff_h» h withdrawal with inward transport disabled. It fell to «obstructions/ablations/active_PS|.5f» with transport active. The observed direction in the latter trace requires an asymmetry-generating process, a changing total pool or a different measurement model. Known flippases provide one such process. The in silico ablation also removes their ATP cost.
+
+**Time and history.** A one-valued function of current occupancy has zero enclosed area along an exactly retraced path. Altering its affinity cannot change this identity. A monotone instantaneous input response also cannot reverse the specified ordering at a pair of matched comparisons under the inequalities in [Limits](../formal/Limits.lean). A hidden ligand state, filtering of the observation or internal relaxation can break these restrictions. A positive area by itself cannot localize memory. Likewise, a single reflected progression clock bounded by unit drive cannot reach its unit barrier earlier than the speed bound above. The first-day public result falsifies using that clock from zero as a complete description of disappearance.
+
+**Circuit coupling.** If firing depends monotonically only on a weakening excitatory weight, excitation cannot increase. Tonic excitation and a falling inhibitory brake relax that restriction. With extrasynaptic drive blocked alone, the endpoint rate was «obstructions/ablations/circuit/1/eRate|.3f» Hz. With only PV support restored it was «obstructions/ablations/circuit/2/eRate|.3f» Hz. With both, it was «obstructions/ablations/circuit/3/eRate|.3f» Hz. This tests coupling in one circuit. It does not isolate a unique ion channel.
+
+**Transport and discreteness.** A particular average current cannot determine how many channels open together. For illustration, reinterpret the model's «obstructions/energy/mean_nS|.7f» nS leak at «report/protocol/nominal_nM» nM as openings of «obstructions/energy/unitary_nS|.2f» nS each, with «obstructions/energy/illustrative_dwell_s|.1f» s mean dwell. The expected open count is «obstructions/energy/expected_open|.5f». A stationary Poisson onset calculation gives a probability of «obstructions/energy/p_no_onset_first_minute|.1%» of **no new opening** in a minute. A uniformly continuous leak loses that variability. Single-channel measurements in [this preparation](https://pmc.ncbi.nlm.nih.gov/articles/PMC5270483/) motivate considering the issue. The dwell and the molecular identity are illustrative.
+
+At fixed driving voltage and the assumed sodium share, immediately pumping the sodium entering during one such opening would require «obstructions/energy/Na_restoration_ATP_per_s_if_open|,.0f» ATP/s. Diffusion from the clamped parent at zero head ATP could supply at most «obstructions/energy/maximum_diffusion_per_s|,.0f» ATP/s in this geometry, a ratio of «obstructions/energy/instantaneous_gap_if_open|.2f». This disproves the simultaneous assumptions of fixed current, immediate full restitution and supply by diffusion alone. A finite ionic inventory, voltage change, delayed restoration, local production or different conductance statistics can resolve the apparent deficit. There is no demonstrated violation of conservation by living tissue.
+
+### What qualifies as a missing operator?
+
+We screened four amplitudes of each extension on the reference and ten leading models. We also enumerated all on/off combinations on two anchors, giving «report/derived/factorial» evaluations. For binary extensions the complexity score is the sum of squared row residuals capped individually at five before squaring, plus «neptune/grammar/penalty_per_operator|.2f» per enabled operator. This is a declared simplicity penalty, without a probabilistic coding interpretation. Since the all-off vector attains «report/derived/min_structure_cost|.2f» and all terms are nonnegative, every nonempty extension costs strictly more. This is a global certificate for the *minimum operator count under these objectives*. It cannot certify completeness of the mechanism library.
+
+**Tier 3 admissions · «report/derived/accepted».** The following are conditional Tier 2 alternatives, grouped as possible roles of known machinery or hypothetical physical organizations. A Hill exponent is insufficient to identify oligomer stoichiometry. A response midpoint is insufficient to identify a binding constant. Without kinetic or structural measurements there is no unique on-rate, off-rate, free energy, copy count, sequence, domain arrangement or atomic model. Each panel specifies the effect that can actually be calculated.
+
+For the three contrasts per panel we freeze the selected vector, begin with a matched reference contact of volume «theoretical_atlas/protocol/volume_um3» µm³, radius «theoretical_atlas/protocol/radius_um» µm and neck length «theoretical_atlas/protocol/length_um» µm, and expose to «theoretical_atlas/protocol/level_nM|.0f» nM. Only the displayed operator changes between off and full strength. Each difference is an on-minus-off prediction in the indicated units. A matched assay with independently calibrated mapping to that unit and an uncertainty interval excluding the prediction rejects the locked implementation. This would leave other implementations of a related idea open. Search scores use each extension's own best screened setting. The tables use the common anchor to isolate its effect.
+
+@@atlas@@
+
+### Evidence triage
+
+The [biology ledger](BIOLOGICAL_SOURCES.md) and [physical ledger](PHYSICAL_SOURCES.md) distinguish the source preparation and level of support. The comparisons below identify what would have to be measured before a more specific assignment.
+
+- **Recognition and lipid transport.** [Purified ATP11A/C–CDC50A complexes](https://pmc.ncbi.nlm.nih.gov/articles/PMC6050252/) support inward transport. The [ANO3–ITPR1 report](https://pubmed.ncbi.nlm.nih.gov/42427633/) is provisional. A [PIEZO1 and TMEM16F example](https://pmc.ncbi.nlm.nih.gov/articles/PMC10862370/) motivates mechanosensitivity outside this preparation. [TREM2 and synapse uptake](https://pmc.ncbi.nlm.nih.gov/articles/PMC10548173/) and the [CD47/SIRPα brake](https://pmc.ncbi.nlm.nih.gov/articles/PMC7453839/) motivate competing recognition. None supplies the particular weights in our progression equation. Other PS receptors, including GPR56, would need receptor-specific evidence in this preparation.
+- **Transport and organization.** [Septin-associated restrictions](https://pmc.ncbi.nlm.nih.gov/articles/PMC4262254/) concern membrane mobility. The crucial unmeasured property is permeability to soluble ATP under controlled geometry and demand. [ER–mitochondrial coupling](https://pmc.ncbi.nlm.nih.gov/articles/PMC2064700/) provides a candidate route for calcium-sensitive oxidative support. It does not establish a conduit across the spine neck.
+- **Amyloid reception and circuit effects.** Candidate receptor-level routes include PrPᶜ, mGluR5, LilrB2 and STEP/PTPN5 signaling. The effective occupancy variable combines pathways the present benchmarks cannot individually identify. Selective changes in Fyn coupling, Nav1.1 support and EAAT2 uptake enter at different points. The resulting electrical and clearance observables would have to be calibrated separately.
+
+The catalog and test values are machine-readable in the [structural atlas](../results/theoretical_atlas.json). There is no proteome-wide sequence search or claim of a newly discovered gene.
+
+## Numerical audit and formal scope
+
+The main physics checks returned a largest absolute accounting residual of «physics/max_drift|.5g». A second implementation of the ledgers reported «independent_dynamics/max_absolute_drift|.5g». Each balance is tested against «report/protocol/max_drift|.0e» in its own declared units. A maximum over different ledgers is a software acceptance statistic. It has no single physical unit. The independent dimensional calculation verified «independent_dynamics/units/identities» identities and «independent_dynamics/units/geometry_cases» geometries. Additional off-trajectory point tests covered «independent_dynamics/off_path/states» states. The bath discrepancy was «independent_dynamics/slow/bath_error/balance_nM|.3g» nM. These checks cover stated inventories, with explicit sources, sinks and reservoirs. They are insufficient to establish conservation of every unmodeled molecular species.
+
+We compared BDF and Radau at multiple tolerances and step caps. The largest voltage difference from the finer Radau reference was «independent_dynamics/fast/max_trace_difference_from_fine_Radau/mV|.4g» mV and the largest calcium concentration difference was «independent_dynamics/fast/max_trace_difference_from_fine_Radau/uM|.4g» µM. Independent recomputation of «independent_dynamics/transfer_table/entries» transfer values gave a maximum relative difference of «independent_dynamics/transfer_table/max_relative_error|.3g». Numerical trajectory errors and conservation residuals measure different things.
+
+In the no-insult tests, strong and weak induction gave response ratios «physics/control/LTP/ratio_half_hour|.5f» and «physics/control/LTD/ratio_half_hour|.5f» at half an hour. At «report/protocol/end_healthy_h» h they were «physics/control/LTP/ratio_96h|.6f» and «physics/control/LTD/ratio_96h|.6f». The maximum unchallenged drift in the heterogeneous ensemble was «physics/control/months/max_absolute_function_drift|.6g», with «physics/control/months/lost» removals. Recovery in this model includes decay of induced plasticity. The model cannot infer the long-term storage of a memory.
+
+The standalone document executes translated scalar kernels in the browser. The browser audit exercised «browser/scenario_count» presets, «browser/widths» widths, «browser/cases» native endpoint comparisons, «browser/paired_cases» additional paired comparisons and «browser/probes» resolved electrical probes. The largest absolute endpoint discrepancies were «browser/max_endpoint_error|.3g» and «browser/paired_max_error|.3g» across the two comparisons. The maximum difference in the magnified head voltage from a native probe was «browser/electrical/v|.4g» mV. Molecular positions, colors and tissue outlines are explanatory drawings driven by modeled states. They do not reconstruct an image of a living preparation.
+
+### Formal theorem ledger
+
+Lean «lean/version» checked **«lean/total» theorems**. Every source imports only Std. The [audit](../audit/lean.py) compiles with warnings treated as errors and inspects the dependencies of every declaration. It detected «lean/placeholders» placeholders and «lean/custom_axioms» additional axioms. Standard logical dependencies are listed [per theorem](../results/lean.json).
+
+@@ledger@@
+
+These are exact statements about abstract transfers, order, scaled integers and the declared hypotheses. They do not formally certify floating-point C, the adaptive integrators, the browser translation, a continuous phase transition, a biological rate constant or a particular causal mechanism. In particular, two basins under an absorbing rule do not imply two stable ATP concentrations. The explicit proof of order dependence is a reduced example. The numerical schedule experiment provides the link to the larger system.
+
+### Adversarial reproducibility
+
+The [independent verifier](../audit/independent_verify.py) checks raw event balances, dimensions, solver refinements, signed thresholds, Monte Carlo masks, order reversals and the strict challenge outputs. It reconstructs the alternate-state attribution and rescoring, repeats the time brackets and examines the matched pairs and held-out predictions. It runs separate calculations against the same physical kernels. A shared error in the scientific assumptions can survive all these tests. The manuscript, guide, equation supplement and four additional quantitative supplements are generated from templates. Their result spans are recorded in [the claim ledger](../results/claims.json). The offline verification uses saved public aggregates. The optional public check recomputes them from the original tables in memory.
+
+## Discussion and experimental priorities
+
+The central distinction is between **what is still present, what can currently transmit and what can recover its old behavior**. A lipid or complement finding supplies evidence about one layer of this sequence. A retained spine may remain weak. A recovered average can conceal replacement. A larger mean population rate can coexist with poor transmission but says little about what a specific synapse encodes.
+
+1. **Track identity and function together.** Establish the presynaptic partner and baseline response of each contact. Follow the PS probe, complement, local calcium and structural fate through stress and washout. Rechallenge the identified survivor with a comparable input. Retain the failures and disappearances in the original denominator. A repeated functional equivalence analysis needs a biologically justified tolerance and measurement-repeatability estimates. Our six modeled quantities give an illustrative panel. A biological equivalence margin remains to be calibrated.
+2. **Distinguish binding lag from intracellular memory.** Measure local bound species and free stimulus separately on the way out and back. A reproducible difference at matched occupancy exceeding combined observation and matching error falsifies the specified occupancy-only response. Repeating the test with a slower input probes the scaffold hypothesis. The same control and measurement schedule should be used across both protocols. A negative lag contrast alone cannot identify its molecular location.
+3. **Challenge the clock before naming a checkpoint.** Quantify background disappearance, initial injury, observation failure, reappearance and partial engulfment. [Regrowth after amyloid clearance in a mouse preparation](https://pmc.ncbi.nlm.nih.gov/articles/PMC6672572/) cautions against an absorbing interpretation of all structural changes. A validated return of the original connection after complete removal would require a model with a richer identity rule.
+4. **Test order at matched initial state.** Compare both action orders, equal-duration sham and the individual actions. Measure contact retention and later function at more than one horizon. Crossing the stage threshold was more predictive of an ordering advantage than using a shared clock in the synthetic sweep. A reversed ordering in an appropriately matched experiment would reject the particular modeled competition.
+5. **Measure energy supply as well as concentration.** Combine local ATP and shaft measurements with neck geometry, effective exchange and estimates of consumption. Pair bulk calcium with local influx timing. A reproducible super-diffusive flux claim would require exclusion of changes in geometry, local generation and buffering before a new transport complex could be inferred.
+
+The model is deliberately small. The selected vector is a witness to joint feasibility under operational criteria. It omits synthesis and degradation of many pools, detailed inflammatory feedback, age and cell-type diversity, spontaneous turnover, stochastic channel openings, continuous reconnection and the biological conversion from soluble preparation to individual oligomer species. Hidden compartments and assay nonlinearities could introduce other memories. The public observations and computer interventions alone do not decide whether a specific tagged human synapse will recover.
+
+## State and input dictionary
+
+The tables show code names and units. A value before warm-up may differ from the equilibrated baseline. All externally supplied boundary values and initial normalized pools are modeling choices. Electrical inputs are refreshed when a slow state is rechallenged. See [the complete equations](MODEL_EQUATIONS.md), the [calibration bounds](BOUNDS.md) and [the source implementation](../src/schema.py).
+
+@@vectors@@
+
+## References and supporting records
+
+Primary links appear beside the relevant claims. The [physical source ledger](PHYSICAL_SOURCES.md) records preparations, quantities, units and transfer limitations. The [biological source ledger](BIOLOGICAL_SOURCES.md) records experimental anchors and contradictory evidence for each objective. The [mouse-level analysis](PUBLIC_HOLDOUT.md) gives endpoint definitions, source tables and validation splits. [Reproduction and file integrity](../README.md) describes the independent checks and distribution.
+

@@ -1,0 +1,177 @@
+# Can a stronger response be explained by slow binding alone?
+
+[Paper](MANUSCRIPT.md) · [Earlier return tests](RETURN_TESTS.md) · [Spaced and continuous exposure code](../src/pulse_order.py) · [Optical analysis](../src/optical_bridge.py) · [Independent checks](../audit/pulses.py)
+
+**Tier 2 · Main result.** A positive comparison can exclude an entire class of immediate effects, even with arbitrarily slow release from hidden binding sites. It requires one retained contact, the same test and a particular ordering of its inputs. It cannot identify a protein or force a unique explanation when the ordering assumptions fail. All response comparisons here are simulations. The measurements in the public study concern fluorescence.
+
+## Remove pauses between otherwise identical exposures
+
+Imagine a row of identical light switches. Each burst turns some on. During an interval without input, switches can turn off. We can make the second pattern carry at least as much residual signal as the first by removing all the intervals. We can do this without knowing how quickly individual switches turn off. Now suppose every switch can only weaken transmission. If the second response is substantially stronger, that account is incomplete.
+
+![How a change in timing tests hidden binding](../figures/Fig15_pulses.svg)
+
+In the virtual slice, each **on** segment presents the same input. A **gap** is a clean bath. The second train starts «pulse_order/protocol/delay_h|.0f» h after the last segment of the first train. Both trials are read after a «pulse_order/protocol/read_min|.0f» min wash. The first reading is calculated on a copy of the contact at that time. The trajectory continues without a reset. We use a single reference response measured before either train.
+
+| Quantity | First reading | Later reading |
+|---|---:|---:|
+| Aβ when on | «pulse_order/variants/reference/main/protocol/level_nM|.0f» nM | «pulse_order/variants/reference/main/protocol/level_nM|.0f» nM |
+| Duration of one on segment | «pulse_order/variants/reference/main/protocol/on_s|.0f» s | «pulse_order/variants/reference/main/protocol/on_s|.0f» s |
+| Number of on segments | «pulse_order/variants/reference/main/protocol/pulses» | «pulse_order/variants/reference/main/protocol/pulses» |
+| Interval between segments | «pulse_order/variants/reference/main/protocol/gap_s|.0f» s | none |
+| Total on time | «pulse_order/protocol/on_min|.0f» min | «pulse_order/protocol/on_min|.0f» min |
+| Integrated external input | «pulse_order/variants/reference/main/protocol/area_nM_h|.2f» nM h | «pulse_order/variants/reference/main/protocol/area_nM_h|.2f» nM h |
+| Occupied sites | «pulse_order/variants/reference/main/first/2/1|.2%» | «pulse_order/variants/reference/main/second/2/1|.2%» |
+| Immediate factor | «pulse_order/variants/reference/main/exchange/left_direct|.2%» | «pulse_order/variants/reference/main/exchange/right_direct|.2%» |
+| Synaptic AMPA receptors relative to healthy | «pulse_order/variants/reference/main/first/2/2|.2%» | «pulse_order/variants/reference/main/second/2/2|.2%» |
+| Transmission gain relative to healthy | «pulse_order/variants/reference/main/first_gain|.2%» | «pulse_order/variants/reference/main/second_gain|.2%» |
+| Early AMPA charge | «pulse_order/variants/reference/main/electrical/Radau_carry/values/1/0|.3f» fC | «pulse_order/variants/reference/main/electrical/Radau_carry/values/2/0|.3f» fC |
+| Dendritic voltage response | «pulse_order/variants/reference/main/electrical/Radau_carry/values/1/1|.4f» mV | «pulse_order/variants/reference/main/electrical/Radau_carry/values/2/1|.4f» mV |
+
+**What changed?** The late direct factor is smaller, but more of the receptor pool is at the synapse. The gain increases by **«pulse_order/variants/reference/main/points|.2f» percentage points**. Early AMPA charge and peak dendritic depolarization in separately integrated electrical probes increase by «pulse_order/variants/reference/main/electrical/Radau_carry/points/0|.2f» and «pulse_order/variants/reference/main/electrical/Radau_carry/points/1|.2f» points of their own healthy baselines. These share the saved chemical state. They are distinct outputs of one model.
+
+## A test independent of the binding rates
+
+Let $x$ contain every residual burden invoked to explain an immediate effect. The coordinates can represent different molecular species or spatial pools. Let $q$ denote the capacity that would remain with these burdens fixed. The null combines **C**, an immediate response to the current burdens, with **B**, an irreversible contribution to loss. Its assumptions are explicit.
+
+- At the start of the later train, $x'_0 \succeq x_0$. An initially empty set of sites is sufficient. Initial depletion of an unknown previous exposure can violate this condition.
+- Each identical on segment acts through the same order-preserving map $H$. Thus $x\preceq y$ implies $H(x)\preceq H(y)$.
+- Every intervening clean gap satisfies $G_d(x)\preceq x$. The common final wash $W$ preserves order. Intermediate gaps need not preserve order.
+- The response $F(x,q)$ is stable, nonincreasing in burdens and nondecreasing in capacity. The capacity at the second reading is at most that at the first. The same contact, probe, local input waveform and denominator must be followed.
+
+**Proof.** After one step of the spaced train and one step of the contiguous train,
+
+$$
+x_{j+1}=G_{d_j}(H(x_j))\preceq H(x_j)\preceq H(x'_j)=x'_{j+1}.
+$$
+
+Induction gives the order after all segments, with a zero final gap. The common wash preserves it. Therefore
+
+$$
+F(W(x'_n),q')\le F(W(x_n),q')\le F(W(x_n),q).
+$$
+
+This is an ordinal result for arbitrary numbers of binding pools. A first-order site with any nonnegative rates satisfies it since exposure acts by an affine map with nonnegative slope and washout multiplies by a factor at most one. Identical area alone does not give this ordering. The timing construction is essential. [PulseOrder.lean](../formal/PulseOrder.lean) verifies the induction, product construction, common wash, readout inequalities, sharp error threshold and a counterexample with incorrect starting order.
+
+With measured gains $Y_i$ and maximum absolute errors $e_i$, rejection requires $Y_2-Y_1>e_1+e_2$. This margin is sharp for the observation inequality alone. If the measured difference is smaller or equal, choose true values $Y_1+e_1$ and $Y_2-e_2$ to restore order. This does not imply a particular physical model fits. The primary simulated pair tolerates equal error **strictly below «pulse_order/variants/reference/main/radius|.3%» of baseline** per read. Errors from normalization, drift and sampling must be covered together.
+
+With the additional separable assumption $F(x,q)=D(x)q$ and positive factors, the ratio $q_2/q_1$ is at least $(Y_2-e_2)/(Y_1+e_1)$. At ±«pulse_order/protocol/noise_points|.0f» percentage point per read the inferred minimum ratio for the original simulated pair is **«pulse_order/variants/reference/main/capacity_ratio|.4f»**. This bound requires both gain and occupancy order. The more general rejection above needs no product form.
+
+### A result can be positive, negative or inconclusive
+
+An enhanced second reading demands a violation of the null. Internal recovery, homeostatic potentiation, a beneficial action of another ligand, a changing presynaptic partner or probe artifacts can all produce it. A negative comparison is compatible with a true delayed process that is too weak or too slow at that time. The test does not establish that all binding sites are suppressive. A gap can also increase a harmful species by conversion, clustering, delayed arrival or release from a reservoir. Any such state lies outside the unloading condition. [Earlier reports of low-concentration facilitation](https://pmc.ncbi.nlm.nih.gov/articles/PMC2673049/) give a concrete reason to check response direction.
+
+## Controls and sensitivity
+
+We transferred the distribution over all three AMPA receptor pools from the first reading to the later state. This preserves receptor mass. All other coordinates at the later time remain as simulated. We then recomputed the projection and electrical probe without evolving the hybrid state further. The apparent gain change becomes **«pulse_order/variants/reference/main/exchange/points|+.2f» points**, with a charge change of «pulse_order/variants/reference/main/exchange/electrical/0|+.2f» points and a voltage change of «pulse_order/variants/reference/main/exchange/electrical/1|+.2f» points. Receptor distribution mediates the positive result in this calculation. A state exchange cannot establish that a specific transporter or tau reaction is necessary.
+
+We explored «pulse_order/grid/tested|,d» combinations of segment width, count, gap and wash duration at the same high concentration in two versions of the simulator. The second version changes only the off-rate, matching a single published optical ratio. It keeps $K_d$ fixed, so the implied on-rate also changes. «pulse_order/grid/both_above» settings exceeded twice the assumed error in both. The displayed design maximized the smaller of the two gains on the coarse search. The smaller example used the same criterion within its pulse count. Choices were exploratory. New perturbation draws were separate from this ranking.
+
+| Kinetic assumption | Continuous second | Repeat spaced | Reverse order | Shorter version with «pulse_order/variants/reference/small/protocol/pulses» pulses |
+|---|---:|---:|---:|---:|
+| Original, «pulse_order/variants/reference/main/rate_h|.0f» per hour | «pulse_order/variants/reference/main/points|+.2f» | «pulse_order/variants/reference/repeat/points|+.2f» | «pulse_order/variants/reference/reverse/points|+.2f» | «pulse_order/variants/reference/small/points|+.2f» |
+| Slower, «pulse_order/variants/optical/main/rate_h|.3f» per hour | «pulse_order/variants/optical/main/points|+.2f» | «pulse_order/variants/optical/repeat/points|+.2f» | «pulse_order/variants/optical/reverse/points|+.2f» | «pulse_order/variants/optical/small/points|+.2f» |
+| Corrected, «pulse_order/variants/adjusted/main/rate_h|.3f» per hour | «pulse_order/variants/adjusted/main/points|+.2f» | «pulse_order/variants/adjusted/repeat/points|+.2f» | «pulse_order/variants/adjusted/reverse/points|+.2f» | «pulse_order/variants/adjusted/small/points|+.2f» |
+| Very slow, «pulse_order/variants/slow/main/rate_h|.3f» per hour | «pulse_order/variants/slow/main/points|+.2f» | «pulse_order/variants/slow/repeat/points|+.2f» | «pulse_order/variants/slow/reverse/points|+.2f» | «pulse_order/variants/slow/small/points|+.2f» |
+
+Values are percentage points of baseline gain, second minus first. Repeat and reverse are order controls. The smaller experiment uses «pulse_order/variants/reference/small/protocol/on_s|.0f» s segments with «pulse_order/variants/reference/small/protocol/gap_s|.0f» s gaps. In a separate long sequence, «pulse_order/variants/reference/prolonged/protocol/pulses|,d» segments, «pulse_order/protocol/horizon_days|.0f» days before the second train and «pulse_order/variants/reference/prolonged/read_h|.0f» h before each reading yielded «pulse_order/variants/reference/prolonged/points|+.2f» points. In the slowest version the contact was lost and a full paired comparison was unavailable.
+
+The primary calculation uses steps up to «pulse_order/variants/reference/main/max_step_h|.3g» h during delivery and «pulse_order/variants/reference/main/rest_step_h|.3g» h during recovery. Halving both changed the gain comparison from «pulse_order/variants/reference/main/points|.5f» to «pulse_order/variants/reference/finer_points|.5f» points. [The data](../results/pulse_order.json) include sampled delay curves, analytic nuisance-pool occupancies, losses, intervention controls and separate BDF and Radau probes.
+
+For «pulse_order/protocol/draws» new independent settings, we sampled each search coefficient uniformly over the intersection of its original range with the ±«report/protocol/spread|.0%» range around its selected value. Each of seven geometry and local-reserve factors varied by the same percentage. Both readings were available in «pulse_order/stress/reference_both/count» original-rate and «pulse_order/stress/optical_both/count» slower-rate runs. **«pulse_order/stress/joint/count» of «pulse_order/stress/joint/tested»** passed the gain comparison at both rates. The smallest increases were «pulse_order/stress/reference_delta/minimum|.2%» and «pulse_order/stress/optical_delta/minimum|.2%» of baseline. After the receptor exchange, the respective numbers passing were «pulse_order/stress/reference_exchanged_detect/count» and «pulse_order/stress/optical_exchanged_detect/count». Both electrical endpoints passed in all «pulse_order/stress/check/count» designated probe cases at each rate. These counts describe the chosen distributions. The very slow case in the table shows why they cannot establish universal sensitivity.
+
+## What public binding measurements constrain
+
+**Tier 1 · Published measurements.** [Actor-Engel and colleagues](https://pmc.ncbi.nlm.nih.gov/articles/PMC8687484/#F1) measured fluorescent Aβ oligomer binding on dissociated hippocampal neurons. At nominal «optical_bridge/source/concentration_nM|.0f» nM, the fitted rise time for synaptic puncta on spines was «optical_bridge/source/tau_min» ± «optical_bridge/source/sem_min» min. Panel C involved «optical_bridge/source/rise_neurons» neurons from «optical_bridge/source/rise_cultures» cultures. Panel G followed «binding_evidence/published/neurons_G» neurons. The reported synaptic fluorescence loss after «binding_evidence/published/time_min|.0f» min in a nominally ligand-free solution was «binding_evidence/published/synaptic_loss|.1%» ± «binding_evidence/published/synaptic_sem|.1%». Fixed samples lost «binding_evidence/published/fixed_loss|.1%» ± «binding_evidence/published/fixed_sem|.1%». These are transcribed means and reported standard errors. We did not fit individual traces. The separate [data ledger](../results/binding_evidence.json) identifies the source passages.
+
+The same article reports a mobile fraction after bleaching of «optical_bridge/source/washed_frap|.3f» ± «optical_bridge/source/washed_frap_sem|.3f» with washout and «optical_bridge/source/ligand_frap|.2f» ± «optical_bridge/source/ligand_frap_sem|.2f» with ligand present. Fluorescence recovery after bleaching can reflect transport and exchange. It cannot be used as a second measurement of the survival curve. [Renner and colleagues](https://pmc.ncbi.nlm.nih.gov/articles/PMC3111138/) independently tracked lateral movement of oligomers.
+
+**Tier 2 · All calculations below.** The nominal concentration need not equal the concentration of active particles. The rise and washout samples are not verified as the same neurons. Pooling them requires a shared optical population with consistent weights. Binding at a fluorescent punctum can include inactive material. The following comparisons test explicit mappings from those summaries to the simulator.
+
+### Washout alone is insufficient
+
+The mean retained fraction is $m=«binding_evidence/raw/retained|.3f»$ at $W=«binding_evidence/T_h»$ h. Complete washout in a single pool with no rebinding gives $m=\exp(-kW)$. The original effective off-rate predicts **«binding_evidence/raw/mismatch/24/predicted|.3%» retained**, while a lower rate of «binding_evidence/raw/mismatch/12/rate_per_h» per hour predicts «binding_evidence/raw/mismatch/12/predicted|.3%». The single-rate optical equivalent is «binding_evidence/raw/equivalent_per_h|.4f» per hour. If bleaching acts multiplicatively and transfers from fixed to living samples, dividing by the fixed-sample remaining fraction gives «binding_evidence/corrected/retained|.2%» and «binding_evidence/corrected/equivalent_per_h|.4f» per hour. This correction is illustrative.
+
+For a static mixture of independent exponential losses, weight by initial optical signal and write $X=\exp(-kW)$. Then $E[X]=m$. At $t\ge W$, convexity and $0\le X\le1$ give sharp bounds
+
+$$
+m^{t/W}\le E[X^{t/W}]\le m .
+$$
+
+The lower end is achieved by a single rate. The upper end is approached by persistent and arbitrarily fast fractions. If $b=\exp(-k_*W)$, the initial weight with $k<k_*$ lies between $\max(0,(m-b)/(1-b))$ and $\min(1,m/b)$, with a possible open upper endpoint. These follow from bounding $X$ on either side of $b$. Thus at least «binding_evidence/raw/slow/12/infimum|.2%» of the initial signal must have rates below «binding_evidence/raw/slow/12/threshold_per_h|.0f» per hour under these assumptions.
+
+| Later time | Sharp minimum | Supremum | Example with two rates |
+|---|---:|---:|---:|
+| «binding_evidence/horizons_h/0» hours | «binding_evidence/raw/later/2/infimum|.3g» | «binding_evidence/raw/later/2/supremum» | «binding_evidence/raw/witness/later/2|.4f» |
+| «binding_evidence/horizons_h/1» hours | «binding_evidence/raw/later/24/infimum|.3g» | «binding_evidence/raw/later/24/supremum» | «binding_evidence/raw/witness/later/24|.4f» |
+| «binding_evidence/last_days|.0f» days | «binding_evidence/raw/later/336/infimum|.3g» | «binding_evidence/raw/later/336/supremum» | «binding_evidence/raw/witness/later/336|.4f» |
+
+The example assigns «binding_evidence/raw/witness/slow_weight|.2%» of initial signal to «binding_evidence/raw/witness/slow_per_h» per hour and the rest to «binding_evidence/raw/witness/fast_per_h|.0f» per hour. This fits one optical endpoint only. These fractions do not bound occupancy of every signaling site or residual activity of a clearance therapy.
+
+### A joint restriction on the rise and decay
+
+For each pool $i$ let $K_i$ be the dissociation constant in nM and $k_i$ the off-rate per hour. A square input $H$ nM at initially empty sites gives an association relaxation rate $\lambda_i=k_i(1+H/K_i)$. Let expectation weight the plateau contributions. In our first interpretation the fitted rise time $\tau$ represents a normalized rise of $1-1/e$, so $E[Z]=1/e$ with $Z_i=\exp(-\lambda_i\tau)$. This uses the fit as a moment constraint. A best-fitting exponential time constant from an arbitrary curve need not have this property.
+
+Suppose **every** $K_i\ge L$. The instantaneous washout survival of each component after $W$ hours is bounded above by
+
+$$
+e^{-k_i W}\le e^{-\lambda_i W/(1+H/L)}=Z_i^r,
+\qquad r=\frac{W}{(1+H/L)\tau}.
+$$
+
+Finite loading duration $T$ weights the washout measurement by $h_i=1-\exp(-\lambda_iT)$ relative to its plateau. This increases with $\lambda_i$, while the upper envelope $Z_i^r$ decreases. Their covariance is nonpositive by averaging the products of differences over independent pairs. If $0<r\le1$, concavity then gives
+
+$$
+m=\frac{E[h_i e^{-k_iW}]}{E[h_i]}
+\le \frac{E[h_i Z_i^r]}{E[h_i]}\le E[Z_i^r]\le (E[Z_i])^r=e^{-r}.
+$$
+
+No ordering of the true off-rates across different affinities is assumed. The result requires common loading conditions, a common plateau distribution and a common linear weighting of signal. At $L=«optical_bridge/timepoint/reference/kd_nM|.0f»$ nM the maximum is **«optical_bridge/timepoint/reference/retention_max|.2%»**. Even the favorable one-standard-error corner leaves a gap of «optical_bridge/timepoint/minimum_sensitivity_gap|.2%» of the initial signal. This is a sensitivity exercise without a confidence interpretation.
+
+Solving for the largest feasible lower bound on $K_i$ gives
+
+$$
+L_*= H\,\frac{k_*}{\tau^{-1}-k_*},\qquad k_*=-\frac{\log m}{W}.
+$$
+
+With the reported central values this is **«optical_bridge/timepoint/raw/ceiling_nM|.3f» nM**. A single pool at that value attains the bound. Any compatible mixture must extend at least that far toward low dissociation constants. The lowest and highest corner values using one reported standard error per summary are «optical_bridge/timepoint/low/ceiling_nM|.2f» and «optical_bridge/timepoint/high/ceiling_nM|.2f» nM. The bleaching-adjusted point value is «optical_bridge/timepoint/corrected/ceiling_nM|.2f» nM. These estimates cannot establish a specific protein’s affinity.
+
+**What breaks the inference?** With different populations, keep every $K_i$ at «optical_bridge/timepoint/reference/kd_nM|.0f» nM. Assign one group the reported rise time and give the wash group the single-rate decay above. The latter would rise with a time constant of «optical_bridge/pooling/unmatched_tau_min|.3f» min. This explains both summaries without a high-affinity population. Alternatively, replacing a fraction of a common washout population by a perfectly persistent signal requires at least «optical_bridge/pooling/replacement|.2%» replacement under that restricted contamination model. This fraction has no general biological interpretation.
+
+### The same optical summaries can support opposite response predictions
+
+![Optical association and the competing wash predictions](../figures/Fig16_optical.svg)
+
+Take a second, stronger idealization. Suppose the normalized rise is the fitted exponential exactly. Agreement at $\tau$ and $2\tau$ would already force $E[Z^2]=(E[Z])^2$, hence all positively weighted components share the same association relaxation rate $1/\tau$. The published summaries do not establish this equality. We use it to construct alternatives that even a perfectly measured normalized rise at one concentration could fail to separate.
+
+For any permitted $K$, let $k=\tau^{-1}K/(H+K)$. Choose two values straddling $L_*$. For washout survivals $x_1\ge m\ge x_2$ at $W$, assign optical weight $w=(m-x_2)/(x_1-x_2)$ to the first. With equal light output per bound site, site fractions are proportional to $w_i/(H/(H+K_i))$. The code evolves two distinct occupancy variables to the ends of the on and off segments, feeding the site-weighted sum into the original physiological equations at each step. Other coefficients stay fixed. Different absolute fluorescence plateaus are allowed because only the normalized rise is constrained.
+
+| Model | Dissociation constants (nM) | First pool’s optical fraction | Change in gain, main schedule | Shorter version |
+|---|---|---:|---:|---:|
+| One pool | «optical_bridge/timepoint/raw/ceiling_nM|.3f» | all | «optical_bridge/variants/single/main/points|+.2f» | «optical_bridge/variants/single/eight/points|+.2f» |
+| Two in original range | «optical_bridge/identical_rise/within/kd_nM/0|.0f» and «optical_bridge/identical_rise/within/kd_nM/1|.0f» | «optical_bridge/identical_rise/within/signal/0|.2%» | «optical_bridge/variants/within/main/points|+.2f» | «optical_bridge/variants/within/eight/points|+.2f» |
+| Very tight sites allowed | «optical_bridge/identical_rise/outside/kd_nM/0|.3f» and «optical_bridge/identical_rise/outside/kd_nM/1|.0f» | «optical_bridge/identical_rise/outside/signal/0|.2%» | «optical_bridge/variants/outside/main/points|+.2f» | «optical_bridge/variants/outside/eight/points|+.2f» |
+
+The final row **deliberately leaves the initial search range**. It is an adversarial alternative. It does not show two opposite signs within the original range. The forecast changes sign while both normalized optical summaries agree. With very tight sites, sustained binding carries into the later train. The absolute numerical differences on halving step sizes are «optical_bridge/variants/single/step_change_pp|.4f», «optical_bridge/variants/within/step_change_pp|.4f» and «optical_bridge/variants/outside/step_change_pp|.4f» percentage points respectively. All three are model predictions. The order theorem constrains the response of the restricted null. It does not require the complete biophysical model to reject that null in every experiment.
+
+### A particularly informative follow-up
+
+For the three fixed optical predictions, we evaluated every integer minute from «optical_bridge/design/grid/0» through «optical_bridge/design/grid/1|,d». We maximized the smallest pairwise difference in normalized remaining signal. At **«optical_bridge/design/winner_min» minutes**, the three predictions in table order are **«optical_bridge/design/values/0|.2%», «optical_bridge/design/values/1|.2%» and «optical_bridge/design/values/2|.2%»**. The error radii around these predictions are disjoint for absolute errors below «optical_bridge/design/radius|.2%» of the starting intensity. This design assumes a common preparation and comparable signal normalization. It does not cover uncertainty in the optical parameters, drift or refitting of a continuum of other mixtures.
+
+In the exact common-rise model with a bounded $K$ range, the endpoint mixture also supplies the sharp maximum later signal for that range. The function $x^{t/W}$ is convex. Its chord over the allowed interval of $x$ dominates it. The weighted average of that chord depends only on $m$ and is attained by these two endpoints. The one-rate example attains the lower bound. Restricting $K$ to «optical_bridge/protocol/lo_kd|.0f»–«optical_bridge/protocol/hi_kd|.0f» nM gives a maximum after «binding_evidence/horizons_h/1» hours of «optical_bridge/identical_rise/within/later/24/maximum|.4%» under this stronger idealization. The upper bound from washout alone was «binding_evidence/raw/retained|.1%». The additional information comes from the assumptions and rise constraint.
+
+## Can one set of parameters accommodate the optical constraint?
+
+Substituting the single-rate optical estimate and its inferred affinity, with every other coefficient held at its original value, left «optical_bridge/suite/raw/count» of the twelve internal challenges passing. The original implementation lost the target before the restart comparison, on pause day «optical_search/baseline/restart/loss_day|.2f». It also missed the order reversal. In the numerical optimizer an unavailable restart is given a finite penalty. That sentinel is never interpreted as a measured loop.
+
+**Exploratory recalibration.** We fixed both optical values throughout a [structured grid](../src/optical_search.py) that varied recognition, tau exchange and the progression time. Every candidate was evaluated against the unchanged twelve rules. Of «optical_search/search/tested» distinct candidates, «optical_search/search/passed» passed. Among the candidates changing one additional coefficient, «optical_search/search/by_changes/1/passed» of «optical_search/search/by_changes/1/tested» passed. Among those changing two, «optical_search/search/by_changes/2/passed» of «optical_search/search/by_changes/2/tested» passed. All passes in this grid used three changes beyond the two fixed optical coefficients. This is a grid minimum only.
+
+The chosen example sets the scrambling multiplier to «optical_search/search/changes/scramble», the tau time to «optical_search/search/changes/tauHours|.0f» h and the engulfment time to «optical_search/search/changes/eatHours|.0f» h. It maximizes passing axial neighbors among solutions with the fewest edits and uses distance from the original parameters to resolve ties. It had «optical_search/search/passing_neighbors» passing immediate neighbors. With a «optical_search/candidate/paired/2/step_h» h step, the immune brake followed by PV support retained «optical_search/candidate/paired/2/74/gain|.2%» gain. Reverse order and sham lost the contact. The restart trajectory reached peak progress «optical_search/candidate/restart/2/peak_progress|.4f». A finer integration of the main pulse comparison gave «optical_search/candidate/pulses/main/refined/points|+.3f» points. [Saved fits](../results/optical_search.json) include failure masks, the unadjusted comparison, the selection rule and the full coefficient vector.
+
+We next required the same optical anchor and a detailed ATP test in one vector. [The energy supplement](ENERGY_AUDIT.md) describes the failed first prediction and the subsequent search. The explorer’s optical choices isolate binding changes against the original physiology. The recalibrated parameter vectors remain separate named analyses.
+
+## What is actually learned?
+
+The model suggests a direct decision rule. If the **same contact** works better after packing identical exposures beyond the combined errors, and the ordering assumptions hold, simple suppressive binding plus permanent loss cannot account for the response. A positive result could reflect recovery, another form of facilitation or a failure of one of those assumptions. If the signal falls or stays flat, the comparison is inconclusive.
+
+No cited experiment combines both histories, the same recorded contact, controlled evoked response and validated local binding. This is a proposed way to obtain a discriminating observation. The [independent verifier](../audit/pulses.py) checks the fitted response envelopes, the optical constraints, the timing search, the calibration masks and the exact scalar kinetics for the two-pool challenges. It cannot verify that fluorescence is the correct measure of biological activity.
+

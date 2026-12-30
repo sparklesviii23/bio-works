@@ -1,0 +1,203 @@
+# Distinguishing delayed recovery from residual binding
+
+[Main paper](MANUSCRIPT.md) · [A test independent of the binding rates](PULSE_ORDER.md) · [Interactive experiments](../interactive/virtual_brain_slice.html) · [Interval calculations](../src/residual_bounds.py) · [Formal results](../formal/Return.lean)
+
+**Tier 2 · Scope of the entire supplement.** Every response here comes from the same coupled simulator. An immediate response **C** can still show a lag relative to drug administration if active material clears slowly. Permanent loss **B** can keep a previously damaged contact weak. By **A** we mean a recoverable, history-dependent component at a fixed relevant acute input. We ask which observations require a departure from a specified C+B model. The answer changes with the input we can observe and with how much we assume about hidden binding.
+
+| What is known | What an improving response could reject | What could still explain it |
+|---|---|---|
+| A floor on an unknown immediate multiplier | An arbitrarily varying multiplier above that floor, acting on a capacity that never increases | A lower floor or an incorrect product form |
+| Independent immediate-effect reading | The same product model even as residual exposure changes | An uncalibrated or indirect measurement |
+| More binding at the later time | A stable response suppressed by that binding with no capacity increase | A beneficial dose range or another changing input |
+| Identical binding and free concentration | An arbitrary stable response to those variables alone with nonincreasing capacity | Other binding pools or changing physiology |
+| A constant external history | A finite dependence on the external past shorter than a calculated limit | Longer residual binding or a slower internal process |
+| Identical exposure segments with intervening gaps removed | Any number of ordered, suppressive residual pools with permanent loss | Harm accumulated during gaps, changing probes, replacement or a recoverable state |
+
+These are nested questions only when their input and shape assumptions coincide. Each rejection needs the **same contact, stable denominator and a defined error bound**. Missing function after removal is never treated as evidence of biochemical recovery.
+
+## The comparison can change the sign
+
+After «report/protocol/on_days» days of simulated clearance and a «selected_pause/protocol/restart_day|.0f»-day pause we duplicated the entire state, including bath and clearance activity. We resumed clearance on one branch and let the other continue its pause. This is a counterfactual contrast within the model. The earlier baseline is the average of pause days «residual_bounds/protocol/early/0» and «residual_bounds/protocol/early/1». At nominal «residual_bounds/protocol/loads/0|.0f» nM, these are changes in percentage points at day «residual_bounds/protocol/days/1» after restart.
+
+| Readout | Compared with early pause | Compared with the moment before restart | Compared with continued pause |
+|---|---:|---:|---:|
+| Direct factor | «residual_bounds/selected/5/contrast/direct/early_pp/1|+.2f» | «residual_bounds/selected/5/contrast/direct/pre_restart_pp/1|+.2f» | «residual_bounds/selected/5/contrast/direct/continued_pp/1|+.2f» |
+| Synaptic receptor fraction relative to healthy | «residual_bounds/selected/5/contrast/receptors/early_pp/1|+.2f» | «residual_bounds/selected/5/contrast/receptors/pre_restart_pp/1|+.2f» | «residual_bounds/selected/5/contrast/receptors/continued_pp/1|+.2f» |
+| Transmission gain relative to healthy | **«residual_bounds/selected/5/contrast/gain/early_pp/1|+.2f»** | «residual_bounds/selected/5/contrast/gain/pre_restart_pp/1|+.2f» | **«residual_bounds/selected/5/contrast/gain/continued_pp/1|+.2f»** |
+
+A shortfall against a remote baseline can coexist with substantial improvement against continued pause. At every sampled day from «residual_bounds/protocol/days/1» to «residual_bounds/protocol/days/5», the selected contact had more synaptic receptors and greater gain with restart than without it. The opposite signs in the original comparison do not show restart-induced harm.
+
+## Exact bounds with an unknown residual effect
+
+Let $Y_i\ge0$ be each observed gain and $e$ a common absolute error. Let $Q_i\ge0$ be unobserved capacity, unrelated to the removal progress variable. Write $Y_i^{\rm true}=D_i Q_i$. We first allow **any** sequence $\rho\le D_i\le1$. This gives the admissible intervals
+
+$$
+L_i=\max(0,Y_i-e),\qquad U_i=(Y_i+e)/\rho .
+$$
+
+A nonincreasing $Q$ exists **if and only if** $L_j\le U_i$ for every $i\le j$. Necessity follows from the required order. For sufficiency, $Q_j=\min_{i\le j}U_i$ satisfies every interval. A constant $Q$ requires the same inequality for every pair in either order. The smallest admissible gain error is therefore
+
+$$
+e_*=\max_{i\le j}\frac{[\rho Y_j-Y_i]_+}{1+\rho}.
+$$
+
+With independently measured direct factors $d_i$ and a common absolute error $e<\min_i d_i$ for both signals, use instead
+
+$$
+L_i=\frac{\max(0,Y_i-e)}{d_i+e},\qquad U_i=\frac{Y_i+e}{d_i-e}.
+$$
+
+Here we allow any positive true multiplier in its observation interval. We impose no additional clipping. Cross-multiplication cancels the quadratic terms and gives
+
+$$
+e_*=\max_{i\le j}\frac{[Y_jd_i-Y_id_j]_+}{Y_i+Y_j+d_i+d_j}.
+$$
+
+The result applies while the computed radius keeps the denominators positive. At the radius the null fits. A stated error strictly below it excludes the null. See the [integer order proofs](../formal/Residual.lean) and [independent linear program and bisection](../audit/returns.py).
+
+We sample at restart and after «residual_bounds/protocol/days/1|.3g», «residual_bounds/protocol/days/2|.3g», «residual_bounds/protocol/days/3|.3g», «residual_bounds/protocol/days/4|.3g», «residual_bounds/protocol/days/5|.3g», «residual_bounds/protocol/days/6|.3g», «residual_bounds/protocol/days/7|.3g», «residual_bounds/protocol/days/8|.3g» days. The floor $\rho=«residual_bounds/protocol/floor»$ follows from the model’s assumed direct rule. It has not been established in tissue. A direct-factor reading is available to the simulator. No clinical assay is assumed to measure it. The last column gives the largest floor still compatible with nonincreasing capacity at ±«residual_bounds/protocol/error_pp|.0f» point per gain reading.
+
+| Nominal nM | Minimum gain-only error (points) | Without the pre-restart reading | With a direct reading (points) | Largest compatible floor |
+|---|---:|---:|---:|---:|
+| «residual_bounds/selected/5/level_nM|.0f» | «residual_bounds/selected/5/windows/all/declining/points|.3f» | «residual_bounds/selected/5/windows/missing_trough/declining/points|.3f» | «residual_bounds/selected/5/windows/all/paired_declining/points|.3f» | «residual_bounds/selected/5/windows/all/floor_with_error|.4f» |
+| «residual_bounds/selected/6/level_nM|.0f» | «residual_bounds/selected/6/windows/all/declining/points|.3f» | «residual_bounds/selected/6/windows/missing_trough/declining/points|.3f» | «residual_bounds/selected/6/windows/all/paired_declining/points|.3f» | «residual_bounds/selected/6/windows/all/floor_with_error|.4f» |
+| «residual_bounds/selected/7/level_nM|.0f» | «residual_bounds/selected/7/windows/all/declining/points|.3f» | «residual_bounds/selected/7/windows/missing_trough/declining/points|.3f» | «residual_bounds/selected/7/windows/all/paired_declining/points|.3f» | «residual_bounds/selected/7/windows/all/floor_with_error|.4f» |
+
+**The pre-restart observation matters.** We drew «residual_bounds/n» settings independently and uniformly over the intersection of each original search interval with the ±«residual_bounds/protocol/perturbation|.0%» range around the selected vector. Three turnover scales varied independently by the same fraction. Each row below reuses those draws, so rows are dependent. Rejection means the minimum error exceeded «residual_bounds/protocol/error_pp|.0f» percentage point. Attrition is reported separately.
+
+| Nominal nM | Retained through follow-up | Reject with gain alone | Reject without the initial reading | Reject with paired direct readings | Greater gain than continued pause at every early test |
+|---|---:|---:|---:|---:|---:|
+| «residual_bounds/selected/5/level_nM|.0f» | «residual_bounds/screen/5/events/available/count» of «residual_bounds/n» | «residual_bounds/screen/5/measures/radius/above_error» | «residual_bounds/screen/5/measures/without_trough/above_error» | «residual_bounds/screen/5/measures/paired/above_error» | «residual_bounds/screen/5/events/gain_positive/count» of «residual_bounds/screen/5/events/gain_positive/tested» |
+| «residual_bounds/selected/6/level_nM|.0f» | «residual_bounds/screen/6/events/available/count» of «residual_bounds/n» | «residual_bounds/screen/6/measures/radius/above_error» | «residual_bounds/screen/6/measures/without_trough/above_error» | «residual_bounds/screen/6/measures/paired/above_error» | «residual_bounds/screen/6/events/gain_positive/count» of «residual_bounds/screen/6/events/gain_positive/tested» |
+| «residual_bounds/selected/7/level_nM|.0f» | «residual_bounds/screen/7/events/available/count» of «residual_bounds/n» | «residual_bounds/screen/7/measures/radius/above_error» | «residual_bounds/screen/7/measures/without_trough/above_error» | «residual_bounds/screen/7/measures/paired/above_error» | «residual_bounds/screen/7/events/gain_positive/count» of «residual_bounds/screen/7/events/gain_positive/tested» |
+
+The last column counts contacts present at the switch. An absent contact contributes zero gain, while its molecular coordinates are unavailable. Positivity requires a difference above «residual_bounds/protocol/sign_threshold» of baseline. Changing the maximum time step from «residual_bounds/protocol/grid_step_h» to «residual_bounds/refined_step_h» h left the recorded classification masks unchanged. The [full interval file](../results/residual_bounds.json) contains capacity witnesses and the tight pairs where the radius is positive.
+
+The earlier unrestricted jitter analysis used a different draw set. «residual_bounds/domain/outside/n» of «sensitivity/draws» extended past the original «residual_bounds/domain/kd_ceiling|.0f» nM affinity ceiling. Among the «residual_bounds/domain/in_domain/n» in-range settings, «residual_bounds/domain/in_domain/passed/all_12» passed all twelve checks and «residual_bounds/domain/in_domain/passed/C10» passed the restart criterion. The C6 probe uses fixed electrical inputs independent of those jittered parameters. Its perfect pass count does not establish robustness to changes in those inputs.
+
+## Returning to the same binding level
+
+![Two repeated-input tests and a continued-pause control](../figures/Fig12_return.svg)
+
+The single-factor bound still assumes a product form. Now consider **any** stable response $F(o,Q)$ nondecreasing in capacity $Q$. Its dependence on binding $o$ can have any shape. If the same binding recurs and capacity cannot increase, a larger gain is impossible. The practical difficulty is matching an unobserved, changing input.
+
+We first read the same contact «crossing/protocol/early_min|.0f» min after restart. At day «crossing/protocol/late_days|.0f» we held the bath at «crossing/protocol/level_nM|.0f» nM for «crossing/protocol/width_min|.0f» min. For bath $c$, equilibrium $\theta=c/(c+K_d)$, initial occupancy $o_b$, off-rate $k$ and target $o_a$,
+
+$$
+o(t)=\theta+(o_b-\theta)e^{-\lambda t},\qquad
+\lambda=k(1+c/K_d),\qquad
+t_*=\frac{1}{\lambda}\log\frac{\theta-o_b}{\theta-o_a}.
+$$
+
+With time in hours the rate is «crossing/selected/bound/occupancy_rate_h|.0f» per hour. The late path passed from «crossing/selected/begin/0|.3%» to «crossing/selected/end/0|.3%», bracketing the earlier «crossing/selected/early/0|.3%». It reached the target «crossing/selected/crossing_min|.4f» min after the pulse began. The numerical occupancy discrepancy was «crossing/selected/error_occ|.2e». The direct factor changed by «crossing/selected/direct_gap|.2g» while gain rose from **«crossing/selected/early/1|.2%» to «crossing/selected/matched/1|.2%»**. The increase was «crossing/selected/gain_change_pp|.2f» points. Normalized AMPA charge and EPSP rose by «crossing/selected/electrical/Radau_carry/points/0|.2f» and «crossing/selected/electrical/Radau_carry/points/1|.2f» points. Refinement changed the selected occupancy, gain, direct, receptor or retention coordinates by at most «crossing/step_effect|.2e» across the four checkpoints.
+
+### Why the sign does not depend on precise sampling at the crossing
+
+For the selected model the entire late pulse admits a conservative lower bound. Let $R_b$ be its initial synaptic AMPA content relative to healthy. In every admissible step the two symmetric transfers affecting that pool have nonnegative capture and release rate at most «crossing/protocol/loss_rate_cap_h» per hour. Their two half-steps therefore give $R(t)\ge R_b\exp(-2.75t)$. The occupancy never exceeds $\max(o_b,\theta)$. There is no optional shear, the fixed alignment cancels and the glial probe multiplier relative to baseline is at least «crossing/selected/bound/probe_ratio_floor|.3f». Progress cannot reach removal within the pulse because its increase is bounded by the pulse width divided by the engulfment time.
+
+For pulse duration $T$ in hours, glial multiplier floor $g_*$ and initially unoccupied healthy reference,
+
+$$
+Y(t)\ge \big(1-0.28\max(o_b,\theta)\big)R_b e^{-2.75T}g_*,\quad 0\le t\le T .
+$$
+
+This gives **«crossing/selected/bound/lower_gain|.2%»** throughout the pulse, above the old «crossing/selected/early/1|.2%» gain. These inequalities apply to all prefixes of the frozen-step updates given the computed starting state. They do not enclose numerical errors in its preparation. They bound the projection only. Electrical probes were separately evaluated at the target.
+
+Take half the minimum of the two occupancy margins and the difference between the lower gain bound and the old gain. Errors strictly below «crossing/selected/bound/certified_radius|.3%» of the corresponding scale preserve both strict brackets and gain separation, **if** the whole-pulse lower bound is itself known to that precision. Two high endpoints alone would still allow an arbitrary acute curve with a trough in the middle. An endpoint argument requires $F(y,Q)\ge\min(F(x,Q),F(z,Q))$ whenever $x\le y\le z$. The [formal counterexample](../formal/Return.lean) explains why.
+
+Across «crossing/protocol/draws» independent draws over the full search ranges, with geometry and turnover factors varied by ±«report/protocol/spread|.0%», «crossing/stress/available/count» pairs were retained. All «crossing/stress/matched/count» cleared twice the «crossing/protocol/error|.0%» error at the exact simulated return. «crossing/stress/endpoints/count» passed the bracket with the extra shape assumption and «crossing/stress/tube/count» passed the conservative whole-pulse bound. We requested electrical tests on the first «crossing/stress/requested/count» draws. Among those, «crossing/stress/charge_ok/count» of «crossing/stress/charge_ok/tested» eligible AMPA probes and «crossing/stress/epsp_ok/count» of «crossing/stress/epsp_ok/tested» eligible EPSPs cleared the margin. These are conditional counts. Any other fast input that changed between the two visits could explain an apparent return effect.
+
+### A simpler comparison if binding is suppressive
+
+Read «ordinal_challenge/protocol/early_h|.0f» h after restart, then «ordinal_challenge/protocol/late_days|.0f» days after restart plus «ordinal_challenge/protocol/pulse_min|.0f» min in the high bath. Occupancy increased by «ordinal_challenge/selected/comparison/occ_change|.3%» of all sites. Gain rose by «ordinal_challenge/selected/comparison/gain_change|.3%» of baseline. Normalized AMPA charge rose by «ordinal_challenge/selected/electrical/Radau_carry/points/0|.2f» points. No stable $F$ decreasing in occupancy and increasing in capacity can give both increases while capacity only declines.
+
+A conditional kinetic argument can replace a direct occupancy measurement. Suppose free concentration is at most «ordinal_challenge/envelope/early_ceil_nM» nM in the final «ordinal_challenge/envelope/early_interval_h|.0f» h before the early reading, then at least «ordinal_challenge/envelope/late_floor_nM» nM over the final «ordinal_challenge/protocol/pulse_h» h before the late reading. The simulated clearance range gives an early upper bound of «ordinal_challenge/envelope/bath_upper_nM|.4f» nM. Let $a=c_{\rm early}^{\max}/K_{\min}$ and $b=c_{\rm late}^{\min}/K_{\max}$. Using fully occupied sites for the first upper bound and empty sites for the second lower bound, comparison at the minimum off-rate $k_0$ gives
+
+$$
+o_{\rm early}\le\frac{a+\exp(-k_0(1+a)t_{\rm early})}{1+a},\qquad
+o_{\rm late}\ge\frac{b}{1+b}\big(1-\exp(-k_0(1+b)t_{\rm late})\big).
+$$
+
+For $K_d$ from «ordinal_challenge/envelope/kd_nM/0|.0f» to «ordinal_challenge/envelope/kd_nM/1|.0f» nM and $k_0=«ordinal_challenge/envelope/rate_floor_h|.0f»$ per hour, these are «ordinal_challenge/envelope/early_max|.3%» and «ordinal_challenge/envelope/late_min|.3%». The order ceases to be guaranteed below «ordinal_challenge/envelope/minimum_rate_for_order_h|.3f» per hour. The [optical comparison](PULSE_ORDER.md#what-public-binding-measurements-constrain) directly challenges the fast-rate assumption if those measurements are used as occupancy.
+
+| Independent draws | Paired positives among retained | AMPA charge | EPSP |
+|---|---:|---:|---:|
+| Restricted variation | «ordinal_challenge/stress/inside/detected/count» of «ordinal_challenge/stress/inside/detected/tested» | «ordinal_challenge/stress/inside/charge_detect/count» of «ordinal_challenge/stress/inside/charge_detect/tested» | «ordinal_challenge/stress/inside/epsp_detect/count» of «ordinal_challenge/stress/inside/epsp_detect/tested» |
+| Full parameter ranges | «ordinal_challenge/stress/wide/detected/count» of «ordinal_challenge/stress/wide/detected/tested» | «ordinal_challenge/stress/wide/charge_detect/count» of «ordinal_challenge/stress/wide/charge_detect/tested» | «ordinal_challenge/stress/wide/epsp_detect/count» of «ordinal_challenge/stress/wide/epsp_detect/tested» |
+
+Each group began with «ordinal_challenge/protocol/draws_per_box» draws. Counts require both the input and readout changes to exceed twice their respective bounds. The rate-free [spacing experiment](PULSE_ORDER.md) instead orders an arbitrary number of residual burdens using the design of the input.
+
+## Holding both the free concentration and binding constant
+
+The previous return test held binding equal for an instant. Different free inputs might still act directly. A more restrictive calculation holds them both constant during the observation period. At the end of the pause we prescribe the external bath, while the membrane equations continue unchanged.
+
+Let $B$ be the final concentration and $\theta_B=B/(B+K_d)$. Starting with occupancy $o_0\ge\theta_B$, a zero-input interval $h_*=\log(o_0/\theta_B)/k$ lands exactly at the equilibrium of the new bath. Switch to $B$ at that instant. The occupancy derivative then vanishes. We never set occupancy by hand. This is exact in the one-pool real-valued binding equation.
+
+At $B=«stationary/protocol/clamp_nM»$ nM the required interval was «stationary/selected/exact/wait_min|.4f» min. The largest numerical error from the target was «stationary/selected/exact/max_target_error|.2e». Compare «stationary/protocol/early_h|.0f» h and «stationary/protocol/later_day|.0f» days after the switch. Any stable response to this free concentration and this occupancy, with nonincreasing capacity, must be flat or declining. In the coupled model we found the following.
+
+| Preceding bath | First gain | Later gain | Change in points | AMPA charge change | EPSP change |
+|---|---:|---:|---:|---:|---:|
+| Calibrated interval | «stationary/selected/exact/readings/4/3|.2%» | «stationary/selected/exact/readings/15/3|.2%» | «stationary/selected/exact/points|+.2f» | «stationary/selected/exact/electrical/Radau_carry/points/0|+.2f» | «stationary/selected/exact/electrical/Radau_carry/points/1|+.2f» |
+| Extended partial wash | «stationary/selected/ordered/readings/4/3|.2%» | «stationary/selected/ordered/readings/15/3|.2%» | «stationary/selected/ordered/points|+.2f» | «stationary/selected/ordered/electrical/Radau_carry/points/0|+.2f» | «stationary/selected/ordered/electrical/Radau_carry/points/1|+.2f» |
+| No preliminary wash | «stationary/selected/unwashed/readings/4/3|.2%» | «stationary/selected/unwashed/readings/15/3|.2%» | «stationary/selected/unwashed/points|+.2f» | «stationary/selected/unwashed/electrical/Radau_carry/points/0|+.2f» | «stationary/selected/unwashed/electrical/Radau_carry/points/1|+.2f» |
+
+All changes are normalized to the corresponding healthy response. The final row is a control with free concentration fixed but occupancy still relaxing after the switch.
+
+### A one-sided test for several unknown pools
+
+For any pool with $K\le K_{\max}$ and off-rate at least $k_{\min}$, start from full saturation and hold the preliminary bath at or below $b<B$. Its maximum occupancy after time $h$ is $\theta_b+(1-\theta_b)e^{-k_{\min}(1+b/K)h}$. This is at most $\theta_B$ whenever
+
+$$
+h\ \ge\ \frac{\log((K+B)/(B-b))}{k_{\min}(1+b/K)} .
+$$
+
+Both factors in the numerator times the reciprocal denominator increase with $K$. The uniform duration is sharp at $K_{\max}$ with constant maximal wash concentration and minimal off-rate. The argument allows a changing concentration under the preliminary ceiling. Once $B$ is held exactly constant, every such occupancy stays flat or increases.
+
+With $b=«stationary/protocol/wash_nM»$ nM, $K_{\max}=«stationary/conditions/upper_kd_nM|.0f»$ nM and $k_{\min}=«stationary/conditions/min_off_h|.0f»$ per hour, the duration is «stationary/conditions/worst_min|.3f» min. A perfectly clean wash would take «stationary/conditions/zero_min|.3f» min. We used «stationary/protocol/wash_min|.0f» min at the ceiling. With a suppressive response to each pool, even a nonlinear interaction cannot produce a positive gain difference unless another assumption fails.
+
+A slope bound can replace the suppressive assumption. With $K\ge K_{\min}$ as well, at the first read the largest remaining occupancy change is at most $\theta(B,K_{\min})\exp(-k_{\min}t_1)$ in the maximum norm. If $F$ is uniformly $L$-Lipschitz in these occupancies, nonincreasing capacity allows an upward change of at most $L$ times that bound. The selected bound was «stationary/conditions/lhs_norm_bound|.4g». Even allowing ±«stationary/protocol/error|.0%» of baseline, an upward response of this size would require $L$ of at least «stationary/conditions/slope_needed|.3g» per unit occupancy. This inference depends on the assumed fast kinetics.
+
+In «stationary/protocol/draws» new broad draws, «stationary/stress/available/count» pairs were retained at the switch. Of these, «stationary/stress/exact_detect/count» passed the calibrated test and «stationary/stress/ordered_detect/count» the extended test. Repeating the kinetic calibration for each draw assumes its kinetics are known. The longer interval uses a common setting. Both procedures rely on a stable pool definition.
+
+### An explicit slow-binding counterexample
+
+Add an unmeasured pool with $K=«stationary/nuisance/kd_nM|.0f»$ nM and $k=«stationary/nuisance/off_rate_h»$ per hour. This is a mathematical alternative, with no claim that such sites exist. We integrated its occupancy from the preceding on and pause history. After the switch it decays towards its own equilibrium. Let $x_i$ be this hidden occupancy at a sample and let $Y_i$ be the already computed gain. Is there a single **instantaneous, nonincreasing** response to $x$ that matches all three protocols?
+
+For observation error $e$ and slope cap $L$, take the smallest nonnegative envelope dominating the lower observation limits,
+
+$$
+f_L(x)=\max\left(0,\max_j\left[Y_j-e-L\max(x-x_j,0)\right]\right).
+$$
+
+It is nonincreasing and $L$-Lipschitz. Any admissible response dominates this envelope. Feasibility is equivalent to $f_L(x_i)\le Y_i+e$ at every input. An independent linear program uses only the ordered neighboring differences and the interval limits.
+
+The answer was **yes**. Across «stationary/nuisance/tests/0/n» gain readings, the minimum uniform error was «stationary/nuisance/tests/0/least_error|.3g». An exact interpolant needs slope «stationary/nuisance/tests/0/at_minimum/slope|.2f» or greater. Allowing ±«stationary/protocol/error|.0%» reduces this to «stationary/nuisance/tests/0/at_error/slope|.2f». Discarding the first «stationary/nuisance/tests/1/start_h|.0f» hours reduces the latter to «stationary/nuisance/tests/1/at_error/slope|.2f». This is a flexible in-sample counterexample. It does not fit every electrical variable, the public optical measurements or a continuum of time points. It explains why leaving an unmeasured pool unrestricted can defeat a single-site clamp. [Removing gaps](PULSE_ORDER.md) instead places an order restriction on all such pools under common assumptions.
+
+## How long must a fixed-input explanation remember?
+
+![Changing the reference and bounding the memory horizon](../figures/Fig13_history.svg)
+
+This final test has its own protocol. At the end of the pause we step the external bath to «history_limit/selected/clamp_nM» nM and hold it for «history_limit/protocol/until_day|.0f» days. All external drivers remain constant after that switch. The internal states can evolve. Gain is sampled every «history_limit/protocol/step_days» day.
+
+**Finite input history.** A stable model using only the preceding $h$ days of external input sees identical windows at all times $t_i\ge h$. With nonincreasing capacity it cannot show a true gain increase there. Thus if $Y_j-Y_i>2e$ at any $i<j$, the required history exceeds $t_i$. The latest such $t_i$ gives the strongest lower limit. For arbitrary functions of recent input this bound is sharp on the sampled grid when the switch distinguishes all earlier windows. A nonincreasing fit to the remaining suffix is the running minimum of $Y_i+e$. Earlier windows still contain the switch and can be assigned their own responses.
+
+With error ±«history_limit/protocol/error_points|.0f» point, gain rose «history_limit/selected/main/finite/observed|.4%» of baseline between days «history_limit/selected/main/finite/days/0» and «history_limit/selected/main/finite/days/1|.0f». This exceeds the combined error only narrowly. The suffix beginning on day «history_limit/selected/main/compatible_suffix/first_day» admits a nonincreasing fit. At that pair of times AMPA charge changed by «history_limit/selected/electrical/Radau/change/0|.4%» and voltage by «history_limit/selected/electrical/Radau/change/1|.4%» of baseline. Only the charge clears the same threshold. The late direct multiplier has no comparable rebound.
+
+**Fading memory.** Suppose instead that the largest possible upward change is bounded by $M\exp(-t_i/\tau)$ under a constant input. This can follow from a time-homogeneous contracting state with bounded initial diameter and a Lipschitz observation, with any capacity loss only decreasing the readout. For an excess $d=Y_j-Y_i-2e$ between zero and $M$, we require $\tau\ge t_i/\log(M/d)$. The largest excess alone need not give the tightest constraint.
+
+| Absolute error in units of baseline | Memory must exceed (days) | Minimum exponential scale for unit budget (days) |
+|---|---:|---:|
+| «history_limit/selected/tests/0/epsilon|.1%» | «history_limit/selected/tests/0/finite/days/0|.2f» | «history_limit/selected/tests/0/tau_days|.3f» |
+| «history_limit/selected/tests/1/epsilon|.1%» | «history_limit/selected/tests/1/finite/days/0|.2f» | «history_limit/selected/tests/1/tau_days|.3f» |
+| «history_limit/selected/tests/2/epsilon|.1%» | «history_limit/selected/tests/2/finite/days/0|.2f» | «history_limit/selected/tests/2/tau_days|.3f» |
+| «history_limit/selected/tests/3/epsilon|.1%» | «history_limit/selected/tests/3/finite/days/0|.2f» | «history_limit/selected/tests/3/tau_days|.3f» |
+| «history_limit/selected/tests/4/epsilon|.1%» | «history_limit/selected/tests/4/finite/days/0|.2f» | «history_limit/selected/tests/4/tau_days|.3f» |
+
+At the principal error setting the strongest contraction pair was day «history_limit/selected/main/contraction/days/0|.0f» versus day «history_limit/selected/main/contraction/days/1|.0f», requiring at least «history_limit/selected/main/tau_days|.3f» days with a unit budget. The finite window limit and the exponential time constant answer different questions. Neither identifies a biochemical relaxation time. The memory could be in the local concentration, binding, a neuronal state or the observation process.
+
+Of «history_limit/stress/draws» perturbations, «history_limit/stress/available» contacts remained available. «history_limit/stress/beyond_week» required more than a week of history at the stated error. The smallest lower bound among them was «history_limit/stress/min/0|.2f» days. No individual trajectory is inferred for an eliminated contact. [Saved challenges](../results/history_limit.json) include alternative budgets, loads, both numerical resolutions and the separate electrical checks.
+
+## Reproduction and limits
+
+The [independent verifier](../audit/returns.py) rechecks interval feasibility, resolves target times by bisection and recomputes the timing grid and memory limits. [Additional checks](../audit/pulses.py) fit the ordered hidden-pool curve using linear programming. Exact proofs concern the specified inequalities. The mapping from a virtual site to a biological signal, the off-rate range and any therapeutic persistence in humans remain open.
+

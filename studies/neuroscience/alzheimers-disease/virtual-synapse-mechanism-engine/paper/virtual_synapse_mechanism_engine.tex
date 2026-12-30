@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.84in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+
+\definecolor{navy}{HTML}{14213D}
+
+\title{\textbf{\color{navy}Virtual Synapse Mechanism Engine}\\[4pt]
+\large Biophysical Recovery, Order-Dependent Rescue, Exposure-Timing Identifiability, and Real-Data Audits of Amyloid-Exposed Dendritic Spines}
+\author{Pomirleanu Vlad-Andrei}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can an early ``eat-me'' lipid warning disappear from a dendritic spine, and can the \emph{same} synaptic connection regain its original electrical response? We build a first-principles coupled biophysical spine model linking charge-resolved electrophysiology, mass-conserved AMPA receptor trafficking, local ATP/PCr bioenergetics, \texttt{ANO3}/\texttt{ATP11} phosphatidylserine (\texttt{PS}) asymmetry, tau redistribution, PSD condensate integrity, PV+ GABAergic inhibition, and microglial removal. We audit the model directly against two published wet-lab datasets---mouse hippocampal slices (\texttt{PMC13032744}, Edinburgh DataShare \texttt{10.7488/ds/8077}) and optical A$\beta$ oligomer washout (\texttt{PMC8687484})---and derive model-independent timing and energy bounds. Key findings include: (1) $224/413$ ($54.2\%$) doubled-\texttt{PS} spines remain visible at 24\,h in real mouse slices, though activity and lipid slices remain unlinked; (2) in late-stage rescue screens, $0/168$ surviving spines pass strict six-test electrical recovery at 2~weeks vs.\ $168/168$ at 4~weeks; (3) the same two 24\,h actions save a contact in one order and kill it in reverse; (4) removing pauses between 64 identical A$\beta$ pulses boosts gain by $+8.74$ percentage points---excluding arbitrary slow suppressive binding pools alone; (5) a fresh-start removal clock cannot explain Day-1 spine loss in real slices; and (6) zero hypothetical ``dark proteins'' are required to satisfy all 12 internal checks.
+\end{abstract}
+
+\section{Model Scope and Evidence Tiers}
+This study separates \textbf{Tier~1} published physical mechanisms and raw experimental records from \textbf{Tier~2} coupled biophysical simulations, analytical bounds, and falsification tests. No \textbf{Tier~3} (novel undiscovered protein) claim is admitted: a single parameter vector using known biological pathways satisfies all 12 internal checks. Full equations, C/Python solvers, and the offline browser simulator (\texttt{interactive/virtual\_brain\_slice.html}) accompany this paper.
+
+\section{Real Mouse Slice Audit: Survival, Activity Linkage, and Day-1 Failure}
+\begin{itemize}[nosep]
+  \item \textbf{Phosphatidylserine survival (\texttt{PMC13032744}):} Among $413$ A$\beta$-exposed spines whose PSVue signal at least doubled within 2\,h, \textbf{224 ($54.2\%$)} remained visible at 24\,h. Because calcium activity and lipid imaging come from separate slices, anywhere from $0$ to $224$ survivors could have recovered function. Predicting disappearance on held-out mice scored only $58.6\%$ balanced accuracy.
+  \item \textbf{Activity-label linkage audit:} Across $1{,}513$ early and $675$ late activity rows, strict survival-and-date agreement retained $452$ pairs ($236$ A$\beta+$, $216$ depleted). Among $43$ strict A$\beta+$ large early departures, $6$ returned within $\pm 20\%$ of baseline---matched or exceeded by \textbf{$32.31\%$} of exact within-slice permutations. Notably, $14/116$ repeated baseline recordings already met the doubling/halving cutoff before exposure.
+  \item \textbf{Day-1 disappearance failure:} In real slices, $630/1{,}831$ A$\beta+$ spines (and $239/1{,}128$ depleted spines) vanished inside 24\,h. Under the simulator's fresh-start removal clock, disappearance within 24\,h requires starting at least \textbf{$85.4\%$} of the way toward removal (capped 0.05\,h steps; $90.2\%$ with $\mathrm{ATP}\ge 0.5$\,mM). This cleanly exposes a starting-state, turnover, or fast-collapse gap.
+\end{itemize}
+
+\section{Recovery Lag, Rescue Order, and Circuit Hyperexcitability}
+\begin{itemize}[nosep]
+  \item \textbf{Tag-and-release same-contact recovery:} After 24\,h exposure dropping signal to $26.5\%$ of baseline, 14~days in a clean bath restored the \emph{same} contact to within $3.25\%$ across six strict electrical tests (63/64 under $\pm 25\%$ jitter).
+  \item \textbf{Survival precedes electrical healing:} Across 584 late-stage schedules, 168 preserved the spine physically; \textbf{0/168} passed all six electrical tests at 2~weeks (up to $14.43\%$ error), while \textbf{168/168} passed at 4~weeks (first crossing near day 21.5--22 in the selected model, 19.44 in the alternate).
+  \item \textbf{Non-commutative rescue and conditional deadlines:} With identical 24\,h durations, applying the \textbf{immune brake before PV support} saved a late-stage contact; reversing the order crossed removal first. Passive A$\beta$ withdrawal failed between $168.625$ and $168.650$\,h (before removal at $177.97$\,h), yet an immune brake still rescued at that first missed time.
+  \item \textbf{Quiet spine vs.\ loud circuit:} In the selected model, spine transmission fell to $15.3\%$ while mean excitatory rate rose $+68.5\%$. In an independent two-cell spiking test, extra evoked spikes ($5$ vs.\ $1$) emerged only when PV+ inhibitory drive failed ($16\to 6$ spikes)---occurring in $22/425$ input combinations.
+\end{itemize}
+
+\section{Counterfactual Pause--Restart and Spaced-vs.-Continuous Timing Tests}
+Duplicating the entire state after 28\,d clearance and a 90\,d pause shows that at day~1.5 post-restart, transmission sits \textbf{$-3.44$ percentage points} below the early-pause baseline yet \textbf{$+15.54$ points above the continued-pause branch} (synaptic receptors $-4.05$ vs.\ $+13.90$). Thus a dip relative to an earlier baseline does not imply restart-induced harm.
+
+\textbf{Spaced vs.\ continuous equal-dose test.} Presenting 64 identical 30\,s pulses of 200\,nM A$\beta$ (total $106.67\,\text{nM}\cdot\text{h}$) first with 120\,s gaps and then continuously yields \textbf{+8.74 percentage points more gain} after the continuous train ($57.35\% \to 66.09\%$) even though occupied sites rose ($20.28\% \to 25.10\%$). By ordinal induction, no collection of suppressive residual binding pools (of arbitrary off-rates) combined with irreversible loss can produce a positive jump exceeding observation error bounds ($4.371\%$ per read). Controls confirm order specificity: repeat spaced gave $-0.50$, reverse order gave $-9.54$, and transferring the earlier AMPA receptor distribution reversed the gain change to $-1.36$.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Spaced-vs.-continuous timing contrast across binding-rate assumptions (percentage points).}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Kinetic Assumption} & \textbf{Cont.\ 2nd} & \textbf{Repeat Spaced} & \textbf{Reverse Order} & \textbf{8-Pulse Version} \\
+\midrule
+Original ($24\,\mathrm{h}^{-1}$) & $+8.74$ & $-0.50$ & $-9.54$ & $+4.96$ \\
+Slower optical ($0.566\,\mathrm{h}^{-1}$) & $+7.91$ & $-0.61$ & $-9.14$ & $+4.14$ \\
+Bleach-corrected ($0.477\,\mathrm{h}^{-1}$) & $+8.18$ & $-0.64$ & $-9.50$ & $+3.83$ \\
+Very slow ($0.005\,\mathrm{h}^{-1}$) & $-1.17$ & $-1.50$ & $-1.83$ & $-0.67$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Optical washout calibration (\texttt{PMC8687484}).} Real synaptic A$\beta$ fluorescence retains $86.8\%\pm 2.8\%$ after 15\,min washout (vs.\ $0.248\%$ predicted by the original fast rate). Jointly fitting rise ($3.62\pm 0.47$\,min) and washout rules out $K_d\ge 40$\,nM mixtures under shared-site assumptions (max $73.6\%$ retained) and separates three rival binding models widest at \textbf{219\,min} ($\sim$13\%, 26\%, and 52\% remaining fluorescence). Detailed single-spike energy replay also overturned $2/4$ reduced-model ATP thresholds at narrow neck radii (effective mobility $95\,\mu\mathrm{m}^2/\mathrm{s}$); a joint recalibration passed all 12 internal checks and energy tests, with worst recovery error $5.26\%$ at 2~weeks and $0.94\%$ at 4~weeks.
+
+\section{Decisive Experimental Test}
+To settle the mechanism in living tissue, track the \emph{same} spine (with presynaptic partner verification) while measuring: (1) baseline evoked response and \texttt{PS} exposure, (2) time-resolved binding fluorescence out to $\sim$219\,min post-washout, (3) spaced vs.\ continuous equal-dose A$\beta$ trains, and (4) repeated post-washout evoked tests across both days and weeks. No new hypothetical protein is required by current internal constraints.
+
+\end{document}

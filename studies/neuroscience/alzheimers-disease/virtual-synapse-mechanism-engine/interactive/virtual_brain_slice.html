@@ -1,0 +1,2069 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; base-uri 'none'">
+<title>A living synapse · An interactive model</title>
+<style>
+*{box-sizing:border-box} :root{--bg:#090f18;--card:#101925;--alt:#162230;--dim:#a1b3c2;--ink:#f3f6f7;--green:#73e1d0;--violet:#c0aaff;--hot:#ffab87;--gold:#ffcd76;--edge:#283544;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:"SFMono-Regular",Consolas,monospace}
+body{margin:0;background:radial-gradient(ellipse at 42% 22%,#14233066,transparent 58%),var(--bg);color:var(--ink);font:14px/1.48 var(--font);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit;accent-color:var(--green)}button,select{cursor:pointer;border:none;background:none}button{padding:0;text-align:left}button:hover{color:white}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid #fff;outline-offset:3px}input[type=range]{margin:0;width:100%;height:18px;cursor:pointer}select{font-size:12px;background:#182736;border:1px solid #354558;padding:6px;border-radius:6px}p,h1,h2,h3{margin:0}h2,h3{font-weight:550}b,strong{font-weight:600}small{font-size:12px}
+#app{max-width:1640px;margin:0 auto;padding:0 clamp(14px,2.4vw,36px) 25px}
+header,.brand,.headside,.hor,.row,.transport,.toolbar,.eyebrow,.infohead,.st,.badge,.axis,.statline{display:flex;align-items:center}
+header{height:75px;justify-content:space-between;border-bottom:1px solid var(--edge);margin-bottom:20px}
+.brand{gap:12px}.brand svg{width:37px;height:40px;color:var(--green)}
+h1{font:normal clamp(23px,2.25vw,35px)/1.1 Georgia,serif;letter-spacing:-.7px}
+.headside,.toolbar,.hor{gap:12px}.quiet{color:var(--dim)}.badge{color:#a7e8db;font-size:12px;gap:7px;letter-spacing:.03em}.badge:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px #73e1d076}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#e3edf4;font-size:12px;line-height:1.55;border:1px solid #39495b;background:#13202c;border-radius:7px;padding:7px 12px;white-space:nowrap;transition:.15s}
+.pill:hover,.pill[aria-pressed=true]{background:#223c46;border-color:#509c98;color:#a6f5e5}
+.pill svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6}
+.workspace{display:grid;grid-template-columns:clamp(195px,16vw,238px) minmax(0,1fr) clamp(254px,22vw,330px);gap:clamp(12px,1.35vw,22px);align-items:start}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:10px;font-weight:650;color:var(--dim);line-height:1.4;gap:8px}.eyebrow em{color:var(--green);font:inherit}.row,.statline,.infohead{justify-content:space-between;gap:8px}
+.rail{display:flex;flex-direction:column;gap:19px;min-width:0}.rail .eyebrow{margin-bottom:10px}
+#steps{display:grid;gap:3px}.scenario{display:flex;gap:11px;align-items:center;border:1px solid transparent;padding:8px 8px;border-radius:9px;color:#d4dde5;line-height:1.25;transition:.17s}
+.scenario:hover{background:#152230}.scenario[aria-pressed=true]{background:linear-gradient(100deg,#13423f88,#12363765);border-color:#326460;color:#a7f6e5}
+.scenario .num{font:11px var(--mono);letter-spacing:.03em;color:#8499ab}.scenario[aria-pressed=true] .num{color:#79e0cd}
+.scenario b{font-size:13px;font-weight:550;display:block}.scenario small{font-size:11px;display:block;color:#9daebd;margin-top:3px}
+.form{display:grid;gap:11px;border-top:1px solid var(--edge);padding-top:16px}.form .row{font-size:12px}.form .eyebrow{margin:0}.form output{font:12px var(--mono);color:var(--green)}
+.mini{font-size:12px;color:#9ec8cf;white-space:nowrap}.mini:hover{text-decoration:underline}
+.range{display:grid;gap:4px}
+.panel{background:var(--card);border:1px solid var(--edge);border-radius:16px;min-width:0;overflow:hidden}
+.center{min-width:0}.scope{position:relative;background:#07131f;isolation:isolate}
+canvas{display:block;width:100%}#scene{aspect-ratio:840/546;touch-action:pan-y}
+
+.titlebar{padding:15px 19px 14px;background:linear-gradient(180deg,#172535,#111d2b);border-bottom:1px solid var(--edge)}
+#sceneTitle{font-size:clamp(18px,1.52vw,25px);letter-spacing:-.03em}.titlebar .eyebrow{margin-bottom:3px;color:#8bb3bf}.titlebar .toolbar{gap:7px}.titlebar .pill{padding:6px 9px}
+#clock{font:500 clamp(13px,1.12vw,18px) var(--mono);letter-spacing:-.04em;color:#e0e9f4;white-space:nowrap}#segment{font-size:12px;color:#a8cdcf}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);background:#101f2d;border-block:1px solid #243b4b;padding:12px 0}
+.stat{padding:0 10%;border-right:1px solid var(--edge)}.stat:last-child{border:0}.stat small{color:#a7bac9;font-size:11px;display:block;margin-bottom:3px}
+.stat b{font:500 clamp(15px,1.38vw,22px) var(--mono);letter-spacing:-.04em;white-space:nowrap}.stat:nth-child(2) b{color:var(--green)}.stat:nth-child(4) b{color:var(--gold)}
+.transport{gap:12px;padding:14px 18px}.transport button.primary{display:grid;place-items:center;min-height:38px;min-width:38px;border-radius:50%;background:var(--green);color:#082325}.primary svg{height:20px;fill:currentColor}#again svg{width:20px;display:block}
+.seek{width:100%;min-width:0}.axis{justify-content:space-between;font:10px var(--mono);color:var(--dim);margin-top:0}.seek input{display:block}
+.explain{padding:16px 19px 17px;border-top:1px solid var(--edge);background:#12202e}
+#note{font-size:13px;color:#c5d4de;margin-top:6px;max-width:80ch;min-height:38px}
+#prompt{color:#e6f4f1;font-size:15px;letter-spacing:-.01em}
+#comparison{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px 18px;color:#c8dfef;font:12px/1.5 var(--mono)}
+#comparison:empty{display:none}#fork{margin-top:11px}#fork .row{margin-bottom:5px}
+#fork button{width:108px;padding:4px}#fork progress{min-width:40px;height:7px;flex:1}
+#fork #rb{accent-color:var(--hot)}#fork output{width:50px;text-align:right;font:12px var(--mono)}#forkNote{font-size:12px;margin-top:8px}#comparison i{font-style:normal;color:var(--hot)}
+.railR{padding:0 13px}.railR h2{font-size:15px}.railR .infohead{padding:13px 0 11px}.railR .quiet{font-size:11px;line-height:1.55}.railR select{font-size:11px;max-width:125px}
+.trace{border-top:1px solid #243242;padding:8px 0 7px;min-width:0}
+.trace .statline{font-size:12px;line-height:1.25;color:#cad9e5}
+.trace output{font:12px var(--mono);letter-spacing:-.015em;white-space:nowrap}
+.trace canvas{height:45px;margin-top:4px}.trace.loop canvas{height:95px}
+.trace small{color:var(--dim);font-size:10px}
+.probesplit{padding:8px 0;border-top:1px solid var(--edge);display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#abc0d2}
+.legend{display:flex;align-items:center;gap:5px;color:var(--green);font:11px var(--mono)}.legend span{color:var(--violet)}
+.below{margin-top:20px;display:grid;grid-template-columns:1.08fr 2.92fr;gap:28px;padding:20px 21px;background:linear-gradient(115deg,#101c28,#111928)}
+.below h2{font-size:18px;margin:6px 0}.below p{font-size:12px}.toggles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.option{position:relative;text-align:left;background:#182433;border:1px solid #2e3b4c;border-radius:9px;padding:10px 12px 10px 40px;line-height:1.32}.option b{font-size:13px}.option small{display:block;color:#a5b5c5;font-size:11px;margin-top:2px}.option:hover{border-color:#63949d}
+.option:before,.option:after{content:"";position:absolute;top:15px;left:10px;width:22px;height:13px;border-radius:7px;background:#3c4a59}
+.option:after{background:#a4b2c4;width:9px;height:9px;left:12px;top:17px;transition:.18s}
+.option[aria-pressed=true]{border-color:#52978d;background:#153532}.option[aria-pressed=true]:before{background:#48a492}.option[aria-pressed=true]:after{background:#d2fcf5;transform:translateX(9px)}
+footer{color:#91a5b5;font-size:11px;padding:16px 0;display:flex;justify-content:space-between;gap:15px}
+dialog{background:#132231;color:#e5f1f8;padding:26px 28px;border:1px solid #486378;border-radius:16px;max-width:min(560px,92vw);max-height:88vh}
+dialog::backdrop{background:#030911b8;backdrop-filter:blur(6px)}dialog h2{letter-spacing:-.03em;font-size:23px}
+dialog h3{margin:18px 0 5px;color:#9be2d6;font-size:15px}dialog p{color:#c3d4de;font-size:14px}
+#loading{position:absolute;inset:0;display:grid;place-items:center;background:#08121bd8;z-index:3;font-size:14px;color:var(--green)}
+[hidden]{display:none!important}.compact{display:none}
+
+@media(min-width:1500px){.trace canvas{height:56px}.trace.loop canvas{height:117px}.scenario{padding:10px}.scenario b,.form .row{font-size:14px}.scenario small{font-size:12px}.rail{gap:25px}.form{gap:17px}}
+@media(max-width:1190px){.workspace{grid-template-columns:192px minmax(0,1fr) 239px;gap:12px}#app{padding-inline:15px}.stat{padding-inline:9%}.trace canvas{height:39px}.railR{padding-inline:11px}.titlebar{padding:13px 15px}.titlebar .pill{font-size:11px;padding:5px 7px}.below{gap:17px;padding:17px}.scenario{padding:7px;gap:8px}.headside{gap:8px}.rail{gap:14px}.form{gap:9px}.scenario small{font-size:10px}.option{padding-block:8px}.option b{font-size:12px}}
+@media(max-width:1010px){
+.workspace{grid-template-columns:minmax(0,1fr) 260px;gap:15px}.rail{display:contents}.presets,.form{grid-column:1/-1}.presets{min-width:0}.presets>.eyebrow{display:none}.form{grid-row:3;grid-template-columns:repeat(4,1fr);padding-top:12px;gap:16px}.form>.row{grid-column:1/-1}
+#steps{display:flex;overflow:auto;gap:5px;scrollbar-width:thin;padding:2px 0 5px}.scenario{flex-shrink:0;border-color:var(--edge);background:#111c29;padding:8px 11px}.scenario small{display:none}
+header{height:62px;margin-bottom:12px}.below{grid-template-columns:1fr;margin-top:12px}.trace canvas{height:38px}.trace.loop canvas{height:80px}.compact{display:inline}
+}
+@media(max-width:775px){
+.workspace{grid-template-columns:1fr;gap:12px}.center{grid-row:2}.railR{grid-row:4}.form{grid-template-columns:1fr 1fr;gap:9px 16px}.railR #plots{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}.trace canvas{height:58px}.trace.loop canvas{height:100px}.trace.ei canvas{height:82px}
+.probesplit{grid-column:1/-1}.badge{display:none}.brand{gap:7px}.brand svg{width:26px}.toggles{grid-template-columns:repeat(2,minmax(0,1fr))}.headside .pill{padding:6px 9px}.headside select{max-width:118px}
+footer{display:block}footer span{display:block;margin-bottom:5px}#app{padding-inline:12px}
+}
+@media(max-width:540px){
+h1{font-size:21px}.brand svg{width:24px}.wide{display:none}.headside{gap:5px}.headside select{width:94px;font-size:11px}.headside .pill{font-size:11px}
+.titlebar{padding:11px 12px}.titlebar .eyebrow{font-size:9px}
+#sceneTitle{font-size:16px}.toolbar{gap:6px}.stat small{font-size:10px}.stat b{font-size:14px}.stat{padding-inline:7px}.metrics{padding:10px 0}
+#scene{aspect-ratio:840/585}.axis{font-size:9px}.transport{padding:11px;gap:9px}
+#clock{font-size:12px}#segment{font-size:10px}.explain{padding:12px}
+#note{font-size:12px}.trace .statline{display:grid;gap:3px}.railR #plots{column-gap:12px}.trace canvas{height:44px}.trace.ei canvas{height:67px}.trace.loop canvas{height:80px}
+.option small{font-size:10px}.below{padding:13px;gap:12px}.option{padding-left:34px;padding-right:6px}.option:before{left:6px}.option:after{left:8px}#app{padding-inline:9px}.panel{border-radius:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#identify{margin-top:16px;padding:20px;display:grid;grid-template-columns: minmax(270px,.94fr) 1.4fr;gap:24px;align-items:center}
+#identify h2{font:normal 24px/1.2 Georgia,serif;margin:8px 0}
+#identify small{display:block;color:var(--dim);margin-top:8px}
+#identify .buttons{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0}
+#identify .pill[aria-pressed=true]{color:var(--green);background:#193635;border-color:#42716b}
+#identify .pairControls{display:flex;gap:18px}
+#identify label{display:block;flex:1}
+#identify .pairControls b{display:block;font:13px var(--mono);color:var(--green)}
+#identify input[type=checkbox]{vertical-align:middle;margin:0 6px 0 0}
+#cutTable{display:grid;grid-template-columns:110px 1fr 66px 66px;align-items:center;gap:9px 10px}
+#cutTable .rail{display:flex;flex-direction:column;gap:4px;background:#1f303f;border-radius:4px;overflow:hidden}
+#cutTable .rail i{display:block;height:6px;border-radius:0 5px 5px 0}
+#cutTable b,#cutTable output{text-align:right;font:13px var(--mono)}
+#cutTable b{font:600 13px var(--font)}
+#cutTable span{font-size:13px}
+#cutTable .leftVal{color:var(--green)}#cutTable .rightVal{color:#c3abff}
+#cutTable i.leftVal{background:var(--green)}#cutTable i.rightVal{background:#c3abff}
+#separation{margin-top:12px;padding:9px 12px;color:#c6d6e0;font-size:13px;background:#192838;border-radius:8px}
+@media(max-width:900px){#identify{grid-template-columns:1fr}}
+@media(max-width:540px){#identify{padding:14px;gap:15px}#cutTable{grid-template-columns:81px 1fr 54px 60px;column-gap:4px}#cutTable b,#cutTable span,#cutTable output{font-size:11px}}
+#evoked{padding:16px 20px;margin-top:16px}
+#evoked summary{cursor:pointer;font-size:15px;letter-spacing:-.02em;color:var(--green)}
+#evoked summary span{color:var(--dim);font-size:13px;margin-left:12px}
+#evoked .experiment{display:grid;grid-template-columns: minmax(265px,.88fr) 1.8fr;gap:26px;margin-top:14px}
+#evoked p{font-size:13px}
+#evoked label{font-size:13px;display:block;margin-top:12px}
+#evoked label b{float:right;color:var(--green);font:13px var(--mono)}
+#evoked select{margin-top:5px;width:100%}
+#evoked .waveBox{display:grid;align-content:center;align-items:center;grid-template-columns:100px 1fr}
+#evoked .waveBox svg{width:100%;height:auto;overflow:visible}
+#evoked .count{display:grid;grid-template-rows:repeat(4,1fr);height:73%;font:12px var(--mono);color:var(--green);margin-top:1%}
+#evoked .count span{display:flex;align-self:center;justify-content:space-between;white-space:nowrap}
+#evoked .count span:nth-child(even){color:#ffaf92}
+#evoked .count b{font-weight:550;float:right}
+#evoked .driveFoot{grid-column:span 2;color:var(--dim);font-size:12px;margin:6px 0}
+#driveStatus{margin-top:8px;color:#cde2ee;display:block}
+#testDrive{margin-top:7px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){#evoked .experiment{grid-template-columns:1fr}}
+@media(max-width:550px){#evoked{padding:14px}#evoked summary span{display:block;margin:6px 0 0}#evoked .waveBox{grid-template-columns:76px 1fr}#driveGraph text{font-size:26px}#driveGraph text:first-of-type{visibility:hidden}#evoked .count{font-size:10px;height:76%}#evoked .waveBox svg{height:170px}#evoked .count b{margin-right:5px}#driveGraph path{stroke-width:2.1}}
+#testReturn{margin-top:7px;text-decoration:underline;text-underline-offset:3px}
+:is(#returnTest,#pulseTest){margin-top:16px;padding:16px 20px}
+:is(#returnTest,#pulseTest) summary{color:var(--green);font-size:15px;cursor:pointer}
+:is(#returnTest,#pulseTest) summary span{color:var(--dim);font-size:13px;margin-left:12px}
+.returnGrid{display:grid;grid-template-columns:minmax(240px,.85fr) minmax(0,1.65fr);gap:30px;margin:18px 0 5px}
+:is(#returnTest,#pulseTest) p{font-size:13px;margin-top:8px;max-width:76ch}
+:is(#returnTest,#pulseTest) label{display:block;font-size:13px;margin-top:15px}
+:is(#returnTest,#pulseTest) label b{float:right;color:var(--green);font:13px var(--mono)}
+:is(#returnTest,#pulseTest) .buttonRow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+:is(#returnTest,#pulseTest) .keys{font-size:12px;justify-content:center;gap:20px}
+:is(#returnTest,#pulseTest) .keys i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.earlyMark{background:var(--hot)}.lateMark{background:var(--green)}
+#returnChart{width:100%;display:block;max-height:300px;overflow:visible}
+:is(#returnTable,#pulseTable){display:grid;grid-template-columns:1.5fr 1fr 1fr 1.15fr;gap:6px;margin-top:4px;text-align:right;font-size:13px}
+:is(#returnTable,#pulseTable) span,:is(#returnTable,#pulseTable) strong:first-child{text-align:left}
+:is(#returnTable,#pulseTable) output{font:13px var(--mono);letter-spacing:-.03em}
+:is(#returnTable,#pulseTable) output:nth-child(4n+2){color:var(--hot)}
+:is(#returnTable,#pulseTable) output:nth-child(4n+3){color:var(--green)}
+:is(#returnVerdict,#pulseVerdict){color:#d7e8ef;background:#1a2a3a;padding:10px 12px;border-radius:7px;margin-top:12px;font-size:13px}
+@media(max-width:900px){.returnGrid{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:540px){:is(#returnTest,#pulseTest){padding:13px}:is(#returnTest,#pulseTest) summary span{display:block;margin-left:16px}:is(#returnTable,#pulseTable){gap:6px 2px;font-size:11px}:is(#returnTable,#pulseTable) output{font-size:11px}.returnGrid{gap:12px}}
+@media(max-width:370px){:is(#returnTable,#pulseTable) output,:is(#returnTable,#pulseTable){font-size:10px}:is(#returnTest,#pulseTest) .keys{font-size:10px;gap:10px}}
+#pulseTest select{display:block;width:100%;margin-top:5px;font-size:13px}
+#pulseTest .pulsePic{min-width:0}
+#pulsePlot{display:block;width:100%;height:auto}
+#pulseChange{color:var(--green);font-size:20px;letter-spacing:-.03em}
+#pulseNotes{min-height:3em}
+@media(max-width:540px){#pulseChange{font-size:17px}#pulseTest select{font-size:12px}}
+</style>
+</head>
+<body>
+<main id="app">
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M22 4v5c0 3-10 5-10 10q0 3 10 3t10-3c0-5-10-7-10-10M21 41v-6c0-5-12-3-12-8m14 14v-6c0-5 12-3 12-8M3 19c0-5 2-8 7-11m30 11c0-5-2-8-7-11"/><path stroke-dasharray=".1 5" stroke-width="2.7" d="M14 26h17"/></g></svg>
+    <h1>The living synapse</h1>
+  </div>
+  <div class="headside"><span class="badge">Tier 2 · numerical model</span>
+    <select aria-label="Model parameters" id="regime"><option value="locked">Selected</option><option value="structure">Scaffold</option><option value="mobility">ATP test</option><option value="initial">Reference</option></select>
+    <button class="pill" id="openGuide"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 9v6m0-10v2"/></svg> Guide</button>
+  </div>
+</header>
+<div class="workspace">
+<aside class="rail">
+  <nav class="presets"><h2 class="eyebrow">Run an experiment</h2><div id="steps"></div></nav>
+  <section class="form"><div class="row"><h2 class="eyebrow">Change the slice</h2><button class="mini" id="reset">Reset</button></div>
+    <label class="range"><span class="row">Aβ load <output id="oLevel"></output></span><input type="range" min="0" max="200" step="1" id="level"></label>
+    <label class="range"><span class="row"><span id="neckLabel">Neck radius</span><output id="oRadius"></output></span><input type="range" min="19" max="85" step="1" id="radius"></label>
+    <label class="range"><span class="row">Mitochondrial reserve <output id="oReserve"></output></span><input type="range" min="0.35" max="1.55" step="0.05" id="reserve"></label>
+    <label class="range"><span class="row">GABA brake <output id="oGaba"></output></span><input type="range" min=".25" max="1.5" step=".05" id="gaba"></label>
+  </section>
+</aside>
+
+<section class="center panel" aria-label="Simulation">
+  <div class="titlebar row">
+    <div><p class="eyebrow"><em id="sliceId">01</em> <span id="tierTag">Model experiment · Tier 2</span></p><h2 id="sceneTitle">A synapse under stress</h2></div>
+    <div class="toolbar"><select id="focus" aria-label="Which contact is visible" hidden></select>
+      <button class="pill" id="labels" aria-pressed="true" title="Toggle anatomy labels">Labels</button>
+    </div>
+  </div>
+  <div class="scope">
+    <canvas id="scene" width="840" height="546" role="img" aria-label="A simulated synaptic contact and its neighboring cells"></canvas>
+    <div id="loading" role="status">Solving the slice…</div>
+  </div>
+  <div class="metrics">
+    <div class="stat"><small id="m1">Bath Aβ</small><b id="vLoad"></b></div>
+    <div class="stat"><small>Synaptic gain</small><b id="vGain"></b></div>
+    <div class="stat"><small>E rate</small><b id="vE"></b></div>
+    <div class="stat"><small id="m4">Removal</small><b id="vProgress"></b></div>
+  </div>
+  <div class="transport">
+    <button class="primary" id="play" aria-label="Play simulation"></button>
+    <button id="again" class="quiet" title="Replay from start" aria-label="Replay from start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6"/></svg></button>
+    <div class="seek">
+      <div class="row"><b id="clock"></b><span id="segment"></span></div>
+      <input id="time" type="range" min="0" max="100" step="1" value="0" aria-label="Scrub experimental time">
+      <div class="axis"><span id="start"></span><span id="units"></span><span id="end"></span></div>
+    </div>
+    <select id="speed" title="Playback speed" aria-label="Playback speed"><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+  </div>
+  <section class="explain"><div class="row"><h3 id="prompt"></h3><button class="mini" id="jump">Jump to event</button></div><p id="note"></p><div id="comparison"></div><button hidden class="mini" id="testDrive">Count simulated spikes ↓</button><button hidden class="mini" id="testReturn">Repeat the binding test ↓</button><div id="fork" hidden>
+      <div class="row"><button id="mainArm" type="button" class="pill" aria-pressed="true">Immune → PV</button><progress id="fb" max="1" value=".0" aria-label="Removal progress if immune brake first"></progress><output id="fo"></output></div>
+      <div class="row"><button id="otherArm" type="button" class="pill" aria-pressed="false">PV → immune</button><progress id="rb" max="1" value=".0" aria-label="Removal progress if PV support first"></progress><output id="ro"></output></div>
+      <p class="quiet" id="forkNote"></p></div></section>
+</section>
+<aside class="railR panel" aria-label="Live traces">
+  <div class="infohead"><h2>Live traces</h2><select id="probe" aria-label="Electrical test"><option value="paired">Paired pulse</option><option value="single">Release only</option></select></div>
+  <div id="plots"></div>
+</aside>
+</div>
+<details class="panel" id="pulseTest">
+ <summary>Same exposure, different spacing <span>Can slow binding alone explain a stronger signal? · Tier 2</span></summary>
+ <div class="returnGrid">
+  <div>
+   <div class="row"><strong>One spine, one history</strong><button class="mini" id="pulseReset">Reset</button></div>
+   <p class="quiet">Give the same 200 nM exposure twice. Separate the first pulses with gaps. After 24 hours in a clean bath, run them back to back. Give both readings the same final wash.</p>
+   <label>Binding model<select id="pulseModel">
+    <option value="reference">Original · fast binding</option>
+    <option value="off_only">Slower release only</option>
+    <option value="single">Optical fit · one pool</option>
+    <option value="within">Optical fit · two pools</option>
+    <option value="outside">Optical fit · very tight sites</option>
+    <option value="adjusted">Optical fit · corrected signal</option>
+   </select></label>
+   <p id="pulseNotes" class="quiet"></p>
+   <label>Timing<select id="pulseOrder">
+     <option value="compact">Spaced, then continuous</option><option value="repeat">Spaced twice</option><option value="reverse">Continuous, then spaced</option>
+   </select></label>
+   <div class="buttonRow"><button class="pill" id="pulseLarge" aria-pressed="true">64 pulses</button><button class="pill" id="pulseSmall" aria-pressed="false">8 pulses</button></div>
+   <label>Final wash <b id="pwDisplay"></b><input type="range" min="0" max="30" step="0.5" id="pulseWash" value="3"></label>
+   <label>Error per reading <b id="peDisplay"></b><input type="range" min="0" max="10" step=".25" id="pulseError" value="1"></label>
+  </div>
+  <div class="pulsePic">
+   <div class="row"><strong>Change in gain</strong><strong id="pulseChange"></strong></div>
+   <svg id="pulsePlot" role="img" aria-label="Two timing patterns aligned at the final wash, and the strength of the two responses"></svg>
+   <div id="pulseTable">
+    <strong>Reading</strong><strong>First</strong><strong>Later</strong><strong>Change</strong>
+    <span>Sites bound</span><output id="poA"></output><output id="poB"></output><output id="poD"></output>
+    <span>AMPA at site</span><output id="prA"></output><output id="prB"></output><output id="prD"></output>
+    <span>Gain</span><output id="pgA"></output><output id="pgB"></output><output id="pgD"></output>
+    <span>AMPA charge</span><output id="pqA"></output><output id="pqB"></output><output id="pqD"></output>
+   </div>
+   <div id="pulseVerdict" role="status">Solving the two exposures…</div>
+   <p class="quiet" id="pulseSwap"></p>
+   <p class="quiet">Sites bound is a fraction. The other readings use this spine’s healthy baseline. The test assumes a stable response, no replacement, initially empty sites and gaps that never increase the harmful burden. The measured optical signal may include inactive material.</p>
+  </div>
+ </div>
+</details>
+<details class="panel" id="returnTest">
+ <summary>Find the same binding twice <span>What can an immediate effect explain? · Tier 2</span></summary>
+ <div class="returnGrid">
+  <div>
+   <div class="row"><strong>One spine, two readings</strong><button class="mini" id="returnReset">Reset</button></div>
+   <p class="quiet">Run the selected 5 nM simulation separately. Read the spine after clearance restarts. On a later day, briefly return the bath to its original level.</p>
+   <label>First reading after restart <b id="earlyTxt"></b><input type="range" min="5" max="120" value="10" step="1" id="earlyMinute"></label>
+   <label>Day of second challenge <b id="lateTxt"></b><input type="range" min="1" max="28" value="14" step="1" id="lateDay"></label>
+   <label>Time in second challenge <b id="pulseTxt"></b><input type="range" min="0" max="360" step=".1" value="80" id="repeatSec"></label>
+   <label>Error per reading <b id="errorTxt"></b><input type="range" min="0" max="10" value="1" step=".25" id="returnError"></label>
+   <div class="buttonRow"><button class="pill" id="matchBinding">Match binding</button><button class="pill" id="repeatSix">Try more binding</button></div>
+   <p class="quiet">One point means 1% of the scale. Binding is a fraction of sites. Gain and AMPA charge are relative to this spine’s healthy response.</p>
+  </div>
+  <div class="returnRight">
+   <div class="row keys"><b><i class="earlyMark"></i>First reading</b><b><i class="lateMark"></i>Second challenge</b></div>
+   <svg id="returnChart" role="img" aria-label="Response versus occupied sites during a second amyloid challenge"></svg>
+   <div id="returnTable">
+    <strong>Reading</strong><strong>First</strong><strong>Later</strong><strong>Change</strong>
+    <span>Sites bound</span><output id="oA"></output><output id="oB"></output><output id="oDelta"></output>
+    <span>Gain</span><output id="gA"></output><output id="gB"></output><output id="gDelta"></output>
+    <span>AMPA charge</span><output id="qA"></output><output id="qB"></output><output id="qDelta"></output>
+   </div>
+   <div id="returnVerdict" role="status">Solving the two readings…</div>
+   <p class="quiet">The curve shows the modeled return. Whiskers show allowed error, clipped at the axes. Matching binding tests a single acute input. A second unmeasured input, replacement or repair could also change the signal.</p>
+  </div>
+ </div>
+</details>
+<details class="panel" id="evoked">
+ <summary>Drive the two cells <span>Count excitatory and inhibitory spikes · Tier 2</span></summary>
+ <div class="experiment">
+  <div>
+   <div class="row"><strong>Matched electrical inputs</strong><button class="mini" id="driveReset">Reset</button></div>
+   <p class="quiet">Compare two identical inputs after 72 hours with or without Aβ. Each cell pair receives one transmitter packet. Try lowering the PV current to zero.</p>
+   <label>Excitatory current <b><span id="driveEval">7</span> pA/pF</b><input type="range" min="0" max="16" step="1" value="7" id="driveE"></label>
+   <label>Inhibitory PV current <b><span id="drivePVval">16</span> pA/pF</b><input type="range" min="0" max="24" step="1" value="16" id="drivePV"></label>
+   <label>Restore in the exposed model<select id="fixPV">
+   <option value="none">Neither</option><option value="sodium">PV sodium conductance</option>
+   <option value="gaba">GABA conductance</option><option value="both">Both conductances</option></select></label>
+  </div>
+  <div class="waveBox">
+   <div class="count"><span>E · ctrl <b id="n_e0"></b></span><span>E · Aβ <b id="n_e1"></b></span>
+   <span>PV · ctrl <b id="n_pv0"></b></span><span>PV · Aβ <b id="n_pv1"></b></span></div>
+   <svg id="driveGraph" viewBox="-16 0 736 237" preserveAspectRatio="none" role="img" aria-label="Excitatory and PV voltage in control and exposed cells over 100 milliseconds"></svg>
+   <div class="driveFoot"><strong id="driveStatus" aria-live="polite"></strong>
+   Time in ms · Same voltage scale · Counts use upward crossings of 0 mV. E drive runs from 3 to 90 ms. PV drive is constant. These are evoked responses in the selected model at 0 and 50 nM, independent of the controls above.</div>
+  </div>
+ </div>
+</details>
+<section class="panel" id="identify" aria-label="Discriminate two synthetic mechanisms">
+ <div>
+  <div class="eyebrow"><em>Paired experiment</em> · Tier 2</div>
+  <h2>One snapshot, two explanations</h2>
+  <p class="quiet">These two models have identical tau kinetics. In a separate restart test, restoring tau reverses the deficit in one. Restoring the scaffold works in the other. Can you tell them apart here?</p>
+  <div class="buttons" id="trialButtons">
+   <button class="pill" data-load="50" data-hours="24">Original pulse</button>
+   <button class="pill" data-load="10" data-hours="120">Equal nM × h</button>
+   <button class="pill" data-load="10" data-hours="168">One week</button>
+   <button class="pill" data-load="10" data-hours="240">Ten days</button>
+  </div>
+  <div class="pairControls">
+    <label>Soluble Aβ <b id="trialLevel"></b><input type="range" id="testLoad" min="0" max="60" step="1" value="50"></label>
+    <label>Duration <b id="trialHours"></b><input type="range" id="testHours" min="1" max="336" step="1" value="24"></label>
+  </div>
+  <label><input id="timed" type="checkbox">Use a time-matched untreated control</label>
+  <small>Separate fixed models. The main panel’s settings do not affect this test.</small>
+ </div>
+ <div>
+   <div id="cutTable" aria-label="Simulated measurements by mechanism"></div>
+   <div id="separation" aria-live="polite"></div>
+   <small>First four rows use the baseline or untreated control. Outer PS and tag are fractions. The last row subtracts the two normalized readings. Bars show magnitude.</small>
+ </div>
+</section>
+<section class="panel below">
+  <div><p class="eyebrow"><em>Neptune</em> · Tier 2</p><h2>What could be missing?</h2>
+  <p class="quiet">Switch on a hypothetical coupling to rerun this experiment. The selected model passed all twelve internal tests with these off. No new protein was required.</p></div>
+  <div class="toggles" id="toggles"></div>
+</section>
+<footer><span>Tier 2 · Coupled model of one small circuit. All input levels are simulation settings. This is not a treatment guide.</span>
+<span>Schematic geometry · Two time scales · Runs offline</span></footer>
+</main>
+<dialog id="guide">
+<div class="row"><h2>Reading the slice</h2><form method="dialog"><button class="pill">Close</button></form></div>
+<h3>One contact, two clocks</h3>
+<p>The long timeline follows a contact over hours or days. The two upper traces replay a new 20 ms electrical test of its current state. The paired test adds a dendritic pulse from 3 to 6 ms. “Release only” sends one glutamate packet without the pulse. The animation slows this short test to make the spike visible.</p>
+<h3>Follow the warning</h3>
+<p>Blue lipids sit inside the membrane. Amber lipids face outward. A pink glial process advances when a persistent warning outweighs protection. The removal bar accumulates that balance. A warning can fade. Once removal reaches 100%, this model cannot rebuild the same contact.</p>
+<h3>Test a return</h3><p>Choose A · Delayed return. Compare the gain to a second run in which clearance stays paused. Then open Find the same binding twice. Move the time slider to see how much the gain changes while occupied binding sites approach the earlier fraction. The separate experiment keeps its own selected settings.</p>
+<h3>Read the traces</h3>
+<p>Green gain means how strongly a standard input is transmitted relative to the starting contact. A high excitatory rate can coexist with weak transmission. The rate is a population estimate and does not by itself establish bursting. The bottom curve shows response against unoccupied binding sites. Switch from C to A to see the effect of memory.</p>
+<h3>Two explanations pass the same tests</h3><p>In the selector at the top, both Selected and Scaffold meet the same twelve internal criteria. The selected model retains most of its delay in tau. The other gives more influence to the scaffold around the receptors. Compare A at the same time with both settings. Reference shows the earlier parameter vector.</p>
+<h3>Test a different explanation</h3>
+<p>Each change starts again from the same warm-up rule. Input reserve and GABA adjustments start after warm-up. In the pause experiments, the agent decays during 90 days off. Slow segments are expanded near restart. The 12-contact scenario scales all radii together. Select either order button in the rescue demo to view that contact. The two bars show removal progress. A lost contact has no valid electrical test.</p>
+<h3>Change the spacing</h3><p>Open Same exposure, different spacing. Compare Optical fit · one pool with Optical fit · very tight sites. Both match the same two optical summaries. Try a longer wash and see which predictions change. This panel has its own settings.</p>
+<h3>Reading colors and axes</h3><p>Pale lines show the rest of the calculated trace. Bright lines run to the current sample. The fast test cycles while the long clock can be held still. Slow charts use elapsed time even where playback expands a short event. Gold and coral surface markers represent exposed PS. Pink forks indicate complement tags. Violet and coral tau markers show bound and detached fractions.</p>
+<h3>Can you tell the models apart?</h3><p>In the paired experiment below the main slice, compare Original pulse with One week. A lower, sustained exposure can reveal a hidden difference in scaffold response. The two examples were deliberately chosen to agree under the original pulse. Across other models this test may fail.</p><h3>What is known?</h3><p>Tier 1 covers established biology and physical laws. All generated traces and the six optional mechanisms are Tier 2 examples. No Tier 3 molecule was identified. Particle motion and shape are explanatory illustrations driven by calculated states, not measured molecular trajectories. None of these timings predicts an individual’s disease or response.</p>
+</dialog>
+<script>
+"use strict";
+const {exp,expm1,log,pow,sqrt,tanh,floor,abs: fabs,min: fmin,max: fmax}=Math;
+const F_vh=0,F_vd=1,F_vp=2,F_md=3,F_hd=4,F_nd=5,F_mp=6,F_hp=7,F_np=8,F_opA=9,F_opN=10,F_opX=11,F_inhib=12,F_excite=13,F_glu=14,F_ann=15,F_cleared=16,F_astroHydro=17,F_astroNa=18,F_nano=19,F_bulk=20,F_er=21,F_mam=22,F_matrix=23,F_atp=24,F_adp=25,F_pcr=26,F_cr=27,F_na=28,F_psi=29,F_ros=30,F_qhead=31,F_qdend=32,F_qpv=33,F_qneck=34,F_caBath=35,F_caShaft=36,F_naNet=37,F_kNet=38,F_clNet=39,F_hNet=40,F_naNeck=41,F_hydro=42,F_synth=43,F_exchange=44,F_ck=45,F_qAMPA=46,F_qNMDA=47,F_qExtra=48,F_qVGCC=49,F_qPore=50,F_qGABA=51,F_qNaA=52,F_qNaN=53,F_qNaX=54,F_caNMDA=55,F_caExtra=56,F_caVGCC=57,F_caPore=58,D_radius=0,D_length=1,D_align=2,D_volume=3,D_diff=4,D_rho=5,D_shaft=6,D_load=7,D_receptor=8,D_psd=9,D_sensitization=10,D_glia=11,D_pv=12,D_mitochondria=13,D_pulse=14,D_stimPV=15,D_ip3=16,D_actinCost=17,D_flipCost=18,D_pore=19,D_cleft=20,D_annulus=21,S_occ=0,S_glia=1,S_tauBound=2,S_tauP=3,S_tauD=4,S_kinase=5,S_phosphatase=6,S_syn=7,S_extra=8,S_endo=9,S_inner=10,S_outer=11,S_actin=12,S_monomer=13,S_psd=14,S_scaffold=15,S_mito=16,S_pore=17,S_ros=18,S_comp=19,S_shield=20,S_progress=21,S_lost=22,S_pvSupport=23,S_checkpoint=24,S_psi=25,S_atp=26,S_adp=27,S_pcr=28,S_cr=29,S_ca=30,S_hot=31,S_eRate=32,S_iRate=33,S_eGain=34,S_inhibitory=35,S_plasticity=36,S_synSignal=37,S_extSignal=38,S_toxin=39,S_fyn=40,S_release=41,S_ATPneck=42,S_ATPmade=43,S_ATPna=44,S_ATPca=45,S_ATPact=46,S_ATPlipid=47,S_ATPproof=48,S_ATPdemand=49,S_pump=50,S_flipDrive=51,S_stress=52,S_drive=53,S_viability=54,S_locked=55,S_direct=56,S_alignment=57,S_scramble=58,S_flipRate=59,S_balance=60,S_exchangeRate=61,S_time=62,S_death=63,C_abeta=0,C_clearance=1,C_energy=2,C_blockScr=3,C_boostFlip=4,C_brakePV=5,C_blockX=6,C_uncouple=7,C_immune=8,C_tauSupply=9,C_induce=10,C_packing=11,C_reserve=12,C_gaba=13,C_uptake=14,C_baselineStimulation=15,C_duty=16,C_shaft=17,M_radius=0,M_length=1,M_align=2,M_volume=3,M_capacity=4,M_defense=5,M_crowding=6,P_diff=0,P_kd=1,P_poreG=2,P_scramble=3,P_flip=4,P_shield=5,P_tauGain=6,P_pvLoss=7,P_bioGain=8,P_isoformA=9,P_tauHours=10,P_tagHours=11,P_eatHours=12,P_coop=13,P_transducer=14,P_valve=15,P_proof=16,P_tether=17,P_shear=18,L_ampa=0,L_nmda=1,L_extra=2,L_naA=3,L_naN=4,L_naX=5,L_probe=6,L_caN=7,L_caX=8,L_caV=9,L_peakArea=10,L_coupling=11,FN=59,DN=22,SN=64,CN=18,MN=7,PN=19,LN=12,UNIT_Q=10.364269656262172,PARTICLES=602214.076,PI=3.141592653589793;
+// Scalar laws used by both time scales. All exponent arguments are dimensionless.
+function sq(x){return x*x;}
+function hill(x,k){return x/(k+x);}
+function hill2(x,k){return sq(x)/(sq(x)+sq(k));}
+function gate(x){return 1.0/(1.0+exp(-fmax(-60.0,fmin(60.0,x))));}
+function unit(x){return fmax(0.0,fmin(1.0,x));}
+function approach(value,target,speed){return value+(target-value)*(-expm1(-speed));}
+function saturate(x,floorV,ceiling){return fmax(floorV,fmin(ceiling,x));}
+function vtrap(u){return fabs(u)<1.e-7?1.0+0.5*u:u/(-expm1(-u));}
+function area(vol){return pow(36.0*PI*vol*vol,1.0/3.0);}
+function conduct(r,length,rho){return 1000.0*PI*r*r/(length*rho);}
+function perm(r,length,diff,vol){return diff*PI*r*r/(length*vol);}
+function alignFactor(dist){return exp(-0.5*sq(dist/0.115));}
+function magnesium(v){return 1.0/(1.0+exp(-0.062*v)/3.57);}
+function pumpATP(a){return hill(fmax(a,0.0),0.21);}
+function flippase(a,mix){return mix*hill(a,.20)+(1.0-mix)*hill(a,1.44);}
+function oxRate(mgADP,capacity,psi,ros){
+    // Local net synthesis in mM per second. The mitochondrial contribution
+    // represents supply from the parent segment and the spine apparatus.
+    return (0.18+0.85*capacity*unit(psi/145.0)/(1.0+ros))*hill(fmax(0.0,mgADP),0.32);
+}
+function sodiumFrac(a){return (90.0-210.0*a)/145.0;}
+
+
+// Millisecond model. y is a resolved head, its parent dendrite and a PV cell.
+// g are nS, voltage mV, current pA with outward positive, elapsed time ms.
+// Calcium fluxes use micromolar cubic micrometres per millisecond.
+function fast_rhs(y,d,dy){
+    let vh=y[F_vh],vd=y[F_vd],vp=y[F_vp];
+    let vol=d[D_volume],surf=area(vol),cap=0.01*surf;
+    let leak=0.004*surf*(vh+68.0);
+    let neck=conduct(d[D_radius],d[D_length],d[D_rho])*(vh-vd);
+    let mg=magnesium(vh),alignment=alignFactor(d[D_align]);
+    let ga=0.40*alignment*d[D_receptor]*y[F_opA];
+    let gn=0.065*alignment*mg*y[F_opN]*d[D_psd];
+    let gx=0.080*mg*y[F_opX]*d[D_sensitization];
+    let gca=0.0028*surf*sq(gate((vh+24.0)/6.0));
+    let gp=d[D_pore]*d[D_load]*surf;
+    // Open reservoirs hold Na, K, Ca and Cl potentials fixed.
+    let gna=ga*sodiumFrac(0.0)+(gn+gx)*sodiumFrac(0.038)+gp*0.52;
+    let gk=ga+(gn+gx)*0.962+gp*0.97-gna;
+    let ina=gna*(vh-55.0),ik=gk*(vh+90.0);
+    let iN=.038*gn*(vh-120.0),iX=.038*gx*(vh-120.0);
+    let iV=gca*(vh-120.0),iP=.030*gp*(vh-120.0);
+    let caIn=-(iN+iX+iV+iP)*UNIT_Q/2.0;
+    let atp=y[F_atp],adp=y[F_adp];
+    let c=y[F_bulk],z=y[F_nano],er=y[F_er],j=y[F_mam],mit=y[F_matrix];
+    let pump=pumpATP(atp);
+    // NCX brings 3 Na inward per Ca exported. PMCA exchanges one Ca with
+    // two protons as a declared electroneutral approximation.
+    let caNCX=0.062*surf*hill(c,0.65);
+    let pmca=0.098*surf*hill(c,0.23)*pump;
+    let nka=0.028*surf*pump*hill2(y[F_na],12.0);
+    let ncx=-caNCX/UNIT_Q;
+    let basal=surf*(0.062*hill(.07,.65)+0.098*hill(.07,.23)*pumpATP(2.0));
+    let head=leak+ina+ik+iN+iX+iV+iP+ncx+nka-2.0*basal/UNIT_Q;
+    dy[F_vh]=-(head+neck)/cap;
+    dy[F_qhead]=head;
+    dy[F_qneck]=neck;
+    dy[F_qNaA]=-ga*sodiumFrac(0.0)*(vh-55.0);
+    dy[F_qNaN]=-gn*sodiumFrac(.038)*(vh-55.0);
+    dy[F_qNaX]=-gx*sodiumFrac(.038)*(vh-55.0);
+    dy[F_qAMPA]=-ga*vh;
+    dy[F_qNMDA]=-gn*vh;
+    dy[F_qExtra]=-gx*vh;
+    dy[F_qPore]=-gp*(vh-(.52*55.0-.45*90.0+.03*120.0));
+    dy[F_qVGCC]=-iV;
+    dy[F_caNMDA]=-iN*UNIT_Q/2.0;
+    dy[F_caExtra]=-iX*UNIT_Q/2.0;
+    dy[F_caVGCC]=-iV*UNIT_Q/2.0;
+    dy[F_caPore]=-iP*UNIT_Q/2.0;
+    let naNet=-(ina+3.0*nka)*UNIT_Q+3.0*caNCX;
+    let naNeck=perm(d[D_radius],d[D_length],300.0,vol)*vol*(12.0-y[F_na]);
+    dy[F_naNet]=naNet;
+    dy[F_naNeck]=naNeck;
+    dy[F_na]=(naNet+naNeck)/(1000.0*vol);
+    dy[F_kNet]=-(ik-2.0*nka)*UNIT_Q;
+    dy[F_clNet]=leak*UNIT_Q;
+    dy[F_hNet]=2.0*pmca;
+    // Chemical neck diffusion with counterions is separate from qneck.
+    let vN=vol*0.015*12.0,vB=vol*0.985*21.0;
+    let vE=vol*0.030*6.0,vJ=vol*0.015*10.0,vM=vol*0.075*120.0;
+    let nb=(z-c)*vN/0.18;
+    let caNeck=perm(d[D_radius],d[D_length],350.0,vol)*vol*(.07-c)/1000.0;
+    let serca=0.15*vol*hill2(c,.25)*pump;
+    let ryr=0.00006*vol*hill2(c,1.20)*(er-c);
+    let ip=0.000065*vol*(.63+d[D_ip3]*hill2(c,.35))*(er-j);
+    let jump=(j-c)*vJ/.16;
+    let mcu=0.038*vol*hill2(j,1.4)*unit(y[F_psi]/145.0);
+    let pt=gate((mit-1.6)/.13+3.0*y[F_ros]);
+    let mexit=vol*(.0007+pt*.50)*(mit-c);
+    let influx=caIn+basal-caNCX-pmca;
+    dy[F_nano]=(caIn-nb)/vN;
+    dy[F_bulk]=(nb+basal+caNeck-pmca-caNCX-serca+ryr+jump+mexit)/vB;
+    dy[F_er]=(serca-ryr-ip)/vE;
+    dy[F_mam]=(ip-jump-mcu)/vJ;
+    dy[F_matrix]=(mcu-mexit)/vM;
+    dy[F_caBath]=-influx;
+    dy[F_caShaft]=-caNeck;
+    dy[F_psi]=(145.0*d[D_mitochondria]-y[F_psi])/120.0-pt*y[F_psi]/2.0-6.0*mcu;
+    dy[F_ros]=(.02+.7*hill2(mit,.65)+1.2*pt-y[F_ros])/60.0;
+    // Energy in mM/ms. One ATP per three Na extruded, per PMCA Ca,
+    // or per two SERCA Ca. Reversible CK and ATP/ADP counterdiffusion.
+    let supply=oxRate(adp,d[D_mitochondria],y[F_psi],y[F_ros])/1000.0;
+    let cost=(nka*UNIT_Q+pmca+.5*serca)/(1000.0*vol)+(d[D_actinCost]+d[D_flipCost])/1000.0;
+    let source=perm(d[D_radius],d[D_length],d[D_diff],vol)*(d[D_shaft]-atp)/1000.0;
+    let buffer=.002*(y[F_pcr]*adp-2.0*atp*y[F_cr]);
+    dy[F_atp]=supply+source+buffer-cost;
+    dy[F_adp]=-dy[F_atp];
+    dy[F_pcr]=-buffer;
+    dy[F_cr]=buffer;
+    dy[F_hydro]=cost;
+    dy[F_synth]=supply;
+    dy[F_exchange]=source;
+    dy[F_ck]=buffer;
+    // Cleft -> annulus -> transporter reservoir, all in uM um^3/ms.
+    let cl=y[F_glu]/d[D_cleft],ann=y[F_ann]/d[D_annulus];
+    let out=6.0*d[D_cleft]*(cl-ann);
+    let transporter=d[D_glia]*1.35*hill(ann,32.0);
+    let uptake=transporter+.040*y[F_ann];
+    dy[F_astroHydro]=transporter;
+    dy[F_astroNa]=3.0*transporter;
+    dy[F_glu]=-out;
+    dy[F_ann]=out-uptake;
+    dy[F_cleared]=uptake;
+    dy[F_opA]=2.4*hill(cl,300.0)*(1.0-y[F_opA])-y[F_opA]/1.8;
+    dy[F_opN]=.39*hill(cl,48.0)*(1.0-y[F_opN])-y[F_opN]/48.0;
+    dy[F_opX]=.043*hill(ann,30.0)*(1.0-y[F_opX])-y[F_opX]/95.0;
+    // Conductance equations in standard HH form for the dendritic and
+    // inhibitory compartments. Faster PV kinetics model a narrow spike.
+    let md=y[F_md],hd=y[F_hd],nd=y[F_nd];
+    let mp=y[F_mp],hp=y[F_hp],np=y[F_np];
+    dy[F_md]=vtrap((vd+40.0)/10.0)*(1.0-md)-4.0*exp(-(vd+65.0)/18.0)*md;
+    dy[F_hd]=.07*exp(-(vd+65.0)/20.0)*(1.0-hd)-gate((vd+35.0)/10.0)*hd;
+    dy[F_nd]=.1*vtrap((vd+55.0)/10.0)*(1.0-nd)-.125*exp(-(vd+65.0)/80.0)*nd;
+    dy[F_mp]=2.3*(vtrap((vp+40.0)/10.0)*(1.0-mp)-4.0*exp(-(vp+65.0)/18.0)*mp);
+    dy[F_hp]=2.3*(.07*exp(-(vp+65.0)/20.0)*(1.0-hp)-gate((vp+35.0)/10.0)*hp);
+    dy[F_np]=2.3*(.1*vtrap((vp+55.0)/10.0)*(1.0-np)-.125*exp(-(vp+65.0)/80.0)*np);
+    dy[F_inhib]=4.0*gate((vp+10.0)/3.0)*(1.0-y[F_inhib])-y[F_inhib]/6.0;
+    dy[F_excite]=4.0*gate((vd+10.0)/3.0)*(1.0-y[F_excite])-y[F_excite]/2.0;
+    let gaba=14.0*y[F_inhib]*d[DN]*(vd+74.0);
+    let dent=120.0*(120.0*md*md*md*hd*(vd-50.0)+36.0*sq(sq(nd))*(vd+77.0)+.3*(vd+54.387)-d[D_pulse])+gaba;
+    let pv=45.0*(120.0*mp*mp*mp*hp*d[D_pv]*(vp-50.0)+36.0*sq(sq(np))*(vp+77.0)+.3*(vp+54.387)-d[D_stimPV])+
+            25.0*y[F_excite]*vp;
+    dy[F_vd]=(-dent+neck)/120.0;
+    dy[F_vp]=-pv/45.0;
+    dy[F_qdend]=dent;
+    dy[F_qpv]=pv;
+    dy[F_qGABA]=gaba;
+}
+
+// Between bursts. Time h for remodeling, ATP flux mM/s, electrical rate Hz.
+// State vector s is a flat array of contacts. b points to its current row.
+function linkAt(z,k,g){
+    // Table from seven 60 ms current integrations at fixed uptake.
+    let u=saturate((g-.10)/.15,0.0,6.0);
+    let left=floor(fmin(5.0,u));
+    return z[left*LN+k]+(u-left)*(z[(left+1)*LN+k]-z[left*LN+k]);
+}
+function transfer(a,b,ka,kb,dt){
+    // Exact reversible a -> b transfer for frozen nonnegative per-hour rates.
+    let h=ka+kb;
+    return h>0.0?(a*ka-b*kb)/h*(-expm1(-h*dt)):0.0;
+}
+function fuelRoot(shaft,K,make,na,ca,act,flip,mix,initial){
+    // Strictly decreasing net. The bracket [0,3] is the adenylate pool.
+    let lo=0.0,hi=3.0,a=saturate(initial,0.0,3.0);
+    for(let iter=0;iter<60;iter++){
+        let f=K*(shaft-a)+make*hill(3.0-a,.32)-na*pumpATP(a)-ca*hill(a,.32)
+              -act*hill(a,.15)-flip*flippase(a,mix);
+        if(fabs(f)<2.e-12){return a;}
+        if(f<0.0){hi=a;}else{lo=a;}
+        let mag=K+make*.32/sq(3.32-a)+na*.21/sq(.21+a)+ca*.32/sq(.32+a)
+                   +act*.15/sq(.15+a)+flip*(mix*.2/sq(.2+a)+(1.0-mix)*1.44/sq(1.44+a));
+        let t=a+f/mag;
+        a=(t>lo && t<hi)?t:.5*(lo+hi);
+    }
+    return a;
+}
+function slow_contact(s,b,m,j,u,p,z,dt,exc,inh,brake){
+    let t=s[b+S_time];
+    s[b+S_time]=t+dt;
+    s[b+S_eRate]=exc;
+    s[b+S_iRate]=inh;
+    if(s[b+S_lost]>0.5){return;}
+    let vol=m[j+M_volume],r=m[j+M_radius],len=m[j+M_length];
+    let load=u[C_abeta]*(1.0-u[C_clearance]);
+    let target=hill(load,p[P_kd]);
+    // Free-bath stimulus. Effective on/off kinetics, no explicit drug model.
+    let occ=p.length===PN+15 ? pulseOccupancy(p,load,dt) : approach(s[b+S_occ],target,dt*24.0*(1.0+load/p[P_kd]));
+    let tox=unit(occ*u[C_packing]);
+    let tauD=s[b+S_tauD];
+    let fyn=tauD*(1.0-u[C_uncouple]);
+    let direct=1.0-.28*occ;
+    let glia=approach(s[b+S_glia],saturate(u[C_uptake]*(1.0-.82*tox),.10,1.0),dt/1.5);
+    let receptor=direct*s[b+S_syn]/.60;
+    let shear=p[P_shear]*.10*tox;
+    let align=alignFactor(m[j+M_align]+shear)/alignFactor(.035);
+    let gA=receptor*align;
+    let gN=align*s[b+S_psd]*(1.0-.26*tox);
+    let gX=(1.0-u[C_blockX])*(1.0+p[P_tauGain]*fyn);
+    let caN=linkAt(z,L_caN,glia)*gN,caX=linkAt(z,L_caX,glia)*gX;
+    let xratio=caX/fmax(1.e-8,z[6*LN+L_caN]);
+    // Average release rate is below the burst peak rate. Stimulus duty is
+    // exposed separately so a test burst need not be sustained continuously.
+    let rel=.11*exc*u[C_baselineStimulation]+u[C_induce]*u[C_duty];
+    let poreG=p[P_poreG]*tox*area(vol);
+    let qNa=linkAt(z,L_naA,glia)*gA+linkAt(z,L_naN,glia)*gN+linkAt(z,L_naX,glia)*gX;
+    let caLeak=.03*poreG*185.0*UNIT_Q*.5*1000.0;
+    let caFlux=(caN+caX)*rel+exc*z[6*LN+L_caV]+caLeak;
+    let naFlux=UNIT_Q*(rel*qNa+1000.0*poreG*.52*120.0);
+    // Convert uM um^3/s to mM/s. Model demand includes ion restoration
+    // and basal exchange. The glial uptake cost belongs to a different cell.
+    let na=.22+naFlux/(3000.0*vol);
+    let ca=.12+caFlux/(1000.0*vol);
+    let act=.11+.10*(1.0-s[b+S_actin])+.04*s[b+S_kinase];
+    // 250,000 accessible PS per um^2 and one ATP per returned lipid are
+    // declared hypotheses. Convert molecules per hour into mM per second.
+    let lipid=.54*250000.0*area(vol)*s[b+S_outer]*p[P_flip]*(1.0+3.0*u[C_boostFlip])/(3600.0*PARTICLES*vol);
+    let pit=s[b+S_pore],ros=s[b+S_ros];
+    let reserve=u[C_reserve]*m[j+M_capacity];
+    let support=reserve*s[b+S_mito]*(1.0+2.5*u[C_energy]+p[P_tether]*tox);
+    let make=.18+.85*support*unit(s[b+S_psi]/145.0)/(1.0+ros);
+    let diff=p[P_diff]/(1.0+8.0*p[P_valve]*tox);
+    let K=perm(r,len,diff,vol);
+    // Optional energy-consuming recognition cycle. At most 100 catalytic
+    // sites per reference contact, one ATP per forward transition.
+    let costQ=p[P_proof]*100.0*s[b+S_comp]*(1.0-s[b+S_checkpoint])/(24.0*3600.0*vol*PARTICLES);
+    let a=fuelRoot(u[C_shaft],K,make,na+costQ,ca,act,lipid,p[P_isoformA],s[b+S_atp]);
+    let pump=pumpATP(a),flip=flippase(a,p[P_isoformA]);
+    let adp=3.0-a,pc=10.0*a/(3.0+a);
+    s[b+S_atp]=a;
+    s[b+S_adp]=adp;
+    s[b+S_pcr]=pc;
+    s[b+S_cr]=5.0-pc;
+    s[b+S_ATPmade]=make*hill(adp,.32);
+    s[b+S_ATPneck]=K*(u[C_shaft]-a);
+    s[b+S_ATPna]=na*pump;
+    s[b+S_ATPca]=ca*hill(a,.32);
+    s[b+S_ATPact]=act*hill(a,.15);
+    s[b+S_ATPlipid]=lipid*flip;
+    s[b+S_ATPproof]=costQ*pump;
+    s[b+S_ATPdemand]=s[b+S_ATPna]+s[b+S_ATPca]+s[b+S_ATPact]+s[b+S_ATPlipid]+s[b+S_ATPproof];
+    s[b+S_balance]=s[b+S_ATPmade]+s[b+S_ATPneck]-s[b+S_ATPdemand];
+    s[b+S_exchangeRate]=K;
+    // Cycle-mean calcium is influx times a buffered clearance time. The
+    // 18 ms bulk residence is checked against an isolated dendritic spike.
+    let home=0.07+.018*caFlux/(21.0*vol)*pumpATP(2.0)/fmax(.06,pump);
+    let hot=home+.00018*(caFlux+u[C_induce]*caN)/(12.0*.015*vol);
+    let overload=hill2(fmax(home-.115,0.0),.24);
+    let scarcity=unit(1.0-pump/pumpATP(2.0));
+    let stress=unit(p[P_bioGain]*(.34*tox+.33*overload+.33*fyn+.27*scarcity+.21*ros));
+    let prone=gate((hot-.85)/.115+1.6*ros+1.0*pit);
+    let pore=approach(pit,prone,dt/.12);
+    let capacity=unit(1.0-.65*tauD+.4*u[C_energy]);
+    let mito=approach(s[b+S_mito],capacity,dt/24.0);
+    let psi=approach(s[b+S_psi],145.0*(1.0-.78*pore)*(.56+.44*mito),dt/.20);
+    ros=approach(ros,unit(.01+.29*overload+.39*pore+.23*tox),dt/.7);
+    // Detached tau and dendritic redistribution. Two exact reversible
+    // transfers preserve the available tau, including the zero-tau case.
+    let tb=s[b+S_tauBound],tp=s[b+S_tauP],td=tauD;
+    let gsk=tox*(1.0+.45*overload),cdk=.55*tox+.3*overload;
+    let pp2a=1.0/(1.0+1.5*tox);
+    let phosphorylate=transfer(tb,tp,p[PN+3]*(gsk+cdk+.6*tox*fyn)/p[P_tauHours],p[PN+4]*pp2a/p[P_tauHours],dt);
+    tb-=phosphorylate;
+    tp+=phosphorylate;
+    let relocate=transfer(tp,td,p[PN+5]*(.4+1.8*tox)/p[P_tauHours],p[PN+6]*.78/p[P_tauHours],dt);
+    td+=relocate;
+    tp-=relocate;
+    // A rapid burst above the slower activity background can engage CaMKII.
+    // Lower peaks p[PN+5] calcineurin. Neither train carries an outcome label.
+    let peak=.018*u[C_induce]*caN/(21.0*vol);
+    let kinaseTarget=hill2(sq(peak),sq(.23))/(1.0+10.0*tox+2.6*stress);
+    let canTarget=unit(1.1*hill2(peak,.028)*(1.0-hill2(peak,.16))+.94*stress);
+    let kinase=approach(s[b+S_kinase],kinaseTarget,dt*60.0);
+    let phosphatase=approach(s[b+S_phosphatase],canTarget,dt*38.0);
+    let rise=14.0*kinase;
+    let fall=3.0*phosphatase*hill(u[C_induce],.25)+.38*stress;
+    let plastic=approach(s[b+S_plasticity],(rise-fall)/(rise+fall+.17),dt*(rise+fall+.17));
+    // Cofilin-associated actin loss and a bounded condensate fraction.
+    // The sigmoid is an effective phase boundary, without molecular detail.
+    let actin=s[b+S_actin],monomer=s[b+S_monomer];
+    let turnover=transfer(monomer,actin,.125*hill(a,.25),.25*sq(stress),dt);
+    monomer-=turnover;
+    actin+=turnover;
+    let psd=s[b+S_psd],freePool=s[b+S_scaffold];
+    let phase=gate((m[j+M_crowding]+.29*actin+.18*kinase-p[PN+2]*stress-p[PN+0])/.068);
+    let exchange=transfer(freePool,psd,phase/(38.0*p[PN+1]),(1.0-phase)/(16.0*p[PN+1]),dt);
+    freePool-=exchange;
+    psd+=exchange;
+    // AMPARs move synaptic <-> surface reserve <-> endosomal.
+    let syn=s[b+S_syn],extra=s[b+S_extra],endo=s[b+S_endo];
+    let capture=2.4*psd*actin*exp(1.35*plastic);
+    let release=1.0+1.75*phosphatase;
+    let exo=1.6*hill(a,.30)/hill(2.0,.30)*(1.0+2.0*kinase);
+    let endocytosis=.96+3.1*phosphatase;
+    let move=transfer(syn,extra,release,capture,.5*dt);
+    syn-=move;
+    extra+=move;
+    let internal=transfer(extra,endo,endocytosis,exo,dt);
+    extra-=internal;
+    endo+=internal;
+    move=transfer(syn,extra,release,capture,.5*dt);
+    syn-=move;
+    extra+=move;
+    // ANO3/IP3R coupling is provisional. The model also includes an
+    // independent calcium-sensitive contribution and a basal exchange.
+    let ip3=hot*(1.0+.45*tox+.65*fyn);
+    let active=hill2(fmax(0.0,ip3-.10),.41);
+    let switchOn=hill2(sq(fmax(0.0,ip3-.10)),sq(.41));
+    // Conditional curvature sensor. For a cylindrical neck with r in um,
+    // a 100 nm^2 patch and bending modulus 20 kBT give 1000/r_nm^2.
+    let bend=1000.0/sq(1000.0*r);
+    let curvature=exp(p[P_transducer]*tox*bend);
+    let ano3=(1.0-u[C_blockScr])*.185*((1.0-p[P_coop])*active+p[P_coop]*switchOn);
+    let scramble=p[P_scramble]*(.0017+ano3+.023*hill(hot,1.1))*curvature;
+    let inward=.54*p[P_flip]*(1.0+3.0*u[C_boostFlip])*flip;
+    let inner=s[b+S_inner],outer=s[b+S_outer];
+    let moved=transfer(inner,outer,scramble,scramble+inward,dt);
+    inner-=moved;
+    outer+=moved;
+    // Local C1q/C3 tag interacting with PS and the CD47/SIRP brake.
+    // CR3 and TREM2 weights are model hypotheses. A signed progression
+    // speed integrates against a reflecting zero and an absorbing endpoint.
+    let tag=hill2(outer,.115);
+    let comp=approach(s[b+S_comp],tag,dt/p[P_tagHours]);
+    let shield=p[P_shield]*m[j+M_defense]*(.52+.48*actin);
+    let oldQ=s[b+S_checkpoint];
+    let checkpoint=oldQ+transfer(1.0-oldQ,oldQ,s[b+S_comp]*pump/24.0,(1.0-s[b+S_comp])/24.0,dt);
+    let complement=(1.0-p[P_proof])*comp+p[P_proof]*checkpoint;
+    let pro=(.74*complement+.26*hill(outer,.18))*hill(outer,.085);
+    let drive=pro*(1.0-u[C_immune])-shield;
+    let prog=s[b+S_progress]+dt*drive/p[P_eatHours];
+    if(prog>=1.0){
+        s[b+S_lost]=1.0;
+        s[b+S_death]=t+p[P_eatHours]*(1.0-s[b+S_progress])/drive;
+    }
+    let intact=1.0-s[b+S_lost];
+    let pvVulnerable=unit(p[P_pvLoss]*(.22*tox+.92*td+.28*scarcity));
+    let pv=approach(s[b+S_pvSupport],1.0-pvVulnerable,dt/9.0);
+    s[b+S_occ]=occ;
+    s[b+S_direct]=direct;
+    s[b+S_glia]=glia;
+    s[b+S_tauBound]=tb;
+    s[b+S_tauP]=tp;
+    s[b+S_tauD]=td;
+    s[b+S_kinase]=kinase;
+    s[b+S_phosphatase]=phosphatase;
+    s[b+S_plasticity]=plastic;
+    s[b+S_syn]=syn;
+    s[b+S_extra]=extra;
+    s[b+S_endo]=endo;
+    s[b+S_inner]=inner;
+    s[b+S_outer]=outer;
+    s[b+S_actin]=actin;
+    s[b+S_monomer]=monomer;
+    s[b+S_psd]=psd;
+    s[b+S_scaffold]=freePool;
+    s[b+S_mito]=mito;
+    s[b+S_psi]=psi;
+    s[b+S_pore]=pore;
+    s[b+S_ros]=ros;
+    s[b+S_comp]=comp;
+    s[b+S_shield]=shield;
+    s[b+S_progress]=unit(prog);
+    s[b+S_checkpoint]=checkpoint;
+    s[b+S_pvSupport]=pv;
+    s[b+S_ca]=home;
+    s[b+S_hot]=hot;
+    s[b+S_eGain]=intact*direct*syn/.60*align;
+    s[b+S_inhibitory]=brake;
+    s[b+S_release]=intact*rel;
+    s[b+S_synSignal]=intact*caN/z[6*LN+L_caN];
+    s[b+S_extSignal]=intact*xratio;
+    s[b+S_toxin]=tox;
+    s[b+S_fyn]=fyn;
+    s[b+S_pump]=pump;
+    s[b+S_flipDrive]=flip;
+    s[b+S_scramble]=scramble;
+    s[b+S_flipRate]=inward;
+    s[b+S_stress]=stress;
+    s[b+S_drive]=drive;
+    s[b+S_alignment]=align;
+    s[b+S_viability]=intact*syn/.60*direct*align*linkAt(z,L_probe,glia)/z[6*LN+L_probe];
+    s[b+S_locked]=intact;
+}
+
+// Stable branch of a two-rate recurrent population with PV feedback.
+// The fast inhibitory population is also resolved in the millisecond test.
+// E = 8 + extra + .52*w*E - 1.4*I. I = brake*(2 + 1.4*E).
+function macro_step(s,m,u,p,z,n,dt){
+    let live=0.0,weight=0.0,tonic=0.0,support=0.0;
+    for(let i=0;i<n;i++){
+        let b=SN*i;
+        let ok=1.0-s[b+S_lost];
+        weight+=s[b+S_eGain];
+        tonic+=ok*s[b+S_toxin]*(.80+2.60*s[b+S_extSignal])+2.0*s[b+S_fyn]*ok;
+        support+=s[b+S_pvSupport]*ok;
+        live+=ok;
+    }
+    // Closed form for the unsaturated fixed point, with a finite rate ceiling.
+    let brake=u[C_gaba]*(live>0.0?support/live:1.0);
+    brake=brake+u[C_brakePV]*(1.0-brake);
+    let w=fmin(weight/n,1.42);
+    let ex=saturate((8.0+tonic/n-2.8*brake)/(1.0-.52*w+1.96*brake),0.0,60.0);
+    let pv=brake*(2.0+1.4*ex);
+    for(let i=0;i<n;i++){
+        slow_contact(s,i*SN,m,i*MN,u,p,z,dt,ex,pv,brake);
+    }
+}
+function advance_slice(s,m,u,p,z,n,dt,ticks){
+    for(let h=0;h<ticks;h++){macro_step(s,m,u,p,z,n,dt);}
+}
+
+// Extracellular turnover during a pause. Free-bath concentration in nM.
+// Agent activity is dimensionless, externally clamped during the ON period.
+// This is an illustrative perturbation of extracellular mass turnover.
+function bath_step(s,m,u,p,z,n,dt,bath,level,on,agentHalfDays,abHalfHours,ratio){
+    let decay=on>0.0?1.0:exp(-.6931471805599453*dt/(24.0*agentHalfDays));
+    let drug=on>0.0?1.0:bath[0];
+    let mid=drug*sqrt(decay);
+    let multiplier=1.0+ratio*mid;
+    let target=level/multiplier;
+    let rate=.6931471805599453*multiplier/abHalfHours;
+    // The bath relaxation and eliminated amount obey exact mass balance
+    // for the frozen midpoint clearance rate in each time step.
+    let amount=bath[1];
+    let production=.6931471805599453*level*dt/abHalfHours;
+    u[C_abeta]=approach(amount,target,.5*dt*rate);
+    bath[1]=approach(amount,target,dt*rate);
+    bath[0]=drug*decay;
+    // Compensated accumulators keep tiny concentration changes visible
+    // next to the much larger cumulative production and uptake.
+    let pin=production-bath[4];
+    let nextP=bath[2]+pin;
+    bath[4]=(nextP-bath[2])-pin;
+    bath[2]=nextP;
+    let sink=(production+(amount-bath[1]))-bath[5];
+    let nextS=bath[3]+sink;
+    bath[5]=(nextS-bath[3])-sink;
+    bath[3]=nextS;
+    macro_step(s,m,u,p,z,n,dt);
+}
+function bath_block(s,m,u,p,z,n,dt,bath,level,on,agentHalfDays,abHalfHours,ratio,ticks){
+    for(let k=0;k<ticks;k++){
+        bath_step(s,m,u,p,z,n,dt,bath,level,on,agentHalfDays,abHalfHours,ratio);
+    }
+}
+
+const VECTORS={"optical":{"adjusted":[14.824579647782421,14.824579647782421,0.47727182149786856,0.47727182149786856,0.5,0.5],"outside":[0.1508788484526165,42.0,0.004999999999999999,1.2843774846588247,0.5016777926147238,0.49832220738527616],"single":[17.68623612023662,17.68623612023662,0.5662542572871475,0.5662542572871475,0.5,0.5],"within":[8.0,42.0,0.26101709661982864,1.2843774846588247,0.6601465858721506,0.33985341412784953],"reference":[40.0,40.0,24.0,24.0,0.5,0.5],"off_only":[40.0,40.0,0.5662542572871475,0.5662542572871475,0.5,0.5]},"mobility":59,"twins":[[79.6885832141421,38.993587960314706,0.0012321741241839023,0.9857519804839882,1.0324712154057845,0.2974657757891879,2.481677198798421,1.2393592310754937,0.8460730136636526,0.5697378429427148,50.0,19.429279692277646,40.50510015657302,0.0,0.0,0.0,0.0,0.0,0.0,0.952,4.126087931338375,1.82,0.8076873449600309,1.0898543674244887,1.0182975308721782,1.1280858074584337],[79.6885832141421,38.993587960314706,0.001232277261289428,0.9857519804839882,1.032484044526435,0.2974657757891879,2.481677198798421,1.2393592310754937,0.8457921762842778,0.5697378429427148,50.0,19.428336923115282,40.50510015657302,0.0,0.0,0.0,0.0,0.0,0.0,0.952,4.16430733754467,3.15,0.8076873449600309,1.0898543674244887,1.0182975308721782,1.1280858074584337]],"structural":[0.94,5.0,2.0,18.0,95.0],"reversal":[0.1443172683443521,0.020138166000373436],"p":[95.0,40.0,0.0012,1.0,1.0,0.27,2.2,1.0,1.0,0.5,76.0,16.0,48.0,0.0,0.0,0.0,0.0,0.0,0.0],"initial":[100.0,40.0,0.0012,1.0,1.0,0.27,2.2,1.0,1.0,0.5,26.0,16.0,48.0,0.0,0.0,0.0,0.0,0.0,0.0],"m":[0.05,0.5,0.035,0.1,1.0,1.0,1.0],"u":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,1.0,1.0,1.0,1.0,0.03,2.0],"s":[0.0,1.0,1.0,0.0,0.0,0.0,0.0,0.6,0.25,0.15,0.99,0.01,1.0,0.0,1.0,0.0,1.0,0.0,0.01,0.0,0.0,0.0,0.0,1.0,0.0,145.0,2.0,1.0,4.0,1.0,0.07,0.07,0.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,-1.0],"d":[0.05,0.5,0.035,0.1,100.0,1.5,2.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.25,0.1,0.001,0.0012,0.004,0.03],"f":[-65.0,-65.0,-65.0,0.05293249,0.59612075,0.31767691,0.05293249,0.59612075,0.31767691,0.0,0.0,0.0,0.0,0.0,4.98161720152154,0.0,0.0,0.0,0.0,0.07,0.07,220.0,0.07,0.15,2.0,1.0,4.0,1.0,12.0,145.0,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"z":[318.96474391675736,11.210628901361778,7.077803429622815,368.1979632849079,11.758472957933703,7.416234864243019,35.813485799338274,6.322211080751345,3.9858550592916977,2.610575562986495,71.56725179325312,1.0147419674407971,183.9310797524572,9.257239033105028,4.891561596234186,212.3537004403296,9.694476477871282,5.1180951555176675,35.4526679110624,5.209095284392003,2.749085120645018,2.610575562986495,51.5573600822231,1.015112077878648,132.80235640063108,8.202679737128898,3.7045440720417315,153.32593267263053,8.584074669766673,3.8741791487775155,35.073584263849156,4.611106562471128,2.080511387941995,2.610575562986495,39.59849442195173,1.0129697290053024,105.83601039375728,7.438542379549463,2.976864254889186,122.18643967061153,7.781363685026417,3.1123970472740736,34.675424159795284,4.179237439668108,1.6712454140758382,2.610575562986495,31.889872571110445,1.010189020608807,89.18819325714482,6.822050246144984,2.486995342189191,102.95779622625791,7.1347164751739625,2.599831943478564,34.25752586251453,3.8315465728889055,1.3959288667865524,2.610575562986495,26.531490669672827,1.007262382528167,77.89761941891665,6.306382399030175,2.1351679308803266,89.91405186719,6.594323096838823,2.2318153301706376,33.819467604524725,3.541096982860896,1.198279112302197,2.610575562986495,22.62949818354659,1.004365754265693,69.74118830407348,5.867841836068758,1.8703806705660901,80.48939767577993,6.135028090722647,1.9548992978210054,33.36118819865635,3.2942966043121986,1.0495688231322418,2.610575562986495,19.692219668383608,1.0015698170552887],"neighbors":[0.037178652565125925,0.2743798209745623,0.014896591026603212,0.10822586341858405,0.7473584024706568,1.0829587654562938,1.0426916055496185,0.08109968345263248,0.38275839982392745,0.03465131957114333,0.0744101537541,1.3376728029571965,0.8016318646648974,0.9437979713515453,0.05378575330620297,0.5963001970203536,0.01604095503390197,0.07577776681390194,0.9700713480844558,1.3234968110747112,0.9661165422106728,0.04649473709041589,0.2683718056347022,0.019277959425257132,0.11206186467374815,0.8127446482945756,1.0179944584708407,0.92213436886709,0.06873591979793965,0.25184040848567574,0.0537274938892465,0.12423059481008747,0.9163389199644014,0.5972255216633077,0.912978513496101,0.06827277479458108,0.36415507852980183,0.04027975233064312,0.06220871387900043,1.45,1.705847954865236,1.0614529667270576,0.115,0.6052955179921052,0.02715024589673009,0.0796602769900011,0.8076578173747945,1.4533822372145324,1.0233197258414326,0.05498864134929839,0.41150611289805705,0.054502080831687914,0.08117722334722557,0.9343124827966957,1.0619461735962181,1.0404919630087777,0.021915779477049258,0.6788781752763883,0.04586213433049012,0.09712914876085066,0.9796438844118577,2.1,0.9573213393022112,0.07345881109192455,0.7033740500395613,0.01739335550015041,0.050007056447604815,1.042736870552939,1.0246921116313752,1.052669695830726,0.05694325594470234,0.6739962611483622,0.0852328971983803,0.08755778097162085,1.034087376826692,1.0804254650103358,0.9083268692386303,0.04945461193136893,0.5051647404251148,0.07106317089474483,0.0724050534736242,1.0392058850056567,1.347690639616664,0.9469486958585739],"grid":[-28.0,-27.5,-27.0,-26.5,-26.0,-25.5,-25.0,-24.5,-24.0,-23.5,-23.0,-22.5,-22.0,-21.5,-21.0,-20.5,-20.0,-19.5,-19.0,-18.5,-18.0,-17.5,-17.0,-16.5,-16.0,-15.5,-15.0,-14.5,-14.0,-13.5,-13.0,-12.5,-12.0,-11.5,-11.0,-10.5,-10.0,-9.5,-9.0,-8.5,-8.0,-7.5,-7.0,-6.5,-6.0,-5.5,-5.0,-4.5,-4.0,-3.5,-3.0,-2.5,-2.0,-1.5,-1.0,-0.5,0.0,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5,10.0,10.5,11.0,11.5,12.0,12.5,13.0,13.5,14.0,14.5,15.0,15.5,16.0,16.5,17.0,17.5,18.0,18.5,19.0,19.5,20.0,20.5,21.0,21.5,22.0,22.5,23.0,23.5,24.0,24.5,25.0,25.5,26.0,26.5,27.0,27.5,28.0,28.5,29.0,29.5,30.0,30.5,31.0,31.5,32.0,32.5,33.0,33.5,34.0,34.5,35.0,35.5,36.0,36.5,37.0,37.5,38.0,38.5,39.0,39.5,40.0,40.5,41.0,41.5,42.0,42.5,43.0,43.5,44.0,44.5,45.0,45.5,46.0,46.5,47.0,47.5,48.0,48.5,49.0,49.5,50.0,50.5,51.0,51.5,52.0,52.5,53.0,53.5,54.0,54.5,55.0,55.5,56.0,56.5,57.0,57.5,58.0,58.5,59.0,59.5,60.0,60.5,61.0,61.5,62.0,62.5,63.0,63.5,64.0,64.5,65.0,65.5,66.0,66.5,67.0,67.5,68.0,68.5,69.0,69.5,70.0,70.5,71.0,71.5,72.0,72.5,73.0,73.5,74.0,74.5,75.0,75.5,76.0,76.5,77.0,77.5,78.0,78.5,79.0,79.5,80.0,80.5,81.0,81.5,82.0,82.5,83.0,83.5,84.0,84.5,85.0,85.5,86.0,86.5,87.0,87.5,88.0,88.5,89.0,89.5,89.55,89.6,89.65,89.7,89.75,89.8,89.85,89.9,89.95,90.0,90.0001,90.0001239,90.00015351,90.0001902,90.00023565,90.00029197,90.00036175,90.0004482,90.00055532,90.00068804,90.00085247,90.0010562,90.00130862,90.00162137,90.00200887,90.00248897,90.0030838,90.0038208,90.00473394,90.00586531,90.00726706,90.00900381,90.01115564,90.01382173,90.01712499,90.0212177,90.025,90.02628852,90.03257123,90.04035544,90.05,90.075,90.1,90.125,90.15,90.175,90.2,90.225,90.25,90.275,90.3,90.325,90.35,90.375,90.4,90.425,90.45,90.475,90.5,90.525,90.55,90.575,90.6,90.625,90.65,90.675,90.7,90.725,90.75,90.775,90.8,90.825,90.85,90.875,90.9,90.925,90.95,90.975,91.0,91.025,91.05,91.075,91.1,91.125,91.15,91.175,91.2,91.225,91.25,91.275,91.3,91.325,91.35,91.375,91.4,91.425,91.45,91.475,91.5,91.525,91.55,91.575,91.6,91.625,91.65,91.675,91.7,91.725,91.75,91.775,91.8,91.825,91.85,91.875,91.9,91.925,91.95,91.975,92.0,92.025,92.05,92.075,92.1,92.125,92.15,92.175,92.2,92.225,92.25,92.275,92.3,92.325,92.35,92.375,92.4,92.425,92.45,92.475,92.5,92.525,92.55,92.575,92.6,92.625,92.65,92.675,92.7,92.725,92.75,92.775,92.8,92.825,92.85,92.875,92.9,92.925,92.95,92.975,93.0,93.025,93.05,93.075,93.1,93.125,93.15,93.175,93.2,93.225,93.25,93.275,93.3,93.325,93.35,93.375,93.4,93.425,93.45,93.475,93.5,93.525,93.55,93.575,93.6,93.625,93.65,93.675,93.7,93.725,93.75,93.775,93.8,93.825,93.85,93.875,93.9,93.925,93.95,93.975,94.0,94.025,94.05,94.075,94.1,94.125,94.15,94.175,94.2,94.225,94.25,94.275,94.3,94.325,94.35,94.375,94.4,94.425,94.45,94.475,94.5,94.525,94.55,94.575,94.6,94.625,94.65,94.675,94.7,94.725,94.75,94.775,94.8,94.825,94.85,94.875,94.9,94.925,94.95,94.975,95.0,95.025,95.05,95.075,95.1,95.125,95.15,95.175,95.2,95.225,95.25,95.275,95.3,95.325,95.35,95.375,95.4,95.425,95.45,95.475,95.5,95.525,95.55,95.575,95.6,95.625,95.65,95.675,95.7,95.725,95.75,95.775,95.8,95.825,95.85,95.875,95.9,95.925,95.95,95.975,96.0,96.5,97.0,97.5,98.0,98.5,99.0,99.5,100.0,100.5,101.0,101.5,102.0,102.5,103.0,103.5,104.0,104.5,105.0,105.5,106.0,106.5,107.0,107.5,108.0,108.5,109.0,109.5,110.0,110.5,111.0,111.5,112.0,112.5,113.0,113.5,114.0,114.5,115.0,115.5,116.0,116.5,117.0,117.5,118.0,118.5,119.0,119.5,120.0,120.5,121.0,121.5,122.0,122.5,123.0,123.5,124.0,124.5,125.0,125.5,126.0,126.5,127.0,127.5,128.0,128.5,129.0,129.5,130.0,130.5,131.0,131.5,132.0,132.5,133.0,133.5,134.0,134.5,135.0,135.5,136.0,136.5,137.0,137.5,138.0,138.5,139.0,139.5,140.0,140.5,141.0,141.5,142.0,142.5,143.0,143.5,144.0,144.5,145.0,145.5,146.0]};
+// Frozen-state electrical probe with a linearly implicit midpoint for
+// the stiff neck. Every other derivative uses the same midpoint state.
+// The two neck corrections cancel exactly in capacitive charge units.
+function electricalProbe(s,m,p,paired=true,dt=.0025,command=null){
+  if(s[S_lost])return null
+  let d=Float64Array.from([...VECTORS.d,1]),y=Float64Array.from(VECTORS.f)
+  d[D_radius]=m[M_radius];d[D_length]=m[M_length];d[D_volume]=m[M_volume]
+  d[D_align]=m[M_align]+p[P_shear]*.10*s[S_toxin]
+  d[D_diff]=p[P_diff];d[D_load]=s[S_toxin];d[D_pore]=p[P_poreG]
+  d[D_receptor]=s[S_direct]*s[S_syn]/.60;d[D_psd]=s[S_psd]*(1-.26*s[S_toxin])
+  d[D_sensitization]=1+p[P_tauGain]*s[S_fyn];d[D_glia]=s[S_glia]
+  d[D_pv]=s[S_pvSupport];d[D_mitochondria]=s[S_mito]
+  d[DN]=d[D_pv]
+  if(command){d[D_pv]=command.sodium;d[DN]=command.gaba;d[D_stimPV]=command.pv}
+  d[D_ip3]=.25+.45*s[S_toxin]+.65*s[S_fyn]
+  d[D_actinCost]=s[S_ATPact];d[D_flipCost]=s[S_ATPlipid]
+  y[F_atp]=s[S_atp];y[F_adp]=3-s[S_atp];y[F_pcr]=10*s[S_atp]/(3+s[S_atp]);y[F_cr]=5-y[F_pcr]
+  y[F_psi]=s[S_psi];y[F_ros]=s[S_ros];y[F_bulk]=s[S_ca];y[F_nano]=s[S_hot];y[F_mam]=s[S_ca]
+  const g=conduct(d[D_radius],d[D_length],d[D_rho]),cap=.01*area(d[D_volume])
+  const h=dt/2,neckH=h*g/cap,neckD=h*g/120,stride=Math.round(.05/dt)
+  const tmp=new Float64Array(FN),k=new Float64Array(FN)
+  let v=[],c=[],nano=[],pv=[],glu=[],dend=[],ampa3=0,charge=0,steps=Math.round((command?100:20)/dt)
+  for(let i=0;i<=steps;i++){
+    if(i%stride===0){
+      v.push(y[F_vh]);c.push(y[F_bulk]);nano.push(y[F_nano])
+      pv.push(y[F_vp]);dend.push(y[F_vd]);glu.push(y[F_glu]+y[F_ann])
+      charge=Math.max(charge,Math.abs((y[F_vh]+65)*cap+y[F_qhead]+y[F_qneck]))
+    }
+    if(i===Math.round(3/dt))ampa3=y[F_qAMPA]
+    if(i===steps)break
+    d[D_pulse]=(paired&&i>=Math.round(3/dt)&&i<Math.round((command?90:6)/dt))?(command?command.e:14):0
+    fast_rhs(y,d,k)
+    for(let j=0;j<FN;j++)tmp[j]=y[j]+h*k[j]
+    const move=h*(k[F_vh]-k[F_vd])/(1+neckH+neckD)
+    tmp[F_vh]-=neckH*move;tmp[F_vd]+=neckD*move
+    fast_rhs(tmp,d,k)
+    for(let j=0;j<FN;j++)y[j]+=dt*k[j]
+  }
+  if(!Number.isFinite(y[F_bulk]+y[F_vh]))throw Error('Electrical probe left its physical range')
+  return {v,c,nano,pv,dend,glu,charge,ampa3}
+}
+const copyVec=x=>Float64Array.from(x), TABLE=copyVec(VECTORS.z)
+function baseConfig(id){
+  const cases={health:[0,50],fast:[50,50],pause:[5,50],loss:[10,50],dual:[50,50],energy:[200,19],rescue:[50,50],wash:[50,50],pair:[7,19]}
+  let [level,radius]=cases[id]
+  return {id,level,radius,reserve:1,gaba:1,baseline:false,scaffold:false,mobility:false,toggles:[]}
+}
+
+function *simulate(cfg){
+  const {id,level,radius,reserve,gaba,baseline,scaffold,toggles}=cfg,pausing=id==='pause'||id==='loss'
+  let u=copyVec(VECTORS.u),p=copyVec([...(baseline?VECTORS.initial:VECTORS.p),.78,1,.66,1,1,1,1])
+  if(cfg.mobility)p[P_diff]=VECTORS.mobility
+  if(scaffold){
+    const [threshold,slowing,gain,tau,diff]=VECTORS.structural
+    p[PN]=threshold;p[PN+1]=slowing;p[PN+2]=gain
+    p[P_tauHours]=tau;p[P_diff]=diff
+  }
+  for(const name of toggles)p[{'coop':P_coop,'valve':P_valve,'proof':P_proof,'shear':P_shear,'transducer':P_transducer,'tether':P_tether}[name]]=1
+  const n=id==='loss'?12:id==='pair'?2:1, m=new Float64Array(n*MN)
+  if(id==='loss'){
+    m.set(VECTORS.neighbors)
+    for(let i=0;i<n;i++)m[i*MN+M_radius]*=radius/50
+  }else{
+    m.set(VECTORS.m);m[M_radius]=radius*.001
+    if(id==='energy'||id==='pair')m[M_length]=.85
+    if(id==='pair'){m.set(m.slice(0,MN),MN);m[MN+M_radius]=.075}
+  }
+  let s=new Float64Array(n*SN)
+  for(let i=0;i<n;i++)s.set(VECTORS.s,SN*i)
+  advance_slice(s,m,u,p,TABLE,n,.10,2400)
+  for(let i=0;i<n;i++)s[i*SN+S_time]=0
+  let base=s.slice(),compare=null,rev=null
+  const model={cfg,p,m,n,base,rows:[],segments:[],trigger:null,pausing}
+  let clock=pausing?-28*24:0
+  const bath=new Float64Array([1,level/20,0,0,0,0])
+  u[C_reserve]=reserve;u[C_gaba]=gaba;u[C_abeta]=level
+  function save(label){
+    const alive=new Array(n).fill(0).reduce((a,v,i)=>a+s[SN*i+S_locked],0)
+    if(!Number.isFinite(s[S_ca]+s[S_eRate]+s[S_atp]))throw Error('Undefined state')
+    const rows=model.rows,prev=rows.at(-1),x=s.slice()
+    if(!prev||prev.label!==label)model.segments.push({label,idx:Math.max(0,rows.length-1)})
+    rows.push({clock,label,x,other:compare?compare.slice():null,alive,
+      agent:pausing?bath[0]:null,ab:pausing?bath[1]:u[C_abeta]})
+  }
+  function advance(y,ctrl,amount,step=.05){
+    const steps=Math.max(1,Math.ceil(amount/step-1.e-10))
+    advance_slice(y,m,ctrl,p,TABLE,n,amount/steps,steps)
+  }
+  function *segment(label,hours,frames,ab,train=0,step=.05){
+    u[C_abeta]=ab;u[C_induce]=train
+    const t0=clock
+    for(let frame=1;frame<=frames;frame++){
+      const delta=hours/frames
+      advance(s,u,delta,step)
+      if(compare)advance(compare,rev,delta,step)
+      clock=t0+delta*frame
+      save(label)
+      if((frame&3)===0)yield
+    }
+  }
+  if(pausing){
+    let cBath=null
+    const days=id==='pause'?VECTORS.grid:Array.from({length:349},(_,i)=>-28+i/2)
+    for(let j=0;j<days.length;j++){
+      const prev=clock/24,day=days[j],on=prev<0||prev>=90
+      if(j){
+        const hours=(day-prev)*24,steps=Math.max(1,Math.ceil(hours/.08-1.e-10))
+        if(id==='pause'&&prev>=90){
+          if(!cBath){cBath=bath.slice();compare=s.slice();rev=u.slice()}
+          bath_block(compare,m,rev,p,TABLE,n,hours/steps,cBath,level,0,7,2,19,steps)
+        }
+        bath_block(s,m,u,p,TABLE,n,hours/steps,bath,level,+on,7,2,19,steps)
+      }
+      clock=day*24
+      save(day<0?'Active clearance':day<90?'Clearance paused':'Clearance restarted')
+      if((j&1)===0)yield
+    }
+  }else if(id==='rescue'){
+    for(let k=1;k<=2016;k++){
+      advance(s,u,.25)
+      if(s[S_progress]>=.85){model.trigger=k*.25;break}
+      if((k&127)===0)yield
+    }
+    if(!model.trigger||s[S_lost]){
+      model.unavailable=true;s.set(base)
+      save('Start')
+      yield*segment('No accessible late stage',504,504,level)
+    }else{
+      compare=s.slice();rev=u.slice()
+      save('Same tagged state')
+      u[C_immune]=1;rev[C_brakePV]=1
+      yield*segment('Immune brake first',24,120,level)
+      u[C_immune]=0;rev[C_brakePV]=0
+      u[C_brakePV]=1;rev[C_immune]=1
+      yield*segment('PV support second',24,120,level)
+      u[C_brakePV]=0;rev[C_immune]=0;rev[C_abeta]=0
+      yield*segment('Early washout',24,120,0)
+      yield*segment('Washout to day 14',312,156,0)
+      yield*segment('Washout to day 28',336,168,0)
+    }
+
+  }else{
+    save('Reference')
+    if(id==='health'){
+      yield*segment('Pre-train',1/3,167,level,0,.002)
+      yield*segment('20 Hz induction',1/12,167,level,20,.0005)
+      yield*segment('Early response',.5,100,level,0,.005)
+      yield*segment('Relaxation',12,240,level)
+    }else if(id==='fast'){
+      yield*segment('Rapid occupancy',.10,100,level,0,.0005)
+      yield*segment('Free bath cleared',.60,300,0,0,.001)
+    }else if(id==='wash'){
+      yield*segment('Tagged, still intact',24,120,level,0,.01)
+      yield*segment('Early washout',24,120,0,0,.025)
+      yield*segment('Recovery',312,312,0,0,.025)
+    }else if(id==='pair'){
+      yield*segment('One shared circuit',1080,540,level)
+    }else if(id==='dual'){
+      yield*segment('Shared exposure',72,360,level)
+    }else{
+      yield*segment('High demand',72,180,level)
+      yield*segment('Continued exposure',168,210,level)
+      yield*segment('Free bath cleared',336,168,0)
+    }
+  }
+  return model
+}
+function solveNow(cfg){
+  const job=simulate(cfg)
+  while(true){let q=job.next();if(q.done)return q.value}
+}
+function selectContact(model,i){
+  const n=model.n
+  const idx=Math.max(0,Math.min(n-1,i)),o=idx*SN
+  let base=model.base.subarray(o,o+SN)
+  const m=model.m.subarray(idx*MN,(idx+1)*MN)
+  const rows=model.rows.map((r,j)=>{
+    let a=r.x.subarray(o,o+SN)
+    const b=r.other||(n===2?r.x.subarray((1-idx)*SN,(2-idx)*SN):null)
+    return {...r,a,b,j,gain:a[S_viability]/base[S_viability],pre:base[S_viability],
+      rec:a[S_syn]/base[S_syn],unbound:1-a[S_occ]}
+  })
+  return {...model,idx,base,m,rows}
+}
+
+
+// Schematic optical section. Geometry, molecule populations and colors are
+// projections of model state. Particle offsets have no inferred microscopic units.
+const ink={nerve:'#64e5d4',gold:'#ffd369',sky:'#72bcff',violet:'#b198ff',red:'#ff9279',rose:'#ef9cb8',cold:'#d9f9ff'}
+const frac=x=>x-Math.floor(x),snoise=x=>frac(Math.sin(x*78.233+371.03)*43758.5453)
+function sizeCanvas(canvas,ratio=2){
+  const box=canvas.getBoundingClientRect(),q=Math.min(ratio,window.devicePixelRatio||1)
+  const width=Math.round(box.width*q),height=Math.round(box.height*q)
+  if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+  return [box.width,box.height,canvas.getContext('2d')]
+}
+function scopeScene(cv,model,row,wave,t,testIndex,labels){
+  let [w,h,c]=sizeCanvas(cv,2.4)
+  if(w<2)return
+  const {a:s,gain,b}=row,removed=!!s[S_lost],small=w<525
+  const TAU=Math.PI*2,cos=Math.cos,sin=Math.sin
+  const scale=840/w
+  c.setTransform(cv.width/840,0,0,cv.height/546,0,0)
+  function path(d,fill,stroke,width=1,opacity=1){
+    const p=typeof d==='string'?new Path2D(d):d
+    c.globalAlpha=opacity
+    if(fill){c.fillStyle=fill;c.fill(p)}
+    if(stroke){c.lineWidth=width;c.strokeStyle=stroke;c.stroke(p)}
+    c.globalAlpha=1;return p
+  }
+  function line(x1,y1,x2,y2,color,width=1,opacity=1){
+    c.globalAlpha=opacity;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2)
+    c.strokeStyle=color;c.lineWidth=width;c.stroke();c.globalAlpha=1
+  }
+  function form(x,y,rx,ry,col,op=1,angle=0,edge=null,lw=1){
+    c.globalAlpha=op;c.beginPath();c.ellipse(x,y,rx,ry,angle,0,TAU)
+    if(col){c.fillStyle=col;c.fill()}
+    if(edge){c.strokeStyle=edge;c.lineWidth=lw;c.stroke()}
+    c.globalAlpha=1
+  }
+  function halo(x,y,r,col,op){
+    if(op<.001)return
+    let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col+'00')
+    form(x,y,r,r,g,op)
+  }
+  function grad(x0,y0,x1,y1,...colors){
+    const g=c.createLinearGradient(x0,y0,x1,y1)
+    colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g
+  }
+  function label(msg,x,y,tx,ty,col,side='left',minor=false){
+    if(!labels||(small&&minor))return
+    const n=small?20:Math.min(17,Math.max(14.5,12*scale))
+    c.font='500 '+n+'px -apple-system, system-ui, sans-serif'
+    const dir=side==='right'?-1:1,wide=c.measureText(msg).width
+    const lead=x+dir*(wide+7)
+    if((tx-lead)*dir>8){
+      path('M'+lead+' '+(y-5)+' L'+(lead+dir*11)+' '+(y-5)+' L'+tx+' '+ty,null,col,1.05,.60)
+    }
+    form(tx,ty,3,3,col,.94)
+    c.textAlign=side;c.lineWidth=4;c.strokeStyle='#07131fee';c.strokeText(msg,x,y)
+    c.fillStyle=col;c.fillText(msg,x,y)
+  }
+  function clipped(shape,fn){
+    c.save();c.clip(shape);fn();c.restore()
+  }
+  function dust(num,x,y,width,height,col,mag,opacity,drift=0){
+    for(let i=1;i<=num;i++){
+      const u=x+width*frac(snoise(i+55)+t*drift),v=y+height*snoise(i+13)+2*sin(t*.4+i)
+      const r=mag*(.23+snoise(i+73))
+      form(u,v,r,r,col,opacity*(.3+snoise(i)))
+    }
+  }
+  function filament(d,col,r=8,alpha=.84,bright=0){
+    c.lineCap=c.lineJoin='round'
+    path(d,null,col,r+8,.09+bright*.20);path(d,null,col,r+2,.28)
+    path(d,null,'#132d3b',r,alpha)
+    path(d,null,col,r*.63,alpha*.3+bright*.24)
+    path(d,null,col,1.5,alpha*.64)
+  }
+  const ca=wave?wave.c[testIndex]:0,nano=wave?wave.nano[testIndex]:0
+  const voltage=wave?wave.v[testIndex]:-65,excitation=unit((voltage+57)/96)
+  const firePV=wave?unit((wave.pv[testIndex]+48)/94):0
+  const current=wave?unit(wave.glu[testIndex]/5):0
+  const E=s[S_eRate],I=s[S_iRate],energy=removed?0:unit(s[S_atp]/2)
+  const glia=removed?.5:s[S_glia],tag=removed?0:s[S_comp],z=s[S_progress]
+  const ps=removed?0:s[S_outer],amplitude=removed?0:s[S_toxin]
+  const actin=removed?0:s[S_actin],cond=removed?0:s[S_psd]
+  const neck=12+Math.min(52,model.m[M_radius]*565)
+  const left=413-neck,right=413+neck
+  const y0=191+(1-actin)*11,dx=13*(1-actin)
+  const xStart=287+dx,xEnd=542-dx
+  c.lineCap=c.lineJoin='round'
+  c.fillStyle=grad(0,0,840,546,'#081727','#071421','#07121d');c.fillRect(0,0,840,546)
+  halo(426,250,375,'#123c4d',.5)
+  for(let i=1;i<34;i++){
+    const x=840*snoise(i+501),y=545*snoise(i+901)
+    halo(x,y,45*snoise(i+55)+8,i%2?'#347a83':'#554d88',.075)
+  }
+
+  for(let i=0;i<13;i++){
+    let yy=snoise(i*11.11)*540
+    let d='M-10 '+yy+' C150 '+(yy-180*sin(i))+' 465 '+(yy+140*cos(i))+' 880 '+(yy+130*sin(i*7))
+    path(d,null,i%3?'#367481':'#7268a1',3+snoise(i+9)*12,.035)
+  }
+  dust(550,0,0,840,546,'#b9d1e4',.95,.16,.0016)
+  // Perisynaptic astrocytic processes reach the edge of the cleft.
+  const astro='#78adff'
+  filament('M-25 279 Q33 248 68 200 Q116 165 147 166 T228 177 Q265 179 289 169',astro,26,.80)
+  filament('M57 213 Q73 125 21 91 L-16 77',astro,12)
+  filament('M125 165 Q199 124 220 65 T220 -10',astro,10)
+  filament('M191 173 Q195 206 223 222 Q263 232 267 249 T292 281',astro,12)
+  filament('M73 221 Q115 221 112 273 Q92 307 109 335 T89 397',astro,12)
+  filament('M146 166 Q202 181 246 141 L262 108',astro,7)
+  const astroHead=path('M-6 209 C46 244 17 166 62 183 Q48 206 112 166 Q69 211 116 262 Q74 214 66 271 Q45 230 -18 284Z',grad(10,160,50,284,'#304970','#162a4a'),astro,1,.75)
+  halo(53,211,79,astro,.22);form(48,215,22,18,'#152e53',.76,-.62,astro)
+  for(let i=0;i<8;i++){
+    let xx=268+i*4,yy=164+4*cos(i)
+    line(xx,yy,xx+4,yy+7,astro,3.8,.22+.70*glia)
+  }
+  // Release site and molecular contents.
+  const pre=path('M344 -9 C344 34 270 35 267 86 Q258 133 303 146 C343 161 463 155 510 153 Q574 155 579 109 C586 39 500 35 493 -9Z',
+    grad(309,-10,432,154,'#0c2937','#1b5261','#20565d','#276965'),'#539b9d',2.2)
+  clipped(pre,()=>{
+    dust(250,260,0,320,165,'#80e5d6',1.45,.36)
+    halo(430,147,123,ink.nerve,.25*current+.17)
+    for(let i=0;i<29;i++){
+      let rowId=Math.floor(i/8),x=307+(i%8)*32+8*sin(i+3),y=29+rowId*30+6*cos(i)+2*sin(t*.9+i)
+      if(y>105&&x>350&&x<470)continue
+      form(x,y,11.1,10.7,'#102e42',.90,0,'#83c2c1',1.45)
+      for(let j=0;j<5;j++)form(x+5*sin(j*2.35+i),y+5*cos(j*2.35+i),1.6,1.6,ink.gold,.6)
+    }
+    for(let i=0;i<4;i++){
+      let x=365+i*32
+      form(x,136,14,13,'#0b3943',1,.15,'#abe8dc',2)
+      if(i!==1||current<.2)for(let j=0;j<8;j++)form(x+7*sin(j*2.22),136+6*cos(j*3),1.9,1.9,ink.gold,.91)
+    }
+  })
+  path('M328 152Q401 156 501 151',null,'#adfff2',4,.78)
+  if(!removed){
+    for(let i=0;i<28+Math.floor(43*current);i++){
+      let q=frac(t*.6+i*.136),spread=(66+52*q)*(snoise(i)-.5)*2
+      let x=404+spread+(glia<.6?-42:0)*q,y=157+q*28+4*sin(7*i+t)
+      form(x,y,1.7,1.7,ink.gold,.15+.7*current)
+    }
+    for(let i=0;i<Math.floor(29*glia*current);i++){
+      const q=frac(i*.124+t*.73)
+      form(390-105*q+12*sin(i),170+sin(i+q*2)*10,2,2,ink.gold,.95*(1-q))
+    }
+    halo(417,172,78,ink.gold,.15*current)
+  }
+  // Parent shaft, microtubules and head form one cytosolic space.
+  let shaft='M-10 426 Q105 400 271 420 '
+  if(!removed){
+    shaft+='C348 424 '+left+' 421 '+left+' 385 L'+left+' 363 C'+left+' 345 '+xStart+' 340 '+xStart+' 266 Q'+xStart+' '+(y0+5)+' 353 '+y0+' Q412 '+(y0-5)+' 479 '+y0+' Q'+xEnd+' '+y0+' '+xEnd+' 259 C'+xEnd+' 334 '+right+' 337 '+right+' 365 L'+right+' 386 C'+right+' 426 507 435 577 426 '
+  }else shaft+='Q386 399 433 417 T577 426 '
+  shaft+='Q740 402 855 432 L855 560 Q600 524 385 556 Q180 526 -10 559 Z'
+  path(shaft,null,'#3fadaa',14,.11+excitation*.33)
+  const cyt=path(shaft,grad(400,190,375,551,'#286561','#17424a','#12343f','#133b45','#12303a'),'#6fc6bb',2.6,.98)
+
+  clipped(cyt,()=>{
+    dust(455,0,410,840,139,ink.nerve,1.3,.24)
+    dust(325,292,185,243,235,'#b3e4dd',1.25,.25)
+    halo(406,246,155,ink.nerve,.05+.25*energy+.44*excitation)
+    halo(419,350,112,'#f4734e',.19*(1-energy))
+    for(let i=0;i<5;i++){
+      const y=449+i*20
+      path('M-3 '+y+' C165 '+(y-28)+' 239 '+(y+19)+' 453 '+(y-1)+' S676 '+(y-26)+' 852 '+(y-3),null,'#74cbb9',2.4,.40)
+    }
+    for(let i=0;i<65;i++){
+      const x=frac(i*.163+t*.004)*835,y=443+(i%5)*20-8*sin(x/75)
+      const off=!removed&&snoise(i+136)<s[S_tauD]+s[S_tauP]&&x>198&&x<610
+      form(x+(off?10*cos(t+i):0),y-(off?90*snoise(i+19)+5*sin(t+i):0),off?5.4:5,off?2.9:2.1,off?ink.red:ink.violet,.94,off?i+t*.75:-.17)
+    }
+    if(!removed){
+      const fil=Math.round(6+actin*24)
+      for(let i=0;i<fil;i++){
+        const d=(snoise(i)-.5)*1.8
+        const cx=412+d*neck,tx=412+105*d,ty=221+snoise(i+152)*76
+        path('M'+cx+' 433 C'+(cx+12*sin(i))+' 364 '+cx+' 359 '+tx+' '+ty,null,'#58d4c3',1.3,.15+.15*actin)
+        line(tx,ty,tx+18*sin(i),ty-29,ink.nerve,1.6,.24)
+      }
+      for(let i=0;i<100*energy;i++){
+        const q=frac(snoise(i+348)+.09*t),x=411+sin(i+q*7)*(q<.53?neck*.85:90),y=445-q*225
+        form(x,y,1.93,2.4,ink.nerve,.31+.4*snoise(i+410),i+t)
+      }
+      const particles=6+Math.min(115,Math.round(ca*36+nano*3))
+      for(let i=0;i<particles;i++){
+        const q=frac(i*.213+t*.64),x=416+(2*snoise(i)-1)*(64+65*q)+8*sin(i+q*11),y=y0+10+q*(i%2?124:91)
+        form(x,y,2.3,2.3,'#bfdfff',.43+.56*(1-q))
+        if(i%3===0)halo(x,y,7,'#77caff',.5)
+      }
+      for(let i=0;i<Math.floor(32*s[S_tauD]);i++){
+        const x=414+(snoise(i)-.5)*120,y=295+55*cos(i+1.1*t)
+        form(x,y,5,2.2,ink.red,.91,t+i)
+      }
+      // Smooth ER and the contact region with a shaft mitochondrion.
+      filament('M418 432 C383 389 442 374 422 332 S353 319 362 289 C372 265 403 299 442 289 C481 281 461 268 480 252','#9799ed',7,.72)
+      filament('M417 364 Q404 325 465 321 T496 292','#a39ee9',5,.68)
+    }
+    let mito='M311 473 C300 448 341 434 373 446 C405 464 422 438 454 444 Q502 452 482 484 C461 506 423 478 385 497 Q338 511 311 473Z'
+    halo(391,469,111,'#f6a365',.17+.28*energy)
+    path(mito,grad(314,467,477,452,'#724548','#9b5240','#9c5844','#764552'),'#ffb672',2.8,.99)
+    path('M326 471C317 449 338 445 348 476S363 482 358 466S369 454 382 478S398 474 396 463S410 456 420 476S436 478 433 463S452 449 454 465S474 477 470 461',null,'#ffcb8c',4,.68+.31*energy)
+    path('M328 450 Q346 439 373 448 T419 450 Q457 437 477 457',null,'#ffdb95',2,.95)
+    filament('M277 472 Q301 426 349 429 C371 430 405 447 429 433 Q479 413 513 459','#a39ced',6,.87)
+    for(let i=0;i<6;i++)line(368+i*11,435+3*sin(i),368+i*11,443+4*sin(i),ink.gold,1.5,.87)
+    halo(frac(t*E*.057)*1010-90,442,90,ink.nerve,.13+excitation*.38)
+  })
+
+  if(!removed){
+    // Receptor lanes, local clustering and the inner/outer membrane markers.
+    const delta=25*model.p[P_shear]*amplitude
+    form(413+delta,212,98,15,'#87ead4',.09+.18*cond)
+    for(let i=0;i<118;i++){
+      const condensed=snoise(i*3+9)<cond
+      const x=414+delta+87*(snoise(i+291)*2-1)+(condensed?0:8*sin(i+t))
+      const y=212+9*sin(i)+(condensed?0:84*snoise(i)+4*sin(t*1.6+i))
+      form(x,y,3,2,i%2?ink.nerve:ink.cold,condensed?.8:.22,i/4)
+    }
+    for(let i=0;i<13;i++){
+      let x=325+i*15+delta,y=y0-3+.00029*(x-414)**2
+      const nmda=i%4===0
+      const live=nmda?snoise(i+57)<cond:snoise(i+13)<unit(s[S_syn]/.60)
+      if(!live){
+        const q=frac(i*.79+t*.038)
+        form(x+5*sin(i+t),230+35*q,4,5,ink.nerve,.4,.4)
+        continue
+      }
+      const col=nmda?ink.sky:ink.nerve
+      path('M'+(x-5)+' '+(y-5)+' l3 5v10m'+4+' 0v-10l3-5',null,col,3,.94)
+      if(nmda)halo(x,y+3,18,col,unit(nano*.054))
+    }
+    const outer=ps*1.40
+    for(let side of [-1,1]){
+      for(let i=0;i<40;i++){
+        const a=-1.05+i*.058
+        const rise=unit(.5+25*(outer-snoise(243+i+side*77)))
+        const rad=119-dx+rise*15
+        const px=414+side*rad*cos(a),py=263+(68+rise*18)*sin(a)
+        let col=rise>.5?(z>.72?ink.red:ink.gold):ink.sky
+        form(px,py,2.95,2.95,col,.36+.60*rise)
+        line(px,py,px-4*side*cos(a),py-4*sin(a),col,1.3,.52)
+        if(rise>.5&&snoise(142+i+side*92)<tag){
+          path('M'+px+' '+py+'l'+side*6+' -7l'+side*9+' -1m'+(-side*9)+' 1l2 -7',null,ink.rose,1.8,.89)
+          halo(px,py,12,ink.gold,.33)
+        }
+      }
+    }
+    for(let i=0;i<Math.floor(34*s[S_shield]);i++){
+      let x=472+10*i,y=330-8*i
+      path('M'+x+' '+y+'q5 -7 11 -2l-3 9h-5Z','#1b716c','#8df6d6',1.25)
+    }
+  }
+  // Extracellular Aβ motifs. Bound fraction and free pool are independent.
+  const free=unit(row.ab/(row.ab+40))
+  for(let i=0;i<Math.round(63*free+17*amplitude);i++){
+    const bound=i<Math.round(17*amplitude),side=i%2===0?1:-1
+    let x,y
+    if(bound){
+      const theta=-.83+1.87*snoise(i+5)
+      x=414+side*(135-dx)*cos(theta);y=255+102*sin(theta)
+    }else{
+      x=414+side*(157+151*snoise(i+118))+14*cos(t*.62+i)
+      y=52+300*snoise(94+i)+9*sin(t*.71+i)
+    }
+    halo(x,y,14,ink.red,.18)
+    for(let k=0;k<4;k++)form(x+3.45*cos(k*1.8+t*.31),y+3.45*sin(k*1.8+t*.31),2.65,2.4,k%2?'#ff8b76':'#ffb292',.92)
+  }
+  // A glial branch patrols the edge before its progress variable advances.
+  const meet=removed?.71:unit(.12+z*.74+.28*tag)
+  const tipX=681-131*meet+4*sin(1.11*t),tipY=170+108*meet+5*cos(t)
+  const hue='#e18dab'
+  filament('M844 82 Q794 83 758 132 Q704 203 '+tipX+' '+tipY,hue,17,.92)
+  filament('M765 122 Q733 92 759 38 T719 -9',hue,10)
+  filament('M803 116 Q765 178 790 205 T847 260',hue,8)
+  filament('M738 148 Q670 112 625 68 L624 6',hue,6)
+  filament('M656 103 Q694 75 679 31',hue,4)
+  for(let i=0;i<6;i++){
+    const theta=i*.62-1.6
+    let ex=tipX-12-(19+25*meet)*cos(theta),ey=tipY+45*sin(theta)
+    filament('M'+(tipX+19)+' '+(tipY-8)+' Q'+(tipX-6)+' '+(tipY+19*sin(theta))+' '+ex+' '+ey,hue,3+i%2,.87)
+  }
+  form(798,98,29,25,'#552f4b',.96,-.44,hue,1.5)
+  form(805,93,13,16,'#a44f76',.8,.68)
+  halo(tipX,tipY,45,hue,.17+.28*tag)
+
+  // PV terminal apposed to the shaft.
+  const violet=ink.violet
+  filament('M855 286 Q806 274 774 306 Q735 340 695 350 T653 385',violet,18)
+  filament('M767 312 Q814 355 866 335',violet,7)
+  const pv=path('M610 404 C600 377 637 366 646 366 Q676 361 691 381 C717 402 679 410 657 410 Q619 418 610 404Z',
+    grad(668,360,659,416,'#392c56','#654887','#674f92'),violet,2)
+  clipped(pv,()=>{
+    for(let i=0;i<13;i++)form(627+(i%5)*11,381+10*Math.floor(i/5)+2*sin(t+i),4.3,4.4,'#423360',.95,0,violet,1)
+  })
+  for(let i=0;i<Math.floor(I*3.5);i++){
+    let q=frac(t*.64+i*.469)
+    form(630+snoise(83+i)*53,411+q*9,2,2,violet,.33+.5*firePV)
+  }
+  halo(653,401,61,violet,.17+firePV*.52)
+  if(removed){
+    form(409,272,99,69,'#102232',.5)
+    c.save();c.setLineDash([6,6])
+    form(409,272,99,69,null,.7,0,'#da9a9a',1.8)
+    c.restore()
+    c.font='600 19px system-ui';c.fillStyle='#ffb7a3';c.textAlign='center';c.fillText('Contact lost',409,270)
+    c.font='14px system-ui';c.fillStyle='#b8c5d1';c.fillText('No further probe',409,293)
+  }
+  label('Release site',21,77,354,148,'#9bddd4')
+  label('Astrocyte',21,139,177,167,'#a2c6ff')
+  label('Microglia',817,58,722,125,'#efabc3','right')
+  label('PV terminal',817,370,689,384,'#c7b5ff','right')
+  if(!removed){
+    label('PSD cluster',21,306,336,213,'#a2eddd','left',true)
+    label('Spine neck',21,379,left,373,'#c3ddd7')
+    if(amplitude>.01||free>.01)label('Aβ oligomers',817,185,551,194,ink.red,'right',true)
+    label(tag>.28&&!small?'PS + C1q tag':'Outer PS',817,260,543,258,ink.gold,'right')
+    label('Ca²⁺',21,257,311,271,ink.sky,'left',true)
+    label('CD47 brake',817,327,519,317,'#a7f2d8','right',true)
+  }
+  label('Mitochondrion',21,483,322,474,'#ffd3a0')
+  label('ER contact',817,473,493,444,'#cac4ff','right')
+  label('Tau',817,523,553,512,'#e1cfff','right',true)
+  c.textAlign='left';c.fillStyle='#b7d9de'
+  c.font='500 '+(small?18:13)+'px ui-monospace, monospace'
+  c.fillText(removed?'PROBE OFF':'PROBE  '+(testIndex*.05).toFixed(1)+' ms',21,29)
+  if(!removed){
+    if(labels&&!small){
+      c.textAlign='center';c.fillStyle='#d5fff3'
+      c.font='600 14px system-ui';c.fillText('ATP',411,354)
+      form(411,363,17,2,'#0e3341',.84);line(395,363,395+32*energy,363,ink.nerve,3)
+    }
+  }
+  if(model.n>1){
+    const y=520
+    for(let i=0;i<model.n;i++){
+      const q=26+20*i,ix=SN*i
+      const color=row.x[ix+S_lost]?'#ff8b76':row.x[ix+S_outer]>.10?ink.gold:ink.nerve
+      form(q,y,6,6,color,.94,0,i===model.idx?'white':null,2)
+    }
+  }
+}
+
+const $=id=>document.getElementById(id)
+const textAt=(id,str)=>{if($(id).textContent!==str)$(id).textContent=str}
+const percent=v=>(100*v).toFixed(1)+'%',nice=(x,k=2)=>Number(x).toFixed(k)
+const preset={
+  wash:['Tag and release','Can a warning fade?','Can a tagged spine recover?',24,'Watch the amber lipids','After one day of exposure, the bath clears. A surface warning can linger while transmission recovers. Gain compares this contact with its own starting response.'],
+  health:['Healthy LTP','Strengthening a contact','A brief train strengthens the contact',.91667,'Test the response after induction','A five-minute train engages the calcium-sensitive plasticity switch. Gain above 100% indicates a stronger response to the same input.'],
+  fast:['C · Fast offset','Direct channel response','C · The fast response',.10,'Read the direct response','The direct component depends only on occupied binding sites. Compare the outward and return paths in the loop. Binding takes time, even when the response to occupancy is immediate.'],
+  pause:['A · Delayed return','90-day pause and restart','A · A delayed return',91.5*24,'Compare the same occupancy twice','The bath clears rapidly on restart. Receptor availability and tau can lag behind. The loop compares the response at equal unoccupied fractions. Playback expands the first days after restart.'],
+  loss:['B · Structural loss','12 contacts in one circuit','B · When structure is lost',90*24,'Switch among the twelve contacts','At the model’s absorbing boundary, the same connection cannot return. Restart can protect surviving contacts. Each dot marks one contact in the shared circuit.'],
+  dual:['Quiet spine, fast circuit','Excitation and inhibition','A quiet synapse in an active circuit',72,'Compare gain with excitatory rate','Weak local transmission can coexist with higher network activity. PV inhibition and extrasynaptic drive also control E. The mean rate alone cannot demonstrate bursts.'],
+  energy:['Energy cliff','A tight neck under load','When supply falls behind',72,'Widen the neck and replay','ATP must move through the neck or be made locally. Compare the ATP level at 72 hours with a wider neck. This drop is steep and continuous. The irreversible step belongs to the removal rule.'],
+  pair:['Two neighbors','Change only the neck','One branch, two different fates',804,'Two contacts share one circuit','Only the first neck radius changes. The second stays at 75 nm. Follow both removal scores before switching the visible contact.'],
+  rescue:['Rescue order','Immune brake ⇄ PV support','Does the order of two actions matter?',49,'The two paths start in exactly the same state','The first path applies the immune brake for 24 hours, then supports PV cells for 24 hours. The other path reverses them. Both then wash for 28 days. Keeping a contact alive and restoring all six electrical tests can take different lengths of time.']
+}
+const ops={
+  coop:['Sharper calcium switch','Steepen the lipid response'],
+  transducer:['Curvature sensor','Couple bending to scrambling'],
+  valve:['Neck valve','Restrict ATP exchange'],
+  proof:['Glial checkpoint','Delay recognition at ATP cost'],
+  tether:['Organelle tether','Add local oxidative support'],
+  shear:['Nanocolumn shear','Offset release and receptors']
+}
+const plots=[
+ ['vm','Membrane voltage','#73e1d0','mV'],['ca','Spine Ca²⁺','#87baff','µM'],
+ ['atp','Local ATP','#70e7c2','mM'],['outer','Outer PS','#ffcd76','%'],
+ ['tau','Detached tau','#ff9d87','%'],['psd','PSD integrity','#92d5e6','%'],
+ ['ei','E / I rate','#73e1d0','Hz'],['loop','Response loop','#ffcc7b','']
+]
+let cfg=baseConfig('wash'),full=null,view=null,frame=0,playing=false,showLabels=true,generation=0
+let wantReduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+let lastTime=0,motion=0,nextProbe=0,frozenProbe=null,lastFrame=-1,dirty=true,timer=0
+let otherPath=false,probeEpoch=-1,focus=0,pausedWhileReading=false
+const controls=['level','radius','reserve','gaba']
+for(let [id,[name,byline]] of Object.entries(preset)){
+  const btn=document.createElement('button')
+  btn.type='button';btn.className='scenario';btn.dataset.id=id
+  btn.innerHTML='<span class="num">'+String($('steps').children.length+1).padStart(2,'0')+'</span><span><b>'+name+'</b><small>'+byline+'</small></span>'
+  btn.onclick=()=>loadCase(id);$('steps').append(btn)
+}
+for(let [key,[name,msg]] of Object.entries(ops)){
+  const btn=document.createElement('button');btn.className='option';btn.dataset.key=key
+  btn.innerHTML='<b>'+name+'</b><small>'+msg+'</small>'
+  btn.onclick=()=>{
+    cfg.toggles=cfg.toggles.includes(key)?cfg.toggles.filter(s=>s!==key):[...cfg.toggles,key]
+    updateSettings();recalculate()
+  }
+  $('toggles').append(btn)
+}
+for(let [id,title,col,units] of plots){
+  if(id==='vm'||id==='atp'){
+    const sub=document.createElement('div');sub.className='probesplit'
+    sub.innerHTML=id==='vm'?'<span>Electrical probe</span><span>0 – 20 ms</span>':'<span>Remodeling</span><span>Experiment time</span>'
+    $('plots').append(sub)
+  }
+  const el=document.createElement('div');el.className='trace '+id
+  el.innerHTML='<div class="statline"><span>'+title+'</span><output id="out-'+id+'"></output></div><canvas id="plot-'+id+'" role="img" aria-label="'+title+' '+units+'"></canvas>'+(id==='loop'?'<small id="loopKey">Gain vs. unoccupied sites</small>':'')
+  $('plots').append(el);$('out-'+id).style.color=col
+}
+
+function graph(id,x,lines,scaleY,idx,alpha=.12){
+  const cv=$('plot-'+id),[w,h,c]=sizeCanvas(cv)
+  if(w<1||h<1)return
+  c.setTransform(cv.width/w,0,0,cv.height/h,0,0);c.clearRect(0,0,w,h)
+  const bot=h-(id==='loop'?16:5),top=6
+  c.lineWidth=.85;c.strokeStyle='#253240'
+  for(let i=0;i<5;i++){
+    const a=3+i*(w-6)/4;c.beginPath();c.moveTo(a,top);c.lineTo(a,bot);c.stroke()
+  }
+  for(let i=0;i<3;i++){
+    const b=top+(bot-top)*i/2;c.beginPath();c.moveTo(3,b);c.lineTo(w-3,b);c.stroke()
+  }
+  const finite=x.filter(Number.isFinite)
+  if(!finite.length){
+    c.fillStyle='#9dadbf';c.textAlign='center';c.font='11px system-ui';c.fillText('Contact removed',w/2,h/2+4)
+    return
+  }
+  let xlo=Math.min(...finite),xhi=Math.max(...finite)
+  if(xhi-xlo<1e-8){xlo-=.005;xhi+=.005}
+  const X=value=>3+(w-6)*(value-xlo)/(xhi-xlo),Y=value=>bot-(bot-top)*(value-scaleY[0])/(scaleY[1]-scaleY[0])
+  if(id!=='loop'&&Number.isFinite(x[idx])){
+    const cursor=X(x[idx]);c.beginPath();c.moveTo(cursor,top-5);c.lineTo(cursor,bot+4)
+    c.lineWidth=1;c.strokeStyle='#7192a6';c.stroke()
+  }
+  for(const [values,color] of lines){
+    c.lineCap=c.lineJoin='round'
+    for(let k=0;k<2;k++){
+      if(k===0&&!alpha)continue
+      c.beginPath();let fresh=true
+      for(let j=0;j<=(k?idx:values.length-1);j++){
+        let a=x[j],b=values[j]
+        if(!Number.isFinite(a)||!Number.isFinite(b)){fresh=true;continue}
+        if(fresh){c.moveTo(X(a),Y(b));fresh=false}
+        else c.lineTo(X(a),Y(b))
+      }
+      c.lineWidth=k?1.9:1.55;c.globalAlpha=k?1:alpha
+      c.strokeStyle=color;c.stroke();c.globalAlpha=1
+    }
+    if(Number.isFinite(values[idx])&&Number.isFinite(x[idx])){
+      c.beginPath();c.arc(X(x[idx]),Y(values[idx]),3,0,Math.PI*2);c.fillStyle=color;c.fill()
+    }
+  }
+  if(id==='loop'){
+    c.font='10px ui-monospace, monospace';c.fillStyle='#b9ccdc'
+    c.textAlign='left';c.fillText(nice(xlo*100,1)+'%',6,h-2)
+    c.textAlign='right';c.fillText(nice(xhi*100,1)+'%',w-6,h-2)
+  }
+}
+function axes(arr,lo,hi){
+  let a=lo,b=hi
+  for(const x of arr)if(Number.isFinite(x)){a=Math.min(a,x);b=Math.max(b,x)}
+  if(b-a<.0005){a-=.002;b+=.002}
+  return [a,b]
+}
+function buildPlots(q){
+  const rows=q.rows,curves={},time=rows.map(r=>r.clock),E=rows.map(r=>r.a[S_eRate]),I=rows.map(r=>r.a[S_iRate])
+  const pick=fn=>rows.map(r=>r.a[S_lost]?null:fn(r))
+  const v=row=>row.a[S_direct],direct=q.cfg.id==='fast'
+  let response=pick(direct?v:r=>r.gain)
+  curves.atp=[time,[[pick(r=>r.a[S_atp]),plots[2][2]]],[0,Math.max(2.15,...pick(r=>r.a[S_atp]))]]
+  curves.outer=[time,[[pick(r=>r.a[S_outer]),plots[3][2]]],[0,Math.max(.35,...pick(r=>r.a[S_outer]))]]
+  curves.tau=[time,[[pick(r=>r.a[S_tauP]+r.a[S_tauD]),plots[4][2]]],[0,1]]
+  curves.psd=[time,[[pick(r=>r.a[S_psd]),plots[5][2]]],[0,1]]
+  curves.ei=[time,[[E,plots[6][2]],[I,ink.violet]],[0,Math.max(5,...E,...I)*1.06]]
+  const limits=axes(response,1,1)
+  curves.loop=[pick(r=>r.unbound),[[response,plots[7][2]]],[limits[0]-.02,limits[1]+.04]]
+  return curves
+}
+function showPlots(q,idx){
+  let r=q.rows[idx],lost=r.a[S_lost],s=r.a
+  for(let k in q.charts)graph(k,...q.charts[k],idx,k==='loop'?0:.20)
+  textAt('out-atp',lost?'—':nice(s[S_atp])+' mM')
+  textAt('out-outer',lost?'—':percent(s[S_outer]))
+  textAt('out-tau',lost?'—':percent(s[S_tauD]+s[S_tauP]))
+  textAt('out-psd',lost?'—':percent(s[S_psd]))
+  $('out-ei').innerHTML=nice(s[S_eRate],1)+' <span style="color:#c0aaff">/ '+nice(s[S_iRate],1)+' Hz</span>'
+  const direct=q.cfg.id==='fast'
+  textAt('out-loop',lost?'—':percent(direct?s[S_direct]:r.gain))
+  textAt('loopKey',(direct?'Direct factor':'Gain')+' vs. unoccupied sites')
+}
+function electricalPlots(w,j){
+  let x=w?w.v.map((_,i)=>i):[]
+  const m=w?w.v:[],ca=w?w.c:[]
+  graph('vm',x,[[m,plots[0][2]]],axes(m,-80,44),j,.36)
+  graph('ca',x,[[ca,plots[1][2]]],axes(ca,0,.38),j,.36)
+  textAt('out-vm',w?nice(m[j],1)+' mV':'—')
+  textAt('out-ca',w?nice(ca[j],3)+' µM':'—')
+}
+
+function timeLabel(q,row){
+  if(q.pausing)return 'Day '+nice(row.clock/24,Number.isInteger(row.clock/24)?0:Math.abs(row.clock/24-90)<.2?4:2)
+  if(q.cfg.id==='fast')return nice(row.clock*60,1)+' min'
+  if(row.clock>=240&&q.cfg.id!=='rescue')return nice(row.clock/24,1)+' d'
+  return nice(row.clock,q.cfg.id==='health'?2:1)+' h'
+}
+function mainReadouts(q,row){
+  let s=row.a,removed=!!s[S_lost],id=q.cfg.id
+  textAt('clock',timeLabel(q,row))
+  textAt('segment',id==='rescue'&&otherPath?({'Immune brake first':'PV support first','PV support second':'Immune brake second'}[row.label]||row.label):row.label)
+  textAt('vLoad',nice(row.ab,row.ab<10?2:0)+' nM')
+  textAt('vGain',percent(row.gain))
+  textAt('vE',nice(s[S_eRate],1)+' Hz')
+  textAt('m4',q.n>2?'Surviving':'Removal')
+  $('testDrive').hidden=id!=='dual'
+  $('testReturn').hidden=id!=='pause'
+  textAt('vProgress',q.n>2?row.alive+' / '+q.n:removed?'Lost':percent(s[S_progress]))
+  $('time').value=row.j
+  $('time').setAttribute('aria-valuetext',timeLabel(q,row))
+  function status(x){
+    if(x[S_lost])return 'lost'
+    return percent(x[S_progress])+' removal'
+  }
+  let comp=''
+  if(id==='rescue'){
+    if(q.unavailable)comp='This exposure never reached an accessible late state during 21 days.'
+    else{
+      const primary=otherPath?row.b:s,reverse=otherPath?s:row.b
+      const clockTarget=nice(q.trigger,2)+' h'
+      comp='Trigger at '+clockTarget+' · Removal progress'
+      $('fb').value=primary[S_progress];$('rb').value=reverse[S_progress]
+      textAt('fo',primary[S_lost]?'Lost':percent(primary[S_progress]))
+      textAt('ro',reverse[S_lost]?'Lost':percent(reverse[S_progress]))
+      const lock=q.cfg.level===50&&q.cfg.gaba===1&&q.cfg.reserve===1&&q.cfg.radius===50&&!q.cfg.toggles.length&&!q.cfg.baseline&&!q.cfg.scaffold&&!q.cfg.mobility
+      textAt('forkNote',lock?'Stored six-test follow-up for immune first. Largest deviation at day 14 was '+percent(VECTORS.reversal[0])+', falling to '+percent(VECTORS.reversal[1])+' at day 28.':'Custom run. The two bars track structural fate. Use the paired pulse to test surviving contacts.')
+    }
+  }else if(id==='pair'){
+    comp=nice(q.m[M_radius]*1000,0)+' nm · '+status(s)+'<i>Neighbor · '+status(row.b)+'</i>'
+  }else if(q.pausing){
+    comp='Agent activity '+percent(row.agent)+'<span>Intact contacts '+row.alive+' / '+q.n+'</span>'
+    if(id==='pause'&&row.b){
+      const fmt=x=>(x>0?'+':'')+(100*x).toFixed(2)+' pp'
+      const effect=row.gain-row.b[S_viability]/row.pre
+      comp+='<span>Gain vs continued pause '+fmt(effect)+'</span>'
+      if(Number.isFinite(q.reference))comp+='<span>vs early pause '+fmt(row.gain-q.reference)+'</span>'
+    }
+  }else if(id==='energy'&&!removed){
+    comp='Pump '+percent(s[S_pump]/q.base[S_pump])+'<span>Inward lipid transport '+percent(s[S_flipDrive]/q.base[S_flipDrive])+'</span>'
+  }else if(id==='dual'){
+    comp='E rate '+nice(s[S_eRate]/q.base[S_eRate])+'× start<span>PV support '+percent(s[S_pvSupport])+'</span>'
+  }else if(!removed&&id==='wash'){
+    comp='Complement tag '+percent(s[S_comp])+'<span>Outer PS '+percent(s[S_outer])+'</span>'
+  }else if(id==='fast'&&!removed)comp='Direct factor '+percent(s[S_direct])+'<span>Synaptic receptors '+percent(row.rec)+'</span>'
+  if(removed&&id!=='rescue'&&id!=='pair')comp+='<i>Removed at '+nice(s[S_death]-(q.pausing?28*24:0),1)+' h</i>'
+  $('comparison').innerHTML=comp
+}
+function updateSettings(){
+  for(let k of controls)$(k).value=cfg[k]
+  for(let btn of $('steps').children)btn.setAttribute('aria-pressed',String(btn.dataset.id===cfg.id))
+  for(let btn of $('toggles').children)btn.setAttribute('aria-pressed',String(cfg.toggles.includes(btn.dataset.key)))
+  $('regime').value=cfg.scaffold?'structure':cfg.baseline?'initial':cfg.mobility?'mobility':'locked'
+  textAt('neckLabel',cfg.id==='loss'?'Neck scale':cfg.id==='pair'?'Neck 1 radius':'Neck radius')
+  textAt('oRadius',cfg.id==='loss'?nice(cfg.radius/50)+'×':cfg.radius+' nm')
+  textAt('oLevel',cfg.level+' nM')
+  textAt('oReserve',nice(cfg.reserve)+'×');textAt('oGaba',nice(cfg.gaba)+'×')
+}
+function playingNow(v){
+  playing=v
+  $('play').setAttribute('aria-label',v?'Pause simulation':'Play simulation')
+  $('play').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(v?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 3v18l15-9z')+'"/></svg>'
+  dirty=true
+}
+function displayFocus(i=0){
+  focus=i;view=selectContact(full,focus)
+  if(view.cfg.id==='pause'){
+    const vals=[17.5,25.5].map(day=>view.rows.find(r=>Math.abs(r.clock-day*24)<1e-6).gain)
+    view.reference=(vals[0]+vals[1])/2
+  }
+  const fork=view.cfg.id==='rescue'&&!view.unavailable
+  $('fork').hidden=!fork
+  if(otherPath&&fork){
+    view.rows=view.rows.map(r=>({...r,a:r.b,b:r.a,gain:r.b[S_viability]/r.pre,unbound:1-r.b[S_occ]}))
+  }
+  $('mainArm').setAttribute('aria-pressed',String(!otherPath))
+  $('otherArm').setAttribute('aria-pressed',String(otherPath))
+  view.charts=buildPlots(view)
+  $('focus').hidden=full.n===1
+  $('focus').innerHTML=Array.from({length:full.n},(_,i)=>'<option value="'+i+'">Spine '+(i+1)+'</option>').join('')
+  $('focus').value=focus;lastFrame=-1;probeEpoch=-1;dirty=true
+}
+function seekTime(value){
+  if(!view)return
+  frame=Math.max(0,Math.min(view.rows.length-1,value));playingNow(false)
+  dirty=true;nextProbe=0
+}
+function jump(){
+  if(!view)return
+  const target=preset[view.cfg.id][3]
+  let i=view.rows.findIndex(q=>q.clock>=target-1.e-5)
+  seekTime(i<0?view.rows.length-1:i)
+}
+function recalculate(reset=false){
+  clearTimeout(timer)
+  const ticket=++generation
+  let reuse=!reset&&view&&view.cfg.id===cfg.id
+  const fraction=reuse?frame/(view.rows.length-1):0,go=reuse?playing:!wantReduced
+  const run=simulate({...cfg,toggles:[...cfg.toggles]})
+  $('loading').hidden=false
+  function work(){
+    if(ticket!==generation)return
+    let start=performance.now(),q
+    try{
+      do{q=run.next()}while(!q.done&&performance.now()-start<13)
+    }catch(error){textAt('loading','Could not solve this combination. Try Reset.');throw error}
+    if(!q.done){requestAnimationFrame(work);return}
+    full=q.value;displayFocus(reuse?Math.min(focus,full.n-1):0)
+    frame=fraction*(view.rows.length-1)
+    if(!reuse&&wantReduced)frame=Math.round(.28*(view.rows.length-1))
+    $('time').max=view.rows.length-1
+    textAt('start',timeLabel(view,view.rows[0]))
+    textAt('end',timeLabel(view,view.rows.at(-1)))
+    textAt('units',['wash','rescue','health','fast','pause','energy'].includes(cfg.id)?'Event-expanded':'Elapsed time')
+    textAt('sceneTitle',preset[cfg.id][2])
+    textAt('sliceId','EXP '+String(Object.keys(preset).indexOf(cfg.id)+1).padStart(2,'0'))
+    textAt('prompt',preset[cfg.id][4]);textAt('note',preset[cfg.id][5]+(cfg.id==='energy'?' The energy trace uses an averaged demand law. The selected model misses the pump and flippase cutoffs when individual spikes are resolved.':'')+(cfg.id==='pause'?' After restart compare gain against continuing the pause and against its earlier average. pp means percentage points.':'')+(cfg.mobility?' The mobility test lowers effective ATP diffusion to '+VECTORS.mobility+' µm²/s.':'')+(cfg.scaffold?' The scaffold variant changes the stress response and relaxation rates across every experiment.':''))
+    textAt('tierTag',cfg.toggles.length?'Tier 2 · '+cfg.toggles.length+' optional':'Model · Tier 2')
+    $('loading').hidden=true
+    nextProbe=0;lastTime=performance.now();playingNow(go)
+  }
+  requestAnimationFrame(work)
+}
+
+function loadCase(id){
+  otherPath=false;const old=cfg
+  cfg=baseConfig(id);cfg.baseline=old.baseline;cfg.scaffold=old.scaffold;cfg.mobility=old.mobility
+  updateSettings();recalculate(true)
+}
+function anim(time){
+  requestAnimationFrame(anim)
+  if(!view||!$('loading').hidden)return
+  const elapsed=Math.max(0,Math.min(.10,(time-lastTime)*.001))
+  if(elapsed<1/38&&!dirty)return
+  lastTime=time
+  if(!dirty&&!playing&&wantReduced)return
+  if(!wantReduced||playing)motion+=elapsed
+  if(playing){
+    frame+=elapsed*Number($('speed').value)*(view.rows.length-1)/27
+    if(frame>=view.rows.length-1){frame=view.rows.length-1;playingNow(false)}
+  }
+  const i=Math.round(frame),r=view.rows[i],isLost=!!r.a[S_lost]
+  if(isLost){frozenProbe=null;probeEpoch=-1}
+  else if(!frozenProbe||dirty||(probeEpoch!==i&&(time>=nextProbe||!playing))){
+    frozenProbe=electricalProbe(r.a,view.m,view.p,$('probe').value==='paired')
+    nextProbe=time+110;probeEpoch=i
+  }
+  if(lastFrame!==i||dirty){
+    showPlots(view,i);mainReadouts(view,r)
+    lastFrame=i;dirty=false
+  }
+  const j=wantReduced&&!playing?100:Math.floor(frac(motion/3.6)*401)
+  electricalPlots(frozenProbe,j)
+  scopeScene($('scene'),view,r,frozenProbe,motion,j,showLabels)
+}
+for(const k of controls){
+  $(k).oninput=()=>{
+    cfg[k]=Number($(k).value);updateSettings();clearTimeout(timer)
+    timer=setTimeout(()=>recalculate(),85)
+  }
+}
+$('mainArm').onclick=()=>{otherPath=false;displayFocus(0)}
+$('otherArm').onclick=()=>{otherPath=true;displayFocus(0)}
+$('again').onclick=()=>{seekTime(0);playingNow(true)}
+$('play').onclick=()=>{
+  if(!view)return
+  if(frame>=view.rows.length-1)frame=0
+  playingNow(!playing)
+}
+$('focus').onchange=()=>displayFocus(+$('focus').value)
+$('time').oninput=()=>seekTime(Number($('time').value))
+$('jump').onclick=jump
+$('reset').onclick=()=>{cfg.baseline=false;cfg.scaffold=false;cfg.mobility=false;loadCase(cfg.id)}
+$('regime').onchange=()=>{cfg.baseline=$('regime').value==='initial';cfg.scaffold=$('regime').value==='structure';cfg.mobility=$('regime').value==='mobility';recalculate()}
+$('labels').onclick=()=>{showLabels=!showLabels;$('labels').setAttribute('aria-pressed',String(showLabels));dirty=true}
+$('probe').onchange=()=>{dirty=true;nextProbe=0}
+$('openGuide').onclick=()=>{pausedWhileReading=playing;playingNow(false);$('guide').showModal()}
+$('guide').onclose=()=>playingNow(pausedWhileReading)
+window.addEventListener('keydown',e=>{
+  if(e.code==='Space'&&document.activeElement===document.body&&!$('guide').open){e.preventDefault();$('play').click()}
+})
+window.addEventListener('resize',()=>{dirty=true})
+window.addEventListener('pageshow',()=>{dirty=true})
+// The audit uses the numerical entry points, never a table of canned traces.
+window.sliceLab={baseConfig,solveNow,selectContact,electricalProbe,current:()=>view,index:()=>Math.round(frame)}
+updateSettings()
+recalculate(true)
+requestAnimationFrame(anim)
+
+// Two fixed counterexamples. All seven measurements come from live dynamics.
+const contrastNames=['Bound tau','Scaffold','Synaptic AMPA','Gain','Outer PS','Tag','Tau − scaffold']
+const twinSeeds=VECTORS.twins.map(a=>{
+  const p=copyVec(a),m=copyVec(VECTORS.m),ref=copyVec(VECTORS.s)
+  advance_slice(ref,m,copyVec(VECTORS.u),p,TABLE,1,.1,2400)
+  ref[S_time]=0
+  return {p,m,ref}
+})
+function compareInputs(level,hours,timed){
+  return twinSeeds.map(({p,m,ref})=>{
+    const start=ref.slice(),end=ref.slice(),u=copyVec(VECTORS.u),dt=.025,ticks=Math.round(hours/dt)
+    if(timed)advance_slice(start,m,u,p,TABLE,1,dt,ticks)
+    u[C_abeta]=level
+    advance_slice(end,m,u,p,TABLE,1,dt,ticks)
+    if(end[S_lost])return {lost:true,when:end[S_death]}
+    const v=[S_tauBound,S_psd,S_syn,S_viability].map(k=>end[k]/start[k])
+    v.push(end[S_outer],end[S_comp],v[0]-v[1])
+    return {lost:false,values:v}
+  })
+}
+function makeComparison(){
+  const table=$('cutTable')
+  table.innerHTML='<span>Readout</span><span></span><b class="leftVal">Tau</b><b class="rightVal">Scaffold</b>'
+  for(let i=0;i<contrastNames.length;i++){
+    table.insertAdjacentHTML('beforeend','<span>'+contrastNames[i]+'</span><div class="rail"><i class="leftVal" id="aBar'+i+'"></i><i class="rightVal" id="bBar'+i+'"></i></div><output class="leftVal" id="aVal'+i+'"></output><output class="rightVal" id="bVal'+i+'"></output>')
+  }
+  let refresh=()=>{
+    const level=+$('testLoad').value,h=+$('testHours').value,match=$('timed').checked
+    textAt('trialLevel',level+' nM');textAt('trialHours',h+' h')
+    for(let b of $('trialButtons').children)b.setAttribute('aria-pressed',String(level===+b.dataset.load&&h===+b.dataset.hours))
+    const result=compareInputs(level,h,match)
+    const bound=Math.max(1,...result.flatMap(x=>x.lost?[0]:x.values.map(Math.abs)))
+    result.forEach(({lost,values},i)=>{
+      const symbol='ab'[i]
+      contrastNames.forEach((name,j)=>{
+        textAt(symbol+'Val'+j,lost?'Lost':nice(values[j],4))
+        $(symbol+'Bar'+j).style.width=(lost?0:100*Math.abs(values[j])/bound)+'%'
+      })
+    })
+    let msg
+    if(result.some(z=>z.lost)){
+      msg=result.map((q,i)=>['Tau','Scaffold'][i]+(q.lost?' case lost at '+nice(q.when,1)+' h.':' case retained.')).join(' ')
+    }else{
+      const gaps=result[0].values.map((a,i)=>Math.abs(a-result[1].values[i]))
+      const max=Math.max(...gaps),name=contrastNames[gaps.indexOf(max)]
+      msg=max<1e-8?'All seven readings agree to numerical precision at this setting.':name+' differs most. The gap is '+nice(max,5)+' on this scale.'
+      msg+=' '+(max<=.01?'At ±0.005 per reading, one panel could fit both.':'At ±0.005 per reading, this pair can be distinguished.')
+    }
+    textAt('separation',msg)
+  }
+  $('testHours').oninput=$('testLoad').oninput=$('timed').onchange=refresh
+  for(let b of $('trialButtons').children)b.onclick=()=>{
+    $('testLoad').value=b.dataset.load;$('testHours').value=b.dataset.hours
+    $('timed').checked=+b.dataset.hours!==24;refresh()
+  }
+  refresh()
+}
+sliceLab.compareInputs=compareInputs
+makeComparison()
+
+// Matched currents in the selected contact. One release in each trial.
+// Only the two indicated fast PV factors may be replaced during the probe.
+const evokedPrep=[0,50].map(level=>{
+  const p=copyVec([...VECTORS.p,.78,1,.66,1,1,1,1]),m=copyVec(VECTORS.m)
+  const s=copyVec(VECTORS.s),u=copyVec(VECTORS.u)
+  advance_slice(s,m,u,p,TABLE,1,.1,2400)
+  s[S_time]=0;u[C_abeta]=level
+  advance_slice(s,m,u,p,TABLE,1,.05,1440)
+  return {s,p,m}
+})
+function evokedInputs(e,pv,clamp='none'){
+  const support=evokedPrep[0].s[S_pvSupport]
+  function spikeTimes(v){
+    const t=[]
+    for(let i=1;i<v.length;i++){
+      if(v[i-1]<0&&v[i]>=0)t.push(.05*(i-1-v[i-1]/(v[i]-v[i-1])))
+    }
+    return t
+  }
+  return evokedPrep.map(({s,m,p},j)=>{
+    const sodium=j>0&&['both','sodium'].includes(clamp)?support:s[S_pvSupport]
+    const gaba=j>0&&['both','gaba'].includes(clamp)?support:s[S_pvSupport]
+    const w=electricalProbe(s,m,p,true,.0025,{e,pv,sodium,gaba})
+    return {e:spikeTimes(w.dend),pv:spikeTimes(w.pv),volt:w.dend,inh:w.pv}
+  })
+}
+function drawEvoked(){
+  const e=+$('driveE').value,pv=+$('drivePV').value,clamp=$('fixPV').value
+  textAt('driveEval',String(e))
+  textAt('drivePVval',String(pv))
+  const q=evokedInputs(e,pv,clamp)
+  let svg='<rect x="21" y="12" width="609" height="197" fill="#192b3a"/><text x="325" y="26" text-anchor="middle" fill="#a2bccf" font-size="12">Excitatory current window</text>'
+  for(let i=0;i<=100;i+=20){
+    const x=i*7
+    svg+='<path d="M'+x+' 12V209" stroke="#304050" stroke-width="1"/><text x="'+x+'" y="226" fill="#a4bdcd" font-size="13" text-anchor="middle">'+i+'</text>'
+  }
+  for(const [j,key,sig] of [[0,'e','volt'],[1,'e','volt'],[0,'pv','inh'],[1,'pv','inh']]){
+    const id=key+j
+    textAt('n_'+id,String(q[j][key].length))
+    const y=key==='e'?33+44*j:122+44*j
+    let path=''
+    for(let a=0;a<q[j][sig].length;a++){
+      path+=(a?'L':'M')+(a*.35).toFixed(2)+' '+(y+32-(q[j][sig][a]+75)*.235).toFixed(2)
+    }
+    svg+='<path d="'+path+'" stroke="'+(j?'#ffaf92':'#78dfcf')+'" stroke-width="1.45" fill="none" stroke-linejoin="round"/>'
+  }
+  $('driveGraph').innerHTML=svg
+  const delta=q[1].e.length-q[0].e.length
+  textAt('driveStatus',delta===0?'Same number of excitatory spikes.':Math.abs(delta)+(delta>0?' extra':' fewer')+' excitatory spike'+(Math.abs(delta)===1?'':'s')+' after exposure.')
+}
+let firingTimer
+function updateFiring(){
+  textAt('driveEval',$('driveE').value)
+  textAt('drivePVval',$('drivePV').value)
+  clearTimeout(firingTimer)
+  firingTimer=setTimeout(drawEvoked,90)
+}
+$('driveE').oninput=$('drivePV').oninput=$('fixPV').onchange=updateFiring
+$('driveReset').onclick=()=>{
+  $('driveE').value=7;$('drivePV').value=16;$('fixPV').value='none'
+  clearTimeout(firingTimer);drawEvoked()
+}
+$('evoked').ontoggle=()=>{if($('evoked').open){playingNow(false);drawEvoked()}}
+$('testDrive').onclick=()=>{
+  $('evoked').open=true
+  $('evoked').scrollIntoView({block:'center'})
+}
+sliceLab.evokedInputs=evokedInputs
+
+// An independent return experiment. The same compiled equations drive all
+// readouts. Reuse the pre-restart state only when the protocol is unchanged.
+const returnCache={start:null,case:null,matched:true,queued:0}
+function returnStart(){
+  if(returnCache.start)return returnCache.start
+  const p=copyVec([...VECTORS.p,.78,1,.66,1,1,1,1]),m=copyVec(VECTORS.m)
+  const u=copyVec(VECTORS.u),ref=copyVec(VECTORS.s)
+  advance_slice(ref,m,u,p,TABLE,1,.1,2400)
+  ref[S_time]=0
+  let s=ref.slice(),bath=copyVec([1,5/20,0,0,0,0])
+  for(let [days,on] of [[28,1],[90,0]]){
+    const steps=Math.round(24*days/.0125)
+    bath_block(s,m,u,p,TABLE,1,.0125,bath,5,on,7,2,19,steps)
+  }
+  return returnCache.start={s,p,m,ref,bath,healthyQ:electricalProbe(ref,m,p,false,.00125).ampa3}
+}
+function returnCase(earlyMinute,lateDay){
+  const old=returnCache.case
+  if(old&&old.earlyMinute===earlyMinute&&old.lateDay===lateDay)return old
+  let pre=returnStart()
+  let s=pre.s.slice(),bath=pre.bath.slice(),u=copyVec(VECTORS.u),{p,m,ref}=pre
+  function go(h,dt){
+    const n=Math.max(1,Math.ceil(h/dt-1e-10))
+    bath_block(s,m,u,p,TABLE,1,h/n,bath,5,1,7,2,19,n)
+  }
+  function load(y){
+    return {o:y[S_occ],g:y[S_viability]/ref[S_viability],direct:y[S_direct]}
+  }
+  function read(y){
+    return {...load(y),q:electricalProbe(y,m,p,false,.00125).ampa3/pre.healthyQ}
+  }
+  go(earlyMinute/60,.00025)
+  const first=read(s)
+  go(lateDay*24-earlyMinute/60,.0125)
+  const begin=load(s)
+  u[C_abeta]=5
+  const at=t=>{
+    const z=s.slice()
+    if(t>0){
+      const h=t/3600,ticks=Math.max(1,Math.ceil(h/.00025-1e-10))
+      advance_slice(z,m,u,p,TABLE,1,h/ticks,ticks)
+    }
+    return z
+  }
+  const theta=5/(5+p[P_kd])
+  const match=begin.o<first.o&&first.o<theta?3600*Math.log((theta-begin.o)/(theta-first.o))/(24*(1+5/p[P_kd])):null
+  const path=Array.from({length:73},(_,j)=>load(at(j*5)))
+  return returnCache.case={earlyMinute,lateDay,begin,first,path,match,late:t=>read(at(t))}
+}
+function returnReadings(early,late,seconds){
+  const d=returnCase(early,late)
+  const exact=seconds==null&&d.match!=null&&d.match<=360
+  const t=exact?d.match:(seconds==null?360:seconds)
+  return {first:d.first,second:d.late(t),match:d.match,t,exact,begin:d.begin,path:d.path}
+}
+function chartReturn(q){
+  const mobile=$('returnChart').clientWidth<525
+  const w=mobile?360:680,h=mobile?220:254
+  const left=mobile?49:64,top=21,x2=w-14,y2=h-46
+  const ymin=Math.floor(Math.min(q.first.g,...q.path.map(v=>v.g))*20-0.4)/20
+  const ymax=Math.ceil(Math.max(q.first.g,...q.path.map(v=>v.g))*20+.25)/20
+  const X=o=>left+(x2-left)*o/.12,Y=g=>top+(y2-top)*(ymax-g)/(ymax-ymin)
+  const svg=$('returnChart')
+  svg.setAttribute('viewBox','0 0 '+w+' '+h)
+  const text=(x,y,msg,align='middle',c='#b3c6d6')=>'<text x="'+x+'" y="'+y+'" font-size="'+(mobile?11.8:13)+'" text-anchor="'+align+'" fill="'+c+'">'+msg+'</text>'
+  const line=(x,y,a,b,c='#2c4052',sw=1,dash='')=>'<path d="M'+x+' '+y+' L'+a+' '+b+'" stroke="'+c+'" stroke-width="'+sw+'" stroke-dasharray="'+dash+'"/>'
+  let s=''
+  for(let k=0;k<5;k++){
+    const v=ymin+(ymax-ymin)*k/4
+    s+=line(left,Y(v),x2,Y(v))+text(left-7,Y(v)+4,(100*v).toFixed(Number.isInteger(Math.round(v*10000)/100)?0:1)+'%','end')
+  }
+  for(const a of [0,.03,.06,.09,.12])s+=text(X(a),y2+18,Math.round(a*100)+'%')
+  s+=text(left,13,'Gain','start')+text((left+x2)/2,h-5,'Occupied sites')
+  s+='<path d="'+q.path.map((v,i)=>(i?'L':'M')+X(v.o)+' '+Y(v.g)).join(' ')+'" stroke="#73e1d0" stroke-width="3" fill="none"/>'
+  s+=line(X(q.first.o),Y(q.first.g),X(q.second.o),Y(q.second.g),'#c5d1db',1.6,'4 4')
+  for(let [v,c] of [[q.first,'#ffab87'],[q.second,'#73e1d0']]){
+    const er=+$('returnError').value/100
+    const l=Y(Math.min(ymax,v.g+er)),r=Y(Math.max(ymin,v.g-er))
+    s+=line(X(v.o),l,X(v.o),r,c,1.3)+line(X(v.o)-4,l,X(v.o)+4,l,c)+line(X(v.o)-4,r,X(v.o)+4,r,c)
+    if(!q.exact)s+=line(X(Math.max(0,v.o-er)),Y(v.g),X(Math.min(.12,v.o+er)),Y(v.g),c,1.3)
+    s+='<circle cx="'+X(v.o)+'" cy="'+Y(v.g)+'" r="6" fill="'+c+'" stroke="#081019" stroke-width="2"/>'
+  }
+  svg.innerHTML=s
+}
+let currentReturn=null
+function drawReturn(){
+  const m=+$('earlyMinute').value,d=+$('lateDay').value
+  const q=returnReadings(m,d,returnCache.matched?null:+$('repeatSec').value)
+  currentReturn=q
+  const error=+$('returnError').value/100
+  if(returnCache.matched)$('repeatSec').value=q.t
+  $('matchBinding').setAttribute('aria-pressed',String(q.exact))
+  $('repeatSix').setAttribute('aria-pressed',String(!q.exact&&m===120&&d===14&&q.t===360))
+  textAt('earlyTxt',m+' min');textAt('lateTxt',d+' d')
+  textAt('pulseTxt',nice(q.t,1)+' s');textAt('errorTxt','±'+nice(error*100,2)+' pp')
+  for(let k of ['o','g','q']){
+    const a=q.first[k],b=q.second[k]
+    textAt(k+'A',nice(100*a,2)+'%')
+    textAt(k+'B',nice(100*b,2)+'%')
+    textAt(k+'Delta',(b-a>1e-8?'+':'')+(Math.abs(b-a)<1.e-8?'0.00':nice((b-a)*100,2))+' pp')
+  }
+  const gain=q.second.g-q.first.g,occ=q.second.o-q.first.o
+  let msg
+  if(q.exact){
+    msg=gain>2*error?'At identical simulated binding, gain increased beyond the chosen gain error. The same instantaneous response plus permanent loss cannot explain this.':'At this error level the gain difference cannot establish recovery.'
+    msg+=' This comparison treats binding as exactly known in the simulator.'
+  }else if(occ>2*error&&gain>2*error){
+    msg='Binding and gain both rose beyond the error bands. A direct effect that only weakens the response, combined with permanent loss, cannot do that.'
+  }else{
+    msg=(returnCache.matched?'The second exposure does not reach that binding level in six minutes. ':'')+'These readings and error bounds do not rule out an immediate effect plus permanent loss.'
+  }
+  textAt('returnVerdict',msg)
+  chartReturn(q)
+}
+function requestReturn(){
+  clearTimeout(returnCache.queued)
+  returnCache.queued=setTimeout(drawReturn,60)
+}
+$('earlyMinute').oninput=$('lateDay').oninput=()=>{returnCache.matched=true;requestReturn()}
+$('repeatSec').oninput=()=>{returnCache.matched=false;requestReturn()}
+$('returnError').oninput=requestReturn
+$('matchBinding').onclick=()=>{returnCache.matched=true;drawReturn()}
+$('repeatSix').onclick=()=>{
+  returnCache.matched=false;$('earlyMinute').value=120;$('lateDay').value=14;$('repeatSec').value=360;drawReturn()
+}
+$('returnReset').onclick=()=>{
+  returnCache.matched=true;$('earlyMinute').value=10;$('lateDay').value=14;$('returnError').value=1;drawReturn()
+}
+$('returnTest').ontoggle=()=>{
+  if($('returnTest').open){playingNow(false);requestReturn()}
+}
+$('testReturn').onclick=()=>{
+  $('returnTest').open=true
+  $('returnTest').scrollIntoView({block:'center'})
+}
+window.addEventListener('resize',()=>{if(currentReturn&&$('returnTest').open)chartReturn(currentReturn)})
+sliceLab.returnReadings=returnReadings
+
+// Optional two-pool kinetics on a single contact. Final slots store occupancy.
+function pulseOccupancy(p,c,dt){
+  const k=PN+7
+  for(let j=0;j<2;j++){
+    const kd=p[k+j],rate=p[k+j+2]
+    p[k+6+j]=approach(p[k+6+j],hill(c,kd),dt*rate*(1+c/kd))
+  }
+  return p[k+4]*p[k+6]+p[k+5]*p[k+7]
+}
+const pulseState={small:false,timer:null,latest:null}
+function runPulseExperiment(model,order,small,washMin){
+  const p=copyVec([...VECTORS.p,.78,1,.66,1,1,1,1,...VECTORS.optical[model],0,0])
+  const m=copyVec(VECTORS.m),u=copyVec(VECTORS.u),s=copyVec(VECTORS.s)
+  const n=small?8:64,on=small?120:30,gap=small?300:120
+  function go(seconds,load=0,limit=.00025){
+    if(seconds<=0)return
+    const t=seconds/3600,ticks=Math.ceil(t/limit-1e-10)
+    u[C_abeta]=load
+    advance_slice(s,m,u,p,TABLE,1,t/ticks,ticks)
+  }
+  go(240*3600,0,.1)
+  s[S_time]=0
+  const base=s.slice(),q0=electricalProbe(base,m,p,false,.00125).ampa3
+  const arms=[]
+  for(let k=0;k<2;k++){
+    const spaced=k===0?order!=='reverse':order!=='compact'
+    if(k)go(24*3600-washMin*60)
+    for(let i=0;i<n;i++){
+      if(i&&spaced)go(gap,0,.000125)
+      go(on,200,.000125)
+    }
+    go(washMin*60)
+    if(s[S_lost])throw Error('Missing contact under pulse challenge')
+    arms.push({o:s[S_occ],g:s[S_viability]/base[S_viability],r:s[S_syn]/base[S_syn],
+        q:electricalProbe(s,m,p,false,.00125).ampa3/q0,spaced})
+  }
+  return {arms,n,on,gap,washMin,model,order}
+}
+
+function plotPulse(q,error){
+  const svg=$('pulsePlot')
+  const compact=svg.clientWidth<480,w=compact?340:670,h=238
+  svg.setAttribute('viewBox','0 0 '+w+' '+h)
+  const left=compact?47:66,right=w-12,track=right-left
+  let body=''
+  const text=(x,y,msg,c='#aec6d6',anchor='start')=>{body+='<text x="'+x+'" y="'+y+'" font-size="'+(compact?12:13)+'" text-anchor="'+anchor+'" fill="'+c+'">'+msg+'</text>'}
+  const rect=(x,y,w,h,c,r=0)=>{body+='<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'}
+  const {n,on,gap,arms}=q
+  const scale=track/(n*on+(n-1)*gap)
+  text(2,20,compact?'Same total input':'Time in the bath · last pulse aligned')
+  text(right,20,n*on/60+' min each','#d4e4ed','end')
+  text(2,131,'Gain relative to baseline')
+  text(right,131,'100%','#a7c2d3','end')
+  arms.forEach((v,i)=>{
+    const c=i?'#73e1d0':'#ffab87'
+    const y=34+i*29,t=148+i*29
+    for(const k of [y,t])text(1,k+13,i?'Later':'First',c)
+    rect(left,y,track,16,'#203349',3)
+    if(v.spaced){
+      for(let j=0;j<n;j++)rect(right-(j*(on+gap)+on)*scale,y,Math.max(1,on*scale),16,c)
+    }else rect(right-on*n*scale,y,on*n*scale,16,c,2)
+    rect(left,t,track,16,'#203349',3)
+    rect(left,t,Math.min(1,v.g)*track,16,c,3)
+    const lo=left+Math.max(0,v.g-error)*track,hi=left+Math.min(1,v.g+error)*track
+    rect(lo,t+7,hi-lo,2,'#f1f6fc')
+    for(let a of [lo,hi])rect(a-1,t+2,2,12,'#f1f6fc')
+  })
+  text(right,99,on+' s on · '+gap+' s gaps when spaced','#a7c2d3','end')
+  text(2,222,'White whiskers show the allowed gain error.')
+  svg.innerHTML=body
+}
+function showPulse(){
+  const q=pulseState.latest,[a,b]=q.arms,e=+$('pulseError').value/100
+  const pp=x=>(x>.00005?'+':'')+(Math.abs(x)<.00005?'0.00':nice(100*x,2))+' pp'
+  const delta=b.g-a.g
+  textAt('pulseChange',pp(delta))
+  textAt('peDisplay','±'+nice(100*e,2)+' pp')
+  textAt('pwDisplay',nice(q.washMin,1)+' min')
+  for(let k of ['o','r','g','q']){
+    textAt('p'+k+'A',nice(100*a[k],2)+'%')
+    textAt('p'+k+'B',nice(100*b[k],2)+'%')
+    textAt('p'+k+'D',pp(b[k]-a[k]))
+  }
+  textAt('pulseNotes',{
+    reference:'The original equation assumes rapid release. It misses the observed optical washout.',
+    off_only:'Match the reported 15-minute washout, keeping the original binding affinity.',
+    single:'Fit the rise and washout with one binding pool. Compare this with Very tight sites.',
+    within:'Two pools in the search range match the same rise and washout as the one-pool fit.',
+    outside:'The same optical summaries fit a very slow pool outside the original affinity range. This is a counterexample.',
+    adjusted:'One pool after an illustrative correction for signal lost during imaging.'
+  }[q.model])
+  const z=q.order!=='compact'?'This is a control. Choose Spaced, then continuous to run the ordering test.':
+    delta>2*e?'The later signal is stronger beyond the allowed error. Under the assumptions below, suppressive binding plus permanent loss cannot explain this rise, however slowly sites release amyloid.':
+    'The later response does not clear both error margins. This trial leaves the binding explanation open.'
+  textAt('pulseVerdict',z)
+  textAt('pulseSwap','If we put only the earlier AMPA receptor distribution into the later state, the gain change becomes '+pp(b.g*a.r/b.r-a.g)+'. One percentage point (pp) is 1% of the reference scale.')
+  plotPulse(q,e)
+}
+function requestPulse(){
+  clearTimeout(pulseState.timer)
+  for(const s of ['Small','Large'])$('pulse'+s).setAttribute('aria-pressed',String((s==='Small')===pulseState.small))
+  textAt('pulseChange','Solving…')
+  textAt('pulseVerdict','Recalculating the full sequence…')
+  pulseState.timer=setTimeout(()=>{
+    pulseState.latest=runPulseExperiment($('pulseModel').value,$('pulseOrder').value,pulseState.small,+$('pulseWash').value)
+    showPulse()
+  },45)
+}
+$('pulseTest').ontoggle=()=>{if($('pulseTest').open){playingNow(false);requestPulse()}}
+$('pulseOrder').onchange=$('pulseModel').onchange=$('pulseWash').oninput=requestPulse
+$('pulseError').oninput=()=>{if(pulseState.latest)showPulse()}
+$('pulseSmall').onclick=()=>{pulseState.small=true;requestPulse()}
+$('pulseLarge').onclick=()=>{pulseState.small=false;requestPulse()}
+$('pulseReset').onclick=()=>{
+  pulseState.small=false
+  $('pulseOrder').value='compact';$('pulseModel').value='reference';$('pulseWash').value=3;$('pulseError').value=1
+  requestPulse()
+}
+window.addEventListener('resize',()=>{if(pulseState.latest&&$('pulseTest').open)plotPulse(pulseState.latest,+$('pulseError').value/100)})
+sliceLab.pulses=runPulseExperiment
+
+</script>
+</body>
+</html>

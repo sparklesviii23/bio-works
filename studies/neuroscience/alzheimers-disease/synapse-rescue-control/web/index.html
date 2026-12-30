@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>Spine lab · Signal recovery</title>
+<style>%%STYLE%%</style></head>
+<body>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 42 36" width="38" height="32" aria-hidden="true"><g fill="none" stroke="#006a64" stroke-width="2.5" stroke-linecap="round"><path d="M2 25h5c6 0 6-14 12-14s7 12 13 12h5M2 15h5c6 0 6 14 12 14s7-12 13-12h5"/></g><circle cx="19" cy="4" r="3" fill="#db7248"/></svg> Spine lab</div>
+<small class="tag">%%LABEL%%</small></div></header>
+<main class="wrap">
+<div class="intro"><div><h1>Can this spine carry a signal again?</h1>
+<p>Follow one connection through injury and washout. Look for strong responses and quiet gaps between inputs.</p></div>
+<a href="#records">Browse spine records ↓</a></div>
+<section id="live" class="live" aria-label="Interactive single-spine experiment">
+<aside class="card controls">
+ <div class="heading"><h2>Experiment</h2><button class="bare" id="reset">Reset</button></div>
+ <label for="fate" class="eyebrow">Response type</label>
+ <select id="fate"><option value="1">1 · Healthy rescue</option><option value="2">2 · Hyperactive survival</option><option value="3">3 · Structural ghost</option></select>
+ <p class="help">Potential fate under reference settings. Change controls to test its response.</p>
+ <div class="switches">
+ <label><input type="checkbox" id="amyloid" checked>Amyloid exposure</label>
+ <label><input type="checkbox" id="b">Microglia blockade</label>
+ </div>
+ <div class="sliders">
+ <label for="a">Amyloid clearance <output id="aNum" for="a"></output></label>
+ <input id="a" type="range" min="0" max="100" step="1" value="80">
+ <label for="c">Electrical calming <output id="cNum" for="c"></output></label>
+ <input id="c" type="range" min="0" max="100" step="1" value="65">
+ <label for="s">ANO3 knockdown <output id="sNum" for="s"></output></label>
+ <input id="s" type="range" min="0" max="100" step="1" value="55">
+ </div>
+ <div class="eyebrow">Sensor traps</div>
+ <div class="switches">
+ <label><input type="checkbox" id="slow">Slow Annexin release</label>
+ <label><input type="checkbox" id="noisy">Noisy measurements</label>
+ </div>
+ <div id="trapNote" class="help"></div>
+</aside>
+<div class="playarea">
+<div class="dual">
+ <article class="card scope">
+ <div class="heading"><h2>Inside the spine</h2><span id="flag"></span></div>
+ %%SPINE%%
+ <div class="strips"><div><span>Evoked</span><svg id="pulse" viewBox="0 0 124 22" aria-label="Evoked pulse schematic"></svg></div>
+ <div><span>Spontaneous</span><svg id="noise" viewBox="0 0 124 22" aria-label="Spontaneous spike schematic"></svg></div></div>
+ </article>
+ <article class="card plot">
+ <div class="heading"><h2>Rescue map</h2><span class="key"><i></i> Current</span></div>
+ <div id="phase" class="grow"></div>
+ <div class="metrics"><div><b id="eNum"></b><span>Evoked E</span></div><div><b id="hNum"></b><span>Noise H</span></div><div><b id="survive"></b><span>Survival</span></div></div>
+ </article>
+</div>
+<div class="card timeline">
+<div class="timelineTop"><div><button id="play" aria-label="Play timeline">▶ Play</button>
+ <output for="clock" id="hour"></output><span id="stage"></span></div>
+ <label class="startChoice">Control start <select id="start"><option value="8">8 h · Original</option><option value="5">5 h · Follow-up</option></select></label>
+ <button id="reroll" class="bare">New sensor draw</button></div>
+<input type="range" min="-4" max="72" step="1" value="24" id="clock" aria-label="Observation hour">
+<div class="jump"><button data-hour="-4">−4 h <em>Baseline</em></button><button data-hour="0">0 h <em>Exposure</em></button><button id="intervene" data-hour="8">8 h <em>Controls</em></button><button data-hour="24">24 h <em>Snapshot</em></button><button data-hour="32">32 h <em>Washout</em></button><button id="post1" data-hour="48">48 h <em>Check 1</em></button><button id="post2" data-hour="56">56 h <em>Check 2</em></button><button data-hour="72">72 h <em>End</em></button></div>
+<div class="peakLine"><span id="peak"></span><a href="#timing">Compare start times ↓</a></div>
+</div>
+</div></section>
+<p class="notice">Gold dots show surface PS. Pink rings show bound probe. The dashed path projects the future of a contact that stays present. Survival is a separate probability. The shaded regions guide the eye. A rescue call also requires PS clearance and repeat checks.</p>
+<section class="card detail">
+<div class="heading"><h2>What would the instruments see?</h2><span class="tag">%%LABEL%%</span></div>
+<p class="sub">Compare the underlying state with each instrument reading. Drag the hour slider or select a point in either chart to move the time marker.</p>
+<div class="dual">
+ <div><h3>Electrical response</h3><div id="electric" class="times"></div></div>
+ <div><h3>Surface lipid and probe lag</h3><div id="lipid" class="times"></div></div>
+</div>
+<details><summary>Inspect all model variables at this hour</summary><div id="variables"></div></details>
+</section>
+<section class="card detail" id="timing">
+ <div class="heading"><h2>Does the circuit briefly cross the limit?</h2><span class="tag">%%LABEL%%</span></div>
+ <p class="sub">The follow-up moved the start from hour 8 to hour 5 to test whether earlier controls could prevent a brief rise above 0.60. We check the highest hourly excitation X from baseline through hour 72. A steady-state calculation can miss this peak.</p>
+ <div class="dual">
+  <div><h3>Circuit excitation by control start</h3><div id="circuit" class="times"></div></div>
+  <div id="timingResults"></div>
+ </div>
+</section>
+<section class="card detail">
+ <div class="heading"><h2>Is the combination inside the steady-state window?</h2><span class="tag">%%LABEL%%</span></div>
+ <p class="sub">This calculation holds the three sliders fixed, assumes an amyloid challenge and excludes blockade. It tests a simpler circuit at steady state. This test is independent of the selected start time. Percentages describe model controls, without biological dose units.</p>
+ <div class="gates" id="gates"></div>
+ <p id="verdict"></p><p id="spanNote"></p>
+</section>
+<section class="card detail" id="records">
+<div class="heading"><h2>Individual spine records</h2><span class="tag">%%LABEL%%</span></div>
+<p class="sub" id="recordNote"></p>
+<div class="recordControls"><label for="record">Tracked contact</label><select id="record"></select><button id="next">Next →</button><button id="reveal">Reveal type</button><span id="truth"></span></div>
+<div class="dual">
+<div><h3>Evoked response and spontaneous noise</h3><div id="eRecord"></div></div>
+<div><h3>Optical measurements</h3><div id="pRecord"></div></div>
+</div>
+<details><summary>Visit log and missing observations</summary>
+<div class="scroll"><table><thead><tr><th>Hour</th><th>Visible</th><th>Evoked</th><th>Noise</th><th>Calcium</th><th>Probe</th><th>Reference</th></tr></thead><tbody id="visits"></tbody></table></div></details>
+</section>
+<footer>These simulated contacts illustrate plausible ambiguities. No setting or outcome establishes how a real synapse will respond. <a href="#live">Back to controls ↑</a></footer>
+</main>
+<script>%%MODEL%%</script>
+<script>
+const RECORDS=%%EXAMPLES%%;
+%%LAB%%
+</script>
+</body></html>

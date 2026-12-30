@@ -1,0 +1,50 @@
+# Complete model equations and numerical conventions
+
+This technical supplement belongs to the [manuscript](MANUSCRIPT.md). **Tier 1** denotes the conservation identities and established physical quantities. **Tier 2** denotes all numerical parameterizations, mappings and simulated states. The expressions below come from the same scalar functions used by the compiled solver. The [state dictionary](MANUSCRIPT.md#state-and-input-dictionary) gives units and initial values. [Source anchors](PHYSICAL_SOURCES.md) distinguish measured scales from model choices.
+
+## How to read the equations
+
+The code blocks are the complete contact model in execution order. Array indices use a prefix and a descriptive field. `F` contains fast states, `D` the drive for a fast event, `S` the slow states and their diagnostics, `M` morphology, `C` interventions, `P` parameters and `L` electrical event integrals. `b` and `j` are row offsets. `SN`, `MN` and `LN` are row lengths. A numerical constant that is added to a state or used as its half-response has that state’s unit. Ratios inside logarithms, exponentials and powers in gate arguments are dimensionless. Factors of a dimensional product carry the unit of the left side divided by those of the displayed factors.
+
+| Family | Units and signs |
+|---|---|
+| Geometry | Radius, length and alignment in µm. Area in µm² and volume in µm³. Resistivity in Ω m. Neck conductance in nS. Diffusivity in µm²/s. Exchange rate in s⁻¹. |
+| Electrical | Absolute potential and reversal in mV. Outward positive currents in pA, conductance in nS, density in nS/µm², capacitance in pF and charge in fC. A command in pA/pF is multiplied by compartment capacitance. |
+| Fast rates | Derivatives per ms. Voltage gates use mV arguments with mV slopes. Rate constants in ms⁻¹ and time constants in ms. The Hodgkin–Huxley conductance coefficients inside the parent and PV capacitance multipliers have unit nS/pF. |
+| Calcium and transmitter | Concentration in µM. Integrated amount in µM µm³. Flux in µM µm³/ms. Amount divided by an effective buffered volume gives free concentration. Concentration gates use the concentration unit in their denominator. |
+| Fast metabolism | ATP, ADP, PCr, creatine and sodium in mM. Flux in mM/ms after conversion. Creatine kinase’s bilinear coefficient is in mM⁻¹ ms⁻¹. Polarization in mV, oxidant state dimensionless. |
+| Event table | Positive inward charge integrals in fC or net charge according to the displayed sign. Calcium uptake in µM µm³ per test. Bulk excess integral in µM ms. Relative ratios dimensionless. |
+| Slow rates | The remodeling step is in hours. Transfer rates in h⁻¹, residence times in h, circuit rates in Hz and duty ratios dimensionless. Event charge times events/s gives fC/s. Calcium flux times a residence in seconds gives µM µm³. |
+| Slow fuel ledger | Gross ATP terms in mM/s. The exchange term is positive for supply from the shaft. The steady equality holds at each update with frozen drivers. It is not a time integral of stored high-energy bonds between steps. |
+| Molecular scores | Occupancy, signaling, binding fractions, normalized readouts, tag and removal progress are dimensionless. Time of absorption is in h. The lipid and receptor pools are fractions of fixed, separate totals. |
+| Soluble bath | Aβ in nM, activity dimensionless, clearance rate in h⁻¹ and production in nM/h. Agent half-time uses days and is multiplied by «report/protocol/hours_per_day» h/day. Integrals in the fixed volume are reported as nM equivalents. |
+
+`UNIT_Q` = «physics/units/flux_charge_to_uM_um3|.12g» µM µm³ per fC of monovalent charge. Divalent flux uses half this factor. `PARTICLES` = «physics/units/ATP_amount_to_particles|.8g» molecules per mM µm³. The conversion from concentration to amounts uses the local compartment volume. The buffer multipliers in the calcium equations are effective capacities. They should not be read as nonoverlapping geometric fractions.
+
+## Numerical integration and cross-scale projection
+
+The [fast driver](../src/fast.py) splits integration at pulse discontinuities. The event calculation uses one packet at time zero with material in the cleft. Pulse and no-pulse conditions use identical initial states. Seven uptake factors run from «report/protocol/glia_min|.2f» to «report/protocol/glia_max» in steps of «report/protocol/uptake_step». Each row is an unforced dendritic release. An additional current-evoked, no-release trial supplies the shared isolated-spike calcium term. The response table is regenerated in memory. `linkAt` interpolates each integral linearly. Changes in alignment, receptor abundance, phosphorylation and extrasynaptic sensitivity rescale these integrals for the averaged map. This approximation neglects nonlinear event overlap and some voltage feedback. Direct post hoc challenges return to the resolved differential equations.
+
+For each slow step, the model computes population rates from the previous snapshot, then updates each contact. A transfer uses the exact solution for a two-pool reversible exchange at frozen rates. The synaptic surface step is split around internalization. The ordering across different blocks is a splitting approximation. The ATP balance uses bracketed Newton steps. The absorbing test uses the end-of-step drive and linear interpolation within the first crossing step. Following absorption, the glial and chemical coordinates are archived. The population rates and clock continue.
+
+The standalone display uses the same scalar functions, the stored seven-row response table and a separate electrical integrator. It uses a linearly implicit midpoint predictor for neck exchange, followed by a full midpoint derivative. That correction enters head and parent with opposite capacitive charge. It solves a «report/protocol/probe_browser_ms» ms magnified probe as the slow state changes. The scientific six-readout protocol uses the longer adaptive solve.
+
+### Scaffold sensitivity variant
+
+The alternate challenge changes the threshold, stress coefficient and two exchange times in the phase and exchange assignments. Precisely, the phase numerator becomes `crowding + 0.29 actin + 0.18 kinase − κ stress − θ`. Both exchange time constants are multiplied by $l$. The selected variant uses $\theta=«structural_fine/selected/coeff/0»$, $l=«structural_fine/selected/coeff/1»$ and $\kappa=«structural_fine/selected/coeff/2»$. Parameter $T_\tau$ becomes «structural_fine/selected/coeff/3» h. [Variant implementation](../src/structural_challenge.py) and [state replacement](../src/memory.py) give the full challenge.
+
+## Executable equations
+
+@@program@@
+
+### Independent sustained current experiment
+
+The [electrical test](../src/spiking.py) uses the same fast derivatives with a separate dimensionless GABA multiplier at drive index `DN`. Its value equals the sodium availability factor in both primary arms. Only for the fast counterfactuals can the two be set independently. In the GABA assignment `d[D_pv]` becomes `d[DN]`. Excitatory and PV commands are in pA/pF, voltage in mV and the fixed sampling interval is «report/protocol/spike_sample_ms» ms. Kahan compensation is applied to individual state increments. The two fast runs start from the same clock, each with its own slow state and a single release. Independent adaptive checks integrate deviations from the state at the beginning of each short block, stopping at input changes.
+
+```c
+«report/spike_code»```
+
+## Additional algorithms
+
+The [threshold scanner](../src/threshold.inc) accumulates signed increments, running minima, maxima and maximum rises. It does not change the production contact equations. [The proof](../formal/Barrier.lean) treats the corresponding arbitrary walk in exact scaled units. The [independent verifier](../audit/dynamics.py) reconstructs the dimensional checks and integrated ledgers without calling the production report routines.
+

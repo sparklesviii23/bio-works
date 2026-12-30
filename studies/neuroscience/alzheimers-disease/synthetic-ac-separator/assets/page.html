@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<title>Three ways to slow a decline · Synthetic chart laboratory</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="topline"><span class="brand"><svg viewBox="0 0 42 21" aria-hidden="true"><path d="M1 18 13 3 26 18 39 3M1 18 Q12 -6 21 12 T39 3"/></svg> Experimental design laboratory</span><span class="status">Offline · synthetic data only</span></div>
+<div class="intro"><div><h1>Three ways to slow a decline</h1>
+<p>All three stories fit the same old scores. Change the input in a simulation and watch how quickly each benefit follows.</p></div>
+<div class="key"><div><i class="a"></i><strong>A</strong> Changes with a delay</div><div><i class="b"></i><strong>B</strong> Keeps the benefit</div><div><i class="c"></i><strong>C</strong> Changes immediately</div></div></div>
+<nav aria-label="Jump to an experiment" class="jump"><a href="#start">Compare charts</a><a href="#replay">Guess a group</a><a href="#orderPanel">Test a drop</a><a href="#driftPanel">Remove drift</a><a href="#dailyPanel">Memory alone</a></nav>
+</header>
+<main id="start">
+<aside aria-label="Experiment controls">
+<div class="controlhead"><h2>Experiment</h2><button class="plain" id="reset">Reset</button></div>
+<div class="quick"><button id="coarse">Coarse visits</button><button id="best" class="selected">12 readings</button><button id="break">Fool the sensor</button></div>
+<label for="schedule">Chart &amp; input</label><select id="schedule"></select>
+<label for="freq">Visit frequency</label><select id="freq"></select><div id="cadenceWrap"><input type="range" id="cadence" min="0" max="1" step="1" value="0" aria-label="Number of visits and frequency"><div class="ends"><span id="cadMin"></span><span id="cadMax"></span></div></div>
+<div class="rangeLabel"><label for="h">Response half-time</label><span><input id="hd" aria-label="Half-time in days" type="number" step=".1" min="3" max="365"> d</span></div>
+<input type="range" id="h" min="0" max="1000" aria-label="Response half-time in days">
+<div class="ends"><span>3 days</span><span>1 year</span></div>
+<div class="chips" id="speeds"></div>
+<div class="rangeLabel"><label for="n">People per group</label><span><input id="nd" aria-label="Sample size" type="number" step="1" min="1" max="100000"></span></div>
+<input type="range" min="0" max="1000" id="n"><div class="ends"><span>1 person</span><span>100,000</span></div><div class="chips" id="sizes"><button>1</button><button>128</button><button>256</button><button>352</button><button>416</button></div>
+<div class="rangeLabel"><label for="noise">Visit noise</label><output id="noiseText"></output></div>
+<input type="range" id="noise" min=".1" max="12.5" step=".05" value="1"><div class="ends"><span>0.1×</span><span>12.5×</span></div>
+<div id="units" class="small"></div>
+<div class="rangeLabel"><label for="floor">Residual activity</label><output id="floorText"></output></div>
+<input type="range" id="floor" min="0" max="100" step="1" value="15">
+<div class="ends"><span>None</span><span>Full</span></div>
+<label for="attack">Try to break it</label><select id="attack"></select>
+<p class="small" id="attackNote"></p>
+<details class="help"><summary>How to read the controls</summary>
+<p>Half-time is how long A takes to close half the gap to a new level. The residual is the fraction of usual input left even at complete modeled washout. Actual input can be higher.</p>
+<p>The noise slider varies the selected readout. Paired charts keep digital noise at 0.35 point-equivalents. A value of 1× uses the default noise for this chart. The combined weak-sensor scenario also doubles the selected noise.</p>
+<p>Each group shares one mechanism. Sample size counts whole synthetic people. A score of 50% is chance for two choices. For three it is 33⅓%.</p></details>
+</aside>
+<section class="content">
+<div class="scorecard">
+<div class="scoretop"><span id="scoreTitle">Group classification</span><span id="size"></span></div>
+<div class="metrics" aria-live="polite">
+<div><span>A vs C</span><strong id="ac"></strong><small id="acAuc"></small></div>
+<div><span>All three</span><strong id="abc"></strong><small id="abcAuc"></small></div>
+<div><span>Weakest class</span><strong id="weak"></strong><small id="weakName"></small></div></div>
+<div class="how">Live estimates use a Gaussian group model with the selected speed supplied. Changes to noise, residual or confounders leave the scoring rule fixed.</div>
+</div>
+<div class="reference" id="truth"></div>
+<section class="block">
+<div class="blocktop"><h2>Same scores, different paths</h2><span class="micro">Ideal response</span></div>
+<p class="note">The first chart forces all three fits through the same public averages. On the second, follow a single modeled response as the same input level is crossed twice.</p>
+<div class="duo">
+<figure><h3>Six-month visits</h3><div class="sub">Cumulative benefit · CDR-SB points</div><div id="anchorPlot" class="plot"></div>
+<figcaption>#LABEL#</figcaption><p>All 12 printed six-month arm means match exactly. The line shows one analysis’s printed benefit contrasts.</p></figure>
+<figure><h3>Exposure vs benefit rate</h3><div class="sub" id="loopStat"></div><div id="loopPlot" class="plot"></div>
+<figcaption>#LABEL#</figcaption><p id="loopHelp">A takes a different way back. B stays high. C retraces the same path.</p></figure>
+</div>
+<div class="modeBar"><div id="shapes" class="chips"><button data-shape="ramp">Ramp</button><button data-shape="step">Step</button><button data-shape="fast">Fast switches</button><button data-shape="slow">Slow switches</button></div><button id="play" class="play">▶ Trace</button></div>
+<figure class="wide"><div class="fighead"><h3>One person’s change in benefit rate</h3><span id="instant"></span></div>
+<div id="kinkPlot" class="plot"></div><input id="clock" type="range" min="0" max="400" value="242" aria-label="Trace the modeled response in time">
+<figcaption>#LABEL#</figcaption><p id="kinkNote"></p></figure>
+<p class="note">These two diagnostic views isolate the mechanism. Half-time and residual activity move the curves. Sample size, missingness and measurement errors affect the statistical test above.</p>
+</section>
+<section class="block">
+<div class="blocktop"><h2 id="pathTitle">From input to readings</h2><span class="micro">Simulation</span></div>
+<p class="note" id="pathIntro"></p><figure class="wide"><div id="pathPlot" class="plot"></div><figcaption>#LABEL#</figcaption></figure>
+<div id="days"></div>
+<div class="callout" id="pathNote"></div>
+</section>
+<section class="block">
+<div class="blocktop"><h2>Inspect an individual chart</h2><span class="micro">Fixed example</span></div>
+<p class="note">Each row comes from the same 12,000-person test cohort. These example records stay fixed at a 14-day response, a 15% residual and reference noise. Gaps are missing readings.</p>
+<div class="selects"><select id="patient" aria-label="Synthetic record"></select><select id="channel" aria-label="Readout"></select></div>
+<figure class="wide"><div id="recordPlot" class="plot"></div><figcaption>#LABEL#</figcaption><p id="recordNote"></p></figure>
+<details><summary>Show the actual synthetic readings</summary><div id="recordTable"></div></details>
+</section>
+<section class="block">
+<div class="blocktop"><h2>Can four readings do it?</h2><span class="micro">Separate trial check</span></div>
+<p class="note">Keep the 90-day gap. Compare the average just after the recorded return with the same person’s early-gap average. The group difference tends to be negative for A, near zero for B and positive for C.</p>
+<div class="selects"><select id="challenge" aria-label="Test the simpler rules"></select></div>
+<div id="simple"></div>
+<p class="note">Lowest three-way accuracy over all five speeds for groups of 256. The four-reading version uses days 17, 25, 91 and 94. Three comparisons also use the late gap, pre-gap and final visits. Both require a rapid reading that follows the benefit rate.</p>
+</section>
+<section class="block" id="replay">
+<div class="blocktop"><h2>Read a hidden group</h2><span class="micro" id="blockNumber"></span></div>
+<p class="note">Here are three differences from a fixed group of 128, all with the same hidden mechanism. A tends to dip and rebound slowly. B stays near zero on all three. C often has a positive rebound.</p>
+<figure><div id="differences"></div><figcaption>#LABEL#</figcaption></figure>
+<div id="guess" class="chips"><button data-guess="A">A · Delayed</button><button data-guess="B">B · Retained</button><button data-guess="C">C · Direct</button></div>
+<div class="callout" id="reveal" aria-live="polite"></div>
+<div class="modeBar"><button id="wrong">Inspect the rule’s error</button><button id="nextGroup" class="play">Next group →</button></div>
+<details><summary>How the group was read</summary>
+<p>The three values are averages over people with a reading on both sides. Depth compares days −28, −16 and 0 with days 83 and 87. Rebound compares days 91 and 94 with days 17 and 25. Final change compares days 146 and 143. Only measurements aligned with recorded events enter the last two comparisons.</p>
+<p>The rule chooses the closest set of training values. Its input contains only rapid readings and dates. The example uses a fixed 14-day population. Each block appears once in normal playback, with a hidden mechanism selected in advance. The error button deliberately selects the one error among 279 decisions across 93 blocks and all three mechanisms. Those blocks reuse the exported test cohort.</p></details>
+</section>
+<section class="block" id="orderPanel">
+<div class="blocktop"><h2>Can a direct response explain a drop?</h2><span class="micro">A separate test</span></div>
+<p class="note">Pick one version of the same 1,024 records. Two exposure reports let us verify that the input was higher in the second window for 689 people with complete, usable readings. A direct response that grows or stays flat as input rises should never fall between these windows after correcting the instrument’s delay. Noise can flip individual signs.</p>
+<div class="selects"><select id="orderedCase" aria-label="Ordered test example"></select></div>
+<div class="rangeLabel"><label for="orderedBand">Sensor half-time</label><output id="orderedRange"></output></div>
+<input type="range" min="0" max="75" step="1" value="0" id="orderedBand" aria-label="Uncertainty in sensor half-time">
+<div class="ends"><span>Known exactly</span><span>Less certain →</span></div>
+<figure><div id="orderCount"></div><figcaption>#LABEL#</figcaption></figure>
+<div id="orderCall" class="callout" aria-live="polite"></div>
+<details><summary>Why there are three outcomes</summary>
+<p>This other experiment uses four readings at days 13.5, 17.5, and 0.5 and 2.5 days after the actual return, with small timing errors. Two exposure reports with up to 10% error establish which window has the higher input. The first 1,024 records are fixed and independent of the main sliders.</p>
+<p>The two end readings of each window give a corrected average. A sign counts only if it holds for every allowed sensor half-time. At least 379 of the 689 must agree. Each direction has a 0.5% false-positive limit under a flat response, with independent, symmetric errors across people. The dashed line marks that cutoff. A drifting instrument or a hidden delay can invalidate the test.</p></details>
+</section>
+<section class="block" id="driftPanel">
+<div class="blocktop"><h2>Remove a steady drift</h2><span class="micro">Six readings</span></div>
+<p class="note">Start with a truly flat response. Move the slider to make the sensor drift. Two windows can suggest a drop that never happened. A third window lets us subtract the drift for each person.</p>
+<div class="selects"><select id="driftCase" aria-label="Drift example"><option value="B">B · Retained</option><option value="A3.5">A · Delayed, 3.5 days</option><option value="A90">A · Delayed, 90 days</option><option value="C">C · Direct</option></select></div>
+<div class="rangeLabel"><label for="driftSlope">Drift over 180 days</label><output id="driftValue"></output></div>
+<input type="range" min="-120" max="120" step="1" value="-60" id="driftSlope">
+<div class="ends"><span>−1.20 units</span><button class="plain" id="zeroDrift">Zero drift</button><span>+1.20 units</span></div>
+<figure><div class="twin" id="driftCounts" aria-live="polite"></div><figcaption>#LABEL#</figcaption></figure>
+<p class="note" id="driftContext"></p>
+<details><summary>How the third window helps</summary>
+<p>We compare the return with a line through one earlier window and one later window. That straight line follows the instrument’s drift. We correct for a known sensor half-time of 0.75 days. Each person’s times and readings enter the calculation separately.</p>
+<p>The same 1,787 eligible records enter both comparisons here. These are the first combined-challenge group of 4,096. The middle window opens one hour after the simulated return. This is a different calendar from the four-reading test above. A curved drift, a shared visit error or a hidden delay can still break it.</p></details>
+</section>
+<section class="block" id="dailyPanel">
+<div class="blocktop"><h2>Can memory scores do it alone?</h2><span class="micro">Long experiment</span></div>
+<p class="note">Remove the fast sensor. Use daily cognitive scores and recorded input times over 575 scheduled days. This experiment takes much larger groups. Explore the results from 100 fresh groups at each size.</p>
+<div class="selects"><select id="dailySpeed" aria-label="Memory-only response half-time"></select></div>
+<div class="rangeLabel"><label for="dailySize">People per decision</label><output id="dailyN"></output></div>
+<input type="range" min="0" max="5" step="1" value="5" id="dailySize">
+<div class="ends"><span>128</span><span>20,000</span></div>
+<figure><div id="dailyRates" aria-live="polite"></div><figcaption>#LABEL#</figcaption></figure>
+<p id="dailyNote" class="note"></p>
+<details id="dailyStress"><summary>Try to break the memory-only rule at 20,000</summary>
+<div class="selects"><select id="dailyChallenge" aria-label="Memory-only challenge"></select></div>
+<p class="callout" id="dailyAttacked"></p><p>These are separate stress runs with six new groups and 2,048 measurement noise draws per group. The response speed is set above. This part keeps group size fixed at 20,000.</p></details>
+<details id="calendarEffect"><summary>What if everyone’s test changes on the same day?</summary>
+<p>Imagine an app update that affects everyone tested that day. These four groups of 20,000 use the same memory rule. The only change across the bars is how widely the calendar starts are spread.</p>
+<div class="selects"><select id="sharedDecay" aria-label="Time pattern of the shared change"><option value="16">Lasts across days</option><option value="0">Independent each day</option></select></div>
+<div class="rangeLabel"><label for="sharedLevel">Daily shared error SD</label><output id="sharedAmount"></output></div>
+<input type="range" min="0" max="4" step="1" value="2" id="sharedLevel">
+<div class="ends"><span>0</span><span>0.020</span></div>
+<figure><div id="sharedBars" aria-live="polite"></div><figcaption>#LABEL#</figcaption></figure>
+<p id="sharedText"></p><p>Spreading starts helps because each calendar day covers different parts of the experiment. A separate calculation sets the weights on every date to sum to zero. This removes any additive change shared on the date. If all starts coincide, the correction can erase a real signal too.</p></details>
+<details><summary>What the percentages measure</summary>
+<p>Each estimate averages over 100 fresh groups and 512 independent versions of their measurement errors. Different sizes reuse prefixes of those groups. One decision applies to a whole group. The classifier sees memory readings, recorded dates and input events. It has no biological sensor or personal clearance data.</p>
+<p>The best-case A/C calculation gives an ideal observer every personal parameter, the response speed and the error distribution. Its average is a ceiling for these simulated groups under the assumed Gaussian error model. Only the classifier is available to an ordinary observer.</p></details>
+</section>
+<section class="block">
+<h2>What would make this work?</h2>
+<p>A rapid reading must follow the <b>rate of protection</b>. A readout of exposure alone can look identical under all three mechanisms. A hidden measurement delay can even make C look exactly like A. Try “Fool the sensor”.</p>
+<p>The assumed rapid instrument is hypothetical. None of the four named measurements has a validated transfer to this rate in this exercise. All timing changes here are mathematical inputs. This laboratory gives no treatment guidance or conclusions about individual people.</p>
+<details><summary>Calculation notes and evidence</summary>
+<div id="methods"></div>
+<p>The coarse anchor chart uses the FAS+ printed benefits at months 6, 12 and 18 from the FDA clinical review of Study 301, Table 6. The two analyses share people. Earlier 51.4% accuracy came from a separate 32-point summary benchmark at 14 days. The forced exact match has chance accuracy by construction.</p>
+<p>The folder’s README, sources, proof files and full validation tables accompany this standalone file. No data leaves this viewer.</p></details>
+</section>
+</section></main>
+<footer>Experimental design laboratory · All patient records, perturbations and performance estimates are synthetic.</footer>
+<script id="data" type="application/json">#DATA#</script>
+<script>/*APP*/</script>
+</body></html>

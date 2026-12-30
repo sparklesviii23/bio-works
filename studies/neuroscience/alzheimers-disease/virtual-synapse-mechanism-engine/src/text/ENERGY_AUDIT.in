@@ -1,0 +1,101 @@
+# Can the same slice satisfy its energy and removal clocks?
+
+[Main paper](MANUSCRIPT.md) · [Kinetic envelope](../src/kinetic_bound.py) · [Resolved energy replay](../src/periodic.py) · [Joint calibration](../src/joint_check.py)
+
+**Tier 2 · Throughout this analysis.** Two failures have different causes. A fresh simulated synapse cannot disappear on the first day because several bounded processes have to accumulate. By contrast, the narrow-neck energy prediction changes when we resolve individual electrical events. That discrepancy can be reduced by changing a known transport coefficient. Neither failure shows that known biology violates a conservation law.
+
+![Removal clock, pump and flippase tests, sensitivity to effective ATP transport](../figures/Fig14_energy.svg)
+
+## A tighter time limit on removal
+
+Let $z$ denote normalized progress towards removal, reflected at zero and absorbed at one. A positive signed drive pushes toward engulfment. The previous simple upper speed limit at a «kinetic_bound/constants/eat_h» h clock required $z_0\ge«obstructions/timing/min_initial_for_loss|.2f»$ for removal within «kinetic_bound/hours» h. It ignored the time to expose lipid, recruit a tag and weaken the brake.
+
+We now fix all rates of the original selected vector, turn off every optional operator and start with the supplied healthy lipid, tag, actin and surface-defense ranges. Only initial removal progress is left free. We permit arbitrary external histories within the coefficient and intervention bounds. A pre-existing abnormal tag, reduced defense or different clock can invalidate the result.
+
+| Bound on the updates | Required initial progress for day-one loss, reference | Earliest possible time from zero (h) | Required progress, weakest neighbor | Earliest neighbor time (h) |
+|---|---:|---:|---:|---:|
+| No step cap | «kinetic_bound/reference/summary/arbitrary_steps/necessary_z|.9f» | «kinetic_bound/reference/summary/arbitrary_steps/no_loss_before_h|.9f» | «kinetic_bound/neighbors/summary/arbitrary_steps/necessary_z|.9f» | «kinetic_bound/neighbors/summary/arbitrary_steps/no_loss_before_h|.9f» |
+| Steps at most «kinetic_bound/constants/variable_cap_h» h | «kinetic_bound/reference/summary/variable/necessary_z|.9f» | «kinetic_bound/reference/summary/variable/no_loss_before_h|.9f» | «kinetic_bound/neighbors/summary/variable/necessary_z|.9f» | «kinetic_bound/neighbors/summary/variable/no_loss_before_h|.9f» |
+| Uniform «kinetic_bound/constants/mesh_h» h steps | «kinetic_bound/reference/summary/uniform/necessary_z|.9f» | «kinetic_bound/reference/summary/uniform/no_loss_before_h|.9f» | «kinetic_bound/neighbors/summary/uniform/necessary_z|.9f» | «kinetic_bound/neighbors/summary/uniform/no_loss_before_h|.9f» |
+| Capped steps and ATP at least «kinetic_bound/constants/conditional_floor_mM» mM | «kinetic_bound/reference/summary/conditional_ATP/necessary_z|.9f» | «kinetic_bound/reference/summary/conditional_ATP/no_loss_before_h|.9f» | «kinetic_bound/neighbors/summary/conditional_ATP/necessary_z|.9f» | «kinetic_bound/neighbors/summary/conditional_ATP/no_loss_before_h|.9f» |
+
+All entries are **necessary lower bounds**. Nine places preserve the downward truncation of the comparison code. The digits express numerical bookkeeping, with no corresponding biological accuracy. The weakest bound is taken separately across «kinetic_bound/neighbors/count» contacts. The conditional ATP floor must hold throughout the claimed duration. The numerical load examples checked this floor only through the first day.
+
+### How the bound is obtained
+
+The maximum scrambling coefficient with the selected parameters is $s=«kinetic_bound/constants/max_scramble_per_h»$ per hour. Inward lipid flux is nonnegative. Before removal, the external PS fraction $p$ and polymerized actin fraction $a$ satisfy the normalized comparison bounds
+
+$$
+p(t)\le \tfrac12-(\tfrac12-p_0)e^{-2st},
+\qquad a(t)\ge a_0e^{-0.25t},
+$$
+
+where time is in hours. The integer calculation encloses each total pool within «kinetic_bound/constants/pool_tolerance|.0e» of unity. With a lower ATP level $A$ in mM, a lower inward rate $f$ and actin production rate $g$ give tighter ceilings and floors,
+
+$$
+f=0.27\left(\frac{A}{A+0.2}+\frac{A}{A+1.44}\right),
+\quad g=0.125\frac{A}{A+0.25},\qquad
+\dot p\le s-(2s+f)p,\quad \dot a\ge g-(g+0.25)a .
+$$
+
+The tag relaxes toward $p^2/(p^2+0.115^2)$ with a «kinetic_bound/constants/tag_h» h time scale. Its update samples **end-of-step** lipid. Progress also reads the new tag. We propagate an increasing upper lipid bound, an increasing upper tag bound and a decreasing lower actin bound. For mesh width $\delta$ and maximum update duration $d$, the comparison on bin $j$ must allow the original update to read ahead by $d$ for the tag. Computing the latest possible tag for progress requires a second such look-ahead. For aligned uniform steps the actual end of the bin suffices. The resulting signed drive is bounded above by
+
+$$
+v=(0.74c+0.26p/(p+0.18))p/(p+0.085)
+      -0.27\,D(0.52+0.48a),
+$$
+
+with upper tag $c$ and lower defense factor $D$. Omitting the nonnegative immune brake maximizes the pro-removal contribution. Integer calculations at scale $«kinetic_bound/constants/scale_Q»$ round in the direction giving **less** protection, including a lower bound on each exponential using the odd fifth-order Taylor polynomial over the admitted interval.
+
+For the resulting upper increments, let $S_i$ be the signed prefix sum from zero, $G=\max_i S_i$ and $R=\max_i(S_i-\min_{j\le i}S_j)$. Before absorption the largest possible progress is bounded by $\max(z_0+G,R)$. If $R<1$, loss requires $z_0\ge1-G$. The reported time from zero is the first crossing of the upper reflected walk, allowing interpolation within the crossing bin. This reasoning covers each admissible step partition with the stated cap. See [the abstract barrier proofs](../formal/Barrier.lean) and [the numerical certificate](../results/kinetic_bound.json).
+
+For a fixed «kinetic_bound/reference/numerical/1/traces/2/load_nM|.0f» nM exposure at «kinetic_bound/reference/numerical/1/step_h» h steps the computed reference threshold was higher still, «kinetic_bound/reference/numerical/1/traces/2/first_loss_necessary_z|.6f». This case uses the actual drive. The general upper comparison allows much more aggressive histories. The bounds apply to real arithmetic for the discrete equations conditional on supplied starts. The warm-up and floating point implementation are checked numerically.
+
+**Interpretation.** Registered disappearance in the [public dataset](PUBLIC_HOLDOUT.md) cannot be explained entirely by this fresh-start removal rule. This does not imply the measured spines were already almost engulfed. A different observation process, pre-existing impairment, background turnover or other removal pathways can all explain the failure. No mathematical conclusion about an unknown protein follows.
+
+
+## Resolving individual spikes changes the energy result
+
+At each of the four C7 radii, initialize a separate fast electrical replay from the end of the «periodic/protocol/hours|.0f» h exposure with the same neck length of «periodic/protocol/length_um» µm. Copy local and bulk calcium, mitochondrial potential, oxidative stress and ATP. Hold the slow fields fixed. Use the predicted E rate and release rate to prescribe periodic stimuli in a «periodic/protocol/run_s|.0f» s recording. Average the two ATP-dependent availability factors on each integration step and then compare stressed to control within each radius. The late window is «periodic/protocol/windows_s/late/0|.0f»–«periodic/protocol/windows_s/late/1|.0f» s. This replay never feeds its results back into the preceding exposure.
+
+The narrow neck is the key failure. Its pump and flippase ratios must each be at most «periodic/protocol/criteria/0/2|.2f». At the original effective mobility of «coherence/original» µm²/s the reduced model passes. The detailed replay gives «periodic/standard/scores/late/narrow_pump|.4f» and «periodic/standard/scores/late/narrow_flip|.4f». Only «periodic/standard/scores/late/passed» of the four tests pass. Halving the time step from «periodic/standard/dt_ms» to «periodic/refined/dt_ms» ms changes mean ATP by at most «periodic/max_step_effect/ATP_mM|.2e» mM. Changing impulse timing by «periodic/offset/release_offset_spike_periods» spike periods moves it by up to «periodic/max_phase_effect/ATP_mM|.4f» mM. Neither intervention changes the pass count.
+
+### Where did the energy go?
+
+For fixed shaft concentration, mobility $D$ and neck exchange coefficient $k=D\pi r^2/(LV)$ in inverse seconds, sum free ATP and phosphocreatine. Creatine kinase exchanges cancel. Write $P$ for production, $U$ for hydrolysis and $S$ for the sum of ATP and phosphocreatine concentrations. Subtract the reduced, balanced ATP equation from the time average of the resolved one. We obtain
+
+$$
+\overline{A}_{\rm fast}-A_{\rm slow}=
+\frac{\overline{P}_{\rm fast}-P_{\rm slow}}{k}+
+\frac{U_{\rm slow}-\overline{U}_{\rm fast}}{k}
+-\frac{\overline{\dot S}_{\rm fast}}{k}.
+$$
+
+Every entry below is in mM at the «periodic/protocol/radius_nm/0» nm neck. The storage term has its sign included. A finite observation window need not be at equilibrium.
+
+| Input | Slow ATP | Resolved ATP | Difference | Production | Avoided usage | Storage |
+|---|---:|---:|---:|---:|---:|---:|
+| Control | «energy_limits/flux/95/0/slow_mM|.5f» | «energy_limits/flux/95/0/fast_mM|.5f» | «energy_limits/flux/95/0/change|+.5f» | «energy_limits/flux/95/0/production|+.5f» | «energy_limits/flux/95/0/avoided_usage|+.5f» | «energy_limits/flux/95/0/storage|+.5f» |
+| «energy_limits/protocol/stressed_nM» nM | «energy_limits/flux/95/200/slow_mM|.5f» | «energy_limits/flux/95/200/fast_mM|.5f» | «energy_limits/flux/95/200/change|+.5f» | «energy_limits/flux/95/200/production|+.5f» | «energy_limits/flux/95/200/avoided_usage|+.5f» | «energy_limits/flux/95/200/storage|+.5f» |
+
+Resolving spikes raises demand in the control and lowers it under exposure. This compresses the predicted difference at both ends. The maximum absolute arithmetic residual over the [stress grid](../results/energy_limits.json) is «energy_limits/max_identity_error|.2e» mM. The accounting identifies the dominant flux discrepancy. It does not show which closure is closer to an actual spine.
+
+
+## Can changing one transport coefficient restore compatibility?
+
+**Exploratory analysis after the failed comparison.** Vary the same effective mobility everywhere. The tested values «energy_bridge/passes_narrow/0» through «energy_bridge/passes_narrow/8» µm²/s pass the original reduced suite and narrow-neck screen. An additional reserve of «energy_bridge/protocol/added_reserve|.2f» below the pump cutoff initially suggests «energy_bridge/chosen» µm²/s. To challenge that choice, independently scale the electrical and release rates by «energy_limits/protocol/rates/0|.0%», «energy_limits/protocol/rates/1|.0%» or «energy_limits/protocol/rates/2|.0%» of their nominal values. That choice now passes «energy_limits/by_diff/60/passed» of «energy_limits/by_diff/60/n» schedules. Its worst pump ratio is «energy_limits/by_diff/60/max_pump|.5f».
+
+All tested integers from «energy_limits/all_pass/0» to «energy_limits/all_pass/4» µm²/s pass the full grid of resolved C7 checks. At the highest of these, «energy_limits/verified» schedules still pass when the duration is extended to «energy_limits/protocol/test_duration_s» s at «energy_limits/protocol/test_dt_ms» ms steps and shifted release phase. Recomputing the electrical impulse table separately at each neck gives «coherence/projected/59/scores/late/passed» passes here and «coherence/projected/95/scores/late/passed» at the original mobility.
+
+Using «coherence/chosen» µm²/s across the [repeated suite](../results/coherence.json) gives «coherence/suite/pass_count» passes, a «coherence/crossing/gain_change_pp|+.2f» percentage point matched-binding contrast and «coherence/suite/order/late/passed» successful late schedules out of «coherence/suite/order/late/total» on the coarse screen. The immune-first sequence meets the strict six-response cutoff at day «coherence/paired/74/1/days» and its reversal loses the contact. This is a second internally consistent example. A transport measurement is needed to choose between these mobilities.
+
+## A joint challenge with the optical constraint
+
+The [optical calibration](PULSE_ORDER.md) also changes the time course of exposure. Combine its single-site association and washout fit with the selected global changes to scrambling, tau and removal. Retest the mobility above without tuning individual protocols. Its result is «joint_check/primary/suite/passed» passes. The reduced C7 slope ratio of «joint_check/primary/suite/slow_slope|.4f» misses the threshold of «joint_check/protocol/criteria/6/3/2|.1f».
+
+We therefore tried the earlier narrow-pass grid in order of distance from that mobility, breaking ties downward. The first joint pass uses «joint_check/alternatives/0/parameters/diff|.0f» µm²/s, $K_d=«joint_check/alternatives/0/parameters/kd|.4f»$ nM, $k_{\rm off}=«joint_check/optical/off_per_h|.5f»$ per hour, scrambling multiplier «joint_check/alternatives/0/parameters/scramble|.2f», tau time «joint_check/alternatives/0/parameters/tauHours|.0f» h and progress time «joint_check/alternatives/0/parameters/eatHours|.0f» h. It passes «joint_check/alternatives/0/suite/passed» internal checks with a reduced slope ratio of «joint_check/alternatives/0/suite/slow_slope|.4f». At the finer step it passes «joint_check/alternatives/0/shared_table/refined/scores/late/passed» resolved checks with shared impulses and «joint_check/alternatives/0/geometry_tables/refined/scores/late/passed» with neck-specific impulses. The additional rate grid gives «joint_check/alternatives/0/rate_check/passed» passes in «joint_check/alternatives/0/rate_check/tested» trials. The compressed train still raises gain by «joint_check/alternatives/0/pulse/standard/points|.2f» percentage points over the spaced train.
+
+**A surviving contact can still fail the original deadline.** The joint example after the short exposure is outside the «report/protocol/health_tolerance|.0%» six-response band on day «joint_check/alternatives/0/short_extension/1/trials/0/day» at the finer step. Its worst difference is «joint_check/alternatives/0/short_extension/1/trials/0/max_gap|.3%» in extrasynaptic calcium. At the exploratory day «joint_check/alternatives/0/short_extension/1/trials/1/day» read it is «joint_check/alternatives/0/short_extension/1/trials/1/max_gap|.3%». With the late immune-first sequence, the analogous maximum falls from «joint_check/alternatives/0/six_response/orders/74/0/max_gap|.2%» to «joint_check/alternatives/0/six_response/orders/74/1/max_gap|.2%» over the same two dates. The reverse sequence again loses the contact.
+
+The [complete joint record](../results/joint_check.json) preserves the initial miss and the fallback. The secondary analysis demonstrates compatibility of threshold decisions. It does not equate the two energy trajectories, validate the timing of recovery, or cure the independent first-day discrepancy. In particular, the removal-clock certificate at the top applies to the original rates. It cannot be transferred unchanged to the new progress time.
+
