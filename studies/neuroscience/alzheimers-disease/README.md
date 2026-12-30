@@ -2,7 +2,7 @@
 
 **From 1-Minute Synaptic Physics and Blood-Vessel Swelling to 18-Month Trial Ceilings and 50-Year Human Lifespans**
 
-Read the **[Master Complete Synthesis Paper (PDF)](manuscripts/alzheimers_complete_synthesis.pdf)** ([LaTeX](manuscripts/alzheimers_complete_synthesis.tex)) and the **[Unified Theoretical Manuscript (PDF)](apoe2-dynamics-glymphatic-antimicrobial-multiomics/paper/unified_theoretical_manuscript.pdf)** — machine-verified theoretical work uniting all **ten** studies below, strictly separated into **real human/experimental data**, **exact mathematical bounds & disproofs**, and **clearly labeled simulations**.
+Read the **[Synthesis Paper (PDF)](manuscripts/alzheimers_complete_synthesis.pdf)** ([LaTeX](manuscripts/alzheimers_complete_synthesis.tex)) and the **[Unified Theoretical Manuscript (PDF)](apoe2-dynamics-glymphatic-antimicrobial-multiomics/paper/unified_theoretical_manuscript.pdf)** — machine-verified theoretical work uniting all **ten** studies below, strictly separated into **real human/experimental data**, **exact mathematical bounds & disproofs**, and **clearly labeled simulations**.
 
 > **Honest scope note:** Nothing in this repository is medical advice or clinical dosing guidance. Simulations test identifiability, expose contradictions, and pinpoint decisive wet-lab and human experiments — they do not prove undiscovered molecules in living human brains.
 
