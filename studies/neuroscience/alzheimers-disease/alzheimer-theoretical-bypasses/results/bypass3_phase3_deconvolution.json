@@ -1,0 +1,298 @@
+{
+  "bypass": 3,
+  "title": "Phase 3 Subtype Ecological Deconvolution & Partial-Identification Bounds",
+  "clarity_overall_local_csv": {
+    "month": 18,
+    "placebo": 1.663,
+    "treated": 1.213,
+    "gap": 0.451,
+    "se_gap": 0.11456002793295748,
+    "slowing_pct": 27.119663259170174,
+    "n_placebo": 757,
+    "n_treated": 714
+  },
+  "heterogeneity_falsification": {
+    "clarity_apoe4_efficacy": {
+      "source": "Clarity AD (van Dyck NEJM 2023; NICE/EMA regulatory subgroup CDR-SB reviews)",
+      "strata": [
+        "APOE4_noncarrier",
+        "APOE4_het",
+        "APOE4_hom"
+      ],
+      "shares": [
+        0.31,
+        0.53,
+        0.16
+      ],
+      "cdr_sb_diff": [
+        -0.75,
+        -0.5,
+        0.28
+      ],
+      "approx_se_cdr_sb": [
+        0.20575588417094598,
+        0.15736030042848606,
+        0.2864000698323937
+      ],
+      "implied_slowing_pct": [
+        45.099218280216476,
+        30.066145520144318,
+        -16.837041491280818
+      ],
+      "implied_se_slowing_pct": [
+        12.372572710219242,
+        9.46243538355298,
+        17.221892353120484
+      ],
+      "cochran_Q": 8.723080615665957,
+      "df": 2,
+      "p_value_reject_homogeneity": 0.012758720149836778
+    },
+    "clarity_apoe4_aria_e": {
+      "source": "Clarity AD safety population (van Dyck NEJM 2023; ~n=898 treated)",
+      "strata": [
+        "APOE4_noncarrier",
+        "APOE4_het",
+        "APOE4_hom"
+      ],
+      "n_treated_approx": [
+        278,
+        479,
+        141
+      ],
+      "rate_pct": [
+        5.4,
+        10.9,
+        32.6
+      ],
+      "se_pct": [
+        1.3555640733047376,
+        1.4239159155114336,
+        3.9475641111130186
+      ],
+      "events_approx": [
+        15,
+        52,
+        46
+      ],
+      "chi2": 65.83742318272056,
+      "df": 2,
+      "p_value_reject_homogeneity": 5.0534177853673595e-15
+    },
+    "trailblazer_tau_deconvolution": {
+      "source": "TRAILBLAZER-ALZ 2 (Sims JAMA 2023; n=1736)",
+      "low_med_tau_share": 0.681,
+      "high_tau_share": 0.319,
+      "low_med_tau_iADRS_slowing_pct": 35.1,
+      "combined_iADRS_slowing_pct": 22.3,
+      "implied_high_tau_slowing_equal_weight_pct": -5.025391849529784,
+      "implied_high_tau_slowing_1p35x_faster_pct": 2.0589690003483097
+    }
+  },
+  "lp_partial_identification": {
+    "n_admissible_matrices": 9,
+    "n_feasible_eff": 9,
+    "n_feasible_eff_1se_strict": 0,
+    "min_1se_slack_pp_range": [
+      3.8911662737289237,
+      5.142164682180322
+    ],
+    "n_feasible_aria": 3,
+    "aria_tolerance_rule": "1.96\u00d7SE (95% CI band), bounded [0%, 80%], S5 \u2265 S1",
+    "aria_impossibility_note": "At 95% CI, mild/moderate S5 enrichment (1.4\u00d7, 2.0\u00d7) is INFEASIBLE \u2014 only extreme 2.8\u00d7 S5 enrichment (~30.3% S5 share in APOE4 homozygotes) can match Clarity AD's 6-fold ARIA-E jump (5.4%\u219232.6%) without an independent direct APOE4 vascular/CAA multiplier.",
+    "efficacy_lp_bounds": [
+      {
+        "subtype": "S1_Hyperplasticity",
+        "lp_min_pct": -35.08500844719831,
+        "lp_max_pct": 80.0,
+        "median_mid_pct": 27.547048139139648
+      },
+      {
+        "subtype": "S2_InnateImmune",
+        "lp_min_pct": -40.0,
+        "lp_max_pct": 80.0,
+        "median_mid_pct": 17.049358481933886
+      },
+      {
+        "subtype": "S3_RNA_Dysreg",
+        "lp_min_pct": -40.0,
+        "lp_max_pct": 80.0,
+        "median_mid_pct": 20.0
+      },
+      {
+        "subtype": "S4_ChoroidPlexus",
+        "lp_min_pct": -40.0,
+        "lp_max_pct": 80.0,
+        "median_mid_pct": 26.167125581478054
+      },
+      {
+        "subtype": "S5_BBB_Impair",
+        "lp_min_pct": -40.0,
+        "lp_max_pct": 80.0,
+        "median_mid_pct": 17.894268393495814
+      }
+    ],
+    "aria_e_lp_bounds": [
+      {
+        "subtype": "S1_Hyperplasticity",
+        "lp_min_pct": 0.0,
+        "lp_max_pct": 3.78186331835544,
+        "median_mid_pct": 1.89093165917772
+      },
+      {
+        "subtype": "S2_InnateImmune",
+        "lp_min_pct": 0.0,
+        "lp_max_pct": 7.127391625306995,
+        "median_mid_pct": 3.5636958126534974
+      },
+      {
+        "subtype": "S3_RNA_Dysreg",
+        "lp_min_pct": 0.0,
+        "lp_max_pct": 41.02399127047051,
+        "median_mid_pct": 20.511995635235255
+      },
+      {
+        "subtype": "S4_ChoroidPlexus",
+        "lp_min_pct": 0.0,
+        "lp_max_pct": 7.160934606024069,
+        "median_mid_pct": 3.5804673030120346
+      },
+      {
+        "subtype": "S5_BBB_Impair",
+        "lp_min_pct": 73.13934980842944,
+        "lp_max_pct": 80.0,
+        "median_mid_pct": 76.56967490421472
+      }
+    ],
+    "ridge_illustrative_efficacy_pct": [
+      26.983740609055882,
+      26.80027037076029,
+      26.991016573033775,
+      27.225043032047683,
+      27.029593910707955
+    ],
+    "ridge_illustrative_aria_e_pct": [
+      4.659692745962415,
+      13.130515669265597,
+      12.952255736743346,
+      8.96180001177808,
+      16.71032345426977
+    ],
+    "uniform_model_max_violation_aria_pp": 20.0,
+    "uniform_model_max_violation_eff_pp": 43.93704149128082,
+    "note": "LP bounds give the honest outer envelope forced ONLY by published aggregate Phase 3 strata and Tijms 2024 prevalences \u2014 wide intervals prove where individual-level proteomics CANNOT be replaced by aggregate algebra alone, while narrow/shifted bounds pinpoint high-leverage contrasts."
+  },
+  "banked_sample_power": {
+    "assumed_change_sd_pct_of_placebo": 108.0,
+    "s1_share": 0.327,
+    "s5_share": 0.134,
+    "power_curves": {
+      "contrast_30pp": [
+        {
+          "N_banked": 200,
+          "se_pp": 49.5407914531137,
+          "power": 0.08780401562097684
+        },
+        {
+          "N_banked": 400,
+          "se_pp": 35.030629581845254,
+          "power": 0.1348897287335653
+        },
+        {
+          "N_banked": 600,
+          "se_pp": 28.602389281322306,
+          "power": 0.1811211959727428
+        },
+        {
+          "N_banked": 800,
+          "se_pp": 24.77039572655685,
+          "power": 0.22697657584940134
+        },
+        {
+          "N_banked": 1200,
+          "se_pp": 20.224943418960425,
+          "power": 0.3168067179642341
+        },
+        {
+          "N_banked": 1734,
+          "se_pp": 16.824934871366064,
+          "power": 0.42979497701989
+        }
+      ],
+      "contrast_45pp": [
+        {
+          "N_banked": 200,
+          "se_pp": 49.5407914531137,
+          "power": 0.14648659387242102
+        },
+        {
+          "N_banked": 400,
+          "se_pp": 35.030629581845254,
+          "power": 0.24971912699560495
+        },
+        {
+          "N_banked": 600,
+          "se_pp": 28.602389281322306,
+          "power": 0.34950069132415706
+        },
+        {
+          "N_banked": 800,
+          "se_pp": 24.77039572655685,
+          "power": 0.44303482484925905
+        },
+        {
+          "N_banked": 1200,
+          "se_pp": 20.224943418960425,
+          "power": 0.6044996360959246
+        },
+        {
+          "N_banked": 1734,
+          "se_pp": 16.824934871366064,
+          "power": 0.7625835441296711
+        }
+      ],
+      "contrast_56pp": [
+        {
+          "N_banked": 200,
+          "se_pp": 49.5407914531137,
+          "power": 0.20338747496532716
+        },
+        {
+          "N_banked": 400,
+          "se_pp": 35.030629581845254,
+          "power": 0.35891406312296215
+        },
+        {
+          "N_banked": 600,
+          "se_pp": 28.602389281322306,
+          "power": 0.4991679704871653
+        },
+        {
+          "N_banked": 800,
+          "se_pp": 24.77039572655685,
+          "power": 0.6182162103865131
+        },
+        {
+          "N_banked": 1200,
+          "se_pp": 20.224943418960425,
+          "power": 0.7907119956400281
+        },
+        {
+          "N_banked": 1734,
+          "se_pp": 16.824934871366064,
+          "power": 0.9144111287241415
+        }
+      ]
+    },
+    "n_banked_80pct_power": {
+      "contrast_30pp": 4281,
+      "contrast_45pp": 1903,
+      "contrast_56pp_S1_vs_S5": 1229
+    },
+    "note": "Notice that Clarity AD (N=1,734) and TRAILBLAZER-ALZ 2 (N=1,736) ALREADY have enough total patients to detect a 56 pp S1-vs-S5 interaction at >80% power using a single banked proteomics assay \u2014 without running a single new clinical trial!"
+  },
+  "verdicts": {
+    "what_bypassed_wetlab": "Without individual-level proteomics, published Phase 3 strata ALREADY reject uniform treatment effects: Clarity AD APOE4 efficacy Cochran Q=8.72 (p=1.28e-02), ARIA-E \u03c7\u00b2=65.8 (p=5.05e-15), and TRAILBLAZER-ALZ 2 deconvolves from 35.1% (low/med tau) & 22.3% (combined) down to -5.0% (equal weight) in high-tau patients. Linear programming gives honest data-forced bounds on S1\u2013S5 without fabricating patient-level labels.",
+    "honest_limit": "Aggregate strata leave wide LP envelopes on rare subtypes (especially S3, 5.7% share). Detecting a 30 pp S1-vs-S5 contrast at 80% power requires N=4,281 banked samples, whereas a 56 pp contrast needs N=1,229 (achievable by re-assaying Clarity AD N=1,734 + TRAILBLAZER N=1,736 directly!)."
+  }
+}

@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{microtype}
+
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black}
+
+\title{\textbf{Theoretical Bypasses of Five Wet-Lab and Trial Bottlenecks in Alzheimer's Disease}}
+\author{Computational Biophysics Suite --- \texttt{alzheimer-theoretical-bypasses}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Five open experimental bottlenecks remain after mapping the primary mechanisms of Alzheimer's disease: (1) separating lysosomal barrier erosion from saturating-removal senescence in human aging; (2) resolving the isolated \textit{APOE} $\varepsilon$2 crystal paradox (\texttt{1NFO}); (3) constraining molecular subtype efficacy in Phase~3 anti-amyloid trials without individual-level proteomics; (4) separating optical fading from true spine elimination inside Day-1 mouse slices; and (5) quantifying pre-MCI critical slowing down without a new multi-year fMRI cohort. Here we bypass each bottleneck theoretically using exact mathematical tests, verified RCSB atomic coordinates (correcting a critical mutant misattribution in \texttt{1NFO}), linear-programming partial identification, within-slice Cochran--Mantel--Haenszel sign-reversal proofs, and empirical-FC-calibrated connectome dynamics. All null results and impossibility limits are reported transparently.
+\end{abstract}
+
+\section{Bypass 1: Aging-Clock Tie-Breaker}
+On real human AD/dementia incidence (ages 67--102), quadratic log-hazard regression yields negative late-life curvature $c = -0.00046$ (95\% CI $[-0.00088, -0.00004]$, $p = 0.0362$), rejecting pure Kramers barrier erosion ($c = 0$) while remaining shallower than pure published Karin--Alon saturating-removal dynamics ($c = -0.00138$).
+
+In real longitudinal DLBS ($n = 176$, W1$\to$W2$\to$W3), regression-to-the-mean-safe WMH feedback ($W_1$ vs.\ $W_3 - W_2$, age-adjusted) is strongly positive ($r = +0.351$, $p = 1.87e-06$), with decade Fano dispersion exploding $\times 31.8$. By contrast, global cortical thinning's apparent negative raw feedback ($r = -0.571$) disappears under the RTM-safe check ($r = +0.102$, $p = 0.179$). In the fast SR SDE ($\beta = 54.75$~yr$^{-1}$), a single 50\% reset pulse at age~70 yields only $+0.10$~yr median delay, whereas a sustained 20\% reduction in production rate $\eta$ yields $+19.75$~yr.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/B1_aging_tiebreaker.pdf}
+\caption{Bypass 1: Extreme-age curvature test, RTM-safe real DLBS feedback, pulse-reset theorem, and decade-binned Fano dispersion.}
+\end{figure}
+
+\section{Bypass 2: Solving the \texttt{1NFO} Crystal Paradox and Lipid-Disc Electrostatics}
+Programmatic verification of \texttt{ATOM CA} records resolves the earlier static-potential paradox: \texttt{1NFO} is \textbf{not} wild-type \textit{APOE2}, but the engineered \textbf{D154A rescue mutant} (\texttt{C112/A154/C158}) that removes the \texttt{Arg150--Asp154} salt bridge. \texttt{1LE2} is true wild-type \textit{APOE2} (\texttt{C112/D154/C158}), while \texttt{1NFN} and \texttt{1OR3} are independent WT \textit{APOE3} crystals and \texttt{1LE4}, \texttt{1B68}, and \texttt{1GS9} are independent WT \textit{APOE4} crystals.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Verified RCSB \textit{APOE} crystal geometries and outward-facing 136--150 HSPG patch potentials.}
+\begin{tabular}{lccrrr}
+\toprule
+Structure & 112/154/158 & Arg150--Asp154 & $\psi_{\text{aq}}$ ($k_BT/e$) & $\psi_{\text{lipid}}$ ($k_BT/e$) & $K_d/K_d(\text{E3})$ ($z=4$) \\
+\midrule
+APOE2\_WT\_1LE2 & CYS/ASP/CYS & 4.80~\AA & +1.263 & +1.258 & 1.73$\times$ \\
+APOE2\_D154A\_1NFO & CYS/ALA/CYS & No SB & +1.603 & +1.732 & 0.67$\times$ \\
+APOE3\_WT\_1NFN & CYS/ASP/ARG & 9.45~\AA & +1.446 & +1.532 & 1.00$\times$ \\
+APOE3\_WT\_1OR3 & CYS/ASP/ARG & 9.26~\AA & +1.326 & +1.462 & 1.15$\times$ \\
+APOE3ch\_R136S\_1NFN & CYS/ASP/ARG & 9.45~\AA & +1.226 & +1.284 & 1.64$\times$ \\
+APOE4\_WT\_1LE4 & ARG/ASP/ARG & 7.79~\AA & +1.443 & +1.526 & 1.01$\times$ \\
+APOE4\_WT\_1B68 & ARG/ASP/ARG & 7.95~\AA & +1.295 & +1.375 & 1.37$\times$ \\
+APOE4\_WT\_1GS9 & ARG/ASP/ARG & 8.05~\AA & +1.429 & +1.498 & 1.07$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In true WT \textit{APOE2} (\texttt{1LE2}), the lipid-disc image-charge potential drops to $+1.258$~$k_B T/e$ ($1.73\times$ weaker than \textit{APOE3} at $z=4$), nearly matching \textit{APOE3ch} (R136S: $+1.284$, $1.64\times$). Breaking \texttt{Asp154} in \texttt{1NFO} swings $\psi_{\text{lipid}}$ up to $+1.732$ ($0.67\times$). The low-dielectric lipid plane widens the \textit{APOE2} vs.\ \textit{APOE3} electrostatic gap by $\times 1.50$.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/B2_apoe2_lipid_physics.pdf}
+\caption{Bypass 2: Verified salt-bridge distances, aqueous vs.\ lipid-disc patch potentials, multivalent $K_d$ shifts, and falsifiable NaCl SPR predictions.}
+\end{figure}
+
+\section{Bypass 3: Phase 3 Subtype Deconvolution and Partial Identification}
+Published Phase~3 strata decisively reject uniform treatment effects: Clarity~AD \textit{APOE} $\varepsilon$4 efficacy Cochran $Q = 8.72$ ($p = 0.0128$), Clarity~AD ARIA-E $\chi^2 = 65.84$ ($p = 5.05e-15$), and TRAILBLAZER-ALZ~2 deconvolves to $-5.0\%$ (equal weight) or $2.1\%$ ($1.35\times$ faster decline) in high-tau patients.
+
+\begin{table}[h]
+\centering
+\caption{Exact 95\% CI linear-programming partial-identification bounds across Tijms-constrained mixing matrices.}
+\begin{tabular}{lccc}
+\toprule
+Subtype & Efficacy Envelope & Reg.\ Center & ARIA-E Envelope ($2.8\times$ S5 only) \\
+\midrule
+S1\_Hyperplasticity & [-35.1\%, 80.0\%] & 27.0\% & [0.0\%, 3.8\%] \\
+S2\_InnateImmune & [-40.0\%, 80.0\%] & 26.8\% & [0.0\%, 7.1\%] \\
+S3\_RNA\_Dysreg & [-40.0\%, 80.0\%] & 27.0\% & [0.0\%, 41.0\%] \\
+S4\_ChoroidPlexus & [-40.0\%, 80.0\%] & 27.2\% & [0.0\%, 7.2\%] \\
+S5\_BBB\_Impair & [-40.0\%, 80.0\%] & 27.0\% & [73.1\%, 80.0\%] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+While $9/9$ matrices are efficacy-feasible at 95\% CI (only $0/9$ at strict 1~SE), \textbf{ARIA-E is feasible in only $3/9$ matrices}: mild or moderate S5 enrichment ($1.4\times, 2.0\times$) cannot explain the 6-fold jump from 5.4\% to 32.6\% without an independent direct \textit{APOE} $\varepsilon$4 vascular/CAA multiplier. Power analysis shows $N = 1,229$ banked Phase~3 samples suffice for 80\% power on a 56~pp S1-vs-S5 interaction.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/B3_phase3_deconvolution.pdf}
+\caption{Bypass 3: Real Phase 3 heterogeneity tests, exact LP envelopes, and banked-sample proteomics power curves.}
+\end{figure}
+
+\section{Bypass 4: Day-1 Optical Fading vs.\ True Spine Elimination}
+Inside real Edinburgh longitudinal slice data ($N = 2959$ spines), pure optical fading/bleaching is refuted in sign: brightest A$\beta^+$ spines (Q4) suffer $+9.6$~pp \emph{higher} 24-h loss than dimmest (Q1; $p = 2.648e-03$), and spines that \emph{brighten} over 2~h are $3.53\times$ more likely to vanish inside the exact same slice (CMH $p = 5.01e-14$). Strictly within the brightest and largest top 50\% of spines, astrocyte contact reduces A$\beta^+$ loss by $21.6$~pp ($p = 2.02e-04$); top 25\% very bright: $16.3$~pp ($p = 5.23e-04$). Core bright+brightening A$\beta^+$ spines ($n = 601$) still exhibit $42.8\%$ loss.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/B4_optical_vs_death.pdf}
+\caption{Bypass 4: Sign-reversal brightness test, within-slice CMH brightening test, bright-spine astrocyte rescue, and slice-drift check.}
+\end{figure}
+
+\section{Bypass 5: Pre-MCI Network Flicker and Scan-Duration Power Theorem}
+Calibrating a 68-region stochastic Ornstein--Uhlenbeck network to real human ENIGMA FC ($g = 0.74$) achieves $r = 0.407$ (short 437-frame nonlinear $\tanh$ sample: $r = 0.080$). Top-5 sentinel ROIs (L\_superiorfrontal, R\_superiorfrontal, L\_rostralmiddlefrontal, L\_precuneus, R\_superiorparietal) amplify early pre-cliff $\Delta\mathrm{AC}(1)$ by $\times 2.25$ over the whole-brain average. Exact Bartlett power math reduces required cohort size from $N = 46$/arm (legacy 6-min TR=2.0~s fMRI) to $N = 8$/arm (20-min TR=0.8~s multiband). Real DLBS tests are reported transparently as non-significant at current sample sizes (68-ROI $\lambda_{\max}/\mathrm{Tr}(\Sigma)$: $0.454$ vs.\ $0.309$, $p = 0.303$; 3-wave memory volatility $N = 207$: $p = 0.230$).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/B5_premci_flicker.pdf}
+\caption{Bypass 5: Empirical-FC calibration, load-compensated critical slowing down, real DLBS nulls, and exact Bartlett scan-duration power curves.}
+\end{figure}
+
+\section{Summary}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/B6_bypasses_synthesis.pdf}
+\caption{Integrated scorecard across all five theoretical bypasses.}
+\end{figure}
+
+\end{document}

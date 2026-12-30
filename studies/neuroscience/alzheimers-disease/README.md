@@ -2,13 +2,13 @@
 
 **From 1-Minute Synaptic Physics and Blood-Vessel Swelling to 18-Month Trial Ceilings and 50-Year Human Lifespans**
 
-Read the **[Master Complete Synthesis Paper (PDF)](manuscripts/alzheimers_complete_synthesis.pdf)** ([LaTeX](manuscripts/alzheimers_complete_synthesis.tex)) — one document uniting every finding across all six studies below, strictly separated into **real human/experimental data**, **exact mathematical bounds & disproofs**, and **clearly labeled simulations**.
+Read the **[Master Complete Synthesis Paper (PDF)](manuscripts/alzheimers_complete_synthesis.pdf)** ([LaTeX](manuscripts/alzheimers_complete_synthesis.tex)) and the new **[Unified bioRxiv/medRxiv Preprint Manuscript (PDF)](alzheimer-deep-mechanisms-and-validation/paper/preprint_biorxiv_manuscript.pdf)** — uniting all **nine** studies below, strictly separated into **real human/experimental data**, **exact mathematical bounds & disproofs**, and **clearly labeled simulations**.
 
 > **Honest scope note:** Nothing in this repository is medical advice or clinical dosing guidance. Simulations test identifiability, expose contradictions, and pinpoint decisive wet-lab and human experiments — they do not prove undiscovered molecules in living human brains.
 
 ---
 
-## The Six Studies at a Glance
+## The Nine Studies at a Glance
 
 | Study | Scale | Core Question | Paper (PDF) | Interactive Offline Lab |
 | :--- | :--- | :--- | :--- | :--- |
@@ -18,6 +18,9 @@ Read the **[Master Complete Synthesis Paper (PDF)](manuscripts/alzheimers_comple
 | **[Single-Synapse Rescue Control](synapse-rescue-control/)** | 5 h – 48 h | What is the smallest dish experiment that proves a flagged spine actually *works again* after rescue? | [Atlas PDF](synapse-rescue-control/figures/atlas.pdf) | [Explore](synapse-rescue-control/explore.html) |
 | **[Virtual Synapse Mechanism Engine](virtual-synapse-mechanism-engine/)** | ms – 28 d | How do channels, ATP, `PS` lipids, tau, PV brakes, and microglia interact — and where do real mouse/optical data break the model? | [PDF](virtual-synapse-mechanism-engine/paper/virtual_synapse_mechanism_engine.pdf) | [Virtual Brain Slice](virtual-synapse-mechanism-engine/interactive/virtual_brain_slice.html) |
 | **[The Seven Grand Mysteries](alzheimer-seven-mysteries/)** | Age 40 – 95 | Trigger cliff, `APOE4/2`, selective vulnerability, PART → AD tau wave, resilience shield, co-pathologies, and sleep/BBB/myelin wildcards. | [PDF](alzheimer-seven-mysteries/paper/alzheimer_seven_mysteries.pdf) | [7 Mysteries Lab](alzheimer-seven-mysteries/interactive/seven_mysteries_lab.html) |
+| **[The Five Uncharted Frontiers](alzheimer-five-frontiers/)** | Atomic – 102 yr | Gompertz aging clock, 3D `APOE2/3ch` + PubChem generic screen, Tijms S1–S5 subtypes, ground-zero neurons & Day-1 loss, and connectome percolation cliff. | [PDF](alzheimer-five-frontiers/paper/alzheimer_five_frontiers.pdf) | [5 Frontiers Lab](alzheimer-five-frontiers/interactive/five_frontiers_lab.html) |
+| **[Five Theoretical Bypasses](alzheimer-theoretical-bypasses/)** | Atomic – Phase 3 | Workarounds for wet-lab bottlenecks: aging-clock curvature & RTM-safe DLBS feedback, `1NFO` D154A crystal paradox solved (`1LE2` WT APOE2), Phase 3 LP bounds, Day-1 sign reversal, and fMRI power theorem. | [PDF](alzheimer-theoretical-bypasses/paper/alzheimer_theoretical_bypasses.pdf) | [Bypasses Lab](alzheimer-theoretical-bypasses/interactive/theoretical_bypasses_lab.html) |
+| **[Deep Mechanisms & 414-Sample Human Validation](alzheimer-deep-mechanisms-and-validation/)** | 310 K – 99 yr | Lipidated `APOE2` Boltzmann dynamics, sleep/glymphatic clock shifts, antimicrobial/viral trap (Wales 2025 calibrated), cross-cohort `GSE5281`+`GSE48350` multi-omics, and bioRxiv preprint. | [Preprint PDF](alzheimer-deep-mechanisms-and-validation/paper/preprint_biorxiv_manuscript.pdf) · [Modules PDF](alzheimer-deep-mechanisms-and-validation/paper/alzheimer_deep_mechanisms.pdf) | [Deep Lab](alzheimer-deep-mechanisms-and-validation/interactive/deep_mechanisms_lab.html) |
 
 ---
 

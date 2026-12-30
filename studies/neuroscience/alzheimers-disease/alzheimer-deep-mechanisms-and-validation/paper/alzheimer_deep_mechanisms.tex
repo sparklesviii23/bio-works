@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black}
+
+\title{\textbf{Deep Mechanisms of Alzheimer's Disease and Real Human Multi-Omics Validation}}
+\author{Computational Biophysics Suite --- \texttt{alzheimer-deep-mechanisms-and-validation}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend our mechanistic Alzheimer's program across four remaining frontiers: (1) 310~K Boltzmann thermal side-chain dynamics of lipidated \textit{APOE2} (\texttt{1LE2}) versus \texttt{1NFO} (D154A), \textit{APOE3}, \textit{APOE3ch}, and \textit{APOE4}; (2) sleep and Kozeny--Carman glymphatic flushing coupled into the human aging clock; (3) evolutionary antagonistic pleiotropy of amyloid-$\beta$ as an antimicrobial/viral entrapment net calibrated to the Welsh shingles-vaccine natural experiment (Eyting et al., \textit{Nature} 2025); and (4) cross-cohort human brain transcriptomic validation across 414 real postmortem samples (\texttt{GSE5281} + \texttt{GSE48350}).
+\end{abstract}
+
+\section{Module 1: Lipidated \textit{APOE2} Thermal Dynamics (310~K)}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lccrr}
+\toprule
+Variant & $\langle d_{150\text{--}154}\rangle$ & Occ.\ $\le 5.5$~\AA & $\langle\psi_{\text{lipid}}\rangle \pm$ SD & $K_d/K_d(\text{E3})$ ($z=4$) \\
+\midrule
+APOE2\_WT\_1LE2 & 5.56~\AA & 52.0\% & +1.134 $\pm$ 0.111 & 2.49$\times$ \\
+APOE2\_D154A\_1NFO & No D154 & 0.0\% & +1.640 $\pm$ 0.097 & 0.91$\times$ \\
+APOE3\_WT\_1NFN & 10.06~\AA & 0.5\% & +1.593 $\pm$ 0.094 & 1.00$\times$ \\
+APOE3ch\_R136S\_1NFN & 10.03~\AA & 0.2\% & +1.411 $\pm$ 0.091 & 1.44$\times$ \\
+APOE4\_WT\_1LE4 & 8.51~\AA & 4.5\% & +1.483 $\pm$ 0.084 & 1.25$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[h]\centering\includegraphics[width=0.95\textwidth]{../figures/M1_apoe2_dynamics.pdf}\caption{310~K lipid-disc side-chain dynamics, free-energy well, depth sweep, and Boltzmann-averaged binding shifts.}\end{figure}
+
+\section{Module 2: Sleep and Glymphatic Flushing}
+Kozeny--Carman permeability jumps $5.53\times$ during slow-wave sleep ($\phi: 0.14 \to 0.23$). Coupled at 35\% clearance share into the Karin--Alon aging clock, optimal 2.0~h SWS shifts median onset by $+5.7$~yr, midlife rescue at age~55 by $+2.4$~yr, chronic short SWS by $-3.0$~yr, and severe apnea with 20\% AQP4 depolarization by $-4.3$~yr.
+\begin{figure}[h]\centering\includegraphics[width=0.95\textwidth]{../figures/M2_sleep_glymphatic.pdf}\caption{Glymphatic permeability jump, 1-night deprivation check, aging-clock shifts, and comparison to \textit{APOE} genetics.}\end{figure}
+
+\section{Module 3: Antimicrobial / Viral Trap Hypothesis}
+In youth (high clearance), fibrillar A$\beta$ entrapment lowers peak CNS viral load from 8.95 to 0.84; in old age (low clearance), the exact same nucleation strength locks into chronic amyloid persistence. Matching Eyting et al.\ (\textit{Nature} 2025; 20.0\% 7-year dementia reduction) across Zostavax efficacy 51--65\% yields a 32.7--41.7\% (midpoint 36.6\%) viral-seeded/immune-primed share of AD incidence.
+\begin{figure}[h]\centering\includegraphics[width=0.95\textwidth]{../figures/M3_antimicrobial_trap.pdf}\caption{Antagonistic pleiotropy phase diagram and calibration to the Welsh shingles-vaccine natural experiment.}\end{figure}
+
+\section{Module 4: Cross-Cohort Human Brain Multi-Omics (414 Samples)}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+Module & GSE5281 $d$ ($p$) & GSE48350 $d$ ($p$) & Replicated ($p<0.05$) \\
+\midrule
+S1\_Hyperplasticity & -1.02 (7.5e-10) & -0.65 (1.1e-05) & Yes \\
+S2\_InnateImmune & +0.00 (1.0e+00) & +0.17 (6.1e-03) & No \\
+S3\_RNA\_Dysreg & -0.43 (6.9e-03) & -0.30 (2.5e-02) & Yes \\
+S4\_ChoroidPlexus & +0.13 (6.1e-01) & -0.11 (5.5e-01) & No \\
+S5\_BBB\_Impair & +0.84 (6.5e-07) & +0.30 (9.7e-03) & Yes \\
+Clock\_Lysosomal & +0.00 (1.9e-01) & -0.02 (8.3e-01) & No \\
+Clock\_Senescence & +0.60 (6.3e-04) & +0.02 (2.0e-01) & No \\
+Glymphatic\_Sleep & +0.56 (2.5e-04) & +0.08 (9.0e-01) & No \\
+Antiviral\_AMP & +0.39 (2.8e-03) & +0.25 (9.5e-02) & No \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[h]\centering\includegraphics[width=0.95\textwidth]{../figures/M4_human_multiomics.pdf}\caption{Replication across 161 (\texttt{GSE5281}) and 253 (\texttt{GSE48350}) real human brain samples, aging controls, and vulnerable vs.\ spared regions.}\end{figure}
+
+\begin{figure}[h]\centering\includegraphics[width=0.95\textwidth]{../figures/M5_deep_synthesis.pdf}\caption{Integrated summary across Modules 1--4.}\end{figure}
+\end{document}
