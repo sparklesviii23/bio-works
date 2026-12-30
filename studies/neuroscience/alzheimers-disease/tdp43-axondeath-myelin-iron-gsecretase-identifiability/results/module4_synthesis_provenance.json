@@ -1,0 +1,81 @@
+{
+  "module": "M4_integrated_synthesis",
+  "provenance_audit_table": [
+    {
+      "claim": "ENIGMA hub-cascade 50% efficiency drop (~2.9% seed loss)",
+      "source_file": "aging-clock-apoe-subtypes-connectome/results/frontier5_percolation.json",
+      "measured_vs_modeled": "ENIGMA HCP 68x68 matrix measured; cascade failure modeled [CONDITIONAL MATH]",
+      "traced_value": "verified in source README/JSON (schema-nested)",
+      "decisive_check": "Independent longitudinal A+T+ clinical cohort tracking focal hub atrophy."
+    },
+    {
+      "claim": "Linear cascade ceiling tau/(2D+tau) and CLARITY AD 4-arm OOS check",
+      "source_file": "alzheimer-seven-mysteries/results/mystery6_copathology.json",
+      "measured_vs_modeled": "CLARITY AD/TB2/EMERGE observed; linear bound [CONDITIONAL MATH]",
+      "traced_value": "keys_present=True",
+      "decisive_check": "Individual-level 6-mo regional tau PET + free soluble A\u03b2 assay."
+    },
+    {
+      "claim": "DLBS Wave 3 LetNumSeqTot5 holdout (simple baseline vs cascade)",
+      "source_file": "results/module3_myelin_iron_ferroptosis_triad.json",
+      "measured_vs_modeled": "OpenNeuro ds004856 [OBSERVED DATA]",
+      "traced_value": "M1(lns_w2+age) R2=0.514 vs M3(cascade) R2=0.485 (raw carry-fwd M0=0.350)",
+      "decisive_check": "Enriched A+T+ longitudinal cohort with higher decline variance."
+    },
+    {
+      "claim": "1NFO carries engineered D154A vs WT APOE2 1LE2",
+      "source_file": "apoe2-lipid-phase3-spine-flicker-bounds/results/bypass2_apoe2_lipid_physics.json",
+      "measured_vs_modeled": "RCSB PDB atomic coordinates [OBSERVED DATA]; Debye-Huckel [CONDITIONAL MATH]",
+      "traced_value": "json_present=True",
+      "decisive_check": "Direct experimental liposome-APOE2 SPR/ITC binding vs D154A mutant."
+    },
+    {
+      "claim": "Edinburgh Day-1 spine loss & astrocyte contact association",
+      "source_file": "apoe2-lipid-phase3-spine-flicker-bounds/results/bypass4_optical_vs_death.json",
+      "measured_vs_modeled": "PMC13032744 mouse slices [OBSERVED DATA]",
+      "traced_value": "json_present=True",
+      "decisive_check": "Causal live astrocyte-contact perturbation controlling baseline spine health."
+    },
+    {
+      "claim": "GSE5281 / GSE48350 donor multiplicity & GSE138852 3-vs-3 pools",
+      "source_file": "results/source_inventory.json",
+      "measured_vs_modeled": "NCBI GEO Series Matrices & counts [OBSERVED DATA]",
+      "traced_value": "GSE5281: 161 samples -> 36 donors; GSE48350: 253 samples -> 137 donors; GSE138852: 13214 nuclei -> 3 AD vs 3 Ctrl pools",
+      "decisive_check": "Junction-level long-read RNA-seq & donor-resolved CSF cryptic-peptide proteomics."
+    }
+  ],
+  "summary_cards": [
+    {
+      "id": "M1",
+      "title": "Gamma-Secretase Out-of-Assay Processivity (eLife 102274)",
+      "tag": "OBSERVED DATA + CONDITIONAL MATH",
+      "verdict": "NO_ADVANTAGE_OVER_SIMPLER_MODELS",
+      "headline": "Model B log(A\u03b242/A\u03b240) MAE=0.478 vs Model A=0.427 vs Model 0=0.321; Model B cuts absolute A\u03b240 log-MAE to 0.350 (vs M0 0.697) while exposing a 1.56-4.18x mutant ELISA A\u03b242 excess (peak F386S, stalled A\u03b243=140.9 nM)."
+    },
+    {
+      "id": "M2",
+      "title": "TDP-43 Cryptic-Splicing \u2194 Axonal Transport Hysteresis Bridge",
+      "tag": "OBSERVED DATA + EXPLORATORY SIMULATION",
+      "verdict": "HYSTERESIS_SUPPORTED_IN_MODEL_HUMAN_RNA_MIXED_ON_3PRIME_ARRAYS",
+      "headline": "In 500-draw +/-35% MC, 95.2% of runs remain locked below 70% baseline L_crit after 100% tau clearance (median 16.6 mm vs rescued 57.5 mm). In GSE138852 neurons, STMN2 drops even after pan-synaptic residualization & 3-vs-3 pool pseudobulk (d=-4.11, p=0.016)."
+    },
+    {
+      "id": "M3",
+      "title": "Oligodendrocyte Myelin\u2013Iron\u2013Cholesterol Turnover Triad",
+      "tag": "OBSERVED DATA + EXPLORATORY SIMULATION",
+      "verdict": "TRIAD_BEATS_SINGLES_IN_100PCT_MC_PARTIAL_HUMAN_CONVERGENCE",
+      "headline": "Triad intervention preserves higher yr-30 myelin in 100.0% of MC draws (median 0.65 vs untreated 0.40). Human data confirm oligo FTH1 peak (3.16), pool-surviving PLP1/MOBP loss & mg ACSL1 surge (pb_p=0.006), and cross-cohort donor-level GPX4 loss."
+    }
+  ],
+  "decisive_next_experiments": [
+    "1. Orthogonal IP-MS (non-ELISA) quantification of A\u03b238/40/42/43 across PSEN1 FAD mutants paired with A\u03b243-free ELISA calibration curves.",
+    "2. Junction-resolved RNA-seq + CSF cryptic-neoepitope (HDGFL2/UNC13A) assays paired with longitudinal plasma NfL before and after anti-amyloid clearance.",
+    "3. Donor-matched myelin water imaging (MWF), quantitative susceptibility mapping (QSM iron), and single-cell lipidomics in A\u03b2- adults spanning ages 40-75."
+  ],
+  "limitations": [
+    "Machine verification checks logical consistency of equations and bounds from stated assumptions; it does not verify living human biology.",
+    "3'-biased microarrays (GSE5281, GSE48350) and 3' snRNA-seq (GSE138852) cannot directly quantify cryptic exon splice-junction inclusion rates.",
+    "GSE138852 provides 3 AD vs 3 Control 2-donor pools (df <= 4), limiting statistical power for moderate cell-intrinsic shifts.",
+    "Exploratory ODE Monte Carlo ensembles depend on stated parameter distributions (+/-35% jitter) and do not yield clinical predictions or dosing guidance."
+  ]
+}
