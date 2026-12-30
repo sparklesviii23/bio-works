@@ -22,7 +22,7 @@
 \definecolor{warnbar}{HTML}{C2410C}
 
 \hypersetup{
-  pdftitle={Pulmonary hypertension: theoretical resolution of seven core medical walls and nine-cohort BMPR2 shield discovery},
+  pdftitle={Pulmonary hypertension: multi-scale models of vascular remodeling, right-heart failure, Group 2/3 and PVOD hemodynamics, and nine-cohort BMPR2 modifier discovery},
   pdfauthor={Pomirleanu Vlad-Andrei},
   pdfsubject={Pulmonary hypertension, mechanistic simulation, BMPR2 penetrance, sex paradox, Group 2 and Group 3 PH, PVOD, Lean 4},
   pdfkeywords={pulmonary hypertension, BMPR2, right ventricle, sex paradox, PVOD, sotatercept, Lean 4}
@@ -51,7 +51,7 @@
 \newcommand{\code}[1]{\texttt{\small #1}}
 \emergencystretch=2em
 
-\title{\textbf{\color{ink}Pulmonary Hypertension: Theoretical Analysis of Seven Core Medical Walls and Nine-Cohort \textit{BMPR2} Shield Discovery}}
+\title{\textbf{\color{ink}Pulmonary Hypertension: Multi-Scale Models of Vascular Remodeling, Right-Heart Failure, Group~2/3 and \code{PVOD} Hemodynamics, and Nine-Cohort \textit{BMPR2} Modifier Discovery}}
 \author{Pomirleanu Vlad-Andrei\thanks{Computational theoretical study anchored to public human archives, posted clinical trial data, and formal Lean~4 proofs. No wet-lab or clinical trial results are claimed. Nothing in this paper is medical advice.}}
 \date{}
 
@@ -59,18 +59,17 @@
 \maketitle
 
 \begin{abstract}
-Seven major clinical and biological walls slow progress against pulmonary hypertension.
-These walls cover permanent vessel scarring, right-heart failure, incomplete \code{BMPR2} penetrance, the sex survival gap, left-heart and lung-disease pulmonary hypertension, late diagnosis with vein-clogging lookalikes, and treatment bleeding risk.
-This paper examines all seven walls using mechanistic simulators anchored to real human datasets, more than 200{,}000 virtual vessels, hearts, lungs, and adults, and seven main Lean~4 theorems.
+Seven major clinical and biological questions limit treatment of pulmonary hypertension: permanent vessel scarring, right-ventricular failure, incomplete \code{BMPR2} penetrance, sex-stratified mortality differences, left-heart and chronic-lung-disease pulmonary hypertension, delayed diagnosis with pulmonary veno-occlusive disease (\code{PVOD}) overlap, and ligand-trap bleeding risk.
+This paper investigates all seven mechanisms using parameterized simulators anchored to public human datasets, posted trial tables, and seven main Lean~4 theorems.
 Every parameter carries an explicit provenance tag.
 An automated 24-check self-audit passes with zero failures.
 
-The simulations identify clear structural rules.
+The models identify clear structural trade-offs.
 First, single drugs achieve $0.0\%$ near-cure in stiff scarred vessels, whereas a three-step order (unlock scar, clear cells, regrow branches) lowers resistance by $75\%$.
 Second, a three-target right-heart regimen gains $+7.4$ ejection-fraction points at fixed pressure and $+12.1$ points with moderate unloading.
 Third, a nine-cohort cross-study analysis of $16{,}006$ human genes finds significant concordance ($630$ observed versus $552.8$ null hits, $p = 0.0005$).
-The genes \code{PDE8A} and \code{LTBP1} rise in sick samples in all nine cohorts, while \code{TMEM38A}, \code{TSPAN7}, \code{GJA4}, \code{RIMKLA}, and \code{TNNT2} remain higher in healthy samples.
-An older small-sample favorite, \code{BIRC3}, fails validation across cohorts.
+The genes \code{PDE8A} and \code{LTBP1} rise in affected samples in all nine cohorts, while \code{TMEM38A}, \code{TSPAN7}, \code{GJA4}, \code{RIMKLA}, and \code{TNNT2} remain higher in healthy samples.
+An older small-sample candidate, \code{BIRC3}, fails validation across cohorts.
 These models clarify mechanisms and prioritize inexpensive wet-lab tests.
 They do not establish cures in living patients.
 \end{abstract}
@@ -79,13 +78,13 @@ They do not establish cures in living patients.
 \vspace{0.6em}
 
 % ==============================================================================
-\section{Overview, Provenance Discipline, and Master Ledger}
+\section{Overview, Provenance Discipline, and Summary Table}
 % ==============================================================================
 
 \plainbox{
-Laboratory animal studies and human drug trials cost millions of dollars and take years.
-A theoretical lab lets scientists test ideas on computers first, throw away weak guesses early, and keep only the sharpest questions for real experiments.
-This paper maps seven big unsolved walls in pulmonary hypertension, then stitches nine real human gene studies together to hunt for nature's protective brake.
+Animal studies and human drug trials cost millions of dollars and take years.
+Mechanistic computer models allow researchers to test competing ideas first, discard weak assumptions early, and keep only the sharpest questions for laboratory experiments.
+This paper examines seven major mechanisms in pulmonary hypertension, then integrates nine real human gene studies to search for incomplete-penetrance \code{BMPR2} modifiers.
 }
 
 All seven simulators reside in \code{ph-theoretical-lab/src/} and follow strict provenance tagging: every parameter is labeled \code{EMPIRICAL}, \code{LITERATURE\_RANGE}, \code{MECHANISTIC\_SWEEP}, or \code{DERIVED}.
@@ -94,37 +93,36 @@ An automated verifier (\code{self\_audit.py}) checks file integrity, calibration
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{../figures/master_7walls_overview.png}
-\caption{Overview of the seven core pulmonary hypertension walls, real-data anchors, virtual cohort sizes, and Lean~4 laws.}
+\caption{Overview of the seven pulmonary hypertension mechanistic models, real-data anchors, simulated cohort sizes, and Lean~4 laws.}
 \end{figure}
 
 \begin{table}[H]
 \centering
 \small
-\caption{Master ledger of the seven theoretical walls and verified Lean~4 laws (\code{PHTheoreticalLaws.lean}).}
+\caption{Summary ledger of the seven mechanistic models and verified Lean~4 laws (\code{PHTheoreticalLaws.lean}).}
 \begin{tabularx}{\textwidth}{>{\bfseries}l l l X}
 \toprule
-Wall & Cohort & Baseline & Theoretical finding (needs real-world test) \\
+Domain & Cohort & Baseline & Simulated finding (requires experimental test) \\
 \midrule
-1. Vessels & 5{,}000 + 220 ROIs & $0.0\%$ near-cure & 3-step order: $9.2\%$ near-cure, $73.1\%$ major reversal, $-75\%$ PVR \\
-2. Right heart & 5{,}000 + 61k nuclei & $-10.0$ pts RVEF & 3-target cocktail: $+7.4$ pts fixed, $+12.1$ pts unloaded \\
-3. \code{BMPR2} & 50{,}000 carriers & $25.4\%$ lifetime risk & $33.0\%$ shielded vs.\ $41.6\%$ lucky; backup cuts risk to $1.6\%$ \\
-4. Sex paradox & 20{,}000 + ASPIRE & M $38.7\%$ vs.\ F $26.6\%$ & Blanket block backfires ($29.9\%$); \code{CYP1B1+ER$\beta$} halves deaths \\
-5. G2 \& G3 PH & 10{,}000 + 12 trials & G2 $84.1\%$ edema & G2 balanced $18.0\%$; G3 inhaled raises oxygen in $100\%$ \\
-6. Early / PVOD & 100{,}000 adults & Blood PPV $8.1\%$ & 2-step PPV $48.9\%$, $-91\%$ wasted caths; PVOD gate AUC $0.979$ \\
-7. Drug / safety & 10{,}000 patients & WT net $67.1\%$ & Adaptive $76.1\%$; 2-site $\ge 300\times$ trap drops bleed to $11.2\%$ \\
+Scarred vessels & 5{,}000 + 220 ROIs & $0.0\%$ near-cure & 3-step order: $9.2\%$ near-cure, $73.1\%$ major reversal, $-75\%$ PVR \\
+Right ventricle & 5{,}000 + 61k nuclei & $-10.0$ pts RVEF & 3-target cocktail: $+7.4$ pts fixed, $+12.1$ pts unloaded \\
+\code{BMPR2} penetrance & 50{,}000 carriers & $25.4\%$ lifetime risk & $33.0\%$ protected vs.\ $41.6\%$ low-hit; backup cuts risk to $1.6\%$ \\
+Sex mortality & 20{,}000 + ASPIRE & M $38.7\%$ vs.\ F $26.6\%$ & Blanket block raises risk ($29.9\%$); \code{CYP1B1+ER$\beta$} halves deaths \\
+Group~2 \& 3 PH & 10{,}000 + 12 trials & G2 $84.1\%$ edema & G2 balanced $18.0\%$; G3 inhaled raises oxygen in $100\%$ \\
+Screening / \code{PVOD} & 100{,}000 adults & Blood PPV $8.1\%$ & 2-step PPV $48.9\%$, $-91\%$ wasted caths; \code{PVOD} gate AUC $0.979$ \\
+Dosing / safety & 10{,}000 patients & WT net $67.1\%$ & Adaptive $76.1\%$; 2-site $\ge 300\times$ trap drops bleed to $11.2\%$ \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 % ==============================================================================
-\section{Wall 1: Scarred, Clogged Lung Vessels}
+\section{Scarred and Obliterated Pulmonary Vessels}
 % ==============================================================================
 
 \plainbox{
 In severe pulmonary hypertension, tiny lung arteries fill with tough scar tissue and tangled knots of cells.
 Standard pills help vessels relax, but they rarely dissolve the scar or clear the knots.
-The model asks a simple question: does drug order matter?
-Softening the scar first makes trapped cells vulnerable, so clearing and regrowing work far better than giving one drug alone.
+The model asks whether drug order matters: softening the scar first makes trapped cells vulnerable, so clearing and regrowing work far better than giving one drug alone.
 }
 
 Anchored to 220 real human vessel-wall biopsy regions (\code{GSE256539}), 5{,}000 severe lesions were simulated under single drugs, simultaneous cocktails, and a three-step sequential plan: Step~1 softens stiff matrix scar, Step~2 clears resistant lesion cells, and Step~3 promotes organized microvascular regrowth.
@@ -134,7 +132,7 @@ The three-step sequential plan reduces resistance by $75\%$, achieves $73.1\%$ m
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{../figures/wall1_vessel_cure_simulator.png}
-\caption{Wall~1 phase diagram and 5{,}000-vessel simulation comparing single drugs against sequential unlock, clear, and regrow therapy.}
+\caption{Phase diagram and 5{,}000-vessel simulation comparing single drugs against sequential unlock, clear, and regrow therapy.}
 \end{figure}
 
 \limitbox{
@@ -143,7 +141,7 @@ Testing sequential versus simultaneous dosing in human stiff-gel versus soft-gel
 }
 
 % ==============================================================================
-\section{Wall 2: Healing the Failing Right Heart}
+\section{Right-Ventricular Failure}
 % ==============================================================================
 
 \plainbox{
@@ -159,7 +157,7 @@ A three-target cocktail improves right-ventricle ejection fraction by $+7.4$ poi
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{../figures/wall2_rv_healing_simulator.png}
-\caption{Wall~2 virtual right-heart drug screen (5{,}000 failing hearts) showing multi-target synergy over single-pathway agents.}
+\caption{Simulated right-heart drug screen (5{,}000 failing hearts) showing multi-target synergy over single-pathway agents.}
 \end{figure}
 
 \limitbox{
@@ -168,24 +166,24 @@ Validation on thin human heart slices or engineered heart tissue is required bef
 }
 
 % ==============================================================================
-\section{Wall 3: Why Four of Five \code{BMPR2} Gene Carriers Stay Healthy}
+\section{Incomplete \code{BMPR2} Penetrance}
 % ==============================================================================
 
 \plainbox{
 About four out of five people born with the main inherited pulmonary hypertension gene never develop the disease.
-Scientists still do not know every piece of nature's built-in brake.
-This model simulates 50{,}000 carriers across an entire lifetime to separate true biological protection from simple good luck in avoiding bad triggers.
+Scientists still do not know every piece of this biological protection.
+This model simulates 50{,}000 carriers across an entire lifetime to separate intrinsic protection from avoiding harmful secondary triggers.
 }
 
 Anchored to the two public human \code{BMPR2} carrier cohorts (\code{GSE79613} and \code{GSE10767}) and 3D folding energies, 50{,}000 carriers were tracked from age 0 to 80.
 Simulated lifetime penetrance matches clinical records at $25.4\%$ ($35.9\%$ female, $15.0\%$ male).
-Among healthy carriers, $33.0\%$ remain healthy because of strong intrinsic shielding, while $41.6\%$ remain healthy largely because they avoided severe secondary hits.
+Among healthy carriers, $33.0\%$ remain healthy because of strong intrinsic protection, while $41.6\%$ remain healthy largely because they avoided severe secondary hits.
 Boosting backup \code{BMPR2} signaling strongly lowers simulated lifetime risk down to $1.59\%$.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{../figures/wall3_penetrance_brake_simulator.png}
-\caption{Wall~3 lifetime penetrance across 50{,}000 virtual \code{BMPR2} carriers, splitting healthy carriers into shielded versus low-hit groups.}
+\caption{Lifetime penetrance across 50{,}000 simulated \code{BMPR2} carriers, splitting healthy carriers into protected versus low-hit groups.}
 \end{figure}
 
 \limitbox{
@@ -194,23 +192,23 @@ Large family whole-genome sequencing is needed to measure exact individual prote
 }
 
 % ==============================================================================
-\section{Wall 4: Why More Women Develop Disease Yet Men Die Faster}
+\section{Sex-Stratified Incidence and Survival}
 % ==============================================================================
 
 \plainbox{
 Records consistently show more women develop pulmonary hypertension, yet men face higher mortality once sick.
 A simple two-organ theory explains the puzzle: one estrogen breakdown path can irritate lung vessels, while a different estrogen receptor (\code{ER-$\beta$}) helps protect the right heart muscle.
-Shutting off all estrogen at once removes heart protection and can backfire.
+Shutting off all estrogen at once removes heart protection and worsens outcomes.
 }
 
-Calibrated against real ASPIRE survival data ($n = 1{,}105$, $71.3\%$ female; mortality $42.0\%$ male vs.\ $30.8\%$ female, adjusted male OR $= 1.74$), a 20{,}000-adult simulation matches the paradox ($68.8\%$ female; mortality $38.7\%$ male vs.\ $26.6\%$ female).
+Calibrated against real ASPIRE survival data ($n = 1{,}105$, $71.3\%$ female; mortality $42.0\%$ male vs.\ $30.8\%$ female, adjusted male OR $= 1.74$), a 20{,}000-adult simulation matches the survival gap ($68.8\%$ female; mortality $38.7\%$ male vs.\ $26.6\%$ female).
 Blanket estrogen blockade raises simulated female mortality from $26.6\%$ to $29.9\%$.
 By contrast, blocking harmful \code{CYP1B1} metabolism while preserving \code{ER-$\beta$} heart protection reduces total deaths from $819$ to $392$ per $10{,}000$ patients ($-52\%$).
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{../figures/wall4_sex_paradox_simulator.png}
-\caption{Wall~4 two-compartment sex-paradox model calibrated to ASPIRE, contrasting blanket hormone blockade against selective \code{CYP1B1+ER$\beta$} modulation.}
+\caption{Two-compartment sex-stratified model calibrated to ASPIRE, contrasting blanket hormone blockade against selective \code{CYP1B1+ER$\beta$} modulation.}
 \end{figure}
 
 \limitbox{
@@ -219,13 +217,13 @@ Paired hormone-metabolite and tissue measurements in patients are required to te
 }
 
 % ==============================================================================
-\section{Wall 5: Left-Heart (Group 2) and Lung-Disease (Group 3) PH}
+\section{Group~2 and Group~3 Pulmonary Hypertension}
 % ==============================================================================
 
 \plainbox{
 Roughly four out of five patients worldwide have pulmonary hypertension caused by a stiff left heart or chronic lung disease.
 Standard artery-opening pills often fail these patients: in left-heart PH they can flood the air sacs, and in scarred-lung PH they send blood to oxygen-poor zones.
-This section tests why balanced unloading and inhaled-only delivery fix the plumbing physics.
+This section tests why balanced unloading and inhaled-only delivery address the fluid physics.
 }
 
 Anchored to human PH-LHD arteries (\code{GSE236251}) and 12 oxygenation trials in COPD and interstitial lung disease, 5{,}000 Group~2 hearts and 5{,}000 Group~3 lungs were simulated.
@@ -235,22 +233,22 @@ In Group~3 lungs, systemic pills drop arterial oxygen in $100\%$ of cases ($\Del
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{../figures/wall5_group2_group3_simulator.png}
-\caption{Wall~5 simulations for left-heart (Group~2) capillary flooding and lung-disease (Group~3) oxygen mismatch.}
+\caption{Simulations for left-heart (Group~2) capillary flooding and lung-disease (Group~3) oxygen mismatch.}
 \end{figure}
 
 \limitbox{
-Group~2 and Group~3 heterogeneity across individual patients exceeds these stylized virtual cohorts.
+Group~2 and Group~3 heterogeneity across individual patients exceeds these stylized cohorts.
 Prospective safety trials are required before adapting inhaled or balanced regimens clinically.
 }
 
 % ==============================================================================
-\section{Wall 6: Early Detection and the Fatal \code{PVOD} Lookalike}
+\section{Non-Invasive Screening and \code{PVOD} Gating}
 % ==============================================================================
 
 \plainbox{
 Diagnosis often takes years and requires threading a pressure tube into the heart.
 A rare vein-clogging lookalike called \code{PVOD} mimics standard disease, yet normal pills can dangerously flood the lungs.
-Testing 100{,}000 virtual adults shows how a two-step screen cuts wasted heart tubes nearly tenfold while a safety gate catches vein-clogging cases before harm occurs.
+Testing 100{,}000 simulated adults shows how a two-step screen cuts wasted heart tubes nearly tenfold while a safety gate catches vein-clogging cases before harm occurs.
 }
 
 A strict 50{,}000 / 50{,}000 train-test split prevents information leakage.
@@ -261,7 +259,7 @@ The \code{PVOD} safety gate reaches AUC $0.979$ ($100.0\%$ sensitivity, $72.8\%$
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{../figures/wall6_early_detection_pvod_simulator.png}
-\caption{Wall~6 zero-leakage 100{,}000-adult screening cascade and \code{PVOD} pre-treatment safety gate.}
+\caption{Zero-leakage 100{,}000-adult screening cascade and \code{PVOD} pre-treatment safety gate.}
 \end{figure}
 
 \limitbox{
@@ -270,23 +268,23 @@ A zero-risk retrospective hospital record audit is the recommended first validat
 }
 
 % ==============================================================================
-\section{Wall 7: Safer Drug Dosing and Cheapest Real-World Tests}
+\section{Ligand-Trap Selectivity, Dosing Schedules, and Ancestry Safety}
 % ==============================================================================
 
 \plainbox{
-Using real side-effect rates from the \code{ZENITH} trial, this model tests how adaptive dosing, combination order, and a more selective drug sponge could cut bleeding across four ancestry groups.
-It ends with a short shopping list of the five cheapest real laboratory checks to run first.
+Using real side-effect rates from the \code{ZENITH} trial, this model tests how adaptive dosing, combination order, and a more selective ligand trap could cut bleeding across four ancestry groups.
+It ends with a concise list of the five lowest-cost laboratory checks to run first.
 }
 
-Across $10{,}000$ virtual patients over 24 months, fixed wild-type sotatercept leaves $67.1\%$ alive and bleed-free ($48.7\%$ epistaxis, $26.9\%$ telangiectasia, $12.1\%$ hemoglobin spike; benchmarked to posted \code{ZENITH} values of $45.3\%$, $25.6\%$, and $10.5\%$).
+Across $10{,}000$ simulated patients over 24 months, fixed wild-type sotatercept leaves $67.1\%$ alive and bleed-free ($48.7\%$ epistaxis, $26.9\%$ telangiectasia, $12.1\%$ hemoglobin spike; benchmarked to posted \code{ZENITH} values of $45.3\%$, $25.6\%$, and $10.5\%$).
 Adaptive dosing raises net event-free well-being to $76.1\%$, and upfront triple therapy with adaptive dosing reaches $84.1\%$.
-A hypothetical $\ge 300\times$ two-site selective sponge lowers epistaxis from $48.7\%$ to $11.2\%$ ($78.8\%$ net well) stably across four ancestry groups.
+A hypothetical $\ge 300\times$ two-site selective trap lowers epistaxis from $48.7\%$ to $11.2\%$ ($78.8\%$ net well) stably across four ancestry groups.
 (Companion explicit-solvent 3D physics shows that achieving $\ge 300\times$ selectivity against \code{BMP9} on the \code{ActRIIA} scaffold remains difficult.)
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{../figures/wall7_drug_safety_trial_simulator.png}
-\caption{Wall~7 virtual 10{,}000-patient trial comparing fixed dosing, adaptive dosing, triple therapy, and selective ligand sparing.}
+\caption{Simulated 10{,}000-patient trial comparing fixed dosing, adaptive dosing, triple therapy, and selective ligand sparing.}
 \end{figure}
 
 \begin{table}[H]
@@ -295,24 +293,24 @@ A hypothetical $\ge 300\times$ two-site selective sponge lowers epistaxis from $
 \caption{Five lowest-cost real-world laboratory checks prioritized by theoretical value of information.}
 \begin{tabularx}{\textwidth}{c l l X}
 \toprule
-Order & Experiment & Cost band & What it kills or confirms \\
+Order & Experiment & Cost band & What it tests or falsifies \\
 \midrule
-1 & SPR binding plate on \code{ActRIIA} variants & \$10k--\$25k & Measures real \code{Activin A / BMP9 / BMP10} grip \\
+1 & SPR binding plate on \code{ActRIIA} variants & \$10k--\$25k & Measures real \code{Activin A / BMP9 / BMP10} affinity \\
 2 & Human EC \code{pSMAD1/5/8} vs.\ \code{pSMAD2/3} dish & \$15k--\$35k & Verifies protective signaling stays active \\
 3 & Human heart-cell / thin-slice 3-target test & \$30k--\$75k & Tests fixed-pressure synergy before animals \\
 4 & Stiff-gel vs.\ soft-gel sequential vessel assay & \$25k--\$60k & Tests whether unlock-first order clears cells \\
-5 & Retrospective hospital pilot (2-step + PVOD gate) & \$20k--\$50k & Zero patient risk; measures real wasted tubes \\
+5 & Retrospective hospital pilot (2-step + \code{PVOD} gate) & \$20k--\$50k & Zero patient risk; measures real wasted tubes \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 % ==============================================================================
-\section{Nine-Cohort Human \code{BMPR2} Protective Shield Discovery}
+\section{Nine-Cohort Human \code{BMPR2} Modifier Discovery}
 % ==============================================================================
 
 \plainbox{
-Instead of guessing protective genes from one tiny family study, this analysis stitches together 16{,}006 genes across nine real human lung, vessel, and heart cohorts.
-Two genes light up in the sick direction in all nine studies, while an older favorite falls apart under larger testing.
+Instead of guessing protective genes from one small family study, this analysis integrates 16{,}006 genes across nine real human lung, vessel, and heart cohorts.
+Two genes shift in the disease direction in all nine studies, while an older candidate fails under broader testing.
 }
 
 Cross-cohort Stouffer integration spans \code{GSE79613} (iPSC-EC carriers), \code{GSE10767} (B-cell carriers), \code{GSE117261} (FPAH and IPAH), \code{GSE113439} (PAH lung), \code{GSE256539} (plexiform and obliterative lesions), \code{GSE240921} (RV), and \code{GSE345645} (RV).
@@ -321,18 +319,18 @@ Against $2{,}000$ gene-label permutations, $630$ strong concordant genes appear 
 \begin{table}[H]
 \centering
 \small
-\caption{Top protective shield candidates ($+Z$), top vulnerability drivers ($-Z$), and classic candidate audit across nine cohorts.}
+\caption{Top protective modifier candidates ($+Z$), top vulnerability drivers ($-Z$), and classic candidate audit across nine cohorts.}
 \begin{tabularx}{\textwidth}{l r r r l X}
 \toprule
 Gene & $Z_{\mathrm{carr}}$ & $Z_{\mathrm{meta,9}}$ & $q_{\mathrm{meta,9}}$ & Role & OpenTargets drug / honest note \\
 \midrule
-\code{TMEM38A} & $+0.83$ & $+5.36$ & $2.3{\times}10^{-5}$ & Shield (7/7) & No drug posted; calcium-channel helper \\
-\code{TSPAN7} & $+1.17$ & $+5.24$ & $3.4{\times}10^{-5}$ & Shield (8/9) & High LoF constraint ($o/e = 0.057$) \\
-\code{TNNT2} & $+1.00$ & $+4.61$ & $3.5{\times}10^{-4}$ & Shield (7/7) & Levosimendan (Phase~4) \\
-\code{GJA4} & $+1.08$ & $+4.57$ & $3.8{\times}10^{-4}$ & Shield (7/9) & Connexin-37 vessel communication \\
-\code{RIMKLA} & $+0.88$ & $+4.57$ & $3.8{\times}10^{-4}$ & Shield (7/7) & Re-discovered independently \\
+\code{TMEM38A} & $+0.83$ & $+5.36$ & $2.3{\times}10^{-5}$ & Modifier (7/7) & No drug posted; calcium-channel helper \\
+\code{TSPAN7} & $+1.17$ & $+5.24$ & $3.4{\times}10^{-5}$ & Modifier (8/9) & High LoF constraint ($o/e = 0.057$) \\
+\code{TNNT2} & $+1.00$ & $+4.61$ & $3.5{\times}10^{-4}$ & Modifier (7/7) & Levosimendan (Phase~4) \\
+\code{GJA4} & $+1.08$ & $+4.57$ & $3.8{\times}10^{-4}$ & Modifier (7/9) & Connexin-37 vessel communication \\
+\code{RIMKLA} & $+0.88$ & $+4.57$ & $3.8{\times}10^{-4}$ & Modifier (7/7) & Re-discovered independently \\
 \code{PDE8A} & $-1.22$ & $-6.69$ & $1.0{\times}10^{-7}$ & Driver (9/9) & Dipyridamole, pentoxifylline, flavoxate \\
-\code{LTBP1} & $-1.14$ & $-6.46$ & $1.9{\times}10^{-7}$ & Driver (9/9) & Matrix TGF-$\beta$ tether (links Walls 1, 3, 7) \\
+\code{LTBP1} & $-1.14$ & $-6.46$ & $1.9{\times}10^{-7}$ & Driver (9/9) & Matrix TGF-$\beta$ tether (shared across scarring \& dosing) \\
 \code{XAF1} & $-1.14$ & $-6.46$ & $1.9{\times}10^{-7}$ & Driver (9/9) & Apoptosis / interferon axis \\
 \code{HBA2} & $-2.03$ & $-7.05$ & $2.9{\times}10^{-8}$ & Caveat & Likely RBC / hypoxia lung signal \\
 \code{BIRC3} & $+0.14$ & $-2.38$ & $0.087$ & Failed & Opposite sign in 6 of 9 cohorts \\
@@ -343,7 +341,7 @@ Gene & $Z_{\mathrm{carr}}$ & $Z_{\mathrm{meta,9}}$ & $q_{\mathrm{meta,9}}$ & Rol
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{../figures/bmpr2_shield_discovery.png}
-\caption{Nine-cohort human \code{BMPR2} protective shield and vulnerability driver discovery across $16{,}006$ genes ($2{,}000$ permutations, $p = 0.0005$).}
+\caption{Nine-cohort human \code{BMPR2} incomplete-penetrance modifier and vulnerability-driver analysis across $16{,}006$ genes ($2{,}000$ permutations, $p = 0.0005$).}
 \end{figure}
 
 \limitbox{
@@ -357,7 +355,7 @@ The hemoglobin gene \code{HBA2} is explicitly flagged as a probable red-blood-ce
 % ==============================================================================
 
 \plainbox{
-Every core inequality underlying the seven walls was written into Lean~4 and checked mechanically.
+Every core inequality underlying the seven mechanistic models was written into Lean~4 and checked mechanically.
 If even one algebraic step failed, the compiler would refuse to finish.
 }
 
