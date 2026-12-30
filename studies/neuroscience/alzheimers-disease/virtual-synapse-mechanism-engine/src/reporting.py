@@ -358,7 +358,7 @@ def protocol_table():
 TABLES=dict(matched_contrasts=matched_contrasts,score_table=score_table,protocol_table=protocol_table,swaps=swaps,crossings=crossings,benchmarks=criteria,thresholds=thresholds,probe=probe,orders=sequence_table,order_bands=order_text,
     restart_values=phases,sensitivity=robustness,atlas=atlas,parameters=parameters,vectors=vectors,
     ledger=ledger,clock=sweeps,loads=bath_tests,program=code)
-DOCS=['MANUSCRIPT','PLAIN_ENGLISH_GUIDE','MODEL_EQUATIONS','ACTIVITY_LINKAGE','RETURN_TESTS','ENERGY_AUDIT','PULSE_ORDER']
+DOCS=['MANUSCRIPT','OVERVIEW_GUIDE','MODEL_EQUATIONS','ACTIVITY_LINKAGE','RETURN_TESTS','ENERGY_AUDIT','PULSE_ORDER']
 def article(name):
     template=(ROOT/'src/text'/(name+'.in')).read_text()
     template=re.sub(r'^@@([a-z_]+)@@$',lambda m:TABLES[m[1]](),template,flags=re.M)

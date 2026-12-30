@@ -1,4 +1,4 @@
-# Plain-English Lab Notebook — 8 Open Nanoscale Problems of Alzheimer's
+# Subcellular AD Biophysics — Summary
 
 ## Problem 1: Tau Cryo-EM Strain Selection & Fold Free-Energy Landscape
 - **Finding:** Across all 4 real human cryo-EM tau folds (AD 5O3L, Pick's 6GX5, CTE 6NWP, CBD 6TJO), axial like-charge Lys/Arg stacking creates massive electrostatic frustration (+30.3 to +45.6 k_BT/layer at ε=40, 150 mM NaCl). Neutralizing AD-mapped PTM sites K311/K317/K321 stabilizes AD PHF by -5.78 k_BT/layer, explaining why naked tau cannot select AD PHF cleanly without PTMs or disease-specific anionic/hydrophobic cofactors.

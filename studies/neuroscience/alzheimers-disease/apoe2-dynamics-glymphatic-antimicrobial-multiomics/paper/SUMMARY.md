@@ -1,4 +1,4 @@
-# Alzheimer's Deep Mechanisms & Real Human Multi-Omics — Plain-English Summary
+# Lipidated APOE2 Dynamics, Sleep-Glymphatic Clock, Antimicrobial Trap & 414-Sample Human Brain Validation — Summary
 
 1. **APOE2 in 3D Motion (310 K Lipid-Disc Dynamics):**
    - True WT APOE2 (`1LE2`) holds its dynamic `Arg150–Asp154` salt bridge **`52.0%`** of frames (`≤5.5 Å`, `31.3%` `≤4.5 Å`), lowering thermal `⟨ψ_lipid⟩` to **`+1.134 ± 0.111 k_B T/e`** → **`2.49×` weaker binding vs. APOE3 (`z=4`)**.

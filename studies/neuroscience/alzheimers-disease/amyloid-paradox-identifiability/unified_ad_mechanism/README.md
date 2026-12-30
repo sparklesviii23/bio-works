@@ -1,6 +1,6 @@
 # Why a surviving brain connection can still fail
 
-[INFERRED PHYSICAL BOUND] **In plain English.** A brain connection can go quiet, fire at the wrong time, or disappear. The same chemical flag can appear on a quiet connection and a noisy one. A cleanup cell that removes the noisy one might calm the circuit. Removing a useful one could cost the brain part of a memory.
+[INFERRED PHYSICAL BOUND] **Summary.** A brain connection can go quiet, fire at the wrong time, or disappear. The same chemical flag can appear on a quiet connection and a noisy one. A cleanup cell that removes the noisy one might calm the circuit. Removing a useful one could cost the brain part of a memory.
 
 **[INFERRED PHYSICAL BOUND] One-line takeaway — The key question is whether a stressed connection can carry its old signal again. A calcium-sensitive flag, a brain scan and a count of connections cannot answer that on their own.**
 

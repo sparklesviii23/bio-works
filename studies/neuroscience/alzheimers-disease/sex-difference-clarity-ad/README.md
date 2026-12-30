@@ -4,7 +4,7 @@
 
 ---
 
-## Plain-Language Summary (What We Asked & What We Found)
+## Summary
 
 Here it is in plain everyday English — imagine **Alzheimer's is a leaky roof** and **memory tests are buckets catching the water**:
 
@@ -46,7 +46,7 @@ Check baseline regional **MK-6240 tau PET by sex** inside CLARITY AD's own tau s
 
 ```text
 sex-difference-clarity-ad/
-├── README.md                                  # Plain-language summary and reproduction guide
+├── README.md                                  # Summary and reproduction guide
 ├── reproduce_all.sh                           # One-command full reproduction script
 ├── manuscript/
 │   ├── sex_difference_clarity_ad.{tex,pdf}    # Standalone publication-quality manuscript

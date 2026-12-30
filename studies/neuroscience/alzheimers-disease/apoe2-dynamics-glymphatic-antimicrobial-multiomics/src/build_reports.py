@@ -1,4 +1,4 @@
-"""Generate plain-English summary, Module 1-4 paper, unified theoretical manuscript, and README."""
+"""Generate summary, Module 1-4 paper, unified theoretical manuscript, and README."""
 
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ def build_summary(m1, m2, m3, m4) -> str:
     c48 = m4["cohorts"]["GSE48350"]
     rep = ", ".join(x["module"] for x in m4["replicated_modules_both_cohorts_p05"]) or "none"
 
-    return f"""# Alzheimer's Deep Mechanisms & Real Human Multi-Omics — Plain-English Summary
+    return f"""# Lipidated APOE2 Dynamics, Sleep-Glymphatic Clock, Antimicrobial Trap & 414-Sample Human Brain Validation — Summary
 
 1. **APOE2 in 3D Motion (310 K Lipid-Disc Dynamics):**
    - True WT APOE2 (`1LE2`) holds its dynamic `Arg150–Asp154` salt bridge **`{by_e['APOE2_WT_1LE2']['sb150_154_occupancy_5p5A']*100:.1f}%`** of frames (`≤5.5 Å`, `{by_e['APOE2_WT_1LE2']['sb150_154_occupancy_4p5A']*100:.1f}%` `≤4.5 Å`), lowering thermal `⟨ψ_lipid⟩` to **`{by_e['APOE2_WT_1LE2']['psi_lipid_mean_kbt_e']:+.3f} ± {by_e['APOE2_WT_1LE2']['psi_lipid_sd_kbt_e']:.3f} k_B T/e`** → **`{kd4['APOE2_WT_1LE2']:.2f}×` weaker binding vs. APOE3 (`z=4`)**.
@@ -264,11 +264,11 @@ def main():
     b5 = json.loads((BYPASS_RESULTS / "bypass5_premci_flicker.json").read_text())
 
     PAPER.mkdir(parents=True, exist_ok=True)
-    (PAPER / "PLAIN_ENGLISH_SUMMARY.md").write_text(build_summary(m1, m2, m3, m4))
+    (PAPER / "SUMMARY.md").write_text(build_summary(m1, m2, m3, m4))
     (PAPER / "alzheimer_deep_mechanisms.tex").write_text(build_module_tex(m1, m2, m3, m4))
     (PAPER / "unified_theoretical_manuscript.tex").write_text(build_unified_manuscript(f1, f2, f3, f4, f5, b1, b2, b3, b4, b5, m1, m2, m3, m4))
     (ROOT / "README.md").write_text(build_readme(m1, m2, m3, m4))
-    print("Wrote PLAIN_ENGLISH_SUMMARY.md, alzheimer_deep_mechanisms.tex, unified_theoretical_manuscript.tex, and README.md")
+    print("Wrote SUMMARY.md, alzheimer_deep_mechanisms.tex, unified_theoretical_manuscript.tex, and README.md")
 
 
 if __name__ == "__main__":

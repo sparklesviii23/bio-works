@@ -1,6 +1,6 @@
 # Can a flagged connection carry a useful signal again?
 
-**In plain English.** A connection can stay in view and still be broken. It may also fire at the wrong times. In this simulation, the useful connections answered a deliberate signal again and stayed quiet between tests. We checked them twice after removing the intervention.
+**Summary.** A connection can stay in view and still be broken. It may also fire at the wrong times. In this simulation, the useful connections answered a deliberate signal again and stayed quiet between tests. We checked them twice after removing the intervention.
 
 **One-line takeaway.** With the model’s clearance and calming dials at 80% and 65%, sparing must be **below 219/380** (about 57.63%, zero allowed). At **55%**, starting at hour **5**, the smallest design that passed at all four simulation time steps used **176 spines in 22 cultures**, washed out at **32 h** and tested responses, background firing and surface lipid at **40 and 48 h**, with paired lipid-flow controls. Its worst whole-experiment lower confidence bound was **96.24%**.
 

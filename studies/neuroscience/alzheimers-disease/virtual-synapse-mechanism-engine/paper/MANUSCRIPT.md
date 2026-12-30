@@ -2,7 +2,7 @@
 
 *A conservation-constrained virtual slice, a public-data reanalysis and a formal study of state-dependent rescue*
 
-[Interactive slice](../interactive/virtual_brain_slice.html) · [Plain-English guide](PLAIN_ENGLISH_GUIDE.md) · [Equation supplement](MODEL_EQUATIONS.md) · [Public holdout analysis](PUBLIC_HOLDOUT.md) · [Reproduction](../README.md)
+[Interactive slice](../interactive/virtual_brain_slice.html) · [Overview guide](OVERVIEW_GUIDE.md) · [Equation supplement](MODEL_EQUATIONS.md) · [Public holdout analysis](PUBLIC_HOLDOUT.md) · [Reproduction](../README.md)
 
 [Activity linkage](ACTIVITY_LINKAGE.md) · [Return tests](RETURN_TESTS.md) · [Exposure timing and optics](PULSE_ORDER.md) · [Energy and removal](ENERGY_AUDIT.md)
 

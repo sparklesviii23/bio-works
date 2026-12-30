@@ -6,7 +6,7 @@
 
 ---
 
-## Three Direct Answers in Plain English
+## Three Core Findings
 
 ### A. Does amyloid injure synapses directly, accelerate cortical tau spread, or both?
 **The evidence favors *at least one local cortical pathway* (and most likely both working together), NOT a pure "light the match once and walk away" cascade — but certainty is moderate, not final.**

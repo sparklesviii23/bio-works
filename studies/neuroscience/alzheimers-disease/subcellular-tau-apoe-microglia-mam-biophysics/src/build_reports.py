@@ -1,4 +1,4 @@
-"""Generate DESIGN_DECISIONS.md, PLAIN_ENGLISH_LAB_NOTEBOOK.md, publication LaTeX paper, and README."""
+"""Generate DESIGN_DECISIONS.md, SUMMARY.md, publication LaTeX paper, and README."""
 
 from __future__ import annotations
 
@@ -44,7 +44,7 @@ def build_decisions_md(dec: list[dict]) -> str:
 
 def build_notebook(ps: list[dict]) -> str:
     p1, p2, p3, p4, p5, p6, p7, p8 = ps
-    lines = ["# Plain-English Lab Notebook — 8 Open Nanoscale Problems of Alzheimer's", ""]
+    lines = ["# Subcellular AD Biophysics — Summary", ""]
     for p in ps:
         lines.append(f"## Problem {p['problem']}: {p['title']}")
         lines.append(f"- **Finding:** {p['verdict']['summary']}")
@@ -173,7 +173,7 @@ All **8 open lab-based / preclinical theoretical problems** of Alzheimer's disea
 - `paper/alzheimer_nanoscale_biophysics.pdf` — Publication-quality manuscript (9 vector PDF figures)
 - `interactive/nanoscale_biophysics_lab.html` — Offline lab (8 problem tabs + Design Decisions tab, zero CDNs)
 - `DESIGN_DECISIONS.md` — Full running log of taste & design decisions + alternatives considered
-- `paper/PLAIN_ENGLISH_LAB_NOTEBOOK.md` — Concise plain-English notebook
+- `paper/SUMMARY.md` — Concise summary
 - `run.sh` — Full end-to-end reproduction, tests (`8/8`), and audit
 """
 
@@ -187,7 +187,7 @@ def main():
     dec = json.loads((RESULTS / "design_decisions_log.json").read_text())
     PAPER.mkdir(parents=True, exist_ok=True)
     (ROOT / "DESIGN_DECISIONS.md").write_text(build_decisions_md(dec))
-    (PAPER / "PLAIN_ENGLISH_LAB_NOTEBOOK.md").write_text(build_notebook(ps))
+    (PAPER / "SUMMARY.md").write_text(build_notebook(ps))
     (PAPER / "alzheimer_nanoscale_biophysics.tex").write_text(build_tex(ps, dec))
     (ROOT / "README.md").write_text(build_readme(ps, dec))
     print(f"Wrote DESIGN_DECISIONS.md ({len(dec)} entries), notebook, LaTeX paper, and README.md")

@@ -46,7 +46,7 @@ def main():
     for rel in (
         "paper/alzheimer_deep_mechanisms.pdf",
         "paper/unified_theoretical_manuscript.pdf",
-        "paper/PLAIN_ENGLISH_SUMMARY.md",
+        "paper/SUMMARY.md",
         "README.md",
     ):
         p = ROOT / rel
@@ -54,7 +54,7 @@ def main():
             errs.append(f"Missing or too small: {rel}")
 
     for fn in (
-        "paper/PLAIN_ENGLISH_SUMMARY.md",
+        "paper/SUMMARY.md",
         "paper/alzheimer_deep_mechanisms.tex",
         "paper/unified_theoretical_manuscript.tex",
         "README.md",

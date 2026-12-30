@@ -1,4 +1,4 @@
-"""Generate plain-English scorecard, LaTeX manuscript, and README strictly from results/*.json."""
+"""Generate summary, LaTeX manuscript, and README strictly from results/*.json."""
 
 from __future__ import annotations
 
@@ -68,7 +68,7 @@ def build_scorecard(f1, f2, f3, f4, f5) -> str:
     top_drugs = ", ".join(f2["top_cns_candidates"])
     excl_drugs = ", ".join(f2["bbb_excluded_controls"])
 
-    return f"""# Alzheimer's Five Uncharted Frontiers — Plain-English Discovery Scorecard
+    return f"""# Aging Clock, Atomic APOE Electrostatics, Molecular Subtypes & Connectome Cliff — Summary
 
 > **Epistemic rule:** Every number below comes directly from local simulation outputs and real public datasets (`RCSB PDB`, `PubChem`, `DLBS`, `Edinburgh` slice data, and the 68-region human structural connectome). Computational drug repurposing results are **exploratory hypotheses only — not medical advice or clinical dosing recommendations.**
 
@@ -405,7 +405,7 @@ End-to-end biophysical modeling and real-data testing across five open frontiers
 | --- | --- |
 | `interactive/five_frontiers_lab.html` | Single-file offline interactive explorer (zero CDNs) |
 | `paper/alzheimer_five_frontiers.pdf` | Compiled research paper with 6 vector PDF figures |
-| `paper/PLAIN_ENGLISH_SCORECARD.md` | Concise plain-English scorecard of proved, disproved, and open results |
+| `paper/SUMMARY.md` | Concise summary of established bounds, falsified hypotheses, and open tests |
 | `figures/F1_*.pdf` – `F6_*.pdf` | Vector SVG + PDF figures for all 5 frontiers + synthesis |
 | `results/*.json` | Structured, finite-JSON outputs and PubChem cache |
 | `audit/independent_verify.py` | Integrity, JSON-purity, zero-CDN, and disk-budget (`< 30 MB`) audit |
@@ -434,10 +434,10 @@ def main():
     f5 = json.loads((RESULTS / "frontier5_percolation.json").read_text())
 
     PAPER.mkdir(parents=True, exist_ok=True)
-    (PAPER / "PLAIN_ENGLISH_SCORECARD.md").write_text(build_scorecard(f1, f2, f3, f4, f5))
+    (PAPER / "SUMMARY.md").write_text(build_scorecard(f1, f2, f3, f4, f5))
     (PAPER / "alzheimer_five_frontiers.tex").write_text(build_tex(f1, f2, f3, f4, f5))
     (ROOT / "README.md").write_text(build_readme(f1, f2, f3, f4, f5))
-    print("Wrote paper/PLAIN_ENGLISH_SCORECARD.md, paper/alzheimer_five_frontiers.tex, and README.md")
+    print("Wrote paper/SUMMARY.md, paper/alzheimer_five_frontiers.tex, and README.md")
 
 
 if __name__ == "__main__":

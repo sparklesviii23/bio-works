@@ -1,4 +1,4 @@
-"""Generate plain-English bypass guide, LaTeX paper, and README strictly from results/*.json."""
+"""Generate summary, LaTeX paper, and README strictly from results/*.json."""
 
 from __future__ import annotations
 
@@ -50,7 +50,7 @@ def build_guide(b1, b2, b3, b4, b5) -> str:
     pw5 = b5["scan_duration_power_theorem"]
     top5 = ", ".join(x["label"] for x in cf5["ad_tau_degradation"]["top5_sentinel_rois"])
 
-    return f"""# Bypassing Five Alzheimer's Wet-Lab Bottlenecks — Plain-English Guide
+    return f"""# Lipidated APOE2 Electrostatics, Phase 3 Subtype Bounds, Day-1 Spine Verification & Pre-MCI Flicker — Summary
 
 > **Rule of honesty:** Every number below comes directly from local scripts, real RCSB PDB atomic coordinates, real human neuroimaging (`DLBS`), real mouse longitudinal spine data (`Edinburgh`), a real 68-region human connectome (`ENIGMA`), and published Phase 3 trial tables (`Clarity AD`, `TRAILBLAZER-ALZ 2`). Nulls and impossibility limits are reported directly.
 
@@ -283,7 +283,7 @@ Five mathematical, biophysical, and real-data workarounds addressing the remaini
 ## Deliverables
 - `interactive/theoretical_bypasses_lab.html` — Offline interactive lab (zero CDNs)
 - `paper/alzheimer_theoretical_bypasses.pdf` — Compiled paper with 6 vector PDF figures
-- `paper/PLAIN_ENGLISH_BYPASS_GUIDE.md` — Plain-English summary and honest limits
+- `paper/SUMMARY.md` — Summary and scope limits
 - `run.sh` — End-to-end reproduction, tests, and audit
 """
 
@@ -296,10 +296,10 @@ def main():
     b5 = json.loads((RESULTS / "bypass5_premci_flicker.json").read_text())
 
     PAPER.mkdir(parents=True, exist_ok=True)
-    (PAPER / "PLAIN_ENGLISH_BYPASS_GUIDE.md").write_text(build_guide(b1, b2, b3, b4, b5))
+    (PAPER / "SUMMARY.md").write_text(build_guide(b1, b2, b3, b4, b5))
     (PAPER / "alzheimer_theoretical_bypasses.tex").write_text(build_tex(b1, b2, b3, b4, b5))
     (ROOT / "README.md").write_text(build_readme(b1, b2, b3, b4, b5))
-    print("Wrote paper/PLAIN_ENGLISH_BYPASS_GUIDE.md, paper/alzheimer_theoretical_bypasses.tex, and README.md")
+    print("Wrote paper/SUMMARY.md, paper/alzheimer_theoretical_bypasses.tex, and README.md")
 
 
 if __name__ == "__main__":

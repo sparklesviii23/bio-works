@@ -1,4 +1,4 @@
-# Alzheimer's Five Uncharted Frontiers — Plain-English Discovery Scorecard
+# Aging Clock, Atomic APOE Electrostatics, Molecular Subtypes & Connectome Cliff — Summary
 
 > **Epistemic rule:** Every number below comes directly from local simulation outputs and real public datasets (`RCSB PDB`, `PubChem`, `DLBS`, `Edinburgh` slice data, and the 68-region human structural connectome). Computational drug repurposing results are **exploratory hypotheses only — not medical advice or clinical dosing recommendations.**
 

@@ -6,7 +6,7 @@
 
 ---
 
-## The Complete Story in Plain English (From 1 Minute to 15 Years)
+## Multi-Scale Overview (From 1 Minute to 15 Years)
 
 Picture your brain as a **living city of electrical phone lines (synapses)** kept clean by **road crews (microglia)** and fed by **water pipes (blood vessels)**. Across **twelve formally verified Lean 4 theorems**, **over 6.6 million real adult human brain cells**, **3D protein structures**, **massive human DNA databases (`Bellenguez` + `FinnGen`)**, and **every major human clinical trial**, here is the unified story:
 
@@ -66,7 +66,7 @@ Open any of these self-contained HTML labs directly in your browser (zero intern
 
 ```text
 amyloid-paradox-identifiability/
-├── README.md                                  # Unified plain-English story, labs & reproduction guide
+├── README.md                                  # Unified overview, labs & reproduction guide
 ├── manuscripts/alzheimer_unified_study.*      # Unified publication manuscript combining all tracks
 ├── formal_verification/                       # Lean 4 + Mathlib proofs (AM1-AM12, zero sorry)
 ├── mechanism_discovery/                       # DLBS ds004856, ENIGMA HCP, Mayo N=248, CT.gov NCT05738486, MC VOI

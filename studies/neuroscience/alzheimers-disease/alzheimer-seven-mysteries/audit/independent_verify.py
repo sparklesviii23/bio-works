@@ -55,7 +55,7 @@ def main():
             errors.append("HTML explorer contains external URL reference!")
 
     # 4. Written reports exist & do not mention Lean/machine-checked proofs (per user request)
-    for fn in ("PLAIN_ENGLISH_SCORECARD.md", "TECHNICAL_MANUSCRIPT.md"):
+    for fn in ("SUMMARY.md", "TECHNICAL_MANUSCRIPT.md"):
         p = ROOT / "paper" / fn
         if not p.exists() or p.stat().st_size < 1000:
             errors.append(f"Missing or too-short report: {fn}")

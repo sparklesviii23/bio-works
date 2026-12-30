@@ -1,4 +1,4 @@
-# Bypassing Five Alzheimer's Wet-Lab Bottlenecks — Plain-English Guide
+# Lipidated APOE2 Electrostatics, Phase 3 Subtype Bounds, Day-1 Spine Verification & Pre-MCI Flicker — Summary
 
 > **Rule of honesty:** Every number below comes directly from local scripts, real RCSB PDB atomic coordinates, real human neuroimaging (`DLBS`), real mouse longitudinal spine data (`Edinburgh`), a real 68-region human connectome (`ENIGMA`), and published Phase 3 trial tables (`Clarity AD`, `TRAILBLAZER-ALZ 2`). Nulls and impossibility limits are reported directly.
 

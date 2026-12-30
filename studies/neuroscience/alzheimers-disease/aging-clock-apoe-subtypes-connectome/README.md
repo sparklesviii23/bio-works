@@ -1,6 +1,6 @@
 # Aging Clock, Atomic APOE Electrostatics, Molecular Subtypes & Connectome Cliff
 
-End-to-end biophysical modeling and real-data testing across five core questions of Alzheimer's disease:
+End-to-end biophysical modeling and real-data testing across five open frontiers of Alzheimer's disease:
 
 1. **Aging-Clock Mystery** — Gompertz incidence (`T_d = 5.35 yr`, `R² = 0.9979`), 6 physical clocks, and real DLBS exponential acceleration tests.
 2. **3D Atomic APOE2/APOE3ch Shield + PubChem Screen** — Real RCSB PDBs (`1NFO`, `1NFN`, `1GS9`, `2L7B`), Debye–Hückel electrostatics (`51.6×` stronger local R136S shift vs. distal `-1` control), and live PubChem screening of 18 FDA generics (exploratory only).
@@ -13,7 +13,7 @@ End-to-end biophysical modeling and real-data testing across five core questions
 | --- | --- |
 | `interactive/five_frontiers_lab.html` | Single-file offline interactive explorer (zero CDNs) |
 | `paper/alzheimer_five_frontiers.pdf` | Compiled research paper with 6 vector PDF figures |
-| `paper/PLAIN_ENGLISH_SCORECARD.md` | Concise plain-English scorecard of proved, disproved, and open results |
+| `paper/SUMMARY.md` | Concise summary of established bounds, falsified hypotheses, and open tests |
 | `figures/F1_*.pdf` – `F6_*.pdf` | Vector SVG + PDF figures for all 5 frontiers + synthesis |
 | `results/*.json` | Structured, finite-JSON outputs and PubChem cache |
 | `audit/independent_verify.py` | Integrity, JSON-purity, zero-CDN, and disk-budget (`< 30 MB`) audit |

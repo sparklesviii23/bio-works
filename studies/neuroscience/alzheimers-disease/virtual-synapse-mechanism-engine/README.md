@@ -1,6 +1,6 @@
 # Virtual Synapse Mechanism Engine
 
-[Open the offline living-slice explorer](interactive/virtual_brain_slice.html) · [Plain-English guide](paper/PLAIN_ENGLISH_GUIDE.md) · [Manuscript](paper/MANUSCRIPT.md) · [All equations](paper/MODEL_EQUATIONS.md) · [Public results](paper/PUBLIC_HOLDOUT.md)
+[Open the offline living-slice explorer](interactive/virtual_brain_slice.html) · [Overview guide](paper/OVERVIEW_GUIDE.md) · [Manuscript](paper/MANUSCRIPT.md) · [All equations](paper/MODEL_EQUATIONS.md) · [Public results](paper/PUBLIC_HOLDOUT.md)
 
 **Can an early warning disappear, and can the same connection work again?** This project asks those questions separately. It links a charge-resolved synaptic event to a slower circuit, receptor trafficking, energy balance, tau redistribution, membrane asymmetry and removal. It is an exploratory research model. It does not simulate a patient or provide medical advice.
 

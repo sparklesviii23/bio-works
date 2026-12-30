@@ -48,7 +48,7 @@ def main():
 
     for rel in (
         "paper/alzheimer_nanoscale_biophysics.pdf",
-        "paper/PLAIN_ENGLISH_LAB_NOTEBOOK.md",
+        "paper/SUMMARY.md",
         "DESIGN_DECISIONS.md",
         "README.md",
     ):
@@ -56,7 +56,7 @@ def main():
         if not p.exists() or p.stat().st_size < 1000:
             errs.append(f"Missing or too small: {rel}")
 
-    for fn in ("paper/PLAIN_ENGLISH_LAB_NOTEBOOK.md", "paper/alzheimer_nanoscale_biophysics.tex", "DESIGN_DECISIONS.md", "README.md"):
+    for fn in ("paper/SUMMARY.md", "paper/alzheimer_nanoscale_biophysics.tex", "DESIGN_DECISIONS.md", "README.md"):
         p = ROOT / fn
         if p.exists():
             t = p.read_text()

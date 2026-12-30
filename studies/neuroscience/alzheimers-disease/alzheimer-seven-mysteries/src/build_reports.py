@@ -1,4 +1,4 @@
-"""Generate PLAIN_ENGLISH_SCORECARD.md and TECHNICAL_MANUSCRIPT.md directly from results/*.json
+"""Generate SUMMARY.md and TECHNICAL_MANUSCRIPT.md directly from results/*.json
 so EVERY single numeric claim matches computed outputs exactly."""
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ def run():
     m7 = _load("mystery7_wildcards.json")
     syn = _load("unified_synthesis.json")
 
-    scorecard = f"""# The 7 Grand Mysteries of Alzheimer's — Plain-English Scorecard
+    scorecard = f"""# The Seven Mysteries of Alzheimer's Disease — Summary
 
 **Bottom line:** Every mystery below has been attacked with conservation-law math, disproof tests, and real human data (`DLBS`, `ENIGMA HCP`, `Mayo Clinic`, and Phase 3 clinical trials). Zero fake data; zero hand-waving.
 
@@ -151,9 +151,9 @@ Genotype-stratified dementia ages (1.5 SD threshold): `ε4/ε4 = {syn['genotype_
 ![Master Synthesis](../figures/Fig8_master_synthesis.svg)
 """
 
-    (PAPER / "PLAIN_ENGLISH_SCORECARD.md").write_text(scorecard)
+    (PAPER / "SUMMARY.md").write_text(scorecard)
     (PAPER / "TECHNICAL_MANUSCRIPT.md").write_text(manuscript)
-    print("Wrote PLAIN_ENGLISH_SCORECARD.md and TECHNICAL_MANUSCRIPT.md")
+    print("Wrote SUMMARY.md and TECHNICAL_MANUSCRIPT.md")
 
 
 if __name__ == "__main__":

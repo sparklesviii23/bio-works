@@ -7,11 +7,11 @@
 
 ---
 
-## Three Answers in Plain English
+## Three Core Findings
 
 ### Question A — Does amyloid hurt synapses directly, speed up tau spread across the brain, or both?
 
-- **Plain-English answer:** **Both local routes remain live in humans, and we cannot yet split the exact percentage between them from published group averages alone.** `[INFERRED UNDER ASSUMPTIONS]`
+- **Summary:** **Both local routes remain live in humans, and we cannot yet split the exact percentage between them from published group averages alone.** `[INFERRED UNDER ASSUMPTIONS]`
 - **What happens, where, and when:**
   - Clearing amyloid produces a measurable clinical gap by **month 6** (`0.17` CDR-SB points in CLARITY AD), which is much earlier than a pure, slow, upstream-only cascade predicts if amyloid had no ongoing local effect. `[OBSERVED HUMAN]`
   - In real human brains (`Mayo PET–Autopsy, N=248`), standard tau PET scans in the **frontal lobe** stay nearly flat through Braak stages 0–IV (`~1.11–1.18 SUVR`) and only spike late (Braak V–VI), while the **entorhinal/temporal cortex** rises earlier. So a near-zero frontal tau change in TRAILBLAZER-ALZ 2 (`-0.0041 SUVR`) does **not** prove amyloid acts without tau. `[OBSERVED HUMAN]`
@@ -27,7 +27,7 @@
 
 ### Question B — What actually drives ARIA-E brain swelling during amyloid clearance, and does slower early clearance keep the full memory benefit?
 
-- **Plain-English answer:** **Total cumulative plaque removed is NOT what drives ARIA-E — early clearance rate / early vascular vulnerability is.** However, we **cannot** tell from existing 4-arm aggregate trials whether early ARIA-E drops off because **blood vessels heal** or because **the most fragile vessels (CAA frailty) suffer ARIA-E first and drop out of the susceptible pool**. And critically, **we still do not have randomized human proof that gradual titration preserves full cognitive benefit.** `[OBSERVED HUMAN + INFERRED UNDER ASSUMPTIONS]`
+- **Summary:** **Total cumulative plaque removed is NOT what drives ARIA-E — early clearance rate / early vascular vulnerability is.** However, we **cannot** tell from existing 4-arm aggregate trials whether early ARIA-E drops off because **blood vessels heal** or because **the most fragile vessels (CAA frailty) suffer ARIA-E first and drop out of the susceptible pool**. And critically, **we still do not have randomized human proof that gradual titration preserves full cognitive benefit.** `[OBSERVED HUMAN + INFERRED UNDER ASSUMPTIONS]`
 - **What happens, where, and when:**
   - In pooled donanemab RCTs (`PMID 40063015`), **`58.3%`** (`144 / 247`) of first ARIA-E events occur by infusion 3 — note the exact denominator is **among ARIA-E cases**, not all treated patients (`24.4%` overall incidence). `[OBSERVED HUMAN]`
   - In TRAILBLAZER-ALZ 6 (`NCT05738486`), modified gradual titration cut ARIA-E by **`35–42%`** while achieving nearly identical plaque clearance — cleanly **refuting** a pure cumulative-exposure risk model (`held-out w52→76 RMSE = 0.0514`, worst of 5 models). `[OBSERVED HUMAN]`
@@ -43,7 +43,7 @@
 
 ### Question C — Why do some people stay mentally sharp despite heavy Alzheimer's pathology?
 
-- **Plain-English answer:** **Resilience is real, but a huge share of "apparent resilience" in real human longitudinal cohorts is simply an unobserved time window before decline shows up.** When we separate *predicting who will stay sharp* from *understanding why they stay sharp*, **synaptic integrity** (`YWHAG:NPTX2`, `SV2A`) is the #1 living predictor, while **reduced glial synaptic engulfment + lower co-pathology (vascular/TDP-43)** lead as underlying mechanisms. `[OBSERVED HUMAN + INFERRED UNDER ASSUMPTIONS]`
+- **Summary:** **Resilience is real, but a huge share of "apparent resilience" in real human longitudinal cohorts is simply an unobserved time window before decline shows up.** When we separate *predicting who will stay sharp* from *understanding why they stay sharp*, **synaptic integrity** (`YWHAG:NPTX2`, `SV2A`) is the #1 living predictor, while **reduced glial synaptic engulfment + lower co-pathology (vascular/TDP-43)** lead as underlying mechanisms. `[OBSERVED HUMAN + INFERRED UNDER ASSUMPTIONS]`
 - **What happens, where, and when:**
   - **Real human visit-hiding validation (`DLBS ds004856`, `N = 201` 3-wave adults):** Among real adults who looked cognitively stable from Wave 1 to Wave 2 (`n = 153`), hiding Wave 3 (`~5 years` later) masked **`47.7%`** flipping to `≥ 0.5 SD` decline (`14.4%` flipping to `≥ 1.0 SD`), rising to **`51.7%`** in adults aged `70+` (`n = 58`). This directly confirms in real humans — without relying on synthetic post-death simulations — that sparse visit intervals create massive false-resilience classifications. `[OBSERVED HUMAN]`
   - **Real human held-out Wave 3 prediction (`DLBS ds004856`):** In predominantly healthy aging, simple last-value carry-forward (`M0 R² = 0.679`) **beat** amyloid/cascade models (`M3 R² = 0.655`) for predicting future memory (`LetNumSeqTot5`, `n_test = 34`), whereas longitudinal structural MRI + amyloid + white-matter hyperintensities (`WMH`) dramatically improved **cortical thickness** prediction (`M0 R² = 0.049` → **`M2 R² = 0.675`**). Smooth vs sharp-cliff models tied (`RMSE 0.697` vs `0.700`). `[OBSERVED HUMAN]`

@@ -17,5 +17,5 @@ All **8 open lab-based / preclinical theoretical problems** of Alzheimer's disea
 - `paper/alzheimer_nanoscale_biophysics.pdf` — Publication-quality manuscript (9 vector PDF figures)
 - `interactive/nanoscale_biophysics_lab.html` — Offline lab (8 problem tabs + Design Decisions tab, zero CDNs)
 - `DESIGN_DECISIONS.md` — Full running log of taste & design decisions + alternatives considered
-- `paper/PLAIN_ENGLISH_LAB_NOTEBOOK.md` — Concise plain-English notebook
+- `paper/SUMMARY.md` — Concise summary
 - `run.sh` — Full end-to-end reproduction, tests (`8/8`), and audit

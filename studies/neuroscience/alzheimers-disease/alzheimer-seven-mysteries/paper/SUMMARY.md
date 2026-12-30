@@ -1,4 +1,4 @@
-# The 7 Grand Mysteries of Alzheimer's — Plain-English Scorecard
+# The Seven Mysteries of Alzheimer's Disease — Summary
 
 **Bottom line:** Every mystery below has been attacked with conservation-law math, disproof tests, and real human data (`DLBS`, `ENIGMA HCP`, `Mayo Clinic`, and Phase 3 clinical trials). Zero fake data; zero hand-waving.
 

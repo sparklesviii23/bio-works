@@ -45,12 +45,12 @@ def main():
         if hp.stat().st_size > 400_000:
             errs.append(f"HTML explorer too large: {hp.stat().st_size}")
 
-    for rel in ("paper/alzheimer_theoretical_bypasses.pdf", "paper/PLAIN_ENGLISH_BYPASS_GUIDE.md", "README.md"):
+    for rel in ("paper/alzheimer_theoretical_bypasses.pdf", "paper/SUMMARY.md", "README.md"):
         p = ROOT / rel
         if not p.exists() or p.stat().st_size < 1000:
             errs.append(f"Missing or too small: {rel}")
 
-    for fn in ("paper/PLAIN_ENGLISH_BYPASS_GUIDE.md", "paper/alzheimer_theoretical_bypasses.tex", "README.md"):
+    for fn in ("paper/SUMMARY.md", "paper/alzheimer_theoretical_bypasses.tex", "README.md"):
         p = ROOT / fn
         if p.exists():
             t = p.read_text()
