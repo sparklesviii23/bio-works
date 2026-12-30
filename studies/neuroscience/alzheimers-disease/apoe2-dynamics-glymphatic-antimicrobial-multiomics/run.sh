@@ -17,7 +17,7 @@ echo "==> Running Synthesis, Offline Explorer, and Reports"
 "$PY" -m src.build_reports
 
 echo "==> Compiling LaTeX PDFs"
-(cd paper && "$TECTONIC" alzheimer_deep_mechanisms.tex && "$TECTONIC" preprint_biorxiv_manuscript.tex)
+(cd paper && "$TECTONIC" alzheimer_deep_mechanisms.tex && "$TECTONIC" unified_theoretical_manuscript.tex)
 
 echo "==> Running Test Suite & Independent Audit"
 "$PY" -m pytest -q tests/

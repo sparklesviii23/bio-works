@@ -45,9 +45,8 @@ def main():
 
     for rel in (
         "paper/alzheimer_deep_mechanisms.pdf",
-        "paper/preprint_biorxiv_manuscript.pdf",
+        "paper/unified_theoretical_manuscript.pdf",
         "paper/PLAIN_ENGLISH_SUMMARY.md",
-        "paper/BIORXIV_SUBMISSION_CHECKLIST.md",
         "README.md",
     ):
         p = ROOT / rel
@@ -57,8 +56,7 @@ def main():
     for fn in (
         "paper/PLAIN_ENGLISH_SUMMARY.md",
         "paper/alzheimer_deep_mechanisms.tex",
-        "paper/preprint_biorxiv_manuscript.tex",
-        "paper/BIORXIV_SUBMISSION_CHECKLIST.md",
+        "paper/unified_theoretical_manuscript.tex",
         "README.md",
     ):
         p = ROOT / fn
@@ -66,6 +64,10 @@ def main():
             t = p.read_text()
             if "Lean 4" in t or "machine-checked" in t:
                 errs.append(f"Forbidden Lean wording in {fn}")
+            low = t.lower()
+            for bad in ("biorxiv", "medrxiv", "preprint", "submission_checklist", "peer review", "peer-review"):
+                if bad in low:
+                    errs.append(f"Forbidden term '{bad}' in {fn}")
 
     tot = sum(f.stat().st_size for f in ROOT.rglob("*") if f.is_file())
     if tot > 30 * 1024 * 1024:

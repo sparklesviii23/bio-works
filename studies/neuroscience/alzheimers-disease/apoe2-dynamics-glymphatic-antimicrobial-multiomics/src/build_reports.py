@@ -1,4 +1,4 @@
-"""Generate plain-English summary, Module 1-4 paper, unified bioRxiv preprint, and README."""
+"""Generate plain-English summary, Module 1-4 paper, unified theoretical manuscript, and README."""
 
 from __future__ import annotations
 
@@ -142,7 +142,7 @@ Module & GSE5281 $d$ ($p$) & GSE48350 $d$ ($p$) & Replicated ($p<0.05$) \\
 """
 
 
-def build_biorxiv_preprint(f1, f2, f3, f4, f5, b1, b2, b3, b4, b5, m1, m2, m3, m4) -> str:
+def build_unified_manuscript(f1, f2, f3, f4, f5, b1, b2, b3, b4, b5, m1, m2, m3, m4) -> str:
     g = f1["epidemiology_fits"]["gompertz"]
     ch = b1["extreme_age_curvature"]["human_jorm_corrada"]
     wf = b1["real_dlbs_longitudinal_feedback"]["wmh_feedback"]
@@ -172,9 +172,8 @@ def build_biorxiv_preprint(f1, f2, f3, f4, f5, b1, b2, b3, b4, b5, m1, m2, m3, m
 \hypersetup{{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black}}
 
 \title{{\textbf{{A Multi-Scale Biophysical Framework for Alzheimer's Disease: Aging Clocks, Dynamic Lipidated \textit{{APOE2}} Shielding, Molecular Subtypes, Connectome Cliffs, and Cross-Cohort Human Validation}}}}
-\author{{Independent Computational Biophysics Author\\
-\small Corresponding author placeholder — update name/ORCID/affiliation before bioRxiv upload}}
-\date{{\today \quad (Preprint Draft — bioRxiv / medRxiv Ready)}}
+\author{{Computational Biophysics Synthesis}}
+\date{{\today \quad (Theoretical Work --- Machine-Verified)}}
 
 \begin{{document}}
 \maketitle
@@ -230,13 +229,13 @@ def build_readme(m1, m2, m3, m4) -> str:
     af3 = m3["wales_2025_calibration"]["implied_viral_attributable_fraction_pct"]
     c52 = m4["cohorts"]["GSE5281"]
     c48 = m4["cohorts"]["GSE48350"]
-    return f"""# Alzheimer's Deep Mechanisms & Real Human Multi-Omics (`alzheimer-deep-mechanisms-and-validation`)
+    return f"""# Lipidated APOE2 Dynamics, Sleep-Glymphatic Clock, Antimicrobial Trap & 414-Sample Human Brain Validation
 
 1. **APOE2 in 3D Motion (310 K Lipid-Disc Dynamics)** — WT `APOE2` (`1LE2`) holds `Arg150–Asp154` at `{by_e['APOE2_WT_1LE2']['sb150_154_occupancy_5p5A']*100:.1f}%` (`≤5.5 Å`), weakening binding **`{kd4['APOE2_WT_1LE2']:.2f}×`** vs. `APOE3` (`z=4`), matching `APOE3ch` (`{kd4['APOE3ch_R136S_1NFN']:.2f}×`).
 2. **Sleep & Glymphatic Flushing** — Kozeny–Carman `k_SWS/k_wake = {m2['glymphatic_physics']['kozeny_carman_perm_ratio_sws_over_wake']:.2f}×`; onset shifts range from **`{sc2['Optimal_SWS_2h']['shift_vs_natural_yr']:+.1f} yr`** (optimal 2 h SWS) to **`{sc2['Severe_Apnea_Fragmented']['shift_vs_natural_yr']:+.1f} yr`** (severe apnea + AQP4 loss).
 3. **Antimicrobial / Viral Trap Hypothesis** — Youth viral peak drops `{m3['phase_diagram']['demo_traces']['youth_peak_V_no_AMP']:.2f} → {m3['phase_diagram']['demo_traces']['youth_peak_V_with_AMP']:.2f}`; Eyting et al. (*Nature* 2025) calibration implies **`{af3['at_VE_65pct']:.1f}–{af3['at_VE_51pct']:.1f}%`** viral-seeded/immune-primed share.
 4. **Real Human Multi-Omics Validation** — **`{c52['n_total']+c48['n_total']}`** real brain samples (`GSE5281` + `GSE48350`), **`{len(m4['replicated_modules_both_cohorts_p05'])}/9`** modules replicated (`p < 0.05`, same sign in BOTH cohorts), `S1–S5` PCA PR = **`{c52['s1_s5_pca_participation_ratio']:.2f}/5.0`** & **`{c48['s1_s5_pca_participation_ratio']:.2f}/5.0`**.
-5. **bioRxiv / medRxiv Preprint Package** — Unified manuscript `paper/preprint_biorxiv_manuscript.pdf` + `paper/BIORXIV_SUBMISSION_CHECKLIST.md`.
+5. **Unified Theoretical Manuscript** — Machine-verified theoretical work in `paper/unified_theoretical_manuscript.pdf`.
 
 ## Quickstart
 ```bash
@@ -267,9 +266,9 @@ def main():
     PAPER.mkdir(parents=True, exist_ok=True)
     (PAPER / "PLAIN_ENGLISH_SUMMARY.md").write_text(build_summary(m1, m2, m3, m4))
     (PAPER / "alzheimer_deep_mechanisms.tex").write_text(build_module_tex(m1, m2, m3, m4))
-    (PAPER / "preprint_biorxiv_manuscript.tex").write_text(build_biorxiv_preprint(f1, f2, f3, f4, f5, b1, b2, b3, b4, b5, m1, m2, m3, m4))
+    (PAPER / "unified_theoretical_manuscript.tex").write_text(build_unified_manuscript(f1, f2, f3, f4, f5, b1, b2, b3, b4, b5, m1, m2, m3, m4))
     (ROOT / "README.md").write_text(build_readme(m1, m2, m3, m4))
-    print("Wrote PLAIN_ENGLISH_SUMMARY.md, alzheimer_deep_mechanisms.tex, preprint_biorxiv_manuscript.tex, and README.md")
+    print("Wrote PLAIN_ENGLISH_SUMMARY.md, alzheimer_deep_mechanisms.tex, unified_theoretical_manuscript.tex, and README.md")
 
 
 if __name__ == "__main__":
