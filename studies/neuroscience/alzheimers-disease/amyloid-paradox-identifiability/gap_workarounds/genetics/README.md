@@ -61,14 +61,3 @@
 [INFERRED PHYSICAL BOUND] [Acquisition script](fetch.py) and [local panel acquisition](local_coloc.py) are optional online provenance records. The public file SHA-256 digests, byte ranges and URLs are in [sources.csv](data/sources.csv). The full Bellenguez download also passed [the publisher checksum](https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90027001-GCST90028000/GCST90027158/md5sum.txt). Rebuild offline from the project directory with `python genetics/run.py` and `python -m pytest -q -p no:cacheprovider genetics/test_genetics.py`. No protected individual-level cohort data were requested.
 
 [OBSERVED HUMAN GENETICS] We acknowledge the participants and investigators of the [FinnGen study](https://www.nature.com/articles/s41586-022-05473-8) and the tissue donors, families and investigators of [GTEx](https://www.science.org/doi/10.1126/science.aaz1776).
-
-## Credit and reuse
-
-If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Bio Works · Study index](../../../../../../README.md#study-index)

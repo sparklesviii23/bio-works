@@ -49,14 +49,3 @@ python3 smoke.py
 The [independent optimization](verify_bounds.py) checks the continuous proof numerically on a fixed grid and a grid supplemented with extremal hazards. [LP results](results/lp.csv) report discrepancies. The seeded bootstrap treats early, late and no event as three multinomial categories. The reported intervals capture sampling variation only. The proof and equations are in [the LaTeX source](second_wave.tex).
 
 The offline lab contains no patient records. The project follows the parent repository licence. The bundled Three.js notice is in [vessel/THREE-LICENSE.txt](vessel/THREE-LICENSE.txt).
-
-## Credit and reuse
-
-If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Bio Works · Study index](../../../../../README.md#study-index)

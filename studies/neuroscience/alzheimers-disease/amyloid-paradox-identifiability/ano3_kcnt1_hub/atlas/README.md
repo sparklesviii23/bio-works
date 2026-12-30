@@ -97,14 +97,3 @@
 | [ROSMAP 427-donor PFC](https://compbio.mit.edu/ad_aging_brain/) | [fetch_pfc.py](fetch_pfc.py) downloads public [UCSC count ranges](data/pfc_sources.csv) and [deidentified donor annotations](https://personal.broadinstitute.org/cboix/ad427_data/Data/Metadata/individual_metadata_deidentified.tsv). [fetch_depth.py](fetch_depth.py) and [fetch_batch.py](fetch_batch.py) generate [sampling controls](data/depth_sources.csv) and [batch summaries](data/batch_sources.csv). |
 | [ROSMAP multiregion supplement](https://pmc.ncbi.nlm.nih.gov/articles/PMC11338834/) | [fetch_mathys.py](fetch_mathys.py) extracts the gene panel from the [published archive](data/rosmap_sources.csv). |
 | [GTEx portal](https://gtexportal.org/home/) | [fetch_gtex.py](fetch_gtex.py) requests public v10 brain medians from the [versioned endpoints](data/gtex_sources.csv). |
-
-## Credit and reuse
-
-If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Bio Works · Study index](../../../../../../README.md#study-index)

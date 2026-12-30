@@ -1,6 +1,6 @@
 <p align="center"><img src=".github/assets/pixel/banner.webp" width="100%" alt="Bio Works: studies in biology. A night lake with a small island. The tree on it has a double helix for a trunk, and glowing cells float in the sky. Thirteen stars and four arcs form an RNA hairpin."></p>
 
-<p align="center"><a href="#main-results">Main results</a> &nbsp;·&nbsp; <a href="#models-and-programs">Models and programs</a> &nbsp;·&nbsp; <a href="#how-it-is-checked">How it is checked</a> &nbsp;·&nbsp; <a href="#credit-and-reuse">Credit and reuse</a> &nbsp;·&nbsp; <a href="#study-index">All studies</a></p>
+<p align="center"><a href="#main-results">Main results</a> &nbsp;·&nbsp; <a href="#models-and-programs">Models and programs</a> &nbsp;·&nbsp; <a href="#how-it-is-checked">How it is checked</a> &nbsp;·&nbsp; <a href="#study-index">All studies</a> &nbsp;·&nbsp; <a href="#credit-and-reuse">Credit and reuse</a></p>
 
 Studies of RNA, the heart, blood, cancer and the brain, by Pomirleanu Vlad-Andrei. Each folder keeps the papers, proofs, data and programs of one study together, so the results can be checked.
 
@@ -54,17 +54,6 @@ Each study says which of its claims are proved, computed, estimated from data or
 
 The README of each study lists the commands for its checks. Some RNA studies share files, so keep the [RNA design folder](studies/molecular-biology/rna-design/) together when running them.
 
-<h3 id="credit-and-reuse"><img src=".github/assets/pixel/head-credit.webp" width="100%" alt="Credit and reuse"></h3>
-
-© 2026 **Pomirleanu Vlad-Andrei**. The original work is shared under two licences.
-
-- **[MIT](LICENSE)** covers software and formal proofs. Keep the copyright and permission notices with copies.
-- **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)** covers papers, written proofs, figures and other research material. Credit the author, link to the source and the licence, and say what was changed.
-
-To cite a study, use its paper or release. For one proof, figure or number, a link to the exact file helps others find it.
-
-The [licence terms](LICENSE) give the details. Notices inside a study take precedence, and third-party material keeps its own terms. For questions about credit or another use, [open an issue](https://github.com/sparklesviii23/bio-works/issues/new).
-
 <h3 id="study-index"><img src=".github/assets/pixel/head-studies.webp" width="100%" alt="All studies"></h3>
 
 The [studies folder](studies/) is sorted by field, topic and study. The [project site](https://sparklesviii23.github.io/bio-works/) has the parts that run in a browser.
@@ -97,5 +86,16 @@ The [studies folder](studies/) is sorted by field, topic and study. The [project
 | <img src=".github/assets/pixel/people.png" width="32" alt=""> | [Sex gap in CLARITY AD](studies/neuroscience/alzheimers-disease/sex-difference-clarity-ad/README.md) | Did the entry test choose men and women at different stages? | Brain | [Paper](studies/neuroscience/alzheimers-disease/sex-difference-clarity-ad/manuscript/sex_difference_clarity_ad.pdf) · [Results](studies/neuroscience/alzheimers-disease/sex-difference-clarity-ad/results/) |
 | <img src=".github/assets/pixel/synapse.png" width="32" alt=""> | [Synaptic memory](studies/neuroscience/synaptic-plasticity/synaptic-memory-limit/README.md) | How much does a synapse keep as new inputs arrive? | Brain | [Report](studies/neuroscience/synaptic-plasticity/synaptic-memory-limit/paper.pdf) · [Proofs](studies/neuroscience/synaptic-plasticity/synaptic-memory-limit/supplement.pdf) |
 | <img src=".github/assets/pixel/strand.png" width="32" alt=""> | [The Shannon capacity of living matter](studies/theoretical-biology/information-theory/shannon-model/README.md) | How much can DNA and RNA store when they fold? | Information | [Paper](studies/theoretical-biology/information-theory/shannon-model/shannon-living-matter/paper/main.pdf) |
+
+<h3 id="credit-and-reuse"><img src=".github/assets/pixel/head-credit.webp" width="100%" alt="Credit and reuse"></h3>
+
+© 2026 **Pomirleanu Vlad-Andrei**. The original work is shared under two licences.
+
+- **[MIT](LICENSE)** covers software and formal proofs. Keep the copyright and permission notices with copies.
+- **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)** covers papers, written proofs, figures and other research material. Credit the author, link to the source and the licence, and say what was changed.
+
+To cite a study, use its paper or release. For one proof, figure or number, a link to the exact file helps others find it.
+
+The [licence terms](LICENSE) give the details. Notices inside a study take precedence, and third-party material keeps its own terms. For questions about credit or another use, [open an issue](https://github.com/sparklesviii23/bio-works/issues/new).
 
 <p align="center"><img src=".github/assets/pixel/good-night.webp" width="100%" alt="Good night."></p>

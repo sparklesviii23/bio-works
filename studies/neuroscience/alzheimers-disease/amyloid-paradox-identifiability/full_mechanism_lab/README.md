@@ -102,14 +102,3 @@
 [INFERRED PHYSICAL BOUND] Compare baseline-matched human 1N4R and 2N4R neurons with and without amyloid and with intact versus reduced ANO3. Include matched tau abundance, an ANO6 comparator and a no-microglia condition. Link the same spine’s local calcium, PS, molecular changes, evoked transmission and subsequent fate. Follow recovery after the insult ends. Predefine successful rescue as durable return of evoked transmission without excessive spontaneous firing.
 
 [INFERRED PHYSICAL BOUND] If the amyloid-specific rise in PS disappears when ANO3 is reduced while the upstream disturbance persists, the proposed switch gains support. If baseline PS falls equally in every group and amyloid still adds the same excess, ANO3 does not explain that increment. If the labeled contact persists but stays silent or overactive, the intervention preserved structure without restoring normal signaling.
-
-## Credit and reuse
-
-If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Bio Works · Study index](../../../../../README.md#study-index)

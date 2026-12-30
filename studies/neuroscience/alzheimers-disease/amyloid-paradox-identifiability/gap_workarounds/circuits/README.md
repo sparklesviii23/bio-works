@@ -70,14 +70,3 @@
 [INFERRED PHYSICAL BOUND] With the P30 reference SD, reaching 0.80 at one measurement requires 10.09 µV. At the two mean excess-volume differences this is equivalent to 2.47 and 1.51 µV/mL **if** transfer is linear and all the difference is informative. [Thresholds](results/requirements.csv) vary the volume estimates and classification target. These are design requirements only. An unknown slope, fluid changes, cortical excitability or inhibition can mimic a tissue effect. Zero guaranteed gain over chance remains the defensible lower bound for an optimally oriented test.
 
 [INFERRED PHYSICAL BOUND] A decisive validation would predefine two separate outcomes. For memory, verify learning before loss, withhold item details, test cue-specific reinstatement and later unprompted retention without relearning, and include unfamiliar items. For MRI, match initial shrinkage and compare serial water-sensitive imaging with independent synaptic-density and injury measures after fluid stabilization. Use active and sensory-matched sham challenges, counterbalance order, repeat across sites and lock the classifier before testing held-out participants. Such labels are still proxies unless independently validated.
-
-## Credit and reuse
-
-If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Bio Works · Study index](../../../../../../README.md#study-index)

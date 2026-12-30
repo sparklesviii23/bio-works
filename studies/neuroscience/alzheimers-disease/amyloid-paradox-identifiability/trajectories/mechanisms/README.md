@@ -104,14 +104,3 @@ Even when one of two fixed candidate curves was specified as the truth in simula
 | Can ascertainment explain the excess? | Compare objective tests, informant ratings and treatment guesses. Include post-discontinuation observations and vary the missing-outcome model. | A signal confined to potentially unblinded raters or one missingness assumption would weaken the biological interpretation. |
 
 The highest-value immediate request is the **6 × 6 covariance matrix** in the [access protocol](../PROTOCOL.md). The most informative biological evidence would be linked early samples and subsequent blinded outcomes. Neither can be reconstructed from averages.
-
-## Credit and reuse
-
-If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Bio Works · Study index](../../../../../../README.md#study-index)

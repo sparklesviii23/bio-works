@@ -91,14 +91,3 @@ The [solanezumab clinical CSF studies](https://pmc.ncbi.nlm.nih.gov/articles/PMC
 A sponsor analysis reported weaker correlations with downstream markers on treatment. A separate comparison of those correlations using the largest possible follow-up samples gives absolute approximate Fisher statistics of at most 1.22 across the four markers. These summaries provide no clear between-arm evidence of decoupling. [Calculation and study design](HUMAN.md)
 
 Even an excellent CSF result would establish an effect in sampled fluid under the chosen functional assay. Showing a matching effect at human synapses, identifying the source of the extra material and establishing mediation of clinical benefit each require additional evidence. No unique concentration pattern can prove all three.
-
-## Credit and reuse
-
-If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Bio Works · Study index](../../../../../../README.md#study-index)

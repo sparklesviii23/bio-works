@@ -82,14 +82,3 @@ Early measurements would distinguish these example curves. Alternative response 
 Timing of that comparison matters. In a virtual experiment I removed the induced tau action at minute 15. At minute 60 the predicted additional losses were 14.92 points under pre-existing susceptibility, 0.37 with the sustained state and 13.46 after the brief trigger. **A late intervention could miss an earlier causal event.** Blocking the induced action from the start distinguished both conversion models from pre-existing susceptibility by construction. [Time courses](results/matched.csv) · [Virtual intervention](results/interruption.csv)
 
 **Verdict.** Local toxic conversion survives the timing test. The human data establish quick tau modification, localization and sensitivity to supplied tau separately. The available measurements still cannot identify the particular harmful state or tell us whether the early response instead used ordinary tau already present.
-
-## Credit and reuse
-
-If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Bio Works · Study index](../../../../../../README.md#study-index)

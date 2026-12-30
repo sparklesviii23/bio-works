@@ -78,14 +78,3 @@ Look for existing longitudinal records with a **temporary deterioration followed
 2. For the mechanism, compare change from before an episode to after recovery. Evaluate whether the earlier duration and magnitude of synaptic dysfunction predict persistent worsening when current function, the reversible response and *cumulative* tau burden are comparable. Account for measurement error, time-varying confounding, reasons for follow-up and dropout. Include repeat free versus bound amyloid measurements if available. A proxy for the mixed response needs its own validation.
 
 Persistent worsening under those conditions would weigh against the original B. Near-complete recovery would challenge permanent accumulation in A while remaining compatible with a rapidly reversible version of A. The simulations demonstrate a difference between specific equations. Human evidence has yet to select the causal pathway. Clinical evaluation is required. No treatment decisions follow from this research.
-
-## Credit and reuse
-
-If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Bio Works · Study index](../../../../../../README.md#study-index)

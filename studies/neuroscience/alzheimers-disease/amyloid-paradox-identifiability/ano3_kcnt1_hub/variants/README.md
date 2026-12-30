@@ -54,14 +54,3 @@
 [INFERRED PHYSICAL BOUND] From the project directory, `python variants/run.py` checks [input hashes](data/manifest.csv), rebuilds the tables offline and preserves source labels. [fetch.py](fetch.py) is optional for acquiring database snapshots in a fresh copy. The curation and graphical inputs are frozen readings, with [original figure links and hashes](data/figure_sources.csv). The [tests](test_variants.py) check mapping, exclusions, label permutations, controls and figure calibration.
 
 [INFERRED PHYSICAL BOUND] On the source rasters use vertical coordinates increasing downwards. Figure 5C maps 611→389 to 0→30%, Figure 5E maps 953→731 to 0→80%, and Figure 1B maps 646→499 to 0→600 nM. A two-pixel shift at fixed axes changes these readings by 0.27 percentage points, 0.72 points and 8.16 nM. The PI supplementary PDF uses vector bar edges with 395.28→131.64 points mapping to 0→10 arbitrary units. Figure 6D maps 439→289 to the printed 0→0.5 axis. Leave its ratio-versus-percent interpretation open. Treat its final S166L label as tentative S116L from the methods. Follow the methods and Figure 5 axes for A599D and S116L despite caption inconsistencies. Do not infer sampling precision from graphical precision. [PS coordinates](data/ps_pixels.csv) · [Other assays](data/physiology_pixels.csv) · [Electrical axes](data/currents_pixels.csv)
-
-## Credit and reuse
-
-If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Bio Works · Study index](../../../../../../README.md#study-index)

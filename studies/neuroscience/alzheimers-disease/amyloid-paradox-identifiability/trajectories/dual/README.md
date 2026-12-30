@@ -111,14 +111,3 @@ Across the 14 shared examples, the median model difference at month 36 is 0.009 
 4. **Validate in another cohort.** Freeze the model, scores, timing and selection rules first. Obtain the joint covariance of visit contrasts, paired outcome and marker records, and observation probabilities. Repeat the test without screening on the validation outcomes.
 
 **Try it in the [lab](lab.html).** On Free & bound, choose Fully active. Watch the activity curve rise while the total stays unchanged. Reset, open Clinical gap and disable Mixed response → local tau. Then compare Interruption at different plaque return half-times. Each experiment changes a specific assumption so you can see which conclusion depends on it.
-
-## Credit and reuse
-
-If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Bio Works · Study index](../../../../../../README.md#study-index)

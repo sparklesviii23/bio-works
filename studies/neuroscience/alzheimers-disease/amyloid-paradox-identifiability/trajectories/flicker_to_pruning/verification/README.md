@@ -77,14 +77,3 @@
 [INFERRED BOUND] Follow both sides of the same identified contact with repeated evoked transmission measurements. Establish that each stall starts while the structure is intact. Record the order of recovery, damage signals, complement deposition, microglial contact, internalization and structural disappearance. Test function again after removing the insult. Track replacements separately and censor unresolved identities.
 
 [INFERRED BOUND] A randomized, selective interruption of engulfment **after the stall begins** would be decisive if it increases sustained recovery of evoked transmission at the original contacts under comparable injury. Persistence of nonfunctional material with unchanged functional failure would instead favor delayed clearance. Both mechanisms may operate. Predefine the follow-up horizon, report durable absence at that horizon, and count only the first exit of each verified episode when estimating the original probability.
-
-## Credit and reuse
-
-If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Bio Works · Study index](../../../../../../../README.md#study-index)

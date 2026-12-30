@@ -81,14 +81,3 @@ python3 -B reanalyze.py --fetch
 [INFERRED BOUND] In [contrasts.csv](contrasts.csv), each difference is left minus right. Deletion removes one block for the explicitly grouped culture measurements and one record at a time for unlinked summary columns. For 3H and 4E it removes each possible exposed/control pair. For the four-group 3C and 3F contrasts it removes one animal at a time. Removing one record is a sensitivity check even when matching information is incomplete. These comparisons are exploratory.
 
 Source credit © 2023 Rueda-Carrasco et al., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Numerical cells were selected, reshaped and summarized. The original source archives are [Figure 1](https://pmc-oa-opendata.s3.amazonaws.com/PMC10548173.1/EMBJ-42-e113246-s012.zip), [Figure 2](https://pmc-oa-opendata.s3.amazonaws.com/PMC10548173.1/EMBJ-42-e113246-s001.zip), [Figure 3](https://pmc-oa-opendata.s3.amazonaws.com/PMC10548173.1/EMBJ-42-e113246-s015.zip) and [Figure 4](https://pmc-oa-opendata.s3.amazonaws.com/PMC10548173.1/EMBJ-42-e113246-s005.zip).
-
-## Credit and reuse
-
-If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Bio Works · Study index](../../../../../../../../README.md#study-index)

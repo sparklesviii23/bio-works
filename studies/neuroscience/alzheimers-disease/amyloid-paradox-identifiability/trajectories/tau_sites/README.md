@@ -76,14 +76,3 @@ A single 10-minute intervention distinguishes the short pulse and immediate sust
 | Asp421 cleavage and Lys274/Lys281 acetylation | Cleavage was reported within two hours in an animal neuronal culture. The acetylation pair has evidence for impaired plasticity from mouse models. Neither supplies the missing human first-hour causal comparison. [Gamblin et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC187753/) · [Tracy et al.](https://pubmed.ncbi.nlm.nih.gov/27041503/) |
 
 This is a targeted comparison. A probability for each site would require comparable measurements of the alternatives. The data support prioritizing Ser262, Ser356 and Tyr29 for different reasons. They leave the identity and even the necessity of a newly induced modification open.
-
-## Credit and reuse
-
-If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Bio Works · Study index](../../../../../../README.md#study-index)

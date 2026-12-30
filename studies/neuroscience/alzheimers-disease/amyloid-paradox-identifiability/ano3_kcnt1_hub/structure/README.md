@@ -81,14 +81,3 @@
 [IN-SILICO SIMULATION] Collapse missense changes by position, keeping a positive label if any substitution was marked pathogenic or likely pathogenic. Compare mean distance ranks to 19,999 random sets without replacement, seed 55041. The matched null fixes counts in the four strata of helix versus other and pLDDT ≥70 versus lower. Use plus-one one-sided p-values for closer-than-random sites. BH-adjust separately for nine main distances and five sensitivity measures within each background and matching scheme, with combined correction also reported. The four-mutant analysis ranks basal PS versus negative distance across all 24 permutations with ties, and separately compares each high site against the single site below WT. Site selection, uncertain disease labels, membrane integrity and the lack of disease-matched human synapse assays limit extrapolation.
 
 [INFERRED PHYSICAL BOUND] The most informative matched comparison would measure **untagged surface abundance, local calcium, sodium-dependent Slack current, viability and surface PS in the same human neuron preparations**. A residual form 1 versus form 3 PS difference at matched abundance, calcium and current would require a local determinant beyond delivery and electrical braking. A tag-only change in the measured PS signal would require an independent lipid readout.
-
-## Credit and reuse
-
-If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Bio Works · Study index](../../../../../../README.md#study-index)

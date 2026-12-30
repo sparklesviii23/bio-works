@@ -48,14 +48,3 @@
 [OBSERVED HUMAN TRIAL] [Sources and fingerprints](data/sources.csv) identify frozen inputs. The earlier flicker_to_pruning trial and gap transcriptions were checked against figures and tables. Figure 7 was read at 2×, with conditional use of the larger 7F crop described below. Panel B–D SE estimates use half-bar lengths scaled at 1.55, 101 and 154 pixels per unit, respectively. For the GFAP and ADAS-Cog14 interim charts, the native rasters use zero at rows 195 and 320 and reference ticks +40 at row 61 and +6 at row 38, respectively. [Figure coordinates](data/plot.csv) use (y − y0) divided by signed pixels per unit, with half-bar heights for SE. McDade PDF renders used page 13 crop (350,403,540,536) at 3.4× for 7F, page 14 crop (37,40,565,348) at 2.2× and page 15 at 1.65×. Printed labels override 7F follow-up and return. Egan panels use native images. Direct image links returned a verification page on recheck. The article links above provide figure navigation. Optional `python audit_sources.py` with PyMuPDF checks 61 source rows against the online PDFs and XML.
 
 [INFERRED PHYSICAL BOUND] Offline `python run.py` builds [217 observations](results/observations.csv). Gaps orient higher RBANS, PACC, APCC and Aβ42/40 positively and reverse other endpoints. SE uses reported interval width divided by twice the normal critical value, or arm errors combined in quadrature. Rounding is material for Aβ ratios. Time follows phase except mixed trajectories measured from randomization. Read visit and comparison fields together. Repeated participants, shared placebo arms, nested sensitivity sets and paired contrasts make these rows dependent.
-
-## Credit and reuse
-
-If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Bio Works · Study index](../../../../../../README.md#study-index)

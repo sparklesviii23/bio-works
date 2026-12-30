@@ -79,14 +79,3 @@ VERIFY=1 ./run.sh
 [IN-SILICO SIMULATION] The second command adds Playwright with Chrome or Chromium and checks all panels at 390 and 1280 pixels with networking disabled. The third uses the network for [binding and registry checks](results/source_log.csv), the [vector-figure extraction](replay/verify_figure.py) and [spontaneous-study verification](spontaneous/verify.py). Full optional online re-extraction of the 25 matrices and independent spreadsheet is documented [separately](atlas/README.md#5-reproduction-and-provenance). The compact snapshot was re-extracted and compared. The default analysis does not fetch files.
 
 [INFERRED PHYSICAL BOUND] This is a targeted evidence audit of accessible publications, regulatory reviews, conference materials and public datasets. Some trial counts, curve readings and source annotations were manually transcribed or carried forward from the prior verified work. Live checks cover the specified inputs. The remaining citations were reviewed manually. No restricted patient data or unpublished specimen histories were obtained. The [proof and numerical details](METHODS.md) distinguish observed inputs from assumptions, estimated quantities and simulations.
-
-## Credit and reuse
-
-If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
-
-© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
-
-[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
-[cc-by]: https://creativecommons.org/licenses/by/4.0/
-
-[↑ Bio Works · Study index](../../../../../README.md#study-index)
