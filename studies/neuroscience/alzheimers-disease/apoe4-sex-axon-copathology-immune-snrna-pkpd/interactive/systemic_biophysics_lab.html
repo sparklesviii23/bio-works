@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alzheimer's Systemic &amp; Cellular Biophysics Explorer</title>
+<style>
+  :root { --bg:#0b1120; --card:#111a2e; --border:#233252; --fg:#e5eefb; --muted:#93a4c3; --teal:#2dd4bf; --crimson:#f87171; --amber:#fbbf24; --indigo:#818cf8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--fg); line-height:1.45; }
+  header { padding:20px 24px; border-bottom:1px solid var(--border); background:#0d1527; }
+  header h1 { margin:0 0 6px; font-size:20px; }
+  header p { margin:0; color:var(--muted); font-size:13px; }
+  .tabs { display:flex; flex-wrap:wrap; gap:6px; padding:12px 24px; border-bottom:1px solid var(--border); background:#0d1527; }
+  .tab { padding:7px 12px; border-radius:6px; border:1px solid var(--border); background:#16223b; color:var(--fg); cursor:pointer; font-size:12px; }
+  .tab.active { background:var(--teal); color:#052e2b; border-color:var(--teal); font-weight:700; }
+  main { max-width:1080px; margin:0 auto; padding:20px 24px 40px; }
+  .panel { display:none; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px; }
+  .panel.active { display:block; }
+  h2 { margin:0 0 12px; font-size:17px; color:var(--teal); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .box { background:#0d1527; border:1px solid var(--border); border-radius:8px; padding:14px; }
+  label { display:block; font-size:12px; color:var(--muted); margin-bottom:4px; }
+  input[type=range] { width:100%; accent-color:var(--teal); }
+  .val { font-weight:700; color:var(--amber); }
+  .kpi { font-size:22px; font-weight:700; color:var(--fg); margin:4px 0; }
+  .sub { font-size:12px; color:var(--muted); }
+  table { width:100%; border-collapse:collapse; font-size:12px; margin-top:8px; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--border); }
+  th { color:var(--muted); }
+  svg { width:100%; height:auto; background:#090f1d; border-radius:6px; border:1px solid var(--border); }
+  .note { margin-top:14px; padding:10px 12px; border-left:3px solid var(--amber); background:#172033; font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Alzheimer's Systemic &amp; Cellular Biophysics Explorer</h1>
+  <p>Theoretical work, machine-verified &mdash; offline interactive parameter lab covering Problems 1&ndash;8 (no external assets).</p>
+</header>
+<div class="tabs" id="tabs"></div>
+<main id="main">
+  <section class="panel active" id="p1">
+    <h2>P1 &mdash; Full-Length APOE4 Domain Interaction (Arg61&ndash;Glu255)</h2>
+    <div class="grid">
+      <div class="box">
+        <label>Internal dielectric &epsilon;: <span class="val" id="p1-eps-v">12</span></label>
+        <input type="range" id="p1-eps" min="4" max="20" step="2" value="12">
+        <div class="kpi" id="p1-kpi"></div>
+        <div class="sub" id="p1-sub"></div>
+      </div>
+      <div class="box">
+        <div class="sub">2L7B NMR engineered C-terminal mutations detected</div>
+        <div id="p1-muts" style="font-size:13px;margin-top:6px;"></div>
+      </div>
+    </div>
+    <svg id="p1-svg" viewBox="0 0 640 200" style="margin-top:14px;"></svg>
+  </section>
+
+  <section class="panel" id="p2">
+    <h2>P2 &mdash; Female Alzheimer's Risk: Longevity vs. Biological Mechanisms</h2>
+    <div class="grid">
+      <div class="box">
+        <label>Observed female share of AD cases (%): <span class="val" id="p2-obs-v">66.7</span>%</label>
+        <input type="range" id="p2-obs" min="58" max="72" step="0.5" value="66.7">
+        <div class="kpi" id="p2-rr"></div>
+        <div class="sub" id="p2-sub"></div>
+      </div>
+      <div class="box">
+        <div class="sub">Real DLBS Wave 3 Entorhinal Tau ~ Amyloid + Sex + Age</div>
+        <div class="kpi" id="p2-dlbs"></div>
+        <div class="sub" id="p2-dlbs-sub"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="p3">
+    <h2>P3 &mdash; Axonal Traffic Jams &amp; Cell-Death Switches</h2>
+    <div class="grid">
+      <div class="box">
+        <label>Axon length L (mm): <span class="val" id="p3-L-v">25</span> mm</label>
+        <input type="range" id="p3-L" min="1" max="80" step="1" value="25">
+        <label style="margin-top:10px;">Tau roadblock density &tau;: <span class="val" id="p3-tau-v">1.0</span></label>
+        <input type="range" id="p3-tau" min="0" max="1.8" step="0.1" value="1.0">
+        <label style="margin-top:10px;">NMNAT2 half-life (h): <span class="val" id="p3-th-v">4.0</span> h</label>
+        <input type="range" id="p3-th" min="1" max="12" step="0.5" value="4.0">
+      </div>
+      <div class="box">
+        <div class="sub">Distal NMNAT2 survival fraction</div>
+        <div class="kpi" id="p3-nmnat"></div>
+        <div class="sub" id="p3-sarm"></div>
+        <div class="sub" style="margin-top:8px;" id="p3-lcrit"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="p4">
+    <h2>P4 &mdash; Cryo-EM Cross-Seeding vs. Shared Proteostasis Collapse</h2>
+    <div class="grid">
+      <div class="box">
+        <div class="sub">Model fit comparison vs. 7 human autopsy prevalence anchors</div>
+        <table id="p4-tbl"></table>
+      </div>
+      <div class="box">
+        <div class="sub">Epitaxial compatibility matrix (7Q4B, 5O3L, 7PY2, 8A9L, 6XYO)</div>
+        <table id="p4-mat"></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="p5">
+    <h2>P5 &mdash; Brain&ndash;Body &amp; Immune-Infiltration Axis</h2>
+    <div class="grid">
+      <div class="box"><div class="sub">CD8+ T-cell depletion @yr 3 atrophy reduction</div><div class="kpi" id="p5-tc"></div></div>
+      <div class="box"><div class="sub">Insulin resistance GSK-3&beta; tau-phosphorylation fold jump</div><div class="kpi" id="p5-ir"></div></div>
+      <div class="box"><div class="sub">&minus;14 mmHg SBP BBB leak reduction at age 80</div><div class="kpi" id="p5-bp"></div></div>
+    </div>
+    <div class="box" style="margin-top:14px;">
+      <div class="sub">Real DLBS age-adjusted partial correlations with log10(WMH)</div>
+      <table id="p5-dlbs"></table>
+    </div>
+  </section>
+
+  <section class="panel" id="p6">
+    <h2>P6 &mdash; Epigenetic Erosion &amp; Somatic DNA-Damage Aging Clocks</h2>
+    <div class="grid">
+      <div class="box">
+        <div class="sub">Observed human late-life curvature c (ages 67&ndash;102)</div>
+        <div class="kpi" id="p6-obs"></div>
+      </div>
+      <div class="box">
+        <div class="sub">H6A Armitage&ndash;Doll multi-hit clock</div>
+        <div class="kpi" id="p6-h6a"></div>
+        <div class="sub" id="p6-aic"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="p7">
+    <h2>P7 &mdash; Real Human AD Single-Nucleus Validation (GSE138852)</h2>
+    <div class="grid">
+      <div class="box">
+        <div class="sub">13,214 real entorhinal cortex nuclei &bull; 6 pooled libraries (3 AD vs 3 Ctrl)</div>
+        <div class="kpi" id="p7-audit"></div>
+        <table id="p7-mg"></table>
+      </div>
+      <div class="box">
+        <div class="sub">Cell-type composition shifts (AD vs. Control)</div>
+        <table id="p7-comp"></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="p8">
+    <h2>P8 &mdash; Multi-Target PK/PD, ChEMBL CNS MPO &amp; TfR1 Brain Shuttle</h2>
+    <div class="grid">
+      <div class="box">
+        <label>Monovalent TfR1 affinity K<sub>d</sub> (nM): <span class="val" id="p8-kd-v">120</span> nM</label>
+        <input type="range" id="p8-kd" min="0" max="100" step="1" value="58">
+        <div class="kpi" id="p8-boost"></div>
+        <div class="sub" id="p8-risk"></div>
+        <svg id="p8-svg" viewBox="0 0 420 150" style="margin-top:10px;"></svg>
+      </div>
+      <div class="box" style="max-height:360px;overflow:auto;">
+        <div class="sub">Real ChEMBL Panel &mdash; Wager (2016) CNS MPO Score (0&ndash;6)</div>
+        <table id="p8-tbl"></table>
+      </div>
+    </div>
+    <div class="note">Scope note: Theoretical computational PK/PD modeling only; not medical advice or clinical dosing guidance.</div>
+  </section>
+</main>
+<script>
+const D = {"p1":{"eps_sweep":[{"nterm_APOE2":-11.876649236408184,"nterm_APOE3":-12.556616687182498,"nterm_APOE4":-11.379328836874834,"nterm_APOE4_R61T":-12.000916285290145,"full_APOE2":-13.876164662920928,"full_APOE3":-14.513257778399066,"full_APOE4":-13.69935918902081,"full_APOE4_R61T":-13.964615995882582,"eps":4.0,"full_E4_minus_E3":0.8138985893782547,"full_R61T_minus_E3":0.5486417825164835,"nterm_E4_minus_E3":1.177287850307664,"r61t_rescue_frac":0.32590891583238085},{"nterm_APOE2":-10.121045566351995,"nterm_APOE3":-10.004122120322961,"nterm_APOE4":-10.229428577411909,"nterm_APOE4_R61T":-10.185646375120086,"full_APOE2":-11.75610269010781,"full_APOE3":-11.634465364055416,"full_APOE4":-11.655666330850636,"full_APOE4_R61T":-11.818912247339426,"eps":6.0,"full_E4_minus_E3":-0.02120096679522021,"full_R61T_minus_E3":-0.1844468832840107,"nterm_E4_minus_E3":-0.2253064570889478,"r61t_rescue_frac":-7.699927935625772},{"nterm_APOE2":-3.4992379304588894,"nterm_APOE3":-2.537862511687848,"nterm_APOE4":-2.6309951582047404,"nterm_APOE4_R61T":-2.5642988758673937,"full_APOE2":-6.439521655359016,"full_APOE3":-5.488615153203682,"full_APOE4":-5.448772310131005,"full_APOE4_R61T":-5.515054800638779,"eps":8.0,"full_E4_minus_E3":0.039842843072676715,"full_R61T_minus_E3":-0.026439647435097413,"nterm_E4_minus_E3":-0.09313264651689224,"r61t_rescue_frac":1.66359841306679},{"nterm_APOE2":-6.407657099135562,"nterm_APOE3":-5.758625079894529,"nterm_APOE4":-4.913306594318669,"nterm_APOE4_R61T":-5.251834290468764,"full_APOE2":-11.454561097316713,"full_APOE3":-10.811951590026638,"full_APOE4":-10.22238704516218,"full_APOE4_R61T":-10.305763850985045,"eps":12.0,"full_E4_minus_E3":0.5895645448644586,"full_R61T_minus_E3":0.506187739041593,"nterm_E4_minus_E3":0.8453184855758593,"r61t_rescue_frac":0.14142099715652687},{"nterm_APOE2":-4.836177220636159,"nterm_APOE3":-4.524264547525121,"nterm_APOE4":-3.874550408888041,"nterm_APOE4_R61T":-4.113044560208451,"full_APOE2":-8.687788046640335,"full_APOE3":-8.37926227045665,"full_APOE4":-7.902527307040728,"full_APOE4_R61T":-7.969069066514791,"eps":16.0,"full_E4_minus_E3":0.4767349634159217,"full_R61T_minus_E3":0.41019320394185854,"nterm_E4_minus_E3":0.6497141386370799,"r61t_rescue_frac":0.13957809806370253},{"nterm_APOE2":-3.2556205621810648,"nterm_APOE3":-3.067440802729706,"nterm_APOE4":-2.5747602324984626,"nterm_APOE4_R61T":-2.74446052872986,"full_APOE2":-5.977864399122552,"full_APOE3":-5.791770541188555,"full_APOE4":-5.430346153559583,"full_APOE4_R61T":-5.469532314895233,"eps":20.0,"full_E4_minus_E3":0.361424387628972,"full_R61T_minus_E3":0.3222382262933223,"nterm_E4_minus_E3":0.49268057023124356,"r61t_rescue_frac":0.10842146428667972}],"contrasts":{"full_E4_minus_E3_kbt":0.5895645448644586,"nterm_E4_minus_E3_kbt":0.8453184855758735,"full_R61T_minus_E3_kbt":0.506187739041593,"nmr_2l7b_E4_minus_E3_kbt":2.534534698879952,"r61t_rescue_fraction_eps12":0.14142099715652687,"mutation_artifact_delta_2l7b_minus_wt_kbt":1.9449701540154933},"muts_2l7b":[{"pos":257,"wt_P02649":"F","nmr_2L7B":"A"},{"pos":264,"wt_P02649":"W","nmr_2L7B":"R"},{"pos":269,"wt_P02649":"V","nmr_2L7B":"A"},{"pos":279,"wt_P02649":"L","nmr_2L7B":"Q"},{"pos":287,"wt_P02649":"V","nmr_2L7B":"E"}]},"p2":{"demo":{"h2a_expected_female_case_share_pct":60.46272929608627,"observed_us_female_case_share_pct":66.7,"pct_of_excess_above_50pct_explained_by_longevity":62.65107362925909,"residual_female_to_male_bio_RR_needed":1.309786588737535},"dlbs_tau_w3":{"n":63,"b_intercept":1.0556840075499399,"b_amyloid":0.11343034945384402,"p_amyloid":0.5791198139546833,"b_female":0.03705274215947588,"se_female":0.025201333510210013,"p_female":0.1468932073810638,"b_age":0.00035491478634299474,"p_age":0.7291344364393667,"b_amyloid_x_female":0.7016442896938196,"se_inter":0.2309182920777644,"p_inter":0.0035617582540257097,"r2":0.49996083357750365}},"p3":{"l_crits":{"tau_0.0":24.42578957242804,"tau_0.5":13.569883095793356,"tau_1.0":5.815664183911437,"tau_1.5":2.978754825905859},"archetypes":[{"name":"Short cortical interneuron (1 mm)","winner":"Survived_60d","nmnat2":0.7136034248615474},{"name":"Local hippocampal CA3->CA1 (8 mm)","winner":"SARM1_H3A","nmnat2":0.0672442889680816},{"name":"Entorhinal perforant path (25 mm)","winner":"SARM1_H3A","nmnat2":0.00021698171777533625},{"name":"Basal forebrain cholinergic (60 mm)","winner":"SARM1_H3A","nmnat2":1.6121874768401404e-09}]},"p4":{"order":["7Q4B_Abeta42 (AD Type I)","5O3L_Tau (AD PHF)","7PY2_TDP-43 (FTLD/LATE)","8A9L_aSyn (Lewy)","6XYO_aSyn (MSA)"],"matrix":[[1.0,0.555966680548853,0.7128075690487442,0.6211596508422281,0.6039688609871947],[0.555966680548853,1.0,0.44652377354700556,0.6439340010709403,0.5819852879491797],[0.7128075690487442,0.44652377354700556,1.0,0.5681094889811367,0.6328162200158538],[0.6211596508422281,0.6439340010709403,0.5681094889811367,1.0,0.7603385168678205],[0.6039688609871947,0.5819852879491797,0.6328162200158538,0.7603385168678205,1.0]],"obs":{"P_TDP43_given_noAD":0.24,"P_TDP43_given_AD":0.52,"P_LBD_given_noAD":0.16,"P_LBD_given_AD":0.41,"P_TDP43_given_Abeta_only":0.28,"P_TDP43_given_HighTau":0.57,"P_both_TDP_LBD_given_AD":0.24},"fits":{"H4A_pure_epitaxy":{"rmse":0.09622618316411484,"aic":-28.77475297712033,"pred":{"P_TDP43_given_noAD":0.28617004481469654,"P_TDP43_given_AD":0.5061630165415278,"P_LBD_given_noAD":0.20358146851325068,"P_LBD_given_AD":0.4158797230253059,"P_TDP43_given_Abeta_only":0.4165633106744541,"P_TDP43_given_HighTau":0.36528278150839566,"P_both_TDP_LBD_given_AD":0.23921245636131724}},"H4B_pure_proteostasis":{"rmse":0.035842341787453685,"aic":-40.60075494141556,"pred":{"P_TDP43_given_noAD":0.22824923700352379,"P_TDP43_given_AD":0.5519023571989122,"P_LBD_given_noAD":0.14310174311180138,"P_LBD_given_AD":0.4101900280100673,"P_TDP43_given_Abeta_only":0.3276310123186922,"P_TDP43_given_HighTau":0.4985931191680557,"P_both_TDP_LBD_given_AD":0.2535510245612333}},"H4C_hybrid":{"rmse":0.04433890944694532,"aic":-35.622497384745856,"pred":{"P_TDP43_given_noAD":0.2553167064226565,"P_TDP43_given_AD":0.57791350647064,"P_LBD_given_noAD":0.1508196203708856,"P_LBD_given_AD":0.41495496024999695,"P_TDP43_given_Abeta_only":0.3114132255729794,"P_TDP43_given_HighTau":0.47472493541143973,"P_both_TDP_LBD_given_AD":0.2398080761054608}}}},"p5":{"tcell_rescue":62.583833282502276,"gsk3b_fold":1.7863190184049083,"bbb_drop":46.50463811539128,"dlbs":{"wmh_vs_thick_w1":{"n":464,"r_partial":-0.27064905400306594,"p":3.119674773092254e-09},"wmh_vs_dthick_w13":{"n":190,"r_partial":0.015402621751743714,"p":0.8329481557803166},"wmh_vs_dms_w1":{"n":463,"r_partial":-0.22210874500740735,"p":1.3880663472749449e-06},"wmh_vs_dmmse_w13":{"n":220,"r_partial":-0.009978061051709161,"p":0.8830064284734824}}},"p6":{"obs_c":-0.00046274727163397866,"h6a_k":11.81563042365603,"h6a_c":-0.0007573705699139406,"h6a_aic":-41.706509574333396,"h6b_aic":-46.26460487223902,"h6c_aic":-45.02644938705056},"p7":{"summary":{"accession":"GSE138852","n_cells_total":13214,"n_ad_cells":6673,"n_ctrl_cells":6541,"n_pooled_libraries":6,"n_panel_matched":62,"missing_panel_genes":["AKT1","BDNF","CD3E","CD68","CD8A","DCTN1","INSR","LMNB1","MLKL","OCLN","RIPK3","SERPINA3","SIRT1","TARDBP","TREM2"]},"audit":{"n_singlecell_hits_p01_d015":63,"n_surviving_pool_pseudobulk_p05":15,"survival_fraction":0.23809523809523808},"comp":[{"celltype":"OPC","n_ad":179,"n_ctrl":899,"pct_ad":2.682451670912633,"pct_ctrl":13.744075829383887,"or_ad_vs_ctrl":0.17298726676082962,"fisher_p":8.57321008930018e-129},{"celltype":"astro","n_ad":472,"n_ctrl":1699,"pct_ad":7.073280383635547,"pct_ctrl":25.974621617489678,"or_ad_vs_ctrl":0.21692603264449078,"fisher_p":4.613068925315302e-198},{"celltype":"doublet","n_ad":295,"n_ctrl":110,"pct_ad":4.420800239772216,"pct_ctrl":1.6817000458645468,"or_ad_vs_ctrl":2.7041035947432936,"fisher_p":1.6154321133268606e-20},{"celltype":"endo","n_ad":37,"n_ctrl":61,"pct_ad":0.5544732504121085,"pct_ctrl":0.9325791163430668,"or_ad_vs_ctrl":0.5922983428690006,"fisher_p":0.014535140801886684},{"celltype":"mg","n_ad":172,"n_ctrl":277,"pct_ad":2.577551326240072,"pct_ctrl":4.234826479131631,"or_ad_vs_ctrl":0.5983017330852182,"fisher_p":1.4701492315165835e-07},{"celltype":"neuron","n_ad":249,"n_ctrl":407,"pct_ad":3.7314551176382436,"pct_ctrl":6.222290169698823,"or_ad_vs_ctrl":0.584175282494087,"fisher_p":4.1305809806166957e-11},{"celltype":"oligo","n_ad":4655,"n_ctrl":2777,"pct_ad":69.75872920725311,"pct_ctrl":42.45528206696223,"or_ad_vs_ctrl":3.1265995311194565,"fisher_p":2.128600374072503e-222},{"celltype":"unID","n_ad":614,"n_ctrl":311,"pct_ad":9.20125880413607,"pct_ctrl":4.754624675126127,"or_ad_vs_ctrl":2.029995505078942,"fisher_p":5.545134832900295e-24}],"mg_pb":{"dam_score":{"mean_ad":1.7856089792436372,"mean_ctrl":1.4303294072045443,"pb_d":2.6434447650270307,"pb_p":0.055695231150448055},"ldam_score":{"mean_ad":0.36612797818600623,"mean_ctrl":0.17955180838115112,"pb_d":2.944433486077224,"pb_p":0.030071680293417703},"efflux_score":{"mean_ad":0.0776858498392173,"mean_ctrl":0.2108211267605634,"pb_d":-2.160280749689535,"pb_p":0.061108235223411106},"lipid_choke_idx":{"mean_ad":0.2884421283467889,"mean_ctrl":-0.031269318379412284,"pb_d":4.578263321308864,"pb_p":0.010953341472450202},"homeo_score":{"mean_ad":0.32167432864668855,"mean_ctrl":1.2326295673216254,"pb_d":-5.197409452799129,"pb_p":0.006051513435908977}}},"p8":{"molecules":[{"name":"DEFERIPRONE","id":"CHEMBL70927","role":"iron_chelator_ferroptosis","mpo":5.83,"mw":139.2,"logp":0.4},{"name":"GALANTAMINE","id":"CHEMBL659","role":"cns_positive_control","mpo":5.83,"mw":287.4,"logp":1.85},{"name":"ROSIGLITAZONE","id":"CHEMBL121","role":"pparg_insulin_sensitizer","mpo":5.59,"mw":357.4,"logp":2.49},{"name":"NECROSTATIN","id":"CHEMBL195008","role":"ripk1_necroptosis_inhibitor","mpo":5.5,"mw":259.3,"logp":1.43},{"name":"TRAMIPROSATE","id":"CHEMBL149082","role":"abeta_hspg_modulator","mpo":5.5,"mw":139.2,"logp":-0.78},{"name":"TIDEGLUSIB","id":"CHEMBL3545157","role":"gsk3b_inhibitor","mpo":5.24,"mw":334.4,"logp":3.26},{"name":"PIOGLITAZONE","id":"CHEMBL595","role":"pparg_insulin_sensitizer","mpo":5.17,"mw":356.4,"logp":3.16},{"name":"GSK2982772","id":"CHEMBL4071864","role":"ripk1_necroptosis_inhibitor","mpo":5.04,"mw":377.4,"logp":1.55},{"name":"METFORMIN","id":"CHEMBL1431","role":"insulin_ampk_modulator","mpo":5.0,"mw":129.2,"logp":-1.03},{"name":"BEGACESTAT","id":"CHEMBL463981","role":"gamma_secretase_inhibitor","mpo":4.88,"mw":391.7,"logp":2.78},{"name":"SEMAGACESTAT","id":"CHEMBL520733","role":"gamma_secretase_inhibitor","mpo":4.87,"mw":361.4,"logp":0.38},{"name":"ferrostatin-1","id":"CHEMBL3633556","role":"ferroptosis_inhibitor","mpo":4.81,"mw":262.4,"logp":3.19},{"name":"MEMANTINE","id":"CHEMBL807","role":"cns_positive_control","mpo":4.79,"mw":179.3,"logp":2.69},{"name":"TARENFLURBIL","id":"CHEMBL190083","role":"gamma_secretase_modulator","mpo":4.52,"mw":244.3,"logp":3.68},{"name":"DONEPEZIL","id":"CHEMBL502","role":"cns_positive_control","mpo":4.12,"mw":379.5,"logp":4.36},{"name":"BLARCAMESINE","id":"CHEMBL4297224","role":"sigma1_autophagy","mpo":3.97,"mw":281.4,"logp":3.53},{"name":"liproxstatin-1","id":"CHEMBL2094750","role":"ferroptosis_inhibitor","mpo":3.96,"mw":340.9,"logp":3.71},{"name":"T0901317","id":"CHEMBL2326845","role":"lxr_abca1_activator","mpo":3.75,"mw":427.4,"logp":4.21},{"name":"BEXAROTENE","id":"CHEMBL1023","role":"rxr_abca1_activator","mpo":3.7,"mw":348.5,"logp":6.1},{"name":"GW-3965","id":"CHEMBL59030","role":"lxr_abca1_activator","mpo":2.83,"mw":582.1,"logp":8.09},{"name":"LXR-623","id":"CHEMBL456237","role":"lxr_abca1_activator","mpo":2.55,"mw":422.8,"logp":6.7},{"name":"AVAGACESTAT","id":"CHEMBL1090771","role":"gamma_secretase_inhibitor","mpo":2.43,"mw":520.9,"logp":3.92}],"tfr_opt":39.56171309490661,"tfr_peak":15.786423060465665}};
+const tabSpecs = [
+  ["p1","P1 APOE4"],["p2","P2 Sex Risk"],["p3","P3 Axon Death"],["p4","P4 Co-Path"],
+  ["p5","P5 Brain-Body"],["p6","P6 Epi Clock"],["p7","P7 snRNA-seq"],["p8","P8 PK/PD + TfR"]
+];
+const tabsEl = document.getElementById("tabs");
+tabSpecs.forEach(([id, lbl], i) => {
+  const b = document.createElement("button");
+  b.className = "tab" + (i===0?" active":"");
+  b.textContent = lbl;
+  b.onclick = () => {
+    document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    document.getElementById(id).classList.add("active");
+  };
+  tabsEl.appendChild(b);
+});
+
+// P1
+function renderP1() {
+  const eps = Number(document.getElementById("p1-eps").value);
+  document.getElementById("p1-eps-v").textContent = eps;
+  const rows = D.p1.eps_sweep;
+  const nearest = rows.reduce((a,b)=>Math.abs(b.eps-eps)<Math.abs(a.eps-eps)?b:a);
+  document.getElementById("p1-kpi").textContent = (nearest.full_E4_minus_E3>=0?"+":"") + nearest.full_E4_minus_E3.toFixed(2) + " kBT";
+  document.getElementById("p1-sub").textContent = `Full-length E4−E3 vs. R61T−E3 (${nearest.full_R61T_minus_E3.toFixed(2)} kBT) · N-term only (${nearest.nterm_E4_minus_E3.toFixed(2)} kBT)`;
+  document.getElementById("p1-muts").textContent = D.p1.muts_2l7b.map(m=>`${m.wt_P02649}${m.pos}${m.nmr_2L7B}`).join(", ");
+  const svg = document.getElementById("p1-svg");
+  const maxY = Math.max(...rows.map(r=>Math.max(Math.abs(r.full_E4_minus_E3), 1)));
+  const px = e => 50 + (e-4)/16 * 560;
+  const py = v => 105 - (v/maxY)*75;
+  const pathOf = key => rows.map((r,i)=>(i?"L":"M")+px(r.eps).toFixed(1)+","+py(r[key]).toFixed(1)).join(" ");
+  svg.innerHTML = `<line x1="50" y1="105" x2="610" y2="105" stroke="#475569" stroke-dasharray="4"/>`+
+    `<path d="${pathOf("full_E4_minus_E3")}" fill="none" stroke="#f87171" stroke-width="2.5"/>`+
+    `<path d="${pathOf("full_R61T_minus_E3")}" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,3"/>`+
+    `<path d="${pathOf("nterm_E4_minus_E3")}" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="2,3"/>`+
+    `<circle cx="${px(nearest.eps)}" cy="${py(nearest.full_E4_minus_E3)}" r="5" fill="#2dd4bf"/>`+
+    `<text x="58" y="20" fill="#e5eefb" font-size="11">Red: Full-length E4−E3 · Amber: R61T rescue · Gray: N-term only</text>`+
+    `<text x="300" y="190" fill="#93a4c3" font-size="11" text-anchor="middle">Effective dielectric ε (4 → 20)</text>`;
+}
+document.getElementById("p1-eps").oninput = renderP1; renderP1();
+
+// P2
+function renderP2() {
+  const obs = Number(document.getElementById("p2-obs").value)/100.0;
+  document.getElementById("p2-obs-v").textContent = (obs*100).toFixed(1);
+  const h2a = D.p2.demo.h2a_expected_female_case_share_pct/100.0;
+  const rr = (obs/(1-obs))/(h2a/(1-h2a));
+  const expl = Math.min(100, Math.max(0, 100*(h2a-0.5)/(obs-0.5)));
+  document.getElementById("p2-rr").textContent = "Residual bio RR = " + rr.toFixed(2) + "×";
+  document.getElementById("p2-sub").textContent = `Longevity alone (H2A) yields ${(h2a*100).toFixed(1)}% female share (${expl.toFixed(0)}% of excess above 50%).`;
+  const w3 = D.p2.dlbs_tau_w3;
+  document.getElementById("p2-dlbs").textContent = `n=${w3.n} · p(sex)=${w3.p_female.toFixed(3)}`;
+  document.getElementById("p2-dlbs-sub").textContent = `Amyloid×Sex interaction b=${w3.b_amyloid_x_female.toFixed(3)}, p=${w3.p_inter.toFixed(3)}`;
+}
+document.getElementById("p2-obs").oninput = renderP2; renderP2();
+
+// P3
+function renderP3() {
+  const L = Number(document.getElementById("p3-L").value);
+  const tau = Number(document.getElementById("p3-tau").value);
+  const th = Number(document.getElementById("p3-th").value);
+  document.getElementById("p3-L-v").textContent = L;
+  document.getElementById("p3-tau-v").textContent = tau.toFixed(1);
+  document.getElementById("p3-th-v").textContent = th.toFixed(1);
+  const vEff = 0.8 / (1 + 3.2*tau*tau);
+  const kd = Math.log(2) / (th*3600);
+  const nm = Math.exp(-kd * (L*1000) / vEff);
+  const ratio = 0.08 / Math.max(nm, 0.05);
+  const sarm = Math.pow(ratio,4)/(Math.pow(0.35,4)+Math.pow(ratio,4));
+  const lcrit = (-Math.log(0.23)*vEff/kd)/1000.0;
+  document.getElementById("p3-nmnat").textContent = (nm*100).toFixed(1) + "%";
+  document.getElementById("p3-sarm").textContent = `NMN/NAD+ = ${ratio.toFixed(2)} · SARM1 activation = ${(sarm*100).toFixed(1)}%`;
+  document.getElementById("p3-lcrit").textContent = `Critical axon length L_crit = ${lcrit.toFixed(1)} mm (v_eff = ${vEff.toFixed(2)} μm/s)`;
+}
+["p3-L","p3-tau","p3-th"].forEach(id=>document.getElementById(id).oninput=renderP3); renderP3();
+
+// P4
+document.getElementById("p4-tbl").innerHTML = "<tr><th>Model</th><th>RMSE</th><th>AIC</th></tr>" +
+  Object.entries(D.p4.fits).map(([k,v])=>`<tr><td>${k}</td><td>${(v.rmse*100).toFixed(2)}%</td><td>${v.aic.toFixed(1)}</td></tr>`).join("");
+const hdr4 = ["", "Aβ42", "Tau", "TDP43", "Lewy", "MSA"];
+document.getElementById("p4-mat").innerHTML = "<tr>"+hdr4.map(h=>`<th>${h}</th>`).join("")+"</tr>" +
+  D.p4.matrix.map((r,i)=>`<tr><th>${hdr4[i+1]}</th>`+r.map(v=>`<td>${v.toFixed(2)}</td>`).join("")+"</tr>").join("");
+
+// P5
+document.getElementById("p5-tc").textContent = "−" + D.p5.tcell_rescue.toFixed(1) + "%";
+document.getElementById("p5-ir").textContent = D.p5.gsk3b_fold.toFixed(2) + "×";
+document.getElementById("p5-bp").textContent = "−" + D.p5.bbb_drop.toFixed(1) + "%";
+document.getElementById("p5-dlbs").innerHTML = "<tr><th>Metric vs log10(WMH)</th><th>n</th><th>Partial r</th><th>p</th></tr>" +
+  Object.entries(D.p5.dlbs).map(([k,v])=>`<tr><td>${k}</td><td>${v.n}</td><td>${v.r_partial.toFixed(3)}</td><td>${v.p.toExponential(2)}</td></tr>`).join("");
+
+// P6
+document.getElementById("p6-obs").textContent = (D.p6.obs_c*1e4).toFixed(2) + " ×10⁻⁴ yr⁻²";
+document.getElementById("p6-h6a").textContent = `k ≈ ${D.p6.h6a_k.toFixed(1)} hits (c=${(D.p6.h6a_c*1e4).toFixed(2)})`;
+document.getElementById("p6-aic").textContent = `AIC — H6A: ${D.p6.h6a_aic.toFixed(1)} · H6B: ${D.p6.h6b_aic.toFixed(1)} · H6C: ${D.p6.h6c_aic.toFixed(1)}`;
+
+// P7
+document.getElementById("p7-audit").textContent = `${D.p7.audit.n_surviving_pool_pseudobulk_p05}/${D.p7.audit.n_singlecell_hits_p01_d015} survive 3v3 PB`;
+document.getElementById("p7-mg").innerHTML = "<tr><th>Microglia score</th><th>AD mean</th><th>Ctrl mean</th><th>3v3 d</th><th>p</th></tr>" +
+  Object.entries(D.p7.mg_pb).map(([k,v])=>`<tr><td>${k}</td><td>${v.mean_ad.toFixed(2)}</td><td>${v.mean_ctrl.toFixed(2)}</td><td>${v.pb_d.toFixed(2)}</td><td>${v.pb_p.toFixed(3)}</td></tr>`).join("");
+document.getElementById("p7-comp").innerHTML = "<tr><th>Cell type</th><th>AD %</th><th>Ctrl %</th><th>Fisher p</th></tr>" +
+  D.p7.comp.map(r=>`<tr><td>${r.celltype}</td><td>${r.pct_ad.toFixed(1)}%</td><td>${r.pct_ctrl.toFixed(1)}%</td><td>${r.fisher_p.toExponential(1)}</td></tr>`).join("");
+
+// P8
+function renderP8() {
+  const s = Number(document.getElementById("p8-kd").value);
+  const kd = 0.5 * Math.pow(10000, s/100);
+  document.getElementById("p8-kd-v").textContent = kd<10?kd.toFixed(1):Math.round(kd);
+  const fCap = 150/(kd+150);
+  const kdEnd = kd*4.0;
+  const fRel = kdEnd/(kdEnd+45);
+  const boost = 1 + 24*fCap*fRel;
+  const risk = 100*(80/(kd+80))*(0.4+0.6*(1-fRel));
+  document.getElementById("p8-boost").textContent = boost.toFixed(2) + "× passive IgG";
+  document.getElementById("p8-risk").textContent = `Reticulocyte sink risk: ${risk.toFixed(1)}% · Opt K_d ≈ ${Math.round(D.p8.tfr_opt)} nM (${D.p8.tfr_peak.toFixed(1)}×)`;
+  const pts = [];
+  for(let i=0;i<=50;i++){
+    const k = 0.5*Math.pow(10000, i/50);
+    const b = 1 + 24*(150/(k+150))*((k*4)/(k*4+45));
+    pts.push((i?"L":"M")+(30+i/50*365).toFixed(1)+","+(125 - (b/16)*105).toFixed(1));
+  }
+  const cx = 30 + s/100*365;
+  const cy = 125 - (boost/16)*105;
+  document.getElementById("p8-svg").innerHTML =
+    `<path d="${pts.join(" ")}" fill="none" stroke="#818cf8" stroke-width="2.3"/>`+
+    `<circle cx="${cx}" cy="${cy}" r="5" fill="#2dd4bf"/>`+
+    `<text x="210" y="143" fill="#93a4c3" font-size="10" text-anchor="middle">log10(TfR1 K_d): 0.5 nM → 5000 nM</text>`;
+}
+document.getElementById("p8-kd").oninput = renderP8; renderP8();
+document.getElementById("p8-tbl").innerHTML = "<tr><th>Compound</th><th>ChEMBL</th><th>Role</th><th>MPO</th></tr>" +
+  D.p8.molecules.map(m=>`<tr><td>${m.name}</td><td>${m.id}</td><td>${m.role.replaceAll("_"," ")}</td><td><b>${m.mpo.toFixed(2)}</b></td></tr>`).join("");
+</script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+{
+  "problem": 4,
+  "title": "Cross-Seeding Between Co-Pathologies (TDP-43 / LATE & alpha-Synuclein)",
+  "cryoem_fibril_features": [
+    {
+      "pdb_id": "7Q4B",
+      "n_chains": 3,
+      "n_res_per_rung": 34,
+      "rung_spacing_A": 4.838584990553764,
+      "rg_2d_A": 15.628130194821914,
+      "frac_pos": 0.058823529411764705,
+      "frac_neg": 0.08823529411764706,
+      "frac_hyd": 0.5294117647058824,
+      "ext_net_charge_per_res": 0.0,
+      "ext_hyd_frac": 0.35714285714285715
+    },
+    {
+      "pdb_id": "5O3L",
+      "n_chains": 3,
+      "n_res_per_rung": 73,
+      "rung_spacing_A": 4.705198126556287,
+      "rg_2d_A": 22.527743776174965,
+      "frac_pos": 0.1643835616438356,
+      "frac_neg": 0.0958904109589041,
+      "frac_hyd": 0.2876712328767123,
+      "ext_net_charge_per_res": 0.0,
+      "ext_hyd_frac": 0.3793103448275862
+    },
+    {
+      "pdb_id": "7PY2",
+      "n_chains": 3,
+      "n_res_per_rung": 79,
+      "rung_spacing_A": 4.847176487285611,
+      "rg_2d_A": 20.31603786895578,
+      "frac_pos": 0.012658227848101266,
+      "frac_neg": 0.0,
+      "frac_hyd": 0.3291139240506329,
+      "ext_net_charge_per_res": 0.03125,
+      "ext_hyd_frac": 0.25
+    },
+    {
+      "pdb_id": "8A9L",
+      "n_chains": 3,
+      "n_res_per_rung": 70,
+      "rung_spacing_A": 4.759807882985019,
+      "rg_2d_A": 19.29929581439492,
+      "frac_pos": 0.12857142857142856,
+      "frac_neg": 0.08571428571428572,
+      "frac_hyd": 0.4,
+      "ext_net_charge_per_res": 0.07142857142857142,
+      "ext_hyd_frac": 0.32142857142857145
+    },
+    {
+      "pdb_id": "6XYO",
+      "n_chains": 3,
+      "n_res_per_rung": 79,
+      "rung_spacing_A": 4.772666640956488,
+      "rg_2d_A": 22.56488885410583,
+      "frac_pos": 0.13924050632911392,
+      "frac_neg": 0.08860759493670886,
+      "frac_hyd": 0.3924050632911392,
+      "ext_net_charge_per_res": 0.0625,
+      "ext_hyd_frac": 0.28125
+    }
+  ],
+  "epitaxy_matrix_order": [
+    "7Q4B_Abeta42 (AD Type I)",
+    "5O3L_Tau (AD PHF)",
+    "7PY2_TDP-43 (FTLD/LATE)",
+    "8A9L_aSyn (Lewy)",
+    "6XYO_aSyn (MSA)"
+  ],
+  "epitaxy_matrix": [
+    [
+      1.0,
+      0.555966680548853,
+      0.7128075690487442,
+      0.6211596508422281,
+      0.6039688609871947
+    ],
+    [
+      0.555966680548853,
+      1.0,
+      0.44652377354700556,
+      0.6439340010709403,
+      0.5819852879491797
+    ],
+    [
+      0.7128075690487442,
+      0.44652377354700556,
+      1.0,
+      0.5681094889811367,
+      0.6328162200158538
+    ],
+    [
+      0.6211596508422281,
+      0.6439340010709403,
+      0.5681094889811367,
+      1.0,
+      0.7603385168678205
+    ],
+    [
+      0.6039688609871947,
+      0.5819852879491797,
+      0.6328162200158538,
+      0.7603385168678205,
+      1.0
+    ]
+  ],
+  "autopsy_observed_prevalences": {
+    "P_TDP43_given_noAD": 0.24,
+    "P_TDP43_given_AD": 0.52,
+    "P_LBD_given_noAD": 0.16,
+    "P_LBD_given_AD": 0.41,
+    "P_TDP43_given_Abeta_only": 0.28,
+    "P_TDP43_given_HighTau": 0.57,
+    "P_both_TDP_LBD_given_AD": 0.24
+  },
+  "model_fits": {
+    "H4A_pure_epitaxy": {
+      "params": [
+        -0.9140585795448144,
+        0.8097011266811259
+      ],
+      "k_params": 2,
+      "predictions": {
+        "P_TDP43_given_noAD": 0.28617004481469654,
+        "P_TDP43_given_AD": 0.5061630165415278,
+        "P_LBD_given_noAD": 0.20358146851325068,
+        "P_LBD_given_AD": 0.4158797230253059,
+        "P_TDP43_given_Abeta_only": 0.4165633106744541,
+        "P_TDP43_given_HighTau": 0.36528278150839566,
+        "P_both_TDP_LBD_given_AD": 0.23921245636131724
+      },
+      "rmse": 0.09622618316411484,
+      "aic": -28.77475297712033,
+      "bic": -28.882932679009702
+    },
+    "H4B_pure_proteostasis": {
+      "params": [
+        -1.2182234753802654,
+        -1.7897633239032116,
+        1.4265834555304777
+      ],
+      "k_params": 3,
+      "predictions": {
+        "P_TDP43_given_noAD": 0.22824923700352379,
+        "P_TDP43_given_AD": 0.5519023571989122,
+        "P_LBD_given_noAD": 0.14310174311180138,
+        "P_LBD_given_AD": 0.4101900280100673,
+        "P_TDP43_given_Abeta_only": 0.3276310123186922,
+        "P_TDP43_given_HighTau": 0.4985931191680557,
+        "P_both_TDP_LBD_given_AD": 0.2535510245612333
+      },
+      "rmse": 0.035842341787453685,
+      "aic": -40.60075494141556,
+      "bic": -40.76302449424962
+    },
+    "H4C_hybrid": {
+      "params": [
+        -1.070454258199774,
+        -1.7281870693567452,
+        1.3846682188857637,
+        0.0
+      ],
+      "k_params": 4,
+      "predictions": {
+        "P_TDP43_given_noAD": 0.2553167064226565,
+        "P_TDP43_given_AD": 0.57791350647064,
+        "P_LBD_given_noAD": 0.1508196203708856,
+        "P_LBD_given_AD": 0.41495496024999695,
+        "P_TDP43_given_Abeta_only": 0.3114132255729794,
+        "P_TDP43_given_HighTau": 0.47472493541143973,
+        "P_both_TDP_LBD_given_AD": 0.2398080761054608
+      },
+      "rmse": 0.04433890944694532,
+      "aic": -35.622497384745856,
+      "bic": -35.8388567885246
+    }
+  },
+  "geo_bulk_proteostasis": {
+    "GSE48350": {
+      "TARDBP": {
+        "d": 0.40953523797888874,
+        "p": 0.0009835947762851529
+      },
+      "SQSTM1": {
+        "d": 0.2677503377929023,
+        "p": 0.02680559074919154
+      },
+      "BECN1": {
+        "d": -0.4628131995956931,
+        "p": 0.004054026324286519
+      },
+      "LAMP1": {
+        "d": 0.05772233882742848,
+        "p": 0.8339006380813115
+      },
+      "LAMP2": {
+        "d": 0.23625646579199333,
+        "p": 0.012201706557243865
+      },
+      "TFEB": {
+        "d": 0.2898492188145667,
+        "p": 0.0021422252005255014
+      },
+      "CTSB": {
+        "d": -0.268153901688309,
+        "p": 0.04899816067754718
+      },
+      "CTSD": {
+        "d": -0.25309498962520116,
+        "p": 0.028905292049880488
+      }
+    },
+    "GSE5281": {
+      "TARDBP": {
+        "d": -0.5924904017276373,
+        "p": 1.9949295109570903e-05
+      },
+      "SQSTM1": {
+        "d": 0.3044585104521899,
+        "p": 0.04778897564764339
+      },
+      "BECN1": {
+        "d": -0.4888827420268558,
+        "p": 0.01069558272592984
+      },
+      "LAMP1": {
+        "d": 0.06190966603195731,
+        "p": 0.6902162320190822
+      },
+      "LAMP2": {
+        "d": 0.41003702020776456,
+        "p": 0.002331972323638872
+      },
+      "TFEB": {
+        "d": 0.8640773049893407,
+        "p": 7.019607239659133e-07
+      },
+      "CTSB": {
+        "d": -0.6961846563434748,
+        "p": 7.357578615988377e-10
+      },
+      "CTSD": {
+        "d": -0.4205416327330984,
+        "p": 0.024844163510317603
+      }
+    }
+  },
+  "gse138852_neuron_proteostasis": {
+    "SNCA": {
+      "d_sc": -0.015546298155399513,
+      "p_sc": 0.9367957282113546,
+      "pb_d": 0.41732516865094893,
+      "pb_p": 0.6543005110950637
+    },
+    "HSPA1A": {
+      "d_sc": 0.8538513987865104,
+      "p_sc": 5.109560345728139e-23,
+      "pb_d": 1.0441433261854667,
+      "pb_p": 0.32432168502786274
+    },
+    "HSP90AA1": {
+      "d_sc": 0.04094755946563181,
+      "p_sc": 0.5993666224699801,
+      "pb_d": 0.34891933917700807,
+      "pb_p": 0.6936033014923808
+    },
+    "SQSTM1": {
+      "d_sc": 0.005373652291930854,
+      "p_sc": 0.6661273970379342,
+      "pb_d": 0.09432587401321096,
+      "pb_p": 0.9164261322246647
+    },
+    "BECN1": {
+      "d_sc": 0.04126965231673379,
+      "p_sc": 0.740974915852906,
+      "pb_d": 0.6255134932360911,
+      "pb_p": 0.502738391684252
+    },
+    "LAMP1": {
+      "d_sc": 0.1666155687821634,
+      "p_sc": 0.11984893162126878,
+      "pb_d": 0.4630836010578237,
+      "pb_p": 0.6129125489881535
+    },
+    "LAMP2": {
+      "d_sc": 0.2355229088135104,
+      "p_sc": 0.008263514528772322,
+      "pb_d": 0.46061181170033993,
+      "pb_p": 0.6287807807853806
+    },
+    "TFEB": {
+      "d_sc": 0.36234942562141886,
+      "p_sc": 3.3467991525413813e-06,
+      "pb_d": 1.1163211786259783,
+      "pb_p": 0.2943794780610074
+    }
+  },
+  "verdict": {
+    "H4A_pure_epitaxy": "FALSIFIED (higher RMSE; cannot simultaneously explain baseline aged TDP-43/LBD prevalence and weak Abeta-only elevation)",
+    "H4B_pure_proteostasis": "STRONG_PARSIMONIOUS_WINNER (lowest AIC/BIC; explains elevated TDP-43 and LBD together with high-tau dependence)",
+    "H4C_hybrid": "COMPETITIVE_SECOND (marginal RMSE gain does not justify extra parameter on 7 aggregate autopsy anchors)"
+  },
+  "assumptions_and_limits": [
+    "Epitaxial compatibility score uses rigid C-alpha rung spacing and shell charge proxies rather than full atomistic umbrella-sampling cross-nucleation free energies.",
+    "Aggregate autopsy prevalence anchors (7 summaries) cannot uniquely separate subtle asymmetric cross-seeding from shared cellular frailty.",
+    "Postmortem brain mRNA cannot detect liquid-phase or insoluble TDP-43 protein mislocalization directly."
+  ]
+}

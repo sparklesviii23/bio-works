@@ -1,0 +1,420 @@
+{
+  "problem": 7,
+  "title": "Single-Cell & Composition-Deconvolved Human Validation (GSE138852)",
+  "cohort_summary": {
+    "accession": "GSE138852",
+    "n_cells_total": 13214,
+    "n_ad_cells": 6673,
+    "n_ctrl_cells": 6541,
+    "n_pooled_libraries": 6,
+    "n_panel_matched": 62,
+    "missing_panel_genes": [
+      "AKT1",
+      "BDNF",
+      "CD3E",
+      "CD68",
+      "CD8A",
+      "DCTN1",
+      "INSR",
+      "LMNB1",
+      "MLKL",
+      "OCLN",
+      "RIPK3",
+      "SERPINA3",
+      "SIRT1",
+      "TARDBP",
+      "TREM2"
+    ]
+  },
+  "composition_shifts": [
+    {
+      "celltype": "OPC",
+      "n_ad": 179,
+      "n_ctrl": 899,
+      "pct_ad": 2.682451670912633,
+      "pct_ctrl": 13.744075829383887,
+      "or_ad_vs_ctrl": 0.17298726676082962,
+      "fisher_p": 8.57321008930018e-129
+    },
+    {
+      "celltype": "astro",
+      "n_ad": 472,
+      "n_ctrl": 1699,
+      "pct_ad": 7.073280383635547,
+      "pct_ctrl": 25.974621617489678,
+      "or_ad_vs_ctrl": 0.21692603264449078,
+      "fisher_p": 4.613068925315302e-198
+    },
+    {
+      "celltype": "doublet",
+      "n_ad": 295,
+      "n_ctrl": 110,
+      "pct_ad": 4.420800239772216,
+      "pct_ctrl": 1.6817000458645468,
+      "or_ad_vs_ctrl": 2.7041035947432936,
+      "fisher_p": 1.6154321133268606e-20
+    },
+    {
+      "celltype": "endo",
+      "n_ad": 37,
+      "n_ctrl": 61,
+      "pct_ad": 0.5544732504121085,
+      "pct_ctrl": 0.9325791163430668,
+      "or_ad_vs_ctrl": 0.5922983428690006,
+      "fisher_p": 0.014535140801886684
+    },
+    {
+      "celltype": "mg",
+      "n_ad": 172,
+      "n_ctrl": 277,
+      "pct_ad": 2.577551326240072,
+      "pct_ctrl": 4.234826479131631,
+      "or_ad_vs_ctrl": 0.5983017330852182,
+      "fisher_p": 1.4701492315165835e-07
+    },
+    {
+      "celltype": "neuron",
+      "n_ad": 249,
+      "n_ctrl": 407,
+      "pct_ad": 3.7314551176382436,
+      "pct_ctrl": 6.222290169698823,
+      "or_ad_vs_ctrl": 0.584175282494087,
+      "fisher_p": 4.1305809806166957e-11
+    },
+    {
+      "celltype": "oligo",
+      "n_ad": 4655,
+      "n_ctrl": 2777,
+      "pct_ad": 69.75872920725311,
+      "pct_ctrl": 42.45528206696223,
+      "or_ad_vs_ctrl": 3.1265995311194565,
+      "fisher_p": 2.128600374072503e-222
+    },
+    {
+      "celltype": "unID",
+      "n_ad": 614,
+      "n_ctrl": 311,
+      "pct_ad": 9.20125880413607,
+      "pct_ctrl": 4.754624675126127,
+      "or_ad_vs_ctrl": 2.029995505078942,
+      "fisher_p": 5.545134832900295e-24
+    }
+  ],
+  "microglia_lipid_chokepoint": {
+    "n_mg_cells": 449,
+    "spearman_dam_vs_ldam": {
+      "rho": 0.08831825227291497,
+      "p": 0.06150203374466473
+    },
+    "spearman_dam_vs_efflux": {
+      "rho": -0.05142502952787668,
+      "p": 0.2768782262799999
+    },
+    "sc_mw_p_lipid_choke_ad": 2.8410663952768675e-06,
+    "sc_mw_p_dam_ad": 2.326852010475131e-05,
+    "sc_mw_p_homeo_ad": 1.470330593708611e-16,
+    "pool_pseudobulk_3v3": {
+      "dam_score": {
+        "mean_ad": 1.7856089792436372,
+        "mean_ctrl": 1.4303294072045443,
+        "pb_d": 2.6434447650270307,
+        "pb_p": 0.055695231150448055
+      },
+      "ldam_score": {
+        "mean_ad": 0.36612797818600623,
+        "mean_ctrl": 0.17955180838115112,
+        "pb_d": 2.944433486077224,
+        "pb_p": 0.030071680293417703
+      },
+      "efflux_score": {
+        "mean_ad": 0.0776858498392173,
+        "mean_ctrl": 0.2108211267605634,
+        "pb_d": -2.160280749689535,
+        "pb_p": 0.061108235223411106
+      },
+      "lipid_choke_idx": {
+        "mean_ad": 0.2884421283467889,
+        "mean_ctrl": -0.031269318379412284,
+        "pb_d": 4.578263321308864,
+        "pb_p": 0.010953341472450202
+      },
+      "homeo_score": {
+        "mean_ad": 0.32167432864668855,
+        "mean_ctrl": 1.2326295673216254,
+        "pb_d": -5.197409452799129,
+        "pb_p": 0.006051513435908977
+      }
+    },
+    "gene_level": {
+      "APOE": {
+        "mean_ad": 1.85034919349634,
+        "mean_ctrl": 1.6531617924855062,
+        "diff": 0.19718740101083387,
+        "pct_expr_ad": 57.55813953488372,
+        "pct_expr_ctrl": 55.5956678700361,
+        "d_singlecell": 0.12180672570687505,
+        "p_singlecell_mw": 0.13663296413217518,
+        "pb_n_ad_donors": 3,
+        "pb_n_ctrl_donors": 3,
+        "pb_d": 0.7952094179745901,
+        "pb_p": 0.42278098032053
+      },
+      "TYROBP": {
+        "mean_ad": 0.4957685545276796,
+        "mean_ctrl": 0.6076464494336145,
+        "diff": -0.11187789490593486,
+        "pct_expr_ad": 16.86046511627907,
+        "pct_expr_ctrl": 23.104693140794225,
+        "d_singlecell": -0.09933138443914213,
+        "p_singlecell_mw": 0.2268586059040295,
+        "pb_n_ad_donors": 3,
+        "pb_n_ctrl_donors": 3,
+        "pb_d": -0.5217808588703169,
+        "pb_p": 0.5874760189053011
+      },
+      "SPP1": {
+        "mean_ad": 2.7892514681600256,
+        "mean_ctrl": 1.1244361134522842,
+        "diff": 1.6648153547077413,
+        "pct_expr_ad": 76.16279069767442,
+        "pct_expr_ctrl": 34.65703971119133,
+        "d_singlecell": 0.9957603703371718,
+        "p_singlecell_mw": 6.558661607634554e-21,
+        "pb_n_ad_donors": 3,
+        "pb_n_ctrl_donors": 3,
+        "pb_d": 15.780779287946363,
+        "pb_p": 0.000135647809376899
+      },
+      "CD74": {
+        "mean_ad": 2.077432135904793,
+        "mean_ctrl": 2.366951339109067,
+        "diff": -0.2895192032042737,
+        "pct_expr_ad": 65.11627906976744,
+        "pct_expr_ctrl": 71.11913357400722,
+        "d_singlecell": -0.18066781195933265,
+        "p_singlecell_mw": 0.04372381693691851,
+        "pb_n_ad_donors": 3,
+        "pb_n_ctrl_donors": 3,
+        "pb_d": -1.118902858490893,
+        "pb_p": 0.27461057260787813
+      },
+      "LPL": {
+        "mean_ad": 0.1525012892951513,
+        "mean_ctrl": 0.0,
+        "diff": 0.1525012892951513,
+        "pct_expr_ad": 5.813953488372093,
+        "pct_expr_ctrl": 0.0,
+        "d_singlecell": 0.3486358908230051,
+        "p_singlecell_mw": 5.074155949991918e-05,
+        "pb_n_ad_donors": 3,
+        "pb_n_ctrl_donors": 3,
+        "pb_d": 2.295956197701883,
+        "pb_p": 0.10662156306741206
+      },
+      "PLIN2": {
+        "mean_ad": 0.013930692277852286,
+        "mean_ctrl": 0.0,
+        "diff": 0.013930692277852286,
+        "pct_expr_ad": 0.5813953488372093,
+        "pct_expr_ctrl": 0.0,
+        "d_singlecell": 0.10783277320343841,
+        "p_singlecell_mw": 0.2060650957498198,
+        "pb_n_ad_donors": 3,
+        "pb_n_ctrl_donors": 3,
+        "pb_d": 0.8164965809277261,
+        "pb_p": 0.42264973081037416
+      },
+      "ACSL1": {
+        "mean_ad": 0.7917846486906268,
+        "mean_ctrl": 0.210114258218936,
+        "diff": 0.5816703904716908,
+        "pct_expr_ad": 28.488372093023255,
+        "pct_expr_ctrl": 8.303249097472925,
+        "d_singlecell": 0.5647179191313884,
+        "p_singlecell_mw": 2.918502293096432e-09,
+        "pb_n_ad_donors": 3,
+        "pb_n_ctrl_donors": 3,
+        "pb_d": 4.443581866358675,
+        "pb_p": 0.005572017753771523
+      },
+      "SOAT1": {
+        "mean_ad": 0.28372774615587754,
+        "mean_ctrl": 0.3735094644705392,
+        "diff": -0.08978171831466164,
+        "pct_expr_ad": 10.465116279069768,
+        "pct_expr_ctrl": 14.440433212996389,
+        "d_singlecell": -0.1018556222968781,
+        "p_singlecell_mw": 0.2591440738477221,
+        "pb_n_ad_donors": 3,
+        "pb_n_ctrl_donors": 3,
+        "pb_d": -1.5231151652195598,
+        "pb_p": 0.18862601638892834
+      },
+      "ABCA1": {
+        "mean_ad": 0.1392538451409163,
+        "mean_ctrl": 0.23389224474958206,
+        "diff": -0.09463839960866577,
+        "pct_expr_ad": 5.813953488372093,
+        "pct_expr_ctrl": 9.386281588447654,
+        "d_singlecell": -0.14443020205727264,
+        "p_singlecell_mw": 0.16668408409325852,
+        "pb_n_ad_donors": 3,
+        "pb_n_ctrl_donors": 3,
+        "pb_d": -1.0560971935177283,
+        "pb_p": 0.26842446502192324
+      },
+      "ABCG1": {
+        "mean_ad": 0.04368838218599943,
+        "mean_ctrl": 0.16300164435142497,
+        "diff": -0.11931326216542554,
+        "pct_expr_ad": 1.744186046511628,
+        "pct_expr_ctrl": 6.4981949458483745,
+        "d_singlecell": -0.23898751098137036,
+        "p_singlecell_mw": 0.02040082630316478,
+        "pb_n_ad_donors": 3,
+        "pb_n_ctrl_donors": 3,
+        "pb_d": -1.4609044455870466,
+        "pb_p": 0.1519830044523511
+      },
+      "P2RY12": {
+        "mean_ad": 0.5575448549367058,
+        "mean_ctrl": 1.4131677744135556,
+        "diff": -0.8556229194768498,
+        "pct_expr_ad": 20.930232558139537,
+        "pct_expr_ctrl": 48.375451263537904,
+        "d_singlecell": -0.6491774421054719,
+        "p_singlecell_mw": 3.934535176319344e-10,
+        "pb_n_ad_donors": 3,
+        "pb_n_ctrl_donors": 3,
+        "pb_d": -2.982607919309504,
+        "pb_p": 0.021717899526811926
+      },
+      "CX3CR1": {
+        "mean_ad": 0.24292485910862585,
+        "mean_ctrl": 1.0383017625851387,
+        "diff": -0.7953769034765129,
+        "pct_expr_ad": 8.720930232558139,
+        "pct_expr_ctrl": 36.101083032490976,
+        "d_singlecell": -0.6904453492572582,
+        "p_singlecell_mw": 1.5426141117511115e-10,
+        "pb_n_ad_donors": 3,
+        "pb_n_ctrl_donors": 3,
+        "pb_d": -9.56622216847524,
+        "pb_p": 0.00034776726890306807
+      },
+      "C1QA": {
+        "mean_ad": 0.7451264605855823,
+        "mean_ctrl": 0.7192435723610949,
+        "diff": 0.025882888224487366,
+        "pct_expr_ad": 26.16279069767442,
+        "pct_expr_ctrl": 27.075812274368232,
+        "d_singlecell": 0.020813545505919392,
+        "p_singlecell_mw": 0.9398921144012323,
+        "pb_n_ad_donors": 3,
+        "pb_n_ctrl_donors": 3,
+        "pb_d": 0.1588986183064035,
+        "pb_p": 0.8589697528069897
+      },
+      "C1QB": {
+        "mean_ad": 1.1753057560487745,
+        "mean_ctrl": 0.9390690438395372,
+        "diff": 0.23623671220923737,
+        "pct_expr_ad": 41.27906976744186,
+        "pct_expr_ctrl": 33.57400722021661,
+        "d_singlecell": 0.16907543939004224,
+        "p_singlecell_mw": 0.07855948357895262,
+        "pb_n_ad_donors": 3,
+        "pb_n_ctrl_donors": 3,
+        "pb_d": 1.6703757045155148,
+        "pb_p": 0.12002212379411954
+      }
+    }
+  },
+  "astrocyte_switch": {
+    "n_astro_cells": 2171,
+    "spearman_slc1a2_vs_reactive": {
+      "rho": -0.5095389238305373,
+      "p": 8.77618532384376e-144
+    },
+    "spearman_aqp4_vs_reactive": {
+      "rho": 0.13526454956922424,
+      "p": 2.4837916541530074e-10
+    },
+    "gene_level_pb_and_sc": {
+      "SLC1A2": {
+        "d_sc": -1.0265963339567992,
+        "p_sc": 4.997340940436836e-97,
+        "pb_d": -2.881608387291601,
+        "pb_p": 0.04101286005962156
+      },
+      "SLC1A3": {
+        "d_sc": -0.5566461536735353,
+        "p_sc": 4.15790994939796e-28,
+        "pb_d": -1.6440034971770363,
+        "pb_p": 0.11520583831419086
+      },
+      "GLUL": {
+        "d_sc": -0.37959248624908837,
+        "p_sc": 1.2424998346058055e-11,
+        "pb_d": -0.863551365720412,
+        "pb_p": 0.3817881794703706
+      },
+      "AQP4": {
+        "d_sc": 0.111817638521415,
+        "p_sc": 0.00015904006002673187,
+        "pb_d": -0.052247904348127164,
+        "pb_p": 0.9532515437445552
+      },
+      "SNTA1": {
+        "d_sc": 0.03853106876508911,
+        "p_sc": 0.7850274745089004,
+        "pb_d": 0.8283949719454304,
+        "pb_p": 0.3770268439024033
+      },
+      "DAG1": {
+        "d_sc": -0.05152836814152582,
+        "p_sc": 0.1679534482759547,
+        "pb_d": -0.24927863453138271,
+        "pb_p": 0.7757445386556464
+      },
+      "GFAP": {
+        "d_sc": 1.4670460216305379,
+        "p_sc": 4.114224545324659e-126,
+        "pb_d": 6.158795180247742,
+        "pb_p": 0.012004615948812242
+      },
+      "C3": {
+        "d_sc": 0.39923465646199313,
+        "p_sc": 3.4423988529416065e-22,
+        "pb_d": 1.231495367928841,
+        "pb_p": 0.26869520452370627
+      },
+      "ALDH1L1": {
+        "d_sc": 0.41475507560627345,
+        "p_sc": 8.346602650500296e-16,
+        "pb_d": 5.217954783074602,
+        "pb_p": 0.00403517043799036
+      },
+      "APOE": {
+        "d_sc": -0.8276577342360402,
+        "p_sc": 8.684594896095425e-49,
+        "pb_d": -6.16579918864942,
+        "pb_p": 0.0033568812890843467
+      }
+    }
+  },
+  "pseudoreplication_audit": {
+    "n_singlecell_hits_p01_d015": 63,
+    "n_surviving_pool_pseudobulk_p05": 15,
+    "survival_fraction": 0.23809523809523808
+  },
+  "verdict": {
+    "H7A_composition_only": "REFUTED_PARTIALLY (real cell-type proportion shifts occur, yet strong cell-intrinsic microglia/astrocyte state shifts persist inside pure clusters)",
+    "H7B_intrinsic_switches": "SUPPORTED_WITH_PSEUDOREPLICATION_AUDIT (exact 3-vs-3 pool pseudobulk flags which single-cell effects remain robustly powered vs. small-n donor variance)"
+  },
+  "assumptions_and_limits": [
+    "GSE138852 pools 12 human donor brains into 6 10x libraries (3 AD pools + 3 Control pools), limiting donor-pool Welch t-test degrees of freedom (df<=4).",
+    "Key genes TREM2, TARDBP, CD68, LMNB1, INSR, CD3E, CD8A were absent from the released 10,850-gene filtered count matrix.",
+    "Spatial neighborhood distance to amyloid plaques is not present in dissociated snRNA-seq."
+  ]
+}

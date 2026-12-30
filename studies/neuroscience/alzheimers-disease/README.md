@@ -2,13 +2,13 @@
 
 **From 1-Minute Synaptic Physics and Blood-Vessel Swelling to 18-Month Trial Ceilings and 50-Year Human Lifespans**
 
-Read the **[Synthesis Paper (PDF)](manuscripts/alzheimers_complete_synthesis.pdf)** ([LaTeX](manuscripts/alzheimers_complete_synthesis.tex)) and the **[Unified Theoretical Manuscript (PDF)](apoe2-dynamics-glymphatic-antimicrobial-multiomics/paper/unified_theoretical_manuscript.pdf)** — machine-verified theoretical work uniting all **ten** studies below, strictly separated into **real human/experimental data**, **exact mathematical bounds & disproofs**, and **clearly labeled simulations**.
+Read the **[Synthesis Paper (PDF)](manuscripts/alzheimers_complete_synthesis.pdf)** ([LaTeX](manuscripts/alzheimers_complete_synthesis.tex)) and the **[Unified Theoretical Manuscript (PDF)](apoe2-dynamics-glymphatic-antimicrobial-multiomics/paper/unified_theoretical_manuscript.pdf)** — machine-verified theoretical work uniting the **eleven** studies below, strictly separated into **real human/experimental data**, **exact mathematical bounds & disproofs**, and **clearly labeled simulations**.
 
 > **Scope note:** Nothing in this repository is medical advice or clinical dosing guidance. Simulations test identifiability, expose contradictions, and pinpoint decisive wet-lab and human experiments — they do not establish undiscovered molecules in living human brains.
 
 ---
 
-## The Ten Studies at a Glance
+## The Eleven Studies at a Glance
 
 | Study | Scale | Core Question | Paper (PDF) | Interactive Offline Lab |
 | :--- | :--- | :--- | :--- | :--- |
@@ -22,6 +22,7 @@ Read the **[Synthesis Paper (PDF)](manuscripts/alzheimers_complete_synthesis.pdf
 | **[Lipidated APOE2 Electrostatics, Phase 3 Subtype Bounds, Day-1 Spine Verification & Pre-MCI Flicker](apoe2-lipid-phase3-spine-flicker-bounds/)** | Atomic – Phase 3 | Aging-clock curvature & RTM-safe DLBS feedback, `1NFO` D154A crystal fix (`1LE2` WT APOE2), Phase 3 LP bounds, Day-1 optical sign reversal, and fMRI power theorem. | [PDF](apoe2-lipid-phase3-spine-flicker-bounds/paper/alzheimer_theoretical_bypasses.pdf) | [Interactive Lab](apoe2-lipid-phase3-spine-flicker-bounds/interactive/theoretical_bypasses_lab.html) |
 | **[Lipidated APOE2 Dynamics, Sleep-Glymphatic Clock, Antimicrobial Trap & 414-Sample Human Brain Validation](apoe2-dynamics-glymphatic-antimicrobial-multiomics/)** | 310 K – 99 yr | Lipidated `APOE2` Boltzmann dynamics, sleep/glymphatic clock shifts, antimicrobial/viral trap (Wales 2025 calibrated), and cross-cohort `GSE5281`+`GSE48350` multi-omics. | [Unified PDF](apoe2-dynamics-glymphatic-antimicrobial-multiomics/paper/unified_theoretical_manuscript.pdf) · [Modules PDF](apoe2-dynamics-glymphatic-antimicrobial-multiomics/paper/alzheimer_deep_mechanisms.pdf) | [Interactive Lab](apoe2-dynamics-glymphatic-antimicrobial-multiomics/interactive/deep_mechanisms_lab.html) |
 | **[Subcellular AD Biophysics: Cryo-EM Tau Strains, LLPS, Endosomal APOE, Microglial Lipid Choke, MAMs, γ-Secretase & Endosomal Escape](subcellular-tau-apoe-microglia-mam-biophysics/)** | Å – 500 nm | Cryo-EM tau strain selection (`5O3L`/`6GX5`/`6NWP`/`6TJO`), tau/RBP LLPS ATP cliff, endosomal `APOE` pH switch, microglial cholesterol chokepoint, MAM 20-nm collisions, `γ-secretase` Markov clock, astrocyte switch & endosomal tau escape. | [PDF](subcellular-tau-apoe-microglia-mam-biophysics/paper/alzheimer_nanoscale_biophysics.pdf) | [Interactive Lab](subcellular-tau-apoe-microglia-mam-biophysics/interactive/nanoscale_biophysics_lab.html) |
+| **[Full-Length APOE4, Sex Risk, Axonal Death, Co-Pathology, Adaptive Immunity, Chromatin Clocks, Single-Nucleus Validation & Multi-Target PK/PD](apoe4-sex-axon-copathology-immune-snrna-pkpd/)** | Å – 102 yr | Full-length `APOE` (`2L7B` 5-mutation audit vs. AlphaFold v6 `P02649`), SSA survival decomposition & DLBS sex-by-amyloid sign check, `NMNAT2`/`SARM1` vs. necroptosis/ferroptosis axon race, 5 cryo-EM folds vs. proteostasis collapse, `CD8+` T-cell/insulin/pulsatility axis, chromatin vs. Armitage–Doll clocks, `GSE138852` 3v3 pool pseudobulk audit, and live ChEMBL CNS MPO + `TfR1` shuttle PK/PD. | [PDF](apoe4-sex-axon-copathology-immune-snrna-pkpd/paper/alzheimer_systemic_cellular_biophysics.pdf) | [Interactive Lab](apoe4-sex-axon-copathology-immune-snrna-pkpd/interactive/systemic_biophysics_lab.html) |
 
 ---
 
@@ -62,6 +63,8 @@ Read the **[Synthesis Paper (PDF)](manuscripts/alzheimers_complete_synthesis.pdf
 | **Edinburgh Slices** (`PMC13032744`) | `1,513` spines | Live mouse slice `PS` survival, EAAT1/2 TBOA block, Day-1 collapse audit |
 | **Optical Aβ Washout** (`PMC8687484`) | 5–10 neurons | Real oligomer rise (`3.62 min`) & 15 min retention (`86.8%`) |
 | **Phase 3 Trials & FDA Records** | Multiple RCTs | CLARITY AD, TRAILBLAZER-ALZ 2/4/6, LEV-AD, HOPE4MCI, trontinemab |
+| **Grubman Entorhinal snRNA-seq** (`GSE138852`) | `13,214` nuclei, 6 pools | Single-cell vs. 3-vs-3 pool pseudobulk validation of microglial lipid chokepoint, astrocyte switch, and neuronal stress genes |
+| **ChEMBL REST API** | `22` compounds | Live physicochemical records and Wager (2016) CNS MPO scoring across AD target classes |
 
 ---
 

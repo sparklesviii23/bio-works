@@ -1,0 +1,81 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.68in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black}
+
+\title{\textbf{Systemic, Cellular, and Structural Biophysics of Alzheimer's Disease: Full-Length \textit{APOE4}, Sex Risk, Axonal Failure, Co-Pathology, Adaptive Immunity, Chromatin Clocks, Single-Nucleus Validation, and Multi-Target PK/PD}}
+\author{Computational Biophysics Suite}
+\date{\today \quad (Theoretical Work --- Machine-Verified)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Eight open mechanistic problems in Alzheimer's disease (AD) are formulated as competing mathematical hypotheses and evaluated against public experimental datasets: full-length \textit{APOE} structures (\texttt{2L7B}, AlphaFold v6 \texttt{P02649}), five human brain cryo-EM amyloid filaments (\texttt{7Q4B}, \texttt{5O3L}, \texttt{7PY2}, \texttt{8A9L}, \texttt{6XYO}), longitudinal human neuroimaging (DLBS, $N=464$), human bulk brain transcriptomes (\texttt{GSE5281} + \texttt{GSE48350}, $N=414$), human entorhinal cortex single-nucleus RNA-seq (\texttt{GSE138852}, $13{,}214$ nuclei in 6 pooled libraries), and live ChEMBL physicochemical records ($n=22$ compounds). Across scales, results separate corroborated biophysical mechanisms from falsified models, demographic confounders, and underpowered empirical limits.
+\end{abstract}
+
+\section{Full-Length \textit{APOE4} Domain Interaction (\texttt{Arg61--Glu255})}
+Programmatic residue verification against mature wild-type UniProt \texttt{P02649} (residues 1--299, stripping the 18-aa signal peptide) identifies all 5 engineered C-terminal solubilizing mutations in NMR structure \texttt{2L7B} (F257A, W264R, V269A, L279Q, V287E). Those mutations inflate the apparent \textit{APOE4}$-$ \textit{APOE3} pH 5.0 electrostatic contrast by +1.94~$k_BT$ (+2.53~$k_BT$ on \texttt{2L7B} vs.\ +0.59~$k_BT$ on WT AlphaFold \texttt{P02649}). At $\varepsilon=12$, the isolated N-terminal domain (1--191; \texttt{H1A}) yields +0.85~$k_BT$, and the \texttt{R61T} control reduces the full-length gap to +0.51~$k_BT$ (14.1\% reduction).
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/P1_fl_apoe_domain.pdf}\caption{Full-length \textit{APOE} pH titration, N-terminal comparison, dielectric sweep, and \texttt{2L7B} mutation audit.}\end{figure}
+
+\section{Biological Basis of Female AD Risk}
+Integrating US SSA adult survival curves with real AD incidence (ages 62--102) under identical sex-specific hazard (\texttt{H2A}) predicts 60.5\% female case share, accounting for 63\% of the excess above 50\% relative to 66.7\% and requiring residual biological relative risk 1.31$\times$. In real DLBS entorhinal tau, the amyloid$\times$female interaction reverses sign between Wave 2 ($n=60$, $b=-0.73$, $p=0.015$) and Wave 3 ($n=63$, $b=+0.70$, $p=0.004$), indicating small-$n$ high-leverage sensitivity in community PET cohorts.
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/P2_sex_biology.pdf}\caption{Longevity survival decomposition, DLBS Wave 3 tau vs.\ amyloid, menopause/USP11 ODEs, and \texttt{GSE5281} sex-stratified effects.}\end{figure}
+
+\section{Axonal Traffic Jams and Cell-Death Switches}
+An asymmetric tau-roadblock transport model gives a closed-form critical \texttt{NMNAT2} supply length $L_{\text{crit}}(\tau=1.0)=5.8$~mm (versus 24.4~mm at $\tau=0.0$). Long cholinergic and entorhinal projection axons trigger \texttt{SARM1}/\texttt{NAD}$^+$ depletion before somatic \texttt{RIPK1}/\texttt{MLKL} necroptosis, whereas short cortical interneurons (1~mm) remain protected from distal \texttt{NMNAT2} starvation.
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/P3_axon_transport_death.pdf}\caption{Critical axon length, death-switch phase diagram, parameter sensitivity, and \texttt{GSE138852} neuron expression.}\end{figure}
+
+\section{Cryo-EM Cross-Seeding vs.\ Shared Proteostasis}
+Atomic analysis of five human brain cryo-EM amyloid slabs (\texttt{7Q4B}, \texttt{5O3L}, \texttt{7PY2}, \texttt{8A9L}, \texttt{6XYO}) confirms uniform cross-$\beta$ axial spacing (4.7--4.8~\AA) alongside distinct exterior charge profiles. Against seven autopsy prevalence anchors, shared proteostasis collapse (\texttt{H4B}: RMSE 3.58\%, AIC -40.60) outperforms pure structural epitaxy (\texttt{H4A}: RMSE 9.62\%, AIC -28.77).
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/P4_copathology_crossseeding.pdf}\caption{Pairwise cryo-EM epitaxial compatibility, autopsy model comparison, rung geometry, and bulk human proteostasis shifts.}\end{figure}
+
+\section{Brain--Body and Immune-Infiltration Axis}
+Three systemic couplings are quantified: adaptive CD8$^+$ T-cell depletion at year 3 reduces modeled tau-stage atrophy by 62.6\%; insulin sensitivity loss ($1.0 \to 0.2$) elevates active GSK-3$\beta$ amyloid-primed tau phosphorylation 1.79$\times$; and a 14~mmHg SBP reduction lowers age-80 modeled BBB leakage by 46.5\%. Real DLBS white-matter hyperintensity partial correlations are reported directly alongside human brain expression panels.
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/P5_brain_body_axis.pdf}\caption{Adaptive T-cell feedback, insulin--Akt--GSK-3$\beta$ amplification, arterial pulsatility fatigue, and real DLBS WMH associations.}\end{figure}
+
+\section{Epigenetic Erosion and Somatic DNA-Damage Clocks}
+Human AD incidence (ages 67--102) follows Gompertz doubling time 5.35~yr with late-life log-hazard curvature $c=-0.00046$ ($p=0.0362$). Armitage--Doll multi-hit kinetics (\texttt{H6A}) matches negative curvature ($c=-0.00076$) but demands $k\approx 11.8$ simultaneous hits. Nonlinear chromatin/LINE-1 (\texttt{H6B}, AIC -46.26) and coupled proteostasis--chromatin (\texttt{H6C}, AIC -45.03) models provide statistically competitive fits.
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/P6_epigenetic_dna_clock.pdf}\caption{Competing aging-clock fits, curvature comparison, control aging slopes, and AD chromatin/interferon shifts.}\end{figure}
+
+\section{Single-Nucleus Validation (\texttt{GSE138852})}
+Evaluation of 13,214 real human entorhinal cortex nuclei across 6 pooled libraries (3 AD vs.\ 3 Control pools; 62/77 panel genes mapped) separates cell-composition changes from cell-intrinsic microglial and astrocytic shifts. Under strict 3-vs-3 pool pseudobulk testing, 15/63 strong single-cell hits ($p<0.01$, $|d|\ge 0.15$) remain significant at $p<0.05$, explicitly flagging small-pool variance and pseudoreplication inflation.
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/P7_singlecell_validation.pdf}\caption{Composition shifts, microglial lipid-choke markers, astrocyte switches, and single-cell vs.\ pool pseudobulk validation.}\end{figure}
+
+\section{Multi-Target PK/PD, CNS MPO, and \texttt{TfR1} Shuttle}
+\begin{table}[h]
+\centering\scriptsize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lllrrc}
+\toprule
+Compound & ChEMBL & Role & MW & cLogP & MPO \\
+\midrule
+DEFERIPRONE & \texttt{CHEMBL70927} & iron chelator ferroptosis & 139.2 & 0.40 & 5.83 \\
+GALANTAMINE & \texttt{CHEMBL659} & cns positive control & 287.4 & 1.85 & 5.83 \\
+ROSIGLITAZONE & \texttt{CHEMBL121} & pparg insulin sensitizer & 357.4 & 2.49 & 5.59 \\
+NECROSTATIN & \texttt{CHEMBL195008} & ripk1 necroptosis inhibitor & 259.3 & 1.43 & 5.50 \\
+TRAMIPROSATE & \texttt{CHEMBL149082} & abeta hspg modulator & 139.2 & -0.78 & 5.50 \\
+TIDEGLUSIB & \texttt{CHEMBL3545157} & gsk3b inhibitor & 334.4 & 3.26 & 5.24 \\
+PIOGLITAZONE & \texttt{CHEMBL595} & pparg insulin sensitizer & 356.4 & 3.16 & 5.17 \\
+GSK2982772 & \texttt{CHEMBL4071864} & ripk1 necroptosis inhibitor & 377.4 & 1.55 & 5.04 \\
+METFORMIN & \texttt{CHEMBL1431} & insulin ampk modulator & 129.2 & -1.03 & 5.00 \\
+BEGACESTAT & \texttt{CHEMBL463981} & gamma secretase inhibitor & 391.7 & 2.78 & 4.88 \\
+SEMAGACESTAT & \texttt{CHEMBL520733} & gamma secretase inhibitor & 361.4 & 0.38 & 4.87 \\
+ferrostatin-1 & \texttt{CHEMBL3633556} & ferroptosis inhibitor & 262.4 & 3.19 & 4.81 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+Of 22 ChEMBL compounds evaluated, 15 achieve CNS MPO $\ge 4.0$. Unselective GSI and pan-LXR monotherapies hit peripheral toxicity ceilings before achieving 70\% cascade suppression, whereas a low-dose GSM + \texttt{ABCA1} combination satisfies the 25\% toxicity bound. Monovalent \texttt{TfR1} transcytosis peaks at $K_d \approx 40$~nM (15.8$\times$ passive IgG), compared with 4.6$\times$ at $K_d \le 2$~nM due to endothelial lysosomal trapping.
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/P8_multitarget_pkpd.pdf}\caption{ChEMBL CNS MPO scores, Pareto efficacy--toxicity curves, bell-shaped \texttt{TfR1} affinity optimum, and P-gp sweep.}\end{figure}
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/P9_synthesis.pdf}\caption{Cross-scale synthesis and real public data anchor inventory across Problems 1--8.}\end{figure}
+
+\section{Scope and Limitations}
+All analyses constitute machine-verified theoretical modeling and public-data reanalysis, not medical advice or clinical dosing guidance. Remaining empirical gates include full-length lipidated \textit{APOE4} nanodisc cryo-EM, donor-sex-resolved snRNA-seq, human axonal \texttt{NMNAT2} kinetics, atomistic heterotypic cross-nucleation free energies, spatial TCR-seq, and large-donor spatial glia lipidomics.
+\end{document}
