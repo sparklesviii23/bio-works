@@ -37,3 +37,14 @@
 ## Could the test have missed a real change?
 
 [IN-SILICO SIMULATION] In an idealized paired-change test, suppose k of the 14 samples overlap the pulse, responses are independent normal changes of known common noise SD, and the signal adds one such SD only to those k. A two-sided 5% test of the mean has a normal test statistic centered at k/√14 with variance one. [Detection power](results/power.csv) for the week through MRI ranges from 12.6% to 46.5%, versus 96.3% if all samples overlap. With no signal, rejection is 5% for every schedule. These values illustrate timing dilution and depend on the assumed test, noise and pulse. The study's actual sensitivity remains unknown.
+
+## Credit and reuse
+
+If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Bio Works · Study index](../../../../../../README.md#study-index)

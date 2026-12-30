@@ -91,3 +91,14 @@
 ## Reproduction
 
 [INFERRED PHYSICAL BOUND] Run `python interfaces/run.py` from the project directory. [The manifest](data/manifest.csv) identifies 14 exact gzip and decompressed PDB checksums, chains and UniProt mappings. The two peptide comparators lacking deposited UniProt cross-references have explicit sequence mappings. Coordinates use positive-occupancy heavy atoms, alternate A or blank, plus an alternate B sensitivity for 1GS9. Ligands other than PCA and PSF, glycans, waters, ions and crystal symmetry mates outside the deposit are excluded. [fetch.py](fetch.py) and [gold_input.py](gold_input.py) are optional online acquisition scripts for missing files in a fresh copy. The normal rebuild is offline. [Tests](test_interfaces.py) verify coordinate provenance, contacts, side-chain charges, field direction, quadrature, control poses, image shams and browser coordinates.
+
+## Credit and reuse
+
+If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Bio Works · Study index](../../../../../../README.md#study-index)

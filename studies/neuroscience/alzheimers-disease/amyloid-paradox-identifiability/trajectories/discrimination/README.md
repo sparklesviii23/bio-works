@@ -64,3 +64,14 @@ In [INTERCEPT-AD](https://pubmed.ncbi.nlm.nih.gov/39955261/), an antibody target
 The most informative observation would be an **independent change in the proposed toxic tau activity while free amyloid is held comparable**. A randomized comparison of amyloid treatment with and without a tau-directed intervention, also including appropriate control arms, would be informative only if it verified engagement of the relevant tau species. Serial measurements in the same participants would need to distinguish free and antibody-bound amyloid, tau activity, synaptic injury or function, and clinical decline.
 
 The decisive contrast would be whether inhibiting that tau activity removes the *additional* synaptic protection from amyloid treatment. Persistence would favor a direct component. Loss would support tau dependence if ceiling effects, off-target effects and unequal amyloid exposure were excluded. More observations of the same two downstream markers after only one intervention cannot resolve the mathematical equivalence by themselves.
+
+## Credit and reuse
+
+If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Bio Works · Study index](../../../../../../README.md#study-index)

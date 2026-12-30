@@ -66,3 +66,14 @@
 [INFERRED BOUND] The decisive measurement is the **same culture’s activity before and after exposure**. Record pretreatment active fraction and direct synaptic currents in isogenic 1N4R and 2N4R cultures. Within donor and differentiation batch, allocate comparable starting cultures to vehicle or amyloid. Compare vehicle-corrected changes over the shared pretreatment range and report the total contrast alongside the standardized one. A persistently positive and precise difference would weaken the artifact explanation. An interval wholly inside a prespecified equivalence margin would support a negligible residual. A wide interval leaves the question open.
 
 [Methods and reproduction](METHODS.md) · [Vector figure](figures/baseline.svg) · [All tables](results/)
+
+## Credit and reuse
+
+If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Bio Works · Study index](../../../../../../../README.md#study-index)

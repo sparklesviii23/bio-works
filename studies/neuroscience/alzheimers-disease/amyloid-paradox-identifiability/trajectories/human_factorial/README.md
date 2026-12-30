@@ -89,3 +89,14 @@ I found three especially relevant protocols in the [registry screen](registry.cs
 - [E2814 with lecanemab](https://clinicaltrials.gov/study/NCT06602258) tests several doses of a tau antibody on a common lecanemab background. It estimates the added effect of that antibody on top of amyloid treatment. It lacks the parallel groups without lecanemab.
 
 **The missing measurement is the added protection from removing amyloid when the proposed toxic tau activity is already held fixed.** Measure that contrast and its counterpart without tau suppression, with matched free soluble Aβ exposure, verified engagement of the proposed tau species, early synaptic measures and later cognition. To distinguish an induced toxic tau event from a need for ordinary tau, the most informative comparison would selectively suppress the proposed pathological activity while preserving normal tau function. A rapid tau change preceding protection and loss of the extra amyloid benefit under that selective intervention would favor mediation. A preserved amyloid benefit despite verified suppression would favor a parallel route. An unverified tau intervention or a saturated outcome would still leave ambiguity. [Earlier timing experiment](../factorial/README.md)
+
+## Credit and reuse
+
+If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Bio Works · Study index](../../../../../../README.md#study-index)

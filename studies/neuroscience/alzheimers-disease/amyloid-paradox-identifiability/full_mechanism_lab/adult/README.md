@@ -70,3 +70,14 @@
 [INFERRED PHYSICAL BOUND] GTEx junction fractions use exon 1→4, 2→4 and 3→4 counts divided by their sum at ≥20 informative reads. Repeat inclusion uses exon 9→10 relative to 9→10 plus 9→11, with the same threshold. Run-level counts and coverage are summed per donor–tissue. Gene contrasts divide covered bases by all-read area with a one-base floor, making very sparse genes especially sensitive to the floor. Within-region models adjust for RIN and log junction depth, optionally adding AIF1, RBFOX3 and GFAP as composition proxies. Cross-region contrasts use donor-paired t intervals. Regression intervals use HC3 standard errors and residual-df t quantiles. Intervals are pointwise 95%. Exploratory BH families are separate by comparison, cell pool and model where applicable, with exact family keys in [run.py](run.py). No family correction accounts for all exploratory choices. Fixed random seed 365201.
 
 [INFERRED PHYSICAL BOUND] Mayo models include separate Braak intercepts. For Dallas, compute bilateral PET counts relative to cerebellar cortex and annualize the wave 2 to 3 tau difference by the recorded age interval. Average the four hemisphere combinations for homologous HCP regions, drop self-edges, clip negative weights and normalize rows. Fit least squares withholding all regions of one person. Local predictors are baseline amyloid, tau and their product. Global models add that participant’s baseline regional means. Parcel models also include train-only parcel intercepts. Network variants add weighted neighbor tau. Compare errors to 499 joint row-column label permutations preserving graph topology. These shuffles do not preserve anatomical distance. Error intervals resample paired held-out participant errors 10,000 times without refitting. Secondary regressions examine change conditional on baseline, age, sex and time, with cortical thickness included in letter-number sequencing models. Exposure effects are per 0.1 SUVR. No cohort measures a recoverability threshold or the timing of synaptic PS exposure.
+
+## Credit and reuse
+
+If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Bio Works · Study index](../../../../../../README.md#study-index)

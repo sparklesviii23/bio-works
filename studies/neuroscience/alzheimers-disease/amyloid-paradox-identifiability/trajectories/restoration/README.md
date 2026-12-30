@@ -87,3 +87,14 @@ Follow items whose initial learning was documented before decline. Preserve sepa
 | Synaptic marker rises while item recall stays flat | A regional count proxy is insufficient to predict recovery | Marker biology, location and ongoing injury remain unresolved |
 
 The strongest direct validation would also require longitudinal observations of the same identified partners, their functional influence and memory-specific activity. Clinical evaluation would be needed before drawing any conclusion about recovery in patients.
+
+## Credit and reuse
+
+If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Bio Works · Study index](../../../../../../README.md#study-index)

@@ -81,3 +81,14 @@
 [OBSERVED HUMAN BRAIN] [Taddei et al.](https://pubmed.ncbi.nlm.nih.gov/37812432/) reported that 11.6% of tau oligomer-containing postsynapses were inside microglia in dementia versus 6.8% in resilient brains. This imaging endpoint is closer to synapse elimination than complement RNA. [A separate 97-donor ROSMAP study](https://pubmed.ncbi.nlm.nih.gov/41445635/) examined synaptic tau and glial responses at comparable AD pathology.
 
 [INFERRED BOUND] **The most informative next comparison** would measure, in the same pathology-matched donors and regions, neuronal full-length MAPT molecules linking exons 2, 3 and 10, synaptic tau isoforms, synapse-bound C1q and cleaved C3 fragments, and synaptic material inside microglial lysosomes relative to available synapses. That would separate a shift in tau isoforms, complement tagging and uptake of synaptic material. Cross-sectional tissue alone cannot establish their order or distinguish active pruning from clearance of already damaged synapses.
+
+## Credit and reuse
+
+If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Bio Works · Study index](../../../../../../../README.md#study-index)

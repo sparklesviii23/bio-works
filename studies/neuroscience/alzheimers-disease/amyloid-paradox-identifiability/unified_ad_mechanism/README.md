@@ -108,3 +108,14 @@
 [INFERRED PHYSICAL BOUND] Follow the **same human synapse** in baseline-matched 1N4R and 2N4R cultures, crossing amyloid exposure with ANO3 reduction. Match tau abundance, resolve membrane ANO3 forms and include no-microglia and ANO6 comparisons. Track calcium and PS together, then evoked transmission, spontaneous activity and fate after exposure ends. If ANO3 reduction lowers baseline PS equally while leaving the amyloid increment intact, it fails as the proposed amyloid-specific link. If PS falls at unchanged calcium, direct or downstream action gains support. Durable return of the original evoked response without excess firing is the rescue endpoint.
 
 [INFERRED PHYSICAL BOUND] Run `./run.sh` from this folder. See [setup, assumptions, tests and source map](METHODS.md). The [interactive lab](lab.html) opens directly from disk. Figures are also available as [structures](figures/01_structure.pdf), [tissue](figures/02_tissue.pdf), [circuit](figures/03_circuit.pdf), [tau and trials](figures/04_spread.pdf) and [diagnostics](figures/05_diagnostics.pdf).
+
+## Credit and reuse
+
+If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Bio Works · Study index](../../../../../README.md#study-index)

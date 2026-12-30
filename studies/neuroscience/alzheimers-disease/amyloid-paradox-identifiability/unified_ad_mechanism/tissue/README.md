@@ -80,3 +80,14 @@
 [INFERRED PHYSICAL BOUND] Run `python tissue/run.py` from the project root for all tissue results and `python -m pytest -q -p no:cacheprovider tissue/test_tissue.py` for the checks. The offline run verifies the plan files and [frozen inputs](input.sha256). Fixed base seed 425021. All q values use within-family BH adjustment. Methods and populations differ across families, and exploratory choices are not covered by an experiment-wide error rate.
 
 [OBSERVED HUMAN SINGLE-CELL/TISSUE] [Acquisition ledger](data/source_ledger.csv) includes hashes of the prior SEA-AD extracts and refreshed public files. [fetch.py](fetch.py) reads the [June 2026 pseudobulks](data/aws.csv.gz), checks whole-library counts and shared genes against the earlier extract, and processes GEO. The GPL10558 digest covers bytes 0–23000000 inclusive, containing the complete annotation table. Optional refresh needs the earlier workspace, h5py and network access. The three other independent download scripts are [fetch_rosmap.py](fetch_rosmap.py) for the [Nature supplement](data/rosmap_sources.csv), [fetch_pfc.py](fetch_pfc.py) for [indexed public expression blocks](data/pfc_sources.csv) and [fetch_gtex.py](fetch_gtex.py) for [GTEx medians](data/gtex_sources.csv). None are run during the offline pipeline.
+
+## Credit and reuse
+
+If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Bio Works · Study index](../../../../../../README.md#study-index)

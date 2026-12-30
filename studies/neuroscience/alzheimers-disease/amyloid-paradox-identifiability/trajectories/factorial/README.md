@@ -57,3 +57,14 @@ These figures depend heavily on the assumed marker sensitivity. I used [Clarity 
 4. **Shared downstream effects.** I constructed a direct mechanism in which the second treatment also interferes with a downstream protective process. In the matched-timing limit it reproduces every output of the tau mechanism. Resolving this case requires an independent test of intervention specificity or a readout before the two processes converge.
 
 **Practical conclusion.** The most informative pattern would combine verified target engagement, a reproducible drop and recovery in amyloid's added synaptic effect, and a similar relationship at partial suppression where the response has room to change. No single plaque, total tau, neurogranin or clinical measurement identifies the pathway. [Full assumptions and tests](METHODS.md)
+
+## Credit and reuse
+
+If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Bio Works · Study index](../../../../../../README.md#study-index)

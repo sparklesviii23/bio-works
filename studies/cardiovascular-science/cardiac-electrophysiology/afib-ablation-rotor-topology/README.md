@@ -55,8 +55,17 @@ shasum -a 256 -c SHA256SUMS.txt
 
 ---
 
-## License & Attribution
+## Data sources
 
-- **Code and Formal Proofs:** MIT License (`LICENSE-MIT`).
-- **Text and Figures:** CC BY 4.0 (`LICENSE-CC-BY-4.0`).
 - **Open Clinical Anchors:** German Ablation Registry (`PMC5709464`), 2017/2024 HRS/EHRA Consensus (`PMC6019327`, `PMC11000153`), DECAAF, DECAAF II, STAR-AF II, CAPLA, and VENUS-Marshall.
+
+## Credit and reuse
+
+If you build on this work, please credit Pomirleanu Vlad-Andrei and cite the study or the specific file you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Bio Works · Study index](../../../../README.md#study-index)

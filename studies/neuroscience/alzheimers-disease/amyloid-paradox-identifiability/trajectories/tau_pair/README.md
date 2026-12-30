@@ -82,3 +82,14 @@ The most informative human evidence would link **baseline local pSer262, early l
 * If reducing basal Ser262 also prevents the Tyr29 rise, Ser262 could be upstream of trigger formation. If Tyr29 still rises but function is protected, Ser262 may instead determine the response to that trigger.
 
 These comparisons require verification of site specificity, baseline function, tau quantity and localization, and amyloid engagement. A joint functional effect would still leave open whether the two modifications occur on the same molecule.
+
+## Credit and reuse
+
+If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Bio Works · Study index](../../../../../../README.md#study-index)

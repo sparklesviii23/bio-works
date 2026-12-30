@@ -73,3 +73,14 @@ python3 -B ps_development.py --fetch
 [OBSERVED NEURON/PRECLINICAL] [Kurematsu et al.](https://doi.org/10.1084/jem.20202304), © 2022 the authors, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The [transcribed graph points](sources/kurematsu_points.csv) and [graph estimates](figure_readings.csv) are supplied under the same license. Coordinates start at the upper-left pixel of each embedded JPEG on PDF pages 11 (1403 × 1403) and 13 (2031 × 2372). Bar tops exclude error bars. In Fig. 8K the inset spans approximately x = 1714–1976 for 0–2 s. We read white and gray marker centers around x = 1779. Values are linearly interpolated from the two listed axis ticks.
 
 [INFERRED BOUND] The final graph column gives the maximum change in each contrast from moving each selected y-position up or down by three pixels with axes fixed. This is a digitization sensitivity check. It excludes sampling error and possible horizontal or bin ambiguity. Decimal places in the output support reproducible arithmetic only.
+
+## Credit and reuse
+
+If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../../../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Bio Works · Study index](../../../../../../../../../README.md#study-index)

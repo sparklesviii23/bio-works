@@ -90,3 +90,14 @@
 ## Verification
 
 [INFERRED PHYSICAL BOUND] [analysis.py](analysis.py) uses the offline evidence ledger and regenerates the [bounds](bounds.csv) and [figure](pathology.pdf). [verify.py](verify.py) separately retrieves the two primary XML tables and one indexed abstract powering all 17 numerical comparisons, checks 30 data rows, and stores the source hashes. Other rows were manually extracted from the linked article records. The denominator column is left blank when a table gives only cohort size or a time-dependent estimate. Eligible gives the source group size. The four [tests](test_spontaneous.py) include exhaustive small-cohort intersection checks and enumeration of missing outcomes. Comparisons are exploratory and no adjustment for multiple testing was applied.
+
+## Credit and reuse
+
+If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Bio Works · Study index](../../../../../../README.md#study-index)

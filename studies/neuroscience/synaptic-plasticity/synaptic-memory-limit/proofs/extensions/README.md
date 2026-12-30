@@ -47,3 +47,14 @@ clang -O3 -fno-fast-math -pthread proofs/extensions/cert_3vis_m8_partC.c -lm -o 
 | `cert_3vis_m8_partC1.py` | 41 | 25-digit `mpmath.iv` certificate for Case 3a (`md != C`, $u_* \le 0.040$, 1,211 boxes, UB $0.9999997583 < 1$). |
 | `cert_3vis_m8_partC.c` | 41 | Strict IEEE-754 outward-rounded C 6D interval-AD certificate for Case 3b (`md != C`, $u_* \in [0.040, 0.250]$, 5,232,999,180 boxes, UB $0.999999999968763 < 1$). |
 | `verify_general_m8_theorems.py` | 42–43 | Exact `fractions.Fraction` verification of Theorems III–IV (225 rational CTMCs / 2,250 vertex pairs, exact endpoint closures $u \le 3/7$ and $u \le 3/14$) and 30-digit `mpmath` certification of the Theorem V structural obstructions. |
+
+## Credit and reuse
+
+If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Bio Works · Study index](../../../../../../README.md#study-index)

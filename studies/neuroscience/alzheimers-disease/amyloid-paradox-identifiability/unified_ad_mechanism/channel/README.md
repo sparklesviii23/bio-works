@@ -77,3 +77,14 @@
 [INFERRED PHYSICAL BOUND] Global BLOSUM62 alignment uses gap cost 11 + (length − 1). Gap opening 8 and 14 retain all 109 mapped positions. [Helix windows](results/helices.csv) in mouse TMEM16F numbering are 511–531, 553–573, 603–632, 665–681 and 687–706. These include the inner TM6 extension and orthosteric residues. Rigid fits use proper rotations with equal Cα weights. For PDB files, use chain A unless specified, blank or A alternate positions, heavy atoms, and standard amino acids. Gate distances omit backbone N, C, O and CA. Each acid centroid averages the two carboxyl oxygens. Orthosteric calcium IDs are 1001 and 1002, excluding the remote site. The lining proxy takes the centroid of three-residue windows around 520+u, 563−u and 613+u for u from −8 to 9. Count residues with a side chain near any centroid and classify STNQHYKRDE as polar. Confidence minima for the selected predicted residues are 80.56 in ANO3 and 71.50 in ANO6. Local prediction confidence does not establish a functional state.
 
 [IN-SILICO SIMULATION] Use aligned blocks 1–150, 151–243, 244–368 and 369–441. Free side-chain pKa values D/E/C/Y/K/R/H are 3.9/4.2/8.3/10.1/10.5/12.5/6.0 with pH 7.4 and no terminal charges. The [polymer calculation](run.py) uses independent Gaussian increments of coordinate variance σ² = 0.38 × residue separation × Kuhn length / 3 in nm². Pair probabilities use the Maxwell CDF. Joint probabilities use 100,000 common random draws, seed 4137. For Debye screening κ = √I/0.304 per nm. Each inter-block pair contributes 0.71 qᵢqⱼ [√(2/π)/σ − κ erfcx(κσ/√2)] in kBT, the analytic Gaussian expectation before conformational reweighting. SCD sums qᵢqⱼ√(j−i) over i less than j and divides by length. No single folded tau structure is assumed.
+
+## Credit and reuse
+
+If you use this material, please credit Pomirleanu Vlad-Andrei and cite the [study](../../) and the specific file or revision you used. If you are unsure how to cite it or need different terms, [please get in touch][reuse-contact].
+
+© 2026 **Pomirleanu Vlad-Andrei** · [MIT for code and formal proofs](../../../../../../LICENSE) · [CC BY 4.0 for original text and figures][cc-by]
+
+[reuse-contact]: https://github.com/sparklesviii23/bio-works/issues/new
+[cc-by]: https://creativecommons.org/licenses/by/4.0/
+
+[↑ Bio Works · Study index](../../../../../../README.md#study-index)
