@@ -1,6 +1,6 @@
-# Alzheimer's Five Uncharted Frontiers (`alzheimer-five-frontiers`)
+# Aging Clock, Atomic APOE Electrostatics, Molecular Subtypes & Connectome Cliff
 
-End-to-end biophysical modeling and real-data testing across five open frontiers of Alzheimer's disease:
+End-to-end biophysical modeling and real-data testing across five core questions of Alzheimer's disease:
 
 1. **Aging-Clock Mystery** — Gompertz incidence (`T_d = 5.35 yr`, `R² = 0.9979`), 6 physical clocks, and real DLBS exponential acceleration tests.
 2. **3D Atomic APOE2/APOE3ch Shield + PubChem Screen** — Real RCSB PDBs (`1NFO`, `1NFN`, `1GS9`, `2L7B`), Debye–Hückel electrostatics (`51.6×` stronger local R136S shift vs. distal `-1` control), and live PubChem screening of 18 FDA generics (exploratory only).

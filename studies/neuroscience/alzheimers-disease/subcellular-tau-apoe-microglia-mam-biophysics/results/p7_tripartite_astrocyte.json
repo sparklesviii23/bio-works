@@ -1,0 +1,109 @@
+{
+  "problem": 7,
+  "title": "Tripartite Synapse Astrocyte Switch (Bodyguard \u2192 Reactive Killer)",
+  "flip_stress_threshold": 0.7499999999999999,
+  "baseline_s0p3": {
+    "glu_ext": 0.5762574292817048,
+    "astro_atp": 1.1711199108732682,
+    "aqp4_pol": 0.8907798630341656,
+    "c3_reactive": 0.013181261814246245,
+    "spine_ps_flip": 0.48154904206584154,
+    "role": "Bodyguard"
+  },
+  "tboa_s0p3": {
+    "glu_ext": 2.0470448839216866,
+    "astro_atp": 0.7135706945601796,
+    "aqp4_pol": 0.6496446255092394,
+    "c3_reactive": 0.34806266389044194,
+    "spine_ps_flip": 1.9405130444292198,
+    "role": "Stalled"
+  },
+  "high_stress_s1p0": {
+    "glu_ext": 1.3359708229050413,
+    "astro_atp": 0.3523838292909727,
+    "aqp4_pol": 0.2755038378211449,
+    "c3_reactive": 1.8806160829599752,
+    "spine_ps_flip": 2.5291049699000525,
+    "role": "Reactive Killer"
+  },
+  "real_data_anchors": {
+    "edinburgh_astro_contact": {
+      "Abeta_pos": {
+        "loss_astro_yes": 0.2765957446808511,
+        "loss_astro_no": 0.4020304568527919,
+        "reduction_pp": 12.54347121719408,
+        "fisher_or": 0.5687017231134878,
+        "fisher_p": 1.7678601365850792e-08
+      },
+      "Abeta_neg": {
+        "loss_astro_yes": 0.20031796502384738,
+        "loss_astro_no": 0.22645290581162325,
+        "reduction_pp": 2.613494078777587,
+        "fisher_or": 0.8556800788191207,
+        "fisher_p": 0.30467016564727323
+      }
+    },
+    "tboa_eaat12_shift_anchor": {
+      "abeta_pos": -0.2454,
+      "depleted": -0.0971
+    },
+    "geo_astro_complement": {
+      "GSE5281": {
+        "AQP4": {
+          "d": 0.7476893646166055,
+          "p": 6.1880951528320425e-06
+        },
+        "SNTA1": {
+          "d": 0.4786924626574245,
+          "p": 0.0056715936117668515
+        },
+        "DAG1": {
+          "d": 0.3015961192836191,
+          "p": 0.04098433946343338
+        },
+        "C1QA": {
+          "d": -0.016304178525929486,
+          "p": 0.9391642648543289
+        },
+        "C1QB": {
+          "d": -0.14400944207084487,
+          "p": 0.5426129281477419
+        }
+      },
+      "GSE48350": {
+        "AQP4": {
+          "d": 0.30904239170844966,
+          "p": 0.016025503022266335
+        },
+        "SNTA1": {
+          "d": 0.31177297321635633,
+          "p": 0.011949001263499183
+        },
+        "DAG1": {
+          "d": -0.07308439329901546,
+          "p": 0.30822852824167724
+        },
+        "C1QA": {
+          "d": 0.1774801470330214,
+          "p": 0.005139213149875011
+        },
+        "C1QB": {
+          "d": 0.13681649814146782,
+          "p": 0.005758516632568969
+        }
+      }
+    }
+  },
+  "competing_hypotheses": {
+    "H7A_passive_steric_shield": "FALSIFIED (real TBOA EAAT1/2 blockade selectively collapses A\u03b2+ shielding: \u22120.245 vs \u22120.097)",
+    "H7B_active_metabolic_switch": {
+      "tboa_increases_ps_flip": true,
+      "high_stress_flips_reactive": true,
+      "status": "SUPPORTED"
+    }
+  },
+  "verdict": {
+    "summary": "Active metabolic EAAT2 transport explains why astrocyte contact cuts real Edinburgh A\u03b2+ spine loss by \u221212.5 pp (vs only \u22122.6 pp in depleted) and collapses under TBOA blockade (falsifying H7A passive shielding). Draining astrocytic ATP crosses a sharp switch (s=0.75) dropping AQP4 polarity and turning on reactive C3+ pruning.",
+    "honest_limit": "Bulk mRNA AQP4 reflects total transcript level rather than perivascular endfoot polarized localization (which shifts via SNTA1/DAG1 anchoring)."
+  }
+}

@@ -1,6 +1,6 @@
-# Alzheimer's Five Theoretical Bypasses (`alzheimer-theoretical-bypasses`)
+# Lipidated APOE2 Electrostatics, Phase 3 Subtype Bounds, Day-1 Spine Verification & Pre-MCI Flicker
 
-Five mathematical, biophysical, and real-data workarounds addressing the remaining wet-lab and clinical-trial bottlenecks of Alzheimer's disease:
+Five mathematical, biophysical, and real-data analyses addressing key experimental and clinical-trial bottlenecks in Alzheimer's disease:
 
 1. **Aging-Clock Tie-Breaker** — Real human curvature (`c = -0.00046`, `p = 0.0362`), RTM-safe DLBS WMH feedback (`r = +0.351`), and pulse-reset theorem.
 2. **Lipidated APOE2 Crystal Paradox Solved** — Verified `1NFO` is `APOE2-D154A` (`+1.732 k_B T/e`, `0.67×`), while true WT `APOE2` (`1LE2`) drops to `+1.258` (`1.73×` weaker vs APOE3, matching `APOE3ch` `1.64×`).

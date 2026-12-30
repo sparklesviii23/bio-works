@@ -1,4 +1,4 @@
-# Alzheimer's Deep Mechanisms & Real Human Multi-Omics (`alzheimer-deep-mechanisms-and-validation`)
+# Lipidated APOE2 Dynamics, Sleep-Glymphatic Clock, Antimicrobial Trap & 414-Sample Human Brain Validation
 
 1. **APOE2 in 3D Motion (310 K Lipid-Disc Dynamics)** — WT `APOE2` (`1LE2`) holds `Arg150–Asp154` at `52.0%` (`≤5.5 Å`), weakening binding **`2.49×`** vs. `APOE3` (`z=4`), matching `APOE3ch` (`1.44×`).
 2. **Sleep & Glymphatic Flushing** — Kozeny–Carman `k_SWS/k_wake = 5.53×`; onset shifts range from **`+5.7 yr`** (optimal 2 h SWS) to **`-4.3 yr`** (severe apnea + AQP4 loss).

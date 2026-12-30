@@ -1,0 +1,167 @@
+[
+  {
+    "problem": "P1",
+    "topic": "Effective core dielectric constant",
+    "choice": "eps=40.0 primary, adversarial sweep eps in [10, 78.4]",
+    "alternatives_considered": [
+      "Vacuum eps=1 (absurdly overestimates repulsion)",
+      "Pure water eps=78.4 (underestimates buried Lys-ladder frustration)"
+    ],
+    "rationale": "Partially buried amyloid core interfaces sit between protein interior (~10) and bulk solvent (78.4); sweeping both extremes tests whether strain ranking is artifact-free."
+  },
+  {
+    "problem": "P1",
+    "topic": "3-layer trimmed cryo-EM representation",
+    "choice": "Central monomer interacting with flanking \u00b11 layers (half-weighted inter-layer energy)",
+    "alternatives_considered": [
+      "Full 10+ layer PDBs (excessive disk >20 MB)",
+      "Single monomer layer (misses exact 4.75 A axial Lys-stack repulsion)"
+    ],
+    "rationale": "Exactly captures nearest-neighbor cross-beta electrostatic repulsion while keeping all 4 PDBs under 650 KB combined."
+  },
+  {
+    "problem": "P1",
+    "topic": "PTM neutralization sites",
+    "choice": "Neutralize K311/K317/K321 (AD PHF ubiquitination/acetylation hotspots, Arakhamia Cell 2020) vs all core Lys",
+    "alternatives_considered": [
+      "Mutate random Lys",
+      "Simulate full ubiquitin atomic volume (unavailable without steric clash artifacts)"
+    ],
+    "rationale": "K311/K317/K321 are experimentally mapped AD-specific PTM sites enabling a direct hypothesis test for PTM-driven strain stabilization."
+  },
+  {
+    "problem": "P2",
+    "topic": "Polymer chain length N_p and interaction decomposition",
+    "choice": "N_p = 40 effective Kuhn segments; decompose chi into salt-screened electrostatic + salt-resistant hydrophobic + ATP hydrotrope",
+    "alternatives_considered": [
+      "Pure Voorn-Overbeek electrostatics only (misses salt-resistant aged fibrils)",
+      "Full explicit-chain coarse-grained polymer MD (too slow for phase sweep)"
+    ],
+    "rationale": "Decomposing chi directly isolates the exact competing hypotheses (H2A pure electrostatics vs H2B ATP-loss + hydrophobic maturation)."
+  },
+  {
+    "problem": "P2",
+    "topic": "Adversarial nucleation order check",
+    "choice": "Sweep classical nucleation order n_c in {2, 3, 4} (dimer, trimer, tetramer)",
+    "alternatives_considered": [
+      "Fix n_c = 2 arbitrarily"
+    ],
+    "rationale": "Verifies the ATP-depletion fibril-nucleation cliff is qualitative physics rather than a brittle exponent choice."
+  },
+  {
+    "problem": "P3",
+    "topic": "Constant-pH titration method",
+    "choice": "Self-consistent iterative Henderson-Hasselbalch with 3D Debye-Huckel site-site pKa shifts (HIS/ASP/GLU)",
+    "alternatives_considered": [
+      "Fixed intrinsic pKa (ignores strong salt-bridge pKa suppression)",
+      "Explicit-solvent CpHMD (requires GPU cluster, hours per PDB)"
+    ],
+    "rationale": "Captures real 3D cooperativity between His140, Asp154, Glu109, and Arg112 directly on all 7 verified crystal PDBs in seconds."
+  },
+  {
+    "problem": "P3",
+    "topic": "Intrinsic histidine pKa sensitivity check",
+    "choice": "Primary pKa0(HIS) = 6.1, adversarial sweep in [5.6, 6.6]",
+    "alternatives_considered": [
+      "Single literature value 6.0 without sensitivity check"
+    ],
+    "rationale": "His pKa varies by \u00b10.5 units in hydrophobic helices; sweeping confirms isoform separation isn't a fine-tuned artifact."
+  },
+  {
+    "problem": "P4",
+    "topic": "Hill cooperativity of LDAM lipid-choke switch",
+    "choice": "Hill n=3 threshold centered at L_crit = 1.25",
+    "alternatives_considered": [
+      "Linear inflammatory response (cannot produce sharp DAM->LDAM switch)",
+      "Hard step function (non-smooth ODE Jacobian)"
+    ],
+    "rationale": "Cooperative n=3 smoothly captures lipid-droplet inflammasome activation while keeping Radau integration exact and stable."
+  },
+  {
+    "problem": "P4",
+    "topic": "Competing intervention evaluation metric",
+    "choice": "Net benefit = plaque_clearance_flux \u2212 synapse_damage_rate at high myelin/plaque load J_in = 0.60",
+    "alternatives_considered": [
+      "Plaque clearance alone (blind to collateral synapse loss)",
+      "Inflammation alone (blind to amyloid/debris buildup)"
+    ],
+    "rationale": "Directly exposes the therapeutic tradeoff between H4A (suppress), H4B (agonist-only choke), and H4C (efflux+TREM2)."
+  },
+  {
+    "problem": "P5",
+    "topic": "Ca2+ microdomain decay length",
+    "choice": "lambda_Ca = 14.0 nm (gives healthy optimal ATP peak near physiological w_MAM ~ 18-24 nm)",
+    "alternatives_considered": [
+      "Pure well-mixed bulk Ca2+ (misses nanoscale 20 nm IP3R-VDAC tunneling)",
+      "Explicit 3D Brownian Ca2+ ions (expensive, same exponential scaling)"
+    ],
+    "rationale": "Matches published cryo-ET/EM ER-mitochondria contact spacings (10-30 nm) and low-affinity MCU microdomain physics."
+  },
+  {
+    "problem": "P5",
+    "topic": "Adversarial sensitivity check",
+    "choice": "Sweep K_MCU in [0.30, 0.65] and ATP11 K_m in [0.20, 0.55]",
+    "alternatives_considered": [
+      "Single hand-picked parameter pair"
+    ],
+    "rationale": "Proves the inverted-U ATP peak & narrow-MAM collapse window are structural physics rather than fragile tuning."
+  },
+  {
+    "problem": "P6",
+    "topic": "Cleavage-pathway representation",
+    "choice": "Exact analytical absorbing Markov chains on both 49-line and 48-line pathways",
+    "alternatives_considered": [
+      "Single-step Michaelis-Menten rate (cannot explain Ab38/42 drop)",
+      "Gillespie stochastic runs (identical mean, slower)"
+    ],
+    "rationale": "Exact analytical probabilities give zero sampling noise and cleanly expose why H6A predicts constant Ab38/42."
+  },
+  {
+    "problem": "P6",
+    "topic": "Model-comparison penalty",
+    "choice": "AIC in log-ratio space across 12 observables (6 mutants \u00d7 2 ratios)",
+    "alternatives_considered": [
+      "Raw linear residuals (dominated by L166P=1.45)",
+      "Unpenalized R\u00b2 (favors overparameterized H6C automatically)"
+    ],
+    "rationale": "AIC directly tests whether adding extra epsilon-site parameters (H6C) justifies complexity over pure E-S destabilization (H6B)."
+  },
+  {
+    "problem": "P7",
+    "topic": "Astrocyte reactive flip mechanism",
+    "choice": "Hill n=3 switch driven jointly by astrocytic ATP loss and Abeta/hypoxia stress",
+    "alternatives_considered": [
+      "Fixed constant neuroprotection (cannot explain age-dependent C3+ flip)",
+      "Pure glutamate excitotoxicity without complement (misses AQP4 loss)"
+    ],
+    "rationale": "Links metabolic pericyte hypoxia directly to both loss of EAAT2 glutamate rescue and gain of C3+ reactive pruning."
+  },
+  {
+    "problem": "P7",
+    "topic": "Empirical EAAT1/2 blockade anchor",
+    "choice": "Reuse real Edinburgh TBOA shift (\u22120.245 A\u03b2+ vs \u22120.097 depleted) directly as H7A falsification test",
+    "alternatives_considered": [
+      "Simulated drug perturbation only"
+    ],
+    "rationale": "Direct real-data evidence proves astrocyte shielding depends on active EAAT1/2 transport, falsifying passive steric occlusion."
+  },
+  {
+    "problem": "P8",
+    "topic": "Endosome radius & fibril bending scaling",
+    "choice": "R_endo = 120 nm clathrin-derived sorting endosome; sigma_mech ~ kappa_b * L^1.7",
+    "alternatives_considered": [
+      "Infinite flat membrane (misses rigid-rod curvature confinement)",
+      "Full triangulated Helfrich FEM mesh (slow, identical peak window)"
+    ],
+    "rationale": "Directly captures the tug-of-war between size-gated uptake (falling above 140 nm) and mechanical pole tension (rising above 40 nm)."
+  },
+  {
+    "problem": "P8",
+    "topic": "Adversarial membrane-parameter sweep",
+    "choice": "5\u00d75 grid of kappa_b in [12, 30] k_BT \u00d7 gamma_line in [8, 20] pN",
+    "alternatives_considered": [
+      "Single nominal lipid bilayer"
+    ],
+    "rationale": "Proves the short-protofibril escape peak persists across the entire physiological range of neuronal endosomal membranes."
+  }
+]

@@ -1,0 +1,108 @@
+{
+  "problem": 4,
+  "title": "Microglial Cholesterol-Chokepoint & TREM2/SYK/ABCA1 Landscape",
+  "j_choke_tipping_points": {
+    "Baseline": 0.5750000000000001,
+    "H4A_Suppress_TREM2": 0.8250000000000001,
+    "H4B_TREM2_Agonist_Only": 0.45000000000000007,
+    "H4C_Efflux_Boost_Plus_TREM2": 0.95
+  },
+  "high_load_J0p60": {
+    "Baseline": {
+      "L": 0.9106027409344657,
+      "T": 0.8271045048257557,
+      "E": 1.1997639393340802,
+      "I": 0.8983850677295476,
+      "plaque_clear": 0.39648942476990917,
+      "syn_damage": 1.078062081275457,
+      "net_benefit": -0.681572656505548,
+      "state": "Lipid-Choked LDAM"
+    },
+    "H4A_Suppress_TREM2": {
+      "L": 0.5935790953396612,
+      "T": 0.3967926086201422,
+      "E": 0.8575685391990211,
+      "I": 0.3116610210641101,
+      "plaque_clear": 0.34912489092565296,
+      "syn_damage": 0.3739932252769321,
+      "net_benefit": -0.02486833435127911,
+      "state": "Homeostatic"
+    },
+    "H4B_TREM2_Agonist_Only": {
+      "L": 1.1571586181660842,
+      "T": 1.1843786678795314,
+      "E": 1.488389952635931,
+      "I": 1.425430370644972,
+      "plaque_clear": 0.41352965601472597,
+      "syn_damage": 1.7105164447739665,
+      "net_benefit": -1.2969867887592406,
+      "state": "Lipid-Choked LDAM"
+    },
+    "H4C_Efflux_Boost_Plus_TREM2": {
+      "L": 0.22074606535336078,
+      "T": 1.5522699546975647,
+      "E": 2.125702859036492,
+      "I": 0.017648958419993,
+      "plaque_clear": 1.0795515064578396,
+      "syn_damage": 0.0211787501039916,
+      "net_benefit": 1.058372756353848,
+      "state": "Protective DAM"
+    }
+  },
+  "real_human_geo_microglia": {
+    "GSE5281": {
+      "cohens_d_ad_minus_ctrl": {
+        "TREM2": 0.21927461131653161,
+        "TYROBP": -0.05161897596044697,
+        "CD68": 0.27467693018176703,
+        "AIF1": -0.20891716092603532,
+        "C1QA": -0.016304178525929486,
+        "C1QB": -0.14400944207084487,
+        "CD33": -0.057185790005108525
+      },
+      "r_TREM2_TYROBP_in_AD": {
+        "r": 0.2335677556330642,
+        "p": 0.029460019431472265
+      },
+      "r_TREM2_CD68_in_AD": {
+        "r": 0.3855307651144284,
+        "p": 0.0002263692639336414
+      },
+      "r_TREM2_C1QA_in_AD": {
+        "r": 0.04579776276976015,
+        "p": 0.6735975677444422
+      }
+    },
+    "GSE48350": {
+      "cohens_d_ad_minus_ctrl": {
+        "TREM2": 0.32546393907800997,
+        "TYROBP": 0.2526057641472171,
+        "CD68": -0.18724468129130317,
+        "AIF1": 0.1843242376291137,
+        "C1QA": 0.1774801470330214,
+        "C1QB": 0.13681649814146782,
+        "CD33": 0.16636043044412455
+      },
+      "r_TREM2_TYROBP_in_AD": {
+        "r": 0.7700290595410526,
+        "p": 6.931425356093642e-17
+      },
+      "r_TREM2_CD68_in_AD": {
+        "r": 0.5132874313915848,
+        "p": 1.1236839025728287e-06
+      },
+      "r_TREM2_C1QA_in_AD": {
+        "r": 0.6250357024010964,
+        "p": 5.751183273540891e-10
+      }
+    }
+  },
+  "competing_hypotheses": {
+    "H4B_agonist_alone_backfires": true,
+    "H4C_efflux_plus_trem2_wins": true
+  },
+  "verdict": {
+    "summary": "Driving TREM2 phagocytosis ALONE (H4B) under high debris load (J_in=0.60) backfires by overloading lipid droplets (L*=1.16, LDAM I*=1.43, net=-1.30). Pairing ABCA1/LXR efflux boost with TREM2 (H4C) keeps microglia un-choked (L*=0.22, I*=0.02, net=+1.06)! Real human AD brains confirm tightly coupled TREM2\u2013TYROBP activation (r=0.77 in GSE48350).",
+    "honest_limit": "Bulk/LCM mRNA cannot distinguish individual DAM vs LDAM cells \u2014 single-nucleus RNA-seq / lipidomics of human plaque-adjacent microglia is needed for quantitative parameter fitting."
+  }
+}
