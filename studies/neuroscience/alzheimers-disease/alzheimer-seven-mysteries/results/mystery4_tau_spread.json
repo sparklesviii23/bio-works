@@ -107,6 +107,15 @@
     "T2_synaptic": 0.2904566546394165,
     "T3_microglial": 0.2981701525883438
   },
+  "mc_sensitivity_envelope": {
+    "n_draws": 200,
+    "A_star_median": 0.2901362412739482,
+    "A_star_p05": 0.026622597183462753,
+    "A_star_p95": 0.5932638536944409,
+    "neocortex_tau_ratio_AD_vs_PART_median": 443.9732284372574,
+    "neocortex_tau_ratio_AD_vs_PART_p05": 214.87672109462366,
+    "neocortex_tau_ratio_AD_vs_PART_p95": 495.85353446655097
+  },
   "part_vs_ad_simulation": {
     "t_yr": [
       0.0,
@@ -404,9 +413,9 @@
     ]
   },
   "verdicts": {
-    "proved": "Spectral-Radius Phase Transition Theorem (M4): when A < A* (0.29), rho(M(A)) < 1 (0.740) so tau remains trapped in MTL (explaining benign PART); above A*, rho(M(A)) > 1 (1.997) triggering neocortical Braak III-VI invasion.",
-    "disproved": "Isotropic spatial diffusion (T1) is cleanly separable from connectome-guided spread (longitudinal hub contrast T1_vs_rest=97.0%). Static single-scan PET alone still blurs T2 vs T3.",
-    "real_human_data": "In real Mayo Clinic autopsies (N=248), 3.8% of low-amyloid brains (Thal<=1, n=79) reached neocortical Braak>=5 vs 68.8% of high-amyloid brains (Thal>=3, n=144; Thal-Braak rho=0.771, p=3.82e-50).",
-    "still_open": "Exact molecular ratio of synaptic exosome vs tunneling-nanotube vs microglial-relay transfer inside living human brains (requires longitudinal tau-PET + microglial-PET + connectivity imaging)."
+    "model_finding": "Spectral-radius threshold analysis (M4): when A < A* (5\u201395% sensitivity range 0.03\u20130.59, baseline 0.29), rho(M(A)) < 1 so modeled tau remains restricted to MTL. Above A*, modeled neocortical tau rises across a wide parameter-dependent envelope (median 444x, 5\u201395%: 215\u2013496x).",
+    "inconsistent": "Isotropic spatial diffusion (T1) is separable from connectome-guided spread in synthetic longitudinal tests (T1_vs_rest=97.0%). Static single-scan PET alone blurs T2 vs T3.",
+    "real_human_data": "In real Mayo Clinic autopsies (N=248), 3.8% of low-amyloid brains (Thal<=1, n=79) reached neocortical Braak>=5 vs 68.8% of high-amyloid brains (Thal>=3, n=144; 18.1x prevalence ratio; Thal-Braak rho=0.771, p=3.82e-50).",
+    "still_open": "Exact molecular ratio of synaptic exosome vs tunneling-nanotube vs microglial-relay transfer inside living human brains."
   }
 }

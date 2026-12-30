@@ -44,21 +44,48 @@
         "required_pure_reserve_SD_if_no_shield": 7.840000000000001,
         "normal_human_tail_prob": 2.220446049250313e-15,
         "biologically_possible_by_reserve_alone": false,
-        "minimum_required_slope_shield_sigma": 0.736842105263158
+        "minimum_required_slope_shield_sigma": 0.736842105263158,
+        "sigma_min_range_across_curve_families": [
+          0.6072180857496317,
+          0.8650028484098482
+        ],
+        "sigma_min_by_exponent": {
+          "p_0.7": 0.6072180857496317,
+          "p_1.0": 0.736842105263158,
+          "p_1.5": 0.8650028484098482
+        }
       },
       "RELN_COLBOS": {
         "observed_delay_yr": 23.0,
         "required_pure_reserve_SD_if_no_shield": 6.44,
         "normal_human_tail_prob": 5.973677108528364e-11,
         "biologically_possible_by_reserve_alone": false,
-        "minimum_required_slope_shield_sigma": 0.696969696969697
+        "minimum_required_slope_shield_sigma": 0.696969696969697,
+        "sigma_min_range_across_curve_families": [
+          0.5664489502752156,
+          0.8331873083141877
+        ],
+        "sigma_min_by_exponent": {
+          "p_0.7": 0.5664489502752156,
+          "p_1.0": 0.696969696969697,
+          "p_1.5": 0.8331873083141877
+        }
       },
       "APOE3ch_heterozygote": {
         "observed_delay_yr": 5.0,
         "required_pure_reserve_SD_if_no_shield": 1.4000000000000001,
         "normal_human_tail_prob": 0.08075665923377107,
         "biologically_possible_by_reserve_alone": true,
-        "minimum_required_slope_shield_sigma": 0.33333333333333337
+        "minimum_required_slope_shield_sigma": 0.33333333333333337,
+        "sigma_min_range_across_curve_families": [
+          0.24710204302876304,
+          0.45566894604818264
+        ],
+        "sigma_min_by_exponent": {
+          "p_0.7": 0.24710204302876304,
+          "p_1.0": 0.33333333333333337,
+          "p_1.5": 0.45566894604818264
+        }
       }
     },
     "kappa_sensitivity_sweep": [
@@ -89,7 +116,7 @@
       }
     ],
     "target_observed_resilient_fraction": 0.25,
-    "disproof_note": "If pure baseline reserve (R2) explained APOE3ch's 28-yr delay without reducing pathology-to-damage slope, baseline cognition would have to sit +7.84 SD above average (p < 1e-14). That mathematically forces a genuine biological slope-reducing shield (sigma_min >= 73.7%)."
+    "disproof_note": "If pure baseline reserve (R2) explained APOE3ch's ~28-yr delay under a linear slope model without reducing pathology-to-damage slope, baseline cognition would sit +7.84 SD above average. Across progression exponents p in [0.7, 1.5], the required slope-reduction bound spans 60.8\u201386.5% (linear p=1.0: 73.7%)."
   },
   "real_dlbs_resilience": {
     "n_3wave_complete": 207,
@@ -151,9 +178,9 @@
     }
   },
   "verdicts": {
-    "disproved": "Pure baseline cognitive reserve (R2) CANNOT explain extreme human resilience: APOE3ch (+28 yr) would require +7.84 SD baseline cognition (tail p < 1e-14) and RELN-COLBOS (+23 yr) would require +6.44 SD.",
-    "proved": "Mortality-and-Reserve Ceiling Theorem (M5): extreme resilience mathematically requires a true slope-reducing biological decoupling shield sigma_min >= 73.7% (APOE3ch) and >= 69.7% (RELN-COLBOS). Normal 20-30% late-life 'resilience' is a mixture of competing mortality (1-exp(-mu*L)), sparse follow-up masking, reserve, and low co-pathology.",
-    "real_human_data": "In real 3-wave DLBS (N=207), 30.3% (44/145) of adults who looked 'stable/resilient' at Wave 2 declined by Wave 3 \u2014 proving sparse follow-up substantially inflates apparent resilience.",
-    "still_open": "Whether non-genetic sporadic 'resilient' seniors carry a unified molecular decoupling shield (e.g., preserved astrocytic glutamate/lipid buffering + intact microglial homeostasis) measurable in blood/CSF before death."
+    "inconsistent": "Pure baseline cognitive reserve (R2) alone appears incompatible with extreme resilience delays under linear progression: APOE3ch (+28 yr) would require +7.84 SD baseline cognition and RELN-COLBOS (+23 yr) +6.44 SD.",
+    "model_finding": "Mortality-and-Reserve Ceiling (M5): across progression-curve families (p in [0.7, 1.5]), modeled slope-reduction bounds span 60.7\u201386.5% for APOE3ch (linear: 73.7%) and 56.6\u201383.3% for RELN-COLBOS (linear: 69.7%).",
+    "real_human_data": "In real 3-wave DLBS (N=207), 30.3% (44/145) of adults who appeared stable at Wave 2 declined by Wave 3 \u2014 indicating sparse follow-up inflates apparent resilience.",
+    "still_open": "Whether non-genetic sporadic resilient seniors share a measurable molecular slope-reducing shield before death."
   }
 }

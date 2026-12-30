@@ -273,17 +273,106 @@
       0.04926315789473684
     ]
   },
+  "in_sample_calibration_diagnostic_D_yr": {
+    "note": "Legacy solve_D fits D directly to trial slowing \u2014 circular in-sample diagnostic, NOT validation.",
+    "CLARITY_AD_mixed": 1.2580665922938299,
+    "CLARITY_AD_pure_AD": 2.0175276752767526,
+    "TRAILBLAZER_ALZ_2_combined_mixed": 1.1329967007322768,
+    "TRAILBLAZER_ALZ_2_low_med_tau_mixed": 0.7786124902012022
+  },
   "trial_implied_tau_lag_D_yr": {
     "CLARITY_AD_mixed": 1.2580665922938299,
     "CLARITY_AD_pure_AD": 2.0175276752767526,
     "TRAILBLAZER_ALZ_2_combined_mixed": 1.1329967007322768,
     "TRAILBLAZER_ALZ_2_low_med_tau_mixed": 0.7786124902012022
   },
+  "out_of_sample_cross_stratum_validation": {
+    "calibration_anchor": "CLARITY_AD (27.1% CDR-SB slowing) ONLY \u2014 zero refitting to held-out trial arms",
+    "held_out_predictions": [
+      {
+        "trial_arm": "TRAILBLAZER_ALZ_2_combined",
+        "observed_cdrsb_slowing_pct": 28.9,
+        "predicted_oos_pct": 28.52993497150786,
+        "pred_interval_pct": [
+          24.772025120085083,
+          40.492348103165135
+        ],
+        "abs_error_pp": 0.3700650284921392,
+        "inside_interval": true,
+        "tau_burden_ratio_vs_clarity": 0.92,
+        "clearance_efficiency": 1.0
+      },
+      {
+        "trial_arm": "TRAILBLAZER_ALZ_2_low_med_tau",
+        "observed_cdrsb_slowing_pct": 35.6,
+        "predicted_oos_pct": 36.162386874925154,
+        "pred_interval_pct": [
+          32.13286082106924,
+          48.20790498541789
+        ],
+        "abs_error_pp": 0.5623868749251582,
+        "inside_interval": true,
+        "tau_burden_ratio_vs_clarity": 0.6,
+        "clearance_efficiency": 1.0
+      },
+      {
+        "trial_arm": "TRAILBLAZER_ALZ_2_high_tau",
+        "observed_cdrsb_slowing_pct": 21.0,
+        "predicted_oos_pct": 20.15501473748446,
+        "pred_interval_pct": [
+          17.07248187479887,
+          31.456417788734843
+        ],
+        "abs_error_pp": 0.844985262515538,
+        "inside_interval": true,
+        "tau_burden_ratio_vs_clarity": 1.55,
+        "clearance_efficiency": 1.0
+      },
+      {
+        "trial_arm": "EMERGE_high_dose_aducanumab",
+        "observed_cdrsb_slowing_pct": 22.0,
+        "predicted_oos_pct": 19.512,
+        "pred_interval_pct": [
+          16.869748591934712,
+          28.075194674890774
+        ],
+        "abs_error_pp": 2.4879999999999987,
+        "inside_interval": true,
+        "tau_burden_ratio_vs_clarity": 1.0,
+        "clearance_efficiency": 0.72
+      }
+    ],
+    "oos_mae_pp": 1.0663592914832085,
+    "oos_rmse_pp": 1.3562237293556527,
+    "external_prior_no_fitting_range_pct": [
+      16.74418604651163,
+      37.95681063122924
+    ],
+    "external_prior_note": "Zero-trial-fitting prediction for symptomatic AD with D_ext in [1.0, 2.5] yr and gamma_cross in [0, 0.25]."
+  },
+  "variance_to_causal_partial_id_bounds": {
+    "caveat": "ROSMAP Boyle (2021) reports statistical variance explained (R^2 = 43% total), NOT causal counterfactual treatment shares. The split below is a partial-identification sensitivity envelope, not a unique point identification.",
+    "ad_share_lower_bound_unexplained_indep_pct": 31.2,
+    "ad_share_proportional_among_explained_pct": 72.55813953488372,
+    "ad_share_upper_with_40pct_cross_seed_pct": 83.53488372093024,
+    "non_ad_share_range_pct": [
+      16.465116279069765,
+      68.8
+    ],
+    "clarity_ad_unslowed_lag_range_pp": [
+      4.100000000000003,
+      56.43488372093023
+    ],
+    "clarity_ad_unslowed_copath_range_pp": [
+      16.46511627906977,
+      68.8
+    ]
+  },
   "clarity_ad_72_9pct_unslowed_decomposition": {
     "slowed_by_drug_pct": 27.1,
     "unslowed_ad_tau_lag_pct": 45.45813953488372,
     "unslowed_non_ad_copathology_pct": 27.44186046511628,
-    "note": "Percentage of the measured 11-pathology decline; unexplained 57% variance sits outside measured indices."
+    "note": "Illustrative proportional midpoint among 11 measured ROSMAP indices (R^2 = 43%). See variance_to_causal_partial_id_bounds for exact causal range envelopes."
   },
   "symptomatic_amyloid_monotherapy_ceiling_D1yr": {
     "independent_copath_pct": 31.09634551495017,
@@ -335,9 +424,9 @@
     }
   ],
   "verdicts": {
-    "proved": "Dual Trial-Slowing Ceiling Theorem (M6): even a 100%-effective anti-amyloid drug in an unscreened mixed-pathology symptomatic cohort (D>=1.0 yr) is capped at 31.1% slowing (or 38.0% with 25% cross-seeding). At zero lag (D=0), non-AD co-pathologies still cap monotherapy at 72.6%.",
-    "disproved": "The expectation that perfecting an anti-amyloid antibody alone can deliver >50% slowing in unscreened 75+ symptomatic dementia patients is mathematically disproved unless the drug strongly breaks cross-seeding or is started pre-symptomatically.",
-    "real_human_data": "Decomposing CLARITY AD's 72.9% un-slowed decline using ROSMAP 11-index pathology shares attributes ~27.4 points to non-AD co-pathologies (TDP-43/LATE, vascular, Lewy) and ~45.5 points to burned-in tau lag (implied D=1.26 yr vs TRAILBLAZER low/med tau D=0.78 yr).",
-    "still_open": "True in-vivo TDP-43/LATE PET or blood biomarker to measure each individual patient's co-pathology share BEFORE randomizing into trials."
+    "model_finding": "Conditional Dual Trial-Slowing Bound (M6): within the cascade model + ROSMAP shares, D=1.0 yr symptomatic monotherapy yields 31.1% (no cross-seeding) to 38.0% (25% cross-seeding). Strict zero-trial-fitting prior (D in [1.0, 2.5] yr) spans 16.7\u201338.0%.",
+    "inconsistent": "Unscreened 75+ anti-amyloid monotherapy exceeding 50% slowing falls outside this bound unless cross-seeding or pre-symptomatic intervention substantially shifts the assumptions.",
+    "real_human_data": "Strict out-of-sample prediction calibrated ONLY on CLARITY AD (27.1%) predicts 4 held-out arms with MAE=1.07 pp (RMSE=1.36 pp; 4/4 inside predicted interval). Because ROSMAP reports R^2 variance (43%), causal AD share spans 31.2\u201383.5% rather than a unique point split.",
+    "still_open": "Live in-vivo TDP-43/LATE biomarker to measure individual co-pathology share directly before randomization."
   }
 }

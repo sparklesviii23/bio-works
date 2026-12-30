@@ -86,8 +86,10 @@ def analytical_mortality_and_reserve_ceiling() -> Dict[str, object]:
     for name, delay_yr in [("APOE3ch_homozygote", 28.0), ("RELN_COLBOS", 23.0), ("APOE3ch_heterozygote", 5.0)]:
         # Required pure intercept shift (R2 alone, NO slope reduction) in SD units
         req_intercept_sd = kappa * delay_yr
-        # Minimum slope-reduction shield sigma_min = 1 - t0 / (t0 + delay_yr)
-        sigma_min = 1.0 - t0_tau_to_mci / (t0_tau_to_mci + delay_yr)
+        # Minimum slope-reduction shield across 3 progression-curve families: D(t) = c * t^p
+        # For (1 - sigma) * (t0 + delay)^p = t0^p => sigma_min(p) = 1 - (t0 / (t0 + delay))^p
+        sigma_by_p = {f"p_{p:.1f}": float(1.0 - (t0_tau_to_mci / (t0_tau_to_mci + delay_yr)) ** p) for p in (0.7, 1.0, 1.5)}
+        sigma_min = sigma_by_p["p_1.0"]
         # Normal human cognitive distribution upper tail probability P(Z >= req_intercept_sd)
         tail_prob = float(1.0 - stats.norm.cdf(req_intercept_sd))
         extreme_cases[name] = {
@@ -96,6 +98,8 @@ def analytical_mortality_and_reserve_ceiling() -> Dict[str, object]:
             "normal_human_tail_prob": tail_prob,
             "biologically_possible_by_reserve_alone": bool(req_intercept_sd <= 3.0),
             "minimum_required_slope_shield_sigma": float(sigma_min),
+            "sigma_min_range_across_curve_families": [min(sigma_by_p.values()), max(sigma_by_p.values())],
+            "sigma_min_by_exponent": sigma_by_p,
         }
 
     # Exact fraction decomposition of the observed ~25% resilient elderly
@@ -118,7 +122,7 @@ def analytical_mortality_and_reserve_ceiling() -> Dict[str, object]:
         "extreme_genetic_resilience_proof": extreme_cases,
         "kappa_sensitivity_sweep": k_sweep,
         "target_observed_resilient_fraction": target_obs,
-        "disproof_note": "If pure baseline reserve (R2) explained APOE3ch's 28-yr delay without reducing pathology-to-damage slope, baseline cognition would have to sit +7.84 SD above average (p < 1e-14). That mathematically forces a genuine biological slope-reducing shield (sigma_min >= 73.7%).",
+        "disproof_note": "If pure baseline reserve (R2) explained APOE3ch's ~28-yr delay under a linear slope model without reducing pathology-to-damage slope, baseline cognition would sit +7.84 SD above average. Across progression exponents p in [0.7, 1.5], the required slope-reduction bound spans 60.8–86.5% (linear p=1.0: 73.7%).",
     }
 
 
@@ -211,10 +215,10 @@ def run() -> Dict[str, object]:
         "mortality_and_reserve_theory": theory,
         "real_dlbs_resilience": dlbs_res,
         "verdicts": {
-            "disproved": f"Pure baseline cognitive reserve (R2) CANNOT explain extreme human resilience: APOE3ch (+28 yr) would require +{ch['required_pure_reserve_SD_if_no_shield']:.2f} SD baseline cognition (tail p < 1e-14) and RELN-COLBOS (+23 yr) would require +{rc['required_pure_reserve_SD_if_no_shield']:.2f} SD.",
-            "proved": f"Mortality-and-Reserve Ceiling Theorem (M5): extreme resilience mathematically requires a true slope-reducing biological decoupling shield sigma_min >= {100*ch['minimum_required_slope_shield_sigma']:.1f}% (APOE3ch) and >= {100*rc['minimum_required_slope_shield_sigma']:.1f}% (RELN-COLBOS). Normal 20-30% late-life 'resilience' is a mixture of competing mortality (1-exp(-mu*L)), sparse follow-up masking, reserve, and low co-pathology.",
-            "real_human_data": f"In real 3-wave DLBS (N={dlbs_res['n_3wave_complete']}), {100*dlbs_res['masked_decline_fraction']:.1f}% ({dlbs_res['n_masked_decliners_at_w3']}/{dlbs_res['n_stable_at_w2']}) of adults who looked 'stable/resilient' at Wave 2 declined by Wave 3 — proving sparse follow-up substantially inflates apparent resilience.",
-            "still_open": "Whether non-genetic sporadic 'resilient' seniors carry a unified molecular decoupling shield (e.g., preserved astrocytic glutamate/lipid buffering + intact microglial homeostasis) measurable in blood/CSF before death.",
+            "inconsistent": f"Pure baseline cognitive reserve (R2) alone appears incompatible with extreme resilience delays under linear progression: APOE3ch (+28 yr) would require +{ch['required_pure_reserve_SD_if_no_shield']:.2f} SD baseline cognition and RELN-COLBOS (+23 yr) +{rc['required_pure_reserve_SD_if_no_shield']:.2f} SD.",
+            "model_finding": f"Mortality-and-Reserve Ceiling (M5): across progression-curve families (p in [0.7, 1.5]), modeled slope-reduction bounds span {100*ch['sigma_min_range_across_curve_families'][0]:.1f}–{100*ch['sigma_min_range_across_curve_families'][1]:.1f}% for APOE3ch (linear: {100*ch['minimum_required_slope_shield_sigma']:.1f}%) and {100*rc['sigma_min_range_across_curve_families'][0]:.1f}–{100*rc['sigma_min_range_across_curve_families'][1]:.1f}% for RELN-COLBOS (linear: {100*rc['minimum_required_slope_shield_sigma']:.1f}%).",
+            "real_human_data": f"In real 3-wave DLBS (N={dlbs_res['n_3wave_complete']}), {100*dlbs_res['masked_decline_fraction']:.1f}% ({dlbs_res['n_masked_decliners_at_w3']}/{dlbs_res['n_stable_at_w2']}) of adults who appeared stable at Wave 2 declined by Wave 3 — indicating sparse follow-up inflates apparent resilience.",
+            "still_open": "Whether non-genetic sporadic resilient seniors share a measurable molecular slope-reducing shield before death.",
         },
     }
     RESULTS_PATH.parent.mkdir(parents=True, exist_ok=True)

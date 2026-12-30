@@ -2549,6 +2549,12 @@
       0.014047711468378592
     ]
   },
+  "silent_period_mc_sensitivity": {
+    "n_valid_draws": 187,
+    "median_yr": 25.31174312627615,
+    "p05_yr": 23.42230037017705,
+    "p95_yr": 28.20945885899826
+  },
   "real_dlbs_test": {
     "n_cross_sectional_w1": 295,
     "n_longitudinal_w1_w2": 180,
@@ -2586,6 +2592,32 @@
       "levene_p": 7.969523332232068e-06,
       "n_under55": 68,
       "n_65plus": 161
+    },
+    "rival_non_tipping_nulls": {
+      "R2_heterogeneous_exponential_no_bifurcation": {
+        "median_var_ratio_65plus_vs_under55": 55.59264609293187,
+        "p05_var_ratio": 24.92123630550433,
+        "p95_var_ratio": 196.2198236225247,
+        "note": "Simple heterogeneous exponential growth with no tipping point also produces a large cross-sectional variance surge."
+      },
+      "R3_gmm_65plus_1comp_vs_2comp": {
+        "bic_1comp": -89.88984974441709,
+        "bic_2comp": -236.9202695015229,
+        "delta_bic_1_minus_2": 147.03041975710582,
+        "comp_means": [
+          1.037897324849431,
+          1.4169190780441188
+        ],
+        "comp_weights": [
+          0.7925930355294718,
+          0.2074069644705282
+        ],
+        "skewness_65plus": 1.7169451617045313,
+        "pearson_kurtosis_65plus": 5.134293204008058,
+        "sarle_bimodality_coeff": 0.7689277825463282,
+        "sarle_threshold_bimodal": 0.555
+      },
+      "identifiability_caveat": "Cross-sectional variance growth alone cannot distinguish a dynamical saddle-node tipping point from heterogeneous accumulation rates."
     },
     "positivity_cutoff_suvr": 1.11,
     "by_decade": [
@@ -3228,9 +3260,9 @@
     ]
   },
   "verdicts": {
-    "proved": "Clearance-saturation saddle-node bifurcation produces universal T_ghost ~ (V_c - V_eff)^(-1/2) preclinical slowing from gradual midlife clearance decline.",
-    "disproved": "Isolated mild transient infection pulses CANNOT trigger AD in a healthy high-clearance brain (they decay back below the separatrix A_sep); they only tip a brain already near V_c or under catastrophic supercritical load.",
-    "real_human_data": "In real DLBS (N=295), age-vs-amyloid SUVR shows a massive bifurcation variance surge (23.66x higher variance in 65+ vs <55, Levene p=7.97e-06; positivity 0% -> 8.5% -> 18.8% -> 29.5% -> 38.1%). The mean-only sigmoid did not beat linear (delta AIC=-3.04, p=0.624) precisely because only a subpopulation tips onto the upper branch.",
-    "still_open": "Whether individual human brains tip via primary loss of glymphatic/sleep efflux vs. BBB efflux vs. microglial overload requires longitudinal multi-modal pre-amyloid tracking."
+    "model_finding": "Within the clearance-saturation ODE, saddle-node slowing obeys T_ghost ~ (V_c - V_eff)^(-1/2). Under \u00b130% parameter jitter, the modeled silent buildup spans 23.4\u201328.2 yr (median 25.3 yr; baseline 16.6 yr).",
+    "inconsistent": "Isolated mild transient infection pulses decay back below the separatrix A_sep in a healthy high-clearance model brain and only tip near V_c or under supercritical load.",
+    "real_human_data": "In real DLBS (N=295), 65+ amyloid variance is 23.66x <55 (Levene p=7.97e-06). However, a rival non-bifurcation heterogeneous exponential model (R2) also produces a 55.6x surge (5\u201395%: 24.9\u2013196.2x), and 65+ 2-component GMM \u0394BIC=147.0. Cross-sectional variance alone cannot separate a bifurcation from heterogeneous growth rates.",
+    "still_open": "Longitudinal dense-sampled pre-amyloid trajectories are required to separate saddle-node critical slowing from heterogeneous exponential accumulation."
   }
 }

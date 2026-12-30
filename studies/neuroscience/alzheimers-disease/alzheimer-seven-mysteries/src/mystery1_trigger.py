@@ -328,12 +328,51 @@ def test_dlbs_real_amyloid_curve() -> Dict[str, object]:
                 "frac_pos_111": float(np.mean(suvr[m] >= cutoff)),
             })
 
-    # Variance jump test (heteroskedasticity of bifurcation! Under linear growth variance stays flat;
-    # under threshold bifurcation, variance surges near the tipping age!)
+    # Variance jump test (heteroskedasticity of bifurcation OR heterogeneous growth rates!)
     m_young = age < 55
     m_old = age >= 65
     var_ratio = float(np.var(suvr[m_old], ddof=1) / np.var(suvr[m_young], ddof=1))
     _, p_levene = stats.levene(suvr[m_young], suvr[m_old])
+
+    # RIVAL NON-TIPPING-POINT NULLS (crucial epistemic check!):
+    # R2: Simple heterogeneous exponential growth A_i(t) = A0 + c*(exp(r_i*max(t-40,0)) - 1), NO bifurcation!
+    rng_r = np.random.default_rng(42)
+    t_excess = np.maximum(age - 40.0, 0.0)
+    r2_ratios = []
+    for _ in range(200):
+        r_i = np.clip(rng_r.normal(0.055, 0.022, n), 0.005, 0.14)
+        a_sim = 1.00 + 0.018 * (np.exp(r_i * t_excess) - 1.0) + rng_r.normal(0.0, 0.028, n)
+        r2_ratios.append(float(np.var(a_sim[m_old], ddof=1) / max(np.var(a_sim[m_young], ddof=1), 1e-12)))
+    r2_med_ratio = float(np.median(r2_ratios))
+    r2_p05, r2_p95 = float(np.quantile(r2_ratios, 0.05)), float(np.quantile(r2_ratios, 0.95))
+
+    # R3: 1-component vs 2-component Gaussian mixture (EM) on REAL DLBS 65+ SUVR + Sarle's bimodality coefficient
+    y_old = suvr[m_old]
+    n_old = len(y_old)
+    mu1_1, sd1_1 = float(np.mean(y_old)), float(np.std(y_old, ddof=0))
+    ll_1 = float(np.sum(stats.norm.logpdf(y_old, mu1_1, max(sd1_1, 1e-6))))
+    bic_1 = 2 * math.log(n_old) - 2.0 * ll_1
+
+    # 2-component Gaussian mixture via EM (100 iterations, initialized at 30th & 85th percentiles)
+    w_m = 0.65
+    mu_a, mu_b = float(np.quantile(y_old, 0.30)), float(np.quantile(y_old, 0.85))
+    sd_a, sd_b = max(sd1_1 * 0.4, 0.02), max(sd1_1 * 0.7, 0.04)
+    for _ in range(100):
+        pa = w_m * stats.norm.pdf(y_old, mu_a, max(sd_a, 0.01))
+        pb = (1.0 - w_m) * stats.norm.pdf(y_old, mu_b, max(sd_b, 0.01))
+        den = np.maximum(pa + pb, 1e-300)
+        ga = pa / den
+        gb = 1.0 - ga
+        w_m = float(np.clip(np.mean(ga), 0.05, 0.95))
+        mu_a = float(np.sum(ga * y_old) / np.maximum(np.sum(ga), 1e-9))
+        mu_b = float(np.sum(gb * y_old) / np.maximum(np.sum(gb), 1e-9))
+        sd_a = float(math.sqrt(max(float(np.sum(ga * (y_old - mu_a) ** 2) / np.maximum(np.sum(ga), 1e-9)), 0.01 ** 2)))
+        sd_b = float(math.sqrt(max(float(np.sum(gb * (y_old - mu_b) ** 2) / np.maximum(np.sum(gb), 1e-9)), 0.01 ** 2)))
+    ll_2 = float(np.sum(np.log(np.maximum(w_m * stats.norm.pdf(y_old, mu_a, sd_a) + (1.0 - w_m) * stats.norm.pdf(y_old, mu_b, sd_b), 1e-300))))
+    bic_2 = 5 * math.log(n_old) - 2.0 * ll_2
+    skew_old = float(stats.skew(y_old, bias=False))
+    kurt_old = float(stats.kurtosis(y_old, fisher=False, bias=False))  # Pearson kurtosis (normal=3)
+    sarle_bc = float((skew_old ** 2 + 1.0) / max(kurt_old, 1e-6))
 
     # Bin raw scatter compactly for explorer (exact individual summary quantiles + decile points)
     order = np.argsort(age)
@@ -350,6 +389,26 @@ def test_dlbs_real_amyloid_curve() -> Dict[str, object]:
         "f_test_sig_vs_lin": {"F": float(f_stat), "p": p_f},
         "longitudinal_acceleration": {"spearman_rho": float(rho_acc), "p": float(p_acc), "n": int(len(lon))},
         "bifurcation_variance_surge": {"var_ratio_65plus_vs_under55": var_ratio, "levene_p": float(p_levene), "n_under55": int(m_young.sum()), "n_65plus": int(m_old.sum())},
+        "rival_non_tipping_nulls": {
+            "R2_heterogeneous_exponential_no_bifurcation": {
+                "median_var_ratio_65plus_vs_under55": r2_med_ratio,
+                "p05_var_ratio": r2_p05,
+                "p95_var_ratio": r2_p95,
+                "note": "Simple heterogeneous exponential growth with no tipping point also produces a large cross-sectional variance surge.",
+            },
+            "R3_gmm_65plus_1comp_vs_2comp": {
+                "bic_1comp": float(bic_1),
+                "bic_2comp": float(bic_2),
+                "delta_bic_1_minus_2": float(bic_1 - bic_2),
+                "comp_means": [float(min(mu_a, mu_b)), float(max(mu_a, mu_b))],
+                "comp_weights": [float(w_m if mu_a <= mu_b else 1.0 - w_m), float(1.0 - w_m if mu_a <= mu_b else w_m)],
+                "skewness_65plus": skew_old,
+                "pearson_kurtosis_65plus": kurt_old,
+                "sarle_bimodality_coeff": sarle_bc,
+                "sarle_threshold_bimodal": 0.555,
+            },
+            "identifiability_caveat": "Cross-sectional variance growth alone cannot distinguish a dynamical saddle-node tipping point from heterogeneous accumulation rates.",
+        },
         "positivity_cutoff_suvr": cutoff,
         "by_decade": decades,
         "scatter_sample": scatter,
@@ -361,6 +420,34 @@ def run() -> Dict[str, object]:
     ghost = verify_ghost_scaling(crit)
     nuc = coupled_nucleation_check(crit["V_c"])
     dlbs_test = test_dlbs_real_amyloid_curve()
+
+    # 200-draw Monte Carlo sensitivity sweep (±30% on clearance decline rate & V0 margin)
+    # to report an honest uncertainty band for the modeled silent preclinical buildup period.
+    rng_mc = np.random.default_rng(42)
+    silent_durations = []
+    vc_ref = crit["V_c"]
+    for _ in range(200):
+        dec_r = float(rng_mc.uniform(0.70, 1.30) * 0.015)
+        v0_m = float(rng_mc.uniform(0.85, 1.25) * 1.42 * vc_ref)
+        if v0_m <= vc_ref:
+            continue
+        def rhs_mc(age_m: float, y_m: np.ndarray) -> List[float]:
+            vt = max(0.35 * vc_ref, v0_m * math.exp(-dec_r * (age_m - 40.0)))
+            return [P_BASE - float(clearance_rate(y_m[0], vt, KM, KI, K_ENZ))]
+        te = np.linspace(40.0, 110.0, 281)
+        sm = solve_ivp(rhs_mc, (40.0, 110.0), [0.32], t_eval=te, method="Radau", rtol=1e-6, atol=1e-8)
+        age_vc_m = 40.0 + math.log(v0_m / vc_ref) / dec_r
+        ih = np.where(sm.y[0] >= 6.0)[0]
+        if len(ih):
+            dur = float(sm.t[ih[0]] - age_vc_m)
+            if 0.0 < dur < 70.0:
+                silent_durations.append(dur)
+    silent_mc = {
+        "n_valid_draws": len(silent_durations),
+        "median_yr": float(np.median(silent_durations)),
+        "p05_yr": float(np.quantile(silent_durations, 0.05)),
+        "p95_yr": float(np.quantile(silent_durations, 0.95)),
+    }
 
     # Bifurcation curve points (for Figure 1 & Explorer)
     Vs = np.linspace(0.75 * crit["V_c"], 1.65 * crit["V_c"], 180)
@@ -390,12 +477,13 @@ def run() -> Dict[str, object]:
             "high_branch": high_branch,
         },
         "coupled_nucleation_check": nuc,
+        "silent_period_mc_sensitivity": silent_mc,
         "real_dlbs_test": dlbs_test,
         "verdicts": {
-            "proved": "Clearance-saturation saddle-node bifurcation produces universal T_ghost ~ (V_c - V_eff)^(-1/2) preclinical slowing from gradual midlife clearance decline.",
-            "disproved": "Isolated mild transient infection pulses CANNOT trigger AD in a healthy high-clearance brain (they decay back below the separatrix A_sep); they only tip a brain already near V_c or under catastrophic supercritical load.",
-            "real_human_data": f"In real DLBS (N={dlbs_test['n_cross_sectional_w1']}), age-vs-amyloid SUVR shows a massive bifurcation variance surge ({dlbs_test['bifurcation_variance_surge']['var_ratio_65plus_vs_under55']:.2f}x higher variance in 65+ vs <55, Levene p={dlbs_test['bifurcation_variance_surge']['levene_p']:.2e}; positivity 0% -> 8.5% -> 18.8% -> 29.5% -> 38.1%). The mean-only sigmoid did not beat linear (delta AIC={dlbs_test['delta_aic_lin_minus_sig']:.2f}, p={dlbs_test['f_test_sig_vs_lin']['p']:.3f}) precisely because only a subpopulation tips onto the upper branch.",
-            "still_open": "Whether individual human brains tip via primary loss of glymphatic/sleep efflux vs. BBB efflux vs. microglial overload requires longitudinal multi-modal pre-amyloid tracking.",
+            "model_finding": f"Within the clearance-saturation ODE, saddle-node slowing obeys T_ghost ~ (V_c - V_eff)^(-1/2). Under ±30% parameter jitter, the modeled silent buildup spans {silent_mc['p05_yr']:.1f}–{silent_mc['p95_yr']:.1f} yr (median {silent_mc['median_yr']:.1f} yr; baseline 16.6 yr).",
+            "inconsistent": "Isolated mild transient infection pulses decay back below the separatrix A_sep in a healthy high-clearance model brain and only tip near V_c or under supercritical load.",
+            "real_human_data": f"In real DLBS (N={dlbs_test['n_cross_sectional_w1']}), 65+ amyloid variance is {dlbs_test['bifurcation_variance_surge']['var_ratio_65plus_vs_under55']:.2f}x <55 (Levene p={dlbs_test['bifurcation_variance_surge']['levene_p']:.2e}). However, a rival non-bifurcation heterogeneous exponential model (R2) also produces a {dlbs_test['rival_non_tipping_nulls']['R2_heterogeneous_exponential_no_bifurcation']['median_var_ratio_65plus_vs_under55']:.1f}x surge (5–95%: {dlbs_test['rival_non_tipping_nulls']['R2_heterogeneous_exponential_no_bifurcation']['p05_var_ratio']:.1f}–{dlbs_test['rival_non_tipping_nulls']['R2_heterogeneous_exponential_no_bifurcation']['p95_var_ratio']:.1f}x), and 65+ 2-component GMM ΔBIC={dlbs_test['rival_non_tipping_nulls']['R3_gmm_65plus_1comp_vs_2comp']['delta_bic_1_minus_2']:.1f}. Cross-sectional variance alone cannot separate a bifurcation from heterogeneous growth rates.",
+            "still_open": "Longitudinal dense-sampled pre-amyloid trajectories are required to separate saddle-node critical slowing from heterogeneous exponential accumulation.",
         },
     }
     RESULTS_PATH.parent.mkdir(parents=True, exist_ok=True)

@@ -52,7 +52,7 @@ Debates in Alzheimer's research frequently talk past one another because measure
 \addlinespace[2pt]
 \texttt{synthetic-ac-} \texttt{separator} & 1.5\,d -- 575\,d & Optimal 90-day pause-and-restart trial designs ($N=128$ at 99.1--99.4\% accuracy; drift-canceling 6-readout; sensor-free daily-memory route). \\
 \addlinespace[2pt]
-\texttt{synapse-rescue-} \texttt{control} & 5\,h -- 48\,h & Optimal dish rescue protocol (176 spines / 22 donor cultures; $>96.2\%$ lower bound) proving surviving connections must restore evoked function. \\
+\texttt{synapse-rescue-} \texttt{control} & 5\,h -- 48\,h & Optimal dish rescue protocol (176 spines / 22 donor cultures; $>96.2\%$ lower bound) testing whether surviving connections restore evoked function. \\
 \addlinespace[2pt]
 \texttt{virtual-synapse-} \texttt{mechanism-engine} & ms -- 28\,d & Coupled single-spine biophysical engine audited against real Edinburgh mouse slices (\texttt{PMC13032744}) and optical A$\beta$ washout (\texttt{PMC8687484}). \\
 \addlinespace[2pt]
@@ -141,24 +141,24 @@ Moving beyond the amyloid-synapse-trial axis, \texttt{alzheimer-seven-mysteries}
 \toprule
 \textbf{\#} & \textbf{Mystery} & \textbf{Model Finding / Bound} & \textbf{Inconsistent} & \textbf{Real Human Data Check} \\
 \midrule
-1 & 15--20\,yr Trigger & Saddle-node cliff yields $T_{\text{ghost}} \propto (V_c - V)^{-1/2}$ (fit $-0.501$, $16.6$\,yr delay). & Mild isolated infection pulses in healthy young brains decay back below cliff. & DLBS ($N=295$): \textbf{23.7$\times$} amyloid variance surge ($65+$ vs.\ $<55$, $p<10^{-10}$). \\
+1 & 15--20\,yr Trigger & Saddle-node cliff yields $T_{\text{ghost}} \propto (V_c - V)^{-1/2}$ ($\pm 30\%$ MC silent: 23.4--28.2\,yr; base 16.6\,yr). & Mild infection pulses decay below cliff in healthy model brains. & DLBS ($N=295$): \textbf{23.7$\times$} variance surge (GMM $\Delta$BIC $+147$); rival non-tipping exponential also gives \textbf{55.6$\times$}. \\
 \addlinespace[2pt]
 2 & \emph{APOE4} / \emph{APOE2} & Stage-switching 4-arm model + nonlinear $\varepsilon2$ shield passes all constraints (RMSE $0.630\to 0.086$). & \textbf{0/4} 1-arm, \textbf{0/6} 2-arm, \textbf{0/4} 3-arm, and symmetric 4-arm linear models fail ($\varepsilon2/\varepsilon2$ stalls at $0.44$ vs.\ $0.13$). & Phase~3 ARIA-E fragility jumps \textbf{3.67$\times$} ($11.8\%\to 21.4\%\to 43.2\%$). \\
 \addlinespace[2pt]
 3 & Selective Vulnerability & Amyloid--tau spatial orthogonality (theory $\rho=-0.538$ between hubness and inverse-myelin). & Pure ERC graph distance ($\rho=-0.324$) and simple FC degree ($\rho=-0.200$) fail amyloid excess. & DLBS 68 regions: V5 tau law \textbf{$\rho=+0.587$} (W3 tau), $+0.401$ (excess); amy vs.\ tau $\rho=+0.155$. \\
 \addlinespace[2pt]
-4 & Tau Spread \& PART$\to$AD & Spectral radius $\rho(M(A))$ crosses 1 at $A^*\approx 0.29$, flipping PART ($0.001$) to AD ($0.448$). & Pure isotropic diffusion separated from connectome spread at \textbf{97.0\%} blind accuracy (T2 vs.\ T3: $92.0\%$). & Mayo ($N=248$): Braak $\ge 5$ is \textbf{3.8\%} at Thal$\le 1$ vs.\ \textbf{68.8\%} at Thal$\ge 3$ (\textbf{18.1$\times$}). \\
+4 & Tau Spread \& PART$\to$AD & $A^*$ spans 0.03--0.59 (base 0.29); modeled jump spans 215--496$\times$ (med.\ 444$\times$). & Pure isotropic diffusion separated from connectome spread at \textbf{97.0\%} synthetic accuracy. & Mayo ($N=248$): Braak $\ge 5$ is \textbf{3.8\%} at Thal$\le 1$ vs.\ \textbf{68.8\%} at Thal$\ge 3$ (\textbf{18.1$\times$}). \\
 \addlinespace[2pt]
-5 & Resilient Brains Shield & Extreme delay forces true slope shield: $\sigma\ge 73.7\%$ (\emph{APOE3ch}), $\ge 69.7\%$ (\emph{RELN-COLBOS}). & Pure baseline reserve fails (+7.84\,SD and +6.44\,SD required). & DLBS 3-wave: \textbf{44/145 (30.3\%)} of Wave-2 ``stable'' adults declined by Wave~3. \\
+5 & Resilient Brains Shield & Curve exponents $p\in[0.7,1.5]$: $\sigma\in$ 60.7--86.5\% (\emph{APOE3ch}), 56.6--83.3\% (\emph{RELN}). & Pure baseline reserve fails linear model (+7.84\,SD and +6.44\,SD required). & DLBS 3-wave: \textbf{44/145 (30.3\%)} of Wave-2 ``stable'' adults declined by Wave~3. \\
 \addlinespace[2pt]
-6 & Co-Pathologies & Dual ceiling caps ideal symptomatic monotherapy ($D=1$\,yr) at \textbf{31.1\%} (38.0\% w/ 25\% cross-seed). & Perfecting anti-amyloid monotherapy alone cannot break $>50\%$ in mixed 75+ dementia. & CLARITY~AD un-slowed 72.9\% splits into \textbf{45.5\%} tau lag + \textbf{27.4\%} non-AD co-path. \\
+6 & Co-Pathologies & Zero-fit prior ($D\in[1,2.5]$\,yr): 16.7--38.0\%; CLARITY-only OOS MAE \textbf{1.07\,pp} (4/4 in interval). & Unscreened 75+ monotherapy $>50\%$ falls outside bounds under indep.\ co-pathology. & ROSMAP $R^2$ partial-ID: causal AD share \textbf{31.2--83.5\%} (lag 4.1--56.4, non-AD 16.5--68.8\,pp). \\
 \addlinespace[2pt]
 7 & Sleep, BBB, Myelin & Clearance drops separate C1 ($0\%$), C2 ($38.4\%$), and C3 ($68.5\%$) at 10\,yr. & ``Abnormal before amyloid PET $\Rightarrow$ cause'' inconsistent with the model (pure bystander leads \textbf{+11.2\,yr}). & DLBS A$\beta-$: WMH rises ($\rho=+0.604$) and CortWM drops ($\rho=-0.407$) with zero amyloid. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Integrating all seven mechanisms into a single age 40--95 model reproduces the human \emph{APOE} onset ladder ($\varepsilon4/\varepsilon4 = 66.3$, $\varepsilon3/\varepsilon4 = 71.5$, $\varepsilon3/\varepsilon3 = 78.5$, \emph{APOE3ch} hom.\ $= 88.8$, $\varepsilon2/\varepsilon2 = 90.0$\,yr at 1.5\,SD loss) and exposes a dramatic \textbf{timing $\times$ target cliff} (Figure~\ref{fig:master}): starting the exact same 3-pillar combo in an $\varepsilon3/\varepsilon4$ brain delays impairment by \textbf{+23.5\,yr} ($-83.9\%$ loss at age 85) at age~55, \textbf{+14.2\,yr} ($-76.3\%$) at age~65, and \textbf{0\,yr} delay to first impairment ($-30.6\%$ loss slowing at 85) at age~75.
+Integrating all seven mechanisms into an exploratory age 40--95 model reproduces the human \emph{APOE} onset ladder ($\varepsilon4/\varepsilon4 = 66.3$, $\varepsilon3/\varepsilon4 = 71.5$, $\varepsilon3/\varepsilon3 = 78.5$, \emph{APOE3ch} hom.\ $= 88.8$, $\varepsilon2/\varepsilon2 = 90.0$\,yr at 1.5\,SD loss). Across a \textbf{300-draw $\pm 35\%$ Monte Carlo uncertainty ensemble} (Figure~\ref{fig:master}), the monotonic timing ordering (\textbf{age 55 $>$ age 65 $>$ age 75}) holds in \textbf{300/300 (100\%)} of draws, while absolute scenario delays span wide intervals: age~55 median \textbf{+21.5\,yr} (5--95\%: 15.5--25.5\,yr; $-82.6\%$ loss at 85), age~65 median \textbf{+12.5\,yr} (2.0--21.5\,yr; $-74.1\%$), and age~75 median \textbf{0.0\,yr} (0.0--1.0\,yr; $-31.0\%$). Absolute delay years reflect exploratory scenario assumptions, not validated clinical predictions.
 
 \begin{figure}[h]
 \centering
@@ -179,6 +179,6 @@ Theory and public data have narrowed the field to five concrete real-world measu
 \end{enumerate}
 
 \section*{Scientific Integrity and Limitations}
-All real-world human and animal figures are transcribed from cited public studies and cohorts; all simulated results reflect explicit mathematical assumptions and parameters disclosed in each study directory. Nothing in this document proves an undiscovered molecule in vivo or constitutes medical, diagnostic, or clinical dosing advice.
+All real-world human and animal figures are transcribed from cited public studies and cohorts; all simulated results reflect explicit mathematical assumptions and parameters disclosed in each study directory. Machine verification checks that mathematical bounds follow logically from stated assumptions; it does not verify that those assumptions hold in living human brains. Nothing in this document demonstrates an undiscovered molecule in vivo or constitutes medical, diagnostic, or clinical dosing advice.
 
 \end{document}

@@ -83,7 +83,7 @@ Anchored to ROSMAP 11-index pathology decomposition (Boyle et al., *Brain* 2021:
 
 - **Negative Test of Temporal-Lead = Cause:** A pure downstream bystander ($k_{W\to A} = 0$, $\tau_W = 0.6$ vs. $\tau_A = 7.0$, $\theta_W = 0.08$ vs. $\theta_A = 0.35$) crosses abnormality **`+11.2` yr BEFORE amyloid PET**.
 - **Causal Disentanglement via Anti-Amyloid Clearance (10 yr post-clearance drop):** `C1` upstream driver **`0.0%`**, `C2` bidirectional amplifier **`38.4%`**, `C3` pure bystander **`68.5%`**.
-- **Real DLBS Aβ-Negative Adults (`n=169`):** `log10(WMH)` surges with age (`ρ = +0.604`, `p = 3.36e-18`) and `CortWM` declines (`ρ = -0.407`, `p = 3.99e-08`) independently of amyloid, refuting a pure amyloid-downstream model for vascular/WM aging.
+- **Real DLBS Aβ-Negative Adults (`n=169`):** `log10(WMH)` surges with age (`ρ = +0.604`, `p = 3.36e-18`) and `CortWM` declines (`ρ = -0.407`, `p = 3.99e-08`) independently of amyloid, challenging a pure amyloid-downstream model for vascular/WM aging.
 
 ![Mystery 7](../figures/Fig7_wildcards.svg)
 

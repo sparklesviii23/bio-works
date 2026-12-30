@@ -4,7 +4,7 @@
 
 Studies of RNA, the heart, blood, cancer and the brain, by Pomirleanu Vlad-Andrei. Each folder keeps the papers, proofs, data and programs of one study together, so the results can be checked.
 
-There are **28 studies**. They are machine-verified theoretical work using mathematics, simulations and public data. Nothing here is medical advice.
+There are **28 studies**. They are machine-verified theoretical work using mathematics, simulations and public data. Machine verification checks that mathematical bounds follow from their stated assumptions; it does not verify that those assumptions hold in living biology. Nothing here is medical advice.
 
 <h3 id="main-results"><img src=".github/assets/pixel/head-results.webp" width="100%" alt="Main results"></h3>
 

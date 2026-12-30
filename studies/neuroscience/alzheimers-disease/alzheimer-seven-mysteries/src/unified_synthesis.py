@@ -117,6 +117,85 @@ def simulate_lifespan(
     }
 
 
+def _mc_intervention_sensitivity(n_draws: int = 300, seed: int = 42) -> Dict[str, object]:
+    """300-draw multiplicative ±35% parameter uncertainty ensemble for APOE e3/e4 triple_combo.
+
+    Separates the robust qualitative TIMING PRINCIPLE (earlier > later) from uncertain point-year
+    predictions (which span a wide 5th–95th percentile interval).
+    """
+    rng = np.random.default_rng(seed)
+    vc = find_critical_V()["V_c"]
+    ages_check = [55.0, 65.0, 75.0]
+    delays: Dict[float, List[float]] = {a: [] for a in ages_check}
+    reds: Dict[float, List[float]] = {a: [] for a in ages_check}
+    rank_ok = 0
+
+    for _ in range(n_draws):
+        m_dec = float(rng.uniform(0.65, 1.35))
+        m_tau = float(rng.uniform(0.65, 1.35))
+        m_w = float(rng.uniform(0.65, 1.35))
+        m_cp = float(rng.uniform(0.65, 1.35))
+        m_tx = float(rng.uniform(0.65, 1.35))
+
+        def sim_draw(start_age: float, treated: bool) -> Dict[str, float]:
+            V0 = 1.24 * vc
+            def rhs_d(age: float, y: np.ndarray) -> List[float]:
+                A, Tm, Tn, W, D = [max(0.0, float(v)) for v in y]
+                on = treated and (age >= start_age)
+                a_clear = 1.65 * m_tx if on else 0.0
+                sleep_b = min(0.50, 0.22 * m_tx) if on else 0.0
+                tau_b = min(0.85, 0.62 * m_tx) if on else 0.0
+                cp_b = min(0.80, 0.50 * m_tx) if on else 0.0
+                V_age = max(0.35 * vc, V0 * math.exp(-0.017 * m_dec * (age - 40.0)))
+                V_eff = V_age * (1.0 - 0.28 * min(1.0, W)) * (1.0 + sleep_b)
+                dA = P_BASE - float(clearance_rate(A, V_eff, KM, KI, K_ENZ)) - a_clear * A
+                A_norm = min(1.0, A / 8.0)
+                r_mtl = 0.14 * m_tau * (1.0 + 0.5 * A_norm) * (1.0 - 0.5 * tau_b)
+                dTm = r_mtl * Tm * (1.0 - Tm / 1.5) - 0.06 * Tm
+                a_gate = max(0.0, A_norm - 0.26)
+                inv = 0.42 * m_tau * a_gate * 1.48 * (1.0 + 0.6 * W) * (1.0 - tau_b)
+                self_r = 0.12 * m_tau * a_gate * 1.48 * (1.0 - tau_b)
+                dTn = (inv * Tm + self_r * Tn) * (1.0 - Tn / 1.5) - (0.08 + 0.06 * tau_b) * Tn
+                dW = (0.017 * m_w * (1.0 - 0.65 * sleep_b) + 0.045 * A_norm + 0.03 * Tn) * (1.0 - W) - 0.02 * W
+                if on:
+                    dW -= 0.04 * W
+                dD = (0.04 * Tm + 0.22 * Tn + 0.03 * A_norm) + 0.026 * m_cp * (1.0 if age >= 62.0 else 0.20) * (1.0 + 0.7 * W) * (1.0 - cp_b)
+                return [dA, dTm, dTn, dW, dD]
+            te = np.linspace(40.0, 95.0, 111)  # 0.5 yr steps for fast MC
+            sol = solve_ivp(rhs_d, (40.0, 95.0), [0.35, 0.08, 0.002, 0.03, 0.0], t_eval=te, method="Radau", rtol=1e-5, atol=1e-7)
+            dc = sol.y[4]
+            idx = np.where(dc >= 1.5)[0]
+            age_dem = float(sol.t[idx[0]]) if len(idx) else 95.0
+            return {"age_dem": age_dem, "loss85": float(np.interp(85.0, sol.t, dc))}
+
+        base = sim_draw(99.0, False)
+        r_vals = []
+        for ea in ages_check:
+            tx = sim_draw(ea, True)
+            delays[ea].append(tx["age_dem"] - base["age_dem"])
+            red = 100.0 * (1.0 - tx["loss85"] / max(base["loss85"], 1e-6))
+            reds[ea].append(red)
+            r_vals.append(red)
+        if r_vals[0] > r_vals[1] > r_vals[2]:
+            rank_ok += 1
+
+    summary = {}
+    for ea in ages_check:
+        summary[f"age_{int(ea)}"] = {
+            "delay_yr_median": float(np.median(delays[ea])),
+            "delay_yr_p05_p95": [float(np.quantile(delays[ea], 0.05)), float(np.quantile(delays[ea], 0.95))],
+            "loss85_red_pct_median": float(np.median(reds[ea])),
+            "loss85_red_pct_p05_p95": [float(np.quantile(reds[ea], 0.05)), float(np.quantile(reds[ea], 0.95))],
+        }
+    return {
+        "n_draws": n_draws,
+        "perturbation": "±35% independent uniform multiplicative jitter on decay, tau spread, wildcard damage, co-pathology, and treatment effect",
+        "timing_rank_order_55_gt_65_gt_75_fraction": float(rank_ok / n_draws),
+        "by_start_age": summary,
+        "caveat": "Absolute delay years depend heavily on unvalidated scenario parameters; only the monotonic earlier-intervention ordering is robust across draws.",
+    }
+
+
 def run() -> Dict[str, object]:
     # 1. Genotype lifespan trajectories (no treatment)
     genotypes = {}
@@ -173,10 +252,12 @@ def run() -> Dict[str, object]:
             "verdicts": d["verdicts"],
         })
 
-    # Clean compact synthesis JSON
+    # Clean compact synthesis JSON (+ 300-draw Monte Carlo sensitivity ensemble)
+    mc_sens = _mc_intervention_sensitivity(n_draws=300, seed=42)
     syn = {
         "genotype_trajectories": genotypes,
         "intervention_matrix_e3e4": matrix,
+        "mc_sensitivity_e3e4_triple_combo": mc_sens,
         "strategies": strategies,
         "entry_ages": entry_ages,
     }
