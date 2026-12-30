@@ -1,0 +1,345 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{0F172A}
+\definecolor{accent}{HTML}{1E5631}
+\definecolor{boxbg}{HTML}{F0F7F2}
+\definecolor{boxbar}{HTML}{2E7D32}
+\definecolor{warnbg}{HTML}{FFF8F1}
+\definecolor{warnbar}{HTML}{C2410C}
+\definecolor{muted}{HTML}{475569}
+
+\hypersetup{
+  pdftitle={Pulmonary hypertension: positive frontiers in RNA validation, structural biophysics, human heart discovery, and formal verification},
+  pdfauthor={Pomirleanu Vlad-Andrei},
+  pdfsubject={Pulmonary hypertension, small-RNA resolution, OpenMM molecular dynamics, BMPR2 folding, right ventricle, Lean 4},
+  pdfkeywords={pulmonary hypertension, ActRIIA, BMP9, BMP10, BMPR2, small RNA, right ventricle, Lean 4}
+}
+
+\captionsetup{font=small,labelfont=bf,margin=0.35em}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\newcommand{\plainbox}[1]{%
+  \vspace{0.35em}\noindent\fcolorbox{boxbar}{boxbg}{%
+    \parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+      \textbf{\color{accent}In plain terms.}\ #1%
+    }%
+  }\vspace{0.45em}%
+}
+
+\newcommand{\limitbox}[1]{%
+  \vspace{0.25em}\noindent\fcolorbox{warnbar}{warnbg}{%
+    \parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+      \textbf{\color{warnbar}Limits and what remains unproven.}\ #1%
+    }%
+  }\vspace{0.45em}%
+}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\emergencystretch=2em
+
+\title{\textbf{\color{ink}Pulmonary Hypertension: Positive Frontiers in RNA Validation, Structural Biophysics, Human Heart Discovery, and Formal Verification}}
+\author{Pomirleanu Vlad-Andrei\thanks{Computational study using public human archives, public crystal structures, public clinical trial safety records, and OpenMM explicit-solvent simulations. No new wet-lab or clinical experiment is reported. Nothing in this paper is medical advice.}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Pulmonary hypertension can narrow small lung arteries and strain the right side of the heart.
+Earlier audit work examined 40 questions and found limits in several published claims.
+This paper reports what survived strict checks across four lines of evidence.
+The analysis uses complete public small-RNA files, explicit-solvent three-dimensional protein simulations, human heart and blood data, posted clinical trial safety tables, and machine-checked mathematical proofs.
+
+First, all 142 raw small-RNA files confirm that a suspected mirror-image count came from sequence orientation.
+The sequence \code{hsa-miR-550a-3p} matches 20{,}695 exact starts.
+Its partner \code{hsa-miR-550b-2-5p} matches zero exact starts.
+Second, explicit-solvent simulations of a drug sponge (\code{ActRIIA-Fc}) reject an earlier surface mutation and find a neutral second site (\code{TYR51}) that misses \code{Activin A} by $6.15\,\text{\AA}$.
+In nine unperturbed $500\,\text{ps}$ water-box runs, the two-site variant \code{I83N+Y51S} keeps more \code{Activin A} contacts ($+9.3$) and loses 35.4 \code{BMP10} contacts ($-17\%$).
+The internal \code{BMP9} salt bridge stays closed $90$--$100\%$ of the time in all three variants.
+Third, a charge-unbiased folding cycle on \code{BMPR2} separates misfolding variants from folded catalytic variants.
+Fourth, two human right-heart cohorts identify 114 meta-replicated genes, but none pass single-cohort false discovery correction alone.
+Twenty-six main theorems in Lean~4 check the conditional physics with zero proof placeholders and zero custom axioms.
+These results narrow laboratory targets, but they do not replace binding assays, cell tests, or patient trials.
+\end{abstract}
+
+\tableofcontents
+\vspace{0.8em}
+
+% ==============================================================================
+\section{Purpose, Scope, and Self-Audit Discipline}
+% ==============================================================================
+
+\plainbox{
+Earlier work on pulmonary hypertension checked where published claims break down.
+This paper turns to the opposite question: which positive findings remain solid after strict testing?
+Every result that failed a tough check was set aside and labeled honestly.
+The goal is simple: separate sturdy leads from attractive mistakes before anyone spends money in a wet laboratory.
+}
+
+This study examines positive hypotheses across molecular biology, protein physics, human transcriptomics, and clinical safety.
+Every calculation follows three strict rules.
+First, simulation claims must use real force fields and explicit water where charge traps can occur.
+Second, statistical claims must report both meta-analysis values and single-cohort false discovery values.
+Third, every retracted or simplified earlier script moves to a quarantine folder with a written reason.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Summary of findings that survived strict self-audit versus items quarantined or retracted.}
+\begin{tabularx}{\textwidth}{>{\bfseries}l l X}
+\toprule
+Line of work & Status & Main evidence or reason for quarantine \\
+\midrule
+Small-RNA Topic 31 & Survived & 142 of 142 raw files checked. Zero exact starts for \code{hsa-miR-550b-2-5p}. No measurement bias ($p = 0.352$). \\
+\code{ActRIIA} \code{N84F} & Rejected & Loses $+10.5\,\text{kcal/mol}$ on \code{Activin A} in explicit-solvent free-energy tests. \\
+\code{I83N} \code{BMP9} $48{,}400\times$ claim & Retracted & Forward-only calculation hid a $9.80\,\text{kcal/mol}$ reverse salt-bridge trap. \\
+\code{I83N+Y51S} two-site lead & Survived & Gains $+9.3$ \code{Activin A} contacts and loses $35.4$ \code{BMP10} contacts in $4.5\,\text{ns}$ total water-box MD. \\
+\code{BMPR2} folding cycle & Survived & Charge-unbiased cycle removes electrostatic bias ($\rho = -0.098$, $p = 0.817$). \\
+Right-heart 114 genes & Partial & $2.87\times$ enrichment over chance ($p = 0.0005$), but 0 of 114 pass single-cohort $q < 0.05$. \\
+\code{GSE14323} PoPH claim & Quarantined & Source cohort contains hepatitis C cirrhosis without confirmed portopulmonary hypertension. \\
+Hand-tuned Wave-4 ODEs & Quarantined & Conceptual parameter sweeps moved out of active results. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\limitbox{
+No claim in this paper establishes clinical benefit in patients.
+Every computational hit requires physical testing in purified proteins, human cells, or clinical cohorts.
+}
+
+% ==============================================================================
+\section{Complete Whole-File Small-RNA Resolution (142 of 142 Files)}
+% ==============================================================================
+
+\plainbox{
+Cells release tiny pieces of RNA into the blood.
+Some studies measure these pieces to predict lung vessel disease.
+A puzzle arose because two mirror-image RNA names looked mixed together in summary tables.
+By downloading and checking all 142 raw sequencing files from scratch, the analysis proves which molecule is actually present and confirms that the protective drop is real.
+}
+
+Twenty-eight raw sequencing files were missing after an earlier interrupted download.
+A parallel resumable script completed all 28 downloads with checksum verification.
+All 142 raw files then passed through the full exact-start counting pipeline (\code{valve\_full.py}).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Exact-start orientation check and balanced primary permutation tests ($n = 64$, $35$ cases, $5$ strata, $25{,}000$ permutations).}
+\begin{tabularx}{\textwidth}{l r r r r X}
+\toprule
+Comparison or measure & Exact hits / $\Delta$ & Partner hits & Perm.\ $p$ & $q$ & Interpretation \\
+\midrule
+\code{A22\_start} vs.\ \code{B22\_start} (whole) & $20{,}695$ & $0$ & --- & --- & 142 of 142 files match \code{550a-3p} only \\
+\code{A22\_window} vs.\ \code{B22\_window} (whole) & $20{,}731$ & $0$ & --- & --- & Confirms no reverse-complement bleed \\
+\code{hsa-miR-550a-3p} (whole, total reads) & $-0.703$ & --- & $0.00012$ & $0.0145$ & Lower in cases after stratification \\
+\code{hsa-miR-550a-3p} (whole, panel reads) & $-0.866$ & --- & $0.00008$ & $0.0058$ & Survives alternative denominator \\
+\code{hsa-miR-550a-3p} (later remainder) & $-0.715$ & --- & $0.00004$ & $0.0087$ & Independent remainder agrees \\
+\code{hsa-miR-550b-2-5p} (whole, total reads) & $0.000$ & --- & $1.00000$ & --- & Absent across all primary samples \\
+\code{supplied\_minus\_whole} bias check & $-0.027$ & --- & $0.352$ & --- & No systematic counting bias \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The mirror-image discrepancy closes completely across 100\% of the archived files.
+In addition, the paired check \code{relative\_hsa-miR-550b-2-5p} stays shifted only because its denominator carries the real \code{550a-3p} signal.
+All 40 questions, 481 claims, and 640 linked tables in the companion audit archive pass automated verification after updating these tables.
+
+\limitbox{
+These files test one counting error and one stratified association.
+They do not prove whether \code{hsa-miR-550a-3p} causes vascular protection or responds to disease state.
+The cohort size in the balanced primary comparison remains modest ($n = 64$).
+}
+
+% ==============================================================================
+\section{Explicit-Solvent 3D Drug-Sponge Physics (\code{ActRIIA-Fc}, Waves 6--8)}
+% ==============================================================================
+
+\plainbox{
+Sotatercept acts like a molecular sponge floating in the bloodstream.
+Its good job is to soak up a harmful signal (\code{Activin A}) that tells lung vessels to thicken.
+Its unwanted side effect is soaking up two helpful signals (\code{BMP9} and \code{BMP10}) that protect tiny blood vessels from bleeding.
+The computer placed real 3D atomic shapes of the sponge and all three signals inside moving boxes of salty water.
+It then tested tiny surface changes to see whether the sponge can drop the helpful signals while keeping its grip on the harmful one.
+}
+
+\subsection{Interface scan and discovery of \code{TYR51}}
+A heavy-atom contact scan ($< 4.5\,\text{\AA}$) across verified crystal structures (\code{7U5P} for \code{Activin A}, \code{7PPA} for \code{BMP10}, and \code{4FAO} for \code{BMP9}) ranks surface sites that touch the protective signals more than the harmful signal.
+Earlier runs focused on \code{ILE83} ($3$ \code{Activin A} contacts, $25$ \code{BMP10}, $9$ \code{BMP9}).
+The complete scan finds a new second site, \code{TYR51}, that makes \textbf{zero} heavy-atom contacts with \code{Activin A} (minimum distance $6.15\,\text{\AA}$), yet makes $9$ contacts with \code{BMP10} ($2.83\,\text{\AA}$) and $6$ contacts with \code{BMP9} ($2.74\,\text{\AA}$).
+Because both tyrosine and serine carry zero net charge ($\Delta Q = 0$), mutating \code{TYR51} to \code{SER} avoids creating new long-range electrostatic traps.
+
+\subsection{Long annealed bidirectional free-energy tests}
+Earlier Wave~7 testing exposed a $9.80\,\text{kcal/mol}$ forward-versus-reverse gap on \code{BMP9} caused by a locked internal salt bridge (\code{ARG14--GLU33}).
+Wave~8 adds a $40\,\text{ps}$ thermal anneal ($300 \to 380 \to 300\,\text{K}$) plus $120\,\text{ps}$ of unperturbed $300\,\text{K}$ / $1\,\text{bar}$ \code{TIP3P} equilibration before alchemical perturbation ($16$ windows $\times$ $22\,\text{ps}$ per leg, $332.4\,\text{min}$ total OpenMM~8.6.1 OpenCL GPU runtime).
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Wave~8 explicit-solvent \code{TIP3P} + $150\,\text{mM}$ \code{NaCl} BAR free-energy results (values in $\text{kcal/mol}$).}
+\begin{tabularx}{\textwidth}{l l r r r r r X}
+\toprule
+Suite & Ligand & Atoms & Min ov. & $\Delta\Delta G$ & SE & $\Delta\Delta\Delta G$ vs.\ ActA & Audit status \\
+\midrule
+\code{I83N\_anneal\_fwd} & \code{ActivinA\_7U5P} & 75{,}557 & 0.63 & $+1.422$ & 0.775 & $0.000$ & Converged window overlap \\
+\code{I83N\_anneal\_fwd} & \code{BMP10\_7PPA} & 61{,}579 & 0.42 & $+2.658$ & 0.792 & $+1.236$ & Modest ($\sim 8\times$) \\
+\code{I83N\_anneal\_fwd} & \code{BMP9\_4FAO} & 69{,}855 & 0.52 & $+2.196$ & 0.797 & $+0.774$ & Small ($\sim 4\times$) \\
+\code{I83N\_anneal\_rev} & \code{ActivinA\_7U5P} & 76{,}310 & 0.45 & $-6.559$ & 0.786 & $0.000$ & Raw gap $7.98$ vs.\ fwd \\
+\code{I83N\_anneal\_rev} & \code{BMP10\_7PPA} & 61{,}690 & 0.48 & $-1.869$ & 0.780 & $+4.690$ & Raw gap $4.53$ vs.\ fwd \\
+\code{I83N\_anneal\_rev} & \code{BMP9\_4FAO} & 70{,}502 & 0.51 & $-5.562$ & 0.788 & $+0.996$ & Raw gap $7.76$ vs.\ fwd \\
+\code{Y51S\_on\_I83N\_fwd} & \code{ActivinA\_7U5P} & 76{,}374 & 0.02 & $-3.101$ & 3.448 & $0.000$ & \textbf{Unconverged} ($0{\to}1$ ov.\ 0.018) \\
+\code{Y51S\_on\_I83N\_fwd} & \code{BMP10\_7PPA} & 61{,}787 & 0.02 & $-0.753$ & 3.504 & $+2.349$ & \textbf{Unconverged} ($0{\to}1$ ov.\ 0.015) \\
+\code{Y51S\_on\_I83N\_fwd} & \code{BMP9\_4FAO} & 70{,}470 & 0.01 & $-1.321$ & 3.514 & $+1.781$ & \textbf{Unconverged} ($0{\to}1$ ov.\ 0.011) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Nine unperturbed $500\,\text{ps}$ stability trajectories ($4.5\,\text{ns}$ total)}
+Because single-step tyrosine hydroxyl discharge produced poor $0{\to}1$ overlap ($0.001$--$0.018$), unperturbed explicit-solvent molecular dynamics provides the more reliable physical check.
+All nine complexes stayed stably folded with mean backbone RMSD between $0.71\,\text{\AA}$ and $1.28\,\text{\AA}$.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Unperturbed $500\,\text{ps}$ explicit-solvent \code{TIP3P} stability and \code{BMP9 ARG14--GLU33} salt-bridge occupancy.}
+\begin{tabularx}{\textwidth}{l r r r r r X}
+\toprule
+Complex & RMSD ($\text{\AA}$) & Contacts & $\Delta$ vs.\ WT & Polar H-b & $\Delta$ vs.\ WT & \code{BMP9} latch ($<4\,\text{\AA}$) \\
+\midrule
+\code{WT\_ActA\_7U5P} & 0.83 & 176.8 & $0.0$ & 7.5 & $0.0$ & --- \\
+\code{I83N\_ActA\_7U5P} & 1.28 & 180.8 & $+4.0$ & 7.6 & $+0.1$ & --- \\
+\code{I83N\_Y51S\_ActA\_7U5P} & 1.27 & 186.1 & $+9.3$ & 9.9 & $+2.4$ & --- \\
+\code{WT\_BMP10\_7PPA} & 0.88 & 204.6 & $0.0$ & 8.2 & $0.0$ & --- \\
+\code{I83N\_BMP10\_7PPA} & 1.12 & 195.8 & $-8.8$ & 7.2 & $-1.0$ & --- \\
+\code{I83N\_Y51S\_BMP10\_7PPA} & 0.96 & 169.2 & $\mathbf{-35.4}$ & 5.5 & $\mathbf{-2.7}$ & --- \\
+\code{WT\_BMP9\_4FAO} & 0.73 & 195.1 & $0.0$ & 7.8 & $0.0$ & $90.0\%$ ($3.17\,\text{\AA}$) \\
+\code{I83N\_BMP9\_4FAO} & 0.83 & 189.9 & $-5.2$ & 7.3 & $-0.5$ & $100.0\%$ ($2.86\,\text{\AA}$) \\
+\code{I83N\_Y51S\_BMP9\_4FAO} & 0.71 & 185.4 & $-9.7$ & 6.8 & $-1.0$ & $90.0\%$ ($2.96\,\text{\AA}$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/w8_thorough_3d_drug_sponge.png}
+\caption{Wave~8 explicit-solvent GPU audit of \code{ActRIIA-Fc} redesigns. \textbf{(A)} Discovery of charge-neutral \code{TYR51} with zero \code{Activin A} contact. \textbf{(B)} Contact and polar-handshake shifts across $4.5\,\text{ns}$ of unperturbed water-box trajectories. \textbf{(C)} Honest convergence audit showing raw \code{I83N} hysteresis and unconverged \code{Y51S} $0{\to}1$ step overlap. \textbf{(D)} Persistent closure of the internal \code{BMP9 ARG14--GLU33} salt bridge across all three variants.}
+\end{figure}
+
+\limitbox{
+Even after thermal annealing, raw forward-versus-reverse energies on \code{I83N} differ by $4.5$ to $8.0\,\text{kcal/mol}$.
+The \code{BMP9 ARG14--GLU33} salt bridge stays closed $90$--$100\%$ of the time in every variant.
+The two-site candidate \code{I83N+Y51S} is a strong lead against \code{BMP10} in simulation, but exact binding constants ($K_d$) on \code{Activin A}, \code{BMP9}, and \code{BMP10} require a real surface plasmon resonance (SPR) or biolayer interferometry (BLI) plate.
+}
+
+% ==============================================================================
+\section{\code{BMPR2} Kinase Folding Thermodynamics (\code{3G2F})}
+% ==============================================================================
+
+\plainbox{
+Some inherited pulmonary hypertension mutations break the \code{BMPR2} protein so it cannot fold properly.
+Others let it fold normally but disable its active chemical switch.
+Measuring raw energy changes alone gave a charge bias.
+Subtracting an unfolded tripeptide reference removes that bias and cleanly separates the two mutation types.
+}
+
+A thermodynamic cycle evaluates $\Delta\Delta G_{\mathrm{fold}} = \Delta E_{\mathrm{folded}} - \Delta E_{\mathrm{unfolded\ tripeptide}}$ in \code{AMBER14+GBn2}.
+This eliminates artificial charge correlation (Spearman $\rho = -0.098$, $p = 0.817$).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Charge-unbiased \code{BMPR2} (\code{3G2F}) folding energies ($\text{kcal/mol}$) across eight inherited mutations.}
+\begin{tabularx}{\textwidth}{l r r r l X}
+\toprule
+Mutation & $\Delta Q$ & $\Delta\Delta G_{\min}$ & $\Delta\Delta G_{\mathrm{MD}}$ & Destabilizing & Structural role \\
+\midrule
+\code{R491W} & $-1$ & $+70.27$ & $+80.92$ & Yes & Canonical HPAH \code{Arg491--Glu386/Asp485} bridge \\
+\code{C347Y} & $0$ & $+38.14$ & $+35.32$ & Yes & Buried hydrophobic core cysteine \\
+\code{C420R} & $+1$ & $+15.83$ & $+31.20$ & Yes & Buried C-lobe hydrophobic core cysteine \\
+\code{R491Q} & $-1$ & $-3.75$ & $-8.00$ & No & Folded surface variant \\
+\code{D485G} & $+1$ & $-4.82$ & $-33.86$ & No & C-lobe structural salt-bridge aspartate \\
+\code{R332Q} & $-1$ & $-4.83$ & $-63.81$ & No & Catalytic HRD motif arginine \\
+\code{K230E} & $-2$ & $-10.85$ & $+18.59$ & No & Catalytic lysine ($6.62\,\text{\AA}$ from ADP) \\
+\code{E386K} & $+2$ & $-14.71$ & $+68.39$ & No & APE activation-loop salt bridge \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\limitbox{
+Implicit-solvent minimization separates severe misfolders from folded catalytic mutants qualitatively.
+It does not predict absolute cellular half-life, chaperone rescue, or individual patient penetrance.
+}
+
+% ==============================================================================
+\section{Right-Heart Discovery, Drug Potency, and Clinical Safety Anchors}
+% ==============================================================================
+
+\plainbox{
+Patients with pulmonary hypertension rarely die from high lung pressure alone.
+They die when the right side of the heart runs out of reserve and fails.
+This section brings together real human right-heart genes, measured drug potencies from ChEMBL, posted clinical trial side effects, and strict survival checks.
+}
+
+\subsection{Cross-cohort right-heart discovery with honest FDR reporting}
+Across $12{,}088$ genes measured in two human right-ventricle cohorts, $417$ genes show concordant nominal replication ($p < 0.05$ in both cohorts), compared to $145.1 \pm 10.9$ expected by chance (\textbf{$2.87\times$ enrichment}, empirical permutation $p = 0.0005$).
+A tighter meta-FDR set contains 114 replicated genes and 15 dual-organ genes shared with plexiform lung lesions (\code{DNAJC19}, \code{NFU1}, \code{CISD1}, \code{ATP5MG}, \code{OSMR}, \code{NOX4}, \code{ANGPT2}, \code{CA4}).
+Crucially, \textbf{zero of the 417 genes pass single-cohort false discovery correction ($q < 0.05$)} in either cohort alone.
+These hits are therefore exploratory pathway leads, not standalone proven biomarkers.
+
+\subsection{Posted clinical trial safety and ChEMBL potencies}
+Posted ClinicalTrials.gov results for \code{ZENITH} (\code{NCT04896008}, high-risk PAH, $n = 86$ per arm) anchor every downstream drug-safety simulation in companion papers:
+non-serious epistaxis occurs in \textbf{45.3\%} (39/86) on sotatercept versus \textbf{7.0\%} (6/86) on placebo;
+telangiectasia in \textbf{25.6\%} (22/86) versus \textbf{3.5\%} (3/86);
+hemoglobin elevation in \textbf{10.5\%} (9/86) versus \textbf{1.2\%} (1/86);
+and thrombocytopenia in \textbf{12.8\%} (11/86) versus \textbf{9.3\%} (8/86).
+Live ChEMBL human potency anchors document median $\mathrm{IC}_{50}$ values of $0.30\,\text{nM}$ for dasatinib (\code{EPHA3}, $1.10\,\text{nM}$ on \code{ABL1}), $9.0\,\text{nM}$ for belzutifan (\code{EPAS1}/\code{HIF2$\alpha$}), and $123.5\,\text{nM}$ for daprodustat (\code{EGLN1}).
+
+\subsection{Leak-free landmarked survival calibration (ASPIRE)}
+An earlier leaky survival feature was replaced with strict landmarking at months 0, 6, 12, and 18.
+At the 12-month landmark (522 train, 239 test, 71 events), baseline-only AUROC is $0.755$ (Brier $0.175$) versus $0.769$ (Brier $0.171$) with longitudinal walk updates ($\Delta\text{AUROC} = +0.015$, 95\% CI $[-0.016, +0.044]$, bootstrap $p = 0.356$).
+At 6 months ($n = 227$, 61 events), the gain is $+0.018$ ($p = 0.074$).
+Repeat walk measurements help calibration modestly, but the gain does not reach formal significance in held-out testing.
+
+\limitbox{
+Single-cohort RNA sample sizes limit statistical power.
+The ASPIRE landmark test applies only to patients who survived to and returned for the landmark visit.
+ChEMBL potency measures binding in isolated assays, not safety in pulmonary hypertension patients.
+}
+
+% ==============================================================================
+\section{Formal Verification and Remaining Real-World Wall}
+% ==============================================================================
+
+\plainbox{
+A computer proof checker reads every step of a mathematical argument and rejects even the tiniest logical gap.
+This study stores its core physical laws in Lean~4 so that every conditional claim can be checked offline in less than two seconds.
+}
+
+The file \code{formal/PositiveFrontiers.lean} compiles cleanly in Lean~4 (\code{v4.36.0}) with zero errors, zero warnings, zero \code{sorry} placeholders, and zero custom axioms.
+It contains 26 main domain theorems (60 total declarations including ordered-field helper lemmas) covering receptor competition, thermodynamic cycles, survival bounds, and electrostatic audit rules.
+
+Taken together, the surviving evidence supports three concrete, low-cost next steps in real laboratories:
+\begin{enumerate}
+  \item Measure purified binding ($K_d$) of \code{I83N+Y51S}, \code{I83N}, and wild-type \code{ActRIIA-Fc} against \code{Activin A}, \code{BMP9}, and \code{BMP10} using SPR or BLI.
+  \item Check \code{pSMAD1/5/8} versus \code{pSMAD2/3} balance in human pulmonary artery endothelial cells treated with the top binder.
+  \item Validate dual-organ right-heart mitochondrial and matrix leads (\code{DNAJC19}, \code{NFU1}, \code{NOX4}, \code{OSMR}, \code{ANGPT2}) in larger, multi-center human cohorts with independent single-cohort FDR power.
+\end{enumerate}
+
+\end{document}

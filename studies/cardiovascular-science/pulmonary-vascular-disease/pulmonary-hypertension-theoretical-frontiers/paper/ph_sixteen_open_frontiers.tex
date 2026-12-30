@@ -1,0 +1,344 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.84in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{0F172A}
+\definecolor{accent}{HTML}{1E5631}
+\definecolor{boxbg}{HTML}{F2F8F4}
+\definecolor{boxbar}{HTML}{2E7D32}
+\definecolor{warnbg}{HTML}{FFF8F1}
+\definecolor{warnbar}{HTML}{C2410C}
+
+\hypersetup{
+  pdftitle={Sixteen open and deep theoretical frontiers in pulmonary hypertension},
+  pdfauthor={Pomirleanu Vlad-Andrei},
+  pdfsubject={Multi-scale modeling, hysteresis, causal genetics, 3D BMP9 Pareto wall, right-heart twin, capillary pruning, EndMT, Lean 4},
+  pdfkeywords={pulmonary hypertension, GTEx v11, SuSiE, OpenMM, Follistatin, capillary pruning, EndMT, biventricular, Lean 4}
+}
+
+\captionsetup{font=small,labelfont=bf,margin=0.35em}
+\setlength{\parskip}{0.42em}
+\setlength{\parindent}{0pt}
+
+\newcommand{\plainbox}[1]{%
+  \vspace{0.3em}\noindent\fcolorbox{boxbar}{boxbg}{%
+    \parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+      \textbf{\color{accent}In plain terms.}\ #1%
+    }%
+  }\vspace{0.4em}%
+}
+
+\newcommand{\limitbox}[1]{%
+  \vspace{0.25em}\noindent\fcolorbox{warnbar}{warnbg}{%
+    \parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+      \textbf{\color{warnbar}Limits and what remains unproven.}\ #1%
+    }%
+  }\vspace{0.4em}%
+}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\emergencystretch=2em
+
+\title{\textbf{\color{ink}Sixteen Open and Deep Theoretical Frontiers in Pulmonary Hypertension: Formal Proofs, Real-Data Tests, and Honest Falsifications}}
+\author{Pomirleanu Vlad-Andrei\thanks{Computational study integrating real human archives (\code{GTEx v11 SuSiE}, paired Lung+Blood, 60{,}790 single nuclei, \code{GSE256539}, \code{GSE33463}, live OpenTargets), RCSB structures (\code{7U5P}, \code{7PPA}, \code{4FAO}, \code{2B0U}), OpenMM explicit-solvent GPU MD, and 16 Lean~4 theorems. Nothing in this paper is medical advice.}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+After building models for seven core clinical walls of pulmonary hypertension, sixteen deeper theoretical questions remained open.
+This paper examines all sixteen questions in two parts.
+Part~I tests eight open questions (\code{Q1--Q8}): multi-scale propagation, the epigenetic-scar point of no return, causal triage of candidate shield genes, the three-dimensional \code{BMP9} binding wall, pressure-matched right-heart divergence, optimal dosing and tapering, exit-vein edema physics, and immune-clot timing.
+Part~II tests eight deeper frontiers (\code{D1--D8}): capillary pruning, three-dimensional Y-fork flow, single-cell endothelial-to-mesenchymal landscapes, metabolic and whole-body cross-talk, biventricular septal squeezing, multigenic disease unification, alternative scaffold geometry, and cell-type dilution.
+
+Across both parts, 54 automated self-audit checks pass with zero failures (28/28 in Part~I, 26/26 in Part~II), and 16 main Lean~4 theorems compile with zero placeholders and zero custom axioms.
+Three notable falsifications emerge honestly.
+First, both neutral \code{F102A} and charged \code{K75E} third-site tweaks on \code{ActRIIA-Fc} fail to break \code{BMP9} in explicit moving salty water; real \code{2B0U} Follistatin geometry identifies a larger, less conserved wrist epitope instead.
+Second, failing human heart and vessel nuclei ($n > 45{,}000$) show global bioenergetic depression rather than a pure glycolysis surge.
+Third, standalone immune blockade prevents at most $18.4\%$ of scarring in autoimmune PH.
+Meanwhile, real \code{GTEx v11 SuSiE} fine-mapping flags \code{TMEM38A}, \code{SNAP25}, and \code{PRX} as unexplored dark-genome candidates with strong genetic switches ($\text{PIP} = 0.87$--$1.00$) and zero prior OpenTargets PAH association.
+\end{abstract}
+
+\tableofcontents
+\vspace{0.6em}
+
+% ==============================================================================
+\section*{Part I --- Eight Open Theoretical Frontiers (\code{Q1--Q8})}
+\addcontentsline{toc}{section}{Part I --- Eight Open Theoretical Frontiers (Q1--Q8)}
+% ==============================================================================
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../open_frontiers/figures/fig0_master_8_open_questions_verdict.png}
+\caption{Master verdict board for the first eight open theoretical frontiers (\code{Q1--Q8}; 28/28 audit PASS, 8 Lean~4 theorems).}
+\end{figure}
+
+% ------------------------------------------------------------------------------
+\section{\code{Q1} \& \code{Q2}: Multi-Scale Bridge and Exact ``Point of No Return''}
+% ------------------------------------------------------------------------------
+
+\plainbox{
+A tiny error inside one protein atom can ripple outward to choke a blood vessel and exhaust the heart years later.
+Because vessel resistance explodes as the fourth power of narrowing ($r^{-4}$), small drops in lumen width produce massive pressure spikes.
+At the same time, stiff scar tissue reinforces a cell's DNA memory lock.
+Past a sharp threshold, the lesion stays locked even if lung pressure falls all the way to zero.
+}
+
+\textbf{\code{Q1} (Atoms to 5-year heart).}
+Real \code{BMPR2} folding energies (\code{3G2F}) map via Boltzmann occupancy into \code{SMAD1/5/8} balance, 60-month lumen radius $r(t)$, Poiseuille resistance $R \propto r^{-4}$, right-heart coupling $E_{es}/E_a$, and 5-year survival.
+Severe misfolding \code{R491W} ($\Delta\Delta G_{\mathrm{MD}} = +80.92\,\text{kcal/mol}$) lowers predicted 5-year survival from $97.6\%$ (healthy wild-type, PVR $5.1\,\text{WU}$) to $20.3\%$ (PVR $13.3\,\text{WU}$).
+Catalytic loss variants (\code{K230E}, \code{R332Q}, \code{R491Q}) cluster at $42.8\%$ survival.
+Waiting 30 months before starting even a strong $-3\,\text{kcal/mol}$ \code{Activin A} sponge reduces its survival gain compared with month-6 initiation.
+
+\textbf{\code{Q2} (Bifurcation and reversibility horizon).}
+In the coupled scar--epigenetic model ($dE/dt = L + \alpha K - \gamma_E E$, $dK/dt = \beta E^2/(K_h^2 + E^2) - \gamma_K K$), when feedback gain $G = \alpha\beta/(\gamma_E\gamma_K)$ exceeds $G_{\mathrm{crit}} = 2K_h = 0.70$, the locked high-scar equilibrium persists even at zero hemodynamic load ($L = 0$; $G = 1.46$ gives $E^* = 1.37$).
+Across $3{,}000$ heterogeneous virtual lesions over 60 months, pressure-lowering therapy alone unlocks $33.5\%$ at month~0 but only $1.5\%$ at month~60.
+Adding anti-scar and epigenetic unlocking maintains $99.4\%$ at month~0, $90.4\%$ at month~12, and $65.2\%$ at month~60.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../open_frontiers/figures/fig1_q1_q2_multiscale_tipping_point.png}
+\caption{\code{Q1} multi-scale propagation from 3D \code{BMPR2} folding energies to 5-year survival and \code{Q2} zero-load bifurcation proof across $3{,}000$ lesions.}
+\end{figure}
+
+% ------------------------------------------------------------------------------
+\section{\code{Q3}: Cause Versus Bystander in \code{BMPR2} Shield Genes}
+% ------------------------------------------------------------------------------
+
+\plainbox{
+Seeing a gene move up or down in sick lungs does not prove it causes protection or harm.
+Some genes are true switches, while others merely react to low oxygen or late-stage scarring.
+This test checks 24 top candidate genes against real fine-mapped human DNA switches (\code{GTEx v11 SuSiE}) and 467 paired human lung and blood samples.
+}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Selected causal triage results combining nine-cohort concordance, \code{GTEx v11 SuSiE} PIPs, and $n = 467$ paired Lung+Blood.}
+\begin{tabularx}{\textwidth}{l r r r r r X}
+\toprule
+Gene & $Z_{\mathrm{meta,9}}$ & Same sign & Max vasc.\ PIP & Blood--Lung $r$ & Sex $t$ (F$-$M) & Triage status \\
+\midrule
+\code{SNAP25} & $-6.28$ & Yes & $1.000$ (Aorta) & $+0.068$ & $-0.32$ & Tier-1 genetic instrument ready \\
+\code{TMEM38A} & $+5.36$ & Yes & $1.000$ (LV) & $+0.056$ & $+0.43$ & Tier-1 genetic instrument ready \\
+\code{PRX} & $+4.83$ & Yes & $0.867$ (Aorta) & $+0.023$ & $-0.09$ & Tier-1 genetic instrument ready \\
+\code{RPS20} & $+4.88$ & Yes & $0.440$ (Lung) & $+0.225$ & $+0.49$ & Concordant; needs PAH GWAS \\
+\code{ANKRD10} & $-6.64$ & Yes & $0.407$ (Aorta) & $-0.163$ & $-0.25$ & Concordant; needs PAH GWAS \\
+\code{TNNT2} & $+4.61$ & Yes & $0.000$ & $+0.036$ & $-2.24$ & Healthy-lung male bias \\
+\code{OGFRL1} & $-6.53$ & Yes & $0.000$ & $0.000$ & $-2.07$ & Healthy-lung male bias \\
+\code{XAF1} & $-6.46$ & Yes & $0.000$ & $+0.385$ & $+0.95$ & Blood-trackable driver \\
+\code{TSPAN7} & $+5.24$ & Yes & $0.087$ & $+0.043$ & $+0.13$ & Co-regulated with \code{BMPR2} ($r=0.43$) \\
+\code{HBA2} & $-7.05$ & Yes & $0.000$ & $+0.578$ & $+0.76$ & Reactive RBC/hypoxia bystander \\
+\code{BIRC3} & $-2.38$ & No & $0.194$ & $+0.385$ & $+0.47$ & Disproved bystander \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../open_frontiers/figures/fig2_q3_causal_vs_bystander.png}
+\caption{\code{Q3} causal stress test: pre-disease versus end-stage sign check, \code{GTEx v11 SuSiE} causal probabilities, paired $n = 467$ sex and blood tracking, and causal readiness ranking.}
+\end{figure}
+
+\limitbox{
+\code{GTEx v11 SuSiE} supplies the exposure arm (gene expression switch).
+Full two-sample Mendelian randomization still awaits restricted or public international PAH GWAS outcome summary statistics.
+}
+
+% ------------------------------------------------------------------------------
+\section{\code{Q4}: Proving the 3D \code{BMP9} Geometric Pareto Wall}
+% ------------------------------------------------------------------------------
+
+\plainbox{
+Why is it so hard to redesign sotatercept so it drops \code{BMP9} while holding onto \code{Activin A}?
+Comparing five real 3D crystal shapes gives the answer immediately: \code{BMP9} sits on almost the exact same atoms as \code{Activin A} (78\% shared residues).
+Adding a third neutral surface tweak (\code{F102A}) looked promising in a fast frozen snapshot, but failed when tested in real moving salty water.
+}
+
+Footprint overlap analysis across five verified complexes measures cosine similarity to \code{Activin A} (\code{7U5P}) of $0.900$ for \code{BMP9} (Jaccard $0.778$, $14/17$ residues shared), $0.899$ for \code{BMP10} (Jaccard $0.667$), $0.901$ for \code{GDF11} (Jaccard $0.765$), and only $0.100$ for \code{BMP2} (contrast control).
+A 19-variant OpenMM GPU \code{AMBER14+GBn2} third-site screen on top of \code{I83N+Y51S} flags \code{F102A} ($\Delta Q = 0$, $\Delta\Delta\Delta E_{\mathrm{BMP9}} = +4.21$, $\Delta\Delta\Delta E_{\mathrm{BMP10}} = +2.65\,\text{kcal/mol}$) as the top neutral candidate and \code{K75E} ($\Delta Q = -2$, $+8.30$ and $+2.79\,\text{kcal/mol}$) as a charged candidate.
+False leads \code{V74N/S} and \code{K95Q/A} make \code{BMP9} stickier ($-9.3$ to $-11.8\,\text{kcal/mol}$), and \code{K95I} destabilizes \code{Activin A} ($+15.03\,\text{kcal/mol}$).
+
+In $250\,\text{ps}$ explicit-solvent \code{TIP3P} + $150\,\text{mM}$ \code{NaCl} MD, neutral \code{F102A} fails: \code{Activin A} loses $8.9$ contacts ($167.9$ vs.\ $176.8$ WT), \code{BMP10} loses $19.5$ (worse than \code{I83N+Y51S}'s $-35.4$), and \code{BMP9} remains flat at $195.5$ contacts ($+0.4$ vs.\ WT) with its \code{ARG14--GLU33} latch closed $86.7\%$ of the time.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../open_frontiers/figures/fig3_q4_bmp9_pareto_3d.png}
+\caption{\code{Q4} pocket overlap across five crystal complexes, 19-variant static GPU screen, explicit salty-water falsification of neutral \code{F102A}, and persistent \code{BMP9} salt-bridge closure.}
+\end{figure}
+
+% ------------------------------------------------------------------------------
+\section{\code{Q5--Q8}: Right-Heart Twin, Tapering, \code{PVOD} Flood, and Immune Window}
+% ------------------------------------------------------------------------------
+
+\plainbox{
+Four practical puzzles complete Part~I.
+First, why can two patients with identical lung pressure have opposite heart survival?
+Second, is staying on the maximum drug dose always best, or does tapering beat it?
+Third, why do normal artery-opening pills flood exit-vein (\code{PVOD}) lungs?
+Fourth, how much scar can immune blockers prevent on their own?
+}
+
+\begin{itemize}
+  \item \textbf{\code{Q5} (Right-heart twin, $n = 5{,}000$ fixed at $\text{mPAP} = 50\,\text{mmHg}$, $\text{PVR} = 8\,\text{WU}$):} Pressure alone is chance (AUC $0.496$, crash rate $32.6\%$). Early TR-corrected CMR coupling reaches AUC $0.797$, and the full capillary+ATP+fibrosis twin reaches AUC $0.805$.
+  \item \textbf{\code{Q6} (Optimal control, $n = 2{,}000$, 60 months):} Front-loaded induction plus biomarker tapering beats fixed maximum dose ($78.0\%$ vs.\ $77.1\%$ survival, $30.2\%$ vs.\ $41.5\%$ bleeds, $51.4\%$ vs.\ $40.0\%$ alive and bleed-free) and slow step-up ($67.8\%$ survival). Stopping cold-turkey at month~18 lowers bleeds ($17.2\%$) but causes survival to fall ($68.7\%$) and PVR to rebound ($7.76\,\text{WU}$).
+  \item \textbf{\code{Q7} (Exact Starling \code{PVOD} divider, $P_{\mathrm{PA}} = 52$, $P_{\mathrm{LA}} = 10\,\text{mmHg}$):} Dropping arterial resistance $R_a$ by $45\%$ raises capillary pressure $P_c$ at every $R_v/R_a$ ratio ($+1.50\,\text{mmHg}$ at $0.05$ to $+6.16\,\text{mmHg}$ at $0.60$). Once $R_v/R_a \ge 0.60$, $P_c$ surges deep into the lung-flooding danger zone ($25.8 \to 31.9$ up to $43.6 \to 46.9\,\text{mmHg}$).
+  \item \textbf{\code{Q8} (Immune--clot window, anchored to \code{GSE33463} Type-I IFN $t = +4.35$):} Standalone anti-IFN blockade prevents at most $18.4\%$ of scar in immune-first SSc-PAH ($13.6\%$ in IPAH) at month~0, falling to $13.4\%$ by month~12 and $6.2\%$ by month~36. Immune therapy requires early pairing with vascular and anti-scar drugs.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../open_frontiers/figures/fig4_q5_q6_q7_q8_organs_control_immune.png}
+\caption{Part~I summary for \code{Q5} pressure-matched right-heart twin, \code{Q6} dosing/tapering frontier, \code{Q7} exact Starling \code{PVOD} flood law, and \code{Q8} modest immune-blockade ceiling.}
+\end{figure}
+
+% ==============================================================================
+\section*{Part II --- Eight Deeper Theoretical Frontiers (\code{D1--D8})}
+\addcontentsline{toc}{section}{Part II --- Eight Deeper Theoretical Frontiers (D1--D8)}
+% ==============================================================================
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../deep_frontiers/figures/fig0_master_8_deep_frontiers_verdict.png}
+\caption{Master verdict board for the eight deeper theoretical frontiers (\code{D1--D8}; 26/26 audit PASS, 8 Lean~4 theorems).}
+\end{figure}
+
+% ------------------------------------------------------------------------------
+\section{\code{D1} \& \code{D2}: Capillary Pruning and 3D Y-Fork Swirling Flow}
+% ------------------------------------------------------------------------------
+
+\plainbox{
+Thickening arteries are only half the story.
+Millions of tiny microscopic capillaries also vanish silently, and permanent scar knots cluster at sharp Y-shaped forks where blood swirls back and forth.
+Trying to regrow tiny vessels with growth signal (\code{VEGF}) alone creates tangled knots; pairing it with \code{BMPR2} builds clean open pipes.
+}
+
+In a 2{,}048-microvessel fractal pruning tree, \code{VEGF} without \code{BMPR2} produces $57.1\%$ tangled knots, leaves only $28.3\%$ open, and drives resistance to $24.87\times$ baseline.
+Restoring \code{VEGF+BMPR2} rebuilds $88.1\%$ open capillaries with $0.0\%$ knots and $1.27\times$ resistance.
+At Y-shaped forks, a $1.45\times$ wider daughter branch steals $81.6\%$ of blood flow by the $r^4$ law while oscillatory shear index rises with branching angle ($15^\circ$--$90^\circ$).
+Across $5{,}032$ real human endothelial nuclei, \code{KLF2} and \code{YAP/TAZ} show weak positive within-cell covariance ($\rho = +0.031$, $p = 0.027$), highlighting that bulk static snapshots do not isolate localized fork shear polarity.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../deep_frontiers/figures/fig1_d1_d2_capillary_pruning_3d_forks.png}
+\caption{\code{D1} fractal capillary pruning and clean versus tangled regrowth; \code{D2} Y-fork swirling-flow risk and $5{,}032$-nucleus human EC anchor.}
+\end{figure}
+
+% ------------------------------------------------------------------------------
+\section{\code{D3} \& \code{D4}: Single-Cell \code{EndMT}, Fuel Crash, and Whole-Body Loop}
+% ------------------------------------------------------------------------------
+
+\plainbox{
+Using 60{,}790 real human heart and vessel nuclei, this section maps how vessel-lining cells slide toward scar-builder mode and tests the popular ``fast-sugar surge'' theory.
+The real data delivered an honest surprise: in end-stage failing human hearts, sugar-burning drops even faster than normal power-plant genes.
+}
+
+\textbf{\code{D3} (\code{EndMT} quasi-potential, $n = 25{,}539$ vascular/stromal nuclei).}
+Endothelial nuclei drift monotonically rightward toward mesenchymal/scar identity across stages (\code{NF}: $-1.860$; \code{pRV}: $-1.535$; \code{RVF}: $-1.450$).
+The empirical healthy valley flattens sharply in \code{pRV} and \code{RVF} relative to \code{NF} ($\Delta U_{\mathrm{fwd}} = 0.732 \to 0.000$), consistent with lost endothelial stability favoring replacement over spontaneous reversal.
+
+\textbf{\code{D4} (Honest metabolic reversal and 4-organ loop).}
+Directly measuring glycolysis minus OXPHOS/FAO across real human nuclei yields \textbf{negative} \code{RVF}-versus-\code{NF} shifts in all three major cell types:
+cardiomyocytes ($n = 14{,}004$): $-0.101$ ($t = -22.2$, $p = 4.4\times 10^{-105}$);
+endothelial cells ($n = 3{,}011$): $-0.116$ ($t = -11.4$, $p = 2.8\times 10^{-29}$);
+and fibroblasts ($n = 9{,}469$): $-0.177$ ($t = -27.7$, $p = 4.1\times 10^{-156}$).
+At the end-stage nuclear RNA level, cells exhibit broad bioenergetic depression rather than a pure Warburg glycolysis surge.
+In the coupled four-organ model (liver \code{BMP9/10}, gut LPS, bone-marrow influx, lung metabolism; liver-loss anchor \code{GSE14323} HCV cirrhosis, honestly labeled not confirmed PoPH), single-organ fixes prevent $5.4$--$19.3\%$ of lung damage while coordinated four-organ rescue prevents $61.1\%$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../deep_frontiers/figures/fig2_d3_d4_endmt_warburg_wholebody.png}
+\caption{\code{D3} empirical \code{EndMT} energy wells across 60{,}790 real nuclei; \code{D4} honest global energy-drop finding and four-organ rescue comparison.}
+\end{figure}
+
+% ------------------------------------------------------------------------------
+\section{\code{D5} \& \code{D6}: Biventricular Squeezing and One Versus Five Diseases}
+% ------------------------------------------------------------------------------
+
+\plainbox{
+When a strained right heart balloons outward during an emergency, it physically squeezes the left heart shut.
+Giving extra IV fluids pushes it harder and makes shock explode.
+Separately, testing 14 major human PH genes across 467 real lungs answers whether PH is one shared disease or several separate diseases wearing the same pressure mask: it is both.
+}
+
+\textbf{\code{D5} (Biventricular septal squeeze, $n = 3{,}000$ hearts).}
+Under acute stress, an IV fluid bolus raises mean shock/arrhythmia risk from $15.1\%$ to $50.8\%$ overall, and from $32.7\%$ to \textbf{$93.7\%$} when $P_{\mathrm{RV}}/P_{\mathrm{LV}} > 0.90$ (LV filling falls to $70.5\%$, coronary margin drops to $19.2\,\text{mmHg}$).
+Combining vasopressor support, inhaled RV unloading, and gentle diuresis keeps LV filling near $100\%$ and reduces simulated crash risk near $0\%$.
+
+\textbf{\code{D6} (One bottleneck vs.\ five diseases, $n = 467$ real GTEx lungs + live OpenTargets).}
+PCA across 14 major human PH genes (\code{BMPR2, ACVRL1, ENG, SMAD9, GDF2, KCNK3, ABCC8, AQP1, SOX17, TBX4, KDR, ATP13A3, CAV1, EIF2AK4}) yields \textbf{$\text{PC1} = 30.3\%$} (shared core dominated by \code{BMPR2, SMAD9, ENG, TBX4, KDR, AQP1, ACVRL1}), while \textbf{$\text{PC2--PC4} = 33.6\%$} separate orthogonal endotypes.
+Three major genes are nearly uncorrelated with lung \code{BMPR2}: \code{EIF2AK4} (\code{PVOD}, $r = -0.070$), hepatic \code{GDF2} ($r = +0.023$), and ion channel \code{ABCC8} ($r = +0.073$).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../deep_frontiers/figures/fig3_d5_d6_biventricular_unified_ph.png}
+\caption{\code{D5} septal-shift emergency crash physics and fluid-bolus backfire; \code{D6} 14-gene lung co-expression matrix and hybrid PC1 core versus orthogonal endotypes.}
+\end{figure}
+
+% ------------------------------------------------------------------------------
+\section{\code{D7} \& \code{D8}: Falsifying \code{K75E}, \code{2B0U} Exit Door, and Cell-Specific MR}
+% ------------------------------------------------------------------------------
+
+\plainbox{
+One last test tried a charged third-spot tweak (\code{K75E}) on sotatercept's sponge in moving salty water.
+It backfired badly: \code{BMP9} actually stuck \emph{tighter}.
+Comparing sotatercept against the natural protein \code{Follistatin} points straight to the exit door: target the wider side face that sotatercept never touches.
+Finally, single-cell counting shows why whole-tissue tests wash out 61--83\% of real blood-vessel signals.
+}
+
+\textbf{\code{D7} (\code{K75E} falsification and \code{2B0U} Follistatin epitope proof).}
+Although static \code{GBn2} predicted $+8.30\,\text{kcal/mol}$ \code{BMP9} selectivity for \code{I83N+Y51S+K75E} ($\Delta Q = -2$), explicit $250\,\text{ps}$ \code{TIP3P} + $150\,\text{mM}$ \code{NaCl} MD falsified it:
+\code{Activin A} rose to $196.8$ contacts ($+20.0$ vs.\ WT), \code{BMP10} stayed at $193.7$ ($-10.9$), and \textbf{\code{BMP9} jumped to $218.5$ contacts ($+23.4$ stickier than WT)} with \code{ARG14--GLU33} closed \textbf{$100.0\%$} of the time ($3.03\,\text{\AA}$).
+Thus \code{I83N+Y51S} remains the best tested \code{ActRIIA} variant.
+
+Global sequence alignment across \code{7U5P} (\code{ActRIIA}), \code{2B0U} (\code{Follistatin}), \code{7PPA} (\code{BMP10}), and \code{4FAO} (\code{BMP9}) identifies a concrete scaffold alternative:
+the \code{ActRIIA} knuckle epitope spans $18$ residues ($44.4\%$ identical to \code{BMP10}, $38.9\%$ to \code{BMP9}), whereas the \textbf{Follistatin-only wrist/N-terminal face} spans \textbf{$32$ residues} ($1.8\times$ larger) with only \textbf{$31.2\%$ identity} to both \code{BMP10} and \code{BMP9} ($68.8\%$ divergence).
+
+\textbf{\code{D8} (Bulk dilution and live OpenTargets \code{MONDO\_0015924}).}
+Across $60{,}790$ real human nuclei, endothelial cells represent only $8.3\%$ of bulk tissue, diluting true endothelial signals by $60.9\%$ (\code{BMPR2}) to $82.6\%$ (\code{VWF}), including \code{ID1} ($73.8\%$), \code{KLF2} ($70.1\%$), \code{ACVRL1} ($68.5\%$), and \code{ESR2} ($67.1\%$, $3.04\times$ EC-enriched).
+Joining \code{GTEx v11 SuSiE} PIPs with live OpenTargets PAH genetic scores confirms \code{ACVRL1} as a full two-arm anchor ($\text{PIP} = 0.420$, OT genetic $= 0.888$) and identifies \code{SNAP25} ($\text{PIP} = 1.000$), \code{TMEM38A} ($1.000$), and \code{PRX} ($0.867$) as unexplored dark-genome candidates with $0.000$ prior PAH OpenTargets score.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../deep_frontiers/figures/fig4_d7_d8_k75e_scaffold_cell_mr.png}
+\caption{\code{D7} explicit salty-water falsification of \code{K75E} alongside \code{2B0U} Follistatin-only epitope divergence; \code{D8} real bulk cell-type dilution and live OpenTargets two-arm causal map.}
+\end{figure}
+
+% ==============================================================================
+\section*{Part III --- Formal Lean~4 Proofs and Remaining Real-World Unknowns}
+\addcontentsline{toc}{section}{Part III --- Formal Lean 4 Proofs and Remaining Real-World Unknowns}
+% ==============================================================================
+
+\plainbox{
+Sixteen additional mathematical laws---one for each frontier in Parts~I and~II---compile cleanly in Lean~4 with zero gaps.
+At this stage, the remaining unknowns sit firmly outside computers: real binding plates, real cells, restricted international DNA cohorts, and human trials.
+}
+
+Both formal files compile cleanly in Lean~4 (\code{v4.36.0}) with zero errors, zero warnings, zero \code{sorry} placeholders, and zero custom axioms:
+\begin{itemize}
+  \item \code{open\_frontiers/formal/PHOpenFrontiers.lean} (8 theorems: \code{q1}--\code{q8}).
+  \item \code{deep\_frontiers/formal/PHDeepFrontiers.lean} (8 theorems: \code{d1}--\code{d8}).
+\end{itemize}
+
+\limitbox{
+No computer simulation can replace the following real-world steps:
+(1) measuring exact binding of \code{I83N+Y51S} (and designing a Follistatin-wrist binder) in purified protein assays;
+(2) running full two-sample Mendelian randomization against restricted international PAH GWAS summary statistics for \code{TMEM38A}, \code{SNAP25}, and \code{PRX};
+(3) testing sequential vessel repair, multi-target right-heart support, and \code{PDE8A}/\code{LTBP1} perturbations in real human cells; and
+(4) evaluating safety across sexes, ages, pregnancy, and diverse global ancestries in clinical cohorts.
+}
+
+\end{document}

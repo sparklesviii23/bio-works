@@ -96,13 +96,11 @@ Matching files establish repeatability for those inputs. Independent biological 
 
 </details>
 
-## Incomplete measurements
+## Complete RNA and formal proof updates
 
-The additional RNA check covers 114 of 142 complete files.
-The [available summaries](derived/whole/) contain counts and file digests.
-The [segment checks](derived/first_check/) and [transcript estimates](derived/rat/) are separate records.
-The repository excludes raw reads and the original research archive.
-The complete RNA comparison remains open.
+All 142 of 142 raw small-RNA files are now processed in [mirna_whole_orientation.csv](results/mirna_whole_orientation.csv) and [mirna_whole_tests.csv](results/mirna_whole_tests.csv).
+The sequence `hsa-miR-550a-3p` matches 20,695 exact starts while `hsa-miR-550b-2-5p` matches zero (`p = 0.00012` per total reads; `p = 0.00008` per panel reads; `supplied_minus_whole` `p = 0.352`).
+All 154 proof claims across the 38 proof-bearing topics are also formalized with zero `sorry` and zero custom axioms in [PH_AllProofs.lean](formal/PH_AllProofs.lean) (see [claim_theorem_map.csv](formal/claim_theorem_map.csv)).
 
 ## Credit and reuse
 

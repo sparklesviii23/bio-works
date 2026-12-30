@@ -1,0 +1,39 @@
+Installed 16 packages in 298ms
+=== Q4 PART A: 5-LIGAND INTERFACE FOOTPRINT OVERLAP ===
+         lig1          lig2  cosine_sim  jaccard_overlap  n_res_lig1  n_res_shared
+ActivinA_7U5P ActivinA_7U5P       1.000            1.000          17            17
+ActivinA_7U5P    BMP10_7PPA       0.899            0.667          17            14
+ActivinA_7U5P     BMP9_4FAO       0.900            0.778          17            14
+ActivinA_7U5P    GDF11_6MAC       0.901            0.765          17            13
+ActivinA_7U5P     BMP2_2GOO       0.100            0.185          17             5
+
+=== Q4 PART B: 19-VARIANT OPENMM GPU AMBER14+GBn2 3RD-SITE SCREEN ===
+  WT          dQ=+0 | ddE ActA= +0.00 BMP10= +0.00 BMP9= +0.00 | Sel10= +0.00 Sel9= +0.00 | 12.7s
+  I83N        dQ=+0 | ddE ActA= -0.62 BMP10= -2.33 BMP9= +1.03 | Sel10= -1.71 Sel9= +1.65 | 13.8s
+  I83N+Y51S   dQ=+0 | ddE ActA= -1.79 BMP10= +0.96 BMP9= +1.94 | Sel10= +2.75 Sel9= +3.73 | 13.0s
+  +V74N       dQ=+0 | ddE ActA= -2.87 BMP10= -1.90 BMP9=-12.89 | Sel10= +0.97 Sel9=-10.02 | 13.9s
+  +V74S       dQ=+0 | ddE ActA= -0.67 BMP10= -0.72 BMP9=-10.50 | Sel10= -0.05 Sel9= -9.83 | 13.2s
+  +V74A       dQ=+0 | ddE ActA= -1.21 BMP10= -0.14 BMP9= +0.91 | Sel10= +1.07 Sel9= +2.12 | 14.9s
+  +N36A       dQ=+0 | ddE ActA= -0.33 BMP10= +0.74 BMP9= +1.16 | Sel10= +1.07 Sel9= +1.49 | 14.6s
+  +N36S       dQ=+0 | ddE ActA= -1.08 BMP10= -2.66 BMP9= +1.85 | Sel10= -1.58 Sel9= +2.93 | 13.5s
+  +T63A       dQ=+0 | ddE ActA= -2.25 BMP10= -1.41 BMP9= +0.97 | Sel10= +0.84 Sel9= +3.22 | 12.4s
+  +T63S       dQ=+0 | ddE ActA= -0.16 BMP10= +0.36 BMP9= +2.04 | Sel10= +0.52 Sel9= +2.20 | 12.8s
+  +F102A      dQ=+0 | ddE ActA= +0.84 BMP10= +3.49 BMP9= +5.05 | Sel10= +2.65 Sel9= +4.21 | 13.9s
+  +F102S      dQ=+0 | ddE ActA= +2.17 BMP10= +0.80 BMP9= +7.85 | Sel10= -1.37 Sel9= +5.68 | 13.9s
+  +N36D       dQ=-1 | ddE ActA= -0.99 BMP10= -2.65 BMP9= +4.24 | Sel10= -1.66 Sel9= +5.23 | 11.9s
+  +K95Q       dQ=-1 | ddE ActA= -3.67 BMP10= -6.07 BMP9=-12.97 | Sel10= -2.40 Sel9= -9.30 | 12.6s
+  +K95I       dQ=-1 | ddE ActA=+15.03 BMP10= -4.71 BMP9= -0.95 | Sel10=-19.74 Sel9=-15.98 | 13.5s
+  +K95A       dQ=-1 | ddE ActA= -2.24 BMP10= -4.07 BMP9=-13.99 | Sel10= -1.83 Sel9=-11.75 | 13.7s
+  +K75Q       dQ=-1 | ddE ActA= -2.10 BMP10= +2.74 BMP9= -1.60 | Sel10= +4.84 Sel9= +0.50 | 11.5s
+  +K75A       dQ=-1 | ddE ActA= -3.41 BMP10= -0.25 BMP9= -0.29 | Sel10= +3.16 Sel9= +3.12 | 12.7s
+  +K75E       dQ=-2 | ddE ActA= -2.81 BMP10= -0.02 BMP9= +5.49 | Sel10= +2.79 Sel9= +8.30 | 14.5s
+
+>>> #1 NEUTRAL (dQ=0) 3-SITE WINNER: +F102A (['ILE-83-ASN', 'TYR-51-SER', 'PHE-102-ALA']) | dual_min=+2.65 kcal/mol
+    (Top overall including charged: +K75A dQ=-1 | dual_min=+3.12 kcal/mol)
+
+=== Q4 PART C: EXPLICIT TIP3P GPU MD (250 ps x 3 ligands) ===
+  [TIP3P 250 ps] WINNER3_ActA_7U5P: RMSD=0.95A contacts=167.9 polar=8.0 SB=nanA (nan%) [364.2s]
+  [TIP3P 250 ps] WINNER3_BMP10_7PPA: RMSD=0.66A contacts=185.1 polar=5.7 SB=nanA (nan%) [325.7s]
+  [TIP3P 250 ps] WINNER3_BMP9_4FAO: RMSD=0.99A contacts=195.5 polar=7.6 SB=3.04A (86.7%) [377.0s]
+Saved: /Users/vii/Projects/bio/ph-theoretical-lab/open_frontiers/figures/fig3_q4_bmp9_pareto_3d.png
+=== Q4 COMPLETE in 22.0 min ===
