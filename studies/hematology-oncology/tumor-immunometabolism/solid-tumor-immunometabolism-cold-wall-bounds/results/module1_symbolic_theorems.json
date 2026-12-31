@@ -1,0 +1,113 @@
+{
+  "module": "module1_symbolic_theorems",
+  "author": "Pomirleanu Vlad-Andrei",
+  "verification_note": "Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology.",
+  "epistemic_tier": "[CONDITIONAL MATH]",
+  "num_theorems": 10,
+  "all_symbolic_residuals_zero": true,
+  "total_random_numerical_draws": 5000,
+  "theorems": [
+    {
+      "theorem": "Theorem 1 \u2014 Warburg Lactate-MCT1 Export Reversal Threshold",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 1.1832597441799933e-21,
+      "closed_forms": {
+        "L_crit": "L_in * 10^(pH_out - pH_in)",
+        "dL_crit_dpH_out": "ln(10) * L_crit > 0",
+        "pH_6p5_vs_7p2_ratio": "10^(-0.7) = 0.1995"
+      }
+    },
+    {
+      "theorem": "Theorem 2 \u2014 Interstitial Glucose Competition Starvation Bound",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 3.520144532640834e-16,
+      "closed_forms": {
+        "N_T_crit": "(J_G / K_E - N_E * V_E) / V_T",
+        "dN_T_crit_dJ_G": "1 / (K_E * V_T) > 0",
+        "dN_T_crit_dV_T": "-(J_G / K_E - N_E * V_E) / V_T^2 < 0"
+      }
+    },
+    {
+      "theorem": "Theorem 3 \u2014 IDO1-TDO2 Parallel Redundancy Bypass Floor",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 8.875178370004733e-12,
+      "closed_forms": {
+        "residual_flux_floor": "lim_{Inh->inf} V_tot(Inh)/V_tot(0) = V_TDO / (V_IDO + V_TDO) > 0",
+        "Kyn_min": "J_Trp * V_TDO / (k_clr * (V_TDO + k_deg)) > 0"
+      }
+    },
+    {
+      "theorem": "Theorem 4 \u2014 CD39-CD73-A2AR Residual Ceiling Under Full PD-1 Blockade",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 1.6653345369377348e-16,
+      "closed_forms": {
+        "Ado_steady": "J_ATP * [k39/(k39+kd1)] * [k73/(k73+kd2)] / k_ADA",
+        "residual_suppression_at_uPD1_1": "f_A2A * [Ado]* / (K_A2A + [Ado]*) > 0"
+      }
+    },
+    {
+      "theorem": "Theorem 5 \u2014 Collagen Stroma Diffusion-Exclusion Penetration Bound",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 7.233260029620496e-10,
+      "closed_forms": {
+        "lambda_pen": "sqrt(D_0 / (mu_T * (1 + alpha_c * C_col)))",
+        "rho_core": "1 / cosh(R_tum / lambda_pen)",
+        "drho_dC_col": "strictly negative"
+      }
+    },
+    {
+      "theorem": "Theorem 6 \u2014 Irreversible TOX Epigenetic Lock Rescue Fraction",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 1.6653345369377348e-16,
+      "closed_forms": {
+        "f_pex": "delta_e / (delta_e + lambda_met)",
+        "df_pex_dlambda": "-delta_e / (delta_e + lambda_met)^2 < 0",
+        "lock_limit": "lim_{lambda_met->inf} f_pex = 0"
+      }
+    },
+    {
+      "theorem": "Theorem 7 \u2014 Metabolic Self-Shielding Saddle-Node Eradication Peak",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 5.060970519065684e-16,
+      "closed_forms": {
+        "E_crit": "(r_T / k_kill) * (1 - T_0/K_T) * (1 + b_m*T_0)",
+        "T_peak": "(b_m*K_T - 1) / (2*b_m) for b_m*K_T > 1",
+        "concavity": "d^2 E_crit / dT_0^2 = -2*r_T*b_m / (k_kill*K_T) < 0"
+      }
+    },
+    {
+      "theorem": "Theorem 8 \u2014 Multi-Barrier Super-Additive Combination Synergy",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 1.6653345369377348e-16,
+      "closed_forms": {
+        "synergy_margin": "Delta_12 - (Delta_1 + Delta_2) = b_1 * b_2 * prod_{j>=3}(1 - b_j) > 0"
+      }
+    },
+    {
+      "theorem": "Theorem 9 \u2014 Inducible Adaptive Resistance Sign-Flip Condition",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 4.346496496054897e-09,
+      "closed_forms": {
+        "dG_dDelta_cyt": "1 - w * c_ind (negative when w * c_ind > 1)"
+      }
+    },
+    {
+      "theorem": "Theorem 10 \u2014 Affine Platform-Invariance of Standardized MERI Score",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 2.4424906541753444e-15,
+      "closed_forms": {
+        "z_invariance": "((a*x + b) - (a*mu + b)) / (a*sigma) == (x - mu) / sigma"
+      }
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.62in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{placeins}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+\setlength{\emergencystretch}{1.5em}
+\definecolor{navy}{HTML}{154360}
+\definecolor{teal}{HTML}{148F77}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,citecolor=navy}
+\title{\textbf{\color{navy}Tumor Microenvironment Biochemistry, Metabolic-Exhaustion Barriers, and Checkpoint-Blockade Bounds in Solid Tumors}}
+\author{Pomirleanu Vlad-Andrei}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Immune checkpoint blockade fails in most solid-tumor patients despite intact antibody--receptor engagement. This study formulates ten symbolic biochemistry bounds (\texttt{[CONDITIONAL MATH]}, zero \texttt{SymPy} residual across 5{,}000 random draws), evaluates six frozen a-priori modules across four independent human anti-PD-1/ICI cohorts (\texttt{GSE78220}, \texttt{GSE91061}, \texttt{GSE126044}, \texttt{GSE176307}; $n=180$ pre-treatment patients, $240$ total biopsies), audits 12 RCSB PDB crystal and cryo-EM complexes (\texttt{PD-1}, \texttt{LDHA}, \texttt{MCT1}, \texttt{IDO1}, \texttt{CD73}, \texttt{A2AR}, \texttt{TIM-3}; \texttt{[OBSERVED DATA]}), and evaluates a 2{,}000-draw cold-to-hot combination ODE ensemble (\texttt{[EXPLORATORY SIMULATION]}). Zero-refit pooled weighted AUROC for predicting non-response reaches $0.661$ for the composite \texttt{MERI} index versus $0.636$ (\texttt{-PD-1/PD-L1}) and $0.617$ (\texttt{-Tpex/Cytolytic}), while \texttt{IDO1} tracks \texttt{IFNG} positively across every cohort ($\rho=+0.49$ to $+0.86$) alongside substantial \texttt{TDO2} parallel bypass ($0.33$--$0.47$). Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology. Scope note: theoretical modeling and public-data reanalysis, not medical advice or clinical dosing guidance.
+\end{abstract}
+
+\section{Symbolic Bounds (\texttt{[CONDITIONAL MATH]})}
+Ten closed-form bounds were verified symbolically in \texttt{SymPy} (\path{src/module1_symbolic_theorems.py}; Table~\ref{tab:theorems}, Figure~\ref{fig:fig1}). For 1:1 $\mathrm{H}^+/\mathrm{Lac}^-$ symport via \texttt{MCT1}, export reverses above $L_{\mathrm{crit}} = L_{\mathrm{in}}\,10^{\mathrm{pH}_{\mathrm{out}}-\mathrm{pH}_{\mathrm{in}}}$. For $K$ independent suppressive barriers $b_j$, co-blocking \texttt{PD-1} ($b_1$) and a metabolic gate ($b_2$) yields exact super-additive synergy margin $\Delta_{12}-(\Delta_1+\Delta_2) = b_1 b_2 \prod_{j\ge 3}(1-b_j)>0$.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of ten machine-verified symbolic theorems (\texttt{[CONDITIONAL MATH]}).}
+\label{tab:theorems}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrr}
+\toprule
+ID & Statement & SymPy Residual & Max Num. Error \\
+\midrule
+Theorem 1 & Warburg Lactate-MCT1 Export Reversal Threshold & 0 & 1.18e-21 \\
+Theorem 2 & Interstitial Glucose Competition Starvation Bound & 0 & 3.52e-16 \\
+Theorem 3 & IDO1-TDO2 Parallel Redundancy Bypass Floor & 0 & 8.88e-12 \\
+Theorem 4 & CD39-CD73-A2AR Residual Ceiling Under Full PD-1 Blockade & 0 & 1.67e-16 \\
+Theorem 5 & Collagen Stroma Diffusion-Exclusion Penetration Bound & 0 & 7.23e-10 \\
+Theorem 6 & Irreversible TOX Epigenetic Lock Rescue Fraction & 0 & 1.67e-16 \\
+Theorem 7 & Metabolic Self-Shielding Saddle-Node Eradication Peak & 0 & 5.06e-16 \\
+Theorem 8 & Multi-Barrier Super-Additive Combination Synergy & 0 & 1.67e-16 \\
+Theorem 9 & Inducible Adaptive Resistance Sign-Flip Condition & 0 & 4.35e-09 \\
+Theorem 10 & Affine Platform-Invariance of Standardized MERI Score & 0 & 2.44e-15 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.93\textwidth]{../figures/fig1_tme_biochemistry_symbolic_bounds.png}
+\caption{Symbolic bounds on \texttt{MCT1} lactate reversal, \texttt{IDO1/TDO2} bypass, \texttt{A2AR} residual ceiling, and metabolic self-shielding (\texttt{[CONDITIONAL MATH]}).}
+\label{fig:fig1}
+\end{figure}
+
+\section{Four-Cohort Human ICI Audit (\texttt{[OBSERVED DATA]})}
+Zero-refit evaluation of 35 frozen panel genes across three solid cancer types demonstrates consistent inducible \texttt{IDO1--IFNG} coupling alongside cancer-specific heterogeneity in baseline module AUROC (Table~\ref{tab:cohorts}, Figure~\ref{fig:fig2}).
+
+\begin{table}[ht]
+\centering
+\caption{Zero-refit AUROC predicting non-response across four human ICI cohorts (\texttt{[OBSERVED DATA]}).}
+\label{tab:cohorts}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrr}
+\toprule
+Cohort & Cancer / Regimen & $n$ & \texttt{MERI} & \texttt{-PD1/PDL1} & \texttt{-Tpex/Cyto} & \texttt{IDO1--IFNG} $\rho$ \\
+\midrule
+\texttt{GSE78220} & Melanoma (Pembrolizumab) & 28 & 0.651 & 0.544 & 0.462 & +0.54 \\
+\texttt{GSE91061} & Melanoma (Nivolumab, Pre) & 49 & 0.585 & 0.592 & 0.628 & +0.86 \\
+\texttt{GSE126044} & NSCLC (anti-PD-1) & 16 & 0.836 & 0.836 & 0.982 & +0.49 \\
+\texttt{GSE176307} & Urothelial Bladder (Atezolizumab/Pembro) & 87 & 0.675 & 0.653 & 0.594 & +0.65 \\
+\midrule
+Pooled & Weighted (3 cancers) & 180 & 0.661 & 0.636 & 0.617 & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig2_geo4_human_ici_cohort_validation.png}
+\caption{Four-cohort zero-refit AUROC, \texttt{ECHO-301} feedback/\texttt{TDO2} bypass, and paired \texttt{GSE91061} Pre$\rightarrow$On remodeling (\texttt{[OBSERVED DATA]}).}
+\label{fig:fig2}
+\end{figure}
+
+\section{12-PDB Structural and Kinetics Audit (\texttt{[OBSERVED DATA]})}
+All 12 targeted checkpoint and metabolic-enzyme PDB structures parsed cleanly with automated engineered-mutation flagging on \texttt{4ZQK}, \texttt{5GGS}, \texttt{4H2I}, and \texttt{5IU4} (Table~\ref{tab:pdbs}, Figure~\ref{fig:fig3}). At $L_{\mathrm{in}}=4$~mM, interstitial acidification from pH~7.4 to 6.5 lowers $L_{\mathrm{crit}}$ from $6.34$~mM to $0.80$~mM. Median \texttt{TDO2} fractions leave $14.4\%$--$22.9\%$ residual kynurenine flux at $1~\mu$M epacadostat, while $5~\mu$M adenosine retains $63.2\%$ residual suppression under $100\%$ \texttt{PD-1} blockade (Figure~\ref{fig:fig4}).
+
+\begin{table}[ht]
+\centering
+\caption{Twelve audited RCSB PDB structures (\texttt{[OBSERVED DATA]}).}
+\label{tab:pdbs}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllrr}
+\toprule
+PDB & Target & Complex & Method & Res.\ (\AA) & Mut. \\
+\midrule
+\texttt{4ZQK} & PD-1/PD-L1 & Human PD-1 + PD-L1 & X-RAY DIFFRACTION & 2.45 & 1 \\
+\texttt{5GGS} & PD-1/Pembro & Human PD-1 + Pembrolizumab Fab & X-RAY DIFFRACTION & 2.00 & 1 \\
+\texttt{5WT9} & PD-1/Nivo & Human PD-1 + Nivolumab Fab & X-RAY DIFFRACTION & 2.40 & 0 \\
+\texttt{1I10} & LDHA & Human LDHA + NADH + oxamate & X-RAY DIFFRACTION & 2.30 & 0 \\
+\texttt{6LZ0} & MCT1 & Human MCT1/CD147 + lactate & ELECTRON MICROSCOPY & 3.30 & 0 \\
+\texttt{7CKO} & MCT1 & Human MCT1/CD147 + AZD3965 & ELECTRON MICROSCOPY & 2.95 & 0 \\
+\texttt{5WN8} & IDO1 & Human IDO1 + epacadostat & X-RAY DIFFRACTION & 2.50 & 0 \\
+\texttt{6E40} & IDO1 & Human IDO1 + BMS-986205 & X-RAY DIFFRACTION & 2.31 & 0 \\
+\texttt{4H2I} & CD73 & Human CD73 + AMPCP (Zn2+) & X-RAY DIFFRACTION & 2.00 & 4 \\
+\texttt{2YDO} & A2AR & Human A2AR + adenosine & X-RAY DIFFRACTION & 3.00 & 0 \\
+\texttt{5IU4} & A2AR & Human A2AR + ZM241385 & X-RAY DIFFRACTION & 1.72 & 1 \\
+\texttt{6TXZ} & TIM-3 & Human TIM-3 IgV domain & X-RAY DIFFRACTION & 3.06 & 0 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.94\textwidth]{../figures/fig3_pdb12_tme_enzymes_and_checkpoints_audit.png}
+\caption{Resolution, engineered-mutation flags, and active-site distances across 12 TME PDB structures (\texttt{[OBSERVED DATA]}).}
+\label{fig:fig3}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.86\textwidth]{../figures/fig4_warburg_echo301_adenosine_kinetics.png}
+\caption{Warburg \texttt{MCT1} stall zone, \texttt{ECHO-301} \texttt{TDO2} bypass, and \texttt{A2AR} orthogonal suppression (\texttt{[OBSERVED DATA]}).}
+\label{fig:fig4}
+\end{figure}
+
+\section{Cold-to-Hot Scenarios and Limitations (\texttt{[EXPLORATORY SIMULATION]})}
+Table~\ref{tab:arch} and Figure~\ref{fig:fig5} summarize 2{,}000-draw jittered ODE scenarios across four archetypes. Limitations include modest cohort sizes (especially \texttt{GSE126044}, $n=16$), bulk-RNA confounding of stromal versus tumor-cell transcripts, absence of direct interstitial lactate/adenosine mass spectrometry inside GEO cohorts, and lack of prospective clinical testing.
+
+\begin{table}[ht]
+\centering
+\caption{Simulated 60-day regression rates ($\pm 30\%$ jitter; \texttt{[EXPLORATORY SIMULATION]}).}
+\label{tab:arch}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Archetype & Untreated & PD-1 & PD-1+IDO1i & PD-1+Lac & PD-1+Ado & Triplet \\
+\midrule
+Hot Tpex-Rich & 85.9\% & 100.0\% & 100.0\% & 100.0\% & 100.0\% & 100.0\% \\
+Warburg Lactate-Acidotic & 0.2\% & 9.6\% & 13.6\% & 91.0\% & 20.8\% & 100.0\% \\
+Adenosine/Stroma-Excluded & 0.0\% & 0.1\% & 0.0\% & 0.4\% & 5.7\% & 92.8\% \\
+TOX-Locked Cold Desert & 0.0\% & 0.0\% & 0.0\% & 0.0\% & 0.0\% & 0.1\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.86\textwidth]{../figures/fig5_cold_to_hot_combination_reprogramming.png}
+\caption{Simulated regression matrix and Theorem~8 super-additive synergy margins (\texttt{[EXPLORATORY SIMULATION]}).}
+\label{fig:fig5}
+\end{figure}
+
+\FloatBarrier
+\begin{thebibliography}{9}
+\bibitem{gse78220} Hugo et al.\ (2016), Genomic and transcriptomic features of response to anti-PD-1 therapy in metastatic melanoma (\texttt{GSE78220}), \textit{Cell}.
+\bibitem{gse91061} Riaz et al.\ (2017), Tumor and microenvironment evolution during immunotherapy with nivolumab (\texttt{GSE91061}), \textit{Cell}.
+\bibitem{gse126044} Cho et al.\ (2020), Genome-wide identification of response markers to anti-PD-1 in NSCLC (\texttt{GSE126044}).
+\bibitem{gse176307} Rose et al.\ (2021), Urothelial bladder cancer immune checkpoint blockade cohort (\texttt{GSE176307}).
+\end{thebibliography}
+
+\end{document}
