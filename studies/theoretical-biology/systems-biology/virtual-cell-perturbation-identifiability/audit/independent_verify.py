@@ -58,6 +58,8 @@ def main() -> int:
         ROOT / "figures" / "F2_spectral_rank_and_bursting_floor.pdf",
         ROOT / "figures" / "F3_subsampling_phase_transition_and_3way_epistasis.pdf",
         ROOT / "figures" / "F4_d_optimal_combinatorial_design_benchmark.pdf",
+        ROOT / "figures" / "F5_cross_lineage_and_timeseries_theorem5.pdf",
+        ROOT / "figures" / "F6_multimodal_priors_and_foundation_models.pdf",
     ]
     for rf in required_files:
         if not rf.exists() or rf.stat().st_size == 0:
