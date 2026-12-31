@@ -4,7 +4,6 @@ Module 1: Ten Exact Symbolic Theorems for Urate Redox-Transport Coupling,
 ADH1B/ALDH2 Sign Reversal, Renal URAT1 Trans-Stimulation, Thermal-Cartilage
 MSU Nucleation, Self-Limiting Flare Resolution, and ULT Partial-ID Bounds.
 
-Author: Pomirleanu Vlad-Andrei
 Run with PY_SYM (requires sympy, numpy).
 Outputs: results/module1_symbolic_theorems.json
 """
@@ -434,7 +433,6 @@ def main():
 
     payload = {
         "module": "module1_symbolic_theorems",
-        "author": "Pomirleanu Vlad-Andrei",
         "verification_note": (
             "Theoretical work, machine-verified. Machine verification checks that mathematical "
             "bounds follow logically from their stated assumptions; it does not verify that "

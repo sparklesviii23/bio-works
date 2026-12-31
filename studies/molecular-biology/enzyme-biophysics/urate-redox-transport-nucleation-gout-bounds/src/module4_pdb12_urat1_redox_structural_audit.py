@@ -9,7 +9,6 @@ Parses raw mmCIF coordinates directly from RCSB with UniProt accession tracking,
 chimeric/engineered-mutation flagging, active-site pocket radii, and atomic
 Arg48 vs His48 NAD+ pyrophosphate clamping comparison (Theorem 2).
 
-Author: Pomirleanu Vlad-Andrei
 Run with PY_DATA.
 Outputs: results/module4_pdb12_urat1_redox_structural_audit.json
 """
@@ -408,7 +407,6 @@ def main():
 
     payload = {
         "module": "module4_pdb12_urat1_redox_structural_audit",
-        "author": "Pomirleanu Vlad-Andrei",
         "epistemic_tier": "[OBSERVED DATA] + [CONDITIONAL MATH]",
         "n_structures": len(records),
         "records": records,

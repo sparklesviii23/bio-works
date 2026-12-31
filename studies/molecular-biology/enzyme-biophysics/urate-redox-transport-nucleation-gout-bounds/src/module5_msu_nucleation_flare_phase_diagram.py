@@ -5,7 +5,6 @@ Ostwald Nucleation Phase Diagram, Zero-Refit Comparison to NHANES 2015-2018
 Asymptomatic Hyperuricemia Curve, Theorem 9 Self-Limiting 14-Day Flare ODE,
 and Counterfactual Intervention Ensemble (2,000 draws, ±30% jitter).
 
-Author: Pomirleanu Vlad-Andrei
 Run with PY_DATA.
 Outputs: results/module5_msu_nucleation_flare_phase_diagram.json
 """
@@ -256,7 +255,6 @@ def main():
 
     payload = {
         "module": "module5_msu_nucleation_flare_phase_diagram",
-        "author": "Pomirleanu Vlad-Andrei",
         "epistemic_tier": "[OBSERVED DATA] + [CONDITIONAL MATH] + [EXPLORATORY SIMULATION]",
         "vant_hoff_calibration": vh,
         "nucleation_phase_diagram": phase,

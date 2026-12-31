@@ -5,7 +5,6 @@ Module 3: Live CDC NHANES Two-Cycle Human Gout & Hyperuricemia Cohort
 Includes direct RXQ_RX prescription urate-lowering therapy (ULT) identification
 and Theorem 10 sharp partial-identification bounds.
 
-Author: Pomirleanu Vlad-Andrei
 Run with PY_DATA.
 Outputs: results/module3_nhanes_paradox_and_alcohol_cohort.json
 """
@@ -371,7 +370,6 @@ def main():
 
     payload = {
         "module": "module3_nhanes_paradox_and_alcohol_cohort",
-        "author": "Pomirleanu Vlad-Andrei",
         "epistemic_tier": "[OBSERVED DATA] + [CONDITIONAL MATH]",
         "sources": {
             "NHANES_2015_2016": "DEMO_I, BIOPRO_I, MCQ_I, ALQ_I, DR1TOT_I, RXQ_RX_I",

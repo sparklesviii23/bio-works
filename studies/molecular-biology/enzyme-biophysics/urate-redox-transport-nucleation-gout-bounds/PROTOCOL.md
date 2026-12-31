@@ -1,6 +1,5 @@
 # Analysis Protocol
 
-**Author:** Pomirleanu Vlad-Andrei  
 **Scope:** Theoretical modeling and public-data reanalysis, not medical advice or clinical dosing guidance.  
 **Verification Note:** Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology.
 

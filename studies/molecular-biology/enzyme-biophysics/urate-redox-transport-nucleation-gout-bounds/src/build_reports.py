@@ -4,7 +4,6 @@ Generate all 5 publication figures (300 DPI), README.md, PROTOCOL.md,
 DESIGN_DECISIONS.md, and paper/urate_redox_transport_nucleation_gout_bounds.tex
 strictly from saved finite results/module1..5.json.
 
-Author: Pomirleanu Vlad-Andrei
 Run with PY_DATA.
 """
 
@@ -501,7 +500,6 @@ def write_docs(m1, m2, m3, m4, m5):
 
     readme = f"""# Urate Redox-Transport Coupling, `ADH1B`/`ALDH2` Sign Reversal, `URAT1` Cryo-EM Audit, and the Monosodium Urate Crystal-Nucleation Paradox in Gout
 
-**Author:** Pomirleanu Vlad-Andrei  
 **Scope Note:** Theoretical modeling and public-data reanalysis, not medical advice or clinical dosing guidance.  
 **Verification Note:** Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology.
 
@@ -591,7 +589,6 @@ bash run.sh
 
     protocol = f"""# Analysis Protocol
 
-**Author:** Pomirleanu Vlad-Andrei  
 **Scope:** Theoretical modeling and public-data reanalysis, not medical advice or clinical dosing guidance.  
 **Verification Note:** Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology.
 
@@ -610,7 +607,6 @@ bash run.sh
 
     decisions = """# Design Decisions
 
-**Author:** Pomirleanu Vlad-Andrei  
 **Scope:** Methodological record for theoretical modeling and public-data reanalysis; not medical advice or clinical dosing guidance.
 
 1. **Verifying `ADH1B*2` (`HIS47`) from raw atomic coordinates:** Automated auditing revealed that `1U3U` retains `ARG47` and `1HDZ` carries `GLY47`; querying RCSB for `P00325` identified `1HDY` as the authentic `HIS47` structure.
@@ -675,7 +671,7 @@ def write_latex(m1, m2, m3, m4, m5):
 \definecolor{teal}{HTML}{148F77}
 \hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,citecolor=navy}
 \title{\textbf{\color{navy}Redox--Transport Coupling, \texttt{ADH1B}/\texttt{ALDH2} Sign Reversal, \texttt{URAT1} Cryo-EM Structure, and the Monosodium Urate Crystal-Nucleation Paradox in Gout}}
-\author{Pomirleanu Vlad-Andrei}
+\author{}
 \date{December 2026}
 
 \begin{document}
