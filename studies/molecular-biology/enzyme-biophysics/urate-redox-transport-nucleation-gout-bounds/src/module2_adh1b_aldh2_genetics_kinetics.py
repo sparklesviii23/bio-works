@@ -4,6 +4,7 @@ Module 2: Live EuropePMC PMC5451470 (Sakiyama et al. 2017 Scientific Reports)
 ADH1B x ALDH2 Gout Genetics Parsing, Directional Sign-Reversal Test (H0 vs H1),
 and Zero-Fit 2,000-Draw Monte Carlo Hepatorenal Ethanol-Challenge ODE Ensemble.
 
+Authors: Dr. Ovidiu Cioban and Vlad-Andrei Pomirleanu
 Run with PY_DATA.
 Outputs: results/module2_adh1b_aldh2_genetics_kinetics.json
 """
@@ -318,6 +319,7 @@ def main():
     adh_drk = genetics["table3_drinking_stratified"]["ADH1B_His_vs_ArgArg"]["drinkers"]
     payload = {
         "module": "module2_adh1b_aldh2_genetics_kinetics",
+        "author": "Dr. Ovidiu Cioban and Vlad-Andrei Pomirleanu",
         "epistemic_tier": "[OBSERVED DATA] + [EXPLORATORY SIMULATION]",
         "live_pmc5451470": genetics,
         "hypothesis_comparison": {

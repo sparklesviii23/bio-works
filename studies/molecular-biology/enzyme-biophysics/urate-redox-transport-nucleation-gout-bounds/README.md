@@ -1,5 +1,6 @@
 # Urate Redox-Transport Coupling, `ADH1B`/`ALDH2` Sign Reversal, `URAT1` Cryo-EM Audit, and the Monosodium Urate Crystal-Nucleation Paradox in Gout
 
+**Authors:** Dr. Ovidiu Cioban and Vlad-Andrei Pomirleanu  
 **Scope Note:** Theoretical modeling and public-data reanalysis, not medical advice or clinical dosing guidance.  
 **Verification Note:** Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology.
 

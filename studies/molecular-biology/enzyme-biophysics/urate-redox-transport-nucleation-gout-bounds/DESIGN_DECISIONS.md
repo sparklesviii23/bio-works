@@ -1,5 +1,6 @@
 # Design Decisions
 
+**Authors:** Dr. Ovidiu Cioban and Vlad-Andrei Pomirleanu  
 **Scope:** Methodological record for theoretical modeling and public-data reanalysis; not medical advice or clinical dosing guidance.
 
 1. **Verifying `ADH1B*2` (`HIS47`) from raw atomic coordinates:** Automated auditing revealed that `1U3U` retains `ARG47` and `1HDZ` carries `GLY47`; querying RCSB for `P00325` identified `1HDY` as the authentic `HIS47` structure.

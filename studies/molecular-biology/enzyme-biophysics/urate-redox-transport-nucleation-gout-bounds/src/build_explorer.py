@@ -3,6 +3,7 @@
 Build 100% offline interactive HTML explorer (zero external URLs or CDNs)
 for Study #35 (Urate Redox-Transport Coupling & MSU Nucleation in Gout).
 
+Authors: Dr. Ovidiu Cioban and Vlad-Andrei Pomirleanu
 Run with PY_DATA.
 Outputs: interactive/explorer.html
 """
@@ -73,7 +74,7 @@ def main():
 <body>
 <header>
   <h1>Urate Redox-Transport Coupling &amp; MSU Nucleation Explorer</h1>
-  <p>Offline interactive companion (zero external requests) &nbsp;|&nbsp; Theoretical modeling and public-data reanalysis, not medical advice.</p>
+  <p>Authors: Dr. Ovidiu Cioban &amp; Vlad-Andrei Pomirleanu &nbsp;|&nbsp; Offline interactive companion (zero external requests) &nbsp;|&nbsp; Theoretical modeling and public-data reanalysis, not medical advice.</p>
 </header>
 <main>
   <div class="grid">
