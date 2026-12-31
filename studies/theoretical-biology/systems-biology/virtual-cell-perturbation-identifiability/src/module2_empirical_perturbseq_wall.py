@@ -1,16 +1,4 @@
-"""Module 2: Zero-refit empirical verification of Theorems 1-3 across 3 real Perturb-seq cohorts.
-
-Tests:
-  1. Effective rank & BBP spectral spike count (Norman 2019 singles + Adamson 2016 UPR singles).
-  2. Ahlmann-Eltze (Nature Methods 2025) baseline benchmark: zero-shift mean vs additive linear
-     vs observed double shift across all Norman 2019 combinatorial pairs.
-  3. Theorem 2 bursty-UMI dropout & negative-binomial overdispersion alpha_j verification +
-     predicted 4-arm epistasis CRLB floor vs observed variance + 1,000x permutation null.
-  4. Adamson 2016 full 2^3 (ATF6 x PERK x IRE1) 1st-order vs 2nd-order (3x) vs 3rd-order (7x)
-     epistasis decomposition.
-  5. Zero-refit comparison of real-cell subsampling curves (m = 10..200) against a priori
-     Theorem 3 analytical crossover m*.
-"""
+"""Module 2: Descriptive spectra, noise estimates and paired prediction losses."""
 
 from __future__ import annotations
 
@@ -204,8 +192,8 @@ def main() -> None:
     mean_epi_noise_entry = float(np.mean([r["epi_noise_floor_sq"] / G_n for r in pair_rows]))
     spec_epi = _svd_and_bbp(E_mat, mean_epi_noise_entry)
 
-    # Exact zero-refit Theorem 3 predicted crossover m* for Norman 2019
-    # Using mean per-gene single-cell variance bar_sigma2 and median excess epistasis signal per gene!
+    # Legacy plug-in heuristic (descriptive only) m* for Norman 2019
+    # Using mean per-gene single-cell variance bar_sigma2 and mean excess epistasis signal per gene!
     bar_sigma2_n = float(np.mean(v0_n))
     mean_excess_epi_per_gene = float(np.mean([r["epi_excess_sq"] / G_n for r in pair_rows]))
     r_sig = max(spec_norman["r_bbp_spikes"], 5)
@@ -216,7 +204,7 @@ def main() -> None:
     # m* = (d_nl / n_valid_pairs) * (3 * bar_sigma2) / mean_excess_epi_per_gene
     m_star_norman_pred = float((d_sym_use / max(n_valid_pairs, 1)) * (3.0 * bar_sigma2_n) / max(mean_excess_epi_per_gene, 1e-8))
 
-    # Load real-cell subsampling curves & compare against zero-refit m*
+    # Separate equal-target held-out pair comparison
     sub_norman = json.loads((DATA / "norman2019_subsampling_curves.json").read_text(encoding="utf-8"))
 
     # ---------- 2. Adamson 2016 UPR Genome-Scale Spectral Rank Replication ----------
@@ -338,7 +326,7 @@ def main() -> None:
                 "median_snr": float(np.median(snr_vals)),
                 "p90_snr": float(np.percentile(snr_vals, 90)),
             },
-            "theorem3_predicted_m_star_zero_refit": {
+            "legacy_m_star_heuristic": {
                 "r_use_sym2": int(r_use),
                 "d_sym_use": int(d_sym_use),
                 "bar_sigma2_ctrl": bar_sigma2_n,
@@ -378,7 +366,7 @@ def main() -> None:
     ax.set_yscale("log")
     ax.set_xlabel("Singular component index")
     ax.set_ylabel("Eigenvalue (s² / n)")
-    ax.set_title("A. Low-Rank Perturbation Spectra vs. BBP Edge", loc="left")
+    ax.set_title("A. Spectra and noise reference", loc="left")
     ax.legend(loc="upper right", fontsize=6.0)
     ax.grid(which="both", alpha=0.18, linestyle="--")
 
@@ -399,7 +387,7 @@ def main() -> None:
     ax.legend(loc="lower left", fontsize=6.2)
     ax.grid(alpha=0.2, linestyle="--")
 
-    # Panel C: Norman 2019 per-pair epistasis SNR (obs / Theorem 2 CRLB noise floor)
+    # Panel C: Norman 2019 per-pair epistasis SNR (obs / Theorem 2 estimated noise)
     ax = axes[2]
     ax.hist(snr_vals, bins=24, color=PALETTE["teal"], alpha=0.78, edgecolor="white", linewidth=0.5)
     ax.axvline(1.0, color=PALETTE["crimson"], linestyle="--", linewidth=1.4, label="Noise floor (SNR = 1.0)")
@@ -416,7 +404,7 @@ def main() -> None:
     ax.legend(loc="upper center", fontsize=6.1)
     ax.grid(axis="y", alpha=0.22, linestyle="--")
 
-    fig.suptitle("Empirical Verification on Real Human Perturb-Seq: Low-Rank Spectra, Bursting Floor & Epistasis SNR", fontsize=10.1, fontweight="bold", y=1.03)
+    fig.suptitle("Perturb-seq spectra, dispersion and interaction signal", fontsize=10.1, fontweight="bold", y=1.03)
     fig.tight_layout()
     save_fig(fig, "F2_spectral_rank_and_bursting_floor")
 
@@ -428,23 +416,23 @@ def main() -> None:
     sc = sub_norman["curves"]
     ms = [c["m_cells_per_arm"] for c in sc]
     lm = [c["lin_mse_mean"] for c in sc]
-    nm = [c["nl_epi_mse_mean"] for c in sc]
+    nm = [c["bilinear_mse_mean"] for c in sc]
     ax.plot(ms, lm, "o-", color=PALETTE["slate"], linewidth=1.8, markersize=5, label="Linear additive MSE")
-    ax.plot(ms, nm, "s-", color=PALETTE["teal"], linewidth=1.8, markersize=5, label="Sample epistasis MSE")
+    ax.plot(ms, nm, "s-", color=PALETTE["teal"], linewidth=1.8, markersize=5, label="Bilinear correction MSE")
     if 1.0 <= m_star_norman_pred <= 2000.0:
-        ax.axvline(m_star_norman_pred, color=PALETTE["crimson"], linestyle="--", linewidth=1.3, label=f"Zero-refit m*={m_star_norman_pred:.0f}")
+        ax.axvline(m_star_norman_pred, color=PALETTE["crimson"], linestyle="--", linewidth=1.3, label=f"Old heuristic: {m_star_norman_pred:.1f}")
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlabel("Subsampled real cells per arm (m)")
     ax.set_ylabel("Mean squared error (per gene)")
-    ax.set_title("A. Real-Cell Subsampling (Norman 2019)", loc="left")
+    ax.set_title("A. Held-out pair error (Norman 2019)", loc="left")
     ax.legend(loc="best", fontsize=6.2)
     ax.grid(which="both", alpha=0.18, linestyle="--")
 
     # Panel B: Global double-shift energy decomposition
     ax = axes[1]
     ed = out["norman2019"]["energy_decomposition"]
-    cats = ["Additive\nLinear", "True Excess\nEpistasis", "Irreducible\nNoise Floor"]
+    cats = ["Additive\nLinear", "Estimated excess\nEpistasis", "Estimated\nnoise"]
     vals = [
         max(0.0, ed["additive_explained_frac"] * 100.0),
         max(0.0, ed["excess_true_epistasis_frac_of_double"] * 100.0),
@@ -457,7 +445,7 @@ def main() -> None:
     ax.set_xticklabels(cats, fontsize=7.4)
     ax.set_ylabel("Share of total double-shift energy ||Δ_ab||²")
     ax.set_ylim(0, max(vals) * 1.25 + 6)
-    ax.set_title("B. Why Linear Baselines Dominate", loc="left")
+    ax.set_title("B. Double-shift energy estimates", loc="left")
     ax.grid(axis="y", alpha=0.22, linestyle="--")
 
     # Panel C: Adamson 2016 2^3 UPR 2-way (3x) vs 3-way (7x) SNR
@@ -466,18 +454,18 @@ def main() -> None:
     ys = [r["snr_obs_over_noise"] for r in epi2_results] + ([tri_res["snr_3way_over_noise"]] if tri_res else [])
     yc = [PALETTE["teal"]] * len(epi2_results) + ([PALETTE["crimson"]] if tri_res else [])
     ax.bar(np.arange(len(xl)), ys, width=0.6, color=yc, alpha=0.88)
-    ax.axhline(1.0, color="#0f172a", linestyle="--", linewidth=1.1, label="CRLB floor (SNR = 1.0)")
+    ax.axhline(1.0, color="#0f172a", linestyle="--", linewidth=1.1, label="Noise reference (ratio = 1)")
     for i, v in enumerate(ys):
         ax.text(i, v + max(ys) * 0.03, f"{v:.1f}×", ha="center", va="bottom", fontsize=6.9, fontweight="bold")
     ax.set_xticks(np.arange(len(xl)))
     ax.set_xticklabels([s.replace("+", "+\n") for s in xl], fontsize=6.8)
-    ax.set_ylabel("Observed ||interaction||² / CRLB noise floor")
+    ax.set_ylabel("Observed ||interaction||² / estimated noise")
     ax.set_title("C. Adamson 2016 2³ UPR Interactions", loc="left")
     ax.set_ylim(0, max(ys) * 1.24 + 0.5)
     ax.legend(loc="upper right", fontsize=6.2)
     ax.grid(axis="y", alpha=0.22, linestyle="--")
 
-    fig.suptitle("Subsampling Phase Transition, Variance Decomposition & Higher-Order 3-Way UPR Epistasis", fontsize=10.1, fontweight="bold", y=1.03)
+    fig.suptitle("Pair prediction, response energy and higher-order interactions", fontsize=10.1, fontweight="bold", y=1.03)
     fig.tight_layout()
     save_fig(fig, "F3_subsampling_phase_transition_and_3way_epistasis")
 
@@ -488,7 +476,7 @@ def main() -> None:
     print(f"  Linear MSE={mse_lin:.5f} vs Zero-shift={mse_zero:.5f} (reduction={out['norman2019']['ahlmann_eltze_baseline_check']['mse_reduction_linear_vs_zero_pct']:.1f}%, mean r={mean_r_lin:.3f})")
     print(f"  Energy: add={ed['additive_explained_frac']*100:.1f}%, excess_epi={ed['excess_true_epistasis_frac_of_double']*100:.1f}%, noise={ed['noise_floor_frac_of_double']*100:.1f}%")
     print(f"  Pairs >1x={frac_gt_1*100:.1f}%, >2x={frac_gt_2*100:.1f}%, FDR<0.05={frac_fdr05*100:.1f}%, median SNR={np.median(snr_vals):.2f}x")
-    print(f"  Zero-refit Thm 3 m*={m_star_norman_pred:.1f} cells/arm (r_use={r_use}, d_sym={d_sym_use})")
+    print(f"  Legacy heuristic m*={m_star_norman_pred:.1f} cells/arm (r_use={r_use}, d_sym={d_sym_use})")
     if tri_res:
         print(f"  Adamson 3-way SNR={tri_res['snr_3way_over_noise']:.2f}x (add1 r={tri_res['r_add1_only']:.3f} -> add1+2way r={tri_res['r_add1_plus_2way']:.3f})")
 

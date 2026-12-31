@@ -1,3 +1,5 @@
+> **Historical protocol.** The text below records the original hypotheses and claims. The post hoc [revision notes](DESIGN_DECISIONS.md) and [current results](README.md) supersede the verification status and predictions below. The revised tests were specified after inspection of the original results.
+
 # Pre-Registered Protocol: Exact Identifiability, Sample-Complexity Phase Transition & Optimal Combinatorial Design for Virtual-Cell Perturbation Prediction
 
 **Verification Status:** Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology.

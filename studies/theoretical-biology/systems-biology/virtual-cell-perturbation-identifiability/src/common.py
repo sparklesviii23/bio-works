@@ -56,6 +56,7 @@ def setup_mpl() -> None:
             "axes.facecolor": "white",
             "savefig.bbox": "tight",
             "savefig.pad_inches": 0.16,
+            "svg.hashsalt": "vcell",
             "legend.frameon": False,
         }
     )
@@ -104,8 +105,12 @@ def sha256_file(path: Path) -> str:
 
 def save_fig(fig: plt.Figure, stem: str) -> None:
     FIGS.mkdir(parents=True, exist_ok=True)
-    fig.savefig(FIGS / f"{stem}.svg", format="svg")
-    fig.savefig(FIGS / f"{stem}.pdf", format="pdf")
+    svg = FIGS / f"{stem}.svg"
+    fig.savefig(svg, format="svg", metadata={"Date": None})
+    # Strip Matplotlib's trailing spaces in multiline SVG paths.
+    lines = svg.read_text(encoding="utf-8").splitlines()
+    svg.write_text("\n".join(line.rstrip() for line in lines) + "\n", encoding="utf-8")
+    fig.savefig(FIGS / f"{stem}.pdf", format="pdf", metadata={"CreationDate": None})
     plt.close(fig)
 
 
@@ -146,3 +151,31 @@ def effective_rank_pr(singular_values: np.ndarray) -> float:
     if denom <= 0.0:
         return 0.0
     return float((np.sum(eigs) ** 2) / denom)
+
+def spectral_abscissa(jacobian: np.ndarray) -> float:
+    return float(np.linalg.eigvals(jacobian).real.max())
+
+
+def stable_partner(g1: np.ndarray, direction: np.ndarray, margin: float = 0.1):
+    """Keep the original direction. Halve the step until both matrices are stable."""
+    first = spectral_abscissa(np.linalg.inv(g1))
+    if not first < -margin:
+        raise ValueError("Reference Jacobian fails the stability margin")
+    for halves in range(32):
+        step = 0.45 * 0.5**halves
+        g2 = g1 + step * direction
+        try:
+            j2 = np.linalg.inv(g2)
+            second = spectral_abscissa(j2)
+        except np.linalg.LinAlgError:
+            second = None
+        if halves == 0:
+            initial = second
+        if second is not None and second < -margin:
+            distance = float(np.linalg.norm(j2 - np.linalg.inv(g1)))
+            if distance < 1e-8:
+                raise ValueError("Degenerate gauge pair")
+            return g2, j2, dict(alpha_1=first, alpha_2_initial=initial,
+                                alpha_2=second, step=step, halvings=halves,
+                                jacobian_distance=distance)
+    raise ArithmeticError("No distinct stable partner found within 32 steps")

@@ -1,20 +1,8 @@
-"""Module 4: Theorem 5 (Longitudinal Krylov Identifiability) + Cross-Lineage & Time-Series Perturb-Seq.
-
-Closes Referee Issues #1 (Cross-Lineage Replication) & #3 (Theorem 5 Time-Series Bypass):
-  1. Symbolically verifies Theorem 5 in sympy BEFORE loading any real Dixit 2016 data:
-       Delta_x(t) = (exp(J*t) - I) J^-1 u = t*u + (t^2/2)*J*u + (t^3/6)*J^2*u + O(t^4)
-     and proves numerically on 50/50 adversarial Hurwitz gauge pairs (identical steady states
-     to < 1e-14!) that transient snapshots break gauge invariance strictly.
-  2. Stream-aggregates Dixit et al. (Cell 2016, GSE90063) across 2 lineages x 2 timepoints:
-       - Primary Mouse Dendritic Cells: 0 hr (GSM2396857) & 3 hr LPS (GSM2396856)
-       - Human K562 TFs: Day 7 (GSM2396858) & Day 13 (GSM2396859)
-  3. Quantifies cross-lineage low-rank spectra & Gamma-Poisson bursting/dropout law.
-  4. Computes real longitudinal principal angles, perturbation vector rotation angles, and
-     rank expansion of stacked [Y(t1), Y(t2)] vs single-timepoint Y(t1), Y(t2).
-"""
+"""Transient counterexamples and separate descriptive time-point comparisons."""
 
 from __future__ import annotations
 
+import argparse
 import csv
 import gzip
 import io
@@ -42,10 +30,12 @@ from src.common import (
     read_json,
     save_fig,
     setup_mpl,
+    stable_partner,
     write_json,
 )
 
-CACHE = Path(__file__).resolve().parent.parent / ".cache_m4"
+
+CACHE = Path(__file__).resolve().parent.parent / ".cache" / "dixit"
 
 
 def _curl(url: str, dest: Path) -> Path:
@@ -72,6 +62,7 @@ def verify_theorem5_krylov() -> Dict[str, object]:
 
     # Verify numerically on 50 adversarial Hurwitz gauge pairs (identical steady state J1^-1 U = J2^-1 U!)
     rng = np.random.default_rng(202605)
+    trials = []
     n_pairs = 50
     max_ss_err = 0.0
     min_tr_t025 = float("inf")
@@ -90,14 +81,8 @@ def verify_theorem5_krylov() -> Dict[str, object]:
         W = Q_full[:, n:]
         v = rng.normal(0.0, 1.0, size=(p, 1))
         w = W[:, [0]]
-        G2 = G1 + 0.45 * (v @ w.T)
-        J2 = np.linalg.inv(G2)
-        # Guarantee J2 is also strictly Hurwitz (skip unstable rare draw by shrinking eta)
-        eta = 0.45
-        while np.max(np.real(np.linalg.eigvals(J2))) >= -0.1:
-            eta *= 0.5
-            G2 = G1 + eta * (v @ w.T)
-            J2 = np.linalg.inv(G2)
+        G2, J2, diagnostics = stable_partner(G1, v @ w.T)
+        trials.append(diagnostics)
         ss_err = float(np.max(np.abs((-G1 @ U) - (-G2 @ U))))
         max_ss_err = max(max_ss_err, ss_err)
 
@@ -127,6 +112,7 @@ def verify_theorem5_krylov() -> Dict[str, object]:
         "symbolic_taylor_expansion": str(expected),
         "symbolic_residual": str(diff),
         "n_adversarial_hurwitz_pairs": n_pairs,
+        "trials": trials,
         "max_steady_state_diff": max_ss_err,
         "min_transient_div_t025": min_tr_t025,
         "median_transient_div_t025": float(np.median(med_tr_t025_list)),
@@ -162,8 +148,15 @@ def _load_dixit_gsm(
     genes_fn: str,
     dict_fn: str,
     min_cells: int = 40,
+    refresh: bool = False,
     n_hvg: int = 1500,
 ) -> Dict[str, object]:
+    summary = DATA / f"{name}_summary.npz"
+    if not refresh and summary.exists():
+        with np.load(summary) as data:
+            return _summarize_single_cohort(name, data["perts"].tolist(), data["genes"],
+                                            data["counts"], data["raw_mean"], data["raw_var"],
+                                            data["dropout"], data["log_mean"], data["log_var"])
     print(f"  Fetching & aggregating {name}...")
     mtx_p = _curl(f"{base_url}/{mtx_fn}", CACHE / mtx_fn)
     cells_p = _curl(f"{base_url}/{cells_fn}", CACHE / cells_fn)
@@ -232,7 +225,7 @@ def _load_dixit_gsm(
 
     # Load sparse matrix; inspect orientation (genes x cells vs cells x genes)
     with gzip.open(mtx_p, "rb") as f:
-        M = sio.mmread(f).tocsr()
+        M = sio.mmread(f, spmatrix=True).tocsr()
     if M.shape[1] == len(raw_c):
         X_raw = M[:, sel_idx].T.tocsr().astype(np.float32)
     elif M.shape[0] == len(raw_c):
@@ -393,7 +386,9 @@ def _longitudinal_pair_analysis(name_t1: str, name_t2: str, k_sub: int = 5) -> D
 
 def main() -> None:
     ensure_dirs()
-    CACHE.mkdir(parents=True, exist_ok=True)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--refresh-geo", action="store_true")
+    args = parser.parse_args()
 
     # 1. Pure math verification of Theorem 5 BEFORE touching Dixit 2016
     thm5 = verify_theorem5_krylov()
@@ -405,30 +400,31 @@ def main() -> None:
         "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2396nnn/GSM2396857/suppl",
         "GSM2396857_dc_0hr.mtx.txt.gz", "GSM2396857_dc_0hr_cellnames.csv.gz",
         "GSM2396857_dc_0hr_genenames.csv.gz", "GSM2396857_dc_0hr_cbc_gbc_dict.csv.gz",
-        min_cells=40,
+        min_cells=40, refresh=args.refresh_geo,
     )
     dc3 = _load_dixit_gsm(
         "dixit2016_dc_3h",
         "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2396nnn/GSM2396856/suppl",
         "GSM2396856_dc_3hr.mtx.txt.gz", "GSM2396856_dc_3hr_cellnames.csv.gz",
         "GSM2396856_dc_3hr_genenames.csv.gz", "GSM2396856_dc_3hr_cbc_gbc_dict_strict.csv.gz",
-        min_cells=40,
+        min_cells=40, refresh=args.refresh_geo,
     )
     k7 = _load_dixit_gsm(
         "dixit2016_k562_7d",
         "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2396nnn/GSM2396858/suppl",
         "GSM2396858_k562_tfs_7.mtx.txt.gz", "GSM2396858_k562_tfs_7_cellnames.csv.gz",
         "GSM2396858_k562_tfs_7_genenames.csv.gz", "GSM2396858_k562_tfs_7_cbc_gbc_dict.csv.gz",
-        min_cells=40,
+        min_cells=40, refresh=args.refresh_geo,
     )
     k13 = _load_dixit_gsm(
         "dixit2016_k562_13d",
         "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM2396nnn/GSM2396859/suppl",
         "GSM2396859_k562_tfs_13.mtx.txt.gz", "GSM2396859_k562_tfs_13_cellnames.csv.gz",
         "GSM2396859_k562_tfs_13_genenames.csv.gz", "GSM2396859_k562_tfs_13_cbc_gbc_dict.csv.gz",
-        min_cells=40,
+        min_cells=40, refresh=args.refresh_geo,
     )
-    shutil.rmtree(CACHE, ignore_errors=True)
+    if args.refresh_geo:
+        shutil.rmtree(CACHE, ignore_errors=True)
 
     # 3. Longitudinal Krylov subspace-angle & rank-expansion tests
     dyn_dc = _longitudinal_pair_analysis("dixit2016_dc_0h", "dixit2016_dc_3h", k_sub=5)
@@ -487,7 +483,7 @@ def main() -> None:
     ax.set_xticks(np.arange(3))
     ax.set_xticklabels(labels_a, fontsize=7.2)
     ax.set_ylabel("||Δx₁(t) − Δx₂(t)||_F (50 Hurwitz pairs)")
-    ax.set_title("A. Theorem 5 Breaks Gauge Invariance", loc="left")
+    ax.set_title("A. Simulated transient responses", loc="left")
     for i, (vp, vt) in enumerate(zip(vals_plot, vals_a)):
         txt = f"{vt:.1e}" if vt < 0.01 else f"{vt:.2f}"
         ax.text(i, vp * 2.1, txt, ha="center", va="bottom", fontsize=6.8, fontweight="bold")
@@ -527,11 +523,11 @@ def main() -> None:
     ax.set_xlabel("Subspace principal angle index")
     ax.set_ylabel("Principal angle θ (degrees)")
     ax.set_ylim(0, 98)
-    ax.set_title("C. Real Dynamic Subspace Rotation (Thm. 5)", loc="left")
+    ax.set_title("C. Observed response rotation", loc="left")
     ax.legend(loc="lower right", fontsize=5.8)
     ax.grid(alpha=0.22, linestyle="--")
 
-    fig.suptitle("Cross-Lineage Replication & Longitudinal Krylov Identifiability (Dixit 2016: Mouse DC + Human K562)", fontsize=10.0, fontweight="bold", y=1.03)
+    fig.suptitle("Simulated trajectories and observed response spaces (Dixit 2016: Mouse DC + Human K562)", fontsize=10.0, fontweight="bold", y=1.03)
     fig.tight_layout()
     save_fig(fig, "F5_cross_lineage_and_timeseries_theorem5")
 

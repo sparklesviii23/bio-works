@@ -1,0 +1,95 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.58in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{caption}
+\captionsetup{font=footnotesize,labelfont=bf}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black}
+
+\title{\textbf{Why Perturbation Predictions Fail on New Gene Pairs}}
+\author{Pomirleanu Vlad-Andrei}
+\date{Technical supplement to Virtual-Cell Perturbation Prediction \quad December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can a model predict how a cell responds to two genes together when both individual effects are known? In the Norman benchmark, changing how the final Geneformer regression uses those effects cuts squared error by 44.3\% at the original penalty. Validation tuning improves it further. Two simple feature sets still score better. Two other pipelines give almost constant responses even on training pairs. Input and loss diagnostics point to different problems across the five foundation-model pipelines. This post hoc analysis changes no neural weights.
+\end{abstract}
+
+\section{Seen and unseen pairs}
+The \href{https://doi.org/10.1038/s41592-025-02772-6}{published benchmark} provides five overlapping splits. Each includes the control, 100 single perturbations and 62 training pairs, plus 31 validation and 31 test pairs. The primary loss averages squared Euclidean distances across 155 held-out rows (97 distinct pairs) on the 1,000 genes most expressed in controls.
+
+A separate comparison follows the 95 pairs that appear in both training and test roles across splits. Average each pair within role and then weight pairs equally. Geneformer has lower training error on all 95, averaging 1.138 versus 13.742 when held out (Fig.~1A). The other four pipelines have smaller gaps but high error even on training pairs. The training set and random draws both vary across splits.
+
+\section{Changing the final regression}
+\textbf{Recovering the readout.} Let $T$ contain the $n=163$ training means and $Y=T-\bar T$ their centered values. Subtract $\bar T$ from archived training and query fits to obtain $F,Q$. Under the documented ridge fit with intercept, $H=FY^+$ and $W=QY^+$ recover the centered prediction operators when $Y$ has rank $n-1$. Fit the operators on 500 alternating genes. Reconstruction error on the other 4,500 genes is below $10^{-12}$ per entry on all splits. No held-out pair observations enter this step.
+
+At penalty ratio $r$, the query operator including the intercept is
+\[
+ M_r=\mathbf{1}\mathbf{1}^\top/n+W[r\,\mathrm{Id}+(1-r)H]^{-1} .
+\]
+This follows from $H=K(K+\lambda\,\mathrm{Id})^{-1}$ for centered training kernel $K$. The calculation holds the fitted representation fixed. Direct numerical refits on synthetic features check all 33 penalty ratios.
+
+\textbf{Preserving the measured response.} Write $A=T_a+T_b-T_0$ for the sum of two single effects above control. Fit one slope $s$ and per-gene offsets on the training doubles $D$ to get $B=\bar T_D+s(A-\bar A_D)$. Keep measured singles and controls unchanged. For anchor $C$ equal to $A$ or $B$, the prediction includes the fitted deviation.
+\[
+ \widehat T_*=C_*+M_r(T-C).
+\]
+The original $M_1T$ gives loss 14.035. Using $A$ gives 8.877, and $B$ gives 7.818 with the penalty unchanged. Both improve on the original in every split. Raw addition alone scores 8.951. Calibrated addition alone scores 6.807, better than either original-penalty residual fit.
+
+\textbf{What goes wrong in the direct fit?} The error in reconstructing the additive part is $M_1 A-A_*$. Its mean squared norm is 10.478. The remaining residual error has squared norm 8.877. The cross term is -5.320, so these costs partly cancel. Expanding the first term in single effects gives an average coefficient of 0.688 on the two active genes. Setting only those two weights to one leaves loss 13.977. Removing only contributions from other single effects leaves 12.127. Both changes together recover the $A$ residual fit.
+
+\section{Simple feature controls}
+Each feature set and task uses its own validation choice on the same penalty grid. Centered feature kernels are scaled to the same training trace. The controls encode which genes were perturbed or use the sum of their measured responses. Each fit can use the same training data.
+
+\begin{center}
+\captionof{table}{Mean test loss after validation selection. The two right columns start from measured or calibrated addition.}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Features & Full & From $A$ & From $B$ \\
+\midrule
+Geneformer & 11.955 & 7.403 & 6.285 \\
+Gene indicators & 6.673 & 6.666 & 6.031 \\
+Measured effects & 5.911 & 6.300 & 5.892 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Geneformer with $B$ improves on $B$ alone in all five splits and on 61 of 97 equally weighted pairs. Permuting the 62 double residual labels at the chosen penalties gives expected loss 7.287, versus 6.285 with intact labels. The corrections carry information. Both simple controls do better on average, including after omitting seven targeted genes and on 5,000 genes. Pretraining's independent contribution remains unresolved.
+
+\clearpage
+\twocolumn[{
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/F8_model_diagnostics.pdf}
+\captionof{figure}{\textbf{[OBSERVED DATA]} (A) Training and test loss for the same pairs across splits. Overlapping markers indicate small gaps. (B) Thin lines follow each split. The calibrated baseline uses training doubles alone. The dashed line marks mean raw additive loss. (C) The shift from the mean to the fourth-power optimum aligns with scFoundation's shared error. After centering across pairs the alignment is similar for scGPT.}
+\par\vspace{10pt}
+}]
+\section{Nearly constant predictions}
+For scBERT and UCE the numerical checks for changing the penalty fail. Absolute bounds on training shrinkage remain possible. Let $F_c$ be the training fit centered on its own mean. Assume $\|F_c-HY\|_F/\sqrt n\le\delta$ for an ideal ridge operator $H$. Set $J=F_cY^+$ on the primary panel. Since $HYY^+=H$, the spectral norm inequality gives
+\begin{align*}
+ \lambda_{\max}(H) \le {}& \lambda_{\max}((J+J^\top)/2)\\
+                          &+\sqrt n\,\delta\|Y^+\|_2 .
+\end{align*}
+At $\delta=10^{-4}$ the most responsive centered training direction retains at most 0.66\% of its amplitude for scBERT and 2.99\% for UCE. Even at $10^{-3}$ both upper bounds stay below 9\%. A compatible smoother exists within $2\times10^{-6}$ in each case. The true numerical discrepancy is unknown. The result points to very small feature variation relative to the ridge penalty. Predictive gains from relaxing it remain unknown.
+
+\textbf{scBERT.} The adapter averages 100 rows after filling three, shrinking the three-cell mean by a factor of $0.03$. This multiplies the effective penalty on those features by $1/0.03^2$. The extractor also turns off gene positions. Under global position-free attention, mean pooling cannot distinguish permutations of the binned tokens.
+
+With a proxy gene panel and fresh draws, 28.4\% of 19,840 held-out condition draws shared identical per-cell histograms with another condition. Retaining gene identities reduced that figure to 8.5\%. Using all 100 controls yielded no such matches. The replay measures input ambiguity.
+
+\textbf{UCE.} The adapter puts log-normalized target values into estimated counts. The reference integer conversion would erase 17,580 of 37,446 positive candidate values (46.9\%) on doubles, ignoring vocabulary filtering and token sampling. Both UCE and scBERT use target values from held-out conditions. This limits conclusions about blind prediction.
+
+\section{Does masking explain scGPT?}
+The training code samples 1,536 of 19,264 genes per batch. For a double perturbation, neither flag survives in 84.69\% of masks and both survive in 0.64\%. Reference inference supplies all genes. scGPT predictions retain only 3.76\% of observed variation across training pairs and 3.32\% on test pairs.
+
+A linear control tests whether this compression follows from the mask alone. Fit binary gene indicators by least squares, weighting each condition by its cell count. For each of 993 non-target readouts, average the training moments over masks conditional on that readout being visible. Evaluate with all flags. Masking raises loss from 6.535 to 7.954, but predicted variation reaches 112.0\% of observed variation. The mask can hurt without forcing nearly constant predictions. A \href{https://newenglandcompbio.org/files/necb-2026-abstracts/A174.pdf}{separate conference abstract} reports little gain on most metrics from retaining flags on a smaller panel.
+
+\section{A loss mismatch in scFoundation}
+The referenced GEARS implementation uses fourth powers of single-cell errors. For each gene and pair, the best constant for this objective differs from the mean by $d$ satisfying $d^3+3\sigma^2d=\mu_3$, with third central moment $\mu_3$. Across 31,848 cells from 124 pairs, the mean test shift aligns with scFoundation's mean error (cosine 0.636, or 0.632 on disjoint cell halves).
+
+Subtracting the mean training shift lowers test loss from 24.503 to 21.643, improving three splits. Subtracting the generic training error instead gives 17.497. GEARS shares the loss but shows weaker mean alignment. Pair-specific alignment is similar for scGPT, which uses squared loss (Fig.~1C). The loss mismatch is a candidate contributor to shared bias. Its causal effect requires matched retraining.
+
+\textbf{Scope.} The \href{https://zenodo.org/records/16092690}{prediction archive} and \href{https://github.com/const-ae/linear_perturbation_prediction-Paper/tree/bfa6eeea2bd145a1af2ec0127a2e808cc38456a9/benchmark/src}{benchmark scripts} support a controlled readout comparison. The accompanying methods file lists package versions, assumptions and checks. Independent screens are needed to assess generalization.
+\end{document}

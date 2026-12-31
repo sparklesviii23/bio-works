@@ -1,0 +1,6130 @@
+{
+  "input_sha256": "49d28d7bf0223a88d0e5638f60eba1e02bbd47fcf47606c0ecebb1b8d6521524",
+  "penalty_grid": [
+    0.001,
+    0.0017782794100389228,
+    0.0031622776601683794,
+    0.005623413251903491,
+    0.01,
+    0.01778279410038923,
+    0.03162277660168379,
+    0.05623413251903491,
+    0.1,
+    0.1778279410038923,
+    0.31622776601683794,
+    0.5623413251903491,
+    1.0,
+    1.7782794100389228,
+    3.1622776601683795,
+    5.623413251903491,
+    10.0,
+    17.78279410038923,
+    31.622776601683793,
+    56.23413251903491,
+    100.0,
+    177.82794100389228,
+    316.22776601683796,
+    562.341325190349,
+    1000.0,
+    1778.2794100389228,
+    3162.2776601683795,
+    5623.413251903491,
+    10000.0,
+    17782.794100389227,
+    31622.776601683792,
+    56234.13251903491,
+    100000.0
+  ],
+  "identity_mix": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    1.0
+  ],
+  "gf_mix": [
+    0.0,
+    0.01,
+    0.03,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    1.0
+  ],
+  "targets": [
+    "full",
+    "calibrated",
+    "additive"
+  ],
+  "split_sizes": {
+    "training": 163,
+    "validation": 31,
+    "test": 31
+  },
+  "interpretation": "This tests additional predictive value under a finite search. A zero weight or negative mean gain does not establish absence of information or a causal role for pretraining.",
+  "protocol": "Normalize train traces. K=(1-g)((1-t)measured+t identity)+g GF. Fit on train and select target, t, g and penalty by validation SSE. Each extension includes g=0. Residual GF removes linear identity features on train. No test refit. Gains are reference minus extension mean squared L2 loss. Folds and repeated pairs are dependent. Reported identity_weight is (1-g)t. The measured weight is (1-g)(1-t). Targets full, calibrated and additive denote the raw outcome, residual from calibrated additive predictions and raw additive residual.",
+  "primary": {
+    "n_genes": 1000,
+    "n_pairs": 97,
+    "n_rows": 155,
+    "comparisons": {
+      "plus_gf": {
+        "reference": "baseline",
+        "gain": -0.05610642265979848,
+        "gain_by_seed": [
+          0.0,
+          0.10004815717179127,
+          0.0,
+          -0.08604544164591665,
+          -0.29453482882486703
+        ],
+        "validation_gain": 0.03597081580412631,
+        "equal_pair_gain": -0.04743661742296915,
+        "folds_won": 1,
+        "folds_tied": 2,
+        "pairs_won": 29,
+        "pairs_tied": 22,
+        "gf_weights": [
+          0.0,
+          0.01,
+          0.0,
+          0.01,
+          0.75
+        ]
+      },
+      "plus_residual_gf": {
+        "reference": "baseline",
+        "gain": -0.04318691652463187,
+        "gain_by_seed": [
+          0.0,
+          0.0,
+          0.0,
+          -0.011084563602587139,
+          -0.2048500190205722
+        ],
+        "validation_gain": 0.015010298878081052,
+        "equal_pair_gain": -0.03407479526570661,
+        "folds_won": 0,
+        "folds_tied": 3,
+        "pairs_won": 24,
+        "pairs_tied": 46,
+        "gf_weights": [
+          0.0,
+          0.0,
+          0.0,
+          0.01,
+          0.03
+        ]
+      },
+      "measured_plus_gf": {
+        "reference": "measured",
+        "gain": -0.0570760634152947,
+        "gain_by_seed": [
+          0.0,
+          -0.019813795842505755,
+          0.0,
+          0.020133158772340565,
+          -0.2856996800063083
+        ],
+        "validation_gain": 0.033612090337492614,
+        "equal_pair_gain": -0.05875199609943537,
+        "folds_won": 1,
+        "folds_tied": 2,
+        "pairs_won": 30,
+        "pairs_tied": 22,
+        "gf_weights": [
+          0.0,
+          0.01,
+          0.0,
+          0.01,
+          0.5
+        ]
+      },
+      "plus_gf_full": {
+        "reference": "baseline_full",
+        "gain": -0.1961552192636283,
+        "gain_by_seed": [
+          -1.27287211614171,
+          0.10004815717179127,
+          0.0,
+          -0.08604544164591665,
+          0.27809330429769386
+        ],
+        "validation_gain": 0.01725021599455818,
+        "equal_pair_gain": -0.23584123221439038,
+        "folds_won": 2,
+        "folds_tied": 1,
+        "pairs_won": 38,
+        "pairs_tied": 8,
+        "gf_weights": [
+          0.25,
+          0.01,
+          0.0,
+          0.01,
+          0.5
+        ]
+      },
+      "plus_residual_gf_full": {
+        "reference": "baseline_full",
+        "gain": -0.02087334956646849,
+        "gain_by_seed": [
+          0.0,
+          0.0,
+          0.0,
+          -0.011084563602587139,
+          -0.09328218422975532
+        ],
+        "validation_gain": 0.002641094093316099,
+        "equal_pair_gain": -0.003660301906358148,
+        "folds_won": 0,
+        "folds_tied": 3,
+        "pairs_won": 24,
+        "pairs_tied": 46,
+        "gf_weights": [
+          0.0,
+          0.0,
+          0.0,
+          0.01,
+          0.01
+        ]
+      },
+      "measured_plus_gf_full": {
+        "reference": "measured_full",
+        "gain": -0.04257667380710082,
+        "gain_by_seed": [
+          0.0,
+          -0.019813795842505755,
+          0.0,
+          0.020133158772340565,
+          -0.2132027319653389
+        ],
+        "validation_gain": 0.020072340949779922,
+        "equal_pair_gain": -0.04485774433505371,
+        "folds_won": 1,
+        "folds_tied": 2,
+        "pairs_won": 26,
+        "pairs_tied": 22,
+        "gf_weights": [
+          0.0,
+          0.01,
+          0.0,
+          0.01,
+          0.25
+        ]
+      },
+      "plus_gf_calibrated": {
+        "reference": "baseline_calibrated",
+        "gain": -0.05664182416046959,
+        "gain_by_seed": [
+          0.0,
+          -0.0011150383313882628,
+          0.0,
+          0.01244074635390735,
+          -0.29453482882486703
+        ],
+        "validation_gain": 0.03397607509689404,
+        "equal_pair_gain": -0.06920565515530959,
+        "folds_won": 1,
+        "folds_tied": 2,
+        "pairs_won": 30,
+        "pairs_tied": 22,
+        "gf_weights": [
+          0.0,
+          0.01,
+          0.0,
+          0.01,
+          0.75
+        ]
+      },
+      "plus_residual_gf_calibrated": {
+        "reference": "baseline_calibrated",
+        "gain": -0.028853570848196418,
+        "gain_by_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.06058216477959011,
+          -0.2048500190205722
+        ],
+        "validation_gain": 0.021135431461672027,
+        "equal_pair_gain": -0.027477237149835618,
+        "folds_won": 1,
+        "folds_tied": 3,
+        "pairs_won": 25,
+        "pairs_tied": 46,
+        "gf_weights": [
+          0.0,
+          0.0,
+          0.0,
+          0.01,
+          0.03
+        ]
+      },
+      "measured_plus_gf_calibrated": {
+        "reference": "measured_calibrated",
+        "gain": -0.04858171791903256,
+        "gain_by_seed": [
+          0.0,
+          -0.003859303828273042,
+          0.0,
+          0.046650394239418524,
+          -0.2856996800063083
+        ],
+        "validation_gain": 0.033591566067666535,
+        "equal_pair_gain": -0.05339314832795523,
+        "folds_won": 1,
+        "folds_tied": 2,
+        "pairs_won": 36,
+        "pairs_tied": 22,
+        "gf_weights": [
+          0.0,
+          0.01,
+          0.0,
+          0.03,
+          0.5
+        ]
+      },
+      "plus_gf_additive": {
+        "reference": "baseline_additive",
+        "gain": -0.06076914465276584,
+        "gain_by_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.007785567633150414,
+          -0.3116312908969796
+        ],
+        "validation_gain": 0.026699695868928508,
+        "equal_pair_gain": -0.06821891259734539,
+        "folds_won": 1,
+        "folds_tied": 3,
+        "pairs_won": 19,
+        "pairs_tied": 46,
+        "gf_weights": [
+          0.0,
+          0.0,
+          0.0,
+          0.01,
+          0.5
+        ]
+      },
+      "plus_residual_gf_additive": {
+        "reference": "baseline_additive",
+        "gain": 0.003625991850504562,
+        "gain_by_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.01812995925252281,
+          0.0
+        ],
+        "validation_gain": 0.007971188214861157,
+        "equal_pair_gain": 0.014719211571548164,
+        "folds_won": 1,
+        "folds_tied": 4,
+        "pairs_won": 19,
+        "pairs_tied": 66,
+        "gf_weights": [
+          0.0,
+          0.0,
+          0.0,
+          0.01,
+          0.0
+        ]
+      },
+      "measured_plus_gf_additive": {
+        "reference": "measured_additive",
+        "gain": -0.06793390187810414,
+        "gain_by_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.020995793758418202,
+          -0.36066530314893885
+        ],
+        "validation_gain": 0.025787997153583576,
+        "equal_pair_gain": -0.07012456640906164,
+        "folds_won": 1,
+        "folds_tied": 3,
+        "pairs_won": 21,
+        "pairs_tied": 46,
+        "gf_weights": [
+          0.0,
+          0.0,
+          0.0,
+          0.03,
+          0.5
+        ]
+      },
+      "identity_plus_gf": {
+        "reference": "identity",
+        "gain": -0.07129212402099565,
+        "gain_by_seed": [
+          0.0,
+          0.007241871381809872,
+          0.0,
+          0.006559445376859152,
+          -0.3702619368636473
+        ],
+        "validation_gain": 0.05284623051598754,
+        "equal_pair_gain": -0.0854078220594553,
+        "folds_won": 2,
+        "folds_tied": 2,
+        "pairs_won": 32,
+        "pairs_tied": 22,
+        "gf_weights": [
+          0.0,
+          0.1,
+          0.0,
+          0.01,
+          0.9
+        ]
+      },
+      "identity_plus_gf_full": {
+        "reference": "identity_full",
+        "gain": 0.03978190151857088,
+        "gain_by_seed": [
+          0.0716354845781586,
+          0.0,
+          0.0,
+          0.10163763585012742,
+          0.025636387164568397
+        ],
+        "validation_gain": 0.04590899646019313,
+        "equal_pair_gain": 0.03428966217119685,
+        "folds_won": 3,
+        "folds_tied": 2,
+        "pairs_won": 44,
+        "pairs_tied": 25,
+        "gf_weights": [
+          0.25,
+          0.0,
+          0.0,
+          0.01,
+          0.1
+        ]
+      },
+      "identity_plus_gf_calibrated": {
+        "reference": "identity_calibrated",
+        "gain": -0.07129212402099565,
+        "gain_by_seed": [
+          0.0,
+          0.007241871381809872,
+          0.0,
+          0.006559445376859152,
+          -0.3702619368636473
+        ],
+        "validation_gain": 0.05284623051598754,
+        "equal_pair_gain": -0.0854078220594553,
+        "folds_won": 2,
+        "folds_tied": 2,
+        "pairs_won": 32,
+        "pairs_tied": 22,
+        "gf_weights": [
+          0.0,
+          0.1,
+          0.0,
+          0.01,
+          0.9
+        ]
+      },
+      "identity_plus_gf_additive": {
+        "reference": "identity_additive",
+        "gain": -0.06947474462298064,
+        "gain_by_seed": [
+          0.0,
+          -0.052574984914681266,
+          0.0461756075262274,
+          0.0037910954278599363,
+          -0.3447654411543093
+        ],
+        "validation_gain": 0.05554975234252542,
+        "equal_pair_gain": -0.0804166523789963,
+        "folds_won": 2,
+        "folds_tied": 1,
+        "pairs_won": 51,
+        "pairs_tied": 8,
+        "gf_weights": [
+          0.0,
+          0.25,
+          0.1,
+          0.01,
+          0.75
+        ]
+      }
+    },
+    "scores": {
+      "baseline": {
+        "loss": 5.915550659853325,
+        "by_seed": [
+          6.459009368494454,
+          5.035565133827005,
+          6.075871090125153,
+          5.702088129315411,
+          6.305219577504603
+        ],
+        "mean_l2": 2.2824014881753008,
+        "equal_pair_loss": 5.7315947819243025,
+        "pearson": 0.9023954272301008,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.25,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 4.502674986020958
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.646164019855918
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 5.309132646076916
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 4.3172003067114515
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.770138287010869
+          }
+        ]
+      },
+      "plus_gf": {
+        "loss": 5.971657082513124,
+        "by_seed": [
+          6.459009368494454,
+          4.935516976655213,
+          6.075871090125153,
+          5.788133570961327,
+          6.59975440632947
+        ],
+        "mean_l2": 2.2930649910544942,
+        "equal_pair_loss": 5.779031399347271,
+        "pearson": 0.9019501887994381,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.25,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 4.502674986020958
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.01,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.64245507315143
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 5.309132646076916
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.01,
+            "penalty": 17.78279410038923,
+            "validation_loss": 4.308532751520679
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.125,
+            "gf_weight": 0.75,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.602660709885498
+          }
+        ]
+      },
+      "plus_residual_gf": {
+        "loss": 5.958737576377957,
+        "by_seed": [
+          6.459009368494454,
+          5.035565133827005,
+          6.075871090125153,
+          5.713172692917998,
+          6.510069596525176
+        ],
+        "mean_l2": 2.288453860736012,
+        "equal_pair_loss": 5.765669577190008,
+        "pearson": 0.9018668700135003,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.25,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 4.502674986020958
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.646164019855918
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 5.309132646076916
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.099,
+            "gf_weight": 0.01,
+            "penalty": 31.622776601683793,
+            "validation_loss": 4.3075398050850415
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.097,
+            "gf_weight": 0.03,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.704747294246873
+          }
+        ]
+      },
+      "measured": {
+        "loss": 5.913057634239404,
+        "by_seed": [
+          6.396918749466847,
+          4.915703180812708,
+          6.168403708365074,
+          5.808266729733668,
+          6.275995802818721
+        ],
+        "mean_l2": 2.282267919299051,
+        "equal_pair_loss": 5.6792400709967055,
+        "pearson": 0.9025399927071,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 4.554793482190791
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 17.78279410038923,
+            "validation_loss": 5.647029513114361
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 5.32952959407142
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 17.78279410038923,
+            "validation_loss": 4.318852009081785
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 17.78279410038923,
+            "validation_loss": 5.781181363562318
+          }
+        ]
+      },
+      "measured_plus_gf": {
+        "loss": 5.970133697654699,
+        "by_seed": [
+          6.396918749466847,
+          4.935516976655213,
+          6.168403708365074,
+          5.788133570961327,
+          6.561695482825029
+        ],
+        "mean_l2": 2.295776312025772,
+        "equal_pair_loss": 5.737992067096141,
+        "pearson": 0.9014981291288497,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 4.554793482190791
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.01,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.64245507315143
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 5.32952959407142
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.01,
+            "penalty": 17.78279410038923,
+            "validation_loss": 4.308532751520679
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.5,
+            "penalty": 17.78279410038923,
+            "validation_loss": 5.628014609398892
+          }
+        ]
+      },
+      "baseline_full": {
+        "loss": 6.000333049872526,
+        "by_seed": [
+          6.496684979466726,
+          5.035565133827005,
+          5.858116581590537,
+          5.702088129315411,
+          6.909210425162952
+        ],
+        "mean_l2": 2.2933886651568773,
+        "equal_pair_loss": 5.842886375066692,
+        "pearson": 0.9020736991216061,
+        "choices": [
+          {
+            "target": "full",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 4.744294817751882
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.646164019855918
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.742667429708695
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 4.3172003067114515
+          },
+          {
+            "target": "full",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.953271650950492
+          }
+        ]
+      },
+      "plus_gf_full": {
+        "loss": 6.196488269136155,
+        "by_seed": [
+          7.769557095608436,
+          4.935516976655213,
+          5.858116581590537,
+          5.788133570961327,
+          6.631117120865258
+        ],
+        "mean_l2": 2.3229556306816512,
+        "equal_pair_loss": 6.078727607281083,
+        "pearson": 0.9013834000319666,
+        "choices": [
+          {
+            "target": "full",
+            "identity_weight": 0.75,
+            "gf_weight": 0.25,
+            "penalty": 31.622776601683793,
+            "validation_loss": 4.71241547513449
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.01,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.64245507315143
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.742667429708695
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.01,
+            "penalty": 17.78279410038923,
+            "validation_loss": 4.308532751520679
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.45,
+            "gf_weight": 0.5,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.911276415490354
+          }
+        ]
+      },
+      "plus_residual_gf_full": {
+        "loss": 6.021206399438995,
+        "by_seed": [
+          6.496684979466726,
+          5.035565133827005,
+          5.858116581590537,
+          5.713172692917998,
+          7.002492609392707
+        ],
+        "mean_l2": 2.2946068508589814,
+        "equal_pair_loss": 5.846546676973051,
+        "pearson": 0.9019690340114422,
+        "choices": [
+          {
+            "target": "full",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 4.744294817751882
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.646164019855918
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.742667429708695
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.099,
+            "gf_weight": 0.01,
+            "penalty": 31.622776601683793,
+            "validation_loss": 4.3075398050850415
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.99,
+            "gf_weight": 0.01,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.949726682110321
+          }
+        ]
+      },
+      "measured_full": {
+        "loss": 5.911354195223674,
+        "by_seed": [
+          6.404222741625668,
+          4.915703180812708,
+          5.846452708171548,
+          5.808266729733668,
+          6.582125615774772
+        ],
+        "mean_l2": 2.2812655265930353,
+        "equal_pair_loss": 5.644669465328092,
+        "pearson": 0.9059661158749581,
+        "choices": [
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 4.814414674704406
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 17.78279410038923,
+            "validation_loss": 5.647029513114361
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.756884008009482
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 17.78279410038923,
+            "validation_loss": 4.318852009081785
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 17.78279410038923,
+            "validation_loss": 6.176647932078096
+          }
+        ]
+      },
+      "measured_plus_gf_full": {
+        "loss": 5.953930869030775,
+        "by_seed": [
+          6.404222741625668,
+          4.935516976655213,
+          5.846452708171548,
+          5.788133570961327,
+          6.795328347740111
+        ],
+        "mean_l2": 2.2922249308254403,
+        "equal_pair_loss": 5.6895272096631455,
+        "pearson": 0.904885082274477,
+        "choices": [
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 4.814414674704406
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.01,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.64245507315143
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.756884008009482
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.01,
+            "penalty": 17.78279410038923,
+            "validation_loss": 4.308532751520679
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.25,
+            "penalty": 17.78279410038923,
+            "validation_loss": 6.091179924853233
+          }
+        ]
+      },
+      "baseline_calibrated": {
+        "loss": 5.89420318215404,
+        "by_seed": [
+          6.459009368494454,
+          4.9147453512312085,
+          6.075871090125153,
+          5.716170523414786,
+          6.305219577504603
+        ],
+        "mean_l2": 2.2814012264609818,
+        "equal_pair_loss": 5.692372141650925,
+        "pearson": 0.9018324314048307,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.25,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 4.502674986020958
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.25,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 5.771827361296196
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 5.309132646076916
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 4.490787503987819
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.770138287010869
+          }
+        ]
+      },
+      "plus_gf_calibrated": {
+        "loss": 5.95084500631451,
+        "by_seed": [
+          6.459009368494454,
+          4.915860389562597,
+          6.075871090125153,
+          5.703729777060879,
+          6.59975440632947
+        ],
+        "mean_l2": 2.29103877101407,
+        "equal_pair_loss": 5.761577796806234,
+        "pearson": 0.9014238277649758,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.25,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 4.502674986020958
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.2475,
+            "gf_weight": 0.01,
+            "penalty": 177.82794100389228,
+            "validation_loss": 5.771722105193994
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 5.309132646076916
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.099,
+            "gf_weight": 0.01,
+            "penalty": 56.23413251903491,
+            "validation_loss": 4.48848996173092
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.125,
+            "gf_weight": 0.75,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.602660709885498
+          }
+        ]
+      },
+      "plus_residual_gf_calibrated": {
+        "loss": 5.923056753002237,
+        "by_seed": [
+          6.459009368494454,
+          4.9147453512312085,
+          6.075871090125153,
+          5.655588358635196,
+          6.510069596525176
+        ],
+        "mean_l2": 2.2856533946376763,
+        "equal_pair_loss": 5.7198493788007605,
+        "pearson": 0.9013679048181592,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.25,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 4.502674986020958
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.25,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 5.771827361296196
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 5.309132646076916
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.099,
+            "gf_weight": 0.01,
+            "penalty": 56.23413251903491,
+            "validation_loss": 4.450501339443454
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.097,
+            "gf_weight": 0.03,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.704747294246873
+          }
+        ]
+      },
+      "measured_calibrated": {
+        "loss": 5.8923874261519416,
+        "by_seed": [
+          6.396918749466847,
+          4.8077755897652725,
+          6.168403708365074,
+          5.812843280343791,
+          6.275995802818721
+        ],
+        "mean_l2": 2.2836509559777523,
+        "equal_pair_loss": 5.6423573009591825,
+        "pearson": 0.9015988846945642,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 4.554793482190791
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 5.797487259233655
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 5.32952959407142
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 4.505632241653757
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 17.78279410038923,
+            "validation_loss": 5.781181363562318
+          }
+        ]
+      },
+      "measured_plus_gf_calibrated": {
+        "loss": 5.940969144070974,
+        "by_seed": [
+          6.396918749466847,
+          4.811634893593546,
+          6.168403708365074,
+          5.766192886104372,
+          6.561695482825029
+        ],
+        "mean_l2": 2.291608797226467,
+        "equal_pair_loss": 5.695750449287136,
+        "pearson": 0.901218195576457,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 4.554793482190791
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.01,
+            "penalty": 100.0,
+            "validation_loss": 5.796610790878289
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 5.32952959407142
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.03,
+            "penalty": 56.23413251903491,
+            "validation_loss": 4.491717633834217
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.5,
+            "penalty": 17.78279410038923,
+            "validation_loss": 5.628014609398892
+          }
+        ]
+      },
+      "baseline_additive": {
+        "loss": 6.292930494403202,
+        "by_seed": [
+          6.783784828811495,
+          5.263200756100884,
+          6.177033654762047,
+          6.113212021248472,
+          7.127421211093114
+        ],
+        "mean_l2": 2.3630867108804994,
+        "equal_pair_loss": 6.010865742362419,
+        "pearson": 0.9024586723381562,
+        "choices": [
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.089426304954987
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.964899283608073
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.98249559546074
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 4.549330226919335
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 6.401228505879913
+          }
+        ]
+      },
+      "plus_gf_additive": {
+        "loss": 6.353699639055968,
+        "by_seed": [
+          6.783784828811495,
+          5.263200756100884,
+          6.177033654762047,
+          6.105426453615322,
+          7.439052501990093
+        ],
+        "mean_l2": 2.3738223997715724,
+        "equal_pair_loss": 6.079084654959765,
+        "pearson": 0.90209415967416,
+        "choices": [
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.089426304954987
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.964899283608073
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.98249559546074
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.099,
+            "gf_weight": 0.01,
+            "penalty": 56.23413251903491,
+            "validation_loss": 4.544264259229865
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.05,
+            "gf_weight": 0.5,
+            "penalty": 17.78279410038923,
+            "validation_loss": 6.27279599422474
+          }
+        ]
+      },
+      "plus_residual_gf_additive": {
+        "loss": 6.289304502552697,
+        "by_seed": [
+          6.783784828811495,
+          5.263200756100884,
+          6.177033654762047,
+          6.095082061995949,
+          7.127421211093114
+        ],
+        "mean_l2": 2.3612998850535964,
+        "equal_pair_loss": 5.99614653079087,
+        "pearson": 0.9025621953964226,
+        "choices": [
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.089426304954987
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.964899283608073
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.98249559546074
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.099,
+            "gf_weight": 0.01,
+            "penalty": 56.23413251903491,
+            "validation_loss": 4.509474285845029
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 6.401228505879913
+          }
+        ]
+      },
+      "measured_additive": {
+        "loss": 6.3001484765894995,
+        "by_seed": [
+          6.753236090007511,
+          5.171726219552768,
+          6.2943659842258715,
+          6.201842951242924,
+          7.079571137918424
+        ],
+        "mean_l2": 2.3674417954373452,
+        "equal_pair_loss": 5.987951584327015,
+        "pearson": 0.9016347056093241,
+        "choices": [
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.150154320850561
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.999932675060535
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 6.005680027900907
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 17.78279410038923,
+            "validation_loss": 4.57404443692189
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 17.78279410038923,
+            "validation_loss": 6.414047649698584
+          }
+        ]
+      },
+      "measured_plus_gf_additive": {
+        "loss": 6.368082378467603,
+        "by_seed": [
+          6.753236090007511,
+          5.171726219552768,
+          6.2943659842258715,
+          6.180847157484505,
+          7.440236441067363
+        ],
+        "mean_l2": 2.3790229635829196,
+        "equal_pair_loss": 6.058076150736078,
+        "pearson": 0.901213340981547,
+        "choices": [
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.150154320850561
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.999932675060535
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 6.005680027900907
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.03,
+            "penalty": 31.622776601683793,
+            "validation_loss": 4.564732441439492
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.5,
+            "penalty": 17.78279410038923,
+            "validation_loss": 6.294419659413063
+          }
+        ]
+      },
+      "identity": {
+        "loss": 6.030583170156103,
+        "by_seed": [
+          6.625619076251975,
+          5.284195688802829,
+          6.0553516079452265,
+          5.745727012699858,
+          6.442022465080622
+        ],
+        "mean_l2": 2.3066879919076353,
+        "equal_pair_loss": 5.894585333588043,
+        "pearson": 0.8998995133397821,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 4.648067346747033
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 316.22776601683796,
+            "validation_loss": 5.792214355297212
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 5.515718459334008
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 4.743451370506547
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 5.879427629336538
+          }
+        ]
+      },
+      "identity_plus_gf": {
+        "loss": 6.1018752941770975,
+        "by_seed": [
+          6.625619076251975,
+          5.2769538174210195,
+          6.0553516079452265,
+          5.7391675673229985,
+          6.812284401944269
+        ],
+        "mean_l2": 2.3193784920370404,
+        "equal_pair_loss": 5.979993155647498,
+        "pearson": 0.8992481863103761,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 4.648067346747033
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.9,
+            "gf_weight": 0.1,
+            "penalty": 316.22776601683796,
+            "validation_loss": 5.78767926343479
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 5.515718459334008
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.99,
+            "gf_weight": 0.01,
+            "penalty": 100.0,
+            "validation_loss": 4.743306014277557
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.09999999999999998,
+            "gf_weight": 0.9,
+            "penalty": 17.78279410038923,
+            "validation_loss": 5.619876924848011
+          }
+        ]
+      },
+      "identity_full": {
+        "loss": 6.672582709508669,
+        "by_seed": [
+          7.841192580186594,
+          6.019174514701238,
+          6.296082334873891,
+          6.2972536926186695,
+          6.909210425162952
+        ],
+        "mean_l2": 2.4220492906749618,
+        "equal_pair_loss": 6.6506544292216,
+        "pearson": 0.8949303873094054,
+        "choices": [
+          {
+            "target": "full",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 4.901673995582724
+          },
+          {
+            "target": "full",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 0.001,
+            "validation_loss": 6.399691415308494
+          },
+          {
+            "target": "full",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 17.78279410038923,
+            "validation_loss": 6.248337092258754
+          },
+          {
+            "target": "full",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 0.001,
+            "validation_loss": 4.855815156531471
+          },
+          {
+            "target": "full",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.953271650950492
+          }
+        ]
+      },
+      "identity_plus_gf_full": {
+        "loss": 6.632800807990098,
+        "by_seed": [
+          7.769557095608436,
+          6.019174514701238,
+          6.296082334873891,
+          6.195616056768542,
+          6.883574037998383
+        ],
+        "mean_l2": 2.411404474553832,
+        "equal_pair_loss": 6.616364767050403,
+        "pearson": 0.8955421152602583,
+        "choices": [
+          {
+            "target": "full",
+            "identity_weight": 0.75,
+            "gf_weight": 0.25,
+            "penalty": 31.622776601683793,
+            "validation_loss": 4.71241547513449
+          },
+          {
+            "target": "full",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 0.001,
+            "validation_loss": 6.399691415308494
+          },
+          {
+            "target": "full",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 17.78279410038923,
+            "validation_loss": 6.248337092258754
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.99,
+            "gf_weight": 0.01,
+            "penalty": 1.7782794100389228,
+            "validation_loss": 4.853319204572002
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.9,
+            "gf_weight": 0.1,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.91548114105723
+          }
+        ]
+      },
+      "identity_calibrated": {
+        "loss": 6.030583170156103,
+        "by_seed": [
+          6.625619076251975,
+          5.284195688802829,
+          6.0553516079452265,
+          5.745727012699858,
+          6.442022465080622
+        ],
+        "mean_l2": 2.3066879919076353,
+        "equal_pair_loss": 5.894585333588043,
+        "pearson": 0.8998995133397821,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 4.648067346747033
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 316.22776601683796,
+            "validation_loss": 5.792214355297212
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 5.515718459334008
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 4.743451370506547
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 5.879427629336538
+          }
+        ]
+      },
+      "identity_plus_gf_calibrated": {
+        "loss": 6.1018752941770975,
+        "by_seed": [
+          6.625619076251975,
+          5.2769538174210195,
+          6.0553516079452265,
+          5.7391675673229985,
+          6.812284401944269
+        ],
+        "mean_l2": 2.3193784920370404,
+        "equal_pair_loss": 5.979993155647498,
+        "pearson": 0.8992481863103761,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 4.648067346747033
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.9,
+            "gf_weight": 0.1,
+            "penalty": 316.22776601683796,
+            "validation_loss": 5.78767926343479
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 5.515718459334008
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.99,
+            "gf_weight": 0.01,
+            "penalty": 100.0,
+            "validation_loss": 4.743306014277557
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.09999999999999998,
+            "gf_weight": 0.9,
+            "penalty": 17.78279410038923,
+            "validation_loss": 5.619876924848011
+          }
+        ]
+      },
+      "identity_additive": {
+        "loss": 6.666248691282418,
+        "by_seed": [
+          7.212808276980402,
+          6.128316095913393,
+          6.268638349249405,
+          6.228441762218239,
+          7.493038972050657
+        ],
+        "mean_l2": 2.4319515609070548,
+        "equal_pair_loss": 6.453614112814308,
+        "pearson": 0.9004022676834721,
+        "choices": [
+          {
+            "target": "additive",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 0.001,
+            "validation_loss": 5.373147083496336
+          },
+          {
+            "target": "additive",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 6.068086395305667
+          },
+          {
+            "target": "additive",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 5.623413251903491,
+            "validation_loss": 6.384197610328323
+          },
+          {
+            "target": "additive",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 4.746983276428791
+          },
+          {
+            "target": "additive",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 10.0,
+            "validation_loss": 6.727990090013016
+          }
+        ]
+      },
+      "identity_plus_gf_additive": {
+        "loss": 6.735723435905399,
+        "by_seed": [
+          7.212808276980402,
+          6.180891080828074,
+          6.222462741723177,
+          6.224650666790379,
+          7.8378044132049665
+        ],
+        "mean_l2": 2.441754115093919,
+        "equal_pair_loss": 6.534030765193304,
+        "pearson": 0.9007491819121124,
+        "choices": [
+          {
+            "target": "additive",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 0.001,
+            "validation_loss": 5.373147083496336
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.75,
+            "gf_weight": 0.25,
+            "penalty": 177.82794100389228,
+            "validation_loss": 6.016905330510755
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.9,
+            "gf_weight": 0.1,
+            "penalty": 31.622776601683793,
+            "validation_loss": 6.374960911229557
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.99,
+            "gf_weight": 0.01,
+            "penalty": 100.0,
+            "validation_loss": 4.745634790043844
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.25,
+            "gf_weight": 0.75,
+            "penalty": 17.78279410038923,
+            "validation_loss": 6.512007578579015
+          }
+        ]
+      },
+      "gf_only": {
+        "loss": 6.284618767236566,
+        "by_seed": [
+          6.6518468748708175,
+          5.375242787397463,
+          6.3007411755056975,
+          5.768934236195783,
+          7.326328762213067
+        ],
+        "mean_l2": 2.353122243136354,
+        "equal_pair_loss": 6.103080381146894,
+        "pearson": 0.8969674937837596,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 100.0,
+            "validation_loss": 5.451716584720947
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 6.112321157689539
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 100.0,
+            "validation_loss": 6.2246464801443215
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 100.0,
+            "validation_loss": 5.276349078801194
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 17.78279410038923,
+            "validation_loss": 6.055755819947306
+          }
+        ]
+      },
+      "gf_only_full": {
+        "loss": 11.955119389559488,
+        "by_seed": [
+          12.222102769449018,
+          9.236205198993616,
+          10.739681352443624,
+          12.775614501470848,
+          14.801993125440324
+        ],
+        "mean_l2": 3.246869686905337,
+        "equal_pair_loss": 11.656622056343869,
+        "pearson": 0.7965363600555972,
+        "choices": [
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 5.623413251903491,
+            "validation_loss": 8.945422953578658
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 3.1622776601683795,
+            "validation_loss": 12.163003149489786
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 17.78279410038923,
+            "validation_loss": 11.218500686813645
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 10.053156348159856
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 3.1622776601683795,
+            "validation_loss": 11.530972350566206
+          }
+        ]
+      },
+      "gf_only_calibrated": {
+        "loss": 6.284618767236566,
+        "by_seed": [
+          6.6518468748708175,
+          5.375242787397463,
+          6.3007411755056975,
+          5.768934236195783,
+          7.326328762213067
+        ],
+        "mean_l2": 2.353122243136354,
+        "equal_pair_loss": 6.103080381146894,
+        "pearson": 0.8969674937837596,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 100.0,
+            "validation_loss": 5.451716584720947
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 6.112321157689539
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 100.0,
+            "validation_loss": 6.2246464801443215
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 100.0,
+            "validation_loss": 5.276349078801194
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 17.78279410038923,
+            "validation_loss": 6.055755819947306
+          }
+        ]
+      },
+      "gf_only_additive": {
+        "loss": 7.402985937905468,
+        "by_seed": [
+          7.836996420659204,
+          6.842333479018257,
+          6.8306812526727425,
+          6.584963528146777,
+          8.919955009030355
+        ],
+        "mean_l2": 2.5596942544042283,
+        "equal_pair_loss": 7.10215999678245,
+        "pearson": 0.8965286638461292,
+        "choices": [
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 7.219930140655593
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 100.0,
+            "validation_loss": 6.628978728021216
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 17.78279410038923,
+            "validation_loss": 7.860163359704843
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 5.505948249193342
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 10.0,
+            "validation_loss": 7.195937932529258
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "operator_error": 9.349227815536043e-11,
+        "orthogonality_error": 7.629044508925972e-17,
+        "residual_trace_share": 0.053599627330680015
+      },
+      {
+        "operator_error": 3.642175450124796e-11,
+        "orthogonality_error": 1.7030484363472109e-16,
+        "residual_trace_share": 0.0420217813824883
+      },
+      {
+        "operator_error": 5.76448611067093e-11,
+        "orthogonality_error": 8.279659621782785e-17,
+        "residual_trace_share": 0.04174414735283195
+      },
+      {
+        "operator_error": 1.3246329033655968e-10,
+        "orthogonality_error": 1.3935526474036739e-16,
+        "residual_trace_share": 0.047378392068439704
+      },
+      {
+        "operator_error": 1.6768195274137476e-10,
+        "orthogonality_error": 1.0784811064917511e-16,
+        "residual_trace_share": 0.0674336098415306
+      }
+    ]
+  },
+  "exclude_targets": {
+    "n_genes": 993,
+    "n_pairs": 97,
+    "n_rows": 155,
+    "comparisons": {
+      "plus_gf": {
+        "reference": "baseline",
+        "gain": -0.045707722983799215,
+        "gain_by_seed": [
+          0.0,
+          0.10073142800107515,
+          0.0,
+          0.008950382716789385,
+          -0.3382204256368606
+        ],
+        "validation_gain": 0.034428007273064234,
+        "equal_pair_gain": -0.04725687905124266,
+        "folds_won": 2,
+        "folds_tied": 2,
+        "pairs_won": 27,
+        "pairs_tied": 22,
+        "gf_weights": [
+          0.0,
+          0.01,
+          0.0,
+          0.01,
+          0.75
+        ]
+      },
+      "plus_residual_gf": {
+        "reference": "baseline",
+        "gain": -0.054814604670267816,
+        "gain_by_seed": [
+          0.0,
+          0.0,
+          0.0,
+          -0.01398450329212686,
+          -0.26008852005921224
+        ],
+        "validation_gain": 0.015028796715644966,
+        "equal_pair_gain": -0.048742831624938365,
+        "folds_won": 0,
+        "folds_tied": 3,
+        "pairs_won": 25,
+        "pairs_tied": 46,
+        "gf_weights": [
+          0.0,
+          0.0,
+          0.0,
+          0.01,
+          0.03
+        ]
+      },
+      "measured_plus_gf": {
+        "reference": "measured",
+        "gain": -0.06310605094347696,
+        "gain_by_seed": [
+          0.0,
+          -0.01356544400751769,
+          0.0,
+          0.019549632343142775,
+          -0.3215144430530099
+        ],
+        "validation_gain": 0.03342493918415439,
+        "equal_pair_gain": -0.0740018668967599,
+        "folds_won": 1,
+        "folds_tied": 2,
+        "pairs_won": 37,
+        "pairs_tied": 22,
+        "gf_weights": [
+          0.0,
+          0.01,
+          0.0,
+          0.01,
+          0.5
+        ]
+      },
+      "plus_gf_full": {
+        "reference": "baseline_full",
+        "gain": -0.13385575713281456,
+        "gain_by_seed": [
+          -1.2615992221037944,
+          0.10073142800107515,
+          0.0,
+          0.008950382716789385,
+          0.4826386257218571
+        ],
+        "validation_gain": 0.016482991557436932,
+        "equal_pair_gain": -0.16040615546075992,
+        "folds_won": 3,
+        "folds_tied": 1,
+        "pairs_won": 39,
+        "pairs_tied": 8,
+        "gf_weights": [
+          0.25,
+          0.01,
+          0.0,
+          0.01,
+          0.5
+        ]
+      },
+      "plus_residual_gf_full": {
+        "reference": "baseline_full",
+        "gain": -0.01610247083257619,
+        "gain_by_seed": [
+          0.0,
+          0.0,
+          0.0,
+          -0.01398450329212686,
+          -0.06652785087075408
+        ],
+        "validation_gain": 0.002939154121615495,
+        "equal_pair_gain": 0.0005765959015642481,
+        "folds_won": 0,
+        "folds_tied": 3,
+        "pairs_won": 23,
+        "pairs_tied": 46,
+        "gf_weights": [
+          0.0,
+          0.0,
+          0.0,
+          0.01,
+          0.01
+        ]
+      },
+      "measured_plus_gf_full": {
+        "reference": "measured_full",
+        "gain": -0.04004284870505952,
+        "gain_by_seed": [
+          0.0,
+          -0.01356544400751769,
+          0.0,
+          0.019549632343142775,
+          -0.20619843186092268
+        ],
+        "validation_gain": 0.021118383833973374,
+        "equal_pair_gain": -0.04721169223360425,
+        "folds_won": 1,
+        "folds_tied": 2,
+        "pairs_won": 36,
+        "pairs_tied": 22,
+        "gf_weights": [
+          0.0,
+          0.01,
+          0.0,
+          0.01,
+          0.25
+        ]
+      },
+      "plus_gf_calibrated": {
+        "reference": "baseline_calibrated",
+        "gain": -0.06518314027470229,
+        "gain_by_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.012304724263349165,
+          -0.3382204256368606
+        ],
+        "validation_gain": 0.03393722365876588,
+        "equal_pair_gain": -0.08165523288049406,
+        "folds_won": 1,
+        "folds_tied": 3,
+        "pairs_won": 18,
+        "pairs_tied": 46,
+        "gf_weights": [
+          0.0,
+          0.0,
+          0.0,
+          0.01,
+          0.75
+        ]
+      },
+      "plus_residual_gf_calibrated": {
+        "reference": "baseline_calibrated",
+        "gain": -0.040509278323352584,
+        "gain_by_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.057542128442449325,
+          -0.26008852005921224
+        ],
+        "validation_gain": 0.02086683594319023,
+        "equal_pair_gain": -0.04200649458596175,
+        "folds_won": 1,
+        "folds_tied": 3,
+        "pairs_won": 25,
+        "pairs_tied": 46,
+        "gf_weights": [
+          0.0,
+          0.0,
+          0.0,
+          0.01,
+          0.03
+        ]
+      },
+      "measured_plus_gf_calibrated": {
+        "reference": "measured_calibrated",
+        "gain": -0.05529924596013007,
+        "gain_by_seed": [
+          0.0,
+          -0.003704391809548291,
+          0.0,
+          0.04872260506190784,
+          -0.3215144430530099
+        ],
+        "validation_gain": 0.034270421884490074,
+        "equal_pair_gain": -0.06530787537195187,
+        "folds_won": 1,
+        "folds_tied": 2,
+        "pairs_won": 38,
+        "pairs_tied": 22,
+        "gf_weights": [
+          0.0,
+          0.01,
+          0.0,
+          0.03,
+          0.5
+        ]
+      },
+      "plus_gf_additive": {
+        "reference": "baseline_additive",
+        "gain": -0.057051541824590754,
+        "gain_by_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.014523827187007399,
+          -0.2997815363099612
+        ],
+        "validation_gain": 0.026704827029130664,
+        "equal_pair_gain": -0.06509368502938985,
+        "folds_won": 1,
+        "folds_tied": 3,
+        "pairs_won": 19,
+        "pairs_tied": 46,
+        "gf_weights": [
+          0.0,
+          0.0,
+          0.0,
+          0.03,
+          0.5
+        ]
+      },
+      "plus_residual_gf_additive": {
+        "reference": "baseline_additive",
+        "gain": 0.0032104748257664184,
+        "gain_by_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.016052374128832092,
+          0.0
+        ],
+        "validation_gain": 0.008083654033677057,
+        "equal_pair_gain": 0.01405712764984291,
+        "folds_won": 1,
+        "folds_tied": 4,
+        "pairs_won": 18,
+        "pairs_tied": 66,
+        "gf_weights": [
+          0.0,
+          0.0,
+          0.0,
+          0.01,
+          0.0
+        ]
+      },
+      "measured_plus_gf_additive": {
+        "reference": "measured_additive",
+        "gain": -0.06483739060059897,
+        "gain_by_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.02096262976753227,
+          -0.3451495827705271
+        ],
+        "validation_gain": 0.027097174685231096,
+        "equal_pair_gain": -0.06917423351354157,
+        "folds_won": 1,
+        "folds_tied": 3,
+        "pairs_won": 21,
+        "pairs_tied": 46,
+        "gf_weights": [
+          0.0,
+          0.0,
+          0.0,
+          0.03,
+          0.5
+        ]
+      },
+      "identity_plus_gf": {
+        "reference": "identity",
+        "gain": -0.06968236006165877,
+        "gain_by_seed": [
+          0.0,
+          0.0072542556801593605,
+          0.0016794105882107502,
+          0.006392734882825657,
+          -0.36373820145948965
+        ],
+        "validation_gain": 0.05291438755331921,
+        "equal_pair_gain": -0.08359562352520439,
+        "folds_won": 3,
+        "folds_tied": 1,
+        "pairs_won": 42,
+        "pairs_tied": 8,
+        "gf_weights": [
+          0.0,
+          0.1,
+          0.01,
+          0.01,
+          0.9
+        ]
+      },
+      "identity_plus_gf_full": {
+        "reference": "identity_full",
+        "gain": 0.059353643733828856,
+        "gain_by_seed": [
+          0.07121914758888881,
+          0.0,
+          0.0,
+          0.09930852831284565,
+          0.1262405427674098
+        ],
+        "validation_gain": 0.046695211783216804,
+        "equal_pair_gain": 0.06902931548439116,
+        "folds_won": 3,
+        "folds_tied": 2,
+        "pairs_won": 40,
+        "pairs_tied": 25,
+        "gf_weights": [
+          0.25,
+          0.0,
+          0.0,
+          0.01,
+          0.25
+        ]
+      },
+      "identity_plus_gf_calibrated": {
+        "reference": "identity_calibrated",
+        "gain": -0.06968236006165877,
+        "gain_by_seed": [
+          0.0,
+          0.0072542556801593605,
+          0.0016794105882107502,
+          0.006392734882825657,
+          -0.36373820145948965
+        ],
+        "validation_gain": 0.05291438755331921,
+        "equal_pair_gain": -0.08359562352520439,
+        "folds_won": 3,
+        "folds_tied": 1,
+        "pairs_won": 42,
+        "pairs_tied": 8,
+        "gf_weights": [
+          0.0,
+          0.1,
+          0.01,
+          0.01,
+          0.9
+        ]
+      },
+      "identity_plus_gf_additive": {
+        "reference": "identity_additive",
+        "gain": -0.06778236340273196,
+        "gain_by_seed": [
+          0.0,
+          -0.05094667616412707,
+          0.045501709706887716,
+          0.0037145561231177737,
+          -0.3371814066795382
+        ],
+        "validation_gain": 0.054947192499338195,
+        "equal_pair_gain": -0.078772500265594,
+        "folds_won": 2,
+        "folds_tied": 1,
+        "pairs_won": 51,
+        "pairs_tied": 8,
+        "gf_weights": [
+          0.0,
+          0.25,
+          0.1,
+          0.01,
+          0.75
+        ]
+      }
+    },
+    "scores": {
+      "baseline": {
+        "loss": 5.834060637114598,
+        "by_seed": [
+          6.3953691571815146,
+          4.9450538746651285,
+          6.027495426654264,
+          5.630054472973007,
+          6.172330254099081
+        ],
+        "mean_l2": 2.266265674141243,
+        "equal_pair_loss": 5.643356600436383,
+        "pearson": 0.9007271618076153,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.25,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 4.445034864740209
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.562571621594778
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 5.227741007568867
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 4.271011288668829
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.692531297472222
+          }
+        ]
+      },
+      "plus_gf": {
+        "loss": 5.879768360098399,
+        "by_seed": [
+          6.3953691571815146,
+          4.844322446664053,
+          6.027495426654264,
+          5.6211040902562175,
+          6.510550679735942
+        ],
+        "mean_l2": 2.27641607296938,
+        "equal_pair_loss": 5.690613479487626,
+        "pearson": 0.8998833382998522,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.25,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 4.445034864740209
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.01,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.560253819657749
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 5.227741007568867
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.099,
+            "gf_weight": 0.01,
+            "penalty": 31.622776601683793,
+            "validation_loss": 4.268546001423777
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.125,
+            "gf_weight": 0.75,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.525174350288981
+          }
+        ]
+      },
+      "plus_residual_gf": {
+        "loss": 5.888875241784866,
+        "by_seed": [
+          6.3953691571815146,
+          4.9450538746651285,
+          6.027495426654264,
+          5.644038976265134,
+          6.432418774158293
+        ],
+        "mean_l2": 2.2741598169884054,
+        "equal_pair_loss": 5.692099432061322,
+        "pearson": 0.9000513305347496,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.25,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 4.445034864740209
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.562571621594778
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 5.227741007568867
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.099,
+            "gf_weight": 0.01,
+            "penalty": 31.622776601683793,
+            "validation_loss": 4.260712982424359
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.097,
+            "gf_weight": 0.03,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.627685620138467
+          }
+        ]
+      },
+      "measured": {
+        "loss": 5.839783175289767,
+        "by_seed": [
+          6.348037478097094,
+          4.830757002656536,
+          6.121666053090092,
+          5.742612482911429,
+          6.155842859693683
+        ],
+        "mean_l2": 2.2707662493241796,
+        "equal_pair_loss": 5.59054710398814,
+        "pearson": 0.8999479841598856,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 4.503081968556777
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.564626248713936
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 5.2496518702395765
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 17.78279410038923,
+            "validation_loss": 4.283701337791788
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.705069188348034
+          }
+        ]
+      },
+      "measured_plus_gf": {
+        "loss": 5.902889226233244,
+        "by_seed": [
+          6.348037478097094,
+          4.844322446664053,
+          6.121666053090092,
+          5.723062850568287,
+          6.477357302746693
+        ],
+        "mean_l2": 2.2815634440085146,
+        "equal_pair_loss": 5.664548970884899,
+        "pearson": 0.8994664836235265,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 4.503081968556777
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.01,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.560253819657749
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 5.2496518702395765
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.01,
+            "penalty": 17.78279410038923,
+            "validation_loss": 4.272698101497466
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.5,
+            "penalty": 17.78279410038923,
+            "validation_loss": 5.5533201577777715
+          }
+        ]
+      },
+      "baseline_full": {
+        "loss": 5.963445124916228,
+        "by_seed": [
+          6.419440823815444,
+          4.9450538746651285,
+          5.800859927910891,
+          5.630054472973007,
+          7.02181652521667
+        ],
+        "mean_l2": 2.2820722176230257,
+        "equal_pair_loss": 5.822595846747457,
+        "pearson": 0.9006763383060601,
+        "choices": [
+          {
+            "target": "full",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 4.677343125845167
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.562571621594778
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.628139137302623
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 4.271011288668829
+          },
+          {
+            "target": "full",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.871976707571453
+          }
+        ]
+      },
+      "plus_gf_full": {
+        "loss": 6.0973008820490415,
+        "by_seed": [
+          7.6810400459192385,
+          4.844322446664053,
+          5.800859927910891,
+          5.6211040902562175,
+          6.539177899494813
+        ],
+        "mean_l2": 2.305510720835577,
+        "equal_pair_loss": 5.9830020022082175,
+        "pearson": 0.8993230926423323,
+        "choices": [
+          {
+            "target": "full",
+            "identity_weight": 0.75,
+            "gf_weight": 0.25,
+            "penalty": 31.622776601683793,
+            "validation_loss": 4.656154833980479
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.01,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.560253819657749
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.628139137302623
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.099,
+            "gf_weight": 0.01,
+            "penalty": 31.622776601683793,
+            "validation_loss": 4.268546001423777
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.45,
+            "gf_weight": 0.5,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.815533130831036
+          }
+        ]
+      },
+      "plus_residual_gf_full": {
+        "loss": 5.979547595748803,
+        "by_seed": [
+          6.419440823815444,
+          4.9450538746651285,
+          5.800859927910891,
+          5.644038976265134,
+          7.0883443760874245
+        ],
+        "mean_l2": 2.2827315031431894,
+        "equal_pair_loss": 5.822019250845892,
+        "pearson": 0.9006396418695992,
+        "choices": [
+          {
+            "target": "full",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 4.677343125845167
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.562571621594778
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.628139137302623
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.099,
+            "gf_weight": 0.01,
+            "penalty": 31.622776601683793,
+            "validation_loss": 4.260712982424359
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.99,
+            "gf_weight": 0.01,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.867579243207846
+          }
+        ]
+      },
+      "measured_full": {
+        "loss": 5.842653154531844,
+        "by_seed": [
+          6.3467173414128535,
+          4.830757002656536,
+          5.797537813014853,
+          5.742612482911429,
+          6.495641132663542
+        ],
+        "mean_l2": 2.27016294078913,
+        "equal_pair_loss": 5.56645954614506,
+        "pearson": 0.9034742517057396,
+        "choices": [
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 4.753176257261187
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.564626248713936
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.658237209904097
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 17.78279410038923,
+            "validation_loss": 4.283701337791788
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 17.78279410038923,
+            "validation_loss": 6.0983189411171255
+          }
+        ]
+      },
+      "measured_plus_gf_full": {
+        "loss": 5.8826960032369024,
+        "by_seed": [
+          6.3467173414128535,
+          4.844322446664053,
+          5.797537813014853,
+          5.723062850568287,
+          6.701839564524465
+        ],
+        "mean_l2": 2.2773133333779256,
+        "equal_pair_loss": 5.613671238378664,
+        "pearson": 0.9030266766500287,
+        "choices": [
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 4.753176257261187
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.01,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.560253819657749
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.658237209904097
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.01,
+            "penalty": 17.78279410038923,
+            "validation_loss": 4.272698101497466
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.25,
+            "penalty": 17.78279410038923,
+            "validation_loss": 6.008102687297768
+          }
+        ]
+      },
+      "baseline_calibrated": {
+        "loss": 5.818967662529782,
+        "by_seed": [
+          6.3953691571815146,
+          4.8513101575597135,
+          6.027495426654264,
+          5.648333317154338,
+          6.172330254099081
+        ],
+        "mean_l2": 2.2668550353014316,
+        "equal_pair_loss": 5.61144838645637,
+        "pearson": 0.9002262311970636,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.25,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 4.445034864740209
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.25,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 5.691873736580055
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 5.227741007568867
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 4.445261361935445
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.692531297472222
+          }
+        ]
+      },
+      "plus_gf_calibrated": {
+        "loss": 5.884150802804485,
+        "by_seed": [
+          6.3953691571815146,
+          4.8513101575597135,
+          6.027495426654264,
+          5.636028592890989,
+          6.510550679735942
+        ],
+        "mean_l2": 2.277832414109412,
+        "equal_pair_loss": 5.693103619336864,
+        "pearson": 0.8997163006653773,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.25,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 4.445034864740209
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.25,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 5.691873736580055
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 5.227741007568867
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.099,
+            "gf_weight": 0.01,
+            "penalty": 56.23413251903491,
+            "validation_loss": 4.442932190824856
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.125,
+            "gf_weight": 0.75,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.525174350288981
+          }
+        ]
+      },
+      "plus_residual_gf_calibrated": {
+        "loss": 5.859476940853136,
+        "by_seed": [
+          6.3953691571815146,
+          4.8513101575597135,
+          6.027495426654264,
+          5.590791188711889,
+          6.432418774158293
+        ],
+        "mean_l2": 2.2729230936433473,
+        "equal_pair_loss": 5.653454881042331,
+        "pearson": 0.8996148145880166,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.25,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 4.445034864740209
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.25,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 5.691873736580055
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 5.227741007568867
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.099,
+            "gf_weight": 0.01,
+            "penalty": 56.23413251903491,
+            "validation_loss": 4.405772859553248
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.097,
+            "gf_weight": 0.03,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.627685620138467
+          }
+        ]
+      },
+      "measured_calibrated": {
+        "loss": 5.825855458343553,
+        "by_seed": [
+          6.348037478097094,
+          4.749572167429225,
+          6.121666053090092,
+          5.754158733407672,
+          6.155842859693683
+        ],
+        "mean_l2": 2.270517028925929,
+        "equal_pair_loss": 5.5659512974790655,
+        "pearson": 0.8999279129365488,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 4.503081968556777
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 5.719280402215081
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 5.2496518702395765
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 4.469506339709064
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.705069188348034
+          }
+        ]
+      },
+      "measured_plus_gf_calibrated": {
+        "loss": 5.881154704303684,
+        "by_seed": [
+          6.348037478097094,
+          4.753276559238773,
+          6.121666053090092,
+          5.705436128345764,
+          6.477357302746693
+        ],
+        "mean_l2": 2.2792810231634992,
+        "equal_pair_loss": 5.631259172851017,
+        "pearson": 0.899473514016757,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 4.503081968556777
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.01,
+            "penalty": 100.0,
+            "validation_loss": 5.719043150614239
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 5.2496518702395765
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.03,
+            "penalty": 56.23413251903491,
+            "validation_loss": 4.450140512457718
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.5,
+            "penalty": 17.78279410038923,
+            "validation_loss": 5.5533201577777715
+          }
+        ]
+      },
+      "baseline_additive": {
+        "loss": 6.228441170381457,
+        "by_seed": [
+          6.7268951859392,
+          5.204722245209522,
+          6.125209344904477,
+          6.039942427472829,
+          7.0454366483812585
+        ],
+        "mean_l2": 2.350904887266606,
+        "equal_pair_loss": 5.944084229843703,
+        "pearson": 0.9005760052628965,
+        "choices": [
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.024900377885012
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.885677916499099
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.900165485702156
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 4.504142958318047
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 6.3276420252696335
+          }
+        ]
+      },
+      "plus_gf_additive": {
+        "loss": 6.285492712206048,
+        "by_seed": [
+          6.7268951859392,
+          5.204722245209522,
+          6.125209344904477,
+          6.025418600285821,
+          7.34521818469122
+        ],
+        "mean_l2": 2.36111995770846,
+        "equal_pair_loss": 6.009177914873094,
+        "pearson": 0.9002586910794742,
+        "choices": [
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.024900377885012
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.885677916499099
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.900165485702156
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.097,
+            "gf_weight": 0.03,
+            "penalty": 56.23413251903491,
+            "validation_loss": 4.498907055834133
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.05,
+            "gf_weight": 0.5,
+            "penalty": 17.78279410038923,
+            "validation_loss": 6.199353792607894
+          }
+        ]
+      },
+      "plus_residual_gf_additive": {
+        "loss": 6.22523069555569,
+        "by_seed": [
+          6.7268951859392,
+          5.204722245209522,
+          6.125209344904477,
+          6.0238900533439965,
+          7.0454366483812585
+        ],
+        "mean_l2": 2.3492029210901975,
+        "equal_pair_loss": 5.930027102193861,
+        "pearson": 0.9006754542483859,
+        "choices": [
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.024900377885012
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.885677916499099
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.900165485702156
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.099,
+            "gf_weight": 0.01,
+            "penalty": 56.23413251903491,
+            "validation_loss": 4.463724688149662
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 6.3276420252696335
+          }
+        ]
+      },
+      "measured_additive": {
+        "loss": 6.242539462701915,
+        "by_seed": [
+          6.709924540830912,
+          5.1156977152992855,
+          6.246599279450084,
+          6.136396519538665,
+          7.004079258390627
+        ],
+        "mean_l2": 2.3562967452773003,
+        "equal_pair_loss": 5.9250255436449315,
+        "pearson": 0.8996803129456474,
+        "choices": [
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.094511035190541
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.927054801348034
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.926201114405371
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 17.78279410038923,
+            "validation_loss": 4.541766799728566
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 17.78279410038923,
+            "validation_loss": 6.342766739435979
+          }
+        ]
+      },
+      "measured_plus_gf_additive": {
+        "loss": 6.307376853302514,
+        "by_seed": [
+          6.709924540830912,
+          5.1156977152992855,
+          6.246599279450084,
+          6.115433889771133,
+          7.349228841161154
+        ],
+        "mean_l2": 2.3673817998619797,
+        "equal_pair_loss": 5.994199777158473,
+        "pearson": 0.899292010695642,
+        "choices": [
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.094511035190541
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.927054801348034
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.926201114405371
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.03,
+            "penalty": 31.622776601683793,
+            "validation_loss": 4.528261573154143
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.5,
+            "penalty": 17.78279410038923,
+            "validation_loss": 6.220786092584246
+          }
+        ]
+      },
+      "identity": {
+        "loss": 5.957804126746165,
+        "by_seed": [
+          6.553480262382635,
+          5.210211319141984,
+          6.000824939126889,
+          5.671784950848628,
+          6.352719162230686
+        ],
+        "mean_l2": 2.29288372744078,
+        "equal_pair_loss": 5.821463347822271,
+        "pearson": 0.8981813898400769,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 4.585965157620194
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 316.22776601683796,
+            "validation_loss": 5.713694633277537
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 5.42512071113134
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 4.690716555910546
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 5.798535031326488
+          }
+        ]
+      },
+      "identity_plus_gf": {
+        "loss": 6.027486486807823,
+        "by_seed": [
+          6.553480262382635,
+          5.202957063461825,
+          5.999145528538678,
+          5.665392215965802,
+          6.716457363690176
+        ],
+        "mean_l2": 2.305346432087965,
+        "equal_pair_loss": 5.905058971347476,
+        "pearson": 0.8975487498870647,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 4.585965157620194
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.9,
+            "gf_weight": 0.1,
+            "penalty": 316.22776601683796,
+            "validation_loss": 5.70909257782491
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.99,
+            "gf_weight": 0.01,
+            "penalty": 177.82794100389228,
+            "validation_loss": 5.425061929726655
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.99,
+            "gf_weight": 0.01,
+            "penalty": 100.0,
+            "validation_loss": 4.690544398462983
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.09999999999999998,
+            "gf_weight": 0.9,
+            "penalty": 17.78279410038923,
+            "validation_loss": 5.538796087864768
+          }
+        ]
+      },
+      "identity_full": {
+        "loss": 6.635095114610281,
+        "by_seed": [
+          7.752259193508127,
+          5.948688736345654,
+          6.2371311610136875,
+          6.215579956967271,
+          7.02181652521667
+        ],
+        "mean_l2": 2.4125661244134857,
+        "equal_pair_loss": 6.631036071605264,
+        "pearson": 0.8931079578072603,
+        "choices": [
+          {
+            "target": "full",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 4.840696455781712
+          },
+          {
+            "target": "full",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 0.001,
+            "validation_loss": 6.314105906709184
+          },
+          {
+            "target": "full",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 17.78279410038923,
+            "validation_loss": 6.1579386424071405
+          },
+          {
+            "target": "full",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 0.001,
+            "validation_loss": 4.804222773392534
+          },
+          {
+            "target": "full",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 5.871976707571453
+          }
+        ]
+      },
+      "identity_plus_gf_full": {
+        "loss": 6.575741470876453,
+        "by_seed": [
+          7.6810400459192385,
+          5.948688736345654,
+          6.2371311610136875,
+          6.116271428654425,
+          6.895575982449261
+        ],
+        "mean_l2": 2.401123512984192,
+        "equal_pair_loss": 6.562006756120874,
+        "pearson": 0.8934641382375164,
+        "choices": [
+          {
+            "target": "full",
+            "identity_weight": 0.75,
+            "gf_weight": 0.25,
+            "penalty": 31.622776601683793,
+            "validation_loss": 4.656154833980479
+          },
+          {
+            "target": "full",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 0.001,
+            "validation_loss": 6.314105906709184
+          },
+          {
+            "target": "full",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 17.78279410038923,
+            "validation_loss": 6.1579386424071405
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.99,
+            "gf_weight": 0.01,
+            "penalty": 1.7782794100389228,
+            "validation_loss": 4.799679523383196
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.75,
+            "gf_weight": 0.25,
+            "penalty": 31.622776601683793,
+            "validation_loss": 5.827585520465941
+          }
+        ]
+      },
+      "identity_calibrated": {
+        "loss": 5.957804126746165,
+        "by_seed": [
+          6.553480262382635,
+          5.210211319141984,
+          6.000824939126889,
+          5.671784950848628,
+          6.352719162230686
+        ],
+        "mean_l2": 2.29288372744078,
+        "equal_pair_loss": 5.821463347822271,
+        "pearson": 0.8981813898400769,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 4.585965157620194
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 316.22776601683796,
+            "validation_loss": 5.713694633277537
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 5.42512071113134
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 4.690716555910546
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 5.798535031326488
+          }
+        ]
+      },
+      "identity_plus_gf_calibrated": {
+        "loss": 6.027486486807823,
+        "by_seed": [
+          6.553480262382635,
+          5.202957063461825,
+          5.999145528538678,
+          5.665392215965802,
+          6.716457363690176
+        ],
+        "mean_l2": 2.305346432087965,
+        "equal_pair_loss": 5.905058971347476,
+        "pearson": 0.8975487498870647,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 4.585965157620194
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.9,
+            "gf_weight": 0.1,
+            "penalty": 316.22776601683796,
+            "validation_loss": 5.70909257782491
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.99,
+            "gf_weight": 0.01,
+            "penalty": 177.82794100389228,
+            "validation_loss": 5.425061929726655
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.99,
+            "gf_weight": 0.01,
+            "penalty": 100.0,
+            "validation_loss": 4.690544398462983
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.09999999999999998,
+            "gf_weight": 0.9,
+            "penalty": 17.78279410038923,
+            "validation_loss": 5.538796087864768
+          }
+        ]
+      },
+      "identity_additive": {
+        "loss": 6.587433535877671,
+        "by_seed": [
+          7.137043353291763,
+          6.05064005328807,
+          6.206693384068275,
+          6.148454133223884,
+          7.394336755516364
+        ],
+        "mean_l2": 2.418312808311552,
+        "equal_pair_loss": 6.376489211173188,
+        "pearson": 0.8985564299920112,
+        "choices": [
+          {
+            "target": "additive",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 0.001,
+            "validation_loss": 5.299491558648037
+          },
+          {
+            "target": "additive",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 5.991365454916229
+          },
+          {
+            "target": "additive",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 5.623413251903491,
+            "validation_loss": 6.296686948370057
+          },
+          {
+            "target": "additive",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 4.696065187428897
+          },
+          {
+            "target": "additive",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 10.0,
+            "validation_loss": 6.64864490331236
+          }
+        ]
+      },
+      "identity_plus_gf_additive": {
+        "loss": 6.655215899280404,
+        "by_seed": [
+          7.137043353291763,
+          6.1015867294521975,
+          6.161191674361388,
+          6.144739577100766,
+          7.731518162195902
+        ],
+        "mean_l2": 2.427923737326663,
+        "equal_pair_loss": 6.455261711438781,
+        "pearson": 0.8989140057094148,
+        "choices": [
+          {
+            "target": "additive",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 0.001,
+            "validation_loss": 5.299491558648037
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.75,
+            "gf_weight": 0.25,
+            "penalty": 177.82794100389228,
+            "validation_loss": 5.940977492957986
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.9,
+            "gf_weight": 0.1,
+            "penalty": 31.622776601683793,
+            "validation_loss": 6.286900434691763
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.99,
+            "gf_weight": 0.01,
+            "penalty": 100.0,
+            "validation_loss": 4.694635707536091
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.25,
+            "gf_weight": 0.75,
+            "penalty": 17.78279410038923,
+            "validation_loss": 6.4355128963450134
+          }
+        ]
+      },
+      "gf_only": {
+        "loss": 6.205316446877493,
+        "by_seed": [
+          6.5732487842442024,
+          5.296679971670931,
+          6.240264191564081,
+          5.697348688152274,
+          7.219040598755977
+        ],
+        "mean_l2": 2.338238054810183,
+        "equal_pair_loss": 6.0242132760850025,
+        "pearson": 0.8952563168525869,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 100.0,
+            "validation_loss": 5.3737886650963045
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 6.027729077041948
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 100.0,
+            "validation_loss": 6.114442457625081
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 100.0,
+            "validation_loss": 5.209562533990588
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 17.78279410038923,
+            "validation_loss": 5.963124582695385
+          }
+        ]
+      },
+      "gf_only_full": {
+        "loss": 11.760639725886175,
+        "by_seed": [
+          12.067873601516581,
+          9.060894308022656,
+          10.594922868902609,
+          12.562651970586243,
+          14.516855880402783
+        ],
+        "mean_l2": 3.2194501755731295,
+        "equal_pair_loss": 11.45799659401427,
+        "pearson": 0.7952951641542394,
+        "choices": [
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 5.623413251903491,
+            "validation_loss": 8.789879696193477
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 3.1622776601683795,
+            "validation_loss": 11.935401749619256
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 17.78279410038923,
+            "validation_loss": 10.931572262953964
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 9.877815465597743
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 3.1622776601683795,
+            "validation_loss": 11.286005310142965
+          }
+        ]
+      },
+      "gf_only_calibrated": {
+        "loss": 6.205316446877493,
+        "by_seed": [
+          6.5732487842442024,
+          5.296679971670931,
+          6.240264191564081,
+          5.697348688152274,
+          7.219040598755977
+        ],
+        "mean_l2": 2.338238054810183,
+        "equal_pair_loss": 6.0242132760850025,
+        "pearson": 0.8952563168525869,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 100.0,
+            "validation_loss": 5.3737886650963045
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 6.027729077041948
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 100.0,
+            "validation_loss": 6.114442457625081
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 100.0,
+            "validation_loss": 5.209562533990588
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 17.78279410038923,
+            "validation_loss": 5.963124582695385
+          }
+        ]
+      },
+      "gf_only_additive": {
+        "loss": 7.310274426273005,
+        "by_seed": [
+          7.748561660159759,
+          6.748334388787574,
+          6.762226766776755,
+          6.499153965203706,
+          8.793095350437234
+        ],
+        "mean_l2": 2.5445324443197266,
+        "equal_pair_loss": 7.013450285796836,
+        "pearson": 0.8946261542659997,
+        "choices": [
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 7.109160643987595
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 100.0,
+            "validation_loss": 6.545740343842125
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 17.78279410038923,
+            "validation_loss": 7.747544093241691
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 5.438779288980667
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 10.0,
+            "validation_loss": 7.108456051374906
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "operator_error": 9.349227815536043e-11,
+        "orthogonality_error": 7.629044508925972e-17,
+        "residual_trace_share": 0.053599627330680015
+      },
+      {
+        "operator_error": 3.642175450124796e-11,
+        "orthogonality_error": 1.7030484363472109e-16,
+        "residual_trace_share": 0.0420217813824883
+      },
+      {
+        "operator_error": 5.76448611067093e-11,
+        "orthogonality_error": 8.279659621782785e-17,
+        "residual_trace_share": 0.04174414735283195
+      },
+      {
+        "operator_error": 1.3246329033655968e-10,
+        "orthogonality_error": 1.3935526474036739e-16,
+        "residual_trace_share": 0.047378392068439704
+      },
+      {
+        "operator_error": 1.6768195274137476e-10,
+        "orthogonality_error": 1.0784811064917511e-16,
+        "residual_trace_share": 0.0674336098415306
+      }
+    ]
+  },
+  "top5000": {
+    "n_genes": 5000,
+    "n_pairs": 97,
+    "n_rows": 155,
+    "comparisons": {
+      "plus_gf": {
+        "reference": "baseline",
+        "gain": -0.11024307139268678,
+        "gain_by_seed": [
+          0.0,
+          -0.017903796672994687,
+          0.0,
+          0.01045605333381161,
+          -0.5437676136242509
+        ],
+        "validation_gain": 0.03632097682878736,
+        "equal_pair_gain": -0.13164737561647505,
+        "folds_won": 1,
+        "folds_tied": 2,
+        "pairs_won": 28,
+        "pairs_tied": 22,
+        "gf_weights": [
+          0.0,
+          0.01,
+          0.0,
+          0.01,
+          0.75
+        ]
+      },
+      "plus_residual_gf": {
+        "reference": "baseline",
+        "gain": -0.04435994343626284,
+        "gain_by_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.2217997171813142
+        ],
+        "validation_gain": 0.015444046230261322,
+        "equal_pair_gain": -0.05100740554591827,
+        "folds_won": 0,
+        "folds_tied": 4,
+        "pairs_won": 12,
+        "pairs_tied": 66,
+        "gf_weights": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.03
+        ]
+      },
+      "measured_plus_gf": {
+        "reference": "measured",
+        "gain": -0.0614471303855801,
+        "gain_by_seed": [
+          0.0,
+          -0.017903796672994687,
+          0.0,
+          0.01045605333381161,
+          -0.2997879085887174
+        ],
+        "validation_gain": 0.03076905504120795,
+        "equal_pair_gain": -0.0660188474793007,
+        "folds_won": 1,
+        "folds_tied": 2,
+        "pairs_won": 29,
+        "pairs_tied": 22,
+        "gf_weights": [
+          0.0,
+          0.01,
+          0.0,
+          0.01,
+          0.5
+        ]
+      },
+      "plus_gf_full": {
+        "reference": "baseline_full",
+        "gain": 0.19732064593876153,
+        "gain_by_seed": [
+          0.0,
+          -0.017903796672994687,
+          0.0,
+          0.01045605333381161,
+          0.9940509730329907
+        ],
+        "validation_gain": 0.024319118229135482,
+        "equal_pair_gain": 0.2782213098942662,
+        "folds_won": 2,
+        "folds_tied": 2,
+        "pairs_won": 37,
+        "pairs_tied": 22,
+        "gf_weights": [
+          0.0,
+          0.01,
+          0.0,
+          0.01,
+          0.25
+        ]
+      },
+      "plus_residual_gf_full": {
+        "reference": "baseline_full",
+        "gain": -0.020845916319326106,
+        "gain_by_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.10422958159663054
+        ],
+        "validation_gain": 0.00029826564094683763,
+        "equal_pair_gain": -0.020287859261437297,
+        "folds_won": 0,
+        "folds_tied": 4,
+        "pairs_won": 11,
+        "pairs_tied": 66,
+        "gf_weights": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.01
+        ]
+      },
+      "measured_plus_gf_full": {
+        "reference": "measured_full",
+        "gain": -0.017717215658224462,
+        "gain_by_seed": [
+          0.0,
+          -0.017903796672994687,
+          0.0,
+          0.01045605333381161,
+          -0.08113833495193923
+        ],
+        "validation_gain": 0.008968837615553582,
+        "equal_pair_gain": -0.018479997868458144,
+        "folds_won": 1,
+        "folds_tied": 2,
+        "pairs_won": 29,
+        "pairs_tied": 22,
+        "gf_weights": [
+          0.0,
+          0.01,
+          0.0,
+          0.01,
+          0.1
+        ]
+      },
+      "plus_gf_calibrated": {
+        "reference": "baseline_calibrated",
+        "gain": -0.10759056619103724,
+        "gain_by_seed": [
+          0.0,
+          -0.0074092879307414705,
+          0.0,
+          0.013224070599806126,
+          -0.5437676136242509
+        ],
+        "validation_gain": 0.03473782522328328,
+        "equal_pair_gain": -0.12754661596217345,
+        "folds_won": 1,
+        "folds_tied": 2,
+        "pairs_won": 31,
+        "pairs_tied": 22,
+        "gf_weights": [
+          0.0,
+          0.03,
+          0.0,
+          0.01,
+          0.75
+        ]
+      },
+      "plus_residual_gf_calibrated": {
+        "reference": "baseline_calibrated",
+        "gain": -0.03754129307290697,
+        "gain_by_seed": [
+          0.0,
+          -0.031606846802620936,
+          0.0,
+          0.0657000986194003,
+          -0.2217997171813142
+        ],
+        "validation_gain": 0.026974160755007404,
+        "equal_pair_gain": -0.039085299376357255,
+        "folds_won": 1,
+        "folds_tied": 2,
+        "pairs_won": 38,
+        "pairs_tied": 22,
+        "gf_weights": [
+          0.0,
+          0.01,
+          0.0,
+          0.01,
+          0.03
+        ]
+      },
+      "measured_plus_gf_calibrated": {
+        "reference": "measured_calibrated",
+        "gain": -0.057055768248188345,
+        "gain_by_seed": [
+          0.0,
+          -0.005064614780673438,
+          0.0,
+          0.01957368212844912,
+          -0.2997879085887174
+        ],
+        "validation_gain": 0.02936592862517031,
+        "equal_pair_gain": -0.061145420071682416,
+        "folds_won": 1,
+        "folds_tied": 2,
+        "pairs_won": 32,
+        "pairs_tied": 22,
+        "gf_weights": [
+          0.0,
+          0.01,
+          0.0,
+          0.01,
+          0.5
+        ]
+      },
+      "plus_gf_additive": {
+        "reference": "baseline_additive",
+        "gain": -0.06469335423793261,
+        "gain_by_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.007601161935379963,
+          -0.331067933125043
+        ],
+        "validation_gain": 0.01927584690112525,
+        "equal_pair_gain": -0.07097727696411327,
+        "folds_won": 1,
+        "folds_tied": 3,
+        "pairs_won": 22,
+        "pairs_tied": 46,
+        "gf_weights": [
+          0.0,
+          0.0,
+          0.0,
+          0.01,
+          0.5
+        ]
+      },
+      "plus_residual_gf_additive": {
+        "reference": "baseline_additive",
+        "gain": 0.014050098339939154,
+        "gain_by_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.07025049169969577,
+          0.0
+        ],
+        "validation_gain": 0.008464336433674901,
+        "equal_pair_gain": 0.02087410751598019,
+        "folds_won": 1,
+        "folds_tied": 4,
+        "pairs_won": 18,
+        "pairs_tied": 66,
+        "gf_weights": [
+          0.0,
+          0.0,
+          0.0,
+          0.01,
+          0.0
+        ]
+      },
+      "measured_plus_gf_additive": {
+        "reference": "measured_additive",
+        "gain": -0.049218342438874886,
+        "gain_by_seed": [
+          0.0,
+          -0.011575349048642991,
+          0.0,
+          0.012064807951903234,
+          -0.24658117109763467
+        ],
+        "validation_gain": 0.014377929565292647,
+        "equal_pair_gain": -0.05087030136039675,
+        "folds_won": 1,
+        "folds_tied": 2,
+        "pairs_won": 33,
+        "pairs_tied": 22,
+        "gf_weights": [
+          0.0,
+          0.01,
+          0.0,
+          0.01,
+          0.25
+        ]
+      },
+      "identity_plus_gf": {
+        "reference": "identity",
+        "gain": -0.032595242722309334,
+        "gain_by_seed": [
+          0.0,
+          0.01583693242884543,
+          0.0,
+          0.022141372865245756,
+          -0.20095451890563787
+        ],
+        "validation_gain": 0.06941527777753471,
+        "equal_pair_gain": -0.03980352225167396,
+        "folds_won": 2,
+        "folds_tied": 2,
+        "pairs_won": 36,
+        "pairs_tied": 22,
+        "gf_weights": [
+          0.0,
+          0.1,
+          0.0,
+          0.03,
+          0.75
+        ]
+      },
+      "identity_plus_gf_full": {
+        "reference": "identity_full",
+        "gain": 0.13779636535813075,
+        "gain_by_seed": [
+          0.9003247345669898,
+          0.0,
+          -0.31166615531231123,
+          0.05044011147734828,
+          0.04988313605862693
+        ],
+        "validation_gain": 0.07736925442211202,
+        "equal_pair_gain": 0.15186316155238205,
+        "folds_won": 3,
+        "folds_tied": 1,
+        "pairs_won": 51,
+        "pairs_tied": 13,
+        "gf_weights": [
+          0.25,
+          0.0,
+          0.03,
+          0.01,
+          0.03
+        ]
+      },
+      "identity_plus_gf_calibrated": {
+        "reference": "identity_calibrated",
+        "gain": -0.032595242722309334,
+        "gain_by_seed": [
+          0.0,
+          0.01583693242884543,
+          0.0,
+          0.022141372865245756,
+          -0.20095451890563787
+        ],
+        "validation_gain": 0.06941527777753471,
+        "equal_pair_gain": -0.03980352225167396,
+        "folds_won": 2,
+        "folds_tied": 2,
+        "pairs_won": 36,
+        "pairs_tied": 22,
+        "gf_weights": [
+          0.0,
+          0.1,
+          0.0,
+          0.03,
+          0.75
+        ]
+      },
+      "identity_plus_gf_additive": {
+        "reference": "identity_additive",
+        "gain": -0.08935769111312161,
+        "gain_by_seed": [
+          0.0,
+          -0.08694598663570474,
+          0.09135128516122037,
+          0.016602600001943912,
+          -0.46779635409306763
+        ],
+        "validation_gain": 0.07648855486204838,
+        "equal_pair_gain": -0.10628622367975774,
+        "folds_won": 2,
+        "folds_tied": 1,
+        "pairs_won": 46,
+        "pairs_tied": 8,
+        "gf_weights": [
+          0.0,
+          0.25,
+          0.1,
+          0.03,
+          0.75
+        ]
+      }
+    },
+    "scores": {
+      "baseline": {
+        "loss": 12.645943571058037,
+        "by_seed": [
+          13.410656608505777,
+          11.161753346759683,
+          12.828375420931998,
+          11.883763555812953,
+          13.945168923279777
+        ],
+        "mean_l2": 3.3847545238903662,
+        "equal_pair_loss": 12.108417095802839,
+        "pearson": 0.8775263694853592,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 9.871359232468404
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 11.387562901670707
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 11.180449606745267
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 9.368080379937554
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 11.54299057398899
+          }
+        ]
+      },
+      "plus_gf": {
+        "loss": 12.756186642450725,
+        "by_seed": [
+          13.410656608505777,
+          11.179657143432678,
+          12.828375420931998,
+          11.873307502479141,
+          14.488936536904028
+        ],
+        "mean_l2": 3.3982348116953003,
+        "equal_pair_loss": 12.240064471419315,
+        "pearson": 0.8768906059785083,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 9.871359232468404
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.01,
+            "penalty": 31.622776601683793,
+            "validation_loss": 11.382788088753811
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 11.180449606745267
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.01,
+            "penalty": 31.622776601683793,
+            "validation_loss": 9.359527121764616
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.125,
+            "gf_weight": 0.75,
+            "penalty": 31.622776601683793,
+            "validation_loss": 11.374713760934887
+          }
+        ]
+      },
+      "plus_residual_gf": {
+        "loss": 12.690303514494301,
+        "by_seed": [
+          13.410656608505777,
+          11.161753346759683,
+          12.828375420931998,
+          11.883763555812953,
+          14.166968640461091
+        ],
+        "mean_l2": 3.390291411898533,
+        "equal_pair_loss": 12.159424501348756,
+        "pearson": 0.8772573120066238,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 9.871359232468404
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 11.387562901670707
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 11.180449606745267
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 9.368080379937554
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.097,
+            "gf_weight": 0.03,
+            "penalty": 56.23413251903491,
+            "validation_loss": 11.465770342837683
+          }
+        ]
+      },
+      "measured": {
+        "loss": 12.67033548587528,
+        "by_seed": [
+          13.400321819385667,
+          11.161753346759683,
+          12.9263776061083,
+          11.883763555812953,
+          13.979461101309774
+        ],
+        "mean_l2": 3.388576266652633,
+        "equal_pair_loss": 12.10919961050589,
+        "pearson": 0.8771974039337697,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 9.904869876952727
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 11.387562901670707
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 11.21665868899897
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 9.368080379937554
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 11.567622061493113
+          }
+        ]
+      },
+      "measured_plus_gf": {
+        "loss": 12.731782616260855,
+        "by_seed": [
+          13.400321819385667,
+          11.179657143432678,
+          12.9263776061083,
+          11.873307502479141,
+          14.279249009898491
+        ],
+        "mean_l2": 3.3966743209760852,
+        "equal_pair_loss": 12.175218457985189,
+        "pearson": 0.8768959940763512,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 9.904869876952727
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.01,
+            "penalty": 31.622776601683793,
+            "validation_loss": 11.382788088753811
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 11.21665868899897
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.01,
+            "penalty": 31.622776601683793,
+            "validation_loss": 9.359527121764616
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.5,
+            "penalty": 31.622776601683793,
+            "validation_loss": 11.427104857376907
+          }
+        ]
+      },
+      "baseline_full": {
+        "loss": 12.787164015258098,
+        "by_seed": [
+          13.5231637428571,
+          11.161753346759683,
+          12.19345415573235,
+          11.883763555812953,
+          15.173685275128395
+        ],
+        "mean_l2": 3.39108536333119,
+        "equal_pair_loss": 12.322025186795212,
+        "pearson": 0.8784807235749865,
+        "choices": [
+          {
+            "target": "full",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 10.175116693861069
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 11.387562901670707
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 11.79672038033999
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 9.368080379937554
+          },
+          {
+            "target": "full",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 11.78094574296049
+          }
+        ]
+      },
+      "plus_gf_full": {
+        "loss": 12.589843369319333,
+        "by_seed": [
+          13.5231637428571,
+          11.179657143432678,
+          12.19345415573235,
+          11.873307502479141,
+          14.179634302095405
+        ],
+        "mean_l2": 3.3721190031386854,
+        "equal_pair_loss": 12.043803876900947,
+        "pearson": 0.8801003305812845,
+        "choices": [
+          {
+            "target": "full",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 10.175116693861069
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.01,
+            "penalty": 31.622776601683793,
+            "validation_loss": 11.382788088753811
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 11.79672038033999
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.01,
+            "penalty": 31.622776601683793,
+            "validation_loss": 9.359527121764616
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.675,
+            "gf_weight": 0.25,
+            "penalty": 56.23413251903491,
+            "validation_loss": 11.672678222904647
+          }
+        ]
+      },
+      "plus_residual_gf_full": {
+        "loss": 12.808009931577422,
+        "by_seed": [
+          13.5231637428571,
+          11.161753346759683,
+          12.19345415573235,
+          11.883763555812953,
+          15.277914856725026
+        ],
+        "mean_l2": 3.3931967603944018,
+        "equal_pair_loss": 12.34231304605665,
+        "pearson": 0.8784827331126515,
+        "choices": [
+          {
+            "target": "full",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 10.175116693861069
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 11.387562901670707
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 11.79672038033999
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 9.368080379937554
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.99,
+            "gf_weight": 0.01,
+            "penalty": 56.23413251903491,
+            "validation_loss": 11.779454414755756
+          }
+        ]
+      },
+      "measured_full": {
+        "loss": 12.546310765473827,
+        "by_seed": [
+          13.262581256887579,
+          11.161753346759683,
+          12.19345415573235,
+          11.883763555812953,
+          14.230001512176566
+        ],
+        "mean_l2": 3.3679296240440637,
+        "equal_pair_loss": 11.941653816382415,
+        "pearson": 0.8817742030606368,
+        "choices": [
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 10.178717489310188
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 11.387562901670707
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 11.79672038033999
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 9.368080379937554
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 11.98857030541976
+          }
+        ]
+      },
+      "measured_plus_gf_full": {
+        "loss": 12.56402798113205,
+        "by_seed": [
+          13.262581256887579,
+          11.179657143432678,
+          12.19345415573235,
+          11.873307502479141,
+          14.311139847128505
+        ],
+        "mean_l2": 3.370423863069068,
+        "equal_pair_loss": 11.960133814250872,
+        "pearson": 0.8816729769089698,
+        "choices": [
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 10.178717489310188
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.01,
+            "penalty": 31.622776601683793,
+            "validation_loss": 11.382788088753811
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 11.79672038033999
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.01,
+            "penalty": 31.622776601683793,
+            "validation_loss": 9.359527121764616
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 0.1,
+            "penalty": 31.622776601683793,
+            "validation_loss": 11.957054188431826
+          }
+        ]
+      },
+      "baseline_calibrated": {
+        "loss": 12.664268850484254,
+        "by_seed": [
+          13.410656608505777,
+          11.108027656299251,
+          12.828375420931998,
+          12.029115643404465,
+          13.945168923279777
+        ],
+        "mean_l2": 3.392638156477601,
+        "equal_pair_loss": 12.11183033498695,
+        "pearson": 0.8763239826161608,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 9.871359232468404
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 11.747484580580279
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 11.180449606745267
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 9.739675916142808
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 11.54299057398899
+          }
+        ]
+      },
+      "plus_gf_calibrated": {
+        "loss": 12.771859416675293,
+        "by_seed": [
+          13.410656608505777,
+          11.115436944229993,
+          12.828375420931998,
+          12.015891572804659,
+          14.488936536904028
+        ],
+        "mean_l2": 3.4057229265163342,
+        "equal_pair_loss": 12.23937695094912,
+        "pearson": 0.8757111172730084,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 9.871359232468404
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.097,
+            "gf_weight": 0.03,
+            "penalty": 177.82794100389228,
+            "validation_loss": 11.74587382204039
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 11.180449606745267
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.099,
+            "gf_weight": 0.01,
+            "penalty": 100.0,
+            "validation_loss": 9.735874361620382
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.125,
+            "gf_weight": 0.75,
+            "penalty": 31.622776601683793,
+            "validation_loss": 11.374713760934887
+          }
+        ]
+      },
+      "plus_residual_gf_calibrated": {
+        "loss": 12.70181014355716,
+        "by_seed": [
+          13.410656608505777,
+          11.139634503101872,
+          12.828375420931998,
+          11.963415544785065,
+          14.166968640461091
+        ],
+        "mean_l2": 3.39682971048826,
+        "equal_pair_loss": 12.150915634363306,
+        "pearson": 0.8759518905950975,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 9.871359232468404
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.099,
+            "gf_weight": 0.01,
+            "penalty": 177.82794100389228,
+            "validation_loss": 11.744489869219455
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 11.180449606745267
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.099,
+            "gf_weight": 0.01,
+            "penalty": 100.0,
+            "validation_loss": 9.685020054879901
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.097,
+            "gf_weight": 0.03,
+            "penalty": 56.23413251903491,
+            "validation_loss": 11.465770342837683
+          }
+        ]
+      },
+      "measured_calibrated": {
+        "loss": 12.69965726590693,
+        "by_seed": [
+          13.400321819385667,
+          11.04377708171199,
+          12.9263776061083,
+          12.148348721018902,
+          13.979461101309774
+        ],
+        "mean_l2": 3.396869017363287,
+        "equal_pair_loss": 12.111712756618523,
+        "pearson": 0.876002010168762,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 9.904869876952727
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 11.764760152538397
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 11.21665868899897
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 9.756687515972523
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 11.567622061493113
+          }
+        ]
+      },
+      "measured_plus_gf_calibrated": {
+        "loss": 12.756713034155116,
+        "by_seed": [
+          13.400321819385667,
+          11.048841696492664,
+          12.9263776061083,
+          12.128775038890453,
+          14.279249009898491
+        ],
+        "mean_l2": 3.404434781064674,
+        "equal_pair_loss": 12.172858176690205,
+        "pearson": 0.8757361527307301,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 9.904869876952727
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.01,
+            "penalty": 100.0,
+            "validation_loss": 11.764716505144799
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 11.21665868899897
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.01,
+            "penalty": 56.23413251903491,
+            "validation_loss": 9.750418724356475
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 0.5,
+            "penalty": 31.622776601683793,
+            "validation_loss": 11.427104857376907
+          }
+        ]
+      },
+      "baseline_additive": {
+        "loss": 13.885419947551899,
+        "by_seed": [
+          14.52159044647234,
+          12.286602068131634,
+          13.531956584165627,
+          13.128439447075085,
+          15.958511191914807
+        ],
+        "mean_l2": 3.5594646154089964,
+        "equal_pair_loss": 13.198254937516614,
+        "pearson": 0.8740705761047584,
+        "choices": [
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 11.231464867437642
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 12.511013887380374
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 12.676544587865234
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 10.191956004158147
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 12.938672576058945
+          }
+        ]
+      },
+      "plus_gf_additive": {
+        "loss": 13.950113301789832,
+        "by_seed": [
+          14.52159044647234,
+          12.286602068131634,
+          13.531956584165627,
+          13.120838285139705,
+          16.28957912503985
+        ],
+        "mean_l2": 3.5679039352987965,
+        "equal_pair_loss": 13.269232214480724,
+        "pearson": 0.8738311679856892,
+        "choices": [
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 11.231464867437642
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 12.511013887380374
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 12.676544587865234
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.099,
+            "gf_weight": 0.01,
+            "penalty": 56.23413251903491,
+            "validation_loss": 10.189698447146135
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.125,
+            "gf_weight": 0.5,
+            "penalty": 31.622776601683793,
+            "validation_loss": 12.84455089856533
+          }
+        ]
+      },
+      "plus_residual_gf_additive": {
+        "loss": 13.87136984921196,
+        "by_seed": [
+          14.52159044647234,
+          12.286602068131634,
+          13.531956584165627,
+          13.058188955375389,
+          15.958511191914807
+        ],
+        "mean_l2": 3.5574859688642038,
+        "equal_pair_loss": 13.177380830000631,
+        "pearson": 0.8741937568701752,
+        "choices": [
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 11.231464867437642
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 12.511013887380374
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 12.676544587865234
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.2475,
+            "gf_weight": 0.01,
+            "penalty": 100.0,
+            "validation_loss": 10.149634321989772
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.1,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 12.938672576058945
+          }
+        ]
+      },
+      "measured_additive": {
+        "loss": 13.890150536626278,
+        "by_seed": [
+          14.50161639421827,
+          12.21967637639099,
+          13.53130492364072,
+          13.227338430167684,
+          15.970816558713736
+        ],
+        "mean_l2": 3.5625517044547683,
+        "equal_pair_loss": 13.169620860423889,
+        "pearson": 0.8735282579370439,
+        "choices": [
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 11.291964373990279
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 12.551859498740813
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 12.719277234640813
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 10.2452712166244
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 17.78279410038923,
+            "validation_loss": 12.949744575871856
+          }
+        ]
+      },
+      "measured_plus_gf_additive": {
+        "loss": 13.939368879065155,
+        "by_seed": [
+          14.50161639421827,
+          12.231251725439632,
+          13.53130492364072,
+          13.215273622215781,
+          16.21739772981137
+        ],
+        "mean_l2": 3.5689686087808496,
+        "equal_pair_loss": 13.220491161784285,
+        "pearson": 0.8733496202635664,
+        "choices": [
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 11.291964373990279
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.01,
+            "penalty": 56.23413251903491,
+            "validation_loss": 12.549803756614804
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 12.719277234640813
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.01,
+            "penalty": 31.622776601683793,
+            "validation_loss": 10.23829089109588
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 0.25,
+            "penalty": 17.78279410038923,
+            "validation_loss": 12.886890995699922
+          }
+        ]
+      },
+      "identity": {
+        "loss": 12.900676260696725,
+        "by_seed": [
+          13.659701488101229,
+          11.697010067569249,
+          12.835244872438349,
+          12.052512331564841,
+          14.258912543809965
+        ],
+        "mean_l2": 3.42162061588542,
+        "equal_pair_loss": 12.455292179111815,
+        "pearson": 0.87451174850559,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 10.15966898224518
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 316.22776601683796,
+            "validation_loss": 11.886329046844525
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 316.22776601683796,
+            "validation_loss": 11.492524978036313
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 10.167778121812304
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 11.718711655348216
+          }
+        ]
+      },
+      "identity_plus_gf": {
+        "loss": 12.933271503419034,
+        "by_seed": [
+          13.659701488101229,
+          11.681173135140403,
+          12.835244872438349,
+          12.030370958699596,
+          14.459867062715603
+        ],
+        "mean_l2": 3.4256855639217254,
+        "equal_pair_loss": 12.49509570136349,
+        "pearson": 0.8744768862740652,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 10.15966898224518
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.9,
+            "gf_weight": 0.1,
+            "penalty": 316.22776601683796,
+            "validation_loss": 11.873226968008028
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 316.22776601683796,
+            "validation_loss": 11.492524978036313
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.97,
+            "gf_weight": 0.03,
+            "penalty": 177.82794100389228,
+            "validation_loss": 10.162419553192118
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.25,
+            "gf_weight": 0.75,
+            "penalty": 56.23413251903491,
+            "validation_loss": 11.390095913917225
+          }
+        ]
+      },
+      "identity_full": {
+        "loss": 14.443302602525714,
+        "by_seed": [
+          16.409513140081714,
+          13.470472635285038,
+          13.584639982615988,
+          13.578201979517424,
+          15.173685275128395
+        ],
+        "mean_l2": 3.613650603770434,
+        "equal_pair_loss": 14.183164826517535,
+        "pearson": 0.8671271555009018,
+        "choices": [
+          {
+            "target": "full",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 10.810240334711008
+          },
+          {
+            "target": "full",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 0.5623413251903491,
+            "validation_loss": 13.356267466175092
+          },
+          {
+            "target": "full",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 12.828655475986682
+          },
+          {
+            "target": "full",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 1.7782794100389228,
+            "validation_loss": 10.853882159500275
+          },
+          {
+            "target": "full",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 11.78094574296049
+          }
+        ]
+      },
+      "identity_plus_gf_full": {
+        "loss": 14.305506237167581,
+        "by_seed": [
+          15.509188405514724,
+          13.470472635285038,
+          13.896306137928299,
+          13.527761868040075,
+          15.123802139069769
+        ],
+        "mean_l2": 3.59554201898089,
+        "equal_pair_loss": 14.031301664965152,
+        "pearson": 0.8674215591947969,
+        "choices": [
+          {
+            "target": "full",
+            "identity_weight": 0.75,
+            "gf_weight": 0.25,
+            "penalty": 31.622776601683793,
+            "validation_loss": 10.490334138898517
+          },
+          {
+            "target": "full",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 0.5623413251903491,
+            "validation_loss": 13.356267466175092
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.97,
+            "gf_weight": 0.03,
+            "penalty": 56.23413251903491,
+            "validation_loss": 12.826884375166921
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.99,
+            "gf_weight": 0.01,
+            "penalty": 1.7782794100389228,
+            "validation_loss": 10.848504769168944
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.97,
+            "gf_weight": 0.03,
+            "penalty": 56.23413251903491,
+            "validation_loss": 11.721154157813514
+          }
+        ]
+      },
+      "identity_calibrated": {
+        "loss": 12.900676260696725,
+        "by_seed": [
+          13.659701488101229,
+          11.697010067569249,
+          12.835244872438349,
+          12.052512331564841,
+          14.258912543809965
+        ],
+        "mean_l2": 3.42162061588542,
+        "equal_pair_loss": 12.455292179111815,
+        "pearson": 0.87451174850559,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 10.15966898224518
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 316.22776601683796,
+            "validation_loss": 11.886329046844525
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 316.22776601683796,
+            "validation_loss": 11.492524978036313
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 10.167778121812304
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 100.0,
+            "validation_loss": 11.718711655348216
+          }
+        ]
+      },
+      "identity_plus_gf_calibrated": {
+        "loss": 12.933271503419034,
+        "by_seed": [
+          13.659701488101229,
+          11.681173135140403,
+          12.835244872438349,
+          12.030370958699596,
+          14.459867062715603
+        ],
+        "mean_l2": 3.4256855639217254,
+        "equal_pair_loss": 12.49509570136349,
+        "pearson": 0.8744768862740652,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 10.15966898224518
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.9,
+            "gf_weight": 0.1,
+            "penalty": 316.22776601683796,
+            "validation_loss": 11.873226968008028
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 316.22776601683796,
+            "validation_loss": 11.492524978036313
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.97,
+            "gf_weight": 0.03,
+            "penalty": 177.82794100389228,
+            "validation_loss": 10.162419553192118
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.25,
+            "gf_weight": 0.75,
+            "penalty": 56.23413251903491,
+            "validation_loss": 11.390095913917225
+          }
+        ]
+      },
+      "identity_additive": {
+        "loss": 14.450665472390677,
+        "by_seed": [
+          15.204047654255229,
+          13.510530572821187,
+          13.695881667021059,
+          13.240282683395645,
+          16.602584784460266
+        ],
+        "mean_l2": 3.628515934666358,
+        "equal_pair_loss": 13.815557469060579,
+        "pearson": 0.8732218499721449,
+        "choices": [
+          {
+            "target": "additive",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 11.895144832313116
+          },
+          {
+            "target": "additive",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 12.686005757763168
+          },
+          {
+            "target": "additive",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 13.34713598849114
+          },
+          {
+            "target": "additive",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 10.475112189312775
+          },
+          {
+            "target": "additive",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 13.46615486794465
+          }
+        ]
+      },
+      "identity_plus_gf_additive": {
+        "loss": 14.540023163503799,
+        "by_seed": [
+          15.204047654255229,
+          13.597476559456892,
+          13.604530381859838,
+          13.2236800833937,
+          17.070381138553333
+        ],
+        "mean_l2": 3.63937803261603,
+        "equal_pair_loss": 13.921843692740339,
+        "pearson": 0.8731142766079635,
+        "choices": [
+          {
+            "target": "additive",
+            "identity_weight": 1.0,
+            "gf_weight": 0.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 11.895144832313116
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.75,
+            "gf_weight": 0.25,
+            "penalty": 177.82794100389228,
+            "validation_loss": 12.614454676318621
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.9,
+            "gf_weight": 0.1,
+            "penalty": 31.622776601683793,
+            "validation_loss": 13.289879684516084
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.97,
+            "gf_weight": 0.03,
+            "penalty": 177.82794100389228,
+            "validation_loss": 10.469643272263635
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.25,
+            "gf_weight": 0.75,
+            "penalty": 17.78279410038923,
+            "validation_loss": 13.21798839610315
+          }
+        ]
+      },
+      "gf_only": {
+        "loss": 13.352223425091122,
+        "by_seed": [
+          13.873320849860079,
+          11.892186630755406,
+          13.217231167623428,
+          12.32474531804849,
+          15.45363315916821
+        ],
+        "mean_l2": 3.484150689922056,
+        "equal_pair_loss": 12.87358693368337,
+        "pearson": 0.8704228189177533,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 100.0,
+            "validation_loss": 11.449997001679883
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 12.420893357996771
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 100.0,
+            "validation_loss": 12.611543952966157
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 11.104465618908064
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 12.188982697617337
+          }
+        ]
+      },
+      "gf_only_full": {
+        "loss": 21.97463251321289,
+        "by_seed": [
+          22.449052168172663,
+          18.07167639804106,
+          19.83216008036606,
+          22.947728887633275,
+          26.57254503185138
+        ],
+        "mean_l2": 4.465807722736624,
+        "equal_pair_loss": 21.270113005613382,
+        "pearson": 0.7791992286171301,
+        "choices": [
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 10.0,
+            "validation_loss": 17.114223911809066
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 5.623413251903491,
+            "validation_loss": 21.819952243943735
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 17.78279410038923,
+            "validation_loss": 20.18967149246037
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 18.343767150269066
+          },
+          {
+            "target": "full",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 5.623413251903491,
+            "validation_loss": 20.65222847376126
+          }
+        ]
+      },
+      "gf_only_calibrated": {
+        "loss": 13.352223425091122,
+        "by_seed": [
+          13.873320849860079,
+          11.892186630755406,
+          13.217231167623428,
+          12.32474531804849,
+          15.45363315916821
+        ],
+        "mean_l2": 3.484150689922056,
+        "equal_pair_loss": 12.87358693368337,
+        "pearson": 0.8704228189177533,
+        "choices": [
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 100.0,
+            "validation_loss": 11.449997001679883
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 12.420893357996771
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 100.0,
+            "validation_loss": 12.611543952966157
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 11.104465618908064
+          },
+          {
+            "target": "calibrated",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 12.188982697617337
+          }
+        ]
+      },
+      "gf_only_additive": {
+        "loss": 15.760037232425718,
+        "by_seed": [
+          16.26885356449779,
+          14.557620653897892,
+          14.835350104336909,
+          14.147697781742142,
+          18.990664057653852
+        ],
+        "mean_l2": 3.795393099442279,
+        "equal_pair_loss": 15.064648977322245,
+        "pearson": 0.8671389405532237,
+        "choices": [
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 14.950679583525863
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 56.23413251903491,
+            "validation_loss": 13.790236170219089
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 31.622776601683793,
+            "validation_loss": 15.823044455657568
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 177.82794100389228,
+            "validation_loss": 12.027215842560281
+          },
+          {
+            "target": "additive",
+            "identity_weight": 0.0,
+            "gf_weight": 1.0,
+            "penalty": 10.0,
+            "validation_loss": 14.584956964155829
+          }
+        ]
+      }
+    },
+    "checks": [
+      {
+        "operator_error": 9.349227815536043e-11,
+        "orthogonality_error": 7.629044508925972e-17,
+        "residual_trace_share": 0.053599627330680015
+      },
+      {
+        "operator_error": 3.642175450124796e-11,
+        "orthogonality_error": 1.7030484363472109e-16,
+        "residual_trace_share": 0.0420217813824883
+      },
+      {
+        "operator_error": 5.76448611067093e-11,
+        "orthogonality_error": 8.279659621782785e-17,
+        "residual_trace_share": 0.04174414735283195
+      },
+      {
+        "operator_error": 1.3246329033655968e-10,
+        "orthogonality_error": 1.3935526474036739e-16,
+        "residual_trace_share": 0.047378392068439704
+      },
+      {
+        "operator_error": 1.6768195274137476e-10,
+        "orthogonality_error": 1.0784811064917511e-16,
+        "residual_trace_share": 0.0674336098415306
+      }
+    ]
+  }
+}

@@ -1,17 +1,4 @@
-"""Module 1: Symbolic (sympy) and numerical machine verification of Theorems 1-4.
-
-Executed STRICTLY BEFORE loading any real Perturb-seq dataset.
-Verifies:
-  - Theorem 1: Steady-state rank-identifiability, Hurwitz gauge invariance (n < p),
-               and quadratic epistasis diagonal gauge invariance (n = p) vs double contrasts.
-  - Theorem 2: Gamma-Poisson + binomial-thinning moments, dropout formula, 4-arm epistasis
-               CRLB (3x inflation vs single), 3-way epistasis (7x inflation), bursting floor,
-               and 10,000-replicate Monte Carlo CRLB verification.
-  - Theorem 3: Exact linear-vs-nonlinear excess-risk crossover m* and BBP spectral edge,
-               verified via synthetic noisy-epistasis ridge vs bilinear MSE sweeps.
-  - Theorem 4: Submodularity of D-optimal bilinear log-det objective on Sym^2(R^r) across
-               500 random tensor triples + symbolic Neyman optimal cell allocation.
-"""
+"""Symbolic identities and finite numerical checks for models 1–4."""
 
 from __future__ import annotations
 
@@ -22,7 +9,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import sympy as sp
 
-from src.common import PALETTE, RESULTS, ensure_dirs, save_fig, setup_mpl, write_json
+from src.common import stable_partner, PALETTE, RESULTS, ensure_dirs, save_fig, setup_mpl, write_json
 
 
 def verify_theorem1() -> Dict[str, object]:
@@ -57,7 +44,7 @@ def verify_theorem1() -> Dict[str, object]:
     max_jac_diff = 0.0
     min_double_div = float("inf")
     dims_tested: List[int] = []
-    double_divs: List[float] = []
+    trials = []
 
     for idx in range(50):
         p = int(6 + (idx % 25))
@@ -76,25 +63,26 @@ def verify_theorem1() -> Dict[str, object]:
         # Perturb G2 = G1 + eta * v * w^T => G2 U = G1 U identically!
         v = rng.normal(0.0, 1.0, size=(p, 1))
         w = W[:, [0]]
-        eta = 0.45
-        G2 = G1 + eta * (v @ w.T)
-        J2 = np.linalg.inv(G2)
+        G2, J2, diagnostics = stable_partner(G1, v @ w.T)
         # Confirm identical single-perturbation responses (to machine precision)
         single_err = float(np.max(np.abs((-G1 @ U) - (-G2 @ U))))
         jac_err = float(np.linalg.norm(J1 - J2, ord="fro"))
         max_single_diff = max(max_single_diff, single_err)
         max_jac_diff = max(max_jac_diff, jac_err)
 
-        # Diagonal gauge invariance of quadratic epistasis tensor H under ALL n=p single perturbations:
-        # Let H_diff[k, a, b] = 0 for a == b, and nonzero symmetric off-diagonal for a != b!
-        G_id = np.eye(p)
-        off_mag = 1.5
-        # Single perturbations u_a = e_a give H_diff[e_a, e_a] = 0 identically
-        single_h_err = 0.0
-        # Double perturbation (0, 1) gives -G_id @ (2 * off_mag)
-        d_div = float(np.linalg.norm(2.0 * off_mag * G_id[:, 0]))
-        assert single_h_err == 0.0
-        double_divs.append(d_div)
+        # This is a separate full-basis example, not a result of changing G.
+        # With J = -I, adding h*x0*x1 to component 2 leaves every axis
+        # unchanged. Its two symmetric Hessian entries are both h.
+        H = np.zeros((p, p, p))
+        H[2, 0, 1] = H[2, 1, 0] = 1.5
+        basis = np.eye(p)
+        mixed = basis[0] + basis[1]
+        on_axes = 0.5 * np.einsum("ijk,aj,ak->ai", H, basis, basis)
+        joint = 0.5 * np.einsum("ijk,j,k->i", H, mixed, mixed)
+        d_div = float(np.linalg.norm(joint - on_axes[0] - on_axes[1]))
+        if np.any(on_axes) or not np.isclose(d_div, 1.5) or single_err >= 1e-12:
+            raise ArithmeticError("Gauge or mixed-derivative example failed")
+        trials.append(dict(index=idx, dimension=p, single_error=single_err, **diagnostics))
         min_double_div = min(min_double_div, d_div)
 
     assert max_single_diff < 1e-12
@@ -102,7 +90,12 @@ def verify_theorem1() -> Dict[str, object]:
     return {
         "symbolic_cancellation_residual": str(sym_diff),
         "symbolic_delta_ab_formula": str(expected),
-        "n_adversarial_hurwitz_pairs": 50,
+        "n_adversarial_hurwitz_pairs": len(trials),
+        "stability_margin": 0.1,
+        "initial_unstable": sum(x["alpha_2_initial"] is None or x["alpha_2_initial"] >= 0 for x in trials),
+        "adjusted_pairs": sum(x["halvings"] > 0 for x in trials),
+        "worst_final_abscissa": max(max(x["alpha_1"], x["alpha_2"]) for x in trials),
+        "trials": trials,
         "dims_range": [min(dims_tested), max(dims_tested)],
         "max_single_response_diff": max_single_diff,
         "max_distinct_jacobian_fro_diff": max_jac_diff,
@@ -197,40 +190,52 @@ def verify_theorem3() -> Dict[str, object]:
     m_star_expected = (d_nl - d_lin) * sig2 / (E2 - B2)
     assert sp.simplify(m_star_sol - m_star_expected) == 0
 
-    # Numerical synthetic MSE crossover check: p=50, d_lin=5, d_nl=25, sig2=1.0, E2=0.5, B2=0.05
+    # Synthetic orthogonal-series experiment. Both fits predict the same held-out signal.
     # Exact analytical m* = (25 - 5)*1.0 / (0.5 - 0.05) = 44.44
     d_lin_v, d_nl_v, sig2_v, E2_v, B2_v = 5, 25, 1.0, 0.50, 0.05
     m_star_num = (d_nl_v - d_lin_v) * sig2_v / (E2_v - B2_v)
-    m_grid = np.array([10, 15, 20, 30, 44, 60, 100, 160, 250, 400], dtype=float)
+    m_grid = np.array([10, 15, 20, 30, 40, 44, 45, 50, 60, 100, 160, 250, 400])
     r_lin_curve = E2_v + d_lin_v * sig2_v / m_grid
     r_nl_curve = B2_v + d_nl_v * sig2_v / m_grid
 
-    # Direct MC OLS simulation confirming crossover matches analytic formula
+    # One independent noisy coefficient mean per feature, variance sigma²/m.
+    # The test functions form an orthonormal system under mean loss. The
+    # last function is omitted even by the larger estimator. No error terms
+    # are added to the scores, which are computed from predictions directly.
     rng = np.random.default_rng(202603)
-    n_obs = 60
-    X_all = rng.normal(0.0, 1.0, size=(n_obs, d_nl_v))
-    beta_lin = np.zeros(d_nl_v)
-    beta_lin[:d_lin_v] = 0.0
-    beta_epi = np.zeros(d_nl_v)
-    beta_epi[d_lin_v:] = math.sqrt(E2_v / (d_nl_v - d_lin_v))
-    emp_lin_mse, emp_nl_mse = [], []
-    # Scale noise by 1/sqrt(m) per perturbation arm (exact pseudobulk scaling)
+    draws = 20000
+    basis = np.linalg.qr(rng.standard_normal((60, d_nl_v + 1)), mode="reduced")[0]
+    basis *= math.sqrt(len(basis))
+    beta = np.empty(d_nl_v + 1)
+    beta[:d_lin_v] = 1 / math.sqrt(d_lin_v)
+    beta[d_lin_v:-1] = math.sqrt((E2_v - B2_v) / (d_nl_v - d_lin_v))
+    beta[-1] = math.sqrt(B2_v)
+    target = basis @ beta
+    empirical, errors = [], []
     for mv in m_grid:
-        l_errs, nl_errs = [], []
-        for _ in range(120):
-            y_tr = X_all @ beta_epi + rng.normal(0.0, math.sqrt(sig2_v / mv), size=n_obs)
-            # Zero-epistasis linear baseline predicts 0 on orthogonal nonlinear subspace (plus d_lin noise)
-            X_lin = X_all[:, :d_lin_v]
-            b_l = np.linalg.lstsq(X_lin, y_tr, rcond=None)[0]
-            b_n = np.linalg.lstsq(X_all, y_tr, rcond=None)[0]
-            # Evaluate on fresh noiseless signal variance
-            pred_l = X_all[:, :d_lin_v] @ b_l
-            pred_n = X_all @ b_n
-            true_s = X_all @ beta_epi
-            l_errs.append(float(np.mean((pred_l - true_s) ** 2)))
-            nl_errs.append(float(np.mean((pred_n - true_s) ** 2)))
-        emp_lin_mse.append(float(np.mean(l_errs)))
-        emp_nl_mse.append(float(np.mean(nl_errs)))
+        # Sampling a Gaussian sample mean directly is exact.
+        est = beta[:-1] + rng.normal(0, math.sqrt(sig2_v / mv), (draws, d_nl_v))
+        losses = []
+        for d in (d_lin_v, d_nl_v):
+            predictions = est[:, :d] @ basis[:, :d].T
+            losses.append(np.mean((predictions - target) ** 2, axis=1))
+        sample = np.stack([*losses, losses[1] - losses[0]])
+        empirical.append(sample.mean(axis=1))
+        errors.append(sample.std(axis=1, ddof=1) / math.sqrt(draws))
+    means, se = np.array(empirical).T, np.array(errors).T
+    expected = np.stack([r_lin_curve, r_nl_curve, r_nl_curve - r_lin_curve])
+    # Also require a single observed reversal and matching signs wherever
+    # the analytic separation exceeds the Monte Carlo uncertainty band.
+    changes = np.flatnonzero(np.diff(np.sign(means[2])))
+    if (np.any(np.abs(means - expected) > 5 * se) or len(changes) != 1
+            or means[2, 0] <= 0 or means[2, -1] >= 0):
+        raise ArithmeticError("Simulation disagrees with conditional risk curves")
+    i = changes.item()
+    x0, x1 = 1 / m_grid[i:i + 2]
+    y0, y1 = means[2, i:i + 2]
+    crossing = 1 / (x0 - y0 * (x1 - x0) / (y1 - y0))
+    if not m_grid[i] <= m_star_num <= m_grid[i+1]:
+        raise ArithmeticError("Predicted crossover outside simulated bracket")
 
     return {
         "symbolic_m_star": str(sp.simplify(m_star_sol)),
@@ -244,8 +249,16 @@ def verify_theorem3() -> Dict[str, object]:
             "m_grid": m_grid.tolist(),
             "analytic_risk_lin": r_lin_curve.tolist(),
             "analytic_risk_nl": r_nl_curve.tolist(),
-            "empirical_mse_lin": emp_lin_mse,
-            "empirical_mse_nl": emp_nl_mse,
+            "draws_per_m": draws,
+            "seed": 202603,
+            "empirical_mse_lin": means[0],
+            "empirical_mse_nl": means[1],
+            "paired_mse_difference": means[2],
+            "mc_standard_error_lin": se[0],
+            "mc_standard_error_nl": se[1],
+            "mc_standard_error_difference": se[2],
+            "crossover_bracket": m_grid[i:i + 2],
+            "empirical_m_star_inverse_m_interpolation": float(crossing),
         },
         "verified": True,
     }
@@ -316,11 +329,11 @@ def main() -> None:
     t4 = verify_theorem4()
 
     out = {
-        "frozen_before_real_data": True,
-        "verification_statement": "Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology.",
+        "analysis_status": "Post hoc correction. The original protocol is retained.",
+        "verification_statement": "Symbolic identities and numerical checks under explicit assumptions. No universal crossover or spectral gate tested.",
         "theorem_1_rank_and_gauge": t1,
         "theorem_2_bursty_crlb_fano": t2,
-        "theorem_3_crossover_and_bbp": t3,
+        "theorem_3_conditional_crossover": t3,
         "theorem_4_d_optimal_submodular": t4,
     }
     write_json(RESULTS / "module1_theorems_verified.json", out)
@@ -339,10 +352,10 @@ def main() -> None:
         ax.text(i, f + 0.18, f"{f}× σ²/m", ha="center", va="bottom", fontsize=7.6, fontweight="bold")
     ax.set_xticks(np.arange(3))
     ax.set_xticklabels(orders, fontsize=7.5)
-    ax.set_ylabel("Minimum variance factor vs. single shift")
+    ax.set_ylabel("Variance factor vs. single shift")
     ax.set_ylim(0, 8.6)
     ax.set_title("A. Combinatorial Variance Inflation (Thm. 2)", loc="left")
-    ax.text(0.04, 0.94, "Thm. 1 Hurwitz audit:\n50/50 gauge pairs exact\nmax single Δ = 10⁻¹⁴", transform=ax.transAxes,
+    ax.text(0.04, 0.94, "Equal variances\nIndependent arms\nNegligible control noise", transform=ax.transAxes,
             ha="left", va="top", fontsize=6.4, bbox=dict(boxstyle="round,pad=0.25", facecolor="#f8fafc", edgecolor="#cbd5e1"))
     ax.grid(axis="y", alpha=0.22, linestyle="--")
 
@@ -360,7 +373,7 @@ def main() -> None:
     ax.set_yscale("log")
     ax.set_xlabel("Captured mean UMI count per cell (qμ)")
     ax.set_ylabel("Relative variance σ² = 1/(qμ) + α")
-    ax.set_title("B. Unbreakable Bursting Floor (Thm. 2)", loc="left")
+    ax.set_title("B. Count dispersion (Thm. 2)", loc="left")
     ax.legend(loc="lower left", fontsize=6.1)
     ax.grid(which="both", alpha=0.18, linestyle="--")
 
@@ -368,26 +381,25 @@ def main() -> None:
     ax = axes[2]
     nc = t3["numeric_check"]
     mg = np.asarray(nc["m_grid"], dtype=float)
-    ax.plot(mg, nc["analytic_risk_lin"], color=PALETTE["slate"], linewidth=2.0, label="Linear additive risk")
-    ax.plot(mg, nc["analytic_risk_nl"], color=PALETTE["teal"], linewidth=2.0, label="Nonlinear estimator risk")
-    ax.axvline(nc["analytic_m_star"], color=PALETTE["crimson"], linestyle="--", linewidth=1.4, label=f"Analytic m* = {nc['analytic_m_star']:.1f}")
-    ax.axvspan(mg.min(), nc["analytic_m_star"], color=PALETTE["slate"], alpha=0.08)
-    ax.axvspan(nc["analytic_m_star"], mg.max(), color=PALETTE["teal"], alpha=0.08)
-    ax.text(20, 1.85, "Linear\nwins", fontsize=7.0, color=PALETTE["slate"], fontweight="bold", ha="center")
-    ax.text(180, 1.85, "Nonlinear\nwins", fontsize=7.0, color=PALETTE["teal"], fontweight="bold", ha="center")
+    for model, color, label in [("lin", "slate", "Small"), ("nl", "teal", "Large")]:
+        ax.plot(mg, nc["analytic_risk_" + model], color=PALETTE[color], lw=1.6, label=label + " risk")
+        ax.scatter(mg, nc["empirical_mse_" + model], edgecolor=PALETTE[color],
+                   facecolor="white", s=18, zorder=3, label=label + " MC")
+    ax.axvline(nc["analytic_m_star"], color=PALETTE["crimson"], linestyle="--", linewidth=1.4,
+               label=f"Theory m* = {nc['analytic_m_star']:.2f}")
     ax.set_xscale("log")
-    ax.set_xlabel("Cells per perturbation arm (m)")
-    ax.set_ylabel("Expected excess MSE")
-    ax.set_title("C. Excess-Risk Crossover Phase Diagram (Thm. 3)", loc="left")
+    ax.set_xlabel("Replicates per coefficient (m)")
+    ax.set_ylabel("Mean squared prediction error")
+    ax.set_title("C. Conditional crossover (Thm. 3)", loc="left")
     ax.set_ylim(0, 2.65)
     ax.legend(loc="upper right", fontsize=6.1)
     ax.grid(which="both", alpha=0.18, linestyle="--")
 
-    fig.suptitle("Machine-Verified Mathematical Theory: Perturb-Seq Identifiability, Bursting Floor & Crossover", fontsize=10.3, fontweight="bold", y=1.03)
+    fig.suptitle("Conditional calculations and synthetic prediction errors", fontsize=10.3, fontweight="bold", y=1.03)
     fig.tight_layout()
     save_fig(fig, "F1_identifiability_and_phase_transition_theory")
 
-    print("Module 1 DONE — All 4 Theorems symbolically & numerically verified.")
+    print("Module 1 DONE — Symbolic identities and numerical checks passed.")
     print(f"  Thm 1: max_single_diff={t1['max_single_response_diff']:.2e}, min_double_div={t1['min_off_diagonal_double_divergence']:.2f}")
     print(f"  Thm 2: inflation 2-way={t2['variance_inflation_2way_epistasis']}x, 3-way={t2['variance_inflation_3way_epistasis']}x, max_dropout_err={max(c['dropout_abs_err'] for c in t2['mc_grid_checks']):.4f}")
     print(f"  Thm 3: m*={t3['numeric_check']['analytic_m_star']:.2f}")

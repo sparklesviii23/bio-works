@@ -6,7 +6,7 @@ Datasets (100% open NCBI GEO FTP, zero WAF/CAPTCHA):
   3. Adamson 2016 UPR (GSE90546 / GSM2406681, Cell 2016): single-gene UPR CRISPRi screen (~739 MB)
 
 Memory-safe sparse streaming: aggregates CSR/CSC matrices to compact pseudobulk means, single-cell
-variances, raw UMI mean/var/dropout, and real-cell stratified subsampling curves, then deletes .cache/.
+variances, raw UMI mean/var/dropout, and real-cell stratified subsampling curves, then deletes its raw input cache.
 """
 
 from __future__ import annotations
@@ -24,9 +24,10 @@ import pandas as pd
 from scipy import io as sio
 from scipy import sparse
 
+from src.module3_optimal_combinatorial_design import _sym2_vec
 from src.common import DATA, RESULTS, ensure_dirs, pearson_r_safe, sha256_file, write_json
 
-CACHE = Path(__file__).resolve().parent.parent / ".cache"
+CACHE = Path(__file__).resolve().parent.parent / ".cache" / "geo"
 
 
 def _curl(url: str, dest: Path) -> Path:
@@ -175,81 +176,82 @@ def _aggregate_groups(
     }
 
 
-def _subsample_norman(
-    X_log_sub: sparse.csr_matrix,
-    labels: np.ndarray,
-    pert_order: List[str],
-    full_log_mean: np.ndarray,
-) -> Dict[str, object]:
-    """Stratified real-cell subsampling directly on Norman 2019 single-cell matrix."""
-    p2i = {p: i for i, p in enumerate(pert_order)}
-    ctrl_idx = np.where(labels == "ctrl")[0]
-    mu_ctrl_full = full_log_mean[p2i["ctrl"]]
-    # Identify valid doubles with both singles having >= 100 cells for clean crossover curve
-    perts_idx = {p: np.where(labels == p)[0] for p in pert_order}
-    valid_doubles = []
-    for p in pert_order:
-        if "+" not in p:
-            continue
-        a, b = p.split("+")
-        if a in p2i and b in p2i:
-            if len(perts_idx[p]) >= 100 and len(perts_idx[a]) >= 100 and len(perts_idx[b]) >= 100:
-                valid_doubles.append((p, a, b))
-    # Cap at 60 strongest/largest pairs if > 60 so runtime is snappy (< 15 s)
-    valid_doubles.sort(key=lambda t: len(perts_idx[t[0]]), reverse=True)
-    valid_doubles = valid_doubles[:60]
+def _pair_holdout(
+    singles: np.ndarray, pairs: np.ndarray, sampled: np.ndarray, target: np.ndarray,
+    folds: list[np.ndarray], rank: int, penalty: float,
+) -> np.ndarray:
+    """Return one per-pair loss for each predictor on the same unseen joint shift."""
+    n = len(pairs)
+    if not np.array_equal(np.sort(np.concatenate(folds)), np.arange(n)):
+        raise ValueError("Every double must be scored exactly once")
+    a, b = pairs.T
+    additive = singles[a] + singles[b]
+    # The only features are derived from single-arm estimates.
+    u, s, _ = np.linalg.svd(singles, full_matrices=False)
+    emb = u[:, :rank] * s[:rank]
+    emb /= max(float(np.sqrt(np.mean(np.sum(emb**2, axis=1)))), 1e-8)
+    phi = np.stack([_sym2_vec(emb[i], emb[j]) for i, j in pairs])
+    corrected = additive.copy()
+    for test in folds:
+        train = np.setdiff1d(np.arange(n), test)
+        x = phi[train]
+        coef = np.linalg.solve(x.T @ x + penalty * np.eye(x.shape[1]),
+                               x.T @ (sampled[train] - additive[train]))
+        corrected[test] += phi[test] @ coef
+    return np.stack([np.mean((pred - target)**2, axis=1) for pred in (additive, corrected)])
 
-    # Ground-truth full-data double shift and epistasis residual (use disjoint reference if comparing same cells,
-    # here compare subsampled estimate to full-data mean to track estimation risk converging to 0 as m grows!)
-    m_grid = [10, 25, 50, 100, 200]
-    n_draws = 5
+
+def _subsample_norman(X: sparse.csr_matrix, labels: np.ndarray, controls: list[np.ndarray]):
+    """Repeated cross-validation of held-out pairs, conditional on observed singles."""
     rng = np.random.default_rng(1901)
+    grid = [10, 25, 36, 37, 50, 100, 200]
+    repeats, n_folds, rank, penalty = 10, 5, 10, 2.0
+    idx = {p: np.flatnonzero(labels == p) for p in np.unique(labels)}
+    eligible = {p for p, rows in idx.items() if len(rows) >= max(grid)}
+    doubles = sorted(p for p in eligible if p.count("+") == 1 and set(p.split("+")) <= eligible)
+    singles = sorted(p for p in eligible if "+" not in p and p != "ctrl")
+    lookup = {name: j for j, name in enumerate(singles)}
+    pairs = np.array([[lookup[g] for g in p.split("+")] for p in doubles])
+    if not np.array_equal(np.sort(np.concatenate(controls)), idx["ctrl"]):
+        raise ValueError("Control partitions must be disjoint and exhaustive")
+    _, train_ctrl, test_ctrl = controls
+
+    def mean(rows):
+        return np.asarray(X[rows].mean(axis=0, dtype=np.float64)).ravel()
+
+    # Each double is scored against its full group mean only when the entire
+    # pair is absent from training. The test control is never used for fitting.
+    target = np.stack([mean(idx[p]) for p in doubles]) - mean(test_ctrl)
+    losses = {m: [] for m in grid}
+    for _ in range(repeats):
+        folds = np.array_split(rng.permutation(len(doubles)), n_folds)
+        order = {p: rng.permutation(idx[p]) for p in singles + doubles}
+        ctrl = rng.permutation(train_ctrl)
+        for m in grid:
+            baseline = mean(ctrl[:4*m])
+            y1 = np.stack([mean(order[p][:m]) for p in singles]) - baseline
+            y2 = np.stack([mean(order[p][:m]) for p in doubles]) - baseline
+            errors = _pair_holdout(y1, pairs, y2, target, folds, rank, penalty)
+            losses[m].append(errors.mean(axis=1))
+
     curves = []
-    for mv in m_grid:
-        usable = [t for t in valid_doubles if len(perts_idx[t[0]]) >= mv and len(perts_idx[t[1]]) >= mv and len(perts_idx[t[2]]) >= mv]
-        if len(usable) < 5:
-            continue
-        lin_mses, nl_mses, epi_corrs = [], [], []
-        for _ in range(n_draws):
-            c_sub = rng.choice(ctrl_idx, size=min(mv * 4, len(ctrl_idx)), replace=False)
-            mu0_s = np.asarray(X_log_sub[c_sub].mean(axis=0)).ravel()
-            # Precompute subsampled single means needed
-            singles_needed = sorted({a for _, a, _ in usable} | {b for _, _, b in usable})
-            mu_s = {}
-            for s in singles_needed:
-                si = rng.choice(perts_idx[s], size=mv, replace=False)
-                mu_s[s] = np.asarray(X_log_sub[si].mean(axis=0)).ravel()
-            for p, a, b in usable:
-                # Split-sample truth (remaining cells when possible; else full-data)
-                di = rng.choice(perts_idx[p], size=mv, replace=False)
-                mu_ab_s = np.asarray(X_log_sub[di].mean(axis=0)).ravel()
-                # Held-out target: full-data shift Δ_ab_full = mu_ab_full - mu0_full
-                d_ab_true = full_log_mean[p2i[p]] - mu_ctrl_full
-                d_a_true = full_log_mean[p2i[a]] - mu_ctrl_full
-                d_b_true = full_log_mean[p2i[b]] - mu_ctrl_full
-                epi_true = d_ab_true - (d_a_true + d_b_true)
-
-                d_a_s = mu_s[a] - mu0_s
-                d_b_s = mu_s[b] - mu0_s
-                d_ab_s = mu_ab_s - mu0_s
-                epi_s = d_ab_s - (d_a_s + d_b_s)
-
-                # Linear additive estimator risk vs true double shift
-                lin_mses.append(float(np.mean((d_a_s + d_b_s - d_ab_true) ** 2)))
-                # Empirical nonlinear estimator risk vs true epistasis (when using noisy sample directly)
-                nl_mses.append(float(np.mean((epi_s - epi_true) ** 2)))
-                epi_corrs.append(pearson_r_safe(epi_s, epi_true))
+    for m in grid:
+        lin, bilinear = np.array(losses[m]).T
         curves.append({
-            "m_cells_per_arm": int(mv),
-            "n_pairs": int(len(usable)),
-            "n_draws": int(n_draws),
-            "lin_mse_mean": float(np.mean(lin_mses)),
-            "lin_mse_sd": float(np.std(lin_mses)),
-            "nl_epi_mse_mean": float(np.mean(nl_mses)),
-            "nl_epi_mse_sd": float(np.std(nl_mses)),
-            "epi_signal_corr_mean": float(np.mean(epi_corrs)),
+            "m_cells_per_arm": m, "n_pairs": len(doubles), "n_draws": repeats,
+            "lin_mse_mean": lin.mean(), "bilinear_mse_mean": bilinear.mean(),
+            "paired_difference_mean": (bilinear - lin).mean(),
+            "paired_difference_sd": (bilinear - lin).std(ddof=1),
+            "bilinear_wins_draws": np.sum(bilinear < lin),
+            "draw_losses_additive_bilinear": losses[m],
         })
-    return {"n_doubles_evaluated": int(len(valid_doubles)), "curves": curves}
+    return {
+        "target": "same held-out double log expression shift for both predictors",
+        "seed": 1901, "n_folds": n_folds, "rank": rank, "ridge": penalty,
+        "n_doubles_evaluated": len(doubles), "n_singles": len(singles),
+        "n_readouts": X.shape[1], "feature_train_test_control_sizes": list(map(len, controls)),
+        "training_controls_per_m": 4, "curves": curves,
+    }
 
 
 def _subsample_adamson_epi(
@@ -357,7 +359,7 @@ def _process_dataset(
     # Load sparse matrix (genes x cells in MTX) -> slice kept cells -> cells x genes CSR
     print(f"  Reading MTX for {name} (retaining {len(idf)} QC cells, {len(keep_perts)} perturbations)...")
     with gzip.open(mtx_path, "rb") as f:
-        M = sio.mmread(f).tocsc()
+        M = sio.mmread(f, spmatrix=True).tocsc()
     sel_cols = idf["col_idx"].to_numpy(dtype=int)
     X_raw_cxg = M[:, sel_cols].T.tocsr().astype(np.float32)
     del M
@@ -374,9 +376,15 @@ def _process_dataset(
     sel_gene_names = np.array([uniq_genes[i] for i in gene_idx])
     X_raw_sub = X_raw_cxg[:, gene_idx].tocsr()
     X_log_sub = X_log_cxg[:, gene_idx].tocsr()
-    del X_raw_cxg, X_log_cxg
-
     labels = idf["pert"].to_numpy(dtype=str)
+    if name == "norman2019":
+        # Separate the prediction experiment from the historical pooled gene
+        # panel, which used all rows (including held-out doubles) for selection.
+        control_rows = np.flatnonzero(labels == "ctrl")
+        controls = np.array_split(np.random.default_rng(1900).permutation(control_rows), 3)
+        panel = _select_hvgs(X_raw_cxg[controls[0]], uniq_genes, set(), n_hvg=n_hvg)
+        pred_matrix = X_log_cxg[:, panel].tocsr()
+    del X_raw_cxg, X_log_cxg
     agg = _aggregate_groups(X_raw_sub, X_log_sub, labels, keep_perts)
 
     # Save compact NPZ
@@ -391,7 +399,7 @@ def _process_dataset(
     sub_data = None
     if name == "norman2019":
         print("  Running real-cell stratified subsampling on Norman 2019...")
-        sub_data = _subsample_norman(X_log_sub, labels, keep_perts, agg["log_mean"])
+        sub_data = _subsample_norman(pred_matrix, labels, controls)
         write_json(DATA / "norman2019_subsampling_curves.json", sub_data)
     elif name == "adamson2016_epistasis":
         print("  Running real-cell stratified subsampling on Adamson 2016 Epistasis...")
@@ -484,7 +492,7 @@ def main() -> None:
     }
     write_json(RESULTS / "input_audit.json", audit)
     shutil.rmtree(CACHE, ignore_errors=True)
-    print(f"ALL FETCHED & AUDITED. Total QC cells = {audit['total_qc_cells']:,}. .cache/ deleted.")
+    print(f"ALL FETCHED & AUDITED. Total QC cells = {audit['total_qc_cells']:,}. Raw input cache deleted.")
 
 
 if __name__ == "__main__":

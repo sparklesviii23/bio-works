@@ -200,8 +200,8 @@ def main() -> None:
 
     rng_mc = np.random.default_rng(1904)
     n_mc = 500
-    sig2_base = float(m2["norman2019"]["theorem3_predicted_m_star_zero_refit"]["bar_sigma2_ctrl"])
-    epi_base = float(m2["norman2019"]["theorem3_predicted_m_star_zero_refit"]["mean_excess_epi_per_gene"])
+    sig2_base = float(m2["norman2019"]["legacy_m_star_heuristic"]["bar_sigma2_ctrl"])
+    epi_base = float(m2["norman2019"]["legacy_m_star_heuristic"]["mean_excess_epi_per_gene"])
     sig2_mc = sig2_base * rng_mc.uniform(0.65, 1.35, size=n_mc)
     epi_mc = epi_base * rng_mc.uniform(0.65, 1.35, size=n_mc)
     ratio_mc = rng_mc.choice(ratio_splits, size=n_mc, replace=True)
@@ -252,10 +252,10 @@ def main() -> None:
     ax.plot(bs, h_mean, "s-", color=PALETTE["amber"], linewidth=1.6, markersize=4.2, label="Top-magnitude heuristic")
     ax.plot(bs, r_mean, "^--", color=PALETTE["slate"], linewidth=1.6, markersize=4.2, label="Uniform random (50 splits)")
     ax.plot(bs, u_mean, "x:", color=PALETTE["crimson"], linewidth=1.5, markersize=5, label="Unit-norm φ ablation")
-    ax.axhline(oracle_mse_red_pct, color=PALETTE["indigo"], linewidth=1.2, linestyle="-.", label=f"LOOCV manifold ({oracle_mse_red_pct:+.1f}%)")
+    ax.axhline(oracle_mse_red_pct, color=PALETTE["indigo"], linewidth=1.2, linestyle="-.", label=f"Leave-one-out ({oracle_mse_red_pct:+.1f}%)")
     ax.set_xlabel("Training doubles selected from pool (B)")
     ax.set_ylabel("Sealed-test epistasis MSE reduction (%)")
-    ax.set_title("A. Unbiased Common-Test-Set Gain (50 Splits)", loc="left")
+    ax.set_title("A. Common test pairs (50 splits)", loc="left")
     ax.legend(loc="lower right", fontsize=5.7)
     ax.grid(alpha=0.22, linestyle="--")
 
@@ -286,19 +286,19 @@ def main() -> None:
     rr = [p["random_r_flat_mean"] for p in policy_results]
     ax.plot(bs, dr, "o-", color=PALETTE["teal"], linewidth=2.1, markersize=5, label="Thm. 4 D-optimal")
     ax.plot(bs, rr, "^--", color=PALETTE["slate"], linewidth=1.6, markersize=4.5, label="Uniform random")
-    ax.axhline(oracle_r_flat, color=PALETTE["indigo"], linewidth=1.2, linestyle="-.", label=f"LOOCV manifold r={oracle_r_flat:.2f}")
+    ax.axhline(oracle_r_flat, color=PALETTE["indigo"], linewidth=1.2, linestyle="-.", label=f"Leave-one-out r={oracle_r_flat:.2f}")
     ax.set_xlabel("Training double budget (B)")
     ax.set_ylabel("Sealed-test epistasis Pearson r")
-    ax.set_title("C. Epistasis Correlation & Manifold Limit", loc="left")
+    ax.set_title("C. Interaction correlation", loc="left")
     ax.legend(loc="lower right", fontsize=6.1)
     ax.grid(alpha=0.22, linestyle="--")
 
-    fig.suptitle(f"Unbiased Theorem 4 D-Optimal Bilinear Design on Real Norman 2019 (50 Splits, {n_test} Sealed Test Pairs)", fontsize=10.0, fontweight="bold", y=1.03)
+    fig.suptitle(f"D-optimal bilinear design on Norman 2019 (50 Splits, {n_test} Held-Out Test Pairs)", fontsize=10.0, fontweight="bold", y=1.03)
     fig.tight_layout()
     save_fig(fig, "F4_d_optimal_combinatorial_design_benchmark")
 
     print("Module 3 DONE (unbiased common fixed test set).")
-    print(f"  Oracle LOOCV manifold: MSE red={oracle_mse_red_pct:+.2f}%, r_flat={oracle_r_flat:+.3f} (off-manifold={100-max(0,oracle_mse_red_pct):.1f}%)")
+    print(f"  Leave-one-out: MSE red={oracle_mse_red_pct:+.2f}%, r_flat={oracle_r_flat:+.3f} (off-manifold={100-max(0,oracle_mse_red_pct):.1f}%)")
     print(f"  B={b_ref} A-opt variance/cell savings factor={np.median(ratio_splits):.2f}x (95% [{np.percentile(ratio_mc,5):.2f}, {np.percentile(ratio_mc,95):.2f}])")
     for p in policy_results:
         print(f"  B={p['budget_B']:2d}: D-opt={p['d_opt_mse_red_mean']:+5.2f}% (r={p['d_opt_r_flat_mean']:+.3f}) "

@@ -1,0 +1,124 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.58in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{caption}
+\captionsetup{font=footnotesize,labelfont=bf}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black}
+
+\title{\textbf{Do Pretrained Features Improve Predictions Beyond Measured Single-Gene Effects?}}
+\author{Pomirleanu Vlad-Andrei}
+\date{Technical supplement to Virtual-Cell Perturbation Prediction \quad December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Static scGPT features gave no gain on either primary screen. Alternative partitions revealed a small K562 gain. Products of measured single effects consistently improved THP-1 prediction. For frozen Geneformer, regression tuning reversed the K562 ranking. In a separate compact network, the effect of hiding target identities depended on the training objective.
+\end{abstract}
+
+\section{What was held out?}
+The \href{https://doi.org/10.1038/s41592-022-01705-x}{Wessels THP-1 screen} (GSE213957) contributes 29,561 cells, 25 singles and 142 pairs. The \href{https://doi.org/10.1038/s41587-020-0470-y}{Replogle K562 screen} (GSM4367984) contributes 35,981 cells, 26 singles and 36 pairs. Pairs and component singles require at least 20 cells each. Average log-transformed counts per 10,000 within condition. Rank the 1,000 readouts using controls and singles.
+
+Within each screen, hold out whole pairs in five folds, using the next fold for validation. Each of 178 pairs contributes once to mean squared L2. All singles and controls enter training. Lower losses are better within each screen. Exposure during pretraining is unknown.
+
+\section{Static scGPT features}
+A calibrated additive predictor fits a common slope and a gene-specific offset on training doubles. A ridge regression predicts the remaining errors from summed single effects. A second fit allows symmetric products of \href{https://doi.org/10.1038/s41592-024-02201-0}{scGPT} gene vectors, choosing the penalty and product weight by validation. Zero weight is allowed. Only the static gene encoder is used.
+
+\textbf{Primary partitions.} Adding the product moves THP-1 loss from 5.2633 to 5.2699 and K562 from 2.4360 to 2.4401. Of 99 gene reassignments, 85 and 44 respectively gave results at least as good. The small gain on the earlier Norman task did not repeat here.
+
+\textbf{Partition sensitivity.} Across 20 additional five-fold assignments, K562 improves in 16 and THP-1 in 3 (Fig.~\ref{fig:transfer}A). Mean K562 loss changes from 2.4642 to 2.4514, a 0.52\% reduction. Mean THP-1 loss changes from 5.2894 to 5.2924. Each shuffle stayed fixed across all partitions. Of 99 shuffles, 0 in K562 and 45 in THP-1 matched the actual assignment or did better. These exploratory checks reuse pairs.
+
+\begin{center}
+\captionof{table}{Full-response regression on measured singles alone, with an added scGPT product, or with a product of measured effects. Mean rows average 20 additional partitions.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lrrr@{}}
+\toprule
+Screen & Alone & +scGPT & +Measured \\
+\midrule
+THP-1 & 5.1691 & 5.1691 & 4.9295 \\
+THP-1 mean & 5.2458 & 5.2475 & 4.9919 \\
+K562 & 2.2732 & 2.2930 & 2.2934 \\
+K562 mean & 2.3039 & 2.2952 & 2.2922 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\textbf{Predicting the full response.} The direct regression gains from measured products in every additional THP-1 partition (Fig.~\ref{fig:transfer}B). K562 improves in 14 of 20.
+
+\section{Frozen Geneformer pilot}
+For each screen, order 150 sampled controls by sequence length. Select the sixth of each group of ten. Delete any target tokens present and average final classification-token states over the 15 controls. Both frozen 12-layer encoders use up to 4,096 tokens per cell, one pretrained (P) and one randomly initialized (R).
+
+\begin{center}
+\captionof{table}{Fixed sets ridge penalty one. Recombined changes only the pair query. Tuned selects the penalty by validation. Residual adds the calibrated baseline. Blend combines residual fits with predictions from measured effects.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{THP-1} & \multicolumn{2}{c}{K562} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Regression & P & R & P & R \\
+\midrule
+Fixed & 18.8312 & 19.5837 & 5.2561 & 5.4609 \\
+Recombined & 19.0221 & 19.5841 & 5.2684 & 5.4610 \\
+Tuned & 7.7459 & 7.9577 & 4.8621 & 4.7111 \\
+Residual & 6.5319 & 6.6304 & 2.5447 & 2.5295 \\
+Blend & 5.2628 & 5.2631 & 2.4429 & 2.4449 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\clearpage
+\twocolumn[{
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/F10_external_validation.pdf}
+\captionof{figure}{\textbf{[OBSERVED DATA]} Each dot in A and B represents a partition of the same pairs. Horizontal jitter separates points. Diamonds denote the original test partitions. Positive values indicate a gain over the corresponding measured baseline. (A) Static gene products added to residual regression. (B) Measured products added to direct regression. (C) The compact network uses two objectives during training. Positive bars indicate higher squared test error when target identities are hidden.}
+\label{fig:transfer}
+\par\vspace{10pt}
+}]
+\textbf{Interpretation of the pilot.} Fixed regularization favored pretraining on both screens. Validation tuning reversed the ranking in K562. Recombination slightly increased both pretrained losses, unlike its large gain in archived Norman predictions. The archived pipeline promotes target tokens after classifier training. Cell type, query design and training all differ.
+
+\section{Training loss and target visibility}
+A separate experiment transfers the Norman training settings to \href{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE90063}{Dixit mouse dendritic cells} at 0 and 3 hours and the \href{https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM2406677}{Adamson interaction panel}. Both studies appeared in earlier analyses. Keep at least 40 cells per condition. Controls select the 1,000 output genes. Hold out pairs in five folds for Dixit and one at a time for Adamson. Triples are excluded.
+
+Train a network with 32 hidden units from scratch for 15 epochs. Within each fold and seed the four fits share starting weights, cell order and output supervision. Either reveal all target indicators or sample 1,536 of 19,264 virtual gene positions per batch. Only 0.64\% of masked training examples for doubles retained both targets. All indicators are visible at test time.
+
+\begin{center}
+\captionof{table}{Squared test error averaged over pairs and three seeds. V and M denote visible and masked training indicators. Add denotes addition of measured single effects.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Squared} & \multicolumn{2}{c}{Fourth power} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Panel & Pairs & V & M & V & M & Add \\
+\midrule
+Dixit 0 h & 35 & 12.867 & 14.672 & 63.131 & 56.899 & 16.034 \\
+Dixit 3 h & 18 & 11.209 & 12.791 & 38.752 & 33.524 & 12.533 \\
+Adamson & 3 & 0.891 & 3.693 & 8.797 & 12.517 & 0.657 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+Under squared loss, hiding labels increased error for all 56 pair and context combinations after averaging three seeds. Fourth-power training increased error at either visibility setting. With that objective, hiding labels helped on both Dixit panels (Fig.~\ref{fig:transfer}C). The 56 observations share genes and cover 40 pairs. Addition leads on the three Adamson pairs.
+
+\section{Background gene mapping}
+The \href{https://zenodo.org/records/16092690}{archived Norman adapter} keeps the first alias per Ensembl identifier before matching the expression table. Reconstructing that mapping leaves 7,834 distinct background tokens from 18,876 potentially matched tokens. Of 100 targets, 63 disappear from the background. All remain available for simulated queries.
+
+\begin{center}
+\captionof{table}{Mean archived Geneformer loss above calibrated addition and loss reduction after recombining predicted singles. Average repeated appearances within pair before grouping.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lrrr@{}}
+\toprule
+Missing targets & Pairs & Excess & Reduction \\
+\midrule
+0 & 7 & 20.00 & 15.90 \\
+1 & 46 & 7.08 & 6.39 \\
+2 & 44 & 4.92 & 4.82 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+The largest excess occurred with both targets present. Only seven pairs fall in that group. The mapping is a property of the genes themselves. A controlled comparison restoring those genes would be necessary to measure its effect.
+
+\section{Training status and scope}
+The schedule matched two initializations on five splits per screen, ten epochs per fit and batches of 12. It covers 84,143 eligible Norman cells and 65,542 external cells.
+
+Six starts completed 16 of 467,680 planned updates before training stopped. None completed an epoch or produced a test score. The independent effect of pretraining under the full schedule remains unknown.
+\end{document}

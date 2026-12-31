@@ -1,0 +1,85 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.58in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{caption}
+\captionsetup{font=footnotesize,labelfont=bf}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black}
+
+\title{\textbf{What Does Pretraining Add to Prediction of Gene Pairs?}}
+\author{Pomirleanu Vlad-Andrei}
+\date{Technical supplement to Virtual-Cell Perturbation Prediction \quad December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A controlled comparison of Geneformer weights finds a small advantage for the pretrained checkpoint on the initial penalty grid. That result reverses with weaker penalties available. Separately, changing only the representation supplied to the archived linear decoder reduces error in all five splits. A small neural network isolates effects of label masking and fourth-power loss. Static scGPT gene features carry some useful information, with little gain beyond measured effects. These results concern one benchmark and specific training budgets.
+\end{abstract}
+
+\section{What changed between runs?}
+The \href{https://doi.org/10.1038/s41592-025-02772-6}{Norman benchmark} supplies 100 measured singles, one control and 62 training pairs in each of five overlapping splits. Each has 31 validation and 31 test pairs. The 155 test rows cover 97 distinct pairs. Loss is the average squared Euclidean error across the 1,000 most expressed control genes. Lower is better.
+
+\textbf{Initialization.} Compare the \href{https://huggingface.co/ctheodoris/Geneformer/tree/01d3ea8993c2a49704375d7ee6175210cfa33f11/gf-12L-95M-i4096}{historical 12-layer Geneformer} checkpoint with a fresh initialization of the same network. Three seeds per split give 15 matched comparisons and 30 classifier fits. Each pair of fits uses the same rank vocabulary, cells, head initialization, batch order and optimizer settings. Four cells per training condition supply two epochs of condition classification at 128 tokens per cell. Keep the first two encoder blocks frozen. This is a reduced training budget. The final epoch's online classification accuracies were 0.83\% and 0.26\% respectively, against 0.61\% for uniform guessing.
+
+\textbf{Queries.} Move the named genes to the front of four separate control profiles. Average both orders of a pair and all four backgrounds. The primary ridge regression maps the last classification token (CLS) to the full response. A secondary fit predicts deviations from calibrated single-gene addition. Calibration uses training doubles only. An alternative representation averages states at the two target positions. Each ridge uses a training-centered kernel scaled to mean diagonal one.
+
+\section{An unstable ranking}
+The primary search over 33 penalties from $10^{-3}$ to $10^5$ gives 12.692 for the pretrained network and 12.793 for the initialized control (Fig.~1A). Pretraining wins 8 of 15 runs but only 2 of five split averages. A shared penalty chosen on their average validation error gives 15.756 and 13.969.
+
+\begin{center}
+\captionof{table}{Test loss for pretrained (P) and randomly initialized (R) encoders. Wider adds weaker penalties. Frozen encoders receive no classifier training. The residual rows use measured single effects.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Primary} & \multicolumn{2}{c}{Wider} \\
+Representation & P & R & P & R\\
+\midrule
+Tuned, CLS & 12.692 & 12.793 & 12.692 & 6.775 \\
+Tuned, CLS residual & 6.423 & 6.181 & 6.423 & 6.135 \\
+Tuned, target states & 9.477 & 7.063 & 9.477 & 7.063 \\
+Target residual & 6.166 & 6.017 & 6.166 & 6.017 \\
+Frozen, 128 & 12.673 & 7.736 & 12.673 & 6.748 \\
+Frozen, 512 & 10.160 & 14.924 & 10.160 & 6.982 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\textbf{Why check the grid?} All 15 random-arm fits chose its smallest penalty. Extending both searches to $10^{-9}$ gives 12.692 and 6.775. This sensitivity check followed inspection of the feature scale. The benchmark assigns zero to the control vector. Its separation from the other vectors accounts for 99.95\% of the random arm's centered training feature energy. Replacing just that vector by the other training vectors' centroid gives 6.760 on the original grid. The control share is only 0.67\% in the published fit.
+
+\section{Changing pair features}
+A separate calculation uses the actual \href{https://zenodo.org/records/16092690}{archived Geneformer fits}. For training doubles fit one scalar $s$ and vector offset $b$ by least squares to approximate their joint feature vectors.
+\[
+ z_{ab}\simeq b+s(z_a+z_b).
+\]
+The archived training kernel determines $s$. Matching the training means gives the offset. Because the readout is affine, the changed prediction is the mean fitted double response plus $s$ times the centered sum of the model's two fitted single responses. This substitutes only the query representation. The neural weights and regression remain fixed. Mean loss falls from 14.035 to 7.263 with gains in all splits ranging from 3.948 to 12.861. A calibrated measured sum alone scores 6.807. Recombining training and query pair features and retuning the ridge gives 6.133.
+
+\clearpage
+\twocolumn[{
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/F9_pretraining_trials.pdf}
+\captionof{figure}{\textbf{[OBSERVED DATA]} (A) Availability of weaker penalties changes the comparison between two initializations under the same short schedule. (B) Thin lines connect corresponding test splits when only the representation supplied to the archived decoder changes. (C) The same small network is retrained in four conditions. Gene labels are either visible throughout or subject to a random mask. All models see the same outputs during training.}
+\par\vspace{10pt}
+}]
+\section{Beyond measured singles}
+\textbf{Geneformer.} For a matched validation search, combine measured single effects and gene identities. Permit the archived Geneformer kernel as an additional feature source with zero weight allowed. Test loss changes from 5.916 to 5.972. Restricting the extra features to components unexplained by training gene indicators gives 5.959. Selection noise and overlapping splits limit interpretation of small differences.
+
+\textbf{scGPT.} Extract the 100 target vectors from the \href{https://github.com/bowang-lab/scGPT}{official whole-human checkpoint}. Regress calibrated residuals on symmetric products of the two target vectors. Correct assignments give 6.157 versus 6.593 averaged over 99 shuffled assignments. Subtracting the across-gene mean before forming products changes these figures to 6.845 and 6.823. A common vector can let a product encode single effects, so the first difference cannot uniquely identify biological interaction learning.
+
+Allowing the scGPT product alongside measured single features changes loss from 5.8924 to 5.8846. Three splits improve. In 5 of 99 shuffles, the same search performs at least as well. This small, exploratory gain is weak evidence of extra information.
+
+\section{Which training changes matter?}
+A separate experiment fits four matched networks with 100 binary inputs, 32 hidden units and 1,000 outputs. Every arm sees identical cells, initial weights and supervised genes. Random masks retain 1,536 of 19,264 genes per batch. Only the input flags and the loss exponent change. Three seeds and five partitions yield 15 sets of four fits.
+
+Keeping the flags visible under squared loss lowers mean error from 10.649 to 6.947. Masking preserves 79.4\% of observed variation across pairs. Archived scGPT retains only 3.3\%. Additional factors are needed to explain the extent of compression in that model.
+
+\textbf{Changing the loss.} With visible flags, raising errors to the fourth power gives 15.286. The mean prediction change aligns with the theoretical fourth-power shift estimated on training pairs (cosine 0.991). Subtracting that shift gives 7.605. Both mask and loss changes hurt in every primary comparison, and at two alternative learning rates in one seed. These are causal effects in this compact network. The original scFoundation and scGPT architectures have other inputs, objectives and optimization choices.
+
+\section{Two further input checks}
+\textbf{scBERT.} A frozen public conversion of the pretrained encoder runs without positions, as in the published extraction code. Correcting three filled rows divided by 100 to a three-row mean changes fixed-penalty loss from 21.68227 to 21.68198. Processing 100 controls and selecting the penalty gives 20.884. Correcting the denominator alone is insufficient. In 60 matched draws a simpler predictor with 100 controls scores 20.646 using bin histograms and 8.925 retaining gene identities. The frozen weights are an unofficial conversion, and the tagged comparison is a separate model.
+
+\textbf{UCE.} Replace targets using only measured singles. In a reduced predictor based on 1,024 sampled gene tokens, correcting mixed count units lowers loss from 21.221 to 17.382 in the aggregate, with all 60 draws improving. A separate unsampled control is unstable under very weak penalties. This tests the input conversion and sampling mechanism. The full UCE encoder was unavailable for this comparison.
+
+\textbf{Interpretation.} Some pretrained vectors help relative to shuffled controls. No consistent independent advantage emerges over strong measured-effect controls in this benchmark. The external validation supplement examines two more human screens. Full-budget comparisons remain incomplete.
+\end{document}

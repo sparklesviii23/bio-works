@@ -18,37 +18,43 @@
 \maketitle
 
 \begin{abstract}
-High-capacity single-cell foundation models frequently fail to outperform simple additive linear baselines on steady-state Perturb-seq benchmarks (Ahlmann-Eltze et al., \textit{Nature Methods}, 2025). This study formalizes the mathematical limits behind that linear wall via five machine-verified theorems (symbolic \texttt{sympy} derivations plus adversarial numerical tests) and evaluates them zero-refit across 232,532 quality-filtered single cells spanning human K562 and primary mouse dendritic cells (\texttt{Norman 2019}, \texttt{Adamson 2016}, \texttt{Dixit 2016}), live \texttt{STRING v12}/\texttt{Reactome} interactome priors, and official \textit{Nature Methods} 2025 source predictions (\texttt{PMC12328236}). \textbf{[CONDITIONAL MATH]} Theorems~1--4 characterize steady-state Jacobian/epistasis gauge invariance ($50/50$ Hurwitz pairs, max single error $2.1e-15$), the thinned Gamma--Poisson bursting floor and exact $3\times$/$7\times$ epistasis variance inflation, the linear-vs-nonlinear crossover $m^*$, and submodular D-optimal bilinear design ($0/500$ violations). Theorem~5 demonstrates that longitudinal Krylov snapshots break steady-state gauge invariance at $T^*=\lceil p/n\rceil$ ($50/50$ Hurwitz pairs). \textbf{[OBSERVED DATA]} In \texttt{Norman 2019}, additive linear shifts capture 73.8\% of double-shift energy (19.4\% excess epistasis, 6.7\% noise); in \texttt{Adamson 2016} $2^3$ UPR, 3-way epistasis hits its $7\times$ CRLB floor (SNR $1.01\times$). Across two species, primary mouse dendritic cells exhibit $\sim$4$\times$ stronger bursting ($\hat{\alpha}=0.936$ vs 0.204) and near-orthogonal dynamic subspace rotation (median TF rotation $79.9^\circ$ over 3~h LPS; $81.9^\circ$ in K562 7d$\to$13d). Unbiased D-optimal design outperforms random pairs on all 7/7 budgets (up to +9.25 pp, $p=7.39e-07$), yet \texttt{STRING}/\texttt{Reactome} priors fail to shrink the 76.5\% off-manifold residual ($\Delta=-3.06$ pp). Auditing \texttt{PMC12328236} reveals that \texttt{scGPT}, \texttt{scFoundation}, \texttt{GEARS}, \texttt{scBERT}, \texttt{UCE}, and \texttt{CPA} beat \texttt{additive\_model} on 0\% of high-SNR ($\ge2.76\times$) epistatic pairs.
+Can responses to single perturbations identify a cell's dynamics or predict its response to a new pair? This study combines mathematical examples, public single-cell screens and a reanalysis of archived predictions.
+\textbf{[CONDITIONAL MATH]} Distinct stable systems can agree on all measured steady states. A nonlinear interaction invisible to single inputs can change a pair's response. Under an orthogonal risk model the crossover occurs at 44.44 replicates per coefficient. Simulation gives 44.42. No universal count guarantees better prediction on an unseen pair.
+\textbf{[OBSERVED DATA]} Additive prediction accounts for 73.8\% of pooled joint-shift energy in \texttt{Norman 2019}. A bilinear correction lowers error at all 7 sample sizes across 83 held-out pairs, including both sides of the earlier 36.5-cell estimate. Greedy D-optimal selection improves on random selection at 7 of 7 budgets. Additive prediction leads seven published candidates on average across 93 matched pairs. Replacing the pair representation in the archived Geneformer regression lowers mean squared L2 from 14.04 to 7.26.
+Across 178 additional pairs in two human screens, static scGPT features give no improvement in the primary comparison. A small gain appears in K562 under alternative partitions. In a separate compact network, hiding target identities under squared loss increases error in all 56 pair and context comparisons. The full-budget comparison of pretrained and random weights remains incomplete.
 \end{abstract}
 
-\noindent\textbf{Verification Statement \& Scope.} Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology. This work represents theoretical modeling and public-data reanalysis, not medical advice or clinical dosing guidance.
+\noindent\textbf{Verification Statement \& Scope.} Symbolic and numerical checks test stated assumptions. The prediction analyses are post hoc. Public data cover 232,532 cells in the original cohorts and 65,542 additional retained cells under separate selection rules.
 
-\section{Five Machine-Verified Theorems}
-All five theorems were derived symbolically in \texttt{sympy} and tested on adversarial Hurwitz constructions prior to loading corresponding real Perturb-seq cohorts (Fig.~\ref{fig:f1}, Fig.~\ref{fig:f5}A).
+\noindent\textbf{Data sources.} GEO accessions GSE133344, GSM2406677, GSM2406681, GSE90063, GSE213957 and GSM4367984. Published scores and vectors come from Ahlmann-Eltze et al., \textit{Nature Methods} (2025).
 
-\textbf{Theorem 1 (Rank-Identifiability \& Gauge Invariance).} For $f(x^*+\Delta x)+u=0$ with Hurwitz Jacobian $J=Df(x^*)$, $G=J^{-1}$, and quadratic tensor $H=D^2f(x^*)$, $\Delta x^{(k)}=-Gu_k-\tfrac{1}{2}GH[Gu_k,Gu_k]+O(\|u_k\|^3)$. For $n<p$, $G_2=G_1+vw^\top$ ($w\in\ker(U^\top)$) yields identical single responses. Even at $n=p$, zero-diagonal $\Delta H[g_k,g_k]=0$ vanishes on all singles yet shifts double contrasts $\Delta_{ab}=-GH[Gu_a,Gu_b]+O(\|\epsilon\|^3)$ (symbolic residual $0$; 50/50 Hurwitz pairs, max single diff $2.05e-15$, min double div $3.00$).
+\newpage
+\section{Five Conditional Results}
+\textbf{Theorem 1 (Rank and gauge invariance).} For stable $J$, let $G=J^{-1}$. If the input matrix $U$ has deficient row rank, choose nonzero $v,w$ with $w^\top U=0$. Then $G'=G+\eta vw^\top$ satisfies $-G'U=-GU$. For small nonzero $\eta$, continuity keeps $G'$ invertible and its inverse stable. Measured input combinations also agree. Halving the step where needed kept both spectral abscissae below $-0.1$ in all 50 trials. The worst was $ -0.828$, with maximum single-response error $ 2.05\times10^{-15}$.
 
-\textbf{Theorem 2 (Bursty Thinning CRLB \& Fano Bound).} Thinned Gamma--Poisson counts ($X\sim\mathrm{NB}(\mu,\alpha)$, $C|X\sim\mathrm{Bin}(X,q)$) obey $\sigma_j^2=(q\mu_j)^{-1}+\alpha_j$, dropout $\delta=(1+\alpha q\mu)^{-1/\alpha}$, bursting floor $\mu_j^{-1}+\alpha_j$ as $q\to 1$, and exact $3\times$ (2-way) and $7\times$ (3-way) contrast variance inflation (10,000-rep MC max dropout err $0.0060$).
+Separately, with $J=-I$, adding $1.5x_1x_2$ to the third component changes no coordinate-axis response. At joint unit input along the first two axes the response changes by 1.5. The Taylor factor $1/2$ cancels the two symmetric Hessian entries.
 
-\textbf{Theorem 3 (Excess-Risk Crossover \& BBP Edge).} Additive linear risk equals nonlinear risk at $m^*=(d_{\mathrm{nl}}-d_{\mathrm{lin}})\bar{\sigma}^2/\max(\|E_{\mathrm{epi}}^{\mathrm{capture}}\|_F^2-\mathcal{B}_{\mathrm{OOD}}^2,0)$, gated by $\lambda_{\mathrm{BBP}}=\sigma^2(1+\sqrt{p/n})^2$ (numeric check $m^*=44.44$).
+\textbf{Theorem 2 (Count dispersion).} Thinned Gamma--Poisson counts have relative variance $(q\mu)^{-1}+\alpha$ and dropout $(1+\alpha q\mu)^{-1/\alpha}$. With independent equal-variance arms and known controls, two- and three-way contrasts have $3\times$ and $7\times$ the single-arm variance (Fig.~\ref{fig:f1}A--B).
 
-\textbf{Theorem 4 (Submodular D-Optimal Bilinear Design).} On $\mathrm{Sym}^2(\mathbb{R}^r)$, $F(\mathcal{D})=\log\det(\lambda I+\sum\phi_{ab}\phi_{ab}^\top)$ is monotone submodular (0/500 violations, min slack $1.09e-02$), yielding $(1-1/e)$ greedy optimality purely from single-gene vectors $Y_1$, with Neyman ratio $m_1^*/m_2^*=\sqrt{c_1/c_2}$.
+\textbf{Theorem 3 (Conditional crossover).} For nested orthogonal fits with $d_2>d_1$, variance $\sigma^2/m$ and omitted squared signals $E^2,B^2$, the risks are $E^2+d_1\sigma^2/m$ and $B^2+d_2\sigma^2/m$. Their crossing $m^*=(d_2-d_1)\sigma^2/(E^2-B^2)$ requires $E^2>B^2$. Otherwise the larger model never wins at finite $m$. No general spectral gate follows.
 
-\textbf{Theorem 5 (Longitudinal Krylov Identifiability).} For $\dot{x}=J(x-x^*)+u$ with $x(0)=x^*$, $\Delta x(t)=(e^{Jt}-I)J^{-1}u=tu+\tfrac{t^2}{2}Ju+\tfrac{t^3}{6}J^2u+O(t^4)$ (symbolic residual $0$). Across 50/50 Hurwitz gauge pairs sharing identical steady states (max diff $1.67e-15$), transient snapshots at $t=0.25$ break non-uniqueness (min div $0.003$, median $0.04$), and the Krylov matrix achieves full rank at $T^*=\lceil p/n\rceil$ in 50/50 pairs.
+\textbf{Theorem 4 (D-optimal bilinear design).} For $M=\lambda I+\sum_{i\in S}\phi_i\phi_i^\top$ with $\lambda>0$, adding a feature increases $\log\det M$ by $\log(1+\phi^\top M^{-1}\phi)$. This gain cannot grow with $S$ (0/500 numerical violations). The greedy bound concerns information gain above the empty set.
+
+\textbf{Theorem 5 (Transients).} For constant input starting at equilibrium, $x(t)=tu+t^2Ju/2+t^3J^2u/6+O(t^4)$. Responses differed at $t=0.25$ in all 50 simulated pairs (minimum distance 0.0032). The Krylov matrix reached full rank at $\lceil p/n\rceil$ blocks in 50 trials. Other systems can have lower rank.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.98\textwidth]{../figures/F1_identifiability_and_phase_transition_theory.pdf}
-\caption{\textbf{[CONDITIONAL MATH]} Machine-verified theoretical bounds prior to real data. (A) Combinatorial variance inflation ($1\times,3\times,7\times$) and Theorem~1 gauge invariance. (B) Unbreakable Gamma--Poisson bursting floor. (C) Theorem~3 excess-risk crossover phase diagram.}
+\caption{\textbf{[CONDITIONAL MATH]} (A) Contrast variance. (B) Relative count variance (maximum simulated dropout error 0.0060). (C) Conditional crossover. For $(d_1,d_2,\sigma^2,E^2,B^2)=(5,25,1,0.5,0.05)$, theory gives 44.44. The experiment sampled Gaussian coefficient means, predicted the same signal on a separate orthonormal grid and averaged 20,000 losses per size. The sign changed between 44 and 45, giving 44.42 by interpolation in $1/m$.}
 \label{fig:f1}
 \end{figure*}
 
-\section{Empirical Wall, Cross-Lineage Replication \& Time-Series}
-\textbf{[OBSERVED DATA]} Across 154,844 cells in \texttt{Norman 2019} and \texttt{Adamson 2016} plus 77,688 cells in \texttt{Dixit 2016} (232,532 total), perturbation spectra remain low-rank across both species (Table~\ref{tab:lineage}, Fig.~\ref{fig:f2}, Fig.~\ref{fig:f5}B). Primary mouse dendritic cells exhibit $\sim$4$\times$ stronger bursting ($\hat{\alpha}=0.936$--$0.803$) than human K562 ($0.204$--$0.342$), elevating the unbreakable Theorem~2 variance floor proportionally in primary immune lineages.
+\section{Pair Prediction, Cohort Effects \& Time Series}
+\textbf{[OBSERVED DATA]} Across 154,844 cells from \texttt{Norman 2019} and \texttt{Adamson 2016} and 77,688 from \texttt{Dixit 2016}, dispersion estimates use raw counts (Table~\ref{tab:lineage}).
 
 \begin{table*}[t]
 \centering
-\caption{Cross-lineage spectral rank and Theorem~2 Gamma--Poisson bursting parameters across 232,532 real QC single cells (two species, six datasets).}
+\caption{Single-response cohorts, effective rank, variance share of ten directions, median count dispersion and mean absolute dropout error. The separate Adamson interaction panel adds 13,494 cells to the six cohorts below. A dash indicates missing error data.}
 \label{tab:lineage}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llrrrrrr}
@@ -65,35 +71,41 @@ Dixit DC 3h LPS & Mouse & 17,467 & 24 & 6.81 & 82.8\% & 0.803 & 0.0192 \\
 \end{tabular}}
 \end{table*}
 
-In \texttt{Norman 2019} (126 doubles), additive linear shifts cut MSE by 73.8\% (mean $r=0.894$) and account for 73.8\% of double-shift energy, vs 19.4\% excess epistasis and 6.7\% noise ($m^*=36.5$ cells/arm; Fig.~\ref{fig:f3}A--B). In \texttt{Adamson 2016} $2^3$ UPR, 2-way interactions span ATF6+PERK ($3.6\times$), ATF6+IRE1 ($1.5\times$), and IRE1+PERK ($1.3\times$), while the pure 3-way term hits its $7\times$ CRLB floor ($1.01\times$; Fig.~\ref{fig:f3}C). Consistent with Theorem~5, real longitudinal \texttt{Dixit 2016} trajectories exhibit large subspace rotations: Mouse DC 0h$\to$3h LPS principal angles $38.4^\circ, 56.2^\circ, 80.2^\circ, 83.1^\circ, 88.5^\circ$ (median TF rotation $79.9^\circ$); Human K562 7d$\to$13d angles $58.1^\circ, 67.2^\circ, 70.1^\circ, 77.5^\circ, 86.7^\circ$ (median $81.9^\circ$, $r_{\mathrm{eff}}=3.66/4.65\to4.85$; Fig.~\ref{fig:f5}C).
+\textbf{Held-out pairs.} The earlier estimate reused cells and scored different targets. Both predictors now target the same shift for a new pair of known singles. For single-response vectors $s_a,s_b$, the additive prediction is $s_a+s_b$. A second predictor adds a learned correction $\phi(a,b)^\top W$. The features are symmetric products of the rank-10 single-response embeddings. Ridge regression (penalty 2) fits the difference between training doubles and their additive predictions. The additive rule uses only singles.
+
+All 83 pairs and 92 singles passed a minimum of 200 cells per required group. Within each of 10 repeats, 5 folds hold out whole pairs and the samples are nested across sizes. Measurements use log-transformed counts per 10,000. Three disjoint control partitions select 1,500 readouts, provide a training reference of $4m$ cells, and provide an independent scoring reference. Each target uses the full held-out double group.
+
+The earlier 36.5-cell estimate used a pooled panel of 126 pairs and 1,570 readouts. It used different model assumptions. The revised test shows no reversal around that value and leaves sample sizes outside this grid unresolved. On the pooled panel, additive predictions accounted for 73.8\% of joint-shift energy, with 19.4\% estimated excess interaction and 6.7\% estimated sampling noise. Prediction errors appear in Table~\ref{tab:losses}. The Adamson three-way squared contrast was 1.01 times estimated noise (Figs.~\ref{fig:f2}--\ref{fig:f3}).
+
+\textbf{Time series.} In Dixit, median response rotation was $ 79.9^\circ$ across 24 mouse perturbations and $ 81.9^\circ$ across 10 human perturbations (Fig.~\ref{fig:f5}). Time-point differences alone cannot identify a unique Jacobian.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.98\textwidth]{../figures/F2_spectral_rank_and_bursting_floor.pdf}
-\caption{\textbf{[OBSERVED DATA]} Low-rank spectra, Gamma--Poisson dropout fit ($0.0367\to0.0048$ MAE), and \texttt{Norman 2019} per-pair epistasis SNR.}
+\caption{\textbf{[OBSERVED DATA]} Response spectra, Poisson versus negative binomial dropout error (0.0367 versus 0.0048), and \texttt{Norman 2019} interaction signal. The spectral reference is descriptive.}
 \label{fig:f2}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.98\textwidth]{../figures/F3_subsampling_phase_transition_and_3way_epistasis.pdf}
-\caption{\textbf{[OBSERVED DATA]} Real-cell subsampling crossover, global energy decomposition, and \texttt{Adamson 2016} $2^3$ 2-way ($3\times$) vs 3-way ($7\times$) UPR interactions.}
+\caption{\textbf{[OBSERVED DATA]} (A) Held-out joint predictions. The dashed line marks the historical heuristic. (B) Pooled energy estimates. (C) Second- and third-order interactions in the Adamson panel.}
 \label{fig:f3}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.98\textwidth]{../figures/F5_cross_lineage_and_timeseries_theorem5.pdf}
-\caption{\textbf{[CONDITIONAL MATH]} + \textbf{[OBSERVED DATA]} Theorem~5 longitudinal Krylov verification and \texttt{Dixit 2016} cross-lineage/time-series analysis. (A) Breaking steady-state gauge invariance across 50 Hurwitz pairs. (B) Effective rank across human K562 and primary mouse dendritic cells. (C) Real dynamic subspace principal angles over time.}
+\caption{\textbf{[CONDITIONAL MATH]} + \textbf{[OBSERVED DATA]} (A) Simulated trajectories with matched steady states. (B) Effective rank across human K562 and mouse dendritic cells. (C) Principal angles between observed response spaces over time.}
 \label{fig:f5}
 \end{figure*}
 
 \section{D-Optimal Design, Biological Priors \& Foundation Models}
-\textbf{[OBSERVED DATA]} On unbiased common-test-set splits (50 splits, 40 sealed test pairs), zero-leakage Theorem~4 D-optimal design outperforms random selection on all 7/7 budgets (Table~\ref{tab:design}, Fig.~\ref{fig:f4}; up to +9.25 pp at $B=15$, $p=7.39e-07$; win rate 82\% at $B=10$). However, the LOOCV bilinear oracle caps at +23.48\% ($r=+0.475$), leaving 76.5\% off-manifold epistasis.
+\textbf{[OBSERVED DATA]} On 50 splits with 40 common test pairs each, D-optimal selection reduced interaction error more than random selection at 7 of 7 budgets. The largest mean gain was 9.25 percentage points at $B=15$ (Table~\ref{tab:design}, Fig.~\ref{fig:f4}). Splits overlap, so paired tests are descriptive.
 
 \begin{table*}[t]
 \centering
-\caption{Unbiased common-test-set out-of-sample epistasis prediction on \texttt{Norman 2019} (50 splits, 40 sealed test pairs each; LOOCV ceiling +23.48\%).}
+\caption{Interaction MSE reduction relative to zero correction on \texttt{Norman 2019}. Gain compares D-optimal and random selection on common test pairs. The leave-one-out comparison uses more training labels.}
 \label{tab:design}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{rrrrrrrrr}
@@ -114,42 +126,97 @@ Budget $B$ & D-Opt MSE Red. & D-Opt $r$ & Top-Mag. Heur. & Unit-Norm $\phi$ & Ra
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.98\textwidth]{../figures/F4_d_optimal_combinatorial_design_benchmark.pdf}
-\caption{\textbf{[OBSERVED DATA]} + \textbf{[EXPLORATORY SIMULATION]} Unbiased Theorem~4 D-optimal bilinear design on \texttt{Norman 2019} (50 splits, 40 sealed test pairs).}
+\caption{\textbf{[OBSERVED DATA]} + \textbf{[EXPLORATORY SIMULATION]} D-optimal bilinear design in \texttt{Norman 2019}. Estimated cell savings use a design proxy and lack direct experimental validation.}
 \label{fig:f4}
 \end{figure*}
 
-\textbf{Negative Test — Biological Priors Fail to Break the Wall.} Augmenting RNA features with 830 live \texttt{STRING v12} PPIs and 52 \texttt{Reactome} pathways shows no SNR enrichment (STRING $p=0.859$, Reactome $p=0.932$), captures only +2.73\% alone, and reduces LOOCV performance when combined with RNA (+20.42\% vs +23.48\%, $\Delta=-3.06$ pp; sealed $B=25$ D-opt $\Delta=-3.93$ pp, $p=1.34e-11$; Fig.~\ref{fig:f6}A).
+\textbf{Biological priors.} The fixed STRING v12 and Reactome snapshots contained 830 edges and 52 pathways. Interaction signal comparisons gave $p=0.859$ and $p=0.932$. Leave-one-pair-out MSE reductions were 23.48\% with RNA, 2.73\% with priors and 20.42\% for the best combined setting. At budget 25 the combined design reached 13.33\% versus 17.26\% for RNA alone.
 
-\textbf{Audit of Published Foundation Models (\texttt{PMC12328236}).} Cross-matching 93 \texttt{Norman 2019} doubles from \textit{Nature Methods} 2025 against Theorem~2 epistasis SNR (median split $2.76\times$) reveals that every deep/foundation model performs \textit{worse} relative to \texttt{additive\_model} ($R^2_\Delta=+0.8917$) on high-SNR strongly epistatic pairs than on low-SNR pairs (Table~\ref{tab:fm}, Fig.~\ref{fig:f6}B--C).
+\textbf{Published model audit.} The \href{https://www.nature.com/articles/s41592-025-02772-6}{Ahlmann-Eltze et al. (2025) workbooks} provide test scores without retraining. Matching both metrics for all methods gave 148 pair--seed combinations. Averaging matched seeds within each pair gave 93 equally weighted pairs. The signal measure divides squared observed interaction by estimated sampling noise, including control uncertainty. Its median (2.758) separated 46 lower- and 47 higher-signal pairs.
+
+The additive mean led in 14 of 14 comparisons (Pearson $\Delta$ 0.8883, L2 2.7102). Among higher-signal pairs, \texttt{scGPT} beat additive on 0 of 47 by correlation and 9 of 47 by L2 (Table~\ref{tab:fm}, Fig.~\ref{fig:f6}). The smallest adjusted $p$ for a high-minus-low difference was 0.146.
 
 \begin{table*}[t]
 \centering
-\caption{Official \textit{Nature Methods} 2025 (\texttt{PMC12328236}) test predictions on 93 \texttt{Norman 2019} doubles stratified by Theorem~2 epistasis SNR (median $2.76\times$).}
+\caption{Published \textit{Nature Methods} scores (\texttt{PMC12328236}). Positive gains favor the candidate. Pearson $\Delta$ uses candidate minus additive correlation. L2 uses additive minus candidate error. Wins count higher-signal pairs. Two-sided Welch tests compare high and low gains directly with Holm adjustment over 14 contrasts.}
 \label{tab:fm}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lrrrrrr}
+\begin{tabular}{lrrrrrrrr}
 \toprule
-Model & Mean $R^2_\Delta$ & All $\Delta R^2$ vs Add. & Low-SNR $\Delta R^2$ & High-SNR $\Delta R^2$ & High-SNR $>$ Add. & High-SNR $p$ \\
+& \multicolumn{4}{c}{Pearson $\Delta$} & \multicolumn{4}{c}{L2 error} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Model & Low gain & High gain & High wins & Holm\ $p$ & Low gain & High gain & High wins & Holm\ $p$ \\
 \midrule
-\texttt{geneformer} & +0.7738 & -0.1144 & -0.0970 & -0.1314 & 11\% & 3.11e-07 \\
-\texttt{gears} & +0.6466 & -0.2613 & -0.2428 & -0.2795 & 0\% & 2.91e-12 \\
-\texttt{uce} & +0.6250 & -0.2858 & -0.2647 & -0.3065 & 0\% & 6.03e-12 \\
-\texttt{scbert} & +0.6249 & -0.2859 & -0.2647 & -0.3067 & 0\% & 5.92e-12 \\
-\texttt{scfoundation} & +0.5483 & -0.3549 & -0.3341 & -0.3752 & 0\% & 8.10e-19 \\
-\texttt{scgpt} & +0.5410 & -0.3613 & -0.3376 & -0.3846 & 0\% & 1.25e-16 \\
-\texttt{cpa} & +0.1449 & -0.7407 & -0.7416 & -0.7398 & 0\% & 3.86e-34 \\
+\texttt{geneformer} & -0.097 & -0.131 & 5/47 & 1.000 & -0.839 & -0.480 & 14/47 & 1.000 \\
+\texttt{scgpt} & -0.338 & -0.385 & 0/47 & 1.000 & -2.202 & -1.522 & 9/47 & 0.220 \\
+\texttt{scfoundation} & -0.334 & -0.375 & 0/47 & 1.000 & -2.183 & -1.879 & 2/47 & 1.000 \\
+\texttt{scbert} & -0.265 & -0.307 & 0/47 & 1.000 & -1.954 & -1.208 & 11/47 & 0.146 \\
+\texttt{uce} & -0.265 & -0.307 & 0/47 & 1.000 & -1.955 & -1.208 & 11/47 & 0.146 \\
+\texttt{gears} & -0.243 & -0.279 & 0/47 & 1.000 & -1.542 & -0.966 & 11/47 & 0.207 \\
+\texttt{cpa} & -0.742 & -0.740 & 0/47 & 1.000 & -9.893 & -8.902 & 0/47 & 0.146 \\
 \bottomrule
 \end{tabular}}
 \end{table*}
 
-\begin{figure*}[t]
+\textbf{Pair representation.} The \href{https://zenodo.org/records/16092690}{archived predictions} permit a second test on 155 pair--split observations (97 distinct pairs). Keep the Geneformer regression fixed. Replace its joint feature by the sum of the two single features, scaled and shifted using training pairs. Mean squared L2 falls from 14.035 to 7.263 with gains on every split. A calibrated sum of measured effects scores 6.807. The reconstructed gene mapping omits 63 of 100 targets from background profiles. Excess error was largest for the 7 pairs retaining both targets. This association cannot identify the effect of restoring a gene.
+
+\textbf{Reduced training.} With 128 tokens per cell and two epochs, pretrained and randomly initialized Geneformer fits score 12.69 and 12.79. Extending the validation grid to weaker penalties changes these scores to 12.69 and 6.77. The ranking depends on the regression settings.
+
+\clearpage
+\twocolumn[{
 \centering
 \includegraphics[width=0.98\textwidth]{../figures/F6_multimodal_priors_and_foundation_models.pdf}
-\caption{\textbf{[OBSERVED DATA]} (A) \texttt{STRING v12} + \texttt{Reactome} prior wall test (Module~5). (B) Published \textit{Nature Methods} 2025 \texttt{Norman 2019} $R^2_\Delta$ across all architectures vs additive baseline. (C) Deficit $\Delta R^2$ relative to \texttt{additive\_model} stratified by Theorem~2 epistasis SNR.}
+\captionof{figure}{\textbf{[OBSERVED DATA]} (A) Leave-one-pair-out comparison for RNA and biological priors. (B--C) Gains over additive prediction for two metrics by signal group. Pair-level scores and pointwise 95\% intervals accompany the study.}
 \label{fig:f6}
-\end{figure*}
+\par\vspace{8pt}
+
+
+\centering
+\captionof{table}{\texttt{Norman 2019} prediction on 83 held-out pairs. Mean squared error per readout across 10 repeats. Differences subtract additive error from bilinear error. SD describes repeat differences. Wins count repeats favoring the correction.}
+\label{tab:losses}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{rrrrrr}
+\toprule
+Cells per arm $m$ & Additive MSE & Bilinear MSE & Mean difference & SD of difference & Bilinear wins \\
+\midrule
+10 & 0.063732 & 0.046353 & -0.017379 & 0.001758 & 10/10 \\
+25 & 0.029482 & 0.021951 & -0.007530 & 0.000637 & 10/10 \\
+36 & 0.022026 & 0.016620 & -0.005405 & 0.000545 & 10/10 \\
+37 & 0.021515 & 0.016302 & -0.005214 & 0.000548 & 10/10 \\
+50 & 0.017526 & 0.013331 & -0.004196 & 0.000375 & 10/10 \\
+100 & 0.011760 & 0.008809 & -0.002950 & 0.000357 & 10/10 \\
+200 & 0.008775 & 0.006552 & -0.002223 & 0.000273 & 10/10 \\
+\bottomrule
+\end{tabular}}
+\par\vspace{6pt}}]
+
+\section{Independent Screens}
+Two additional human screens contribute 178 held-out pairs. The \href{https://doi.org/10.1038/s41592-022-01705-x}{Wessels THP-1} and \href{https://doi.org/10.1038/s41587-020-0470-y}{Replogle K562} analyses retain 29,561 and 35,981 cells. Each screen supplies five test folds. Both constituent singles enter training. A different fold selects the regression penalty. Each pair enters the test set once.
+
+\begin{center}
+\captionof{table}{Mean squared L2 on 1,000 genes. Lower is better. Measured single effects predict residuals after additive calibration, with optional static scGPT features. Frozen Geneformer predicts the full response from 15 controls with pretrained (P) or random (R) weights. Compare within each row and column group.}
+\label{tab:external}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Measured} & \multicolumn{2}{c}{Geneformer} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Screen & Pairs & Alone & +scGPT & P & R \\
+\midrule
+THP-1 & 142 & 5.2633 & 5.2699 & 7.746 & 7.958 \\
+K562 & 36 & 2.4360 & 2.4401 & 4.862 & 4.711 \\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+The static features gave no gain on either primary partition. Across 20 further partitions, K562 improved 16 times and THP-1 improved 3 times. The K562 loss fell by 0.52\% on average. These exploratory checks reuse the same pairs. In a separate full-response fit, products of measured single effects lowered THP-1 loss from 5.169 to 4.930, with gains in all 20 additional partitions.
+
+\textbf{Training interventions.} A separate compact network tested label visibility and the training loss. With squared loss, masking increased error in all 56 pair and context combinations across two Dixit time points and the Adamson interaction panel, averaged over three seeds. With fourth-power loss, masking helped in both Dixit panels and hurt in Adamson. The comparisons cover 40 distinct pairs.
 
 \section{Limitations and Conclusions}
-Theorems~1--5 formalize exact identifiability, bursting, and dynamic bounds under smooth equilibrium/linearized transient dynamics. Even across 232,532 real cells, known interactome priors (\texttt{STRING}/\texttt{Reactome}) leave 79.6\% off-manifold epistasis unresolved, and current foundation models fail on 0--11\% win rates even at the highest epistasis SNR. Moving beyond additive baselines requires targeted D-optimal combinatorial screens paired with longitudinal transient snapshots and direct chromatin/structural supervision.
+The crossover depends on the prediction task and its assumptions. The bilinear predictor gains access to training doubles. Overlapping partitions share genes and controls. The signal subgroups depend on observed outcomes.
+
+The frozen pilot deletes target tokens present in control cells. With each fitted regression fixed, recombining single representations slightly increased loss on both external screens. The archived Norman improvement did not repeat. Training, query design and cell context differ across these analyses.
+
+Pretrained Geneformer weights led on both external screens with fixed regularization. Tuning reversed the K562 ranking (Table~\ref{tab:external}). The full training comparison stopped after 16 of 467,680 updates, before any of 30 fits completed. The evidence supports a role for pair representation and loss choice in the tested settings. Whether pretraining helps under the planned schedule remains an open question.
 
 \end{document}

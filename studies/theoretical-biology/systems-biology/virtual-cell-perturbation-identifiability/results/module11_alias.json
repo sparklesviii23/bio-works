@@ -1,0 +1,366 @@
+{
+  "scope": "Post hoc observational check of the January 2025 mapping reconstruction in archived Norman predictions.",
+  "caveat": "Mapping flags are fixed gene attributes. Pairs share genes and folds. Relabeling is descriptive and cannot identify the effect of restoring a token.",
+  "expectation": "If lost background targets explain the failure, excess loss should rise with their count. A larger recomposition gain would implicate the pair representation.",
+  "metric": "Squared L2. Excess is direct minus train-calibrated additive loss. Gain is direct minus recomposed loss at fixed decoder and penalty.",
+  "weighting": "Mean test outcomes within each distinct pair, then one vote per pair.",
+  "forecast": "Each fold fits a linear loss-difference trend on 31 validation pairs. Positive fractional MSE gain beats the validation mean on 31 test pairs.",
+  "adjustments": "OLS includes log1p squared additive shift, log pair cell count, summed log single counts and summed log target frequencies across all 124 pairs.",
+  "shared_target": "Fix a target and compare partners by their alias flag. Average over targets with both types of partner.",
+  "controls": "GEARS and scGPT use other input pipelines. Their excess losses provide comparison trends for pair difficulty.",
+  "gene_shuffle": {
+    "repetitions": 20000,
+    "seed": 20261231,
+    "scheme": "Permute the 63 flags over 100 targets, preserving the pair graph"
+  },
+  "sources": {
+    "geneformer_revision": "01d3ea8993c2a49704375d7ee6175210cfa33f11",
+    "dictionary": "0819bcbd869cfa14279449b037eb9ed1d09a91310e77bd1a19d927465030e95c",
+    "readout_sha256": "49d28d7bf0223a88d0e5638f60eba1e02bbd47fcf47606c0ecebb1b8d6521524",
+    "composition_sha256": "eaeb8e329976e439fd9c82300f0f8edf0153b9514de54ab31ffb2f24df207bf7",
+    "input_checks_sha256": "f4178cda68ebabecf51c67f7577b05b5772ec61ec46a8abcdff8862d972546dd"
+  },
+  "background_absent": [
+    "ARID1A",
+    "ATL1",
+    "BAK1",
+    "BCORL1",
+    "BPGM",
+    "CBFA2T3",
+    "CBL",
+    "CDKN1B",
+    "CEBPA",
+    "CEBPE",
+    "CELF2",
+    "CKS1B",
+    "CNN1",
+    "COL1A1",
+    "COL2A1",
+    "CSRNP1",
+    "EGR1",
+    "ETS2",
+    "FEV",
+    "FOSB",
+    "FOXA1",
+    "FOXA3",
+    "FOXL2",
+    "GLB1L2",
+    "HK2",
+    "HNF4A",
+    "HOXA13",
+    "HOXB9",
+    "IKZF3",
+    "JUN",
+    "KIF2C",
+    "KLF1",
+    "KMT2A",
+    "LHX1",
+    "MAML2",
+    "MAP2K3",
+    "MAP2K6",
+    "MAP4K3",
+    "MAP4K5",
+    "MAP7D1",
+    "MAPK1",
+    "NCL",
+    "PLK4",
+    "POU3F2",
+    "PTPN1",
+    "PTPN12",
+    "PTPN13",
+    "PTPN9",
+    "RHOXF2",
+    "RUNX1T1",
+    "S1PR2",
+    "SET",
+    "SLC38A2",
+    "SLC4A1",
+    "SNAI1",
+    "TGFBR2",
+    "TMSB4X",
+    "TP73",
+    "TSC22D1",
+    "UBASH3A",
+    "UBASH3B",
+    "ZBTB1",
+    "ZBTB25"
+  ],
+  "primary": {
+    "n_genes": 1000,
+    "pairs": 97,
+    "pair_splits": 155,
+    "represented_genes": 65,
+    "group": {
+      "0": {
+        "pairs": 7,
+        "pair_splits": 14,
+        "means": {
+          "direct": 26.42571789872715,
+          "calibrated": 6.421823963845513,
+          "recomposed": 10.52339937357157,
+          "excess": 20.00389393488164,
+          "recomposition_gain": 15.902318525155582,
+          "gears_excess": 14.025615448245,
+          "scgpt_excess": 20.461225064771458
+        },
+        "medians": {
+          "excess": 20.955969800527072,
+          "recomposition_gain": 13.607758247714479
+        },
+        "recomposition_better": 7
+      },
+      "1": {
+        "pairs": 46,
+        "pair_splits": 76,
+        "means": {
+          "direct": 14.550197674060005,
+          "calibrated": 7.465866123915226,
+          "recomposed": 8.160298194975098,
+          "excess": 7.084331550144776,
+          "recomposition_gain": 6.389899479084903,
+          "gears_excess": 10.536349655167697,
+          "scgpt_excess": 17.75883696405094
+        },
+        "medians": {
+          "excess": 3.757319877444006,
+          "recomposition_gain": 3.779245725852216
+        },
+        "recomposition_better": 38
+      },
+      "2": {
+        "pairs": 44,
+        "pair_splits": 65,
+        "means": {
+          "direct": 10.694647289137919,
+          "calibrated": 5.775209576039341,
+          "recomposed": 5.870677592949977,
+          "excess": 4.919437713098575,
+          "recomposition_gain": 4.823969696187939,
+          "gears_excess": 11.982847010266324,
+          "scgpt_excess": 17.83282341863153
+        },
+        "medians": {
+          "excess": 3.948043153572222,
+          "recomposition_gain": 3.542646248285866
+        },
+        "recomposition_better": 35
+      }
+    },
+    "equal_pair_means": {
+      "direct": 13.65828452597854,
+      "calibrated": 6.623627121574744,
+      "recomposed": 7.292240481171696,
+      "excess": 7.0346574044037995,
+      "recomposition_gain": 6.366044044806845
+    },
+    "trends": {
+      "excess": {
+        "per_missing_target": -4.984312254523519,
+        "adjusted": -5.496425847140062,
+        "leave_one_gene_range": [
+          -5.651689333679235,
+          -3.8903322426555107
+        ],
+        "one_vs_two_slope": -2.1648938370462005,
+        "shared_target_count": 29,
+        "shared_target_mean_slope": -5.629795665665778,
+        "shared_target_median_slope": -3.3286819842168507,
+        "shuffled_gene_slope_95pct": [
+          -3.4273352447064602,
+          3.236384079133356
+        ],
+        "two_sided_shuffle_fraction": 0.0023998800059997,
+        "validation_slopes": [
+          -1.9966693409078193,
+          -9.199649099774721,
+          -5.066522709062879,
+          -18.66741690200123,
+          -3.064162170182909
+        ],
+        "test_mse_intercept": 125.43684284126576,
+        "test_mse_with_alias_count": 120.15946329642097,
+        "fractional_mse_gain": 0.042072005523313916
+      },
+      "recomposition_gain": {
+        "per_missing_target": -3.6491625746401026,
+        "adjusted": -4.3488654300936815,
+        "leave_one_gene_range": [
+          -4.176911640527652,
+          -2.8045301385673005
+        ],
+        "one_vs_two_slope": -1.565929782896963,
+        "shared_target_count": 29,
+        "shared_target_mean_slope": -3.596065117610715,
+        "shared_target_median_slope": -1.2628909915219293,
+        "shuffled_gene_slope_95pct": [
+          -3.0531593348262662,
+          2.8718400938836695
+        ],
+        "two_sided_shuffle_fraction": 0.014049297535123243,
+        "validation_slopes": [
+          -1.3697197342476555,
+          -7.342358849806914,
+          -3.2474627896293686,
+          -18.191826239104973,
+          -1.5514766095663484
+        ],
+        "test_mse_intercept": 113.17409693112177,
+        "test_mse_with_alias_count": 105.27329296578002,
+        "fractional_mse_gain": 0.069811062598098
+      },
+      "gears_excess": {
+        "per_missing_target": 0.15254938612461608,
+        "adjusted": 2.0104563244496623,
+        "leave_one_gene_range": [
+          -0.5592034665293129,
+          2.0619232476215315
+        ],
+        "one_vs_two_slope": 1.4464973550986306,
+        "shared_target_count": 29,
+        "shared_target_mean_slope": 0.02453855571071472,
+        "shared_target_median_slope": 0.2464353552835735,
+        "shuffled_gene_slope_95pct": [
+          -3.6583623105074707,
+          3.3389118574059586
+        ],
+        "two_sided_shuffle_fraction": 0.9346532673366331
+      },
+      "scgpt_excess": {
+        "per_missing_target": -0.6538613187208198,
+        "adjusted": 3.7061164579224553,
+        "leave_one_gene_range": [
+          -1.9455072929931507,
+          1.564719260139853
+        ],
+        "one_vs_two_slope": 0.07398645458058666,
+        "shared_target_count": 29,
+        "shared_target_mean_slope": -1.359876024259313,
+        "shared_target_median_slope": -1.1536643500918777,
+        "shuffled_gene_slope_95pct": [
+          -6.5585979469306706,
+          6.1768203874158205
+        ],
+        "two_sided_shuffle_fraction": 0.8441577921103944
+      }
+    }
+  },
+  "exclude_targets": {
+    "n_genes": 993,
+    "pairs": 97,
+    "pair_splits": 155,
+    "represented_genes": 65,
+    "group": {
+      "0": {
+        "pairs": 7,
+        "pair_splits": 14,
+        "means": {
+          "direct": 25.864129458554434,
+          "calibrated": 6.314885052708884,
+          "recomposed": 10.34700963104991,
+          "excess": 19.549244405845545,
+          "recomposition_gain": 15.517119827504521
+        },
+        "medians": {
+          "excess": 20.62548239330996,
+          "recomposition_gain": 13.362923013090672
+        },
+        "recomposition_better": 7
+      },
+      "1": {
+        "pairs": 46,
+        "pair_splits": 76,
+        "means": {
+          "direct": 14.317260476922126,
+          "calibrated": 7.372192739264989,
+          "recomposed": 8.03979285263825,
+          "excess": 6.945067737657133,
+          "recomposition_gain": 6.27746762428387
+        },
+        "medians": {
+          "excess": 3.7109769188307506,
+          "recomposition_gain": 3.7358788951569153
+        },
+        "recomposition_better": 38
+      },
+      "2": {
+        "pairs": 44,
+        "pair_splits": 65,
+        "means": {
+          "direct": 10.534341159350577,
+          "calibrated": 5.696901132104613,
+          "recomposed": 5.7877042420863924,
+          "excess": 4.837440027245962,
+          "recomposition_gain": 4.746636917264184
+        },
+        "medians": {
+          "excess": 3.9020472208777246,
+          "recomposition_gain": 3.494266267275344
+        },
+        "recomposition_better": 34
+      }
+    },
+    "equal_pair_means": {
+      "direct": 13.43457627999715,
+      "calibrated": 6.535966094719115,
+      "recomposed": 7.1847270648506205,
+      "excess": 6.898610185278034,
+      "recomposition_gain": 6.249849215146535
+    },
+    "trends": {
+      "excess": {
+        "per_missing_target": -4.859378107950314,
+        "adjusted": -5.312214469654615,
+        "leave_one_gene_range": [
+          -5.513733855850376,
+          -3.78165285272235
+        ],
+        "one_vs_two_slope": -2.1076277104111707,
+        "shared_target_count": 29,
+        "shared_target_mean_slope": -5.4904321320805884,
+        "shared_target_median_slope": -3.2411364373842386,
+        "shuffled_gene_slope_95pct": [
+          -3.378223133414407,
+          3.193908403535535
+        ],
+        "two_sided_shuffle_fraction": 0.00279986000699965,
+        "validation_slopes": [
+          -1.924213920502138,
+          -8.955967492703268,
+          -4.949268986725789,
+          -18.40105018812563,
+          -3.0050010334563653
+        ],
+        "test_mse_intercept": 121.06783375561069,
+        "test_mse_with_alias_count": 116.02308176529179,
+        "fractional_mse_gain": 0.0416688052790497
+      },
+      "recomposition_gain": {
+        "per_missing_target": -3.5517570802551552,
+        "adjusted": -4.1899108758050945,
+        "leave_one_gene_range": [
+          -4.069888251023641,
+          -2.753792323466505
+        ],
+        "one_vs_two_slope": -1.5308307070196865,
+        "shared_target_count": 29,
+        "shared_target_mean_slope": -3.474194858560978,
+        "shared_target_median_slope": -1.2609598091613659,
+        "shuffled_gene_slope_95pct": [
+          -3.0154193662236417,
+          2.8252916960424894
+        ],
+        "two_sided_shuffle_fraction": 0.015349232538373081,
+        "validation_slopes": [
+          -1.315620759860494,
+          -7.135177603318353,
+          -3.167830081814077,
+          -17.936880075521753,
+          -1.4910604828400515
+        ],
+        "test_mse_intercept": 109.3310729950086,
+        "test_mse_with_alias_count": 101.73467913125809,
+        "fractional_mse_gain": 0.06948064859929903
+      }
+    }
+  }
+}
