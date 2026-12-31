@@ -1,0 +1,635 @@
+{
+  "evidence_tier": "[OBSERVED DATA]",
+  "total_unique_measurements": 44673,
+  "Holdout_4A_HCV_NS3_4A": {
+    "n_train": 32410,
+    "n_test_triple_mutant": 6838,
+    "zero_refit_on_triple_mutant": true,
+    "kl_specificity_by_genotype": {
+      "HCV_WT": {
+        "n_rows": 7338,
+        "n_cleaved": 1930,
+        "cleaved_frac": 0.2630144453529572,
+        "seq_len": 7,
+        "total_kl_bits": 1.7599616081116398,
+        "total_shannon_ic_bits": 11.122798729619856,
+        "per_pos_kl_bits": [
+          0.0829,
+          0.1872,
+          0.4181,
+          0.6626,
+          0.4007,
+          0.0042,
+          0.0042
+        ],
+        "per_pos_shannon_bits": [
+          0.1916,
+          0.3889,
+          0.7032,
+          0.6402,
+          0.6859,
+          4.2565,
+          4.2565
+        ]
+      },
+      "HCV_A171T": {
+        "n_rows": 13208,
+        "n_cleaved": 3644,
+        "cleaved_frac": 0.27589339794064205,
+        "seq_len": 7,
+        "total_kl_bits": 2.3752767536052084,
+        "total_shannon_ic_bits": 11.086236789713944,
+        "per_pos_kl_bits": [
+          0.2799,
+          0.3383,
+          0.3994,
+          0.8876,
+          0.4658,
+          0.0021,
+          0.0021
+        ],
+        "per_pos_shannon_bits": [
+          0.378,
+          0.481,
+          0.5975,
+          0.5725,
+          0.4876,
+          4.2848,
+          4.2848
+        ]
+      },
+      "HCV_D183A": {
+        "n_rows": 11864,
+        "n_cleaved": 4350,
+        "cleaved_frac": 0.36665542818610924,
+        "seq_len": 7,
+        "total_kl_bits": 1.2559389530711538,
+        "total_shannon_ic_bits": 10.708492493981772,
+        "per_pos_kl_bits": [
+          0.0974,
+          0.1414,
+          0.3858,
+          0.4143,
+          0.2148,
+          0.0012,
+          0.0012
+        ],
+        "per_pos_shannon_bits": [
+          0.2506,
+          0.3267,
+          0.6594,
+          0.3932,
+          0.498,
+          4.2903,
+          4.2903
+        ]
+      },
+      "HCV_R170K_A171T_D183A": {
+        "n_rows": 6838,
+        "n_cleaved": 3135,
+        "cleaved_frac": 0.4584673881251828,
+        "seq_len": 7,
+        "total_kl_bits": 1.2495231373116444,
+        "total_shannon_ic_bits": 10.9537873237584,
+        "per_pos_kl_bits": [
+          0.1203,
+          0.1646,
+          0.2121,
+          0.5117,
+          0.2387,
+          0.001,
+          0.001
+        ],
+        "per_pos_shannon_bits": [
+          0.3328,
+          0.4325,
+          0.5769,
+          0.581,
+          0.4717,
+          4.2795,
+          4.2795
+        ]
+      }
+    },
+    "models_on_unseen_triple_mutant": {
+      "M0_WT_PWM": {
+        "n": 6838,
+        "n_pos": 3135,
+        "n_neg": 3703,
+        "roc_auc": 0.9297224845926466,
+        "pr_auc": 0.9278219737414306,
+        "brier": 0.14410680122188516,
+        "cal_slope": 0.15834151042503675,
+        "auc_ci95": [
+          0.9237570827307373,
+          0.9357890037517205
+        ]
+      },
+      "M1_Additive_MutPWM": {
+        "n": 6838,
+        "n_pos": 3135,
+        "n_neg": 3703,
+        "roc_auc": 0.9448284743479253,
+        "pr_auc": 0.9362259298587171,
+        "brier": 0.15507849301559792,
+        "cal_slope": 0.10980392083545988,
+        "auc_ci95": [
+          0.9394119338601221,
+          0.9500493019095562
+        ]
+      },
+      "M2_SubPotts_3DContact": {
+        "n": 6838,
+        "n_pos": 3135,
+        "n_neg": 3703,
+        "roc_auc": 0.9750048777210254,
+        "pr_auc": 0.9726840898840728,
+        "brier": 0.05655155489744694,
+        "cal_slope": 0.07302141327784721,
+        "auc_ci95": [
+          0.970998851769525,
+          0.97857373615824
+        ]
+      },
+      "M2_Linear_3DContact_ablation": {
+        "n": 6838,
+        "n_pos": 3135,
+        "n_neg": 3703,
+        "roc_auc": 0.9695734007643271,
+        "pr_auc": 0.967063995921752,
+        "brier": 0.06201137344750168,
+        "cal_slope": 0.06943882198844208
+      },
+      "Null_Permuted3D_200x": {
+        "null_median_auc": 0.9629117690255886,
+        "null_p95_auc": 0.9675460540852044,
+        "emp_p_m2np_vs_null": 0.009950248756218905
+      }
+    },
+    "triple_mutant_shift_epistasis": {
+      "obs_vs_additive_r": 0.9124278433611932,
+      "obs_vs_additive_r2": 0.8325245693407581,
+      "non_additive_residual_variance_ratio": 0.6397412795608763
+    }
+  },
+  "Holdout_4B_TEV_LOGO": {
+    "n_total": 5425,
+    "n_genotypes": 10,
+    "zero_refit_logo": true,
+    "kl_specificity_by_genotype": {
+      "E107D_D127A_S135F": {
+        "n_rows": 93,
+        "n_cleaved": 59,
+        "cleaved_frac": 0.6344086021505376,
+        "seq_len": 10,
+        "total_kl_bits": 0.425575557325548,
+        "total_shannon_ic_bits": 23.577569272689594,
+        "per_pos_kl_bits": [
+          0.0157,
+          0.0626,
+          0.0943,
+          0.0436,
+          0.0295,
+          0.0538,
+          0.042,
+          0.0527,
+          0.0157,
+          0.0157
+        ],
+        "per_pos_shannon_bits": [
+          3.1589,
+          1.6077,
+          1.6725,
+          1.9913,
+          2.2489,
+          1.6522,
+          2.0966,
+          2.8315,
+          3.1589,
+          3.1589
+        ],
+        "core_P6_P1p_shannon_ic_bits": 17.891469088205152,
+        "core_P6_P1p_effective_volume": 5264.3057804700375
+      },
+      "E107D_D127A_S135F_R203Q_K215E": {
+        "n_rows": 143,
+        "n_cleaved": 114,
+        "cleaved_frac": 0.7972027972027972,
+        "seq_len": 10,
+        "total_kl_bits": 0.24425048168976857,
+        "total_shannon_ic_bits": 25.563851371284542,
+        "per_pos_kl_bits": [
+          0.0024,
+          0.0458,
+          0.0345,
+          0.0431,
+          0.0211,
+          0.0419,
+          0.0212,
+          0.0292,
+          0.0024,
+          0.0024
+        ],
+        "per_pos_shannon_bits": [
+          3.6064,
+          1.6953,
+          1.6876,
+          1.8334,
+          2.3271,
+          1.9936,
+          2.3343,
+          2.8734,
+          3.6064,
+          3.6064
+        ],
+        "core_P6_P1p_shannon_ic_bits": 16.83457085112817,
+        "core_P6_P1p_effective_volume": 10952.144857734094
+      },
+      "H28L_T30A": {
+        "n_rows": 78,
+        "n_cleaved": 40,
+        "cleaved_frac": 0.5128205128205128,
+        "seq_len": 10,
+        "total_kl_bits": 0.759279277177429,
+        "total_shannon_ic_bits": 19.686529244202976,
+        "per_pos_kl_bits": [
+          0.0422,
+          0.0959,
+          0.1685,
+          0.0741,
+          0.0847,
+          0.0583,
+          0.0674,
+          0.0838,
+          0.0422,
+          0.0422
+        ],
+        "per_pos_shannon_bits": [
+          2.8134,
+          0.9976,
+          1.518,
+          1.5293,
+          1.6903,
+          1.8567,
+          1.6607,
+          1.994,
+          2.8134,
+          2.8134
+        ],
+        "core_P6_P1p_shannon_ic_bits": 15.589768799997007,
+        "core_P6_P1p_effective_volume": 25955.053916826047
+      },
+      "I138T_N171D_N176T": {
+        "n_rows": 148,
+        "n_cleaved": 74,
+        "cleaved_frac": 0.5,
+        "seq_len": 10,
+        "total_kl_bits": 0.8127155013122596,
+        "total_shannon_ic_bits": 24.425993344880624,
+        "per_pos_kl_bits": [
+          0.0289,
+          0.0939,
+          0.1614,
+          0.1317,
+          0.0969,
+          0.0829,
+          0.0696,
+          0.0898,
+          0.0289,
+          0.0289
+        ],
+        "per_pos_shannon_bits": [
+          3.3323,
+          1.9653,
+          1.5281,
+          2.4571,
+          2.101,
+          1.4309,
+          2.5092,
+          2.4374,
+          3.3323,
+          3.3323
+        ],
+        "core_P6_P1p_shannon_ic_bits": 17.54675843703649,
+        "core_P6_P1p_effective_volume": 6685.1222479988355
+      },
+      "L2F": {
+        "n_rows": 3139,
+        "n_cleaved": 1124,
+        "cleaved_frac": 0.3580758203249442,
+        "seq_len": 10,
+        "total_kl_bits": 2.588665201590235,
+        "total_shannon_ic_bits": 25.78812678227103,
+        "per_pos_kl_bits": [
+          0.0046,
+          0.3966,
+          0.277,
+          0.6499,
+          0.4381,
+          0.258,
+          0.2866,
+          0.2685,
+          0.0046,
+          0.0046
+        ],
+        "per_pos_shannon_bits": [
+          4.2165,
+          1.133,
+          1.0318,
+          2.7087,
+          2.0104,
+          1.7913,
+          2.3048,
+          2.1585,
+          4.2165,
+          4.2165
+        ],
+        "core_P6_P1p_shannon_ic_bits": 13.336081658954683,
+        "core_P6_P1p_effective_volume": 123779.68287146011
+      },
+      "N176I": {
+        "n_rows": 374,
+        "n_cleaved": 248,
+        "cleaved_frac": 0.6631016042780749,
+        "seq_len": 10,
+        "total_kl_bits": 0.29307371069740895,
+        "total_shannon_ic_bits": 27.771526303062306,
+        "per_pos_kl_bits": [
+          0.0038,
+          0.0414,
+          0.0564,
+          0.0285,
+          0.044,
+          0.0532,
+          0.0244,
+          0.0338,
+          0.0038,
+          0.0038
+        ],
+        "per_pos_shannon_bits": [
+          3.938,
+          1.0258,
+          1.7754,
+          2.8132,
+          2.8041,
+          2.5813,
+          2.5719,
+          2.3859,
+          3.938,
+          3.938
+        ],
+        "core_P6_P1p_shannon_ic_bits": 16.972129861491236,
+        "core_P6_P1p_effective_volume": 9956.112401888771
+      },
+      "T146S_D148P_S153N_S170A_N177M": {
+        "n_rows": 287,
+        "n_cleaved": 188,
+        "cleaved_frac": 0.6550522648083623,
+        "seq_len": 10,
+        "total_kl_bits": 0.5315913088651575,
+        "total_shannon_ic_bits": 27.70558837761233,
+        "per_pos_kl_bits": [
+          0.0052,
+          0.0784,
+          0.0985,
+          0.0629,
+          0.1141,
+          0.0371,
+          0.0531,
+          0.0719,
+          0.0052,
+          0.0052
+        ],
+        "per_pos_shannon_bits": [
+          3.8404,
+          2.5032,
+          1.1372,
+          2.9063,
+          2.7164,
+          2.4287,
+          2.4458,
+          2.0469,
+          3.8404,
+          3.8404
+        ],
+        "core_P6_P1p_shannon_ic_bits": 17.55935891248459,
+        "core_P6_P1p_effective_volume": 6626.988735175658
+      },
+      "T17S_N68D_E107D_D127A_F132L_S135F_F162S_K229E": {
+        "n_rows": 419,
+        "n_cleaved": 223,
+        "cleaved_frac": 0.5322195704057279,
+        "seq_len": 10,
+        "total_kl_bits": 0.4566901477992842,
+        "total_shannon_ic_bits": 26.897408115119596,
+        "per_pos_kl_bits": [
+          0.0093,
+          0.06,
+          0.0497,
+          0.0473,
+          0.0263,
+          0.1056,
+          0.0448,
+          0.0951,
+          0.0093,
+          0.0093
+        ],
+        "per_pos_shannon_bits": [
+          3.9029,
+          2.0521,
+          1.5014,
+          2.3526,
+          2.3692,
+          2.1742,
+          2.2612,
+          2.478,
+          3.9029,
+          3.9029
+        ],
+        "core_P6_P1p_shannon_ic_bits": 16.242066098621187,
+        "core_P6_P1p_effective_volume": 16514.327098894646
+      },
+      "V209M_W211I_M218F": {
+        "n_rows": 226,
+        "n_cleaved": 136,
+        "cleaved_frac": 0.6017699115044248,
+        "seq_len": 10,
+        "total_kl_bits": 0.486378944157989,
+        "total_shannon_ic_bits": 26.411244255750734,
+        "per_pos_kl_bits": [
+          0.0097,
+          0.0563,
+          0.1262,
+          0.0351,
+          0.0691,
+          0.0518,
+          0.0419,
+          0.0768,
+          0.0097,
+          0.0097
+        ],
+        "per_pos_shannon_bits": [
+          3.6983,
+          2.3216,
+          1.0205,
+          2.5841,
+          2.2998,
+          2.1296,
+          2.4376,
+          2.5233,
+          3.6983,
+          3.6983
+        ],
+        "core_P6_P1p_shannon_ic_bits": 17.109824856023003,
+        "core_P6_P1p_effective_volume": 9049.81012717403
+      },
+      "WT": {
+        "n_rows": 518,
+        "n_cleaved": 402,
+        "cleaved_frac": 0.7760617760617761,
+        "seq_len": 10,
+        "total_kl_bits": 0.15850680124387434,
+        "total_shannon_ic_bits": 27.35179242245617,
+        "per_pos_kl_bits": [
+          0.001,
+          0.0389,
+          0.0186,
+          0.0182,
+          0.0269,
+          0.0218,
+          0.0158,
+          0.0155,
+          0.001,
+          0.001
+        ],
+        "per_pos_shannon_bits": [
+          4.0657,
+          2.1732,
+          1.2058,
+          2.4067,
+          2.4219,
+          1.855,
+          2.7369,
+          2.3551,
+          4.0657,
+          4.0657
+        ],
+        "core_P6_P1p_shannon_ic_bits": 15.72839595226996,
+        "core_P6_P1p_effective_volume": 23577.13359466932
+      }
+    },
+    "broadening_wt_to_l2f_shannon_core": {
+      "WT_bits": 15.72839595226996,
+      "L2F_bits": 13.336081658954683,
+      "delta_bits": -2.392314293315277,
+      "WT_eff_volume": 23577.13359466932,
+      "L2F_eff_volume": 123779.68287146011,
+      "volume_expansion_ratio": 5.249988611823708,
+      "note": "TEV Table-S1B uses fixed T...GT flanks and a focused ENLYFQS library (WT 78% cleaved vs L2F 36%); core P6-P1' Shannon IC removes library-rate saturation."
+    },
+    "logo_results": [
+      {
+        "held_out_genotype": "E107D_D127A_S135F",
+        "n_test": 93,
+        "n_cleaved": 59,
+        "kl_bits": 0.425575557325548,
+        "pocket_3d_auc": 0.6719840478564306,
+        "pocket_3d_brier": 0.22589048028192413,
+        "seq_only_auc": 0.7028913260219342,
+        "delta_auc_3d_minus_seq": -0.030907278165503538
+      },
+      {
+        "held_out_genotype": "E107D_D127A_S135F_R203Q_K215E",
+        "n_test": 143,
+        "n_cleaved": 114,
+        "kl_bits": 0.24425048168976857,
+        "pocket_3d_auc": 0.6252268602540835,
+        "pocket_3d_brier": 0.2581059016762052,
+        "seq_only_auc": 0.5992135511191773,
+        "delta_auc_3d_minus_seq": 0.026013309134906182
+      },
+      {
+        "held_out_genotype": "H28L_T30A",
+        "n_test": 78,
+        "n_cleaved": 40,
+        "kl_bits": 0.759279277177429,
+        "pocket_3d_auc": 0.5381578947368421,
+        "pocket_3d_brier": 0.29927098407630826,
+        "seq_only_auc": 0.5605263157894738,
+        "delta_auc_3d_minus_seq": -0.022368421052631704
+      },
+      {
+        "held_out_genotype": "I138T_N171D_N176T",
+        "n_test": 148,
+        "n_cleaved": 74,
+        "kl_bits": 0.8127155013122596,
+        "pocket_3d_auc": 0.668553688823959,
+        "pocket_3d_brier": 0.26841483936949395,
+        "seq_only_auc": 0.7182249817384952,
+        "delta_auc_3d_minus_seq": -0.0496712929145362
+      },
+      {
+        "held_out_genotype": "L2F",
+        "n_test": 3139,
+        "n_cleaved": 1124,
+        "kl_bits": 2.588665201590235,
+        "pocket_3d_auc": 0.7083117720300592,
+        "pocket_3d_brier": 0.2925422345948121,
+        "seq_only_auc": 0.5838943687468541,
+        "delta_auc_3d_minus_seq": 0.12441740328320516
+      },
+      {
+        "held_out_genotype": "N176I",
+        "n_test": 374,
+        "n_cleaved": 248,
+        "kl_bits": 0.29307371069740895,
+        "pocket_3d_auc": 0.6851638504864311,
+        "pocket_3d_brier": 0.21391709458616648,
+        "seq_only_auc": 0.7580005120327701,
+        "delta_auc_3d_minus_seq": -0.07283666154633894
+      },
+      {
+        "held_out_genotype": "T146S_D148P_S153N_S170A_N177M",
+        "n_test": 287,
+        "n_cleaved": 188,
+        "kl_bits": 0.5315913088651575,
+        "pocket_3d_auc": 0.7886309907586504,
+        "pocket_3d_brier": 0.1649675801266252,
+        "seq_only_auc": 0.8214055448098001,
+        "delta_auc_3d_minus_seq": -0.03277455405114971
+      },
+      {
+        "held_out_genotype": "T17S_N68D_E107D_D127A_F132L_S135F_F162S_K229E",
+        "n_test": 419,
+        "n_cleaved": 223,
+        "kl_bits": 0.4566901477992842,
+        "pocket_3d_auc": 0.5324654525487325,
+        "pocket_3d_brier": 0.32283032376129656,
+        "seq_only_auc": 0.6453967237119063,
+        "delta_auc_3d_minus_seq": -0.11293127116317381
+      },
+      {
+        "held_out_genotype": "V209M_W211I_M218F",
+        "n_test": 226,
+        "n_cleaved": 136,
+        "kl_bits": 0.486378944157989,
+        "pocket_3d_auc": 0.8234477124183007,
+        "pocket_3d_brier": 0.17486430685565676,
+        "seq_only_auc": 0.7236928104575163,
+        "delta_auc_3d_minus_seq": 0.0997549019607844
+      },
+      {
+        "held_out_genotype": "WT",
+        "n_test": 518,
+        "n_cleaved": 402,
+        "kl_bits": 0.15850680124387434,
+        "pocket_3d_auc": 0.787613655858638,
+        "pocket_3d_brier": 0.1594041248122255,
+        "seq_only_auc": 0.6945445187853835,
+        "delta_auc_3d_minus_seq": 0.09306913707325448
+      }
+    ],
+    "mean_logo_pocket_3d_auc": 0.6829555925772127,
+    "mean_logo_seq_only_auc": 0.680779065321331
+  }
+}

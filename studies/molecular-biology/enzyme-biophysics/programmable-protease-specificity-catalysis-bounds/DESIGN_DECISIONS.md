@@ -1,0 +1,8 @@
+# Design Decisions and Audit Record
+
+- **Live problem selection:** All 12 Millennium Problems on `millenniumproblems.bio` were parsed programmatically (`fetched_live = True`). Problem #04 (*Improve Rubisco*) was flagged as completed; #08 (*Programmable proteases*) scored `12/12`.
+- **Anti-circularity & duplicate hygiene:** `2` conflicting `(Sequence, Protease)` label pairs in `HCV Table-S1A` (`39,252 -> 39,248`) were removed before splitting. Zero triple-mutant `R170K_A171T_D183A` rows entered `M0`/`M1`/`M2` fitting in Holdout 4A. Zero `Table-S8` yeast outcomes entered `d_min_oxyanion` computation in Module 3.
+- **Focused-library saturation correction:** In `TEV Table-S1B`, fixed `T...GT` flanks and a high baseline WT cleavage rate (`78%`) compress `D_KL(p_pos || p_bg)`. Both raw `D_KL` and artifact-free core `P6–P1'` Shannon information content (`15.73` vs `13.34` bits, `5.25×` sequence volume expansion) are reported transparently.
+- **PDB wild-type sequence audits:** Diagonal k-mer alignments automatically flagged `C151A` (`1LVB`), `C145A` (`7N89`), `H41A` (`2Q6G`), and `C184A` (`1T2W`), while exposing insertion-shifted residue numbering on `2PTC`/`1F1J`/`1EKB`.
+- **Storage discipline:** Raw PDBs, FASTAs, and Excel downloads live in `.cache_raw/` (gitignored), keeping the tracked repository compact (`< 30 MB`).
+- **Verification caveat:** Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology. Not experimental engineering validation, medical advice, or clinical guidance.

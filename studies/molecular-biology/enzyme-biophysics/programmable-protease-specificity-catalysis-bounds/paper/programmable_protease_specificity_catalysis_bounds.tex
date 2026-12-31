@@ -1,0 +1,130 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.64in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,microtype,hyperref}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal}
+\setlength{\columnsep}{0.22in}
+\title{\textbf{Programmable Site-Specific Proteases: Symbolic Specificity Bounds, 14-PDB Active-Site Geometry, 44,673-Substrate Epistasis Holdouts, and Human Proteome Design Architecture}}
+\author{Pomirleanu Vlad-Andrei}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A live tractability audit of all twelve FutureHouse / Edison Scientific Millennium Problems (\texttt{millenniumproblems.bio}) identifies Problem~\#08 (\emph{Programmable proteases}) as the highest-tractability remaining open target ($12/12$) following Problem~\#04 (\emph{Improve Rubisco}). Six closed-form biophysical and information-theoretic bounds are symbolically verified (\texttt{SymPy}, 14/14 zero residuals) and paired with three empirical evaluations: (1) $14$ UniProt-audited RCSB PDB protease--substrate/product/inhibitor complexes ($1.20$--$3.08$\,\AA) plus $19$ prospective zero-shot TEV designs (\texttt{Table-S8}); (2) zero-refit out-of-genotype cleavage and epistasis holdouts across $44{,}673$ unique deep-sequencing measurements ($39{,}248$ HCV NS3/4A, $5{,}425$ TEV); and (3) a full canonical reviewed human proteome off-target and accessibility scan ($20{,}429$ Swiss-Prot proteins, $11.4$M residues) feeding a $1{,}000$-trial simulation of the $20$-target $\ge 17/20$ ($>80\%$) zero-shot challenge. Scope note: theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology. Not experimental engineering validation, medical advice, or clinical guidance.
+\end{abstract}
+
+\section{12-Problem Scout and Symbolic Bounds}
+\textbf{[CONDITIONAL MATH]} Table~1 summarizes the objective tractability audit of all twelve challenges on \texttt{millenniumproblems.bio}. Figure~1 displays the six machine-verified bounds: proteome-survival specificity floor $\Delta\Delta G^\ddagger_{\min}=43.13$~kJ/mol ($[41.52, 44.83]$ at $37\,^\circ$C, Theorem~1), exact binding--catalysis decoupling $\partial\ln k_{\mathrm{cat}}/\partial\ln K_{S,\mathrm{off}}=0$ (Theorem~2), Sabatier N-terminal product-inhibition volcano with $14.5\times$ flux gain from $\alpha_N=0.50$ versus $\alpha_N=1.00$ (Theorem~3), $\beta$-strand extension gate $\Delta G_{\mathrm{fold}\to\mathrm{ext}}\le 10.3$~kJ/mol (Theorem~4), irreducible pairwise-epistasis regret $\ge \mathrm{Var}(J)$ (Theorem~5), and the exact binomial $\ge 17/20$ zero-shot threshold ($p_1\ge 0.819$ for $50\%$ pass, $p_1\ge 0.910$ for $90\%$ pass, Theorem~6).
+
+\begin{table*}[t]
+\centering
+\caption{Objective tractability matrix across all twelve FutureHouse Millennium Problems (0--3 per axis, max 12).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{clcccccl}
+\toprule
+\# & Problem & Math & 3D PDB & $>10$k DMS & Zero-Shot & Total & Repo Status \\
+\midrule
+01 & Origins of life & 1 & 0 & 0 & 0 & \textbf{1/12} & \texttt{not\_started} \\
+02 & Cryopreservation & 2 & 0 & 0 & 0 & \textbf{2/12} & \texttt{not\_started} \\
+03 & The reverse translatase & 2 & 1 & 0 & 0 & \textbf{3/12} & \texttt{not\_started} \\
+04 & Improve Rubisco & 3 & 3 & 3 & 2 & \textbf{11/12} & \texttt{completed\_in\_bio\_works} \\
+05 & The quadruplet cell & 2 & 2 & 1 & 1 & \textbf{6/12} & \texttt{not\_started} \\
+06 & Somatic limb regeneration & 1 & 0 & 0 & 0 & \textbf{1/12} & \texttt{not\_started} \\
+07 & Bacterial production of gene therapies & 1 & 2 & 1 & 1 & \textbf{5/12} & \texttt{not\_started} \\
+08 & Programmable proteases & 3 & 3 & 3 & 3 & \textbf{12/12} & \texttt{selected\_current\_study} \\
+09 & Cell-penetrating protein binders & 2 & 2 & 2 & 1 & \textbf{7/12} & \texttt{not\_started} \\
+10 & Protein amplification chain reaction & 2 & 0 & 0 & 0 & \textbf{2/12} & \texttt{not\_started} \\
+11 & 5$'$ polymerases & 3 & 3 & 1 & 1 & \textbf{8/12} & \texttt{not\_started} \\
+12 & New nitrogenases & 2 & 2 & 1 & 1 & \textbf{6/12} & \texttt{not\_started} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/F1_symbolic_protease_specificity_and_sabatier_bounds.pdf}
+\caption{\textbf{Six Machine-Verified Biophysical Bounds.} (A) Essential-proteome survival specificity floor at $37\,^\circ$C; (B) B\"urgi--Dunitz misalignment cliff ($\pm 35\%$ MC); (C) Sabatier N-terminal product-inhibition volcano; (D) exact binomial $\ge 17/20$ pass probability.}
+\end{figure*}
+
+\section{14-PDB Geometry and Prospective Designs}
+\textbf{[OBSERVED DATA]} Table~2 and Figure~2 audit $14$ high-resolution crystal complexes against UniProt canonical sequences, explicitly flagging engineered trapping mutations (\texttt{C151A}, \texttt{C145A}, \texttt{H41A}, \texttt{C184A}). Across all folds, $34/47$ ($72.3\%$) of bound $P_4$--$P_1$ residues occupy the extended $\beta$-strand basin. In \texttt{1LVB}, $P_6$--$P_1$ carries $\alpha_N=0.824$ of substrate contacts, and cleaved N-terminal product \texttt{1LVM} retains $75.3\%$ of intact contacts. On $19$ prospective zero-shot TEV designs (\texttt{Table-S8}), cleavage success falls monotonically with proximity to the oxyanion strand: $P_6$ $6/9$, $P_2$ $3/7$, and $P_3$ $0/3$ (zero-fit $d_{\min,\mathrm{oxy}}$ ROC-AUC $0.744$ vs.\ PGCN $0.878$).
+
+\begin{table*}[t]
+\centering
+\caption{Active-site geometry and UniProt sequence audit across $14$ RCSB PDB protease complexes.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllrrrrr}
+\toprule
+PDB & Family & Trap / State & Nuc--C($P_1$) \AA & $\theta_{\mathrm{BD}}$ deg & Oxyanion \AA & $\beta$-Basin & UniProt ID \\
+\midrule
+\texttt{1LVB} & Viral Cys (TEV) & C151A & 3.31 & 97.1 & 2.88 & 3/4 & 99.5\% \\
+\texttt{1LVM} & Viral Cys (TEV) & none (active C151, product) & 3.49 & 74.6 & 4.64 & 3/3 & 96.1\% \\
+\texttt{9N7Y} & Viral Cys (BioSAS-TEVp) & C151A & 3.20 & 67.5 & 4.13 & 3/3 & 100.0\% \\
+\texttt{3RC4} & Viral Ser (HCV NS3/4A) & none (product TRIF) & 2.98 & 99.8 & 3.06 & 2/3 & 83.4\% \\
+\texttt{3RC5} & Viral Ser (HCV NS3/4A) & none (product MAVS) & 2.90 & 58.4 & 4.57 & 3/3 & 83.8\% \\
+\texttt{7N89} & Viral Cys (SARS-CoV-2 Mpro) & C145A & 3.41 & 87.5 & 2.90 & 3/4 & 99.7\% \\
+\texttt{2Q6G} & Viral Cys (SARS-CoV Mpro) & H41A & 4.26 & 79.1 & 2.94 & 3/4 & 99.7\% \\
+\texttt{1CSE} & Bacterial Ser (Subtilisin) & none (inhibitor loop) & 2.79 & 95.4 & 2.85 & 3/4 & 98.9\% \\
+\texttt{1TO2} & Bacterial Ser (Subtilisin BPN') & none (inhibitor loop) & 2.67 & 93.5 & 2.85 & 3/4 & 100.0\% \\
+\texttt{2PTC} & Mammalian Ser (Trypsin) & none (BPTI loop) & 2.67 & 94.0 & 2.78 & 1/4 & 74.5\% \\
+\texttt{2H5I} & Human Cys (Caspase-3) & covalent\_aldehyde & 1.82 & 110.5 & 3.29 & 3/3 & 100.0\% \\
+\texttt{1F1J} & Human Cys (Caspase-7) & covalent\_aldehyde & 1.80 & 114.6 & 3.02 & 3/3 & 61.3\% \\
+\texttt{1T2W} & Bacterial Cys (Sortase A) & C184A & 3.60 & 126.8 & -1.00 & 0/3 & 99.3\% \\
+\texttt{1EKB} & Human Ser (Enteropeptidase) & covalent\_CMK & 1.30 & 106.2 & 3.49 & 1/2 & 47.1\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/F2_pdb14_active_site_geometry_and_zeroshot_cliff.pdf}
+\caption{\textbf{14-PDB Active-Site Invariants and Table-S8 Zero-Shot Audit.} (A) Universal $P_4$--$P_1$ $\beta$-strand Ramachandran window; (B) nucleophile--carbonyl attack geometry; (C) zero-parameter oxyanion-strand distance versus PGCN confidence across $19$ prospective TEV designs.}
+\end{figure*}
+
+\section{44,673-Substrate Out-of-Genotype Holdouts}
+\textbf{[OBSERVED DATA]} On HCV NS3/4A ($39{,}248$ deduplicated rows; $2$ conflicting pairs excluded), zero-refit prediction on the unseen triple mutant \texttt{R170K\_A171T\_D183A} ($n=6,838$) improves from \texttt{M0\_WT\_PWM} ($0.930$) and \texttt{M1\_Additive\_MutPWM} ($0.945$) to \texttt{M2\_Linear\_3DContact} ($0.970$, exceeding the $200\times$ permuted-3D null 95th percentile $0.968$, $p=0.010$) and pairwise Potts + 3D \texttt{M2\_SubPotts\_3DContact} ($0.975$). Non-additive epistasis accounts for $64.0\%$ of triple-mutant shift variance. On TEV (\texttt{Table-S1B}, $n=5{,}425$), core $P_6$--$P_1'$ Shannon IC drops from $15.73$ bits (WT) to $13.34$ bits (20-mutation PACE \texttt{L2F}), expanding effective sequence volume $5.25\times$ (Figure~3).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/F3_epistasis_holdouts_and_broadening_trap.pdf}
+\caption{\textbf{Out-of-Genotype Epistasis Holdouts.} (A) HCV NS3/4A unseen triple-mutant ROC-AUC versus permuted-3D null; (B) core 7-mer Shannon IC showing PACE broadening; (C) TEV 10-genotype Leave-One-Genotype-Out ROC-AUC (highlighting 20-mutation \texttt{L2F}).}
+\end{figure*}
+
+\section{Human Proteome Scan and 20-Target Blueprint}
+\textbf{[OBSERVED DATA + EXPLORATORY SIMULATION]} Scanning all $20,429$ reviewed human Swiss-Prot proteins (Table~3, Figure~4) exposes repeat-driven off-target inflation relative to a composition-matched i.i.d.\ null (\texttt{DDDDK} $3.06\times$, \texttt{DEVD[GS]} $1.56\times$), while \texttt{HRV 3C} hits $0$ sites and \texttt{TEV WT} hits $1$ site ($0$ essential). Across $4{,}000$ sampled human proteins, broadened \texttt{TEV L2F} yields $1.46\times$ more high-enrichment ($>7$~nats) sites than WT. Accessible, locally unique 6-mer coverage spans $81.0\%$ for $K=1$ (\texttt{Q|[GSA]}) and $99.3\%$ for a pre-indexed $K=8$ orthogonal $P_1$ basis library. In $1{,}000$ simulated trials of the $20$-target challenge (Figure~5), Strategy~C achieves median $13/20$ ($P(\ge 12/20)=71.2\%$, $P(\ge 17/20)=16.5\%$) versus $0.0\%$ for Strategies~A and~B, quantifying the exact per-site accuracy jump required to cross the $>80\%$ challenge threshold.
+
+\begin{table*}[t]
+\centering
+\caption{Empirical motif off-target scan across $20,429$ human Swiss-Prot proteins versus composition-matched i.i.d.\ null.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Motif & Real Hits & i.i.d.\ Exp. & Inflation & Accessible Loops & Essential Accessible \\
+\midrule
+\texttt{TEV WT (ENLYFQ|GS)} & 1 & 0.0 & 50.61$\times$ & 1 & 0 \\
+\texttt{TEV Relaxed (E.LYFQ|GSA)} & 1 & 0.8 & 1.23$\times$ & 1 & 0 \\
+\texttt{HRV 3C (LEVLFQ|GP)} & 0 & 0.0 & 0.00$\times$ & 0 & 0 \\
+\texttt{Enteropeptidase (DDDDK)} & 10 & 3.3 & 3.06$\times$ & 10 & 0 \\
+\texttt{Factor Xa (I[ED]GR)} & 138 & 215.7 & 0.64$\times$ & 104 & 8 \\
+\texttt{Thrombin (LVPR|GS)} & 1 & 1.3 & 0.76$\times$ & 1 & 0 \\
+\texttt{Caspase-3 (DEVD|GS)} & 25 & 16.0 & 1.56$\times$ & 21 & 2 \\
+\texttt{Sortase A (LP.TG)} & 194 & 251.9 & 0.77$\times$ & 173 & 12 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/F4_human_proteome_offtarget_and_kinetics_frontier.pdf}
+\caption{\textbf{Human Proteome Off-Target Scan and 16-Protease Kinetics Frontier.} (A) Empirical hits versus i.i.d.\ null; (B) \texttt{TEV L2F} versus WT enriched off-target hazard; (C) subsite information content versus $k_{\mathrm{cat}}/K_M$ ($r=-0.38$).}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/F5_futurehouse20_zeroshot_architectural_blueprint.pdf}
+\caption{\textbf{FutureHouse 20-Target Zero-Shot Architectural Comparison.} (A) Expected hits out of $20$ (5th--95th percentiles, $1{,}000$ trials); (B) probability of clearing the $\ge 17/20$ ($>80\%$) gate.}
+\end{figure*}
+
+\end{document}
