@@ -1,0 +1,759 @@
+{
+  "module": "module2_global_kinetics_pareto",
+  "dataset_counts": {
+    "total_S4_rows": 523,
+    "qc_use1_rows": 470,
+    "mutant_rows_total": 71,
+    "wt_paired_vC_S_records": 260,
+    "wt_paired_vC_S_species": 211,
+    "S2_merged_rows": 399,
+    "clade_counts_species": {
+      "Form IB: C3 plants": 140,
+      "Form IB: C4/CAM plants": 30,
+      "Form ID: Red algae/diatoms": 22,
+      "Form IB: Cyanobacteria": 8,
+      "Form II/III": 3,
+      "Form II": 3,
+      "Form IA/IC: Bacteria": 2,
+      "Form III": 2,
+      "Form IB: Green algae": 1
+    }
+  },
+  "benchmarks": {
+    "Galdieria_partita": {
+      "S_CO": 238.0,
+      "kcat_C": 1.6,
+      "n_rows": 1
+    },
+    "Galdieria_sulfuraria": {
+      "S_CO": 166.0,
+      "kcat_C": 1.2,
+      "n_rows": 2
+    },
+    "Zea_mays": {
+      "S_CO_median": 78.3,
+      "kcat_C_median": 4.1,
+      "kcat_C_values": [
+        4.05,
+        4.4,
+        4.1
+      ],
+      "S_CO_values": [
+        78.0,
+        78.6,
+        74.9,
+        78.0,
+        96.4,
+        87.3
+      ],
+      "n_rows": 6
+    },
+    "target_millennium4": {
+      "S_CO": 238.0,
+      "kcat_C": 4.1
+    },
+    "ddG_gap_from_Gp_kJ": 2.332657276456111,
+    "ddG_gap_from_Gp_kcal": 0.5575184695162789,
+    "ddG_gap_from_Zm_kJ": 2.75591372096945,
+    "ddG_gap_from_Zm_kcal": 0.6586791876122012,
+    "ddG_gap_from_GWS1B_kJ": 7.857514351704822
+  },
+  "models_record_level": {
+    "label": "record_level_QC_WT",
+    "n": 260,
+    "n_clades": 9,
+    "M0_constant": {
+      "sse": 12.411689771072306,
+      "aic": -788.9311485440716,
+      "bic": -785.370466913056,
+      "r2": 0.0
+    },
+    "M1_savir_powerlaw": {
+      "intercept": 0.6458963025791074,
+      "gamma": 0.06928263901729366,
+      "se_gamma": 0.04071424952832844,
+      "r": -0.10535241947353635,
+      "p": 0.09001996552948639,
+      "sse": 12.273930784374041,
+      "aic": -789.8330572305798,
+      "bic": -782.7116939685487,
+      "r2": 0.011099132288927893,
+      "spearman_rho": -0.3582593557731376,
+      "spearman_p": 2.7225336570061458e-09
+    },
+    "M2_theorem2_saturating": {
+      "k_ceil": 4.895482769201945,
+      "S_star": 125.95038782043056,
+      "gamma": 2.297920770137717,
+      "sse": 10.452025551347532,
+      "aic": -829.6103180679789,
+      "bic": -818.9282731749323,
+      "r2": 0.15788859179288595,
+      "delta_aic_vs_M1": -39.777260837399126,
+      "delta_bic_vs_M1": -36.216579206383585
+    },
+    "M3_clade_only": {
+      "k_params": 9,
+      "sse": 7.639670544002405,
+      "aic": -899.1050593327155,
+      "bic": -867.0589246535758,
+      "r2": 0.3844778039966772
+    },
+    "M3_clade_plus_within_slope": {
+      "k_params": 10,
+      "gamma_within": 0.8940887660040557,
+      "sse": 6.730299522246693,
+      "aic": -930.0561155318496,
+      "bic": -894.4492992216943,
+      "r2": 0.45774510591354967,
+      "delta_aic_vs_M1": -140.22305830126982,
+      "delta_aic_vs_M2": -100.44579746387069,
+      "delta_aic_vs_clade_only": -30.951056199134086,
+      "partial_F_within_slope": 33.77899522710053,
+      "partial_p_within_slope": 1.8738510388735636e-08
+    },
+    "Form_I_only_powerlaw": {
+      "n": 260,
+      "intercept": 0.6458963025791074,
+      "gamma": 0.06928263901729366,
+      "r": -0.10535241947353635,
+      "p": 0.09001996552948639
+    },
+    "loco_cv": {
+      "clades": [
+        "Form IA/IC: Bacteria",
+        "Form IB: C3 plants",
+        "Form IB: C4/CAM plants",
+        "Form IB: Cyanobacteria",
+        "Form ID: Red algae/diatoms",
+        "Form II",
+        "Form II/III"
+      ],
+      "M1_mean_mse": 0.2910701105722523,
+      "M2_mean_mse": 0.12926278974568858,
+      "M1_mse_by_clade": {
+        "Form IA/IC: Bacteria": 0.10314356188923499,
+        "Form IB: C3 plants": 0.01913405294912693,
+        "Form IB: C4/CAM plants": 0.02634099055995222,
+        "Form IB: Cyanobacteria": 0.20940326972105786,
+        "Form ID: Red algae/diatoms": 0.08497066516735709,
+        "Form II": 0.08535384235984322,
+        "Form II/III": 1.5091443913591938
+      },
+      "M2_mse_by_clade": {
+        "Form IA/IC: Bacteria": 0.07154676477426966,
+        "Form IB: C3 plants": 0.01507713608053152,
+        "Form IB: C4/CAM plants": 0.016739345940667064,
+        "Form IB: Cyanobacteria": 0.15369532469149563,
+        "Form ID: Red algae/diatoms": 0.06499683858403911,
+        "Form II": 0.040245879307365624,
+        "Form II/III": 0.5425382388414515
+      }
+    },
+    "within_clade_regressions": {
+      "Form IB: C3 plants": {
+        "n": 165,
+        "gamma_slope": 0.050145759390095995,
+        "se": 0.2162563788844163,
+        "r": -0.018159331846858195,
+        "p_pearson": 0.8169212480787843,
+        "spearman_rho": 0.0034415596570689672,
+        "p_spearman": 0.9650066869084959,
+        "S_range": [
+          77.9,
+          121.0
+        ],
+        "vC_range": [
+          1.4,
+          5.8
+        ]
+      },
+      "Form IB: C4/CAM plants": {
+        "n": 36,
+        "gamma_slope": 1.230583204121932,
+        "se": 0.5247654053267501,
+        "r": -0.37312314501860244,
+        "p_pearson": 0.02500231335560668,
+        "spearman_rho": -0.37113601544321007,
+        "p_spearman": 0.025847524800345054,
+        "S_range": [
+          69.9,
+          107.0
+        ],
+        "vC_range": [
+          2.1,
+          7.1
+        ]
+      },
+      "Form IB: Cyanobacteria": {
+        "n": 14,
+        "gamma_slope": 1.001883492354127,
+        "se": 0.8256363213314882,
+        "r": -0.3306010659498098,
+        "p_pearson": 0.2482955622710652,
+        "spearman_rho": -0.11283296297199523,
+        "p_spearman": 0.7009406426946774,
+        "S_range": [
+          41.0,
+          82.1
+        ],
+        "vC_range": [
+          2.57,
+          14.4
+        ]
+      },
+      "Form ID: Red algae/diatoms": {
+        "n": 26,
+        "gamma_slope": 0.5744037914071132,
+        "se": 0.2604783335104227,
+        "r": -0.4104649174603035,
+        "p_pearson": 0.03726661192394656,
+        "spearman_rho": -0.3865276174389387,
+        "p_spearman": 0.05111011312176767,
+        "S_range": [
+          57.0,
+          238.0
+        ],
+        "vC_range": [
+          0.78,
+          3.7
+        ]
+      },
+      "Form II": {
+        "n": 6,
+        "gamma_slope": 1.1189033935258794,
+        "se": 0.7979450818527488,
+        "r": -0.5740752085273304,
+        "p_pearson": 0.23348397318643663,
+        "spearman_rho": -0.7142857142857143,
+        "p_spearman": 0.11078717201166179,
+        "S_range": [
+          7.6,
+          13.3
+        ],
+        "vC_range": [
+          3.5,
+          12.3
+        ]
+      },
+      "Form II/III": {
+        "n": 5,
+        "gamma_slope": 5.0045709874152235,
+        "se": 2.186170175670208,
+        "r": -0.7974589123560385,
+        "p_pearson": 0.10603475155379764,
+        "spearman_rho": -0.6315789473684211,
+        "p_spearman": 0.25308042455441604,
+        "S_range": [
+          1.08,
+          1.3
+        ],
+        "vC_range": [
+          0.6,
+          2.0
+        ]
+      }
+    }
+  },
+  "models_species_level": {
+    "label": "species_median_QC_WT",
+    "n": 211,
+    "n_clades": 9,
+    "M0_constant": {
+      "sse": 7.334725646058971,
+      "aic": -706.7992445819747,
+      "bic": -703.4473864484986,
+      "r2": 0.0
+    },
+    "M1_savir_powerlaw": {
+      "intercept": 0.7623427287175196,
+      "gamma": 0.12882447813822548,
+      "se_gamma": 0.04375200630610065,
+      "r": -0.19957286588632794,
+      "p": 0.0036017625351379874,
+      "sse": 7.042588446658364,
+      "aic": -713.37517665193,
+      "bic": -706.6714603849779,
+      "r2": 0.03982932879808199,
+      "spearman_rho": -0.34806302345516155,
+      "spearman_p": 2.1137682989082533e-07
+    },
+    "M2_theorem2_saturating": {
+      "k_ceil": 5.486371487786883,
+      "S_star": 114.40082171094674,
+      "gamma": 2.047162287960938,
+      "sse": 5.725155106044941,
+      "aic": -755.0745717368468,
+      "bic": -745.0189973364186,
+      "r2": 0.21944522776784026,
+      "delta_aic_vs_M1": -41.69939508491677,
+      "delta_bic_vs_M1": -38.3475369514407
+    },
+    "M3_clade_only": {
+      "k_params": 9,
+      "sse": 3.7909771069386036,
+      "aic": -830.058444843745,
+      "bic": -799.8917216424603,
+      "r2": 0.48314670651989045
+    },
+    "M3_clade_plus_within_slope": {
+      "k_params": 10,
+      "gamma_within": 0.6807000071060303,
+      "sse": 3.3906160569884065,
+      "aic": -851.6086116833584,
+      "bic": -818.0900303485977,
+      "r2": 0.5377310317243806,
+      "delta_aic_vs_M1": -138.23343503142837,
+      "delta_aic_vs_M2": -96.5340399465116,
+      "delta_aic_vs_clade_only": -21.55016683961344,
+      "partial_F_within_slope": 23.733908436529525,
+      "partial_p_within_slope": 2.238279313756531e-06
+    },
+    "Form_I_only_powerlaw": {
+      "n": 211,
+      "intercept": 0.7623427287175196,
+      "gamma": 0.12882447813822548,
+      "r": -0.19957286588632794,
+      "p": 0.0036017625351379874
+    },
+    "loco_cv": {
+      "clades": [
+        "Form IB: C3 plants",
+        "Form IB: C4/CAM plants",
+        "Form IB: Cyanobacteria",
+        "Form ID: Red algae/diatoms"
+      ],
+      "M1_mean_mse": 0.07796167569674373,
+      "M2_mean_mse": 0.0552079582087985,
+      "M1_mse_by_clade": {
+        "Form IB: C3 plants": 0.01593323990062596,
+        "Form IB: C4/CAM plants": 0.028014295903259864,
+        "Form IB: Cyanobacteria": 0.19790504505407303,
+        "Form ID: Red algae/diatoms": 0.06999412192901606
+      },
+      "M2_mse_by_clade": {
+        "Form IB: C3 plants": 0.014228576232383222,
+        "Form IB: C4/CAM plants": 0.01745255409886044,
+        "Form IB: Cyanobacteria": 0.13439637832343615,
+        "Form ID: Red algae/diatoms": 0.05475432418051421
+      }
+    },
+    "within_clade_regressions": {
+      "Form IB: C3 plants": {
+        "n": 140,
+        "gamma_slope": 0.031961648928823354,
+        "se": 0.2588555225833594,
+        "r": -0.010510132972404515,
+        "p_pearson": 0.9019122637044145,
+        "spearman_rho": -0.003207313249900793,
+        "p_spearman": 0.9699991907382475,
+        "S_range": [
+          77.9,
+          121.0
+        ],
+        "vC_range": [
+          1.7,
+          5.8
+        ]
+      },
+      "Form IB: C4/CAM plants": {
+        "n": 30,
+        "gamma_slope": 1.3502811481474348,
+        "se": 0.5734008969898824,
+        "r": -0.4065832177047106,
+        "p_pearson": 0.025771481475924604,
+        "spearman_rho": -0.418697832309385,
+        "p_spearman": 0.0212897926726309,
+        "S_range": [
+          69.9,
+          107.0
+        ],
+        "vC_range": [
+          2.1,
+          7.1
+        ]
+      },
+      "Form IB: Cyanobacteria": {
+        "n": 8,
+        "gamma_slope": 2.0431848757328304,
+        "se": 0.6049719001104671,
+        "r": -0.8095043483445771,
+        "p_pearson": 0.014907002995876644,
+        "spearman_rho": -0.7185757571479554,
+        "p_spearman": 0.04462261002441921,
+        "S_range": [
+          43.0,
+          82.1
+        ],
+        "vC_range": [
+          2.65,
+          14.4
+        ]
+      },
+      "Form ID: Red algae/diatoms": {
+        "n": 22,
+        "gamma_slope": 0.6052522355963716,
+        "se": 0.2539148127686028,
+        "r": -0.4703643973825056,
+        "p_pearson": 0.027165092995296375,
+        "spearman_rho": -0.49179895720239825,
+        "p_spearman": 0.020085831053881956,
+        "S_range": [
+          57.0,
+          238.0
+        ],
+        "vC_range": [
+          0.83,
+          3.7
+        ]
+      }
+    }
+  },
+  "quantile_frontiers_record_level": {
+    "q90": {
+      "linear_powerlaw": {
+        "intercept": 2.357384934870306,
+        "gamma": 0.8522718819128918,
+        "gamma_boot_p05_p95": [
+          0.4783524964961866,
+          1.1440138548890415
+        ],
+        "pred_kcat_at_S_Gp": 2.1473123364960554,
+        "pred_kcat_at_S_Gp_boot_p05_p95": [
+          1.6000008735874673,
+          3.127462841533433
+        ],
+        "maize_over_frontier_ratio": 1.9093635938823432,
+        "ddG_excess_kJ_mol": 1.6033150122645794,
+        "ddG_excess_kcal_mol": 0.3832014847668689,
+        "ddG_excess_boot_p05_p95_kJ": [
+          0.6712145382675311,
+          2.3326559229653605
+        ],
+        "pred_kcat_at_S10_GWS1B": 31.99727935440619
+      },
+      "theorem2_saturating": {
+        "k_ceil": 23.78412869889165,
+        "S_star": 39.063692165027724,
+        "gamma": 1.544360433301967,
+        "pred_kcat_at_S_Gp": 1.375305909754015,
+        "maize_over_frontier_ratio": 2.9811549350015656,
+        "ddG_excess_kJ_mol": 2.707791505172388,
+        "ddG_excess_kcal_mol": 0.6471777020010487,
+        "pred_kcat_at_S10_GWS1B": 21.19941404912237
+      }
+    },
+    "q95": {
+      "linear_powerlaw": {
+        "intercept": 2.732365424450856,
+        "gamma": 1.0210835719376345,
+        "gamma_boot_p05_p95": [
+          0.573346512489746,
+          1.1798530202662065
+        ],
+        "pred_kcat_at_S_Gp": 2.02153719346009,
+        "pred_kcat_at_S_Gp_boot_p05_p95": [
+          1.7110697201688196,
+          3.1410493407672724
+        ],
+        "maize_over_frontier_ratio": 2.028159567513267,
+        "ddG_excess_kJ_mol": 1.7529418224003952,
+        "ddG_excess_kcal_mol": 0.4189631506693105,
+        "ddG_excess_boot_p05_p95_kJ": [
+          0.6604696154538986,
+          2.1662817954519396
+        ],
+        "pred_kcat_at_S10_GWS1B": 51.43773687387932
+      },
+      "theorem2_saturating": {
+        "k_ceil": 23.77462708271017,
+        "S_star": 41.643371466357,
+        "gamma": 1.5081763385168083,
+        "pred_kcat_at_S_Gp": 1.5999999613340623,
+        "maize_over_frontier_ratio": 2.5625000619259173,
+        "ddG_excess_kJ_mol": 2.332657336363111,
+        "ddG_excess_kcal_mol": 0.5575184838343955,
+        "pred_kcat_at_S10_GWS1B": 21.297520958569443
+      }
+    }
+  },
+  "quantile_frontiers_species_level": {
+    "q90": {
+      "linear_powerlaw": {
+        "intercept": 2.1737736027568606,
+        "gamma": 0.7566462219710065,
+        "gamma_boot_p05_p95": [
+          0.4706084350913454,
+          1.1884251289767926
+        ],
+        "pred_kcat_at_S_Gp": 2.3743548593447716,
+        "pred_kcat_at_S_Gp_boot_p05_p95": [
+          1.5999636327274003,
+          3.369791589529816
+        ],
+        "maize_over_frontier_ratio": 1.7267848501514378,
+        "ddG_excess_kJ_mol": 1.3541580697129318,
+        "ddG_excess_kcal_mol": 0.32365154629850185,
+        "ddG_excess_boot_p05_p95_kJ": [
+          0.48621290339629203,
+          2.332713622662938
+        ],
+        "pred_kcat_at_S10_GWS1B": 26.129276270132657
+      },
+      "theorem2_saturating": {
+        "k_ceil": 24.43901305009439,
+        "S_star": 33.10099306230155,
+        "gamma": 1.3476276573577362,
+        "pred_kcat_at_S_Gp": 1.599987297449948,
+        "maize_over_frontier_ratio": 2.562520344089331,
+        "ddG_excess_kJ_mol": 2.332676957206575,
+        "ddG_excess_kcal_mol": 0.5575231733285313,
+        "pred_kcat_at_S10_GWS1B": 20.378194668312204
+      }
+    },
+    "q95": {
+      "linear_powerlaw": {
+        "intercept": 2.5414001273201468,
+        "gamma": 0.9087904408758555,
+        "gamma_boot_p05_p95": [
+          0.4461782778663143,
+          1.2897052321528932
+        ],
+        "pred_kcat_at_S_Gp": 2.4076297814526,
+        "pred_kcat_at_S_Gp_boot_p05_p95": [
+          1.6001417035246257,
+          3.57938102995807
+        ],
+        "maize_over_frontier_ratio": 1.7029196231018287,
+        "ddG_excess_kJ_mol": 1.319658404982804,
+        "ddG_excess_kcal_mol": 0.31540592853317495,
+        "ddG_excess_boot_p05_p95_kJ": [
+          0.3366351382204446,
+          2.332437738091596
+        ],
+        "pred_kcat_at_S10_GWS1B": 42.91505628366557
+      },
+      "theorem2_saturating": {
+        "k_ceil": 23.656769173331934,
+        "S_star": 44.013589793892976,
+        "gamma": 1.5544770325462225,
+        "pred_kcat_at_S_Gp": 1.6000190236075729,
+        "maize_over_frontier_ratio": 2.562469532865743,
+        "ddG_excess_kJ_mol": 2.332627802440255,
+        "ddG_excess_kcal_mol": 0.5575114250574223,
+        "pred_kcat_at_S10_GWS1B": 21.508137747755498
+      }
+    }
+  },
+  "pareto_nondominated_species": [
+    {
+      "species": "Archaeoglobus fulgidus",
+      "clade": "Form III",
+      "S": 4.0,
+      "kcat_C": 23.1
+    },
+    {
+      "species": "Synechococcus elongatus PCC 7942",
+      "clade": "Form IB: Cyanobacteria",
+      "S": 43.0,
+      "kcat_C": 14.4
+    },
+    {
+      "species": "Synechococcus 7002",
+      "clade": "Form IB: Cyanobacteria",
+      "S": 52.0,
+      "kcat_C": 13.4
+    },
+    {
+      "species": "Cyanobium PCC7001",
+      "clade": "Form IB: Cyanobacteria",
+      "S": 55.0,
+      "kcat_C": 9.8
+    },
+    {
+      "species": "Eragrostis tef",
+      "clade": "Form IB: C4/CAM plants",
+      "S": 89.0,
+      "kcat_C": 7.1
+    },
+    {
+      "species": "Arctagrostis latifolia",
+      "clade": "Form IB: C3 plants",
+      "S": 105.0,
+      "kcat_C": 5.8
+    },
+    {
+      "species": "Puccinellia maritima",
+      "clade": "Form IB: C3 plants",
+      "S": 106.0,
+      "kcat_C": 5.4
+    },
+    {
+      "species": "Festuca gigantea",
+      "clade": "Form IB: C3 plants",
+      "S": 108.0,
+      "kcat_C": 5.1
+    },
+    {
+      "species": "Chenopodium murale",
+      "clade": "Form IB: C3 plants",
+      "S": 109.0,
+      "kcat_C": 4.4
+    },
+    {
+      "species": "Poa palustris",
+      "clade": "Form IB: C3 plants",
+      "S": 112.0,
+      "kcat_C": 4.2
+    },
+    {
+      "species": "Phaeodactylum tricornutum",
+      "clade": "Form ID: Red algae/diatoms",
+      "S": 113.0,
+      "kcat_C": 3.4
+    },
+    {
+      "species": "Phaeodactylum tricornutum (CS-29)",
+      "clade": "Form ID: Red algae/diatoms",
+      "S": 116.0,
+      "kcat_C": 3.3
+    },
+    {
+      "species": "Griffithsia monilis",
+      "clade": "Form ID: Red algae/diatoms",
+      "S": 167.0,
+      "kcat_C": 2.6
+    },
+    {
+      "species": "Galdieria partita Tokara",
+      "clade": "Form ID: Red algae/diatoms",
+      "S": 238.0,
+      "kcat_C": 1.6
+    }
+  ],
+  "post2019_GWS1B_check": {
+    "source": "Davidi 2020 (EMBO J, 2x dilution note PMC7507306) & McDonald 2025 (PNAS PMC12260525)",
+    "reported_kcat_C_2025": 25.8,
+    "reported_S_CO_approx": 10.0,
+    "savir_species_pred_at_S10": 4.3004930543289195,
+    "thm2_species_pred_at_S10": 5.449255506772958,
+    "formI_only_pred_at_S10": 4.3004930543289195
+  },
+  "brenda_context": {
+    "n_brenda_rows": 13008,
+    "n_valid_kcat": 4883,
+    "median_enzyme_kcat_s1": 10.6,
+    "rubisco_median_kcat_s1": 3.3,
+    "rubisco_percentile_in_brenda": 33.77022322342822
+  },
+  "species_table_top": [
+    {
+      "species": "Galdieria partita Tokara",
+      "vC": 1.6,
+      "S": 238.0,
+      "KC": 6.6,
+      "KO": null,
+      "clade": "Form ID: Red algae/diatoms",
+      "n_records": 1
+    },
+    {
+      "species": "Cyanidium caldarium",
+      "vC": 1.3,
+      "S": 225.0,
+      "KC": 6.7,
+      "KO": null,
+      "clade": "Form ID: Red algae/diatoms",
+      "n_records": 1
+    },
+    {
+      "species": "Griffithsia monilis",
+      "vC": 2.6,
+      "S": 167.0,
+      "KC": 9.3,
+      "KO": null,
+      "clade": "Form ID: Red algae/diatoms",
+      "n_records": 2
+    },
+    {
+      "species": "Galdieria sulfuraria",
+      "vC": 1.2,
+      "S": 166.0,
+      "KC": 3.3,
+      "KO": 374.0,
+      "clade": "Form ID: Red algae/diatoms",
+      "n_records": 2
+    },
+    {
+      "species": "Porphyridium purpureum",
+      "vC": 1.4,
+      "S": 144.0,
+      "KC": 22.0,
+      "KO": null,
+      "clade": "Form ID: Red algae/diatoms",
+      "n_records": 1
+    },
+    {
+      "species": "Porphyridium cruenteum",
+      "vC": 1.59,
+      "S": 129.0,
+      "KC": 22.0,
+      "KO": 1570.0,
+      "clade": "Form ID: Red algae/diatoms",
+      "n_records": 1
+    },
+    {
+      "species": "Pavlova lutheri",
+      "vC": 2.5,
+      "S": 125.0,
+      "KC": 14.5,
+      "KO": 1150.0,
+      "clade": "Form ID: Red algae/diatoms",
+      "n_records": 1
+    },
+    {
+      "species": "Limonium retusum",
+      "vC": 2.1,
+      "S": 121.0,
+      "KC": 7.1,
+      "KO": 396.0,
+      "clade": "Form IB: C3 plants",
+      "n_records": 1
+    },
+    {
+      "species": "Limonium gymnesicum",
+      "vC": 2.4,
+      "S": 121.0,
+      "KC": 8.2,
+      "KO": 388.0,
+      "clade": "Form IB: C3 plants",
+      "n_records": 1
+    },
+    {
+      "species": "Phaeodactylum tricornutum (CS-29)",
+      "vC": 3.3,
+      "S": 116.0,
+      "KC": 41.0,
+      "KO": 664.0,
+      "clade": "Form ID: Red algae/diatoms",
+      "n_records": 1
+    },
+    {
+      "species": "Limonium ejulabilis",
+      "vC": 2.0,
+      "S": 116.0,
+      "KC": 7.6,
+      "KO": 415.0,
+      "clade": "Form IB: C3 plants",
+      "n_records": 1
+    },
+    {
+      "species": "Phaeodactylum tricornutum",
+      "vC": 3.4,
+      "S": 113.0,
+      "KC": 27.9,
+      "KO": 467.0,
+      "clade": "Form ID: Red algae/diatoms",
+      "n_records": 2
+    }
+  ]
+}
