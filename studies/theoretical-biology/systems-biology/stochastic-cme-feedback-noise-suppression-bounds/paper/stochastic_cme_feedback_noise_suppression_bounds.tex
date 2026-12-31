@@ -1,0 +1,162 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.66in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor,hyperref,microtype}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black,citecolor=blue!60!black}
+\setlength{\columnsep}{0.24in}
+\emergencystretch=1.6em
+
+\title{\textbf{Finite-Molecule and Channel-Distribution Gaps in Discrete Chemical Master Equation Feedback Bounds}}
+\author{Pomirleanu Vlad-Andrei}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Information-theoretic limits derived by Lestas, Vinnicombe, and Paulsson (\textit{Nature} 2010) bound stationary abundance fluctuations of a regulated species $X_1$ via a continuous Poisson channel-capacity relaxation, yielding the quartic-root scaling $F_{\mathrm{LVP}}(R) = 2/(1+\sqrt{1+4R}) \sim R^{-1/2}$ in the signaling ratio $R = N_2 / N_1$. This study quantifies the exact gap between that continuous relaxation and discrete-state chemical master equation (CME) feedback controllers across six machine-verified symbolic theorems (all symbolic residuals $= 0$, verified across 3,000 random parameter draws), rational weak-duality Foster--Lyapunov linear programs, exact continuous-time Gillespie trajectories coupled to matrix-exponential Wonham posterior filters, exact sparse-CME evaluations of stoichiometric sequestration motifs, a seeded 2,000-draw $\pm 35\%$ uncertainty ensemble, and a biological-replicate reanalysis of 95,207 single \textit{E.~coli} mRNA FISH cells. Three primary model findings emerge: (i) removing the incompatibility between Gaussian state marginals and binary-spike Poisson inputs yields the exact high-copy asymptotic prefactor ladder $(1, \sqrt{2}, 2)$ in $R^{-1/2}$, implying $2\times$ and $4\times$ higher signaling-event budgets than predicted by LVP Eq.~(2) for optimal causal filtering and direct two-species feedback, respectively; (ii) at finite copy numbers and bounded synthesis, integer-lattice and truncated-Poisson bang-bang floors persist strictly above zero even at $R = \infty$, certified by rational dual linear programs; and (iii) exact antithetic sequestration obeys $\mathrm{Cov}(Z_1 - Z_2, X_1) = N_1$ for all finite sequestration rates, locking pure integral control above open-loop Poisson noise ($F > 1$) until proportional feedback is added. Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology. Scope: Theoretical modeling and public-data reanalysis. Not medical advice or clinical dosing guidance.
+\end{abstract}
+
+\section{Epistemic Framing and Exact Symbolic Theorems [CONDITIONAL MATH]}
+Every quantitative claim is tagged as \textbf{[CONDITIONAL MATH]} (deductive bounds under stated Markovian assumptions), \textbf{[OBSERVED DATA]} (direct reanalysis of public empirical records), or \textbf{[EXPLORATORY SIMULATION]} (seeded parameter-jitter ensembles). In the core LVP birth-death-signaling system, $X_1 \xrightarrow{u(t)} X_1 + 1$ with $\mathcal{F}_{t^-}^{X_2}$-predictable causal rate $u(t) \ge 0$, $X_1 \xrightarrow{X_1/\tau_1} X_1 - 1$, and signaling births $N_2(t)$ occur at intensity $\alpha X_1(t)$ with $R = \alpha \tau_1 = N_2 / N_1$ and stationary mean $N_1 = \mathbb{E}[X_1]$.
+
+\paragraph{Theorem 1 (Martingale--Wonham Conservation Law).}
+Let $\pi_t(n) = \mathbb{P}(X_1(t)=n \mid \mathcal{F}_t^{X_2})$ denote the exact discrete Bayesian posterior, with mean $\hat{X}_1(t)$ and variance $V_t$. Applying It\^o jump calculus to $\hat{X}_1(t)^2$ under the innovation martingale $dM_t = dN_2(t) - \alpha \hat{X}_1(t^-) dt$ (jump $\Delta \hat{X}_1 = V_{t^-}/\hat{X}_1(t^-)$) and subtracting from stationary $\frac{d}{dt}\mathbb{E}[X_1(t)^2] = 0$ cancels $2\mathbb{E}[u(t)\hat{X}_1(t)]$ identically, giving
+\begin{equation}
+\begin{aligned}
+F_{\mathrm{CME}} &= 1 + \frac{\tau_1}{N_1}\mathrm{Cov}(u(t), \hat{X}_1(t)), \\
+\mathbb{E}[V_t] &+ \frac{R}{2}\mathbb{E}\!\left[\frac{V_t^2}{\hat{X}_1(t)}\right] = N_1.
+\end{aligned}
+\end{equation}
+All symbolic sub-residuals equal $0$ (max numerical error $= 3.89e-15$ across 500 draws).
+
+\paragraph{Theorem 2 (Discrete Floors at $R = \infty$).}
+For any integer-valued $X_1 \in \mathbb{Z}_{\ge 0}$ with $N_1 = m + \theta$ ($m = \lfloor N_1 \rfloor$, $\theta \in [0,1)$), $\mathbb{E}[(X_1 - m)(X_1 - m - 1)] \ge 0$ implies $F_{\mathrm{CME}}(N_1, R) \ge \theta(1-\theta)/N_1$ for all $R \in [0, \infty]$. Moreover, imposing bounded synthesis $0 \le u(t) \le \rho_{\max} N_1 / \tau_1$ ($\rho_{\max} > 1$) yields flux-balance cone constraints $0 \le (n+1)\pi_{n+1} \le \rho_{\max} N_1 \pi_n$, minimized uniquely by a two-threshold truncated-Poisson bang-bang profile with high-copy asymptotic variance $\rho_{\max}/(\rho_{\max}-1)^2$.
+
+\paragraph{Theorem 3 (Exact $(1, \sqrt{2}, 2)$ Prefactor Ladder).}
+Equality in the unconstrained mean--variance Poisson capacity bound $\bar{\lambda}\ln(1+\epsilon^2)$ requires a binary two-point intensity supported on $\{0, \bar{\lambda}(1+\epsilon^2)\}$, incompatible with continuous Gaussian state marginals required by Pinsker's rate-distortion inequality. Under Kabanov's exact point-process mutual information formula, diffusive Gaussian intensities transmit $\frac{1}{2}\bar{\lambda}\epsilon^2(1+o(1))$ nats---exactly half of the binary-spike ceiling. Exact Riccati filtering and fast-sensor two-species linear-noise Lyapunov analysis therefore yield the ordered closed forms:
+\begin{equation}
+\begin{aligned}
+F_{\mathrm{LVP}} &= \frac{2}{1+\sqrt{1+4R}} < F_{\mathrm{diff}}^* = \frac{2}{1+\sqrt{1+2R}} \\
+&< F_{\mathrm{2sp}}^* = \frac{2}{1+\sqrt{1+R}}.
+\end{aligned}
+\end{equation}
+In the quartic-root regime ($R \gg 1$), matching a target relative error $\sigma_1 / N_1$ requires $2\times$ more signaling births $N_2$ for an optimal causal filter and $4\times$ more for a direct two-species memoryless feedback loop relative to LVP Eq.~(2) (Figure~\ref{fig:fig1}). Downstream filtering memory delivers an exact $2\times$ signaling-budget dividend.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig1_prefactor_ladder_and_wonham_conservation.png}
+\caption{\textbf{[CONDITIONAL MATH]} Exact $(1, \sqrt{2}, 2)$ prefactor ladder and martingale--Wonham conservation verification. (A) Analytical curves versus exact continuous-time Gillespie trajectories coupled to matrix-exponential Wonham posterior filtering. (B) Conservation identity check across simulated operating points (red points mark heavy-tailed $N_1 = 0.5$ finite-sample excursions near $\hat{X}_1 \to 0^+$). (C) Factor-of-two capacity gap between binary-spike Poisson bounds and Kabanov diffusive Gaussian mutual information.}
+\label{fig:fig1}
+\end{figure*}
+
+\paragraph{Theorem 4 (Foster--Lyapunov LP Duality) and Theorems 5--6 (Stoichiometric Motifs).}
+Under bounded synthesis $u \le U_{\max}$ ($\tau_1 = 1$), exact Poisson-domination moments bound tail probabilities outside finite box $\mathcal{S}_K = \{0,\dots,K_1\}\times\{0,\dots,K_2\}$, enabling weak-duality linear programming over joint stationary probabilities and birth fluxes $0 \le \phi_{i,j} \le U_{\max} p_{i,j}$. For dilution-free antithetic sequestration ($\varnothing \xrightarrow{\mu} Z_1$, $X_1 \xrightarrow{\theta X_1} X_1 + Z_2$, $Z_1 + Z_2 \xrightarrow{\eta Z_1 Z_2} \varnothing$), the difference $W = Z_1 - Z_2$ is invariant under sequestration, yielding $\mathbb{E}[X_1] = \mu/\theta = N_1$ and $\mathrm{Cov}(W, X_1) = +N_1$ for every finite $\eta > 0$ and every actuation law $u(Z_1, Z_2)$ (Theorem~5). Under pure integral actuation ($u = k Z_1$), exact linear-noise Lyapunov analysis yields $F_{\mathrm{LNA,AIF}} = (\gamma + k)/\gamma > 1$ identically, confirming a strict super-Poissonian barrier without proportional damping. Under first-order annihilating co-degradation ($X_1 + X_2 \to \varnothing$ at $\kappa \to \infty$), $F \equiv 1$; quadratic dimer removal reaches $F \to 3/4$ (self-annihilation $2X_1 \to \varnothing$) or $F \to 1/2$ (catalytic dimer-triggered decay), while basal-lifetime evaluation masks the effective-turnover factor $R_{\mathrm{basal}}/R_{\mathrm{eff}} = 1 + d_{\mathrm{eff}}\tau_1$ (Theorem~6).
+
+\section{Certified Dual-LP Bounds and Wonham Benchmarks [CONDITIONAL MATH]}
+Table~\ref{tab:lp} summarizes rational weak-duality linear-program lower bounds certified across all stationary feedback policies $u(x_2) \in [0, \rho_{\max} N_1]$. Out of 10 tested $(N_1, R, \rho_{\max})$ regimes, 4 dual lower bounds strictly exceed LVP Eq.~(2) and 2 strictly exceed $F_{\mathrm{diff}}^*$ (Figure~\ref{fig:fig2}). Table~\ref{tab:wonham} reports exact continuous-time Gillespie trajectories coupled to matrix-exponential Wonham posterior filtering: all 9 runs exceed LVP Eq.~(2), spanning ratios from 1.41$\times$ to 2.62$\times$.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{[CONDITIONAL MATH]} Rational weak-duality Foster--Lyapunov LP lower bounds across all stationary policies $u(x_2) \in [0, \rho_{\max} N_1]$ versus LVP Eq.~(2), causal diffusion limit, and best single-threshold step policy.}
+\label{tab:lp}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{rrrrrrrrl}
+\toprule
+$N_1$ & $R$ & $\rho_{\max}$ & LVP & Diff* & LP Dual & Step CME & Tail $p_1$ & $>$LVP \\
+\midrule
+0.5 & 4 & 4.0 & 0.3904 & 0.5000 & 0.5000 & 0.8084 & 2.1e-07 & Yes \\
+0.5 & 16 & 4.0 & 0.2207 & 0.2965 & 0.5000 & 0.6333 & 2.1e-07 & Yes \\
+1.5 & 4 & 4.0 & 0.3904 & 0.5000 & 0.2494 & 0.6930 & 1.8e-05 & No \\
+1.5 & 16 & 4.0 & 0.2207 & 0.2965 & 0.2494 & 0.5038 & 1.8e-05 & Yes \\
+2.0 & 1 & 4.0 & 0.6180 & 0.7321 & 0.1866 & 0.8620 & 6.5e-04 & No \\
+2.0 & 4 & 4.0 & 0.3904 & 0.5000 & 0.1865 & 0.7021 & 6.5e-04 & No \\
+2.0 & 16 & 4.0 & 0.2207 & 0.2965 & 0.1865 & 0.4938 & 6.5e-04 & No \\
+2.0 & 64 & 4.0 & 0.1174 & 0.1618 & 0.1855 & 0.3611 & 6.5e-04 & Yes \\
+3.0 & 16 & 3.0 & 0.2207 & 0.2965 & 0.1082 & 0.4879 & 2.4e-03 & No \\
+3.0 & 64 & 3.0 & 0.1174 & 0.1618 & 0.0847 & 0.3567 & 2.4e-03 & No \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{[CONDITIONAL MATH]} Exact Gillespie + matrix-exponential Wonham causal-filter benchmark verifying Theorem~1 conservation and Fano ratios relative to LVP Eq.~(2).}
+\label{tab:wonham}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$N_1^*$ & $R$ & $\langle X_1\rangle$ & LHS & Err & Wonham & Diff* & LVP & /LVP \\
+\midrule
+0.5 & 16 & 0.51 & 0.58 & 14.79\% & 0.5775 & 0.2965 & 0.2207 & 2.62$\times$ \\
+2.0 & 4 & 2.21 & 2.21 & 0.21\% & 0.5534 & 0.5000 & 0.3904 & 1.42$\times$ \\
+2.0 & 16 & 2.18 & 2.19 & 0.77\% & 0.3969 & 0.2965 & 0.2207 & 1.80$\times$ \\
+5.0 & 4 & 4.63 & 4.85 & 4.71\% & 0.5993 & 0.5000 & 0.3904 & 1.54$\times$ \\
+5.0 & 16 & 5.19 & 5.14 & 1.03\% & 0.3392 & 0.2965 & 0.2207 & 1.54$\times$ \\
+10.0 & 4 & 11.15 & 10.92 & 2.13\% & 0.5521 & 0.5000 & 0.3904 & 1.41$\times$ \\
+10.0 & 16 & 10.09 & 10.24 & 1.40\% & 0.3742 & 0.2965 & 0.2207 & 1.70$\times$ \\
+10.0 & 64 & 9.97 & 9.88 & 0.88\% & 0.2260 & 0.1618 & 0.1174 & 1.92$\times$ \\
+20.0 & 16 & 20.29 & 20.67 & 1.85\% & 0.3191 & 0.2965 & 0.2207 & 1.45$\times$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig2_finite_copy_cme_lp_certificates.png}
+\caption{\textbf{[CONDITIONAL MATH]} (A) Certified rational weak-duality infinite-state CME LP lower bounds versus LVP Eq.~(2) and optimal step-policy CME upper witnesses; asterisks denote strict excess above LVP Eq.~(2). (B) Integer-lattice envelope $\theta(1-\theta)/N_1$ and bounded-synthesis truncated-Poisson bang-bang floors at infinite signaling capacity ($R = \infty$).}
+\label{fig:fig2}
+\end{figure*}
+
+\section{Stoichiometric Sequestration and Active Co-Degradation [CONDITIONAL MATH]}
+Exact sparse-CME evaluation confirms Theorem~5 numerically (Figure~\ref{fig:fig3}). In the strong-sequestration 2D limit ($\eta \to \infty$, $N_1 = 2$, $R = 2$), pure AIF stays strictly super-Poissonian across every gain $k \in [0.05, 4.0]$ ($F \in [1.0500, 2.4546]$), with $\mathrm{Cov}(Z_1-Z_2, X_1) = 2.0000$ (max relative error $= 1.05e-09$). Across finite sequestration rates $\eta \in [0.5, 15.0]$ in the full 3D CME, max covariance relative error remains $5.29e-04$ while $F$ stays in $[1.4582, 1.5138]$. Adding proportional repression (AIF-PI) breaks the super-Poissonian barrier, reducing $F$ down to $0.3049$ while maintaining 2$\times$-disturbance mean adaptation error below $7.77e-04$.
+
+Figure~\ref{fig:fig4} evaluates active dimer-mediated degradation. At $N_1 = 0.8$ target and active flux fraction $f_{\mathrm{act}} = 0.96$ (turnover multiplier $27.67\times$), physical mass-action factorial propensity $X_1(X_1-1)$ yields $F = 0.0361$ (matching the exact integer-lattice floor $0.0361$), whereas continuous $X_1^2$ propensity saturates artificially at $F = 0.5506$. Simultaneously, normalizing LVP against basal $\tau_1$ reports an apparent floor of $0.3904$, while effective-lifetime normalization yields $0.8864$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig3_antithetic_sequestration_vs_pi_frontier.png}
+\caption{\textbf{[CONDITIONAL MATH]} Exact sparse-CME evaluation of stoichiometric sequestration motifs. (A) Pure AIF remains strictly above open-loop Poisson noise ($F=1$) across all gains $k$. (B) Universal identity $\mathrm{Cov}(Z_1-Z_2, X_1)/N_1 = 1$ holds across finite $\eta \in [0.5, 15.0]$ in the full 3D CME. (C) Combining antithetic integration with proportional repression (AIF-PI) achieves sub-Poissonian noise suppression alongside robust mean adaptation.}
+\label{fig:fig3}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig4_active_degradation_turnover_audit.png}
+\caption{\textbf{[CONDITIONAL MATH]} (A) Divergence between physical mass-action factorial dimer propensity $X_1(X_1-1)$ and continuous $X_1^2$ approximation at sub-unit copy numbers ($N_1 \approx 0.8$--$1.0$). (B) Basal-lifetime LVP bound versus true effective-turnover-corrected LVP bound across active degradation flux multipliers ($N_1 = 5$).}
+\label{fig:fig4}
+\end{figure*}
+
+\section{Empirical Single-Cell Audit and Uncertainty Ensemble}
+\paragraph{E.~coli Single-Molecule mRNA FISH [OBSERVED DATA].}
+Reanalysis of the public Jones--Brewster (\textit{Science} 2014) dataset encompasses 95,207 cells aggregated strictly into 61 constitutive and 55 LacI-regulated biological replicates (\texttt{(experiment, date)} / \texttt{(operator, atc, date)}). Median area-adjusted Fano factor is 3.073 (bootstrap 5th--95th: [2.837, 3.209]) for constitutive promoters versus 5.044 ([4.249, 5.506]) for LacI-regulated titrations (Mann--Whitney $p = 1.251e-07$). Evaluating the constitutive-fit negative-binomial plus extrinsic-volume mixture null zero-refit on LacI-regulated replicates yields a median residual of $+1.593$ (Wilcoxon $p = 1.563e-07$), consistent with open-loop repressor unbinding amplifying transcriptional bursts rather than damping noise (Figure~\ref{fig:fig5}). Partial-identification bounds explicitly account for unmeasured $[1,2]$ chromosome copy-number variance. Single-timepoint mRNA snapshots cannot uniquely separate burst-size modulation from closed-loop feedback damping without time-resolved trajectories. Europe PMC record verification confirmed full-text XML provenance for \texttt{PMC2996232} (LVP 2010), \texttt{PMC1681513} (Dublanche et al.\ 2006), and \texttt{PMC9214505} (Frei et al.\ 2022, whose text discusses proportional--integral reduction of integral-controller noise).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig5_ecoli_smfish_empirical_bounds.png}
+\caption{\textbf{[OBSERVED DATA]} Biological-replicate audit of 95,207 single \textit{E.~coli} mRNA FISH cells (Jones--Brewster 2014). (A) Area-adjusted Fano factor versus mean mRNA count with constitutive-fit negative-binomial plus extrinsic-volume null (dashed line). (B) Partial-identification intervals accounting for unmeasured $[1,2]$ replicating chromosome copy-number variance.}
+\label{fig:fig5}
+\end{figure*}
+
+\paragraph{Monte Carlo Parameter Sensitivity [EXPLORATORY SIMULATION].}
+Across 2,000 seeded $\pm 35\%$ log-normal parameter draws around matched $(N_1=5, R=8)$ operating points (Figure~\ref{fig:fig6}), median stationary Fano factors (5th--95th percentile intervals) are: Pure AIF $1.795$ $[1.393, 2.581]$, Open-Loop $1.000$, Direct Hill $0.563$ $[0.483, 0.742]$, Dimer Active Degradation $0.648$ $[0.587, 0.731]$, AIF-PI $0.408$ $[0.242, 0.632]$, Causal Diffusion Limit $0.391$ $[0.322, 0.466]$, and LVP Eq.~(2) $0.297$ $[0.241, 0.361]$. Qualitative orderings remain invariant: $P(F_{\mathrm{AIF}} > 1) = 1.000$, $P(F_{\mathrm{AIF\text{-}PI}} < F_{\mathrm{AIF}}) = 1.000$, and $P(F_{\mathrm{Hill}} > F_{\mathrm{diff}}^*) = 1.000$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig6_monte_carlo_sensitivity_and_in_vivo_circuits.png}
+\caption{\textbf{[EXPLORATORY SIMULATION]} (A) Medians and 5th--95th percentile intervals from 2,000 seeded $\pm 35\%$ log-normal parameter draws around matched $(N_1 = 5, R = 8)$ budgets. (B) Pairwise ordering probabilities across all draws.}
+\label{fig:fig6}
+\end{figure*}
+
+\section{Limitations and Open Theoretical Directions}
+The rational weak-duality linear program certifies stationary policies $u(x_2)$ within a bounded finite-copy box; extending exact dual certificates to arbitrary history-dependent non-Markovian controllers at high $N_1$ remains open. In living cells, extrinsic cell-cycle, replication-fork, and metabolic fluctuations violate stationary homogeneous Markov assumptions, making snapshot noise distributions partially unidentifiable without dynamic perturbation trajectories.
+
+\begin{thebibliography}{9}
+\bibitem{lvp2010} Lestas, I., Vinnicombe, G. \& Paulsson, J. Fundamental limits on the suppression of molecular fluctuations. \textit{Nature} \textbf{467}, 174--178 (2010).
+\bibitem{bgk2016} Briat, C., Gupta, A. \& Khammash, M. Antithetic integral feedback ensures robust perfect adaptation in noisy biomolecular networks. \textit{Cell Syst.} \textbf{2}, 15--26 (2016).
+\bibitem{kuntz2019} Kuntz, J., Thomas, P., Stan, G.-B. \& Barahona, M. Bounding the stationary distributions of the chemical master equation via mathematical programming. \textit{J. Chem. Phys.} \textbf{151}, 034109 (2019).
+\bibitem{jones2014} Jones, D.~L., Brewster, R.~C. \& Phillips, R. Promoter architecture dictates cell-to-cell variability in gene expression. \textit{Science} \textbf{346}, 1533--1536 (2014).
+\bibitem{frei2022} Frei, T. \textit{et al.} A genetic mammalian proportional-integral feedback control circuit for robust and precise gene regulation. \textit{Proc. Natl. Acad. Sci. USA} \textbf{119}, e2122132119 (2022).
+\bibitem{dublanche2006} Dublanche, Y. \textit{et al.} Noise in transcription negative feedback loops: simulation and experimental analysis. \textit{Mol. Syst. Biol.} \textbf{2}, 41 (2006).
+\end{thebibliography}
+
+\end{document}

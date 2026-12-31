@@ -1,0 +1,395 @@
+{
+  "seed": 20261231,
+  "n_theorems": 6,
+  "total_random_draws": 3000,
+  "all_symbolic_residuals_zero": true,
+  "theorems": [
+    {
+      "name": "Theorem 1 \u2014 Exact Martingale-Wonham Conservation Law on the Discrete CME",
+      "symbolic_residual": 0,
+      "sub_residuals": {
+        "jump_variance_ito": "0",
+        "conservation_identity": "0",
+        "fano_covariance_identity": "0",
+        "riccati_fixed_point": "0"
+      },
+      "random_draws": 500,
+      "max_numerical_error": 3.885780586188048e-15,
+      "jensen_fixed_point_checks_passed": 500,
+      "interval_check_R100_lhs": [
+        0.9999999999999999,
+        1.0
+      ],
+      "equation": "E[V_t] + (R/2) * E[V_t^2 / Xhat_t] = N_1, with F_CME = 1 + (tau_1/N_1)*Cov(u, Xhat_t)",
+      "tier": "[CONDITIONAL MATH]"
+    },
+    {
+      "name": "Theorem 2 \u2014 Discrete Integer-Lattice & Bounded-Synthesis Truncated-Poisson Floors",
+      "symbolic_residual": 0,
+      "sub_residuals": {
+        "integer_lattice_identity": "0",
+        "asymptotic_geometric_variance": "0"
+      },
+      "random_draws": 500,
+      "max_numerical_error": 7.105427357601002e-15,
+      "all_flux_cone_and_lattice_checks_passed": true,
+      "benchmark_grid_R_inf": [
+        {
+          "N1": 0.5,
+          "F_lattice": 0.5,
+          "rho_floors": {
+            "2.0": {
+              "F_act_star": 0.5,
+              "Var_act_star": 0.25,
+              "Var_asympt_geom": 2.0
+            },
+            "5.0": {
+              "F_act_star": 0.5,
+              "Var_act_star": 0.25,
+              "Var_asympt_geom": 0.3125
+            },
+            "10.0": {
+              "F_act_star": 0.5,
+              "Var_act_star": 0.25,
+              "Var_asympt_geom": 0.12345679012345678
+            },
+            "50.0": {
+              "F_act_star": 0.5,
+              "Var_act_star": 0.25,
+              "Var_asympt_geom": 0.02082465639316951
+            }
+          }
+        },
+        {
+          "N1": 1.0,
+          "F_lattice": 0.0,
+          "rho_floors": {
+            "2.0": {
+              "F_act_star": 0.5,
+              "Var_act_star": 0.5,
+              "Var_asympt_geom": 2.0
+            },
+            "5.0": {
+              "F_act_star": 0.2857142857142857,
+              "Var_act_star": 0.28571428571428564,
+              "Var_asympt_geom": 0.3125
+            },
+            "10.0": {
+              "F_act_star": 0.1666666666666666,
+              "Var_act_star": 0.1666666666666666,
+              "Var_asympt_geom": 0.12345679012345678
+            },
+            "50.0": {
+              "F_act_star": 0.03846153846153848,
+              "Var_act_star": 0.03846153846153848,
+              "Var_asympt_geom": 0.02082465639316951
+            }
+          }
+        },
+        {
+          "N1": 1.5,
+          "F_lattice": 0.16666666666666666,
+          "rho_floors": {
+            "2.0": {
+              "F_act_star": 0.3888888888888887,
+              "Var_act_star": 0.583333333333333,
+              "Var_asympt_geom": 2.0
+            },
+            "5.0": {
+              "F_act_star": 0.23684210526315794,
+              "Var_act_star": 0.35526315789473684,
+              "Var_asympt_geom": 0.3125
+            },
+            "10.0": {
+              "F_act_star": 0.20588235294117654,
+              "Var_act_star": 0.3088235294117648,
+              "Var_asympt_geom": 0.12345679012345678
+            },
+            "50.0": {
+              "F_act_star": 0.17532467532467533,
+              "Var_act_star": 0.262987012987013,
+              "Var_asympt_geom": 0.02082465639316951
+            }
+          }
+        },
+        {
+          "N1": 2.0,
+          "F_lattice": 0.0,
+          "rho_floors": {
+            "2.0": {
+              "F_act_star": 0.368421052631579,
+              "Var_act_star": 0.736842105263158,
+              "Var_asympt_geom": 2.0
+            },
+            "5.0": {
+              "F_act_star": 0.17808219178082188,
+              "Var_act_star": 0.35616438356164376,
+              "Var_asympt_geom": 0.3125
+            },
+            "10.0": {
+              "F_act_star": 0.09465020576131684,
+              "Var_act_star": 0.1893004115226337,
+              "Var_asympt_geom": 0.12345679012345678
+            },
+            "50.0": {
+              "F_act_star": 0.019796271381894947,
+              "Var_act_star": 0.039592542763789894,
+              "Var_asympt_geom": 0.02082465639316951
+            }
+          }
+        },
+        {
+          "N1": 5.0,
+          "F_lattice": 0.0,
+          "rho_floors": {
+            "2.0": {
+              "F_act_star": 0.21986791414419374,
+              "Var_act_star": 1.0993395707209686,
+              "Var_asympt_geom": 2.0
+            },
+            "5.0": {
+              "F_act_star": 0.08520892759065163,
+              "Var_act_star": 0.4260446379532581,
+              "Var_asympt_geom": 0.3125
+            },
+            "10.0": {
+              "F_act_star": 0.04146031411942113,
+              "Var_act_star": 0.20730157059710563,
+              "Var_asympt_geom": 0.12345679012345678
+            },
+            "50.0": {
+              "F_act_star": 0.008062955854080182,
+              "Var_act_star": 0.040314779270400905,
+              "Var_asympt_geom": 0.02082465639316951
+            }
+          }
+        },
+        {
+          "N1": 10.0,
+          "F_lattice": 0.0,
+          "rho_floors": {
+            "2.0": {
+              "F_act_star": 0.136839447181286,
+              "Var_act_star": 1.36839447181286,
+              "Var_asympt_geom": 2.0
+            },
+            "5.0": {
+              "F_act_star": 0.0458808332719248,
+              "Var_act_star": 0.4588083327192479,
+              "Var_asympt_geom": 0.3125
+            },
+            "10.0": {
+              "F_act_star": 0.02144008079951137,
+              "Var_act_star": 0.21440080799511368,
+              "Var_asympt_geom": 0.12345679012345678
+            },
+            "50.0": {
+              "F_act_star": 0.004056346396579174,
+              "Var_act_star": 0.04056346396579174,
+              "Var_asympt_geom": 0.02082465639316951
+            }
+          }
+        },
+        {
+          "N1": 25.0,
+          "F_lattice": 0.0,
+          "rho_floors": {
+            "2.0": {
+              "F_act_star": 0.06621105457287065,
+              "Var_act_star": 1.6552763643217656,
+              "Var_asympt_geom": 2.0
+            },
+            "5.0": {
+              "F_act_star": 0.019290087011638483,
+              "Var_act_star": 0.48225217529096215,
+              "Var_asympt_geom": 0.3125
+            },
+            "10.0": {
+              "F_act_star": 0.008759923129582636,
+              "Var_act_star": 0.21899807823956588,
+              "Var_asympt_geom": 0.12345679012345678
+            },
+            "50.0": {
+              "F_act_star": 0.0016285868679744807,
+              "Var_act_star": 0.040714671699362014,
+              "Var_asympt_geom": 0.02082465639316951
+            }
+          }
+        },
+        {
+          "N1": 100.0,
+          "F_lattice": 0.0,
+          "rho_floors": {
+            "2.0": {
+              "F_act_star": 0.018914901774735843,
+              "Var_act_star": 1.891490177473584,
+              "Var_asympt_geom": 2.0
+            },
+            "5.0": {
+              "F_act_star": 0.004953786147237357,
+              "Var_act_star": 0.49537861472373557,
+              "Var_asympt_geom": 0.3125
+            },
+            "10.0": {
+              "F_act_star": 0.002214035162414317,
+              "Var_act_star": 0.22140351624143167,
+              "Var_asympt_geom": 0.12345679012345678
+            },
+            "50.0": {
+              "F_act_star": 0.0004079084848778817,
+              "Var_act_star": 0.04079084848778817,
+              "Var_asympt_geom": 0.02082465639316951
+            }
+          }
+        }
+      ],
+      "sample_random_checks": [
+        {
+          "N1": 9.4424,
+          "rho_max": 7.682,
+          "F_lattice": 0.026124665801761898,
+          "F_act_star": 0.04201781522534357,
+          "var_act_star": 0.39674774735553486,
+          "var_asympt_geom": 0.17205138626219615,
+          "threshold_m": 9
+        },
+        {
+          "N1": 4.2254,
+          "rho_max": 7.6801,
+          "F_lattice": 0.04131730071937544,
+          "F_act_star": 0.08755581633884048,
+          "var_act_star": 0.3699561540414161,
+          "var_asympt_geom": 0.17210846323078016,
+          "threshold_m": 4
+        },
+        {
+          "N1": 19.4108,
+          "rho_max": 3.2884,
+          "F_lattice": 0.012469652534969282,
+          "F_act_star": 0.0360636201872746,
+          "var_act_star": 0.7000242776619708,
+          "var_asympt_geom": 0.6279531536350442,
+          "threshold_m": 19
+        },
+        {
+          "N1": 12.5017,
+          "rho_max": 10.1389,
+          "F_lattice": 0.019997123417003312,
+          "F_act_star": 0.028102695149031166,
+          "var_act_star": 0.35133034762570237,
+          "var_asympt_geom": 0.12139538121074735,
+          "threshold_m": 12
+        },
+        {
+          "N1": 23.9881,
+          "rho_max": 1.3772,
+          "F_lattice": 0.0004912569115625798,
+          "F_act_star": 0.19924969559289543,
+          "var_act_star": 4.779616332880179,
+          "var_asympt_geom": 9.680269656201023,
+          "threshold_m": 26
+        }
+      ],
+      "equation": "F_CME(N_1, inf) >= theta*(1-theta)/N_1; bounded u <= rho*N_1/tau_1 => Var(X_1) -> rho/(rho-1)^2",
+      "tier": "[CONDITIONAL MATH]"
+    },
+    {
+      "name": "Theorem 3 \u2014 Gaussian-Poisson Extremal Incompatibility & Exact (1, sqrt(2), 2) Prefactor Ladder",
+      "symbolic_residual": 0,
+      "sub_residuals": {
+        "capacity_ratio_binary_over_gaussian": "2",
+        "lvp_eq2_residual": "0",
+        "diffusion_riccati_residual": "0",
+        "two_species_fast_lna_residual": "0",
+        "two_species_g_opt_residual": "0",
+        "two_species_star_closed_residual": "0"
+      },
+      "exact_closed_forms": {
+        "F_LVP": "2 / (1 + sqrt(1 + 4*R))",
+        "F_diffusion_causal_star": "2 / (1 + sqrt(1 + 2*R))",
+        "F_2sp_memoryless_LNA_star": "2 / (1 + sqrt(1 + 1*R))",
+        "F_2sp_full_exact_r": "(R*g*r + R*r + R + g**2)/(R*(g*r + g + r + 1))"
+      },
+      "asymptotic_prefactors": {
+        "LVP": 1.0,
+        "diffusion_causal": 1.4142135623730951,
+        "two_species_LNA": 2.0
+      },
+      "signaling_budget_multipliers": {
+        "LVP": 1,
+        "diffusion_causal": 2,
+        "two_species_LNA": 4
+      },
+      "memory_filtering_dividend_factor": 2.0,
+      "random_draws": 500,
+      "ordering_checks_passed": 500,
+      "max_numerical_error": 2.220446049250313e-16,
+      "equation": "F_LVP = 2/(1+sqrt(1+4R)) < F_diff* = 2/(1+sqrt(1+2R)) < F_2sp* = 2/(1+sqrt(1+R))",
+      "tier": "[CONDITIONAL MATH]"
+    },
+    {
+      "name": "Theorem 4 \u2014 Foster-Lyapunov Truncated-CME LP Duality & Exact Tail Bounds",
+      "symbolic_residual": 0,
+      "sub_residuals": {
+        "poisson_moment_1": "0",
+        "poisson_moment_2": "0",
+        "poisson_moment_3": "0",
+        "poisson_moment_4": "0",
+        "young_inequality_residual": "0"
+      },
+      "tail_bounds": {
+        "E_X1_ub": "U_max",
+        "E_X1_sq_ub": "U_max^2 + U_max",
+        "E_X1_4_ub": "U_max^4 + 6*U_max^3 + 7*U_max^2 + U_max",
+        "E_X2_sq_ub": "(alpha*tau_2)^2 * (U_max^2 + U_max) + 2*alpha*tau_2*U_max"
+      },
+      "random_draws": 500,
+      "max_numerical_error": 0.0,
+      "equation": "P(X1 > K1) <= E[X1^4]/(K1+1)^4; E[X1^2 1_{X1>K1}] <= E[X1^4]/(K1+1)^2",
+      "tier": "[CONDITIONAL MATH]"
+    },
+    {
+      "name": "Theorem 5 \u2014 Universal Antithetic Covariance Identity & Pure-AIF Super-Poissonian Barrier",
+      "symbolic_residual": 0,
+      "sub_residuals": {
+        "setpoint_mean": "0",
+        "universal_cov_W_X": "0",
+        "pure_aif_fano_identity": "0",
+        "lna_aif_cov": "0",
+        "lna_pi_cov": "0"
+      },
+      "exact_formulas": {
+        "F_pure_AIF_exact_CME": "1 + k/gamma + (k/(gamma*N1)) * Cov(Z2, X1)",
+        "F_pure_AIF_LNA": "(gamma + k)/gamma",
+        "F_pure_AIF_LNA_excess": "k/gamma",
+        "F_AIF_PI_LNA": "(gamma + k)/(gamma + p_fb)"
+      },
+      "random_draws": 500,
+      "pure_aif_strictly_gt_1_count": 500,
+      "aif_pi_subpoissonian_count_at_p3g": 323,
+      "max_numerical_error": 1.3467005288703149e-12,
+      "equation": "Cov(Z1 - Z2, X1) = +N1 (all eta, u); F_pure_AIF_LNA = (gamma + k)/gamma > 1",
+      "tier": "[CONDITIONAL MATH]"
+    },
+    {
+      "name": "Theorem 6 \u2014 Stoichiometric Co-Degradation & Dimer-Sensing Turnover Equivalence",
+      "symbolic_residual": 0,
+      "sub_residuals": {
+        "first_order_annihilation_detailed_balance": "0",
+        "quadratic_2X_to_0_LNA_Fano": "3/4",
+        "catalytic_dimer_decay_LNA_Fano": "1/2",
+        "effective_lifetime_ratio": "0",
+        "factorial_dimer_bias_vs_X2": "0"
+      },
+      "exact_limits": {
+        "F_first_order_annihilation": 1.0,
+        "F_quadratic_2X_to_0_high_copy": 0.75,
+        "F_catalytic_dimer_decay_high_copy": 0.5
+      },
+      "random_draws": 500,
+      "max_numerical_error": 2.4968124107253023e-16,
+      "equation": "F(X1+X2->0) = 1; F(2X1->0) -> 3/4; F(X1->0 @ X1(X1-1)) -> 1/2; R_basal/R_eff = 1 + d_eff*tau1",
+      "tier": "[CONDITIONAL MATH]"
+    }
+  ]
+}

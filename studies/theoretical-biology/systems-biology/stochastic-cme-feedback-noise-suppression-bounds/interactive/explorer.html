@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Discrete CME Feedback Noise-Suppression Bounds Explorer</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
+  header { padding: 18px 26px; background: #1e293b; border-bottom: 1px solid #334155; }
+  header h1 { margin: 0 0 6px 0; font-size: 19px; font-weight: 700; color: #f8fafc; }
+  header p { margin: 0; font-size: 12px; color: #94a3b8; line-height: 1.45; }
+  .grid { display: grid; grid-template-columns: 320px 1fr; gap: 16px; padding: 18px 24px; max-width: 1360px; margin: 0 auto; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px; }
+  .ctrl { margin-bottom: 14px; }
+  .ctrl label { display: flex; justify-content: space-between; font-size: 12px; color: #cbd5e1; margin-bottom: 5px; }
+  .ctrl input[type=range] { width: 100%; accent-color: #38bdf8; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+  .kpi { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 9px 10px; }
+  .kpi .lbl { font-size: 10px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.4px; }
+  .kpi .val { font-size: 16px; font-weight: 700; margin-top: 2px; color: #f8fafc; }
+  .charts { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  canvas { width: 100%; height: 290px; background: #0f172a; border-radius: 8px; border: 1px solid #334155; display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11px; color: #cbd5e1; margin-top: 8px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+  table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-top: 8px; }
+  th, td { border-bottom: 1px solid #334155; padding: 6px 8px; text-align: left; }
+  th { color: #94a3b8; font-weight: 600; }
+  .tag { font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #0369a1; color: #f0f9ff; font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Finite-Molecule and Channel-Distribution Gaps in Discrete CME Feedback Bounds</h1>
+  <p><span class="tag">[CONDITIONAL MATH]</span> <span class="tag">[OBSERVED DATA]</span> &nbsp; Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology. Scope: Theoretical modeling and public-data reanalysis. Not medical advice or clinical dosing guidance.</p>
+</header>
+<div class="grid">
+  <div class="card">
+    <h3 style="margin-top:0;font-size:14px;">Operating Point Parameters</h3>
+    <div class="ctrl">
+      <label><span>Mean Copy Number N<sub>1</sub></span><strong id="lblN1">2.0</strong></label>
+      <input id="slN1" type="range" min="0.25" max="25" step="0.05" value="2.0">
+    </div>
+    <div class="ctrl">
+      <label><span>Signaling Ratio R = N<sub>2</sub> / N<sub>1</sub></span><strong id="lblR">16</strong></label>
+      <input id="slR" type="range" min="0.5" max="256" step="0.5" value="16">
+    </div>
+    <div class="ctrl">
+      <label><span>Promoter Dynamic Range &rho;<sub>max</sub></span><strong id="lblRho">4.0</strong></label>
+      <input id="slRho" type="range" min="1.25" max="20" step="0.25" value="4.0">
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="lbl">LVP Eq. (2)</div><div class="val" id="kLVP" style="color:#94a3b8;">--</div></div>
+      <div class="kpi"><div class="lbl">Causal Diffusion*</div><div class="val" id="kDiff" style="color:#38bdf8;">--</div></div>
+      <div class="kpi"><div class="lbl">2-Species LNA*</div><div class="val" id="k2sp" style="color:#2dd4bf;">--</div></div>
+      <div class="kpi"><div class="lbl">Integer Lattice</div><div class="val" id="kLat" style="color:#f59e0b;">--</div></div>
+      <div class="kpi"><div class="lbl">Bounded Birth Floor</div><div class="val" id="kAct" style="color:#f43f5e;">--</div></div>
+      <div class="kpi"><div class="lbl">Active CME Bound</div><div class="val" id="kBest" style="color:#a78bfa;">--</div></div>
+    </div>
+    <p style="font-size:11px;color:#94a3b8;margin-top:12px;line-height:1.4;">
+      In the quartic-root regime, attaining identical relative error requires <strong>2x</strong> more signaling births for an optimal causal filter and <strong>4x</strong> more for direct two-species feedback relative to LVP Eq. (2).
+    </p>
+  </div>
+  <div class="charts">
+    <div class="card">
+      <h3 style="margin-top:0;font-size:14px;">Prefactor Ladder, Certified Dual-LP Points, and Wonham-CME Runs [CONDITIONAL MATH]</h3>
+      <canvas id="cvLadder" width="900" height="290"></canvas>
+      <div class="legend">
+        <span><span class="dot" style="background:#94a3b8;"></span>LVP Eq. (2)</span>
+        <span><span class="dot" style="background:#38bdf8;"></span>Causal Diffusion* (&radic;2)</span>
+        <span><span class="dot" style="background:#2dd4bf;"></span>2-Species LNA* (2)</span>
+        <span><span class="dot" style="background:#f59e0b;"></span>Wonham-CME Runs</span>
+        <span><span class="dot" style="background:#f43f5e;"></span>Dual-LP Lower Certs</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;font-size:14px;">Empirical E. coli smFISH Replicates vs Poisson and Motif Benchmarks [OBSERVED DATA]</h3>
+      <canvas id="cvFish" width="900" height="290"></canvas>
+      <div class="legend">
+        <span><span class="dot" style="background:#38bdf8;"></span>Constitutive Replicates</span>
+        <span><span class="dot" style="background:#fb923c;"></span>LacI-Regulated Replicates</span>
+        <span><span class="dot" style="background:#e2e8f0;"></span>Open-Loop Poisson (F = 1)</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;font-size:14px;">Machine-Verified Symbolic Theorem Summary [CONDITIONAL MATH]</h3>
+      <table id="tblThm"><thead><tr><th>Theorem</th><th>Symbolic Residual</th><th>Random Draws</th><th>Max Error</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+</div>
+<script>
+const DATA = {"theorems": [{"name": "Theorem 1 \u2014 Exact Martingale-Wonham Conservation Law on the Discrete CME", "equation": "E[V_t] + (R/2) * E[V_t^2 / Xhat_t] = N_1, with F_CME = 1 + (tau_1/N_1)*Cov(u, Xhat_t)", "max_err": 3.885780586188048e-15, "draws": 500}, {"name": "Theorem 2 \u2014 Discrete Integer-Lattice & Bounded-Synthesis Truncated-Poisson Floors", "equation": "F_CME(N_1, inf) >= theta*(1-theta)/N_1; bounded u <= rho*N_1/tau_1 => Var(X_1) -> rho/(rho-1)^2", "max_err": 7.105427357601002e-15, "draws": 500}, {"name": "Theorem 3 \u2014 Gaussian-Poisson Extremal Incompatibility & Exact (1, sqrt(2), 2) Prefactor Ladder", "equation": "F_LVP = 2/(1+sqrt(1+4R)) < F_diff* = 2/(1+sqrt(1+2R)) < F_2sp* = 2/(1+sqrt(1+R))", "max_err": 2.220446049250313e-16, "draws": 500}, {"name": "Theorem 4 \u2014 Foster-Lyapunov Truncated-CME LP Duality & Exact Tail Bounds", "equation": "P(X1 > K1) <= E[X1^4]/(K1+1)^4; E[X1^2 1_{X1>K1}] <= E[X1^4]/(K1+1)^2", "max_err": 0.0, "draws": 500}, {"name": "Theorem 5 \u2014 Universal Antithetic Covariance Identity & Pure-AIF Super-Poissonian Barrier", "equation": "Cov(Z1 - Z2, X1) = +N1 (all eta, u); F_pure_AIF_LNA = (gamma + k)/gamma > 1", "max_err": 1.3467005288703149e-12, "draws": 500}, {"name": "Theorem 6 \u2014 Stoichiometric Co-Degradation & Dimer-Sensing Turnover Equivalence", "equation": "F(X1+X2->0) = 1; F(2X1->0) -> 3/4; F(X1->0 @ X1(X1-1)) -> 1/2; R_basal/R_eff = 1 + d_eff*tau1", "max_err": 2.4968124107253023e-16, "draws": 500}], "lp_bounds": [{"N1": 0.5, "R": 4.0, "rho_max": 4.0, "lvp": 0.3903882032022076, "diff": 0.5, "lp_cert": 0.4999938770332103, "step_hi": 0.808408751841078, "exceeds_lvp": true}, {"N1": 0.5, "R": 16.0, "rho_max": 4.0, "lvp": 0.2206955546343297, "diff": 0.2965351654086268, "lp_cert": 0.4999888840114013, "step_hi": 0.633311288596361, "exceeds_lvp": true}, {"N1": 1.5, "R": 4.0, "rho_max": 4.0, "lvp": 0.3903882032022076, "diff": 0.5, "lp_cert": 0.24937028270087622, "step_hi": 0.6930411981667691, "exceeds_lvp": false}, {"N1": 1.5, "R": 16.0, "rho_max": 4.0, "lvp": 0.2206955546343297, "diff": 0.2965351654086268, "lp_cert": 0.24937061114124534, "step_hi": 0.503770817354176, "exceeds_lvp": true}, {"N1": 2.0, "R": 1.0, "rho_max": 4.0, "lvp": 0.6180339887498948, "diff": 0.7320508075688773, "lp_cert": 0.18655071648929367, "step_hi": 0.8620427185460152, "exceeds_lvp": false}, {"N1": 2.0, "R": 4.0, "rho_max": 4.0, "lvp": 0.3903882032022076, "diff": 0.5, "lp_cert": 0.18654686681423716, "step_hi": 0.7020917691843387, "exceeds_lvp": false}, {"N1": 2.0, "R": 16.0, "rho_max": 4.0, "lvp": 0.2206955546343297, "diff": 0.2965351654086268, "lp_cert": 0.18654692923368055, "step_hi": 0.4938015862911118, "exceeds_lvp": false}, {"N1": 2.0, "R": 64.0, "rho_max": 4.0, "lvp": 0.11743140267094841, "diff": 0.16184088580625855, "lp_cert": 0.18548071998823934, "step_hi": 0.3610941737382095, "exceeds_lvp": true}, {"N1": 3.0, "R": 16.0, "rho_max": 3.0, "lvp": 0.2206955546343297, "diff": 0.2965351654086268, "lp_cert": 0.1081815976961978, "step_hi": 0.48791723935506354, "exceeds_lvp": false}, {"N1": 3.0, "R": 64.0, "rho_max": 3.0, "lvp": 0.11743140267094841, "diff": 0.16184088580625855, "lp_cert": 0.08465036404762216, "step_hi": 0.3567293684744681, "exceeds_lvp": false}], "wonham": [{"N1": 0.5, "R": 16.0, "F": 0.5774656178989689, "cons_err": 0.14789399235154316}, {"N1": 2.0, "R": 4.0, "F": 0.5534416929879343, "cons_err": 0.0020944289429410392}, {"N1": 2.0, "R": 16.0, "F": 0.3969041270722258, "cons_err": 0.007679447930707306}, {"N1": 5.0, "R": 4.0, "F": 0.5993471515570191, "cons_err": 0.04707739236532465}, {"N1": 5.0, "R": 16.0, "F": 0.3391654396427082, "cons_err": 0.010294003847853245}, {"N1": 10.0, "R": 4.0, "F": 0.5520576129481806, "cons_err": 0.021264560869328496}, {"N1": 10.0, "R": 16.0, "F": 0.3741526133880045, "cons_err": 0.014005007475401857}, {"N1": 10.0, "R": 64.0, "F": 0.2259864681208016, "cons_err": 0.00879425779167708}, {"N1": 20.0, "R": 16.0, "F": 0.31911315133843776, "cons_err": 0.018475725745027906}], "aif_eta_inf": [{"k": 0.05, "F": 1.0499960405510314}, {"k": 0.1, "F": 1.099542409526731}, {"k": 0.2, "F": 1.1919222345626557}, {"k": 0.5, "F": 1.4090581789867849}, {"k": 1.0, "F": 1.6612521106029132}, {"k": 2.0, "F": 2.0031740172231487}, {"k": 4.0, "F": 2.4545657444016435}], "aif_pi": [{"Kp": 0.8, "F": 0.3049135807390057}, {"Kp": 1.5, "F": 0.5467884923350822}, {"Kp": 2.5, "F": 0.8198003574092749}, {"Kp": 4.0, "F": 1.0881963467864557}, {"Kp": 8.0, "F": 1.4150049833780822}, {"Kp": 20.0, "F": 1.5826975840052175}], "smfish_const": [{"m": 11.254013220018885, "F": 3.064041767197764}, {"m": 12.668371696504689, "F": 3.1558722739750102}, {"m": 6.137085137085137, "F": 5.299770275332051}, {"m": 3.714085494043448, "F": 3.0733036321176974}, {"m": 2.9947780678851177, "F": 2.358122292884833}, {"m": 1.646551724137931, "F": 3.209418114805674}, {"m": 0.5276381909547738, "F": 1.8426627743332158}, {"m": 0.7178538390379279, "F": 2.0101108216817742}, {"m": 0.31446540880503143, "F": 1.6419913793103447}, {"m": 0.6545454545454545, "F": 1.9773735351531856}, {"m": 0.8001949317738791, "F": 2.450409005266504}, {"m": 0.6597222222222222, "F": 2.692264261605545}, {"m": 0.8564668769716088, "F": 2.868460439187545}, {"m": 0.30318602261048305, "F": 1.5363947447118969}, {"m": 0.32045929018789143, "F": 1.7333782547383523}, {"m": 1.2363907531692766, "F": 4.733531856432739}, {"m": 0.3312302839116719, "F": 1.72473729350102}, {"m": 0.31017369727047145, "F": 1.8194123513617186}, {"m": 0.4353405725567621, "F": 2.1479760219570228}, {"m": 0.45573294629898403, "F": 2.470363834647565}, {"m": 5.373927958833619, "F": 2.8599132127588867}, {"m": 4.99171270718232, "F": 2.8707714698657587}, {"m": 18.7042842215256, "F": 3.6527678450087286}, {"m": 19.773333333333333, "F": 3.141067500673362}, {"m": 0.9984177215189873, "F": 3.8773790449552834}, {"m": 0.34035087719298246, "F": 1.7225322219711183}, {"m": 0.9743816254416962, "F": 4.372387572208515}, {"m": 18.93069306930693, "F": 3.7232477609168706}, {"m": 21.094289508632137, "F": 3.3486858497477963}, {"m": 0.39094650205761317, "F": 2.9862800481434704}, {"m": 0.12118018967334036, "F": 1.6349814325355436}, {"m": 0.3752012882447665, "F": 4.2795497794275486}, {"m": 0.4425612052730697, "F": 3.250044228116089}, {"m": 0.1536819637139808, "F": 1.49859466165591}, {"m": 0.7574568288854003, "F": 4.5541562062630305}, {"m": 0.14485981308411214, "F": 1.7169513465076105}, {"m": 0.3002502085070892, "F": 1.5434434975976201}, {"m": 0.4425612052730697, "F": 3.250044228116089}, {"m": 12.852313167259787, "F": 5.5185547013943}, {"m": 11.423076923076923, "F": 3.8724348683732557}, {"m": 9.838935574229692, "F": 4.538735782097101}, {"m": 8.535087719298245, "F": 3.296343971442799}, {"m": 19.20099875156055, "F": 3.9477620141967273}, {"m": 18.51922035733622, "F": 3.1972093281971135}, {"m": 2.3424657534246576, "F": 4.161693590867237}, {"m": 1.088135593220339, "F": 2.3571754323849397}, {"m": 2.3424657534246576, "F": 4.161693590867237}, {"m": 0.20204081632653062, "F": 3.0886976243647077}, {"m": 0.8306737588652482, "F": 4.855218319985657}, {"m": 0.1815519765739385, "F": 2.83698022151519}, {"m": 0.07534246575342465, "F": 1.9139547687583531}, {"m": 0.21386527141922826, "F": 3.289089073749249}, {"m": 0.3313333333333333, "F": 4.727340656024875}, {"m": 0.1650763358778626, "F": 3.5126089962247735}, {"m": 0.07641921397379912, "F": 1.5467412781371148}, {"m": 0.052216748768472904, "F": 1.6309385099133242}, {"m": 0.22548197820620286, "F": 4.097597098734989}, {"m": 0.050393700787401574, "F": 1.3871547695606776}, {"m": 0.11511299435028248, "F": 1.669792265875083}, {"m": 0.271585557299843, "F": 3.1754872413857598}, {"m": 0.43261231281198004, "F": 4.525261528587617}], "smfish_reg": [{"m": 12.67890520694259, "F": 4.523878280792138}, {"m": 11.377289377289378, "F": 3.8370455477746024}, {"m": 12.152348224513172, "F": 5.269956152542624}, {"m": 7.661840744570838, "F": 3.3507509528540154}, {"m": 11.968304278922345, "F": 4.334776621099964}, {"m": 9.939490445859873, "F": 3.6465872903316767}, {"m": 11.624145785876992, "F": 5.683816681554436}, {"m": 7.811993517017828, "F": 3.2232341243931217}, {"m": 8.99349240780911, "F": 6.161370845618363}, {"m": 6.499515033947624, "F": 6.0702228833374114}, {"m": 5.126929674099485, "F": 7.523532162588299}, {"m": 5.921568627450981, "F": 4.09767573084666}, {"m": 1.065625, "F": 6.618663095495944}, {"m": 2.6564102564102563, "F": 4.631650676789155}, {"m": 0.05454545454545454, "F": 3.5574689989324133}, {"m": 0.1273209549071618, "F": 1.7270867122074534}, {"m": 1.7242921013412817, "F": 6.785594847869224}, {"m": 1.429951690821256, "F": 6.655623628184604}, {"m": 0.1485148514851485, "F": 2.397397866250326}, {"m": 2.63718820861678, "F": 5.505936929738659}, {"m": 0.43779232927970063, "F": 5.4017614054642475}, {"m": 0.38563829787234044, "F": 5.306594893426207}, {"m": 0.2640382317801673, "F": 2.667837605159206}, {"m": 0.29045643153526973, "F": 3.1116246146312756}, {"m": 0.2193627450980392, "F": 4.250770545521481}, {"m": 0.20748299319727892, "F": 3.2803782191145814}, {"m": 0.31092436974789917, "F": 4.799043304610082}, {"m": 0.2063157894736842, "F": 2.149861753420409}, {"m": 0.16733466933867736, "F": 2.156250975415895}, {"m": 0.0989399293286219, "F": 1.6549275844770939}, {"m": 16.38364779874214, "F": 7.4305346376438495}, {"m": 20.39121338912134, "F": 8.189881419340185}, {"m": 0.3855072463768116, "F": 1.8472868875990116}, {"m": 0.24821002386634844, "F": 2.1568313009566054}, {"m": 2.865810968494749, "F": 6.006735820426478}, {"m": 0.5393794749403341, "F": 3.4257706104241823}, {"m": 16.83164983164983, "F": 6.44316765840449}, {"m": 0.8673740053050398, "F": 2.769122124541007}, {"m": 0.9839816933638444, "F": 3.361747830049195}, {"m": 7.740950226244344, "F": 6.377190506647331}, {"m": 2.6160714285714284, "F": 4.248857996294779}, {"m": 17.677966101694917, "F": 5.044302396963743}, {"m": 17.300541516245488, "F": 6.292850022754563}, {"m": 17.666666666666668, "F": 5.436294145936266}, {"m": 16.975550122249388, "F": 6.0196209931235245}, {"m": 18.917710196779964, "F": 5.786063902114698}, {"m": 18.01826484018265, "F": 5.861314333133151}, {"m": 17.125173852573017, "F": 10.4259791837052}, {"m": 0.15083798882681565, "F": 1.932481086024091}, {"m": 0.1759656652360515, "F": 8.108840351777907}, {"m": 1.5155440414507773, "F": 9.162887050028955}, {"m": 0.11507936507936507, "F": 2.744687034138639}, {"m": 17.666666666666668, "F": 5.436294145936266}, {"m": 16.975550122249388, "F": 6.0196209931235245}, {"m": 17.580078125, "F": 11.029166309034801}]};
+
+function truncPoissonMinFano(N1, rho) {
+  const U = rho * N1;
+  function evalP(m, lam) {
+    const logw = new Array(m + 2);
+    logw[0] = 0;
+    for (let n = 0; n < m; n++) logw[n + 1] = logw[n] + Math.log(U) - Math.log(n + 1);
+    logw[m + 1] = lam > 0 ? logw[m] + Math.log(lam) - Math.log(m + 1) : -1e9;
+    let mx = -1e9;
+    for (let i = 0; i <= m + 1; i++) if (logw[i] > mx) mx = logw[i];
+    let sum = 0;
+    const w = new Array(m + 2);
+    for (let i = 0; i <= m + 1; i++) { w[i] = Math.exp(logw[i] - mx); sum += w[i]; }
+    let mean = 0, m2 = 0;
+    for (let i = 0; i <= m + 1; i++) { const p = w[i] / sum; mean += i * p; m2 += i * i * p; }
+    const varx = Math.max(0, m2 - mean * mean);
+    return [mean, varx / mean];
+  }
+  let m = Math.max(0, Math.floor(N1) - 1);
+  while (evalP(m, U)[0] < N1 && m < 120) m++;
+  while (m > 0 && evalP(m, 0)[0] > N1) m--;
+  let lo = 0, hi = U;
+  for (let it = 0; it < 50; it++) {
+    const mid = 0.5 * (lo + hi);
+    if (evalP(m, mid)[0] < N1) lo = mid; else hi = mid;
+  }
+  return evalP(m, 0.5 * (lo + hi))[1];
+}
+
+function drawLadder(R_sel, f_best) {
+  const cv = document.getElementById("cvLadder");
+  const ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height, pad = 48;
+  ctx.clearRect(0, 0, W, H);
+  const lxMin = Math.log10(0.5), lxMax = Math.log10(300);
+  const lyMin = Math.log10(0.06), lyMax = Math.log10(1.2);
+  const X = r => pad + (Math.log10(r) - lxMin) / (lxMax - lxMin) * (W - pad - 20);
+  const Y = f => H - pad - (Math.log10(Math.max(0.06, f)) - lyMin) / (lyMax - lyMin) * (H - pad - 18);
+
+  ctx.strokeStyle = "#334155"; ctx.lineWidth = 1;
+  [0.5, 1, 4, 16, 64, 256].forEach(r => {
+    ctx.beginPath(); ctx.moveTo(X(r), 16); ctx.lineTo(X(r), H - pad); ctx.stroke();
+    ctx.fillStyle = "#94a3b8"; ctx.font = "11px sans-serif";
+    ctx.fillText(String(r), X(r) - 8, H - pad + 16);
+  });
+  [0.1, 0.2, 0.5, 1.0].forEach(f => {
+    ctx.beginPath(); ctx.moveTo(pad, Y(f)); ctx.lineTo(W - 20, Y(f)); ctx.stroke();
+    ctx.fillStyle = "#94a3b8"; ctx.fillText(f.toFixed(1), 14, Y(f) + 4);
+  });
+  ctx.fillStyle = "#cbd5e1"; ctx.font = "12px sans-serif";
+  ctx.fillText("Signaling Ratio R = N2 / N1", W / 2 - 70, H - 10);
+
+  function plotCurve(fn, col, dash) {
+    ctx.strokeStyle = col; ctx.lineWidth = 2.4; ctx.setLineDash(dash);
+    ctx.beginPath();
+    for (let i = 0; i <= 180; i++) {
+      const r = Math.pow(10, lxMin + (lxMax - lxMin) * i / 180);
+      const px = X(r), py = Y(fn(r));
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+  plotCurve(r => 2 / (1 + Math.sqrt(1 + 4 * r)), "#94a3b8", [6, 5]);
+  plotCurve(r => 2 / (1 + Math.sqrt(1 + 2 * r)), "#38bdf8", []);
+  plotCurve(r => 2 / (1 + Math.sqrt(1 + r)), "#2dd4bf", []);
+
+  DATA.wonham.forEach(pt => {
+    ctx.fillStyle = "#f59e0b";
+    ctx.beginPath(); ctx.arc(X(pt.R), Y(pt.F), 4.5, 0, Math.PI * 2); ctx.fill();
+  });
+  DATA.lp_bounds.forEach(pt => {
+    if (pt.lp_cert > 0.06) {
+      ctx.fillStyle = "#f43f5e";
+      ctx.fillRect(X(pt.R) - 3.5, Y(pt.lp_cert) - 3.5, 7, 7);
+    }
+  });
+  ctx.strokeStyle = "#a78bfa"; ctx.lineWidth = 1.6; ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.moveTo(X(R_sel), 18); ctx.lineTo(X(R_sel), H - pad); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = "#a78bfa";
+  ctx.beginPath(); ctx.arc(X(R_sel), Y(f_best), 6.5, 0, Math.PI * 2); ctx.fill();
+}
+
+function drawFish() {
+  const cv = document.getElementById("cvFish");
+  const ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height, pad = 48;
+  ctx.clearRect(0, 0, W, H);
+  const all = DATA.smfish_const.concat(DATA.smfish_reg);
+  const mMin = Math.max(0.2, Math.min(...all.map(d => d.m)));
+  const mMax = Math.max(...all.map(d => d.m));
+  const fMax = Math.max(12, Math.max(...all.map(d => d.F)) * 1.08);
+  const lxMin = Math.log10(mMin), lxMax = Math.log10(mMax);
+  const X = m => pad + (Math.log10(m) - lxMin) / (lxMax - lxMin) * (W - pad - 20);
+  const Y = f => H - pad - Math.min(f, fMax) / fMax * (H - pad - 18);
+
+  ctx.strokeStyle = "#334155"; ctx.lineWidth = 1;
+  [0.5, 1, 2, 5, 10, 20, 50].forEach(m => {
+    if (m >= mMin && m <= mMax) {
+      ctx.beginPath(); ctx.moveTo(X(m), 16); ctx.lineTo(X(m), H - pad); ctx.stroke();
+      ctx.fillStyle = "#94a3b8"; ctx.font = "11px sans-serif";
+      ctx.fillText(String(m), X(m) - 6, H - pad + 16);
+    }
+  });
+  [1, 3, 6, 9, 12].forEach(f => {
+    if (f <= fMax) {
+      ctx.beginPath(); ctx.moveTo(pad, Y(f)); ctx.lineTo(W - 20, Y(f)); ctx.stroke();
+      ctx.fillStyle = "#94a3b8"; ctx.fillText(String(f), 18, Y(f) + 4);
+    }
+  });
+  ctx.strokeStyle = "#e2e8f0"; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(pad, Y(1)); ctx.lineTo(W - 20, Y(1)); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = "#cbd5e1"; ctx.font = "12px sans-serif";
+  ctx.fillText("Replicate Mean mRNA Copy Number", W / 2 - 90, H - 10);
+
+  DATA.smfish_const.forEach(d => {
+    ctx.fillStyle = "rgba(56,189,248,0.8)";
+    ctx.beginPath(); ctx.arc(X(d.m), Y(d.F), 4, 0, Math.PI * 2); ctx.fill();
+  });
+  DATA.smfish_reg.forEach(d => {
+    ctx.fillStyle = "rgba(251,146,60,0.85)";
+    ctx.beginPath(); ctx.arc(X(d.m), Y(d.F), 4.2, 0, Math.PI * 2); ctx.fill();
+  });
+}
+
+function update() {
+  const N1 = parseFloat(document.getElementById("slN1").value);
+  const R = parseFloat(document.getElementById("slR").value);
+  const rho = parseFloat(document.getElementById("slRho").value);
+  document.getElementById("lblN1").textContent = N1.toFixed(2);
+  document.getElementById("lblR").textContent = R.toFixed(1);
+  document.getElementById("lblRho").textContent = rho.toFixed(2);
+
+  const fLVP = 2 / (1 + Math.sqrt(1 + 4 * R));
+  const fDiff = 2 / (1 + Math.sqrt(1 + 2 * R));
+  const f2sp = 2 / (1 + Math.sqrt(1 + R));
+  const th = N1 - Math.floor(N1);
+  const fLat = th * (1 - th) / N1;
+  const fAct = truncPoissonMinFano(N1, rho);
+  const fBest = Math.max(fDiff, fLat, fAct);
+
+  document.getElementById("kLVP").textContent = fLVP.toFixed(4);
+  document.getElementById("kDiff").textContent = fDiff.toFixed(4);
+  document.getElementById("k2sp").textContent = f2sp.toFixed(4);
+  document.getElementById("kLat").textContent = fLat.toFixed(4);
+  document.getElementById("kAct").textContent = fAct.toFixed(4);
+  document.getElementById("kBest").textContent = fBest.toFixed(4);
+  drawLadder(R, fBest);
+}
+
+const tbody = document.querySelector("#tblThm tbody");
+DATA.theorems.forEach(t => {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td>${t.name}</td><td>0</td><td>${t.draws}</td><td>${t.max_err.toExponential(2)}</td>`;
+  tbody.appendChild(tr);
+});
+
+["slN1", "slR", "slRho"].forEach(id => document.getElementById(id).addEventListener("input", update));
+drawFish();
+update();
+</script>
+</body>
+</html>
