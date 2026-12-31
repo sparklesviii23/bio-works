@@ -92,18 +92,28 @@ def theorem_1_markov_cycle() -> dict:
     res_kon = sp.simplify(kon_C_expr - kon_C_target)
     assert res_kon == 0, f"Theorem 1 kon_C residual nonzero: {res_kon}"
 
-    # Exact 13C KIE commitment identity (Northrop/O'Leary form for k5 isotope effect)
-    d_int, d_obs, cf = sp.symbols("d_int d_obs cf", positive=True)
-    # Effective carboxylation efficiency with 13k5 = k5 / d_int
-    kon_12 = k5 * k7 / (k6 + k7)
-    kon_13 = (k5 / d_int) * k7 / (k6 + k7)
-    # With external/internal enolization commitment factor cf = k5*C / k4? Standard partitioning of ERC:
-    # Isotope ratio on (k5*k7)/(k6+k7) when k6 carries isotope sensitivity alpha_6 vs k5 isotope effect alpha_5:
-    # Standard Northrop identity for irreversible commit step k7 vs reverse k6:
-    kie_step = sp.simplify((1 + (d_int - 1) / (1 + k7 / k6)))
-    # Check: d13C_obs - 1 = (d13C_int - 1) / (1 + c_f), where c_f = k7 / k6
-    res_kie = sp.simplify(kie_step - (1 + (d_int - 1) / (1 + cf)).subs(cf, k7 / k6))
-    assert res_kie == 0, f"Theorem 1 KIE residual nonzero: {res_kie}"
+    # Exact 13C KIE commitment identities (Northrop/O'Leary form)
+    # 1. Reverse decarboxylation commitment c_r = k6 / k7:
+    #    under k5 -> k5/a5, k6 -> k6/a6 (K_eq = a5/a6), kon_C^(12)/kon_C^(13) = (a5 + c_r*K_eq)/(1 + c_r)
+    a5, a6, cr, cf, k_mb = sp.symbols("a5 a6 cr cf k_mb", positive=True)
+    K_eq = a5 / a6
+    kon_12_rev = k5 * k7 / (k6 + k7)
+    kon_13_rev = (k5 / a5) * k7 / ((k6 / a6) + k7)
+    kie_rev_expr = sp.simplify(kon_12_rev / kon_13_rev)
+    kie_rev_target = (a5 + cr * K_eq) / (1 + cr)
+    res_kie_rev = sp.simplify(kie_rev_expr - kie_rev_target.subs(cr, k6 / k7))
+    assert res_kie_rev == 0, f"Theorem 1 reverse KIE residual nonzero: {res_kie_rev}"
+
+    # 2. Encounter-complex forward commitment c_f = k5 / k_-b:
+    #    for ER* + C <-> ER*.C -> ERC, alpha_obs - 1 = (a5 - 1) / (1 + c_f)
+    k_pb = sp.symbols("k_pb", positive=True)
+    eff_12 = k_pb * k5 / (k_mb + k5)
+    eff_13 = k_pb * (k5 / a5) / (k_mb + (k5 / a5))
+    kie_fwd_expr = sp.simplify(eff_12 / eff_13)
+    kie_fwd_target = 1 + (a5 - 1) / (1 + cf)
+    res_kie_fwd = sp.simplify(kie_fwd_expr - kie_fwd_target.subs(cf, k5 / k_mb))
+    assert res_kie_fwd == 0, f"Theorem 1 forward KIE residual nonzero: {res_kie_fwd}"
+    res_kie = res_kie_fwd
 
     # Numerical check on 500 random positive parameter draws
     rng = np.random.default_rng(42)
@@ -166,10 +176,12 @@ def theorem_1_markov_cycle() -> dict:
         "symbolic_residual_kcat": str(res_kcat),
         "symbolic_residual_kon": str(res_kon),
         "symbolic_residual_kie": str(res_kie),
+        "symbolic_residual_kie_rev": str(res_kie_rev),
+        "symbolic_residual_kie_fwd": str(res_kie_fwd),
         "formula_S": "S_C/O = [k5*k7/(k6+k7)] / [k9*k11/(k10+k11)]",
         "formula_kcat": "kcat_C = 1 / (1/k3 + 1/k7 + 1/k_rel)",
         "formula_kon_C": "k_on,C = [k3/(k3+k4)] * [k5*k7/(k6+k7)]",
-        "formula_kie": "Delta13C_obs - 1 = (Delta13C_int - 1) / (1 + c_f), c_f = k7/k6",
+        "formula_kie": "alpha_obs = (a5 + c_r*K_eq)/(1+c_r), c_r=k6/k7; alpha_obs-1 = (a5-1)/(1+c_f), c_f=k5/k_-b",
         "numeric_draws": 500,
         "max_rel_err_S": float(max_S_err),
         "max_rel_err_kcat": float(max_kcat_err),
@@ -588,7 +600,9 @@ def main() -> None:
         "theorem_4_selection_identifiability": t4,
         "theorem_5_min_free_energy_gap": t5,
     }
-    (RESULTS / "module1_symbolic_theorems.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
+    (RESULTS / "module1_symbolic_theorems.json").write_text(
+        json.dumps(out, indent=2, allow_nan=False), encoding="utf-8"
+    )
     make_figure_1(t2, t3, t4)
 
     print("Module 1 complete:")

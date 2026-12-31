@@ -489,20 +489,25 @@ def main() -> None:
     k_maize_all = [float(x) for x in zm_rows["vC"].dropna().tolist()]
     S_maize_all = [float(x) for x in zm_rows["S"].dropna().tolist()]
 
-    # Filter wild-type QC records with finite (vC, S)
+    # Filter wild-type QC records strictly at 25.0 C with finite (vC, S)
     wt = df_all[(df_all["use"] == 1) & (df_all["mutant"] == 0)].copy()
     wt["vC"] = pd.to_numeric(wt["vC"], errors="coerce")
     wt["S"] = pd.to_numeric(wt["S"], errors="coerce")
     wt["KC"] = pd.to_numeric(wt["KC"], errors="coerce")
     wt["KO"] = pd.to_numeric(wt["KO"], errors="coerce")
     wt["vO"] = pd.to_numeric(wt["vO"], errors="coerce")
+    wt["temp_C"] = pd.to_numeric(wt["temp_C"], errors="coerce")
     wt["clade"] = wt.apply(map_clade, axis=1)
     wt["ccm"] = wt["clade"].apply(ccm_group)
 
-    df_rec = wt.dropna(subset=["vC", "S"]).copy()
-    df_rec = df_rec[(df_rec["vC"] > 0) & (df_rec["S"] > 0)].copy()
+    df_rec_all_temp = wt.dropna(subset=["vC", "S"]).copy()
+    df_rec_all_temp = df_rec_all_temp[(df_rec_all_temp["vC"] > 0) & (df_rec_all_temp["S"] > 0)].copy()
+    excluded_non25 = df_rec_all_temp[df_rec_all_temp["temp_C"] != 25.0][
+        ["species", "isoform", "temp_C", "vC", "S", "short_ref"]
+    ].to_dict(orient="records")
+    df_rec = df_rec_all_temp[df_rec_all_temp["temp_C"] == 25.0].copy()
 
-    # Clean species name (strip trailing whitespace / cultivar suffixes gently only via strip)
+    # Clean species name (strip trailing whitespace)
     df_rec["species_clean"] = df_rec["species"].astype(str).str.strip()
     df_sp = (
         df_rec.groupby("species_clean", as_index=False)
@@ -511,6 +516,23 @@ def main() -> None:
              n_records=("vC", "count"))
         .rename(columns={"species_clean": "species"})
     )
+
+    # Strict binomial species-collapse sensitivity check (strip cultivar/strain suffixes)
+    import re as _re
+    def _binomial(s: str) -> str:
+        s = _re.sub(r"\s*\([^)]*\)", "", s).strip()
+        toks = s.split()
+        if len(toks) >= 2 and toks[1].lower() not in ("sp.", "cv.", "var.", "subsp.", "ii", "i"):
+            return f"{toks[0]} {toks[1]}"
+        return " ".join(toks[:2]) if len(toks) >= 2 else s
+    df_rec_b = df_rec.copy()
+    df_rec_b["binom"] = df_rec_b["species_clean"].apply(_binomial)
+    df_binom = (
+        df_rec_b.groupby("binom", as_index=False)
+        .agg(vC=("vC", "median"), S=("S", "median"), clade=("clade", lambda s: s.mode().iloc[0]))
+        .rename(columns={"binom": "species"})
+    )
+    fit_binom = fit_four_models(df_binom, "strict_binomial_25C_WT")
 
     fit_rec = fit_four_models(df_rec, "record_level_QC_WT")
     fit_sp = fit_four_models(df_sp, "species_median_QC_WT")
@@ -554,8 +576,12 @@ def main() -> None:
             "total_S4_rows": int(len(df_all)),
             "qc_use1_rows": int((df_all["use"] == 1).sum()),
             "mutant_rows_total": int((df_all["mutant"] == 1).sum()),
+            "wt_paired_vC_S_records_25C": int(len(df_rec)),
             "wt_paired_vC_S_records": int(len(df_rec)),
             "wt_paired_vC_S_species": int(len(df_sp)),
+            "wt_strict_binomial_species": int(len(df_binom)),
+            "excluded_non_25C_count": int(len(excluded_non25)),
+            "excluded_non_25C": excluded_non25,
             "S2_merged_rows": int(len(df_s2)),
             "clade_counts_species": {k: int(v) for k, v in df_sp["clade"].value_counts().items()},
         },
@@ -576,6 +602,7 @@ def main() -> None:
         },
         "models_record_level": fit_rec,
         "models_species_level": fit_sp,
+        "models_strict_binomial_sensitivity": fit_binom,
         "quantile_frontiers_record_level": q_rec,
         "quantile_frontiers_species_level": q_sp,
         "pareto_nondominated_species": nd_sp,
@@ -586,7 +613,18 @@ def main() -> None:
             for rec in df_sp.sort_values("S", ascending=False).head(12).to_dict(orient="records")
         ],
     }
-    (RESULTS / "module2_global_kinetics_pareto.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
+    def _clean_nan(obj):
+        if isinstance(obj, dict):
+            return {k: _clean_nan(v) for k, v in obj.items()}
+        if isinstance(obj, list):
+            return [_clean_nan(v) for v in obj]
+        if isinstance(obj, float) and not math.isfinite(obj):
+            return None
+        return obj
+
+    (RESULTS / "module2_global_kinetics_pareto.json").write_text(
+        json.dumps(_clean_nan(out), indent=2, allow_nan=False), encoding="utf-8"
+    )
     make_figure_2(df_sp, fit_sp, q_sp, nd_sp, S_gp, k_maize, S_maize, k_gp)
 
     print("Module 2 complete:")

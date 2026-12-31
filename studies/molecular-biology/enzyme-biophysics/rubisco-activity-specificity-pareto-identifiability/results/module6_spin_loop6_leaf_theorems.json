@@ -2,16 +2,20 @@
   "module": "module6_spin_loop6_leaf_theorems",
   "theorem_6_spin_marcus_decoupling": {
     "symbolic_residual_covar_slope": "0",
+    "symbolic_residual_dlnO_dPhi": "0",
     "symbolic_residual_dlnO_dE_coo": "0",
     "symbolic_residual_dlnS_dE_coo": "0",
+    "symbolic_residual_enol_covar": "0",
     "symbolic_residual_dlnO_dG_coo": "0",
-    "covar_slope_formula": "d(ln k_on,O)/d(ln k_on,C)|_monopole = -e*(lam + dG_ET0 + e*Phi) / (2*lam*q_TS)",
-    "dipole_selectivity_formula": "d(ln S_C/O)/d(E_par_COO)|_Phi = dmu_TS / RT",
+    "sign_convention": "U = +q*Phi; electron transfers C2 -> O2 along +u_COO (Phi_C2 - Phi_O2 = +r_ET*E_par_COO)",
+    "covar_slope_formula": "d(ln k_on,O)/d(ln k_on,C)|_Phi = +kappa*e*(lam + dG_ET) / (2*lam*q_TS) < 0 (q_TS < 0)",
+    "dlnO_dE_formula": "d(ln k_on,O)/d(E_par_COO) = -e*r_ET*(lam + dG_ET) / (2*lam*RT) < 0",
+    "shared_enolization_identity": "d(ln k_on,O)/d(ln k_on,C)|_K_enol = 1",
     "numeric_draws": 500,
-    "frac_positive_covar_normal_region": 1.0,
-    "max_fd_rel_err": 1.9442886181164459e-10,
-    "illustrative_formI_slope": 0.9166666666666666,
-    "note": "In the Marcus normal region (lam + dG_ET > 0) with developing negative charge q_TS < 0, monopole potential shifts co-vary k_on,O and k_on,C positively (matching Form I empirical r=+0.936). Pure dipole/quadrupole shifts at constant Phi leave k_on,O untouched to first order."
+    "frac_suppressed_kO_by_Phi": 1.0,
+    "frac_suppressed_kO_by_E_coo": 1.0,
+    "max_fd_rel_err": 7.11099449408648e-10,
+    "note": "Unified sign-consistent physics (U=+q*Phi): positive Phi_C2 and less negative E_par_COO both suppress 3O2 single-electron transfer in the Marcus normal region (matching empirical no-1RBL rho(Phi15, konO)=-0.600 and rho(E_COO15, S)=+0.671, p=0.0061), while Form I's positive konC-konO co-variation (r=+0.936) arises from the shared enolization pre-equilibrium factor f_enol = K_enol/(1+K_enol) entering both rates identically (slope = 1)."
   },
   "theorem_7_loop6_gating": {
     "symbolic_residual_dln_k": "0",

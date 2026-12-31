@@ -109,6 +109,7 @@ def main() -> None:
       <select id="sel-bp" style="background:#0f172a;color:#e5edf7;border:1px solid #334155;border-radius:6px;padding:2px 6px">
         <option value="1BWV">1BWV (G. partita, Form ID)</option>
         <option value="8BDB">8BDB (G. monilis, Form ID)</option>
+        <option value="8RUC">8RUC (Spinach, Form IB)</option>
         <option value="5C2G">5C2G (GWS1B, Form II)</option>
       </select>
     </label>

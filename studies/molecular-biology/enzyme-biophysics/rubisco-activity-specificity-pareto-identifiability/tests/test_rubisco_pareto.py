@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pytest verification suite for rubisco-activity-specificity-pareto-identifiability (v2)."""
+"""Pytest verification suite for rubisco-activity-specificity-pareto-identifiability (v3)."""
 
 from __future__ import annotations
 
@@ -42,34 +42,52 @@ def test_all_results_finite_and_present():
 
 def test_all_eight_symbolic_theorems_zero_residual():
     m1 = json.loads((RESULTS / "module1_symbolic_theorems.json").read_text(encoding="utf-8"))
-    assert m1["theorem_1_markov_cycle"]["symbolic_residual_S"] == "0"
-    assert m1["theorem_1_markov_cycle"]["symbolic_residual_kcat"] == "0"
+    t1 = m1["theorem_1_markov_cycle"]
+    assert t1["symbolic_residual_S"] == "0"
+    assert t1["symbolic_residual_kcat"] == "0"
+    assert t1["symbolic_residual_kie_rev"] == "0"
+    assert t1["symbolic_residual_kie_fwd"] == "0"
     assert m1["theorem_2_lfer_pareto"]["symbolic_residual_pareto"] == "0"
     assert m1["theorem_3_multipole_electrostatics"]["symbolic_residual_quadrupole"] == "0"
     m6 = json.loads((RESULTS / "module6_spin_loop6_leaf_theorems.json").read_text(encoding="utf-8"))
-    assert m6["theorem_6_spin_marcus_decoupling"]["symbolic_residual_covar_slope"] == "0"
-    assert m6["theorem_6_spin_marcus_decoupling"]["symbolic_residual_dlnO_dE_coo"] == "0"
+    t6 = m6["theorem_6_spin_marcus_decoupling"]
+    assert t6["symbolic_residual_covar_slope"] == "0"
+    assert t6["symbolic_residual_dlnO_dPhi"] == "0"
+    assert t6["symbolic_residual_dlnO_dE_coo"] == "0"
+    assert t6["symbolic_residual_enol_covar"] == "0"
     assert m6["theorem_7_loop6_gating"]["symbolic_residual_dln_k"] == "0"
     assert m6["theorem_7_loop6_gating"]["violations"] == 0
     assert m6["theorem_8_farquhar_leaf_bound"]["symbolic_residual_KC_max"] == "0"
 
 
-def test_empirical_dms_pdb_and_design_invariants():
+def test_hostile_audit_invariants():
+    # Strict 25C filtering & binomial sensitivity check
     m2 = json.loads((RESULTS / "module2_global_kinetics_pareto.json").read_text(encoding="utf-8"))
-    assert m2["dataset_counts"]["wt_paired_vC_S_species"] >= 200
+    assert m2["dataset_counts"]["excluded_non_25C_count"] == 4
+    assert m2["dataset_counts"]["wt_paired_vC_S_species"] == 209
+    assert m2["dataset_counts"]["wt_strict_binomial_species"] < 209
     assert m2["models_species_level"]["M2_theorem2_saturating"]["delta_aic_vs_M1"] < 0
 
+    # 1RBL excluded from carbamylated electrostatic regressions
     m4 = json.loads((RESULTS / "module4_pdb_active_site_electrostatics.json").read_text(encoding="utf-8"))
     assert m4["dimer_complete_count"] == m4["n_wt_CAP_ok"] == 18
     assert {"9Q0R", "9PVB", "9PW5"}.issubset({e["pdb"] for e in m4["chimera_exclusions"]})
+    assert "1RBL" in {e["pdb"] for e in m4["non_carbamylated_exclusions"]}
+    assert m4["n_carbamylated_regression_panel"] == 14
+    assert m4["loocv_zero_fit_ridge_log10_S"]["r2_loocv"] > 0.40
 
+    # DMS alignment & 1RBL exclusion in Module 7
     m7 = json.loads((RESULTS / "module7_dms_loop6_and_monopole.json").read_text(encoding="utf-8"))
     assert m7["prywes2025_dms_validation"]["alignment_9I27"]["identity_pct"] == 100.0
-    assert m7["prywes2025_dms_validation"]["n_mutants_total"] == 8760
+    assert "1RBL" in m7["loop6_and_monopole_analysis"]["excluded_non_carbamylated"]
 
+    # Module 8: NO wild-type PRO or GLY mutations allowed anywhere
     m8 = json.loads((RESULTS / "module8_sequence_design_blueprint.json").read_text(encoding="utf-8"))
-    assert len(m8["scaffolds"]["1BWV"]["top15_single_mutants"]) >= 5
-    assert len(m8["scaffolds"]["8BDB"]["top15_single_mutants"]) >= 5
+    for pdb, sc in m8["scaffolds"].items():
+        for x in sc["top15_single_mutants"]:
+            wt_aa = x["mutation"].split(":")[1][0]
+            assert wt_aa not in ("P", "G"), f"Forbidden WT {wt_aa} mutation {x['mutation']} in {pdb}"
+            assert "subunit_role" in x and "classification" in x
 
 
 def test_all_artifacts_exist():

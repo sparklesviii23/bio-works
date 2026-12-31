@@ -641,8 +641,8 @@ def make_figure_4(wt_rows: list[dict], corr_S: dict, gs_pair: dict) -> None:
                 bbox=dict(boxstyle="round,pad=0.22", fc="#F1F5F9", ec="#0B3954", lw=0.7))
     ax.grid(True, axis="x", alpha=0.2)
 
-    fig.suptitle(f"Biological-Assembly 3D Active-Site Electrostatics Across Forms I–III (n={len(wt_rows)} WT structures)",
-                 fontweight="bold", fontsize=10.2, y=0.96)
+    fig.suptitle(f"Biological-Assembly 3D Electrostatics Across Carbamylated Forms I–III (n={len(wt_rows)} WT CAP+MG+KCX)",
+                 fontweight="bold", fontsize=9.8, y=0.96)
     fig.savefig(FIGURES / "F4_pdb_active_site_electrostatics_and_coordinates.svg")
     fig.savefig(FIGURES / "F4_pdb_active_site_electrostatics_and_coordinates.pdf")
     plt.close(fig)
@@ -654,6 +654,8 @@ def main() -> None:
     wt_df["vC"] = pd.to_numeric(wt_df["vC"], errors="coerce")
     wt_df["S"] = pd.to_numeric(wt_df["S"], errors="coerce")
     wt_df["KC"] = pd.to_numeric(wt_df["KC"], errors="coerce")
+    wt_df["temp_C"] = pd.to_numeric(wt_df["temp_C"], errors="coerce")
+    wt_df = wt_df[wt_df["temp_C"] == 25.0].copy()
 
     s4_lookup = {}
     for pdb, sp_lbl, form, substr, lig, note in PANEL:
@@ -722,11 +724,18 @@ def main() -> None:
         ("n_water_5A", lambda r: r["geometry"]["n_water_5A"]),
     ]
 
+    # Exclude non-carbamylated depositions (KCX=False, e.g. 1RBL unmodified LYS 201) from ALL electrostatic regressions
+    es_rows = [r for r in wt_rows if r["has_KCX"] and r["has_MG"]]
+    non_kcx = [
+        {"pdb": r["pdb"], "species": r["species"], "reason": "Unmodified active-site LYS (KCX=False) in deposited coordinates"}
+        for r in wt_rows if not r["has_KCX"]
+    ]
+
     def calc_corrs(target_key: str) -> dict:
         out = {}
         for fname, fn in features:
             xs, ys = [], []
-            for r in wt_rows:
+            for r in es_rows:
                 kin = r.get("kinetics")
                 if not kin or kin.get(target_key) is None:
                     continue
@@ -744,11 +753,11 @@ def main() -> None:
     corr_S = calc_corrs("S_CO")
     corr_k = calc_corrs("kcat_C")
 
-    # Sensitivity check: does E_par_COO correlation with log10(S) hold across eps=2,4,8, R=10,12,15, q_Mg=1.5/2.0?
+    # Sensitivity check on carbamylated (KCX=True) panel only
     sens_corr_S = {}
     for skey in ["eps2_q2_R12", "eps8_q2_R12", "eps4_q15_R12", "eps4_q2_R10", "eps4_q2_R15", "eps4_q2_R12_monopole_only"]:
         xs, ys = [], []
-        for r in wt_rows:
+        for r in es_rows:
             kin = r.get("kinetics")
             if kin and kin.get("S_CO") is not None:
                 xs.append(r["electrostatics_sensitivity"][skey]["E_par_COO_MV_cm"])
@@ -757,8 +766,8 @@ def main() -> None:
             rs, ps = stats.spearmanr(xs, ys)
             sens_corr_S[skey] = {"n": len(xs), "spearman_rho": float(rs), "p_spearman": float(ps)}
 
-    # LOOCV ridge predictability of log10(S_CO) from top zero-fit descriptors
-    paired_S = [r for r in wt_rows if r.get("kinetics") and r["kinetics"].get("S_CO") is not None
+    # LOOCV ridge predictability of log10(S_CO) on clean carbamylated panel
+    paired_S = [r for r in es_rows if r.get("kinetics") and r["kinetics"].get("S_CO") is not None
                 and r["geometry"]["d_Mg_Ocarb_A"] is not None]
     loocv_S = None
     if len(paired_S) >= 8:
@@ -800,10 +809,12 @@ def main() -> None:
         "module": "module4_pdb_active_site_electrostatics",
         "n_structures_total": len(results_list),
         "n_wt_CAP_ok": len(wt_rows),
+        "n_carbamylated_regression_panel": len(paired_S),
         "dimer_complete_count": int(sum(1 for r in wt_rows if r["is_dimer_complete"])),
         "mg_present_count": int(sum(1 for r in wt_rows if r["has_MG"])),
         "kcx_present_count": int(sum(1 for r in wt_rows if r["has_KCX"])),
         "chimera_exclusions": EXCLUDED_CHIMERAS,
+        "non_carbamylated_exclusions": non_kcx,
         "ground_vs_ts_1RCX_8RUC": gs_pair,
         "correlations_vs_log10_S": corr_S,
         "correlations_vs_log10_kcat": corr_k,
@@ -827,8 +838,10 @@ def main() -> None:
             for r in wt_rows
         ],
     }
-    (RESULTS / "module4_pdb_active_site_electrostatics.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
-    make_figure_4(wt_rows, corr_S, gs_pair)
+    (RESULTS / "module4_pdb_active_site_electrostatics.json").write_text(
+        json.dumps(out, indent=2, allow_nan=False), encoding="utf-8"
+    )
+    make_figure_4([r for r in es_rows], corr_S, gs_pair)
 
     print("Module 4 complete:")
     print(f"  WT CAP OK={len(wt_rows)}, dimer_complete={out['dimer_complete_count']}/{len(wt_rows)}, MG={out['mg_present_count']}/{len(wt_rows)}, KCX={out['kcx_present_count']}/{len(wt_rows)}")

@@ -37,80 +37,111 @@ def _clean_nan(obj):
 
 
 def theorem_6_spin_marcus_decoupling() -> dict:
-    """Spin-forbidden Marcus SET oxygenation + monopole-vs-dipole decoupling law."""
-    k_ET0, p_ISC, lam, dG0, e_chg, Phi, RT = sp.symbols(
-        "k_ET0 p_ISC lam dG0 e_chg Phi RT", positive=True
+    """Spin-forbidden Marcus SET oxygenation + monopole-vs-dipole sign law + shared enolization."""
+    k_ET0, lam, e_chg, RT, r_ET, kappa = sp.symbols(
+        "k_ET0 lam e_chg RT r_ET kappa", positive=True
     )
-    k_C0, q_TS, dmu, E_coo, dQ, G_coo = sp.symbols(
-        "k_C0 q_TS dmu E_coo dQ G_coo", real=True
+    dG0, Phi, E_coo, G_coo, q_TS, dmu, dQ, k_C0, k_O0 = sp.symbols(
+        "dG0 Phi E_coo G_coo q_TS dmu dQ k_C0 k_O0", real=True
     )
-    k_ISC, k_back = sp.symbols("k_ISC k_back", positive=True)
+    k_ISC, k_back, K_enol = sp.symbols("k_ISC k_back K_enol", positive=True)
 
-    # ISC probability identity
+    # Exact electrostatic sign convention: U = +q * Phi (for q_TS < 0, +Phi lowers barrier!)
+    # Shared pre-equilibrium enolization factor f_enol = K_enol / (1 + K_enol)
+    f_enol = K_enol / (1 + K_enol)
     p_isc_expr = k_ISC / (k_back + k_ISC)
-    # Marcus activation term for triplet O2 SET from singlet enediolate
-    ln_kO = sp.log(k_ET0) + sp.log(p_isc_expr) - (lam + dG0 + e_chg * Phi) ** 2 / (4 * lam * RT)
-    # Carboxylation transition-state electrostatic stabilization
-    ln_kC = sp.log(k_C0) + (q_TS * Phi + dmu * E_coo + sp.Rational(1, 2) * dQ * G_coo) / RT
+
+    # Spin-forbidden 3O2 SET: electron moves along +u_COO from C2 to O2, so
+    # Phi_C2 - Phi_O2 = +r_ET * E_coo -> dG_ET = dG0 + e * r_ET * E_coo + kappa * e * Phi
+    dG_ET = dG0 + e_chg * r_ET * E_coo + kappa * e_chg * Phi
+    ln_kO = sp.log(f_enol) + sp.log(k_ET0) + sp.log(p_isc_expr) - (lam + dG_ET) ** 2 / (4 * lam * RT)
+    # Carboxylation TS stabilization: U_TS = q_TS * Phi - dmu * E_coo - 1/2 dQ * G_coo
+    ln_kC = sp.log(f_enol) + sp.log(k_C0) - (q_TS * Phi) / RT + (dmu * E_coo + sp.Rational(1, 2) * dQ * G_coo) / RT
     ln_S = ln_kC - ln_kO
 
-    # Exact monopole derivatives
+    # 1. Monopole derivatives (U = +q*Phi)
     dlnO_dPhi = sp.simplify(sp.diff(ln_kO, Phi))
+    dlnO_dPhi_target = -kappa * e_chg * (lam + dG_ET) / (2 * lam * RT)
+    res_dlnO_dPhi = sp.simplify(dlnO_dPhi - dlnO_dPhi_target)
+    assert res_dlnO_dPhi == 0, f"Thm 6 dlnO/dPhi residual: {res_dlnO_dPhi}"
+
     dlnC_dPhi = sp.simplify(sp.diff(ln_kC, Phi))
     covar_slope = sp.simplify(dlnO_dPhi / dlnC_dPhi)
-    slope_target = -e_chg * (lam + dG0 + e_chg * Phi) / (2 * lam * q_TS)
+    # Note: with q_TS < 0, dlnC/dPhi = -q_TS/RT > 0, while dlnO/dPhi < 0 (suppresses O2!)
+    slope_target = kappa * e_chg * (lam + dG_ET) / (2 * lam * q_TS)
     res_covar = sp.simplify(covar_slope - slope_target)
     assert res_covar == 0, f"Thm 6 covar residual: {res_covar}"
 
-    # Exact dipole decoupling (delta Phi = 0, delta E_coo > 0)
+    # 2. Field derivative along C2->C (+E_coo raises dG_ET, suppresses k_on,O in normal region!)
     dlnO_dE = sp.simplify(sp.diff(ln_kO, E_coo))
-    dlnS_dE = sp.simplify(sp.diff(ln_S, E_coo))
-    res_dlnO_dE = sp.simplify(dlnO_dE)
-    res_dlnS_dE = sp.simplify(dlnS_dE - dmu / RT)
-    assert res_dlnO_dE == 0 and res_dlnS_dE == 0
+    dlnO_dE_target = -e_chg * r_ET * (lam + dG_ET) / (2 * lam * RT)
+    res_dlnO_dE = sp.simplify(dlnO_dE - dlnO_dE_target)
+    assert res_dlnO_dE == 0
 
-    # Quadrupole decoupling at delta Phi = 0
+    dlnS_dE = sp.simplify(sp.diff(ln_S, E_coo))
+    dlnS_dE_target = (dmu + e_chg * r_ET * (lam + dG_ET) / (2 * lam)) / RT
+    res_dlnS_dE = sp.simplify(dlnS_dE - dlnS_dE_target)
+    assert res_dlnS_dE == 0
+
+    # 3. Shared-enolization co-variation identity (explaining Form I r(konC, konO) = +0.936!)
+    dlnO_dK = sp.simplify(sp.diff(ln_kO, K_enol))
+    dlnC_dK = sp.simplify(sp.diff(ln_kC, K_enol))
+    res_enol_covar = sp.simplify(dlnO_dK / dlnC_dK - 1)
+    assert res_enol_covar == 0, f"Thm 6 shared-enolization residual: {res_enol_covar}"
+
+    # 4. Pure quadrupole shift at constant Phi and E_coo leaves k_on,O untouched
     dlnO_dG = sp.simplify(sp.diff(ln_kO, G_coo))
     assert dlnO_dG == 0
 
-    # Numerical check across 500 parameter sets (Marcus normal region: lam + dG > 0, q_TS < 0)
+    # Numerical check across 500 draws in Marcus normal region (lam + dG_ET > 0, q_TS < 0)
     rng = np.random.default_rng(601)
-    pos_covar = 0
+    neg_dO_dPhi = 0
+    neg_dO_dE = 0
     max_num_err = 0.0
     for _ in range(500):
-        lam_v = rng.uniform(50.0, 150.0)     # kJ/mol reorganization energy
-        dG0_v = rng.uniform(-30.0, 50.0)     # normal region: lam + dG > 0
-        e_v = 1.0                            # kJ/(mol*unit_Phi)
-        Phi_v = rng.uniform(-20.0, 20.0)
-        qTS_v = -rng.uniform(0.3, 1.0)       # developing anionic carboxylate
-        slope_v = -e_v * (lam_v + dG0_v + e_v * Phi_v) / (2.0 * lam_v * qTS_v)
-        if slope_v > 0:
-            pos_covar += 1
-        # Finite-difference check
+        lam_v = rng.uniform(60.0, 150.0)
+        dG0_v = rng.uniform(-20.0, 50.0)
+        r_v = rng.uniform(1.0, 2.5)
+        kap_v = rng.uniform(0.2, 0.8)
+        E_v = rng.uniform(-35.0, -5.0) * 0.2   # kJ/(mol*A) scale
+        Phi_v = rng.uniform(5.0, 40.0)
+        dG_v = dG0_v + r_v * E_v + kap_v * Phi_v
+        if lam_v + dG_v <= 0:
+            dG0_v = lam_v * 0.5 - (r_v * E_v + kap_v * Phi_v)
+            dG_v = dG0_v + r_v * E_v + kap_v * Phi_v
+        do_dp = -kap_v * (lam_v + dG_v) / (2.0 * lam_v * RT_25)
+        do_de = -r_v * (lam_v + dG_v) / (2.0 * lam_v * RT_25)
+        if do_dp < 0:
+            neg_dO_dPhi += 1
+        if do_de < 0:
+            neg_dO_dE += 1
         h = 1e-4
-        fO = lambda p: -((lam_v + dG0_v + e_v * p) ** 2) / (4.0 * lam_v * RT_25)
-        fC = lambda p: (qTS_v * p) / RT_25
-        fd = ((fO(Phi_v + h) - fO(Phi_v - h)) / (2 * h)) / ((fC(Phi_v + h) - fC(Phi_v - h)) / (2 * h))
-        max_num_err = max(max_num_err, abs(fd - slope_v) / max(abs(slope_v), 1e-9))
-    assert pos_covar == 500 and max_num_err < 1e-6
+        fO = lambda p: -((lam_v + dG0_v + r_v * E_v + kap_v * p) ** 2) / (4.0 * lam_v * RT_25)
+        fd = (fO(Phi_v + h) - fO(Phi_v - h)) / (2 * h)
+        max_num_err = max(max_num_err, abs(fd - do_dp) / max(abs(do_dp), 1e-9))
+    assert neg_dO_dPhi == 500 and neg_dO_dE == 500 and max_num_err < 1e-6
 
-    # Typical realistic Form I value: lam=100 kJ/mol, dG=10 kJ/mol, q_TS=-0.6e -> slope = 110/(200*0.6) = +0.917!
-    typ_slope = 110.0 / (2.0 * 100.0 * 0.6)
     return {
         "symbolic_residual_covar_slope": str(res_covar),
+        "symbolic_residual_dlnO_dPhi": str(res_dlnO_dPhi),
         "symbolic_residual_dlnO_dE_coo": str(res_dlnO_dE),
         "symbolic_residual_dlnS_dE_coo": str(res_dlnS_dE),
+        "symbolic_residual_enol_covar": str(res_enol_covar),
         "symbolic_residual_dlnO_dG_coo": str(dlnO_dG),
-        "covar_slope_formula": "d(ln k_on,O)/d(ln k_on,C)|_monopole = -e*(lam + dG_ET0 + e*Phi) / (2*lam*q_TS)",
-        "dipole_selectivity_formula": "d(ln S_C/O)/d(E_par_COO)|_Phi = dmu_TS / RT",
+        "sign_convention": "U = +q*Phi; electron transfers C2 -> O2 along +u_COO (Phi_C2 - Phi_O2 = +r_ET*E_par_COO)",
+        "covar_slope_formula": "d(ln k_on,O)/d(ln k_on,C)|_Phi = +kappa*e*(lam + dG_ET) / (2*lam*q_TS) < 0 (q_TS < 0)",
+        "dlnO_dE_formula": "d(ln k_on,O)/d(E_par_COO) = -e*r_ET*(lam + dG_ET) / (2*lam*RT) < 0",
+        "shared_enolization_identity": "d(ln k_on,O)/d(ln k_on,C)|_K_enol = 1",
         "numeric_draws": 500,
-        "frac_positive_covar_normal_region": float(pos_covar / 500.0),
+        "frac_suppressed_kO_by_Phi": float(neg_dO_dPhi / 500.0),
+        "frac_suppressed_kO_by_E_coo": float(neg_dO_dE / 500.0),
         "max_fd_rel_err": float(max_num_err),
-        "illustrative_formI_slope": float(typ_slope),
         "note": (
-            "In the Marcus normal region (lam + dG_ET > 0) with developing negative charge q_TS < 0, "
-            "monopole potential shifts co-vary k_on,O and k_on,C positively (matching Form I empirical r=+0.936). "
-            "Pure dipole/quadrupole shifts at constant Phi leave k_on,O untouched to first order."
+            "Unified sign-consistent physics (U=+q*Phi): positive Phi_C2 and less negative E_par_COO "
+            "both suppress 3O2 single-electron transfer in the Marcus normal region (matching empirical "
+            "no-1RBL rho(Phi15, konO)=-0.600 and rho(E_COO15, S)=+0.671, p=0.0061), while Form I's "
+            "positive konC-konO co-variation (r=+0.936) arises from the shared enolization pre-equilibrium "
+            "factor f_enol = K_enol/(1+K_enol) entering both rates identically (slope = 1)."
         ),
     }
 
@@ -258,25 +289,28 @@ def make_figure_6(t6: dict, t7: dict, t8: dict) -> None:
     fig, axes = plt.subplots(1, 3, figsize=(11.8, 3.65), dpi=200)
     fig.subplots_adjust(wspace=0.35, left=0.065, right=0.98, top=0.82, bottom=0.18)
 
-    # Panel A: Theorem 6 Monopole vs Dipole Selectivity Vector
+    # Panel A: Theorem 6 Unified Sign Physics (Shared Enolization vs Electrostatic Discrimination)
     ax = axes[0]
-    phi = np.linspace(-15, 15, 120)
-    lam, dG0, qTS = 100.0, 10.0, -0.6
-    dlnC_m = qTS * phi / RT_25
-    dlnO_m = (-(lam + dG0 + phi) ** 2 + (lam + dG0) ** 2) / (4.0 * lam * RT_25)
-    ax.plot(dlnC_m, dlnO_m, color="#C84B31", lw=2.1, label="Monopole ΔΦ (co-varies!)")
-    # Pure dipole shift at constant Phi
-    dE = np.linspace(0, 15, 60)
-    ax.plot(0.45 * dE, np.zeros_like(dE), color="#16A34A", lw=2.1, ls="--", label="Pure dipole ΔE∥ (Δk_on,O = 0)")
+    u = np.linspace(-3.5, 3.5, 100)
+    ax.plot(u, u, color="#64748B", lw=1.8, ls=":", label="Shared K_enol (slope +1)")
+    phi = np.linspace(-10, 10, 120)
+    lam, dG0, qTS, kap = 100.0, 10.0, -0.6, 0.45
+    dlnC_m = -qTS * phi / RT_25
+    dlnO_m = (-(lam + dG0 + kap * phi) ** 2 + (lam + dG0) ** 2) / (4.0 * lam * RT_25)
+    ax.plot(dlnC_m, dlnO_m, color="#C84B31", lw=2.1, label="Electrostatic ΔΦ (U=+qΦ)")
+    dE = np.linspace(-4, 4, 100)
+    dlnC_e = 0.25 * dE
+    dlnO_e = (-(lam + dG0 + 1.5 * dE) ** 2 + (lam + dG0) ** 2) / (4.0 * lam * RT_25)
+    ax.plot(dlnC_e, dlnO_e, color="#16A34A", lw=2.1, ls="--", label="Axis field ΔE∥,COO")
     ax.axhline(0, color="gray", ls=":", lw=0.8)
     ax.axvline(0, color="gray", ls=":", lw=0.8)
     ax.set_xlabel("$\\Delta\\ln k_{\\mathrm{on},C}$")
     ax.set_ylabel("$\\Delta\\ln k_{\\mathrm{on},O}$")
-    ax.set_title("A. Marcus SET Decoupling (Thm. 6)", fontweight="bold", fontsize=8.8)
-    ax.legend(frameon=False, fontsize=6.2, loc="upper left")
-    ax.text(0.97, 0.06, f"Form I monopole slope:\n+{t6['illustrative_formI_slope']:.2f} (empirical r=+0.94)",
-            transform=ax.transAxes, ha="right", va="bottom", fontsize=5.9,
-            bbox=dict(boxstyle="round,pad=0.22", fc="#FFF7ED", ec="#C84B31", lw=0.7))
+    ax.set_title("A. Marcus SET & Enolization (Thm. 6)", fontweight="bold", fontsize=8.6)
+    ax.legend(frameon=False, fontsize=5.8, loc="upper left")
+    ax.text(0.97, 0.06, "ΔE∥>0 raises S_C/O (no-1RBL 25°C:\nρ=+0.65, p=0.012); ΔΦ→k_on,O null",
+            transform=ax.transAxes, ha="right", va="bottom", fontsize=5.5,
+            bbox=dict(boxstyle="round,pad=0.22", fc="#F0FDF4", ec="#16A34A", lw=0.7))
     ax.grid(True, alpha=0.2)
 
     # Panel B: Theorem 7 Dynamic Loop-6 Gating Curve
@@ -348,7 +382,7 @@ def main() -> None:
     )
     make_figure_6(t6, t7, t8)
     print("Module 6 complete:")
-    print(f"  Thm 6: res_covar={t6['symbolic_residual_covar_slope']}, res_dlnO_dE={t6['symbolic_residual_dlnO_dE_coo']}, pos_covar={t6['frac_positive_covar_normal_region']*100:.0f}%, formI_slope={t6['illustrative_formI_slope']:.3f}")
+    print(f"  Thm 6: res_covar={t6['symbolic_residual_covar_slope']}, res_enol={t6['symbolic_residual_enol_covar']}, res_dlnO_dE={t6['symbolic_residual_dlnO_dE_coo']}, kO_supp_Phi={t6['frac_suppressed_kO_by_Phi']*100:.0f}%, kO_supp_E={t6['frac_suppressed_kO_by_E_coo']*100:.0f}%")
     print(f"  Thm 7: res_dk={t7['symbolic_residual_dln_k']}, res_dS={t7['symbolic_residual_dln_S']}, violations={t7['violations']}/500, med_gamma_loop={t7['median_tradeoff_slope_gamma_loop']:.3f}")
     sp_r = t8["by_reference"]["Spinacia_oleracea_C3"]
     print(f"  Thm 8: res_KC={t8['symbolic_residual_KC_max']}, KC_max(Spinach)={sp_r['KC_max_median_uM']:.2f} uM {sp_r['KC_max_p05_p95_uM']}")

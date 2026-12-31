@@ -141,7 +141,17 @@ def _residue_records_in_frame(atoms: list[dict], origin, R, C2, u_coo, u_c2c3, l
     return recs
 
 
+def ensure_cache() -> None:
+    import subprocess
+    CACHE.mkdir(parents=True, exist_ok=True)
+    for pdb in ["9I27", "1BWV", "8BDB", "8RUC", "5C2G"]:
+        dest = CACHE / f"{pdb}-assembly1.cif.gz"
+        if not dest.exists():
+            subprocess.run(["curl", "-sfL", f"https://files.rcsb.org/download/{pdb}-assembly1.cif.gz", "-o", str(dest)], check=True)
+
+
 def main() -> None:
+    ensure_cache()
     dms_pos = json.loads((DATA / "prywes2025_dms_position_summary.json").read_text(encoding="utf-8"))["positions"]
 
     # Build 9I27 reference frame for 3D homology mapping to Prywes 2025 DMS!
@@ -167,10 +177,18 @@ def main() -> None:
         orig, R, C2, uc, u23, lids = _active_site_frame(atoms)
         recs = _residue_records_in_frame(atoms, orig, R, C2, uc, u23, lids)
 
+        # Determine main rbcL vs partner subunit chain around active site
+        ccounts: dict[str, int] = {}
+        for a in atoms:
+            if a["grp"] == "ATOM" and np.linalg.norm(a["xyz"] - orig) <= 6.5:
+                ccounts[a["auth_chain"]] = ccounts.get(a["auth_chain"], 0) + 1
+        main_auth = max(ccounts.items(), key=lambda t: t[1])[0]
+
         candidates = []
         for r in recs:
             wt = r["wt_aa"]
-            if wt not in AA_VOL:
+            # Protect structurally rigid/conserved backbone PRO and GLY wild-type sites
+            if wt not in AA_VOL or wt in ("P", "G"):
                 continue
             # Restrict to tunable outer second shell (5.0 - 16.0 A), matching R=15 A dipole zone
             if not (5.0 <= r["min_dist_A"] <= 16.0):
@@ -219,36 +237,34 @@ def main() -> None:
                 if tol_weight < 0.45:
                     continue
 
-                # Seeded 500-draw MC energy estimates (±30% dielectric/screening + dipole coupling dmu ~ U(0.6, 1.4) D)
-                # Note sign convention: incoming carboxylate oxygens O6/O7 sit along +u_COO,
-                # so negative dE_coo (more negative field along C2->C) stabilizes -delta on O6/O7!
+                # Seeded 500-draw MC energy estimates (±30% dielectric/screening)
+                # Unified Theorem 6 sign law (matches empirical no-1RBL rho(E_COO15, S)=+0.671, p=0.0061,
+                # and rho(Phi15, konO)=-0.600): positive dE_coo and positive dPhi suppress 3O2 SET -> +ddG_S_gain!
                 eps_jit = rng.uniform(0.7, 1.3, size=n_mc)
-                dmu_S = rng.uniform(0.5, 1.3, size=n_mc)     # emergent TS dipole difference (D)
+                dmu_S = rng.uniform(0.5, 1.3, size=n_mc)     # effective selectivity dipole coupling (D)
                 dmu_k = rng.uniform(0.3, 0.9, size=n_mc)     # cleavage-axis dipole coupling (D)
-                # Positive ddG_S_gain = favorable specificity gain (kJ/mol)
-                ddG_S_mc = (-dE_coo) * eps_jit * dmu_S * STARK_KJ
-                # Positive ddG_k_gain = favorable turnover gain (relaxing cleavage barrier)
+                ddG_S_mc = (+dE_coo) * eps_jit * dmu_S * STARK_KJ
                 ddG_k_mc = (-dE_c23) * eps_jit * dmu_k * STARK_KJ
 
                 med_dS = float(np.median(ddG_S_mc))
                 med_dk = float(np.median(ddG_k_mc))
-                # Strategy scoring
-                if strategy.startswith("A_"):
-                    # High-S scaffolds (1BWV/8BDB): prioritize turnover gain WITHOUT losing S (or gaining both!)
-                    # Penalize large negative dS and large Phi drift
-                    obj = (med_dk + 0.6 * med_dS - 0.08 * abs(dPhi)) * tol_weight
-                else:
-                    # Fast scaffolds (5C2G/8RUC): prioritize S gain at minimal monopole Phi drift!
-                    obj = (med_dS + 0.4 * med_dk - 0.12 * abs(dPhi)) * tol_weight
+                cls_tag = "Q1_both_gain" if (med_dS > 0 and med_dk > 0) else "tradeoff_nudge"
+                sub_role = "rbcL_main" if r["chain"] == main_auth else "rbcL_partner_or_rbcS"
 
-                # Keep only promising candidates improving primary objective with mild/positive secondary
+                if strategy.startswith("A_"):
+                    obj = (med_dk + 0.6 * med_dS - 0.04 * abs(dPhi)) * tol_weight
+                else:
+                    obj = (med_dS + 0.4 * med_dk - 0.06 * abs(dPhi)) * tol_weight
+
                 if strategy.startswith("A_") and (med_dk <= 0.15 or med_dS < -0.5):
                     continue
-                if strategy.startswith("B_") and (med_dS <= 0.20 or med_dk < -0.5):
+                if strategy.startswith("B_") and (med_dS <= 0.15 or med_dk < -0.5):
                     continue
 
                 candidates.append({
                     "mutation": f"{r['chain']}:{wt}{r['resi']}{mut_aa}",
+                    "subunit_role": sub_role,
+                    "classification": cls_tag,
                     "site": f"{r['chain']}:{r['resn']}{r['resi']}",
                     "min_dist_A": float(round(r["min_dist_A"], 2)),
                     "n_pack_5A": int(r["n_pack_5A"]),
@@ -291,6 +307,7 @@ def main() -> None:
                 dPhi_net = a["dPhi_C2_kJ_mol"] + b["dPhi_C2_kJ_mol"]
                 doubles.append({
                     "pair": f"{a['mutation']} + {b['mutation']}",
+                    "classification": "Q1_both_gain" if (dS_sum > 0 and dk_sum > 0) else "tradeoff_nudge",
                     "additive_ddG_S_gain_kJ": float(round(dS_sum, 3)),
                     "additive_ddG_k_gain_kJ": float(round(dk_sum, 3)),
                     "net_dPhi_C2_kJ_mol": float(round(dPhi_net, 2)),
@@ -369,7 +386,8 @@ def make_figure_8(bp: dict) -> None:
     ax.invert_yaxis()
     ax.set_xlabel("Predicted MC median gain (kJ/mol)")
     ax.set_title(f"B. Strategy B: 5C2G (GWS1B) Designs (n={len(t2)})", fontweight="bold", fontsize=9)
-    ax.legend(frameon=False, fontsize=5.8, loc="lower center", bbox_to_anchor=(0.62, 0.01))
+    ax.legend(frameon=False, fontsize=5.8, loc="upper right")
+    ax.set_xlim(min(dk2) - 0.03, max(dS2) + 0.09)
     ax.grid(True, axis="x", alpha=0.2)
 
     fig.suptitle("DMS-Filtered & Steric-Screened Sequence Design Blueprint (Exploratory MC Estimates)",

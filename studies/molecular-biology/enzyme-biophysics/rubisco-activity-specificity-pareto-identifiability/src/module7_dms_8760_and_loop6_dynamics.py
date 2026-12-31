@@ -117,7 +117,26 @@ def _loop6_lys_info(atoms: list[dict], O6: np.ndarray, O7: np.ndarray, target: n
     }
 
 
+def ensure_cache() -> None:
+    """Auto-fetch Prywes 2025 DMS CSV and open/closed assembly CIFs on fresh clones."""
+    import subprocess
+    CACHE.mkdir(parents=True, exist_ok=True)
+    dms_csv = CACHE / "prywes2025_dms.csv"
+    if not dms_csv.exists():
+        subprocess.run([
+            "curl", "-sfL",
+            "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-024-08455-0/MediaObjects/41586_2024_8455_MOESM4_ESM.csv",
+            "-o", str(dms_csv),
+        ], check=True)
+    needed = [p[0] for p in PANEL if p[4] == "CAP"] + ["1RCX", "5RUB", "1IWA", "1GEH"]
+    for pdb in sorted(set(needed)):
+        dest = CACHE / f"{pdb}-assembly1.cif.gz"
+        if not dest.exists():
+            subprocess.run(["curl", "-sfL", f"https://files.rcsb.org/download/{pdb}-assembly1.cif.gz", "-o", str(dest)], check=True)
+
+
 def analyze_dms_on_9I27() -> tuple[dict, dict]:
+    ensure_cache()
     df = pd.read_csv(CACHE / "prywes2025_dms.csv")
     atoms = parse_mmcif_atoms(CACHE / "9I27-assembly1.cif.gz")
     site = _find_best_cap_site(atoms, "CAP")
@@ -378,8 +397,9 @@ def analyze_loop6_and_monopole() -> dict:
     m4 = json.loads((RESULTS / "module4_pdb_active_site_electrostatics.json").read_text(encoding="utf-8"))
     df_s4 = pd.read_csv(DATA / "DatasetS4_RubiscoKineticsFull_Merged.csv")
     wt = df_s4[(df_s4["use"] == 1) & (df_s4["mutant"] == 0)].copy()
-    for col in ["vC", "KC", "vO", "KO", "S"]:
+    for col in ["vC", "KC", "vO", "KO", "S", "temp_C"]:
         wt[col] = pd.to_numeric(wt[col], errors="coerce")
+    wt = wt[wt["temp_C"] == 25.0].copy()
 
     rows = []
     for rec in m4["per_structure_summary"]:
@@ -434,7 +454,7 @@ def analyze_loop6_and_monopole() -> dict:
                 konO = float((s4o["vO"] / s4o["KO"]).median())
 
         rows.append({
-            "pdb": pdb, "form": rec["form"], "S_CO": rec["S_CO"], "kcat_C": rec["kcat_C"],
+            "pdb": pdb, "form": rec["form"], "has_KCX": rec["has_KCX"], "S_CO": rec["S_CO"], "kcat_C": rec["kcat_C"],
             "kon_C": konC, "kon_O": konO,
             "phi_C2_12A_kJ": phi_12, "phi_C2_15A_kJ": phi_15,
             "E_par_COO_15A": e_coo_15,
@@ -444,8 +464,11 @@ def analyze_loop6_and_monopole() -> dict:
         })
 
     # Correlate Phi_C2 with log kon_C, log kon_O, log S_CO (Theorem 6 test!)
+    # Exclude non-carbamylated 1RBL (KCX=False) from all Theorem 6 regressions & LOOCV
+    kcx_rows = [r for r in rows if r["has_KCX"]]
+
     def _corr(key_x, key_y):
-        pts = [(r[key_x], math.log10(r[key_y])) for r in rows if r[key_x] is not None and r[key_y] is not None and r[key_y] > 0]
+        pts = [(r[key_x], math.log10(r[key_y])) for r in kcx_rows if r[key_x] is not None and r[key_y] is not None and r[key_y] > 0]
         if len(pts) < 5:
             return None
         xs, ys = zip(*pts)
@@ -464,29 +487,38 @@ def analyze_loop6_and_monopole() -> dict:
         "B_ratio_vs_log_kcat": _corr("B_ratio_loop6", "kcat_C"),
     }
 
-    # Extended LOOCV ridge: E_par_COO_15A + Phi_15A + B_ratio_loop6 + d_Mg_Ocarb
-    valid = [r for r in rows if r["S_CO"] is not None and r["B_ratio_loop6"] is not None and r["d_Mg_Ocarb_A"] is not None]
-    X = np.array([[r["E_par_COO_15A"], r["phi_C2_15A_kJ"], r["B_ratio_loop6"], r["d_Mg_Ocarb_A"]] for r in valid], dtype=float)
-    y = np.array([math.log10(r["S_CO"]) for r in valid], dtype=float)
-    preds = np.zeros_like(y)
-    for i in range(len(y)):
-        m = np.arange(len(y)) != i
-        mu, sd = X[m].mean(axis=0), X[m].std(axis=0) + 1e-8
-        Xt = (X[m] - mu) / sd
-        Xv = (X[i:i+1] - mu) / sd
-        ym = y[m].mean()
-        w = np.linalg.solve(Xt.T @ Xt + 2.0 * np.eye(X.shape[1]), Xt.T @ (y[m] - ym))
-        preds[i] = ym + float((Xv @ w).item())
-    r2_ext = float(1.0 - np.sum((y - preds) ** 2) / np.sum((y - y.mean()) ** 2))
-    rc, pc = stats.pearsonr(y, preds)
+    # LOOCV ridge: compare 2-feature (E_coo15 + Phi15) vs 4-feature on carbamylated panel
+    valid = [r for r in kcx_rows if r["S_CO"] is not None and r["B_ratio_loop6"] is not None and r["d_Mg_Ocarb_A"] is not None]
+    def _run_loocv(cols):
+        X = np.array([[r[c] for c in cols] for r in valid], dtype=float)
+        y = np.array([math.log10(r["S_CO"]) for r in valid], dtype=float)
+        preds = np.zeros_like(y)
+        for i in range(len(y)):
+            m = np.arange(len(y)) != i
+            mu, sd = X[m].mean(axis=0), X[m].std(axis=0) + 1e-8
+            Xt = (X[m] - mu) / sd
+            Xv = (X[i:i+1] - mu) / sd
+            ym = y[m].mean()
+            w = np.linalg.solve(Xt.T @ Xt + 2.0 * np.eye(X.shape[1]), Xt.T @ (y[m] - ym))
+            preds[i] = ym + float((Xv @ w).item())
+        return float(1.0 - np.sum((y - preds) ** 2) / np.sum((y - y.mean()) ** 2)), float(stats.pearsonr(y, preds)[0]), float(stats.pearsonr(y, preds)[1])
+
+    r2_2f, r_2f, p_2f = _run_loocv(["E_par_COO_15A", "phi_C2_15A_kJ"])
+    r2_ext, rc, pc = _run_loocv(["E_par_COO_15A", "phi_C2_15A_kJ", "B_ratio_loop6", "d_Mg_Ocarb_A"])
 
     return {
         "open_vs_closed_pairs": pair_res,
         "structure_monopole_and_loop6": rows,
+        "n_carbamylated_panel": len(kcx_rows),
+        "excluded_non_carbamylated": [r["pdb"] for r in rows if not r["has_KCX"]],
         "theorem_6_empirical_tests": thm6_tests,
+        "two_feature_loocv_ridge_log10_S": {
+            "n": len(valid), "features": ["E_par_COO_15A", "phi_C2_15A_kJ"],
+            "r2_loocv": r2_2f, "pearson_r": r_2f, "p": p_2f,
+        },
         "extended_loocv_ridge_log10_S": {
-            "n": len(y), "features": ["E_par_COO_15A", "phi_C2_15A_kJ", "B_ratio_loop6", "d_Mg_Ocarb_A"],
-            "r2_loocv": r2_ext, "pearson_r": float(rc), "p": float(pc),
+            "n": len(valid), "features": ["E_par_COO_15A", "phi_C2_15A_kJ", "B_ratio_loop6", "d_Mg_Ocarb_A"],
+            "r2_loocv": r2_ext, "pearson_r": rc, "p": pc,
             "v1_12A_r2_loocv": m4["loocv_zero_fit_ridge_log10_S"]["r2_loocv"],
         },
     }
@@ -561,8 +593,8 @@ def make_figure_7(dms_res: dict, l6_res: dict) -> None:
     for b, v in zip(bars, rhos):
         ax.text(v + (0.03 if v >= 0 else -0.03), b.get_y() + b.get_height()/2,
                 f"{v:+.2f}", ha="left" if v >= 0 else "right", va="center", fontsize=6.5, fontweight="bold")
-    ext = l6_res["extended_loocv_ridge_log10_S"]
-    ax.text(0.97, 0.04, f"Ext. LOOCV R²={ext['r2_loocv']:.2f}\n(vs v1 R²={ext['v1_12A_r2_loocv']:.2f})",
+    ext = l6_res["two_feature_loocv_ridge_log10_S"]
+    ax.text(0.97, 0.04, f"2-feat LOOCV R²={ext['r2_loocv']:.2f}\n(n={ext['n']}, KCX=True)",
             transform=ax.transAxes, ha="right", va="bottom", fontsize=5.8,
             bbox=dict(boxstyle="round,pad=0.2", fc="#F0FDF4", ec="#16A34A", lw=0.7))
     ax.grid(True, axis="x", alpha=0.2)

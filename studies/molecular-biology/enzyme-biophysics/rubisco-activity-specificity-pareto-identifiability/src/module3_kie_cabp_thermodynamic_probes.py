@@ -101,10 +101,11 @@ def parse_kie_workbook() -> dict:
 
 
 def analyze_kon_decomposition(df_all: pd.DataFrame) -> dict:
-    """Exact log-variance decomposition + partial-identification bounds for S = k_on,C / k_on,O."""
+    """Exact log-variance decomposition + partial-identification bounds at strict 25.0 C."""
     wt = df_all[(df_all["use"] == 1) & (df_all["mutant"] == 0)].copy()
-    for col in ["vC", "KC", "vO", "KO", "S", "kon_C", "kon_O"]:
+    for col in ["vC", "KC", "vO", "KO", "S", "kon_C", "kon_O", "temp_C"]:
         wt[col] = pd.to_numeric(wt[col], errors="coerce")
+    wt = wt[wt["temp_C"] == 25.0].copy()
     # Recompute kon_C = vC/KC, kon_O = vO/KO where missing
     sub = wt.dropna(subset=["vC", "KC", "vO", "KO", "S"]).copy()
     sub = sub[(sub["vC"] > 0) & (sub["KC"] > 0) & (sub["vO"] > 0) & (sub["KO"] > 0) & (sub["S"] > 0)].copy()
@@ -308,14 +309,35 @@ def main() -> None:
     iv_paired_S = iv_sp.dropna(subset=["S_CO"])
     iv_paired_k = iv_sp.dropna(subset=["kcat_C"])
 
+    # Trust-flag sensitivity: exclude any flagged legacy KIE record
+    iv_trusted_sp = iv_m[(iv_m["trust_flag"].isna()) | (iv_m["trust_flag"].astype(str).str.strip().isin(["None", "nan", "True", ""]))].dropna(subset=["d13C_permil"]).groupby("sp_low", as_index=False).agg(
+        d13C_permil=("d13C_permil", "median"), S_CO=("S_CO", "median"), kcat_C=("kcat_C", "median")
+    )
+    flagged_rows = [
+        {"species": r["species"], "d13C_permil": r["d13C_permil"], "trust_flag": r["trust_flag"], "ref": r["ref"]}
+        for r in iv_all.to_dict(orient="records")
+        if r["trust_flag"] not in (None, "None", "nan", "True", "") and pd.notna(r["trust_flag"])
+    ]
+    tr_k = iv_trusted_sp.dropna(subset=["kcat_C"])
+    tr_s = iv_trusted_sp.dropna(subset=["S_CO"])
+
     kie_stats = {
         "n_in_vitro_records": int(len(iv_all)),
         "n_whole_cell_excluded_records": int(len(whole_all)),
         "n_unique_in_vitro_species": int(len(iv_sp)),
+        "flagged_legacy_records": flagged_rows,
         "in_vitro_d13C_range_permil": [float(iv_sp["d13C_permil"].min()), float(iv_sp["d13C_permil"].max())],
         "whole_cell_d13C_range_permil": [float(whole_all["d13C_permil"].dropna().min()), float(whole_all["d13C_permil"].dropna().max())] if whole_all["d13C_permil"].notna().any() else None,
         "species_d13C_vs_logS": None,
         "species_d13C_vs_log_kcat": None,
+        "trusted_only_d13C_vs_logS": (
+            {"n": int(len(tr_s)), "r": float(stats.pearsonr(np.log10(tr_s["S_CO"]), tr_s["d13C_permil"])[0]),
+             "p": float(stats.pearsonr(np.log10(tr_s["S_CO"]), tr_s["d13C_permil"])[1])} if len(tr_s) >= 3 else None
+        ),
+        "trusted_only_d13C_vs_log_kcat": (
+            {"n": int(len(tr_k)), "r": float(stats.pearsonr(np.log10(tr_k["kcat_C"]), tr_k["d13C_permil"])[0]),
+             "p": float(stats.pearsonr(np.log10(tr_k["kcat_C"]), tr_k["d13C_permil"])[1])} if len(tr_k) >= 3 else None
+        ),
         "species_table": [
             {k: (None if isinstance(v, float) and not math.isfinite(v) else v) for k, v in rec.items()}
             for rec in iv_sp.drop(columns=["sp_low"]).to_dict(orient="records")
