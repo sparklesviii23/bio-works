@@ -1,40 +1,40 @@
 \documentclass[10pt,twocolumn]{article}
-\usepackage[margin=0.68in]{geometry}
+\usepackage[margin=0.66in]{geometry}
 \usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,microtype,hyperref}
 \hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal}
 \setlength{\columnsep}{0.22in}
-\title{\textbf{Causal-to-Human Translation of APOE3 Christchurch (R136S) Across Isogenic Knock-Ins, the APOE3ch Patient Brain, and 929 Sporadic Human Brains}}
+\title{\textbf{Causal-to-Human Translation of APOE3 Christchurch (R136S) Across Isogenic Knock-Ins, the APOE3ch Patient Brain, and 1,440 Sporadic Human Brains}}
 \author{Theoretical Work, Machine-Verified --- Bio-Works Alzheimer's Research Program}
 \date{}
 \begin{document}
 \maketitle
 \begin{abstract}
-Three rival mechanisms have been proposed for \texttt{APOE3 Christchurch (R136S)} protection against \texttt{PSEN1 E280A} dementia: HSPG/endolysosomal tau gating (\texttt{H\_A}), cGAS--STING Type-1 interferon suppression (\texttt{H\_B}), and lipid/OXPHOS/synaptic homeostasis (\texttt{H\_C}). Directional weights were calibrated strictly on engineered isogenic knock-ins (\texttt{GSE338592} human hiPSC neurons/astrocytes at clone level $3\times 3$; \texttt{GSE297743} humanized microglia under amyloid and tau) and frozen prior to zero-refit evaluation across the Colombian \texttt{E280A/APOE3ch} patient brain (\texttt{GSE206744}, $5{,}483$ nuclei, $N=1$) and 929 independent sporadic human brains (\texttt{GSE118553}, \texttt{GSE132903}, and \texttt{GSE33000} including $157$ Huntington's Disease specificity controls). Table~1 summarizes raw, neuron/age/sex-residualized, cerebellar-control, and AD-versus-HD specificity effect sizes alongside $1{,}000$-permutation random 22-gene nulls. Scope note: theoretical modeling and public-data reanalysis, not medical advice or clinical dosing guidance. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology.
+Three rival mechanisms have been proposed for \texttt{APOE3 Christchurch (R136S)} protection against \texttt{PSEN1 E280A} dementia: HSPG/endolysosomal tau gating (\texttt{H\_A}), cGAS--STING Type-1 interferon suppression (\texttt{H\_B}), and lipid/OXPHOS/synaptic homeostasis (\texttt{H\_C}). Two directional weight sets were calibrated strictly on engineered isogenic knock-ins (\texttt{GSE338592} human hiPSC cultures at $3\times 3$ clone pseudobulk; \texttt{GSE297743} humanized microglia under amyloid and two-batch tau) and frozen prior to zero-refit evaluation: static post-challenge weights (\texttt{W\_main}) and batch-controlled $2\times 2$ factorial difference-in-differences interaction weights (\texttt{W\_did}). Evaluation spans the Colombian \texttt{E280A/APOE3ch} patient brain (\texttt{GSE206744}, $5{,}483$ nuclei, $N=1$), 929 bulk-cortex human donors (\texttt{GSE118553}, \texttt{GSE132903}, \texttt{GSE33000} including $157$ Huntington's Disease controls), and 511 single-nucleus human donors (\texttt{ROSMAP} PFC $n=427$, 2.33M nuclei; \texttt{Allen SEA-AD} multiregion $n=84$). Every contrast is benchmarked against $1{,}000$ random 22-gene permutations per cohort and cell stratum. Scope note: theoretical modeling and public-data reanalysis, not medical advice or clinical dosing guidance. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology.
 \end{abstract}
 
-\section{Causal Isogenic Discovery}
-\textbf{[OBSERVED DATA]} Signed Hedges' $g$ weights were frozen inside \texttt{module1\_frozen\_christchurch\_axes.json} prior to loading any postmortem human cohort (Figure~1).
+\section{Dual Causal Isogenic Discovery}
+\textbf{[OBSERVED DATA]} Static (\texttt{W\_main}) and $2\times 2$ factorial difference-in-differences (\texttt{W\_did}) weights were frozen inside \texttt{module1\_frozen\_christchurch\_axes.json} prior to loading any postmortem human cohort (Figure~1). On \texttt{H\_B}, \texttt{R136S} elevates basal expression ($\beta_{\mathrm{Ch}}=+0.52$ $\log_2$ CPM) and shows batch-discordant tau induction attenuation (Batch~1 $-1.05$ vs.\ Batch~2 $+0.19$; pooled $\beta_{\mathrm{DiD,Tau}}=-0.43$, $t=-0.85$).
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.98\textwidth]{../figures/F1_isogenic_christchurch_causal_axes.pdf}
-\caption{\textbf{Causal Isogenic Discovery.} Perturbation strength and gene-level shifts for \texttt{H\_A}, \texttt{H\_B}, and \texttt{H\_C} in \texttt{GSE338592} ($3\times 3$ clone pseudobulk) and \texttt{GSE297743} (amyloid and tau).}
+\caption{\textbf{Dual Causal Isogenic Discovery.} (A) Static \texttt{W\_main} versus $2\times 2$ factorial \texttt{W\_did} perturbation strengths; (B) \texttt{H\_B} Batch~1 and Batch~2 baseline-vs-induction trajectories in \texttt{GSE297743}; (C) strongest causal \texttt{R136S $\times$ Tau} interaction genes.}
 \end{figure*}
 
-\section{Zero-Refit Human Translation and Specificity}
-\textbf{[OBSERVED DATA]} Table~1 compares \texttt{AsymAD} resilience (\texttt{GSE118553}), middle temporal gyrus (\texttt{GSE132903}), and prefrontal cortex AD versus Huntington's Disease (\texttt{GSE33000}). Figures~2--4 show regional patient contrasts, cross-cohort specificity, random-gene-set permutations, and exploratory systemic-risk trade-offs.
+\section{Bulk-Cortex Holdouts and Huntington's Specificity}
+\textbf{[OBSERVED DATA]} Table~1 and Figures~2--4 summarize zero-refit translation across \texttt{GSE206744} ($N=1$) and 929 bulk-cortex donors. Switching \texttt{W\_main} to \texttt{W\_did} flips the patient \texttt{RORB+} \texttt{H\_B} contrast from $-0.85$ to $+0.87$, while \texttt{H\_C} drops more strongly in Huntington's Disease than AD in \texttt{GSE33000}.
 
 \begin{table*}[t]
 \centering
-\caption{Zero-refit Hedges' $g$ across \texttt{GSE118553} (donor-mean association cortex vs.\ cerebellum), \texttt{GSE132903} MTG, and \texttt{GSE33000} PFC (AD vs.\ Ctrl and HD).}
+\caption{Zero-refit bulk-cortex Hedges' $g$ across \texttt{GSE118553}, \texttt{GSE132903} MTG, and \texttt{GSE33000} PFC (AD vs.\ Ctrl and HD).}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lrrrrrrr}
 \toprule
-Axis & AsymAD--AD (Resid.) & Perm $p$ & Cereb. & MTG Resid. & PFC Ct--AD & PFC Ct--HD & PFC HD--AD Resid. \\
+Axis & AsymAD--AD (Resid.) & Perm $p$ & \texttt{W\_did} $g$ & Cereb. & MTG Resid. & PFC Ct--AD & PFC HD--AD Resid. \\
 \midrule
-\texttt{H\_A} HSPG/Endo & +0.05 (+0.02) & 0.908 & +0.44 & -0.34 & -0.55 & -0.06 & -0.07 \\
-\texttt{H\_B} cGAS/IFN & +0.84 (+0.67) & 0.118 & +0.59 & +0.05 & -0.71 & -0.32 & -0.01 \\
-\texttt{H\_C} Lipid/OXPHOS & +0.71 (+0.27) & 0.183 & +0.14 & +0.28 & +0.04 & -0.86 & +0.46 \\
+\texttt{H\_A} HSPG/Endo & +0.05 (+0.02) & 0.908 & -0.34 & +0.44 & -0.34 & -0.55 & -0.07 \\
+\texttt{H\_B} cGAS/IFN & +0.84 (+0.67) & 0.095 & -0.84 & +0.59 & +0.05 & -0.71 & -0.01 \\
+\texttt{H\_C} Lipid/OXPHOS & +0.71 (+0.27) & 0.164 & -0.00 & +0.14 & +0.28 & +0.04 & +0.46 \\
 \bottomrule
 \end{tabular}%
 }
@@ -43,7 +43,7 @@ Axis & AsymAD--AD (Resid.) & Perm $p$ & Cereb. & MTG Resid. & PFC Ct--AD & PFC C
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.98\textwidth]{../figures/F2_apoech_patient_and_asymad_holdout.pdf}
-\caption{\textbf{Zero-Refit Human Patient and Sporadic AsymAD Holdouts.} (A) Colombian \texttt{E280A/APOE3ch} patient ($N=1$); (B) \texttt{GSE118553} donor-mean cortex versus cerebellum; (C) 1,000$\times$ random 22-gene null.}
+\caption{\textbf{Zero-Refit Patient and Bulk AsymAD Holdouts.} (A) Colombian \texttt{E280A/APOE3ch} patient ($N=1$, comparing \texttt{W\_main} and \texttt{W\_did}); (B) \texttt{GSE118553} donor-mean cortex versus cerebellum; (C) 1,000$\times$ random 22-gene null.}
 \end{figure*}
 
 \begin{figure*}[t]
@@ -56,6 +56,35 @@ Axis & AsymAD--AD (Resid.) & Perm $p$ & Cereb. & MTG Resid. & PFC Ct--AD & PFC C
 \centering
 \includegraphics[width=0.95\textwidth]{../figures/F4_random_null_permutation_and_therapeutic_tradeoff.pdf}
 \caption{\textbf{Red-Team Nulls and Exploratory Mimicry Trade-Off.} (A) \texttt{GSE33000} random 22-gene 95th percentile benchmark; (B) 500-draw $\pm 35\%$ MC net mimicry score incorporating systemic safety penalties (\texttt{PMC13892634}).}
+\end{figure*}
+
+\section{Single-Nucleus Cell-Type-Resolved Holdout ($n=511$)}
+\textbf{[OBSERVED DATA]} Table~2 and Figure~5 separate vulnerable \texttt{RORB+} excitatory neurons, microglia, and astrocytes across \texttt{ROSMAP} ($n=427$, 2.33M nuclei, compared directly against within-donor synthetic \texttt{Bulk\_All}) and \texttt{Allen SEA-AD} ($n=84$, matched at \texttt{ADNC=High} and \texttt{Braak V}, with \texttt{CPS\_Global\_pTau} residualization and \texttt{V1C\_Occipital} control). Across 114 total permutation tests (42 \texttt{ROSMAP} $+$ 72 \texttt{SEA-AD}), 6 cleared $p<0.05$ against $1{,}000$ random 22-gene permutations versus 5.7 expected under a global null. Thus, positive \texttt{H\_A} (\texttt{W\_did}) patterns (\texttt{SEA-AD} Braak~V \texttt{RORB\_L4\_L5\_IT} $g=+0.91$, \texttt{V1C} control $g=+0.72$; \texttt{ROSMAP} \texttt{Inh} $g=+0.38$) represent candidate leads rather than multiple-testing-surviving confirmations, while opposite \texttt{H\_C} shifts in \texttt{ROSMAP} astrocytes ($+0.27$) and microglia ($-0.23$) cancel in synthetic \texttt{Bulk\_All} ($+0.02$).
+
+\begin{table*}[t]
+\centering
+\caption{Zero-refit single-nucleus Hedges' $g$ and $1{,}000\times$ random 22-gene permutation $p$-values across \texttt{ROSMAP} ($n=427$) and \texttt{SEA-AD} ($n=84$, Braak~V matched).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrr}
+\toprule
+Cohort / Stratum & Contrast & \texttt{H\_B} (\texttt{W\_did}) $g$ & \texttt{H\_B} Perm $p$ & \texttt{H\_C} (\texttt{W\_main}) $g$ & \texttt{H\_C} Perm $p$ & 48-Sub / CPS-Resid. $g$ \\
+\midrule
+ROSMAP \texttt{RORB\_Exc} & NonAD--AD ($n=427$) & -0.05 & 0.730 & +0.08 & 0.641 & +0.33 \\
+ROSMAP \texttt{Mic} & NonAD--AD ($n=427$) & -0.04 & 0.989 & -0.22 & 0.043 & -0.07 \\
+ROSMAP \texttt{Ast} & NonAD--AD ($n=427$) & -0.00 & 0.747 & +0.24 & 0.027 & -0.25 \\
+ROSMAP \texttt{Bulk\_All} & NonAD--AD ($n=427$) & +0.04 & 0.825 & +0.01 & 0.914 & +0.88 \\
+SEA-AD \texttt{RORB\_L4\_L5\_IT} & Braak V ($n=34$) & -0.12 & 0.835 & +0.47 & 0.368 & +0.41 \\
+SEA-AD \texttt{Micro-PVM} & Braak V ($n=34$) & -0.27 & 0.550 & +0.08 & 0.859 & +0.02 \\
+SEA-AD \texttt{Astrocyte} & Braak V ($n=34$) & -0.43 & 0.343 & +0.37 & 0.400 & +0.05 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/F5_single_nucleus_511brain_celltype_resolution.pdf}
+\caption{\textbf{Single-Nucleus Cell-Type-Resolved Holdout (511 Human Brains).} (A) \texttt{ROSMAP} PFC ($n=427$) cell strata versus synthetic whole-donor \texttt{Bulk\_All}; (B) \texttt{Allen SEA-AD} ($n=84$) pathology-matched cognitive resilience versus \texttt{V1C} control; (C) cell-type-specific $1{,}000\times$ random 22-gene permutation $p$-values.}
 \end{figure*}
 
 \end{document}

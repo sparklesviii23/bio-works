@@ -37,7 +37,13 @@ def _strip_code(text: str, is_tex: bool = False) -> str:
 
 def main() -> None:
     errs: list[str] = []
-    for fn in ("source_inventory.json", "module1_frozen_christchurch_axes.json", "module2_apoech_and_asymad.json", "module3_multicohort_ad_hd.json"):
+    for fn in (
+        "source_inventory.json",
+        "module1_frozen_christchurch_axes.json",
+        "module2_apoech_and_asymad.json",
+        "module3_multicohort_ad_hd.json",
+        "module4_single_nucleus_511donors.json",
+    ):
         p = ROOT / "results" / fn
         if not p.exists():
             errs.append(f"Missing results/{fn}")
@@ -46,10 +52,19 @@ def main() -> None:
             if "NaN" in raw or "Infinity" in raw:
                 errs.append(f"Non-finite token in results/{fn}")
             json.loads(raw)
-    for st in ("F1_isogenic_christchurch_causal_axes", "F2_apoech_patient_and_asymad_holdout", "F3_819brain_ad_vs_huntington_specificity", "F4_random_null_permutation_and_therapeutic_tradeoff"):
+    for st in (
+        "F1_isogenic_christchurch_causal_axes",
+        "F2_apoech_patient_and_asymad_holdout",
+        "F3_819brain_ad_vs_huntington_specificity",
+        "F4_random_null_permutation_and_therapeutic_tradeoff",
+        "F5_single_nucleus_511brain_celltype_resolution",
+    ):
         for ext in ("svg", "pdf"):
             if not (ROOT / "figures" / f"{st}.{ext}").exists():
                 errs.append(f"Missing figures/{st}.{ext}")
+    pdf_p = ROOT / "paper" / "apoe3_christchurch_causal_human_resilience.pdf"
+    if not pdf_p.exists():
+        errs.append("Missing compiled PDF")
     hp = ROOT / "interactive" / "christchurch_resilience_translation_explorer.html"
     ht = hp.read_text(encoding="utf-8")
     ht_no_ns = ht.replace("http://www.w3.org/2000/svg", "")
