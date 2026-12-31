@@ -431,7 +431,110 @@ def make_fig5(m5):
     plt.close(fig)
 
 
-def write_docs_and_tex(m1, m2, m3, m4, m5):
+def make_fig6(m6):
+    fig = plt.figure(figsize=(11.0, 6.2))
+    gs = GridSpec(2, 2, wspace=0.30, hspace=0.38)
+
+    # Panel A: Three-readout 1G4 plate adhesion audit (TCR downregulation, CD69, IL-2)
+    ax = fig.add_subplot(gs[0, 0])
+    rows = m6["part_a_three_readout_adhesion"]["three_readout_table"]
+    readouts = ["TCR downregulation (Tetramer gMFI)", "CD69 surface activation", "IL-2 secretion"]
+    rlbls = ["TCR downreg.\n(Tetramer)", "CD69\n(surface)", "IL-2\n(secretion)"]
+    conds = ["pMHC", "+CD58", "+ICAM1"]
+    ccols = ["#95a5a6", "#e67e22", "#1b4f72"]
+    w = 0.25
+    xs = np.arange(len(readouts))
+    for ci, cond in enumerate(conds):
+        vals = [next(r for r in rows if r["readout"] == ro and r["condition"] == cond)["alpha"] for ro in readouts]
+        ax.bar(xs + (ci - 1) * w, vals, width=w, color=ccols[ci], label=cond, edgecolor="white")
+        for xi, v in zip(xs + (ci - 1) * w, vals):
+            if v is not None:
+                va = "bottom" if v >= 0 else "top"
+                off = 0.05 if v >= 0 else -0.05
+                ax.text(xi, v + off, f"{v:.2f}", ha="center", va=va, fontsize=6.0)
+    ax.axhline(1.0, color="#c0392b", ls="--", lw=1.1, label=r"$\alpha=1$ (eq.)")
+    ax.axhline(0.0, color="#2c3e50", lw=0.7)
+    ax.set_xticks(xs)
+    ax.set_xticklabels(rlbls, fontsize=7.5)
+    ax.set_ylim(-0.95, 2.45)
+    ax.set_ylabel(r"Discriminatory power $\alpha$")
+    ax.set_title("A. 1G4 Three-Readout Adhesion Audit (Thm 9)")
+    ax.legend(loc="upper left", frameon=False, ncol=2, fontsize=6.4)
+    ax.grid(True, alpha=0.2, axis="y")
+
+    # Panel B: Yeast tRNA (n=4,176) Turner 2004 + 2nd/3rd-order nested CV variance ladder
+    ax = fig.add_subplot(gs[0, 1])
+    pb = m6["part_b_trna_variance_ladder"]
+    lad = pb["variance_ladder_5fold_cv"]
+    slbls = ["Turner5\nonly", "Add.\n(14)", "1D Sig.\n(Thm 7)", "+4 WC\npairs", "+Turner\n3-state", "+All 2-\nway (91)", "+All 3-\nway (364)"]
+    r2s = [r["cv_r2"] for r in lad]
+    bcols = ["#16a085", "#7f8c8d", "#5499c7", "#2980b9", "#1f618d", "#1b4f72", "#154360"]
+    bx = np.arange(len(slbls))
+    ax.bar(bx, r2s, color=bcols, width=0.62, edgecolor="white")
+    r2_rep = pb["noise_ceilings"]["replicate_1_vs_2_r2_ceiling"]
+    r2_se = pb["noise_ceilings"]["r2_max_from_se"]
+    ax.axhline(r2_rep, color="#e67e22", ls="--", lw=1.2, label=f"BioRep r²={r2_rep:.2f}")
+    ax.axhline(r2_se, color="#c0392b", ls=":", lw=1.3, label=f"SE ceiling={r2_se:.2f}")
+    for xi, v in zip(bx, r2s):
+        ax.text(xi, v + 0.015, f"{v:.3f}", ha="center", va="bottom", fontsize=5.9, fontweight="bold")
+    ax.set_xticks(bx)
+    ax.set_xticklabels(slbls, fontsize=6.1)
+    ax.set_ylim(0.0, 1.14)
+    ax.set_ylabel(r"5-fold nested CV $R^2$")
+    ax.set_title("B. tRNA 4,176 Variance Ladder (Thm 10)")
+    ax.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#e1e6eb", fontsize=6.1, ncol=2)
+    ax.grid(True, alpha=0.2, axis="y")
+
+    # Panel C: Human 80S partial-identification polytope bounds (Theorem 11)
+    ax = fig.add_subplot(gs[1, 0])
+    pc = m6["part_c_human_80s_partial_id"]
+    b_lbls = [r"$C_{\mathrm{GTP},R}$" + "\n(GTP/aa)", r"$k_{5,R}$" + "\n(s$^{-1}$, 25°C)", r"$k_{7,R}$" + "\n(s$^{-1}$, 25°C)"]
+    los = [pc["point_bounds_theorem11"]["C_GTP_R_range"][0], pc["point_bounds_theorem11"]["k5_R_25C_s_range"][0], pc["point_bounds_theorem11"]["k7_R_25C_s_range"][0]]
+    his = [pc["point_bounds_theorem11"]["C_GTP_R_range"][1], pc["point_bounds_theorem11"]["k5_R_25C_s_range"][1], pc["point_bounds_theorem11"]["k7_R_25C_s_range"][1]]
+    yp = np.arange(3)
+    for i in range(3):
+        ax.barh(yp[i], his[i] - los[i], left=los[i], height=0.45, color="#1b4f72", alpha=0.82, edgecolor="white")
+        ax.text(his[i] + 0.04, yp[i], f"[{los[i]:.2f}, {his[i]:.2f}]", va="center", ha="left", fontsize=7.0, fontweight="bold")
+    ax.scatter([1.07], [0], color="#e74c3c", s=65, zorder=5, edgecolor="white", label="E. coli 37°C GTP/aa = 1.07")
+    ax.set_yticks(yp)
+    ax.set_yticklabels(b_lbls, fontsize=7.5)
+    ax.invert_yaxis()
+    ax.set_xlim(0.0, 2.25)
+    ax.set_xlabel("Model-free feasible value (Holm 2023)")
+    ax.set_title("C. Human 80S Partial-ID Bounds (Thm 11)")
+    ax.legend(loc="lower right", frameon=False, fontsize=6.6)
+    ax.grid(True, alpha=0.2, axis="x")
+
+    # Panel D: CAR-T engineering feasibility window (Theorem 12)
+    ax = fig.add_subplot(gs[1, 1])
+    pd_d = m6["part_d_cart_engineering_blueprint"]
+    win = pd_d["engineering_windows"]
+    for pmax, col, mk, z_ord in [(10.0, "#16a085", "^", 2), (5.0, "#e67e22", "s", 3), (3.0, "#c0392b", "o", 5)]:
+        feas = [w for w in win if w["P_max"] == pmax and w["feasible"]]
+        if feas:
+            for w in feas:
+                if abs(w["KD_max_uM_at_kon0p1"] - w["KD_min_uM_at_kon0p1"]) < 0.02:
+                    ax.scatter([w["N_steps"]], [w["KD_min_uM_at_kon0p1"]], color=col, s=50, edgecolor="white", zorder=z_ord)
+                else:
+                    ax.plot([w["N_steps"], w["N_steps"]], [w["KD_min_uM_at_kon0p1"], w["KD_max_uM_at_kon0p1"]], color=col, lw=5.5 if pmax == 10.0 else 3.5, alpha=0.80, solid_capstyle="round", zorder=z_ord)
+            ax.plot([], [], color=col, lw=4.0, label=rf"$P_{{\max}}={pmax:.0f}\times$ feasible $K_D$")
+    ax.axhspan(0.001, 0.05, color="#bdc3c7", alpha=0.35, label="Typical nM scFv zone")
+    ax.set_yscale("log")
+    ax.set_ylim(0.002, 15.0)
+    ax.set_xlim(1.5, 6.5)
+    ax.set_xticks([2, 3, 4, 5, 6])
+    ax.set_xlabel(r"Proofreading step depth $N$")
+    ax.set_ylabel(r"Required $K_D$ ($\mu$M, at $k_{\mathrm{on}}=0.1\ \mu\mathrm{M}^{-1}\mathrm{s}^{-1}$)")
+    ax.set_title(r"D. CAR-T $\alpha=2.0$ Design Window (Thm 12)")
+    ax.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#e1e6eb", fontsize=6.1)
+    ax.grid(True, alpha=0.22, which="both")
+
+    fig.subplots_adjust(left=0.075, right=0.98, top=0.92, bottom=0.10)
+    fig.savefig(os.path.join(FIG_DIR, "fig6_deep_mechanistic_v2.png"))
+    plt.close(fig)
+
+
+def write_docs_and_tex(m1, m2, m3, m4, m5, m6):
     h19 = m2["live_parsed_sources"]["holm2019_ecoli_37C"]
     h23 = m2["live_parsed_sources"]["holm2023_human_80S"]
     r23 = m2["live_parsed_sources"]["rodnina2023_m6A_22C"]
@@ -482,6 +585,7 @@ def write_docs_and_tex(m1, m2, m3, m4, m5):
 | 1G4 adhesion & optogenetic test (`Module 3`) | `[OBSERVED DATA]` | Raw `1G4` plate pMHC-only yields $\\alpha = {pans['1G4_plate_pMHC_only']['fit']['alpha']:.2f}$ vs `+CD58` $\\alpha = {pans['1G4_plate_plus_CD58']['fit']['alpha']:.2f}$ and `+ICAM1` $\\alpha = {pans['1G4_plate_plus_ICAM1']['fit']['alpha']:.2f}$, challenging a pure intercept-shift null. `Tischer 2019` LOV2-CAR (`n={opto['n_single_cells']:,}` cells) yields $\\rho = {opto['spearman_rho_single_cell']:.3f}$, Hill $N_{{\\mathrm{{opto}}}} = {opto['hill_fit_N_opto']:.2f}$ |
 | Yeast tRNA DMS landscape (`Module 4`) | `[OBSERVED DATA]` | `Domingo 2018` (`n={m4['n_genotypes']:,}` variants): intact WC stem count correlates with fitness ($\\rho = {bg4['spearman_rho_intact_wc_vs_fitness']:.4f}$, $p = {bg4['spearman_p_intact_wc_vs_fitness']:.2e}$); acceptor pair `6–66` rescues by $\\Delta = {p666['delta_median_fitness']:+.4f}$ ($p = {p666['mannwhitney_p']:.2e}$). 5-fold CV $R^2$: additive `{cv4['additive_linear']['cv_r2']:.4f}` vs 1D sigmoid `{cv4['global_1d_sigmoid_theorem7']['cv_r2']:.4f}` vs sigmoid+WC `{cv4['global_1d_sigmoid_plus_wc_pairs']['cv_r2']:.4f}` |
 | Cryo-EM & X-ray structural audit (`Module 5`) | `[OBSERVED DATA]` | Human 80S `8G5Y`→`8G60` closes `G626` from `{hdc['8G5Y']['G626_to_mRNA_tRNA_min_A']:.2f}` Å to `{hdc['8G60']['G626_to_mRNA_tRNA_min_A']:.2f}` Å and `A1825` from `{hdc['8G5Y']['A1825_to_mRNA_tRNA_min_A']:.2f}` Å to `{hdc['8G60']['A1825_to_mRNA_tRNA_min_A']:.2f}` Å. Engineered mutation flags detected on `{', '.join(mut_flagged)}` |
+| Deep mechanistic extensions (`Module 6`) | `[OBSERVED DATA]` + `[CONDITIONAL MATH]` | Three-readout `1G4` adhesion (`CD69`/`IL-2` jump to $\\alpha = 1.55$--$1.87$ with `CD58`/`ICAM1`; `Theorem 9` $k_d = {m6['part_a_three_readout_adhesion']['theorem9_cd45_segregation_fit']['implied_unsegregated_kd_s_for_67x_gain']:.2f}$ s$^{{-1}}$). Exact Turner 2004 C++ tRNA folding (`4,176` variants): $\\Delta G_{{\\mathrm{{clover}}}}$ $\\rho = {m6['part_b_trna_variance_ladder']['turner2004_zero_fit_correlations']['dG_clover_kcal']['spearman_rho']:.3f}$ ($p = {m6['part_b_trna_variance_ladder']['turner2004_zero_fit_correlations']['dG_clover_kcal']['spearman_p']:.1e}$), nested 2-way CV $R^2 = {m6['part_b_trna_variance_ladder']['variance_ladder_5fold_cv'][5]['cv_r2']:.4f}$ (`{m6['part_b_trna_variance_ladder']['variance_ladder_5fold_cv'][5]['pct_of_rep_ceiling']:.1f}%` of BioRep ceiling). Human 80S partial-ID (`Theorem 11`): $C_{{\\mathrm{{GTP}},R}} \\in [1.00, {m6['part_c_human_80s_partial_id']['point_bounds_theorem11']['C_GTP_R_range'][1]:.2f}]$. CAR-T $\\alpha = 2.0$ feasibility (`Theorem 12`): infeasible for $N \\le 5$ at $P_{{\\max}} = 3\\times$, wide at $P_{{\\max}} = 5\\times$ ($K_D \\approx 1.1$--$4.1\\,\\mu$M) |
 
 ## Main Model Findings
 1. **Finite-drive optimality (`Theorem 1`, `[CONDITIONAL MATH]`):** At finite chemical drive $\\gamma = e^{{\\Delta\\mu/k_B T}}$, pushing the proofreading exit branching ratio $c = k_{{3,R}}/k_{{-2,R}} \\to \\infty$ degrades fidelity back toward the equilibrium wall $1/d$ via backward cycle flux. The global error minimum occurs at finite $c^* = \\sqrt{{\\gamma/d}}$ with exact closed form $\\eta_{{\\min}}(d,\\gamma) = d^{{-1}}((\\sqrt{{d}}+\\sqrt{{\\gamma}})/(1+\\sqrt{{d\\gamma}}))^2$.
@@ -496,12 +600,13 @@ def write_docs_and_tex(m1, m2, m3, m4, m5):
 - [fig3_tcr_multireceptor_proofreading.png](figures/fig3_tcr_multireceptor_proofreading.png) — Multi-receptor $\\alpha$, `1G4` adhesion panels, and optimal depth $N^*$
 - [fig4_trna_dms_epistasis_landscape.png](figures/fig4_trna_dms_epistasis_landscape.png) — `Domingo 2018` 4,176-variant tRNA DMS landscape and CV rival models
 - [fig5_unified_ribosome_tcr_scaling_and_structure.png](figures/fig5_unified_ribosome_tcr_scaling_and_structure.png) — Cryo-EM/X-ray structural audits and unified efficiency correspondence
+- [fig6_deep_mechanistic_v2.png](figures/fig6_deep_mechanistic_v2.png) — Three-readout adhesion, Turner 2004 tRNA variance ladder, human 80S partial-ID bounds, and CAR-T design window
 
 ## Reproduction
 ```bash
 bash run.sh
 ```
-The script executes `module1` through `module5`, rebuilds all figures and documentation from `results/*.json`, compiles the LaTeX PDF via `tectonic`, generates the offline HTML explorer, runs `pytest`, and enforces `audit/independent_verify.py`.
+The script executes `module1` through `module6`, rebuilds all figures and documentation from `results/*.json`, compiles the LaTeX PDF via `tectonic`, generates the offline HTML explorer, runs `pytest`, and enforces `audit/independent_verify.py`.
 """
     with open(os.path.join(STUDY_DIR, "README.md"), "w", encoding="utf-8") as fh:
         fh.write(readme)
@@ -699,8 +804,25 @@ Automated RCSB GraphQL screening detected one engineered mutation each in \textt
 \label{{fig:fig5}}
 \end{{figure*}}
 
+\section{{Deep Mechanistic Extensions (Theorems~9--12)}}
+\paragraph{{Three-Readout Adhesion and CD45 Segregation (Theorem~9).}}
+Extending the \texttt{{1G4}} plate analysis across all three \texttt{{eLife 67092}} readouts confirms that adhesion turns proofreading on across both early and downstream signaling: CD69 shifts from $\alpha = 0.74$ (pMHC only; $\alpha = {m6['part_a_three_readout_adhesion']['bare_plate_cd69_without_5F_outlier']['alpha']:.2f}$ [$0.88$, $1.60$], $R^2 = {m6['part_a_three_readout_adhesion']['bare_plate_cd69_without_5F_outlier']['r_squared']:.3f}$ excluding weak outlier \texttt{{5F}}) to $1.55$ (\texttt{{+CD58}}, $83.1\times$ potency gain) and $1.87$ (\texttt{{+ICAM1}}, $54.8\times$ gain), while IL-2 secretion jumps from $-0.06$ (pMHC only) to $1.81$ (\texttt{{+CD58}}) and $1.78$ (\texttt{{+ICAM1}}). Direct TCR downregulation (\texttt{{Tetramer gMFI}}) remains shallow ($\alpha = -0.55$ to $0.41$). Under reversible Theorem~9 kinetics ($N = 2$, $k_p = 0.33$~s$^{{-1}}$), suppressing unsegregated CD45 dephosphorylation from $k_d = {m6['part_a_three_readout_adhesion']['theorem9_cd45_segregation_fit']['implied_unsegregated_kd_s_for_67x_gain']:.2f}$~s$^{{-1}}$ accounts quantitatively for the geometric-mean $\sim 67\times$ potency gain (Figure~\ref{{fig:fig6}}A).
+
+\paragraph{{Turner 2004 Folding and Full tRNA Variance Accounting (Theorem~10).}}
+Exact Turner 2004 Zuker MFE and McCaskill Boltzmann ensemble evaluation across all {m6['part_b_trna_variance_ladder']['n_genotypes']:,} yeast tRNA variants confirms zero-fit physical correlation with fitness: $\Delta G_{{\mathrm{{clover}}}}$ ($\rho = {m6['part_b_trna_variance_ladder']['turner2004_zero_fit_correlations']['dG_clover_kcal']['spearman_rho']:.4f}$, $p = {m6['part_b_trna_variance_ladder']['turner2004_zero_fit_correlations']['dG_clover_kcal']['spearman_p']:.2e}$), $\Delta G_{{\mathrm{{MFE}}}}$ ($\rho = {m6['part_b_trna_variance_ladder']['turner2004_zero_fit_correlations']['dG_mfe_kcal']['spearman_rho']:.4f}$), and $\ln P_{{\mathrm{{clover}}}}$ ($\rho = {m6['part_b_trna_variance_ladder']['turner2004_zero_fit_correlations']['ln_P_clover']['spearman_rho']:+.4f}$), explaining $R^2 = {m6['part_b_trna_variance_ladder']['variance_ladder_5fold_cv'][0]['cv_r2']:.4f}$ using five zero-fit physics features alone. Crucially, the experimental SE noise ceiling is $R^2_{{\max}} = {m6['part_b_trna_variance_ladder']['noise_ceilings']['r2_max_from_se']:.4f}$ and biological replicate 1 vs 2 yields $r^2 = {m6['part_b_trna_variance_ladder']['noise_ceilings']['replicate_1_vs_2_r2_ceiling']:.4f}$. Adding Turner 2004 features on top of 14 allele weights and four WC stem indicators does not improve nested CV ($R^2 = {m6['part_b_trna_variance_ladder']['variance_ladder_5fold_cv'][4]['cv_r2']:.4f}$ vs ${m6['part_b_trna_variance_ladder']['variance_ladder_5fold_cv'][3]['cv_r2']:.4f}$), demonstrating that the remaining variance does not arise from 2D secondary-structure misfolding. Adding all 91 pairwise interactions raises nested CV $R^2$ to ${m6['part_b_trna_variance_ladder']['variance_ladder_5fold_cv'][5]['cv_r2']:.4f}$ ({m6['part_b_trna_variance_ladder']['variance_ladder_5fold_cv'][5]['pct_of_rep_ceiling']:.1f}\% of biological replicate ceiling; {m6['part_b_trna_variance_ladder']['variance_ladder_5fold_cv'][5]['pct_of_SE_ceiling']:.1f}\% of SE ceiling), while all 364 triples yield ${m6['part_b_trna_variance_ladder']['variance_ladder_5fold_cv'][6]['cv_r2']:.4f}$ (Figure~\ref{{fig:fig6}}B).
+
+\paragraph{{Human 80S Partial-ID Bounds and CAR-T Engineering Window (Theorems~11--12).}}
+Applying Theorem~11 to Holm 2023 human 80S kinetics ($25^\circ$C) without assumptions on near-cognate rates bounds $C_{{\mathrm{{GTP}},R}} \in [1.00, {m6['part_c_human_80s_partial_id']['point_bounds_theorem11']['C_GTP_R_range'][1]:.2f}]$, $k_{{5,R}} \in [{m6['part_c_human_80s_partial_id']['point_bounds_theorem11']['k5_R_25C_s_range'][0]:.2f}, {m6['part_c_human_80s_partial_id']['point_bounds_theorem11']['k5_R_25C_s_range'][1]:.2f}]$~s$^{{-1}}$, and $k_{{7,R}} \in [0.00, {m6['part_c_human_80s_partial_id']['point_bounds_theorem11']['k7_R_25C_s_range'][1]:.2f}]$~s$^{{-1}}$ (Figure~\ref{{fig:fig6}}C). The single missing observable that collapses $(I, F)$ is human near-cognate GTP stoichiometry $C_{{\mathrm{{GTP}},W}}$. For CAR-T engineering toward native TCR discrimination ($\alpha = 2.0$), Theorem~12 reveals why nanomolar scFvs collapse toward $\alpha \approx 1$ regardless of ITAM count ($\alpha - 1 < Nx$): at $P_{{\max}} = 3\times$, only $N = 6$ touches feasibility ($K_D \approx 0.66\,\mu$M), whereas $P_{{\max}} = 5\times$ opens practical windows at $N = 2$ ($3.30$--$4.08\,\mu$M), $N = 3$ ($1.65$--$2.34\,\mu$M), and $N = 4$ ($1.10$--$1.63\,\mu$M) combined with CD45-excluding spacing (Figure~\ref{{fig:fig6}}D).
+
+\begin{{figure*}}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{{../figures/fig6_deep_mechanistic_v2.png}}
+\caption{{\textbf{{[OBSERVED DATA + CONDITIONAL MATH]}} Deep mechanistic extensions (Theorems~9--12). (A) Three-readout \texttt{{1G4}} plate adhesion audit across TCR downregulation, CD69, and IL-2 secretion. (B) Six-level 5-fold nested CV variance ladder on all {m6['part_b_trna_variance_ladder']['n_genotypes']:,} yeast tRNA variants with Turner 2004 folding features, biological replicate $r^2$, and SE noise ceiling. (C) Model-free human 80S partial-identification intervals at $25^\circ$C. (D) CAR-T $\alpha = 2.0$ engineering feasibility windows in $(N, K_D)$ space across sensitivity ceilings $P_{{\max}}$.}}
+\label{{fig:fig6}}
+\end{{figure*}}
+
 \section{{Limitations and Conclusions}}
-All theoretical bounds depend on Markovian steady-state approximations and fixed physiological chemical potentials ($\Delta\mu_{{\mathrm{{GTP/ATP}}}} \approx 20\,k_B T$); single-molecule trajectories with dynamic force coupling (catch bonds), spatial receptor clustering, and codon-context effects fall outside the closed-form network. Within those stated bounds, the unified analysis separates three distinct regimes: (i) equilibrium receptors operating near $\alpha \le 1$ with zero proofreading dissipation; (ii) wild-type bacterial ribosomes operating at low futile GTP cost ($C_{{\mathrm{{GTP}},R}} \approx 1.07$) along the steepest elasticity knee of the single-cycle frontier; and (iii) native TCRs achieving $N_{{\mathrm{{eff}}}} \approx 2$--$3$ proofreading steps constrained jointly by agonist sensitivity, activation delay, and close-contact adhesion ligand architecture.
+All theoretical bounds depend on Markovian steady-state approximations and fixed physiological chemical potentials ($\Delta\mu_{{\mathrm{{GTP/ATP}}}} \approx 20\,k_B T$); live-cell wet-lab validation of engineered CAR-T receptors and direct human 80S near-cognate $C_{{\mathrm{{GTP}},W}}$ quenched-flow measurements remain open experimental tasks. Within those stated bounds, the unified analysis separates three distinct regimes: (i) equilibrium receptors operating near $\alpha \le 1$ with zero proofreading dissipation; (ii) wild-type bacterial ribosomes operating at low futile GTP cost ($C_{{\mathrm{{GTP}},R}} \approx 1.07$) along the steepest elasticity knee of the single-cycle frontier; and (iii) native TCRs achieving $N_{{\mathrm{{eff}}}} \approx 2$--$3$ proofreading steps constrained jointly by agonist sensitivity, activation delay, CD45-excluding adhesion architecture, and micromolar binding kinetics.
 
 \begin{{thebibliography}}{{9}}\footnotesize
 \bibitem{{Hopfield1974}} J.~J. Hopfield, Kinetic proofreading: A new mechanism for reducing errors in biosynthetic processes requiring high specificity, \textit{{Proc. Natl. Acad. Sci. USA}} 71, 4135--4139 (1974).
@@ -725,14 +847,16 @@ def main():
     m3 = load_json("module3_tcr_proofreading_audit.json")
     m4 = load_json("module4_dms_landscape_epistasis.json")
     m5 = load_json("module5_structural_decoding_audit.json")
+    m6 = load_json("module6_deep_mechanistic_v2.json")
 
     make_fig1(m1, m2)
     make_fig2(m2)
     make_fig3(m3)
     make_fig4(m4)
     make_fig5(m5)
-    write_docs_and_tex(m1, m2, m3, m4, m5)
-    print("OK: Generated 5 figures + README.md + PROTOCOL.md + DESIGN_DECISIONS.md + LaTeX source.")
+    make_fig6(m6)
+    write_docs_and_tex(m1, m2, m3, m4, m5, m6)
+    print("OK: Generated 6 figures + README.md + PROTOCOL.md + DESIGN_DECISIONS.md + LaTeX source.")
 
 
 if __name__ == "__main__":

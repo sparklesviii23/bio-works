@@ -158,7 +158,7 @@ def main():
     pdf_p = os.path.join(STUDY, "paper", "ribosome_tcr_kinetic_proofreading_pareto.pdf")
     if not os.path.exists(pdf_p) or os.path.getsize(pdf_p) < 50000:
         issues.append("Missing or empty compiled PDF")
-    for i in range(1, 6):
+    for i in range(1, 7):
         found = [f for f in os.listdir(os.path.join(STUDY, "figures")) if f.startswith(f"fig{i}_") and f.endswith(".png")]
         if not found:
             issues.append(f"Missing figure fig{i}_*.png")

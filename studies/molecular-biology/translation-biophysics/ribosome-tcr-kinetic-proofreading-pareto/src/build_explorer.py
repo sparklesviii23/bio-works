@@ -25,6 +25,8 @@ def main():
         m4 = json.load(fh)
     with open(os.path.join(RES_DIR, "module5_structural_decoding_audit.json"), encoding="utf-8") as fh:
         m5 = json.load(fh)
+    with open(os.path.join(RES_DIR, "module6_deep_mechanistic_v2.json"), encoding="utf-8") as fh:
+        m6 = json.load(fh)
 
     payload = {
         "ribosome": [
@@ -50,6 +52,9 @@ def main():
             {"pdb": x["pdb_id"], "label": x["label"], "tot4A": x["tcr_pmhc_contacts_4A"], "hb": x["tcr_pmhc_hbonds_3p5A"], "pep_tcr": x["peptide_tcr_contacts_4A"], "pep_mhc": x["peptide_mhc_contacts_4A"]}
             for x in m5["tcr_pmhc_interface_audit"]
         ],
+        "adhesion3": m6["part_a_three_readout_adhesion"]["three_readout_table"],
+        "trna_ladder": m6["part_b_trna_variance_ladder"]["variance_ladder_5fold_cv"],
+        "cart_bench": m6["part_d_cart_engineering_blueprint"]["published_car_benchmarks"],
     }
 
     data_json = json.dumps(payload, separators=(",", ":"), allow_nan=False)
@@ -133,6 +138,9 @@ def main():
       <button class="tab" onclick="showTab('g4', this)">1G4 Raw Panels</button>
       <button class="tab" onclick="showTab('trna', this)">tRNA Stem Pairs</button>
       <button class="tab" onclick="showTab('struct', this)">TCR Structures</button>
+      <button class="tab" onclick="showTab('adh3', this)">3-Readout Adhesion</button>
+      <button class="tab" onclick="showTab('ladder', this)">tRNA CV Ladder</button>
+      <button class="tab" onclick="showTab('cart', this)">CAR-T Benchmarks</button>
     </div>
     <div id="tbl-wrap"></div>
   </div>
@@ -219,9 +227,18 @@ function showTab(kind, btn) {{
   }} else if (kind === 'trna') {{
     h += '<th>Stem Pair</th><th>WT Bases</th><th>n (WC / MM)</th><th>&Delta; median ln(fit)</th><th>p-value</th></tr></thead><tbody>';
     DATA.trna_pairs.forEach(r => {{ h += `<tr><td>${{r.pair[0]}}–${{r.pair[1]}}</td><td>${{r.wt_bases}}</td><td>${{r.n_wc}} / ${{r.n_mismatch}}</td><td>${{r.delta_median_fitness.toFixed(4)}}</td><td>${{r.mannwhitney_p.toExponential(2)}}</td></tr>`; }});
-  }} else {{
+  }} else if (kind === 'struct') {{
     h += '<th>PDB</th><th>Complex</th><th>TCR–pMHC (&le;4 Å)</th><th>H-bonds</th><th>Pep–TCR</th><th>Pep–MHC</th></tr></thead><tbody>';
     DATA.tcr_struct.forEach(r => {{ h += `<tr><td>${{r.pdb}}</td><td>${{r.label}}</td><td>${{r.tot4A}}</td><td>${{r.hb}}</td><td>${{r.pep_tcr}}</td><td>${{r.pep_mhc}}</td></tr>`; }});
+  }} else if (kind === 'adh3') {{
+    h += '<th>Readout</th><th>Condition</th><th>n</th><th>&alpha;</th><th>Gain vs pMHC</th></tr></thead><tbody>';
+    DATA.adhesion3.forEach(r => {{ h += `<tr><td>${{r.readout}}</td><td>${{r.condition}}</td><td>${{r.n_peptides}}</td><td>${{r.alpha === null ? '-' : r.alpha.toFixed(2)}}</td><td>${{r.fold_potency_gain_vs_pMHC === null ? '1.0x' : r.fold_potency_gain_vs_pMHC.toFixed(1) + 'x'}}</td></tr>`; }});
+  }} else if (kind === 'ladder') {{
+    h += '<th>Model Level</th><th>Features</th><th>CV R&sup2;</th><th>% SE Ceiling</th><th>% BioRep Ceiling</th></tr></thead><tbody>';
+    DATA.trna_ladder.forEach(r => {{ h += `<tr><td>${{r.level}}</td><td>${{r.n_features}}</td><td>${{r.cv_r2.toFixed(4)}}</td><td>${{r.pct_of_SE_ceiling.toFixed(1)}}%</td><td>${{r.pct_of_rep_ceiling.toFixed(1)}}%</td></tr>`; }});
+  }} else {{
+    h += '<th>CAR Benchmark</th><th>&alpha;</th><th>Gap to &alpha;=2.0</th><th>Source</th></tr></thead><tbody>';
+    DATA.cart_bench.forEach(r => {{ h += `<tr><td>${{r.name}}</td><td>${{r.alpha.toFixed(3)}}</td><td>${{r.gap_to_alpha2.toFixed(3)}}</td><td>${{r.source}}</td></tr>`; }});
   }}
   h += '</tbody></table>';
   w.innerHTML = h;

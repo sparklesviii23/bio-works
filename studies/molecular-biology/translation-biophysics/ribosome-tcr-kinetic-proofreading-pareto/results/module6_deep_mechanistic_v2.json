@@ -1,0 +1,550 @@
+{
+  "module": "module6_deep_mechanistic_v2",
+  "author": "Pomirleanu Vlad-Andrei",
+  "epistemic_tier": "[OBSERVED DATA] + [CONDITIONAL MATH]",
+  "part_a_three_readout_adhesion": {
+    "source_ids": [
+      "elife-67092-fig2-data1-v2.zip / fig4-data1-v2.zip (CD69)",
+      "elife-67092-fig2-figsupp3-data1-v2.zip (IL-2)",
+      "elife-67092-fig4-figsupp1-data1-v2.zip (TCR downregulation / Tetramer gMFI)"
+    ],
+    "three_readout_table": [
+      {
+        "readout": "TCR downregulation (Tetramer gMFI)",
+        "condition": "pMHC",
+        "n_peptides": 8,
+        "alpha": -0.5508314873243647,
+        "ci95_low": -2.3169939995485733,
+        "ci95_high": 1.1102235291689329,
+        "r_squared": 0.08044922186133856,
+        "delta_aic": -2.2143140502481486,
+        "fold_potency_gain_vs_pMHC": null
+      },
+      {
+        "readout": "TCR downregulation (Tetramer gMFI)",
+        "condition": "+CD58",
+        "n_peptides": 8,
+        "alpha": 0.08801002110344652,
+        "ci95_low": -0.5040085396497276,
+        "ci95_high": 0.45646387113796827,
+        "r_squared": 0.025041697370323412,
+        "delta_aic": -8.591086301025744,
+        "fold_potency_gain_vs_pMHC": 8.158793511381578
+      },
+      {
+        "readout": "TCR downregulation (Tetramer gMFI)",
+        "condition": "+ICAM1",
+        "n_peptides": 8,
+        "alpha": 0.40732147489402687,
+        "ci95_low": -0.08176850354360841,
+        "ci95_high": 0.8030442778610218,
+        "r_squared": 0.46288542080640055,
+        "delta_aic": -6.306965727845229,
+        "fold_potency_gain_vs_pMHC": 1.4114494488062752
+      },
+      {
+        "readout": "CD69 surface activation",
+        "condition": "pMHC",
+        "n_peptides": 8,
+        "alpha": 0.7422051782236369,
+        "ci95_low": 0.25872741407541433,
+        "ci95_high": 1.3581373132641863,
+        "r_squared": 0.6580757831464352,
+        "delta_aic": 0.3296451471605213,
+        "fold_potency_gain_vs_pMHC": null
+      },
+      {
+        "readout": "CD69 surface activation",
+        "condition": "+CD58",
+        "n_peptides": 8,
+        "alpha": 1.5497563115596278,
+        "ci95_low": 1.3963608779425183,
+        "ci95_high": 1.9484008357050888,
+        "r_squared": 0.9541308404890156,
+        "delta_aic": -8.28645312643312,
+        "fold_potency_gain_vs_pMHC": 83.14510802252676
+      },
+      {
+        "readout": "CD69 surface activation",
+        "condition": "+ICAM1",
+        "n_peptides": 8,
+        "alpha": 1.8736430613269957,
+        "ci95_low": 1.4845340771476354,
+        "ci95_high": 3.2045002920379595,
+        "r_squared": 0.8353465699160516,
+        "delta_aic": -3.947061628975689,
+        "fold_potency_gain_vs_pMHC": 54.76963183738035
+      },
+      {
+        "readout": "IL-2 secretion",
+        "condition": "pMHC",
+        "n_peptides": 8,
+        "alpha": -0.06105548915220807,
+        "ci95_low": -1.391657883715047,
+        "ci95_high": 1.292635335952514,
+        "r_squared": 0.0023038773026065715,
+        "delta_aic": -2.2328258628957833,
+        "fold_potency_gain_vs_pMHC": null
+      },
+      {
+        "readout": "IL-2 secretion",
+        "condition": "+CD58",
+        "n_peptides": 8,
+        "alpha": 1.8120570437889711,
+        "ci95_low": 1.4673078592681161,
+        "ci95_high": 2.321559413452999,
+        "r_squared": 0.9569559892855172,
+        "delta_aic": -11.586719069051039,
+        "fold_potency_gain_vs_pMHC": 12.168835373951836
+      },
+      {
+        "readout": "IL-2 secretion",
+        "condition": "+ICAM1",
+        "n_peptides": 8,
+        "alpha": 1.7796376323862322,
+        "ci95_low": 1.5957569757457615,
+        "ci95_high": 2.2633823557292705,
+        "r_squared": 0.9655884257120366,
+        "delta_aic": -12.831988323168844,
+        "fold_potency_gain_vs_pMHC": 6.477136798422122
+      }
+    ],
+    "bare_plate_cd69_without_5F_outlier": {
+      "n_pairs": 7,
+      "alpha": 1.1509734911314962,
+      "alpha_ci95_low": 0.8766210946371573,
+      "alpha_ci95_high": 1.5977116384288195,
+      "r_squared": 0.9239475579149252,
+      "delta_aic_kpr_minus_eq": 0.6712816402853203
+    },
+    "theorem9_cd45_segregation_fit": {
+      "assumed_kp_s": 0.33,
+      "assumed_koff_R_s": 0.1,
+      "observed_cd58_fold_gain_cd69": 83.14510802252676,
+      "observed_icam1_fold_gain_cd69": 54.76963183738035,
+      "implied_unsegregated_kd_s_for_67x_gain": 3.257020655659783,
+      "implied_segregation_suppression_ratio": 65.14041311319566
+    },
+    "note": "Removing high-KD bare-plate outlier 5F (KD=756 uM, EC50=31.5 vs 5Y EC50=164) tests Theorem 9B saturation/floor compression directly."
+  },
+  "part_b_trna_variance_ladder": {
+    "n_genotypes": 4176,
+    "noise_ceilings": {
+      "var_fitness": 0.019389980474016095,
+      "mean_se_squared": 0.0016013829210201793,
+      "se_noise_floor_share": 0.08258816573673926,
+      "r2_max_from_se": 0.9174118342632608,
+      "replicate_1_vs_2_n": 3944,
+      "replicate_1_vs_2_pearson_r": 0.8486902792947875,
+      "replicate_1_vs_2_r2_ceiling": 0.7202751901694644
+    },
+    "turner2004_zero_fit_correlations": {
+      "dG_mfe_kcal": {
+        "wt_value": -28.4,
+        "median": -22.5,
+        "min": -32.2,
+        "max": -16.9,
+        "spearman_rho": -0.2808677673649689,
+        "spearman_p": 1.456361516561648e-76,
+        "pearson_r": -0.29743337484623344
+      },
+      "dG_clover_kcal": {
+        "wt_value": -18.5,
+        "median": -11.1,
+        "min": -21.8,
+        "max": -5.0,
+        "spearman_rho": -0.3667545178482923,
+        "spearman_p": 3.92355603183046e-133,
+        "pearson_r": -0.36706691449162876
+      },
+      "ddG_misfold_kcal": {
+        "wt_value": 9.9,
+        "median": 11.6,
+        "min": 5.4,
+        "max": 21.5,
+        "spearman_rho": -0.16144742548012586,
+        "spearman_p": 8.741899389665333e-26,
+        "pearson_r": -0.14785525351156323
+      },
+      "ln_P_clover": {
+        "wt_value": -17.459977,
+        "median": -20.866954,
+        "min": -36.450491,
+        "max": -11.520847,
+        "spearman_rho": 0.18754405902548316,
+        "spearman_p": 2.3011140483490618e-34,
+        "pearson_r": 0.17243248305523837
+      },
+      "n_broken_pairs": {
+        "wt_value": 2.0,
+        "median": 3.0,
+        "min": 1.0,
+        "max": 5.0,
+        "spearman_rho": -0.08259627778642145,
+        "spearman_p": 9.038135923949646e-08,
+        "pearson_r": -0.0630489433215965
+      }
+    },
+    "variance_ladder_5fold_cv": [
+      {
+        "level": "Turner 2004 5 physics features only",
+        "n_features": 5,
+        "cv_r2": 0.20531125151281215,
+        "pct_of_SE_ceiling": 22.37939863482249,
+        "pct_of_rep_ceiling": 28.50455691310249
+      },
+      {
+        "level": "1. Additive (14 single muts)",
+        "n_features": 14,
+        "cv_r2": 0.5201854696966084,
+        "pct_of_SE_ceiling": 56.70141263376551,
+        "pct_of_rep_ceiling": 72.22037865475008
+      },
+      {
+        "level": "2. 1D Sigmoid (Theorem 7)",
+        "n_features": 15,
+        "cv_r2": 0.5285445487806155,
+        "pct_of_SE_ceiling": 57.61257147996896,
+        "pct_of_rep_ceiling": 73.38091829266826
+      },
+      {
+        "level": "3. Sigmoid + 4 WC stem pairs",
+        "n_features": 19,
+        "cv_r2": 0.5530196306902874,
+        "pct_of_SE_ceiling": 60.280411701294085,
+        "pct_of_rep_ceiling": 76.77893647290203
+      },
+      {
+        "level": "4. + Turner 2004 3-state (Thm 10)",
+        "n_features": 23,
+        "cv_r2": 0.5518462780078781,
+        "pct_of_SE_ceiling": 60.15251356017718,
+        "pct_of_rep_ceiling": 76.6160330856379
+      },
+      {
+        "level": "5. + All 2nd-order pairs (91)",
+        "n_features": 114,
+        "cv_r2": 0.6076754064042599,
+        "pct_of_SE_ceiling": 66.23801696347871,
+        "pct_of_rep_ceiling": 84.3671161658765
+      },
+      {
+        "level": "6. + All 3rd-order triples (364)",
+        "n_features": 478,
+        "cv_r2": 0.6034796241905049,
+        "pct_of_SE_ceiling": 65.78066705179762,
+        "pct_of_rep_ceiling": 83.78459128219033
+      }
+    ],
+    "residual_accounting_vs_se_ceiling": {
+      "explained_by_3rd_order_model": 0.6034796241905049,
+      "experimental_se_noise_floor": 0.08258816573673922,
+      "true_residual_higher_order_or_3d_context": 0.31393221007275585
+    },
+    "selected_ridge_lambdas": {
+      "turner_comb": 50.0,
+      "all_2way": 5.0,
+      "all_3way": 150.0
+    }
+  },
+  "part_c_human_80s_partial_id": {
+    "source_id": "Holm et al. 2023 Nature (MOESM1 Table 1, 25 \u00b0C)",
+    "inputs": {
+      "kon_uM_s": 70.0,
+      "keff_uM_s": 43.0,
+      "tau_GA_s": 0.62
+    },
+    "point_bounds_theorem11": {
+      "C_GTP_R_range": [
+        1.0,
+        1.627906976744186
+      ],
+      "k5_R_25C_s_range": [
+        0.9907834101382489,
+        1.6129032258064517
+      ],
+      "k7_R_25C_s_range": [
+        0.0,
+        0.6221198156682027
+      ]
+    },
+    "mc_2000_intervals": {
+      "C_GTP_R_upper_median": 1.6248519152008698,
+      "C_GTP_R_upper_p05": 1.3418579071490455,
+      "C_GTP_R_upper_p95": 1.9438634663291325,
+      "k5_R_lower_median": 0.9927983470886537,
+      "k5_R_upper_median": 1.608943607663079,
+      "k7_R_upper_median": 0.6170503631006603,
+      "k7_R_upper_p95": 0.7995056715925934
+    },
+    "ecoli_37C_comparison_C_GTP_R": 1.07,
+    "fidelity_polytope": [
+      {
+        "assumed_A_total_fidelity": 1000.0,
+        "F_lower_bound": 1.0,
+        "F_upper_bound_at_Cmax_dmu20": 1000.0,
+        "I_at_F1": 1000.0,
+        "I_at_F100": 10.0,
+        "E_KPR_if_F100_at_CR_1p0_to_1p63": [
+          0.14144451285534854,
+          0.23025850929940458
+        ]
+      },
+      {
+        "assumed_A_total_fidelity": 10000.0,
+        "F_lower_bound": 1.0,
+        "F_upper_bound_at_Cmax_dmu20": 10000.0,
+        "I_at_F1": 10000.0,
+        "I_at_F100": 100.0,
+        "E_KPR_if_F100_at_CR_1p0_to_1p63": [
+          0.14144451285534854,
+          0.23025850929940458
+        ]
+      },
+      {
+        "assumed_A_total_fidelity": 100000.0,
+        "F_lower_bound": 1.0,
+        "F_upper_bound_at_Cmax_dmu20": 100000.0,
+        "I_at_F1": 100000.0,
+        "I_at_F100": 1000.0,
+        "E_KPR_if_F100_at_CR_1p0_to_1p63": [
+          0.14144451285534854,
+          0.23025850929940458
+        ]
+      }
+    ],
+    "single_missing_observable": "Near-cognate GTP/aa stoichiometry C_GTP_W on human 80S collapses F = C_W/C_R and I = A*C_R/C_W exactly (Theorem 3)."
+  },
+  "part_d_cart_engineering_blueprint": {
+    "alpha_target": 2.0,
+    "assumed_kp_s": 0.33,
+    "assumed_kon_uM_s": 0.1,
+    "engineering_windows": [
+      {
+        "P_max": 3.0,
+        "N_steps": 1,
+        "x_min_for_alpha2": null,
+        "x_max_for_Pmax": null,
+        "feasible": false,
+        "koff_min_s": null,
+        "koff_max_s": null,
+        "KD_min_uM_at_kon0p1": null,
+        "KD_max_uM_at_kon0p1": null
+      },
+      {
+        "P_max": 3.0,
+        "N_steps": 2,
+        "x_min_for_alpha2": 1.0,
+        "x_max_for_Pmax": 0.7320508075688772,
+        "feasible": false,
+        "koff_min_s": 0.33,
+        "koff_max_s": 0.2415767664977295,
+        "KD_min_uM_at_kon0p1": 3.3,
+        "KD_max_uM_at_kon0p1": 2.415767664977295
+      },
+      {
+        "P_max": 3.0,
+        "N_steps": 3,
+        "x_min_for_alpha2": 0.5,
+        "x_max_for_Pmax": 0.4422495703074083,
+        "feasible": false,
+        "koff_min_s": 0.165,
+        "koff_max_s": 0.14594235820144474,
+        "KD_min_uM_at_kon0p1": 1.65,
+        "KD_max_uM_at_kon0p1": 1.4594235820144474
+      },
+      {
+        "P_max": 3.0,
+        "N_steps": 4,
+        "x_min_for_alpha2": 0.3333333333333333,
+        "x_max_for_Pmax": 0.3160740129524924,
+        "feasible": false,
+        "koff_min_s": 0.11,
+        "koff_max_s": 0.10430442427432249,
+        "KD_min_uM_at_kon0p1": 1.0999999999999999,
+        "KD_max_uM_at_kon0p1": 1.0430442427432247
+      },
+      {
+        "P_max": 3.0,
+        "N_steps": 5,
+        "x_min_for_alpha2": 0.25,
+        "x_max_for_Pmax": 0.2457309396155174,
+        "feasible": false,
+        "koff_min_s": 0.0825,
+        "koff_max_s": 0.08109121007312074,
+        "KD_min_uM_at_kon0p1": 0.825,
+        "KD_max_uM_at_kon0p1": 0.8109121007312073
+      },
+      {
+        "P_max": 3.0,
+        "N_steps": 6,
+        "x_min_for_alpha2": 0.2,
+        "x_max_for_Pmax": 0.20093695517600274,
+        "feasible": true,
+        "koff_min_s": 0.066,
+        "koff_max_s": 0.0663091952080809,
+        "KD_min_uM_at_kon0p1": 0.66,
+        "KD_max_uM_at_kon0p1": 0.663091952080809
+      },
+      {
+        "P_max": 5.0,
+        "N_steps": 1,
+        "x_min_for_alpha2": null,
+        "x_max_for_Pmax": null,
+        "feasible": false,
+        "koff_min_s": null,
+        "koff_max_s": null,
+        "KD_min_uM_at_kon0p1": null,
+        "KD_max_uM_at_kon0p1": null
+      },
+      {
+        "P_max": 5.0,
+        "N_steps": 2,
+        "x_min_for_alpha2": 1.0,
+        "x_max_for_Pmax": 1.2360679774997898,
+        "feasible": true,
+        "koff_min_s": 0.33,
+        "koff_max_s": 0.40790243257493064,
+        "KD_min_uM_at_kon0p1": 3.3,
+        "KD_max_uM_at_kon0p1": 4.079024325749306
+      },
+      {
+        "P_max": 5.0,
+        "N_steps": 3,
+        "x_min_for_alpha2": 0.5,
+        "x_max_for_Pmax": 0.7099759466766968,
+        "feasible": true,
+        "koff_min_s": 0.165,
+        "koff_max_s": 0.23429206240330996,
+        "KD_min_uM_at_kon0p1": 1.65,
+        "KD_max_uM_at_kon0p1": 2.3429206240330993
+      },
+      {
+        "P_max": 5.0,
+        "N_steps": 4,
+        "x_min_for_alpha2": 0.3333333333333333,
+        "x_max_for_Pmax": 0.4953487812212205,
+        "feasible": true,
+        "koff_min_s": 0.11,
+        "koff_max_s": 0.16346509780300278,
+        "KD_min_uM_at_kon0p1": 1.0999999999999999,
+        "KD_max_uM_at_kon0p1": 1.6346509780300278
+      },
+      {
+        "P_max": 5.0,
+        "N_steps": 5,
+        "x_min_for_alpha2": 0.25,
+        "x_max_for_Pmax": 0.3797296614612149,
+        "feasible": true,
+        "koff_min_s": 0.0825,
+        "koff_max_s": 0.1253107882822009,
+        "KD_min_uM_at_kon0p1": 0.825,
+        "KD_max_uM_at_kon0p1": 1.253107882822009
+      },
+      {
+        "P_max": 5.0,
+        "N_steps": 6,
+        "x_min_for_alpha2": 0.2,
+        "x_max_for_Pmax": 0.3076604860118306,
+        "feasible": true,
+        "koff_min_s": 0.066,
+        "koff_max_s": 0.1015279603839041,
+        "KD_min_uM_at_kon0p1": 0.66,
+        "KD_max_uM_at_kon0p1": 1.015279603839041
+      },
+      {
+        "P_max": 10.0,
+        "N_steps": 1,
+        "x_min_for_alpha2": null,
+        "x_max_for_Pmax": null,
+        "feasible": false,
+        "koff_min_s": null,
+        "koff_max_s": null,
+        "KD_min_uM_at_kon0p1": null,
+        "KD_max_uM_at_kon0p1": null
+      },
+      {
+        "P_max": 10.0,
+        "N_steps": 2,
+        "x_min_for_alpha2": 1.0,
+        "x_max_for_Pmax": 2.1622776601683795,
+        "feasible": true,
+        "koff_min_s": 0.33,
+        "koff_max_s": 0.7135516278555653,
+        "KD_min_uM_at_kon0p1": 3.3,
+        "KD_max_uM_at_kon0p1": 7.135516278555652
+      },
+      {
+        "P_max": 10.0,
+        "N_steps": 3,
+        "x_min_for_alpha2": 0.5,
+        "x_max_for_Pmax": 1.1544346900318838,
+        "feasible": true,
+        "koff_min_s": 0.165,
+        "koff_max_s": 0.38096344771052165,
+        "KD_min_uM_at_kon0p1": 1.65,
+        "KD_max_uM_at_kon0p1": 3.809634477105216
+      },
+      {
+        "P_max": 10.0,
+        "N_steps": 4,
+        "x_min_for_alpha2": 0.3333333333333333,
+        "x_max_for_Pmax": 0.7782794100389228,
+        "feasible": true,
+        "koff_min_s": 0.11,
+        "koff_max_s": 0.2568322053128445,
+        "KD_min_uM_at_kon0p1": 1.0999999999999999,
+        "KD_max_uM_at_kon0p1": 2.568322053128445
+      },
+      {
+        "P_max": 10.0,
+        "N_steps": 5,
+        "x_min_for_alpha2": 0.25,
+        "x_max_for_Pmax": 0.5848931924611136,
+        "feasible": true,
+        "koff_min_s": 0.0825,
+        "koff_max_s": 0.1930147535121675,
+        "KD_min_uM_at_kon0p1": 0.825,
+        "KD_max_uM_at_kon0p1": 1.9301475351216748
+      },
+      {
+        "P_max": 10.0,
+        "N_steps": 6,
+        "x_min_for_alpha2": 0.2,
+        "x_max_for_Pmax": 0.46779926762206947,
+        "feasible": true,
+        "koff_min_s": 0.066,
+        "koff_max_s": 0.15437375831528294,
+        "KD_min_uM_at_kon0p1": 0.66,
+        "KD_max_uM_at_kon0p1": 1.5437375831528293
+      }
+    ],
+    "published_car_benchmarks": [
+      {
+        "name": "Chmielewski 2004 (ErbB2 C6.5 scFv, plate)",
+        "alpha": 0.525,
+        "source": "eLife 67092 Fig 6 ID 25",
+        "gap_to_alpha2": 1.475
+      },
+      {
+        "name": "Liu 2015 (ErbB2 CAR, CD107)",
+        "alpha": 1.058,
+        "source": "eLife 67092 Fig 6 ID 26",
+        "gap_to_alpha2": 0.942
+      },
+      {
+        "name": "Taylor 2017 (DNA-CAR, pERK)",
+        "alpha": 1.222,
+        "source": "eLife 67092 Fig 6 ID 28",
+        "gap_to_alpha2": 0.778
+      },
+      {
+        "name": "Tischer 2019 (LOV2-CAR, n=4,134 cells)",
+        "alpha": 1.1424366935180925,
+        "source": "eLife 42498 Fig 4",
+        "gap_to_alpha2": 0.8575633064819075
+      }
+    ],
+    "design_recipe_summary": "At P_max=3x and alpha_target=2.0, N=1..5 are mathematically infeasible and only N=6 touches feasibility (x=0.20, KD=0.66 uM at kon=0.1 uM^-1 s^-1). At P_max=5x, wide windows open for N=2 (KD=3.30-4.08 uM), N=3 (1.65-2.34 uM), and N=4 (1.10-1.63 uM), whereas nM-affinity scFvs collapse alpha toward 1 regardless of ITAM count."
+  }
+}

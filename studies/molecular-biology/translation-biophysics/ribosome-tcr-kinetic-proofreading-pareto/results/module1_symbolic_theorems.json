@@ -3,9 +3,9 @@
   "author": "Pomirleanu Vlad-Andrei",
   "verification_note": "Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology.",
   "epistemic_tier": "[CONDITIONAL MATH]",
-  "num_theorems": 8,
+  "num_theorems": 12,
   "all_symbolic_residuals_zero": true,
-  "total_random_numerical_draws": 4000,
+  "total_random_numerical_draws": 6000,
   "theorems": [
     {
       "theorem": "Theorem 1 \u2014 Exact Finite-Drive Hopfield-Ninio-Banerjee-Igoshin Network",
@@ -128,6 +128,55 @@
         "coreceptor_alpha_shift": "0 identically (multiplicative on-rate / adhesion model)"
       },
       "bias_latex": "\\frac{\\left(- Ea_{\\eta} + Ea_{v} Sint\\right) \\left(- invRT_{1} + invRT_{2}\\right)}{- Ea_{v} \\left(- invRT_{1} + invRT_{2}\\right) + lnv_{int}}"
+    },
+    {
+      "theorem": "Theorem 9 \u2014 Reversible CD45 Segregation & Catch-Slip Amplification",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 8.099252379878408e-10,
+      "closed_forms": {
+        "f1_reversible": "kp / (kp + kd + koff)",
+        "f2_reversible": "kp^2 / (koff^2 + 2*koff*(kp+kd) + kp^2 + kp*kd + kd^2)",
+        "cd45_limit_kd_0": "(kp / (kp + koff))^N",
+        "catch_slip_alpha": "(1 + bF) * (1 + N * koff(F) / (kp + koff(F)))"
+      },
+      "alpha_rev2_latex": "\\frac{kd^{2} + kd kp + koff^{2} + 2 koff \\left(kd + kp\\right) + 2 koff \\left(kd + koff + kp\\right) + kp^{2}}{kd^{2} + kd kp + koff^{2} + 2 koff \\left(kd + kp\\right) + kp^{2}}"
+    },
+    {
+      "theorem": "Theorem 10 \u2014 Three-State Misfolding Partition & Cross-State Epistasis",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 5.715696077546184e-08,
+      "closed_forms": {
+        "P_nat": "exp(-beta*dG_nat) / (1 + exp(-beta*dG_nat) + exp(-beta*dG_alt))",
+        "self_curvature": "d^2 ln P_nat / d(dG_nat)^2 = -beta^2 * P_nat * (1 - P_nat) < 0",
+        "cross_state_coupling": "d^2 ln P_nat / (d dG_nat d dG_alt) = +beta^2 * P_nat * P_alt > 0"
+      }
+    },
+    {
+      "theorem": "Theorem 11 \u2014 Human 80S Decoding Partial-Identification Polytope",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 2.842170943040401e-14,
+      "closed_forms": {
+        "C_GTP_R_bounds": "[1, kon / k_eff]",
+        "k5_R_bounds": "[k_eff / (kon * tau_GA), 1 / tau_GA]",
+        "k7_R_bounds": "[0, (1 - k_eff / kon) / tau_GA]",
+        "identifiability_closure": "Measuring near-cognate C_GTP_W collapses F = C_W / C_R and I = A * C_R / C_W"
+      }
+    },
+    {
+      "theorem": "Theorem 12 \u2014 CAR-T Kinetic Proofreading Engineering Window",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 5.329070518200751e-15,
+      "closed_forms": {
+        "depth_requirement": "N > alpha_target - 1",
+        "x_min_discrimination": "(alpha_target - 1) / (N - alpha_target + 1)",
+        "x_max_sensitivity": "P_max^(1/N) - 1",
+        "feasibility_condition": "x_min(N) <= x_max(N)",
+        "tight_scfv_collapse": "alpha - 1 = N*x/(1+x) < N*x -> 0 as koff/kp -> 0"
+      }
     }
   ]
 }

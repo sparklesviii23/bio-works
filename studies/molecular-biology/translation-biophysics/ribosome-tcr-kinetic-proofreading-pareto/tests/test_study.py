@@ -28,6 +28,7 @@ def test_all_results_json_finite():
         "module3_tcr_proofreading_audit.json",
         "module4_dms_landscape_epistasis.json",
         "module5_structural_decoding_audit.json",
+        "module6_deep_mechanistic_v2.json",
     ]
     for fn in expected:
         p = os.path.join(RES, fn)
@@ -40,9 +41,9 @@ def test_all_results_json_finite():
 def test_symbolic_theorems_exact():
     with open(os.path.join(RES, "module1_symbolic_theorems.json"), encoding="utf-8") as fh:
         m1 = json.load(fh)
-    assert m1["num_theorems"] == 8
+    assert m1["num_theorems"] == 12
     assert m1["all_symbolic_residuals_zero"] is True
-    assert m1["total_random_numerical_draws"] == 4000
+    assert m1["total_random_numerical_draws"] == 6000
 
 
 def test_empirical_invariants():
@@ -79,6 +80,7 @@ def test_outputs_and_offline_explorer():
         "fig3_tcr_multireceptor_proofreading.png",
         "fig4_trna_dms_epistasis_landscape.png",
         "fig5_unified_ribosome_tcr_scaling_and_structure.png",
+        "fig6_deep_mechanistic_v2.png",
     ]
     for fn in figs:
         p = os.path.join(STUDY, "figures", fn)

@@ -21,17 +21,20 @@ echo "=== [3/8] TCR Multi-Receptor Proofreading Audit ==="
 echo "=== [4/8] Yeast tRNA DMS Epistasis Audit ==="
 "$PY_DATA" src/module4_dms_landscape_epistasis.py
 
-echo "=== [5/8] Structural Decoding & Unified Synthesis ==="
+echo "=== [5/9] Structural Decoding & Unified Synthesis ==="
 "$PY_DATA" src/module5_structural_decoding_audit.py
 
-echo "=== [6/8] Figures, Docs, and LaTeX Source ==="
+echo "=== [6/9] Deep Mechanistic Extensions (3-Readout TCR, Turner tRNA, 80S Bounds, CAR-T) ==="
+"$PY_DATA" src/module6_deep_mechanistic_v2.py
+
+echo "=== [7/9] Figures, Docs, and LaTeX Source ==="
 "$PY_DATA" src/build_reports.py
 
-echo "=== [7/8] Compile PDF & Build Offline Explorer ==="
+echo "=== [8/9] Compile PDF & Build Offline Explorer ==="
 "$TECTONIC" --outdir paper paper/ribosome_tcr_kinetic_proofreading_pareto.tex
 "$PY_DATA" src/build_explorer.py
 
-echo "=== [8/8] Pytest & Independent Audit Gate ==="
+echo "=== [9/9] Pytest & Independent Audit Gate ==="
 "$PY_DATA" -m pytest -q tests/test_study.py
 "$PY_DATA" audit/independent_verify.py
 
