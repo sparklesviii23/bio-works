@@ -1,0 +1,356 @@
+{
+  "module": "module2_adh1b_aldh2_genetics_kinetics",
+  "author": "Pomirleanu Vlad-Andrei",
+  "epistemic_tier": "[OBSERVED DATA] + [EXPLORATORY SIMULATION]",
+  "live_pmc5451470": {
+    "source": "PMC5451470 (Sakiyama et al., 2017, Sci Rep, DOI: 10.1038/s41598-017-02528-z)",
+    "table1_clinical": {
+      "n_gout_cases": 1048,
+      "n_controls": 1334,
+      "drinkers_cases_raw": "930 (88.7%)",
+      "drinkers_controls_raw": "1,011 (75.8%)"
+    },
+    "table2_genotypes": {
+      "ADH1B_rs1229984": {
+        "Arg/Arg_GG": {
+          "cases": 32,
+          "controls": 71
+        },
+        "His/Arg_AG": {
+          "cases": 348,
+          "controls": 456
+        },
+        "His/His_AA": {
+          "cases": 643,
+          "controls": 793
+        },
+        "reported_additive_OR": 1.16,
+        "reported_additive_CI": [
+          1.01,
+          1.34
+        ],
+        "reported_p_raw": "0.037"
+      },
+      "ALDH2_rs671": {
+        "Lys/Lys_AA": {
+          "cases": 48,
+          "controls": 108
+        },
+        "Lys/Glu_AG": {
+          "cases": 270,
+          "controls": 556
+        },
+        "Glu/Glu_GG": {
+          "cases": 729,
+          "controls": 670
+        },
+        "reported_additive_OR": 1.88,
+        "reported_additive_CI": [
+          1.63,
+          2.16
+        ],
+        "reported_p_raw": "1.7 \u00d7 10\u221218"
+      }
+    },
+    "table3_drinking_stratified": {
+      "ADH1B_His_vs_ArgArg": {
+        "all": {
+          "exp_cases": 991,
+          "exp_controls": 1249,
+          "ref_cases": 32,
+          "ref_controls": 71,
+          "reported_adjusted_OR": 1.76,
+          "reported_adjusted_CI95": [
+            1.15,
+            2.69
+          ],
+          "reported_p_raw": "4.3 \u00d7 10\u22124",
+          "unadjusted_fisher_OR": 1.7604333466773419,
+          "fisher_p_two_sided": 0.008232524485528268,
+          "fisher_p_H1_OR_gt_1": 0.00512776979806009,
+          "fisher_p_H0_OR_lt_1": 0.997265789243469
+        },
+        "drinkers": {
+          "exp_cases": 877,
+          "exp_controls": 941,
+          "ref_cases": 30,
+          "ref_controls": 57,
+          "reported_adjusted_OR": 1.77,
+          "reported_adjusted_CI95": [
+            1.13,
+            2.78
+          ],
+          "reported_p_raw": "0.013",
+          "unadjusted_fisher_OR": 1.7707757704569607,
+          "fisher_p_two_sided": 0.015204699041362919,
+          "fisher_p_H1_OR_gt_1": 0.007799389574248523,
+          "fisher_p_H0_OR_lt_1": 0.9958961977561315
+        },
+        "non_drinkers": {
+          "exp_cases": 114,
+          "exp_controls": 299,
+          "ref_cases": 2,
+          "ref_controls": 13,
+          "reported_adjusted_OR": 2.48,
+          "reported_adjusted_CI95": [
+            0.55,
+            11.2
+          ],
+          "reported_p_raw": "0.24",
+          "unadjusted_fisher_OR": 2.4782608695652173,
+          "fisher_p_two_sided": 0.3739246729805418,
+          "fisher_p_H1_OR_gt_1": 0.17917504009459773,
+          "fisher_p_H0_OR_lt_1": 0.9456820432493503
+        }
+      },
+      "ALDH2_GluGlu_vs_LysCarrier": {
+        "all": {
+          "exp_cases": 729,
+          "exp_controls": 670,
+          "ref_cases": 318,
+          "ref_controls": 664,
+          "reported_adjusted_OR": 2.27,
+          "reported_adjusted_CI95": [
+            1.92,
+            2.69
+          ],
+          "reported_p_raw": "2.9 \u00d7 10\u221221",
+          "unadjusted_fisher_OR": 2.2719234018586314,
+          "fisher_p_two_sided": 8.498088765203238e-22,
+          "fisher_p_H1_OR_gt_1": 5.453593978264766e-22,
+          "fisher_p_H0_OR_lt_1": 1.0
+        },
+        "drinkers": {
+          "exp_cases": 703,
+          "exp_controls": 625,
+          "ref_cases": 226,
+          "ref_controls": 386,
+          "reported_adjusted_OR": 1.92,
+          "reported_adjusted_CI95": [
+            1.58,
+            2.34
+          ],
+          "reported_p_raw": "7.2 \u00d7 10\u221211",
+          "unadjusted_fisher_OR": 1.9211185840707965,
+          "fisher_p_two_sided": 5.067380277292199e-11,
+          "fisher_p_H1_OR_gt_1": 3.067223415781026e-11,
+          "fisher_p_H0_OR_lt_1": 0.9999999999842608
+        },
+        "non_drinkers": {
+          "exp_cases": 26,
+          "exp_controls": 40,
+          "ref_cases": 92,
+          "ref_controls": 273,
+          "reported_adjusted_OR": 1.93,
+          "reported_adjusted_CI95": [
+            1.12,
+            3.33
+          ],
+          "reported_p_raw": "0.021",
+          "unadjusted_fisher_OR": 1.928804347826087,
+          "fisher_p_two_sided": 0.023813804732351812,
+          "fisher_p_H1_OR_gt_1": 0.014628238133365116,
+          "fisher_p_H0_OR_lt_1": 0.9931330040563713
+        }
+      }
+    },
+    "table4_combined_matrix": [
+      {
+        "ADH1B_His": "His-",
+        "ALDH2_Lys": "Lys+",
+        "gout_cases": 12,
+        "controls": 30,
+        "case_fraction": 0.2857142857142857,
+        "reported_OR_vs_HisPlus_LysMinus": 0.36,
+        "reported_CI95": [
+          0.18,
+          0.71
+        ],
+        "reported_p_raw": "3.0 \u00d7 10\u22123"
+      },
+      {
+        "ADH1B_His": "His-",
+        "ALDH2_Lys": "Lys-",
+        "gout_cases": 20,
+        "controls": 41,
+        "case_fraction": 0.32786885245901637,
+        "reported_OR_vs_HisPlus_LysMinus": 0.44,
+        "reported_CI95": [
+          0.25,
+          0.75
+        ],
+        "reported_p_raw": "2.9 \u00d7 10\u22123"
+      },
+      {
+        "ADH1B_His": "His+",
+        "ALDH2_Lys": "Lys+",
+        "gout_cases": 297,
+        "controls": 628,
+        "case_fraction": 0.3210810810810811,
+        "reported_OR_vs_HisPlus_LysMinus": 0.42,
+        "reported_CI95": [
+          0.36,
+          0.51
+        ],
+        "reported_p_raw": "8.7 \u00d7 10\u221222"
+      },
+      {
+        "ADH1B_His": "His+",
+        "ALDH2_Lys": "Lys-",
+        "gout_cases": 693,
+        "controls": 621,
+        "case_fraction": 0.5273972602739726,
+        "reported_OR_vs_HisPlus_LysMinus": 1.0,
+        "reported_CI95": [
+          1.0,
+          1.0
+        ],
+        "reported_p_raw": "\u2014"
+      }
+    ],
+    "combo_extreme_contrast_HisPlusLysMinus_vs_HisMinusLysPlus": {
+      "fisher_OR": 2.789855072463768,
+      "fisher_p_one_sided_gt1": 0.001550910220888999
+    }
+  },
+  "hypothesis_comparison": {
+    "H0_broken_ADH_enzyme_distraction": {
+      "prediction": "OR(ADH1B fast His48 vs slow Arg48) < 1.0",
+      "observed_all_adjusted_OR": 1.76,
+      "observed_drinkers_adjusted_OR": 1.77,
+      "unadjusted_fisher_p_H0_OR_lt_1_all": 0.997265789243469,
+      "status": "inconsistent_with_data_negative_test"
+    },
+    "H1_redox_lactate_URAT1_ACSS2_coupled_surge": {
+      "prediction": "OR(ADH1B fast His48 vs slow Arg48) > 1.0 and peak surge in His+/Lys- (Glu/Glu)",
+      "observed_all_adjusted_OR": 1.76,
+      "observed_drinkers_adjusted_OR": 1.77,
+      "unadjusted_fisher_p_H1_OR_gt_1_all": 0.00512776979806009,
+      "status": "supported_directionally_in_human_cohort"
+    }
+  },
+  "hepatorenal_ode_mc_zero_fit": {
+    "n_draws": 2000,
+    "ethanol_dose_g_per_kg": 0.5,
+    "horizon_hours": 6.0,
+    "jitter_pct": 30,
+    "genotypes": [
+      {
+        "genotype_id": "His-_Lys+",
+        "label": "Arg/Arg + Lys+ (slow ADH, low ALDH)",
+        "peak_NADH_NAD_ratio": {
+          "median": 0.6755764099126611,
+          "p05": 0.5510680739234936,
+          "p95": 0.8284290428343851
+        },
+        "peak_delta_lactate_mM": {
+          "median": 0.8784946704049823,
+          "p05": 0.5332725086665924,
+          "p95": 1.3963538854248951
+        },
+        "peak_acetaldehyde_uM": {
+          "median": 1482.1579886151508,
+          "p05": 1063.5270805713803,
+          "p95": 1965.2604598420269
+        },
+        "cumulative_ACSS2_AMP_mmol": {
+          "median": 1386.3199514401513,
+          "p05": 1084.9806739375,
+          "p95": 1719.778071370794
+        },
+        "peak_delta_serum_urate_mgdl": {
+          "median": 0.7199529357471093,
+          "p05": 0.5106492271274734,
+          "p95": 0.9800604744426524
+        }
+      },
+      {
+        "genotype_id": "His-_Lys-",
+        "label": "Arg/Arg + Glu/Glu (slow ADH, active ALDH)",
+        "peak_NADH_NAD_ratio": {
+          "median": 1.856538037622013,
+          "p05": 1.499158606231852,
+          "p95": 2.300981820553726
+        },
+        "peak_delta_lactate_mM": {
+          "median": 2.6681227563671452,
+          "p05": 1.6659453983932226,
+          "p95": 4.333373519355322
+        },
+        "peak_acetaldehyde_uM": {
+          "median": 1399.258898956589,
+          "p05": 974.783652832607,
+          "p95": 1935.221775957984
+        },
+        "cumulative_ACSS2_AMP_mmol": {
+          "median": 5080.619612003801,
+          "p05": 4052.1175104041567,
+          "p95": 6136.79688503329
+        },
+        "peak_delta_serum_urate_mgdl": {
+          "median": 2.3253642552041462,
+          "p05": 1.680179853837272,
+          "p95": 3.0856673217532156
+        }
+      },
+      {
+        "genotype_id": "His+_Lys+",
+        "label": "His+ + Lys+ (fast ADH, low ALDH)",
+        "peak_NADH_NAD_ratio": {
+          "median": 0.7337130163038464,
+          "p05": 0.6053624554718182,
+          "p95": 0.8975007041227058
+        },
+        "peak_delta_lactate_mM": {
+          "median": 0.9640475032256349,
+          "p05": 0.5965959606958615,
+          "p95": 1.5362287774498444
+        },
+        "peak_acetaldehyde_uM": {
+          "median": 3174.538860067022,
+          "p05": 2297.825770222199,
+          "p95": 4308.07739735352
+        },
+        "cumulative_ACSS2_AMP_mmol": {
+          "median": 1330.8538973480383,
+          "p05": 1026.7451605731455,
+          "p95": 1650.8078491594333
+        },
+        "peak_delta_serum_urate_mgdl": {
+          "median": 0.7125799957887695,
+          "p05": 0.5092297511849841,
+          "p95": 0.9707719338630402
+        }
+      },
+      {
+        "genotype_id": "His+_Lys-",
+        "label": "His+ + Glu/Glu (fast ADH, active ALDH)",
+        "peak_NADH_NAD_ratio": {
+          "median": 1.8851223131163701,
+          "p05": 1.5334218126694568,
+          "p95": 2.311779755770305
+        },
+        "peak_delta_lactate_mM": {
+          "median": 2.765247893252839,
+          "p05": 1.6951769163190409,
+          "p95": 4.3156889229710504
+        },
+        "peak_acetaldehyde_uM": {
+          "median": 3090.3533107790718,
+          "p05": 2120.268520009272,
+          "p95": 4212.970535610788
+        },
+        "cumulative_ACSS2_AMP_mmol": {
+          "median": 4966.486715258532,
+          "p05": 3910.4181617356444,
+          "p95": 6088.977187405558
+        },
+        "peak_delta_serum_urate_mgdl": {
+          "median": 2.3003441896498216,
+          "p05": 1.6679140604441256,
+          "p95": 3.0750437749799575
+        }
+      }
+    ]
+  }
+}

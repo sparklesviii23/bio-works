@@ -1,0 +1,274 @@
+{
+  "module": "module3_nhanes_paradox_and_alcohol_cohort",
+  "author": "Pomirleanu Vlad-Andrei",
+  "epistemic_tier": "[OBSERVED DATA] + [CONDITIONAL MATH]",
+  "sources": {
+    "NHANES_2015_2016": "DEMO_I, BIOPRO_I, MCQ_I, ALQ_I, DR1TOT_I, RXQ_RX_I",
+    "NHANES_2017_2018": "DEMO_J, BIOPRO_J, MCQ_J, ALQ_J, DR1TOT_J, RXQ_RX_J",
+    "ult_drug_keywords": [
+      "ALLOPURINOL",
+      "FEBUXOSTAT",
+      "PROBENECID",
+      "LESINURAD",
+      "PEGLOTICASE"
+    ]
+  },
+  "pooled_paradox_and_ult_bounds": {
+    "n_adults": 10045,
+    "n_gout_total": 550,
+    "n_hyperuricemic_gt6p8": 1620,
+    "gout_prevalence_weighted": 0.04533818363729449,
+    "hyperuricemia_prevalence_weighted": 0.15188732882995096,
+    "observed_gout_given_SUA_gt6p8_unweighted": 0.13641975308641976,
+    "observed_gout_given_SUA_gt6p8_weighted": 0.11699077897386984,
+    "asymptomatic_frac_observed_unweighted": 0.8635802469135803,
+    "asymptomatic_frac_observed_weighted": 0.8830092210261302,
+    "frac_gout_on_ULT_RXQ_RX": 0.2818181818181818,
+    "frac_gout_currently_le6p8": 0.5981818181818181,
+    "n_normouricemic_gout_on_ULT": 111,
+    "empirical_theta_ULT_among_normouricemic_gout": 0.3373860182370821,
+    "ult_adjusted_gout_penetrance_weighted": 0.1682814221954794,
+    "ult_adjusted_asymptomatic_frac_weighted": 0.8317185778045206,
+    "theorem10_sharp_asymptomatic_bounds_weighted": {
+      "at_theta_0_observed": 0.8830092210261302,
+      "at_theta_0p50": 0.8095402053888876,
+      "at_theta_0p70": 0.7834655325139573,
+      "at_theta_1p00_extreme_floor": 0.7473577952420847
+    },
+    "sua_strata": [
+      {
+        "sua_bin_mgdl": "<5.0",
+        "n_unweighted": 4022,
+        "n_gout": 129,
+        "n_on_ult": 50,
+        "gout_prev_unweighted": 0.032073595226255594,
+        "gout_prev_weighted": 0.025620153214738473,
+        "asymptomatic_frac_weighted": 0.9743798467852616
+      },
+      {
+        "sua_bin_mgdl": "5.0-6.0",
+        "n_unweighted": 2661,
+        "n_gout": 106,
+        "n_on_ult": 47,
+        "gout_prev_unweighted": 0.03983464862833521,
+        "gout_prev_weighted": 0.03560419459630847,
+        "asymptomatic_frac_weighted": 0.9643958054036915
+      },
+      {
+        "sua_bin_mgdl": "6.0-6.8",
+        "n_unweighted": 1573,
+        "n_gout": 83,
+        "n_on_ult": 21,
+        "gout_prev_unweighted": 0.052765416401780035,
+        "gout_prev_weighted": 0.04232200373060031,
+        "asymptomatic_frac_weighted": 0.9576779962693996
+      },
+      {
+        "sua_bin_mgdl": "6.8-8.0",
+        "n_unweighted": 1261,
+        "n_gout": 121,
+        "n_on_ult": 23,
+        "gout_prev_unweighted": 0.09595559080095163,
+        "gout_prev_weighted": 0.08484288307317926,
+        "asymptomatic_frac_weighted": 0.9151571169268208
+      },
+      {
+        "sua_bin_mgdl": "8.0-9.0",
+        "n_unweighted": 352,
+        "n_gout": 61,
+        "n_on_ult": 17,
+        "gout_prev_unweighted": 0.17329545454545456,
+        "gout_prev_weighted": 0.18043450432604444,
+        "asymptomatic_frac_weighted": 0.8195654956739555
+      },
+      {
+        "sua_bin_mgdl": "9.0-10.0",
+        "n_unweighted": 121,
+        "n_gout": 32,
+        "n_on_ult": 6,
+        "gout_prev_unweighted": 0.2644628099173554,
+        "gout_prev_weighted": 0.18768276505371564,
+        "asymptomatic_frac_weighted": 0.8123172349462844
+      },
+      {
+        "sua_bin_mgdl": ">=10.0",
+        "n_unweighted": 55,
+        "n_gout": 18,
+        "n_on_ult": 5,
+        "gout_prev_unweighted": 0.32727272727272727,
+        "gout_prev_weighted": 0.2588082249931058,
+        "asymptomatic_frac_weighted": 0.7411917750068941
+      }
+    ]
+  },
+  "cycle_2015_2016_paradox": {
+    "n_adults": 5137,
+    "n_gout_total": 250,
+    "n_hyperuricemic_gt6p8": 761,
+    "gout_prevalence_weighted": 0.03928964743245674,
+    "hyperuricemia_prevalence_weighted": 0.14561010939522423,
+    "observed_gout_given_SUA_gt6p8_unweighted": 0.1287779237844941,
+    "observed_gout_given_SUA_gt6p8_weighted": 0.1150240495989805,
+    "asymptomatic_frac_observed_unweighted": 0.8712220762155058,
+    "asymptomatic_frac_observed_weighted": 0.8849759504010195,
+    "frac_gout_on_ULT_RXQ_RX": 0.256,
+    "frac_gout_currently_le6p8": 0.608,
+    "n_normouricemic_gout_on_ULT": 46,
+    "empirical_theta_ULT_among_normouricemic_gout": 0.3026315789473684,
+    "ult_adjusted_gout_penetrance_weighted": 0.15827470361348678,
+    "ult_adjusted_asymptomatic_frac_weighted": 0.8417252963865132,
+    "theorem10_sharp_asymptomatic_bounds_weighted": {
+      "at_theta_0_observed": 0.8849759504010195,
+      "at_theta_0p50": 0.8213982112506494,
+      "at_theta_0p70": 0.7984534673849629,
+      "at_theta_1p00_extreme_floor": 0.7663431924481052
+    }
+  },
+  "cycle_2017_2018_paradox": {
+    "n_adults": 4908,
+    "n_gout_total": 300,
+    "n_hyperuricemic_gt6p8": 859,
+    "gout_prevalence_weighted": 0.05130232718200431,
+    "hyperuricemia_prevalence_weighted": 0.15807696488444103,
+    "observed_gout_given_SUA_gt6p8_unweighted": 0.14318975552968569,
+    "observed_gout_given_SUA_gt6p8_weighted": 0.11877712400680045,
+    "asymptomatic_frac_observed_unweighted": 0.8568102444703143,
+    "asymptomatic_frac_observed_weighted": 0.8812228759931996,
+    "frac_gout_on_ULT_RXQ_RX": 0.30333333333333334,
+    "frac_gout_currently_le6p8": 0.59,
+    "n_normouricemic_gout_on_ULT": 65,
+    "empirical_theta_ULT_among_normouricemic_gout": 0.3672316384180791,
+    "ult_adjusted_gout_penetrance_weighted": 0.1772037882922059,
+    "ult_adjusted_asymptomatic_frac_weighted": 0.822796211707794,
+    "theorem10_sharp_asymptomatic_bounds_weighted": {
+      "at_theta_0_observed": 0.8812228759931996,
+      "at_theta_0p50": 0.7990186182714449,
+      "at_theta_0p70": 0.7702767285910166,
+      "at_theta_1p00_extreme_floor": 0.7308424894057415
+    }
+  },
+  "pooled_alcohol_and_acidbase": {
+    "n_with_dr1_recall": 9223,
+    "ethanol_24h_bins": [
+      {
+        "ethanol_bin_24h": "0.1-14_g",
+        "n": 7669,
+        "mean_SUA_weighted": 5.30963949848496,
+        "mean_bicarbonate_weighted": 25.072339245667408,
+        "mean_anion_gap_weighted": 12.300965209074612,
+        "mean_triglycerides_weighted": 150.11863045980155,
+        "gout_prev_weighted": 0.04428595158432554
+      },
+      {
+        "ethanol_bin_24h": "14-30_g",
+        "n": 570,
+        "mean_SUA_weighted": 5.5027881998114045,
+        "mean_bicarbonate_weighted": 24.980468329571806,
+        "mean_anion_gap_weighted": 12.349283521658567,
+        "mean_triglycerides_weighted": 141.2979942907091,
+        "gout_prev_weighted": 0.04395341908724529
+      },
+      {
+        "ethanol_bin_24h": ">30_g",
+        "n": 984,
+        "mean_SUA_weighted": 5.822728297370244,
+        "mean_bicarbonate_weighted": 24.910362909854257,
+        "mean_anion_gap_weighted": 12.444124354100332,
+        "mean_triglycerides_weighted": 153.90739462980903,
+        "gout_prev_weighted": 0.04336652869723404
+      }
+    ],
+    "ols_SUA_per_30g_ethanol_adj_age_sex_egfr": 0.14026815126045195,
+    "ols_R2_base_age_sex_egfr": 0.26431886603507193,
+    "ols_R2_full_plus_ethanol": 0.27102795124283574,
+    "delta_R2_ethanol_partial": 0.00670908520776381,
+    "spearman_ethanol24h_vs_SUA": {
+      "rho": 0.1257364820112704,
+      "p": 8.097857016663746e-34
+    },
+    "spearman_drinks_per_day_ALQ130_vs_SUA": {
+      "n": 6239,
+      "rho": 0.1222439693750297,
+      "p": 3.3203319258350084e-22
+    },
+    "spearman_correlates_of_SUA": {
+      "eGFR": {
+        "rho": -0.2934948346535201,
+        "p": 9.818863163635553e-199
+      },
+      "triglycerides": {
+        "rho": 0.23516957881842193,
+        "p": 2.8599339135244912e-126
+      },
+      "anion_gap": {
+        "rho": 0.12180602837927312,
+        "p": 1.6369518330565068e-34
+      },
+      "bicarbonate": {
+        "rho": 0.040196610882607384,
+        "p": 5.5819007826695105e-05
+      }
+    },
+    "variance_note": "Observational partial R^2 reflects association in cross-sectional recall data and is not equated to a causal treatment share."
+  },
+  "temporal_holdout_1516_to_1718": {
+    "all_gout": {
+      "n_train": 5137,
+      "n_train_gout": 250,
+      "n_test": 4908,
+      "n_test_gout": 300,
+      "M0_threshold_gt6p8": {
+        "auroc": 0.6251388888888889,
+        "brier": 0.05606256958255531
+      },
+      "M1_continuous_SUA": {
+        "auroc": 0.658310546875,
+        "brier": 0.05611509948159209
+      },
+      "M2_multifactor_renal_metabolic": {
+        "auroc": 0.7913049768518519,
+        "brier": 0.05436031650502044,
+        "coefficients_std": {
+          "LBXSUA": 0.43160551968046845,
+          "egfr": -0.3603163254068593,
+          "LBXSC3SI": 0.008171231591435228,
+          "anion_gap": 0.1500531074622803,
+          "log_tg": 0.2567837914239642,
+          "LBXSAL": -0.19970842897821395,
+          "RIDAGEYR": 0.6229126959604866,
+          "female": -0.30276177289346834,
+          "alcohol_g_24h": 0.05749437072960874
+        }
+      }
+    },
+    "untreated_gout_no_ULT": {
+      "n_train": 5069,
+      "n_train_gout": 186,
+      "n_test": 4807,
+      "n_test_gout": 209,
+      "M0_threshold_gt6p8": {
+        "auroc": 0.6523488473249239,
+        "brier": 0.040489525752606344
+      },
+      "M1_continuous_SUA": {
+        "auroc": 0.6949053156042465,
+        "brier": 0.04063756604760501
+      },
+      "M2_multifactor_renal_metabolic": {
+        "auroc": 0.7818273391176942,
+        "brier": 0.04050936422054616,
+        "coefficients_std": {
+          "LBXSUA": 0.5538851407913762,
+          "egfr": -0.19506440332934052,
+          "LBXSC3SI": 0.04204527416191452,
+          "anion_gap": 0.13212008722799992,
+          "log_tg": 0.1635369222571468,
+          "LBXSAL": -0.23013606535374787,
+          "RIDAGEYR": 0.5910028428711745,
+          "female": -0.21130569011007755,
+          "alcohol_g_24h": 0.04813200385576365
+        }
+      }
+    }
+  }
+}

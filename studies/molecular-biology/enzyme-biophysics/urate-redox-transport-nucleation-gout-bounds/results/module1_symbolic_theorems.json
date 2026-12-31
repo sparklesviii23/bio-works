@@ -1,0 +1,127 @@
+{
+  "module": "module1_symbolic_theorems",
+  "author": "Pomirleanu Vlad-Andrei",
+  "verification_note": "Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology.",
+  "epistemic_tier": "[CONDITIONAL MATH]",
+  "num_theorems": 10,
+  "all_symbolic_residuals_zero": true,
+  "total_random_numerical_draws": 5000,
+  "theorems": [
+    {
+      "theorem": "Theorem 1 \u2014 Rival ADH Sign-Reversal and Multiplicative Pinch Bound",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 5.383543610903985e-10,
+      "closed_forms": {
+        "H0_dP_dVmax": "-J_in*K_M*(1 + [EtOH]/K_i) / V_max^2 < 0",
+        "H1_U_star": "(J_0 + gamma*J_EtOH)*(1 + beta*J_EtOH) / Cl_0",
+        "H1_dU_dVmax": "(gamma + beta*J_0 + 2*gamma*beta*J_EtOH)/Cl_0 * [EtOH]/(K_E + [EtOH]) > 0",
+        "H1_convexity": "d^2[U]*/dJ_EtOH^2 = 2*gamma*beta / Cl_0 > 0"
+      }
+    },
+    {
+      "theorem": "Theorem 2 \u2014 ADH1B Ordered Bi-Bi Rate-Limiting NADH Release Elasticity",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 2.0028767533375458e-10,
+      "closed_forms": {
+        "k_cat": "k_chem * k_off_NADH / (k_chem + k_off_NADH)",
+        "dk_cat_dk_off": "k_chem^2 / (k_chem + k_off_NADH)^2 > 0",
+        "elasticity_E": "k_chem / (k_chem + k_off_NADH) in (0, 1)",
+        "ceiling": "lim_{k_off->inf} k_cat = k_chem"
+      }
+    },
+    {
+      "theorem": "Theorem 3 \u2014 ADH1B-ALDH2 Acetaldehyde vs Acetate-AMP Flux Partition",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 6.555013872428547e-11,
+      "closed_forms": {
+        "AcH_steady": "k1 * [EtOH] / (k2 + k_loss)",
+        "phi_AMP_partition": "k2 / (k2 + k_loss)",
+        "dphi_AMP_dk2": "k_loss / (k2 + k_loss)^2 > 0",
+        "implication": "High k1 (ADH1B His48) with active k2 (ALDH2 Glu504) maximizes acetate/ACSS2 ATP->AMP flux."
+      }
+    },
+    {
+      "theorem": "Theorem 4 \u2014 Renal URAT1 Lactate Trans-Stimulation and Uricosuric Rescue Dose",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 4.375917875519214e-16,
+      "closed_forms": {
+        "J_reabs": "V_U*(U_L/K_U)*(L_in/(K_L+L_in)) / (1 + U_L/K_U + I/K_I)",
+        "dJ_dLin": "strictly positive (lactate trans-stimulation)",
+        "dJ_dI": "strictly negative (competitive uricosuric blockade)",
+        "I_rescue": "K_I*(1 + U_L/K_U)*K_L*(L_in - L_0) / (L_0*(K_L + L_in))"
+      }
+    },
+    {
+      "theorem": "Theorem 5 \u2014 XDH-to-XO Redox Bypass and Obligate ROS Flux",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 7.850404770692876e-10,
+      "closed_forms": {
+        "v_tot": "(1 - f_XO)*k_d*([NAD+]/(K_N+[NAD+])) + f_XO*k_o",
+        "dv_dNAD": "(1 - f_XO)*k_d*K_N / (K_N+[NAD+])^2 > 0 for f_XO < 1",
+        "J_ROS": "nu_ROS * f_XO * k_o",
+        "XO_limit": "v_tot(f_XO=1) = k_o (independent of [NAD+])"
+      }
+    },
+    {
+      "theorem": "Theorem 6 \u2014 Van 't Hoff Peripheral Cooling and pH Speciation Separation",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 9.724945393302947e-10,
+      "closed_forms": {
+        "f_HU_pH": "1 / (1 + 10^(pKa1 - pH))",
+        "S_MSU": "C_tot * f_HU(pH) * ([Na+]/K_sp0) * exp(dH_sol/(R*T))",
+        "dS_dT": "-S_MSU * dH_sol / (R*T^2) < 0",
+        "df_HU_dpH": "ln(10) * 10^(pKa1 - pH) / (1 + 10^(pKa1 - pH))^2 > 0"
+      }
+    },
+    {
+      "theorem": "Theorem 7 \u2014 CNT Metastable Ostwald Zone and Wetting Barrier Factor",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 3.6121025267937813e-13,
+      "closed_forms": {
+        "f_wet": "(2 + cos(theta))*(1 - cos(theta))^2 / 4",
+        "df_dtheta": "(3/4)*sin^3(theta) > 0 on (0, pi)",
+        "S_crit": "exp(sqrt(f(theta)*B / (T^3 * ln(J0*tau)))) > 1",
+        "ostwald_limit": "lim_{S->1+} dG_het = +infinity"
+      }
+    },
+    {
+      "theorem": "Theorem 8 \u2014 Two-Stage Asymptomatic Hyperuricemia Penetrance Bound",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 1.1102230246251565e-16,
+      "closed_forms": {
+        "P_asym": "1 - P_nuc*P_inflam = (1 - P_nuc) + P_nuc*(1 - P_inflam)",
+        "lower_bound": "P_asym >= max(1 - P_nuc, 1 - P_inflam)"
+      }
+    },
+    {
+      "theorem": "Theorem 9 \u2014 Unconditional Self-Limiting Acute Flare Stability",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 4.6629367034256575e-15,
+      "closed_forms": {
+        "Trace_J": "-(g_I + g_R) < 0 identically",
+        "Det_J": "g_I*g_R + a*C*k_R / (K_R*(1 + R*/K_R)^2) > 0 identically",
+        "R_star": "(-K_R + sqrt(K_R^2 + 4*K_R*a*C*k_R/(g_I*g_R))) / 2"
+      }
+    },
+    {
+      "theorem": "Theorem 10 \u2014 Sharp Partial-ID Bounds Under ULT Reverse Causation",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 0.0,
+      "closed_forms": {
+        "P_G_given_Utrue": "(p_GU_obs + theta*(p_G - p_GU_obs)) / (p_U_obs + theta*(p_G - p_GU_obs))",
+        "dP_dtheta": "(p_G - p_GU_obs)*(p_U_obs - p_GU_obs) / p_U_true^2 >= 0",
+        "sharp_interval": "[p_GU_obs/p_U_obs, (p_GU_obs + theta_max*(p_G - p_GU_obs))/(p_U_obs + theta_max*(p_G - p_GU_obs))]"
+      }
+    }
+  ]
+}

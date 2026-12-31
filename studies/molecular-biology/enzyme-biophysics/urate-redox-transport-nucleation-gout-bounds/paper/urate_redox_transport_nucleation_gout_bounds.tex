@@ -1,0 +1,173 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.62in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{placeins}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+\setlength{\emergencystretch}{1.5em}
+\definecolor{navy}{HTML}{154360}
+\definecolor{teal}{HTML}{148F77}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,citecolor=navy}
+\title{\textbf{\color{navy}Redox--Transport Coupling, \texttt{ADH1B}/\texttt{ALDH2} Sign Reversal, \texttt{URAT1} Cryo-EM Structure, and the Monosodium Urate Crystal-Nucleation Paradox in Gout}}
+\author{Pomirleanu Vlad-Andrei}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A recurring misconception attributes alcohol-induced gout to ethanol incapacitating alcohol dehydrogenase (\texttt{ADH}) and thereby halting protein degradation (\texttt{Model H0}). In contrast, gout crystals consist of monosodium urate (MSU), and coupled redox--transport biochemistry predicts the opposite directional sign (\texttt{Model H1}): faster ethanol oxidation elevates hepatic $\mathrm{NADH/NAD}^+$, drives lactate-stimulated renal \texttt{URAT1} (\texttt{SLC22A12}) urate reabsorption, and accelerates \texttt{ACSS2}-mediated $\mathrm{ATP}\!\rightarrow\!\mathrm{AMP}$ purine turnover. This study derives ten exact \texttt{SymPy} theorems (\texttt{[CONDITIONAL MATH]}, 5{,}000 randomized numerical checks, zero symbolic residual), tests \texttt{Model H0} against \texttt{Model H1} on live-parsed \texttt{PMC5451470} (\texttt{ADH1B}$\times$\texttt{ALDH2}, $n=2{,}382$ men), audits two CDC NHANES cycles (2015--2018, $n=10,045$ adults with direct \texttt{RXQ\_RX} urate-lowering therapy records), evaluates 12 RCSB PDB structures (six 2024--2025 \texttt{URAT1} cryo-EM complexes plus \texttt{ADH1B*1}, \texttt{ADH1B*2}, \texttt{ALDH2}, \texttt{XDH}, and \texttt{ABCG2}; \texttt{[OBSERVED DATA]}), and models thermal-cartilage MSU nucleation and self-limiting flare resolution (\texttt{[EXPLORATORY SIMULATION]}). Faster \texttt{ADH1B} \texttt{His48+} raises gout odds ($\mathrm{OR}=1.76$, Fisher $p_{\mathrm{H1}}=5.13\times 10^{-3}$ vs.\ $p_{\mathrm{H0}}=0.997$). Across NHANES hyperuricemic adults ($\mathrm{SUA}>6.8$~mg/dL), $88.3\%$ remain gout-free ($83.2\%$ after \texttt{RXQ\_RX} ULT adjustment). Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology. Scope note: theoretical modeling and public-data reanalysis, not medical advice or clinical dosing guidance.
+\end{abstract}
+
+\section{Symbolic Bounds (\texttt{[CONDITIONAL MATH]})}
+Ten closed-form theorems were verified symbolically in \texttt{SymPy} (\path{src/module1_symbolic_theorems.py}) over 500 random parameter draws each (Table~\ref{tab:theorems}, Figure~\ref{fig:fig1}). Theorem~1 formalizes the exact sign reversal between \texttt{Model H0} ($\partial [P]^*/\partial V_{\max,\mathrm{ADH}}<0$) and \texttt{Model H1}:
+\begin{equation}
+[U]^* = \frac{(J_0 + \gamma J_{\mathrm{EtOH}})(1 + \beta J_{\mathrm{EtOH}})}{\mathrm{Cl}_0}, \qquad \frac{\partial [U]^*}{\partial V_{\max,\mathrm{ADH}}} > 0, \qquad \frac{\partial^2 [U]^*}{\partial J_{\mathrm{EtOH}}^2} = \frac{2\gamma\beta}{\mathrm{Cl}_0} > 0.
+\end{equation}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of ten machine-verified symbolic theorems (\texttt{[CONDITIONAL MATH]}).}
+\label{tab:theorems}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrr}
+\toprule
+ID & Statement & SymPy Residual & Max Num. Error \\
+\midrule
+Theorem 1 & Rival ADH Sign-Reversal and Multiplicative Pinch Bound & 0 & 5.38e-10 \\
+Theorem 2 & ADH1B Ordered Bi-Bi Rate-Limiting NADH Release Elasticity & 0 & 2.00e-10 \\
+Theorem 3 & ADH1B-ALDH2 Acetaldehyde vs Acetate-AMP Flux Partition & 0 & 6.56e-11 \\
+Theorem 4 & Renal URAT1 Lactate Trans-Stimulation and Uricosuric Rescue Dose & 0 & 4.38e-16 \\
+Theorem 5 & XDH-to-XO Redox Bypass and Obligate ROS Flux & 0 & 7.85e-10 \\
+Theorem 6 & Van 't Hoff Peripheral Cooling and pH Speciation Separation & 0 & 9.72e-10 \\
+Theorem 7 & CNT Metastable Ostwald Zone and Wetting Barrier Factor & 0 & 3.61e-13 \\
+Theorem 8 & Two-Stage Asymptomatic Hyperuricemia Penetrance Bound & 0 & 1.11e-16 \\
+Theorem 9 & Unconditional Self-Limiting Acute Flare Stability & 0 & 4.66e-15 \\
+Theorem 10 & Sharp Partial-ID Bounds Under ULT Reverse Causation & 0 & 0.00e+00 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.93\textwidth]{../figures/fig1_sign_reversal_and_symbolic_bounds.png}
+\caption{Theorem~1 sign reversal (\texttt{H0} vs.\ \texttt{H1}), Theorem~4 \texttt{URAT1} lactate rescue, Theorem~7 Ostwald barrier, and Theorem~9 self-limiting acute flare (\texttt{[CONDITIONAL MATH]}).}
+\label{fig:fig1}
+\end{figure}
+
+\section{\texttt{ADH1B}$\times$\texttt{ALDH2} Genetics and Acute Ethanol ODE}
+Live JATS XML parsing of \texttt{PMC5451470} ($1{,}048$ cases, $1{,}334$ controls; \texttt{[OBSERVED DATA]}) demonstrates that fast \texttt{ADH1B} \texttt{His48+} confers $\mathrm{OR}=1.76$ ($95\%$ CI $1.15$--$2.69$) overall and $\mathrm{OR}=1.77$ among drinkers, while active \texttt{ALDH2} \texttt{Glu/Glu} confers $\mathrm{OR}=2.27$ (Table~\ref{tab:combo}, Figure~\ref{fig:fig2}). These observations form a clear negative test inconsistent with \texttt{Model H0} ($p_{\mathrm{H0}}=0.9973$) and align with \texttt{Model H1} and Theorem~3.
+
+\begin{table}[ht]
+\centering
+\caption{Combined \texttt{ADH1B}$\times$\texttt{ALDH2} gout matrix from \texttt{PMC5451470} (\texttt{[OBSERVED DATA]}).}
+\label{tab:combo}
+\begin{tabular}{llrrrr}
+\toprule
+\texttt{ADH1B} & \texttt{ALDH2} & Cases & Controls & Case Share & OR (vs.\ \texttt{His+/Lys-}) \\
+\midrule
+His- & Lys+ & 12 & 30 & 28.6\% & 0.36 \\
+His- & Lys- & 20 & 41 & 32.8\% & 0.44 \\
+His+ & Lys+ & 297 & 628 & 32.1\% & 0.42 \\
+His+ & Lys- & 693 & 621 & 52.7\% & 1.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig2_pmc5451470_adh1b_aldh2_genetics_kinetics.png}
+\caption{Live \texttt{PMC5451470} odds ratios, 2D synergy matrix (\texttt{[OBSERVED DATA]}), and zero-fit 2{,}000-draw ethanol ODE (\texttt{[EXPLORATORY SIMULATION]}).}
+\label{fig:fig2}
+\end{figure}
+
+\section{CDC NHANES 2015--2018 Cohort Audit (\texttt{[OBSERVED DATA]})}
+Across $n=10,045$ adults ($550$ gout cases; $1,620$ with $\mathrm{SUA}>6.8$~mg/dL), $88.3\%$ of hyperuricemic adults report no gout diagnosis (Table~\ref{tab:strata}, Figure~\ref{fig:fig3}). Direct \texttt{RXQ\_RX} prescription linkage identifies $28.2\%$ of gout patients on urate-lowering therapy (ULT), and $59.8\%$ currently sit at $\mathrm{SUA}\le 6.8$~mg/dL ($111$ on ULT). Shifting ULT-treated normouricemic gout back leaves $83.2\%$ asymptomatic (Theorem~10 interval for $\theta\in[0,0.70]$: $78.3\%$--$88.3\%$). Dietary ethanol correlates with $+0.140$~mg/dL SUA per $+30$~g/day ($\Delta R^2=0.0067$, observational association). On zero-refit 2015--2016$\rightarrow$2017--2018 temporal holdout, AUROC rises from $0.625$ (\texttt{M0}: $\mathrm{SUA}>6.8$) and $0.658$ (\texttt{M1}: continuous SUA) to $0.791$ (\texttt{M2}: adding eGFR, acid--base, triglycerides, albumin, age, sex, and ethanol).
+
+\begin{table}[ht]
+\centering
+\caption{NHANES 2015--2018 serum urate strata and asymptomatic fraction (\texttt{[OBSERVED DATA]}).}
+\label{tab:strata}
+\begin{tabular}{lrrrr}
+\toprule
+SUA Bin (mg/dL) & $n$ & Gout & Weighted Gout (\%) & Asymptomatic (\%) \\
+\midrule
+<5.0 & 4,022 & 129 & 2.6\% & 97.4\% \\
+5.0-6.0 & 2,661 & 106 & 3.6\% & 96.4\% \\
+6.0-6.8 & 1,573 & 83 & 4.2\% & 95.8\% \\
+6.8-8.0 & 1,261 & 121 & 8.5\% & 91.5\% \\
+8.0-9.0 & 352 & 61 & 18.0\% & 82.0\% \\
+9.0-10.0 & 121 & 32 & 18.8\% & 81.2\% \\
+>=10.0 & 55 & 18 & 25.9\% & 74.1\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig3_nhanes_10k_asymptomatic_paradox_and_alcohol.png}
+\caption{NHANES 2015--2018 asymptomatic hyperuricemia paradox, ethanol--SUA--anion-gap profile, and temporal holdout AUROC (\texttt{[OBSERVED DATA]}).}
+\label{fig:fig3}
+\end{figure}
+
+\section{12-PDB Structural and UniProt Hygiene Audit (\texttt{[OBSERVED DATA]})}
+Direct mmCIF parsing audited six 2024--2025 \texttt{URAT1} cryo-EM complexes and six hepatic redox/purine/efflux structures (Table~\ref{tab:pdbs}, Figure~\ref{fig:fig4}). Automated UniProt tracking caught rat ortholog \texttt{Q3ZAV1} in \texttt{9J72}, \texttt{9J5W}, and \texttt{9J75} (distinct from human \texttt{Q96S37} in \texttt{9B1F}, \texttt{9B1G}, \texttt{9B1H}), and verified authentic \texttt{HIS47} in \texttt{1HDY} (\texttt{ADH1B*2}) versus \texttt{ARG47} in \texttt{1HSZ} (\texttt{ADH1B*1}; \texttt{1U3U} retained \texttt{ARG47} and \texttt{1HDZ} carried \texttt{GLY47}). \texttt{ARG47} forms $5$ contacts $\le 3.5$~\AA{} to $\mathrm{NAD}^+$ pyrophosphate versus $4$ for \texttt{HIS47}, consistent with Theorem~2.
+
+\begin{table}[ht]
+\centering
+\caption{Twelve audited RCSB PDB structures with UniProt hygiene status (\texttt{[OBSERVED DATA]}).}
+\label{tab:pdbs}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllrrl}
+\toprule
+PDB & Complex & Method & Res.\ (\AA) & UniProt & Hygiene \\
+\midrule
+\texttt{9J72} & URAT1 + uric acid & ELECTRON MICROSCOPY & 3.47 & \texttt{Q3ZAV1} & Flag \\
+\texttt{9B1F} & Human URAT1 complex (9B1F) & ELECTRON MICROSCOPY & 2.90 & \texttt{Q96S37} & Clean \\
+\texttt{9B1G} & Human URAT1 complex (9B1G) & ELECTRON MICROSCOPY & 2.70 & \texttt{Q96S37} & Clean \\
+\texttt{9B1H} & Human URAT1 + lesinurad & ELECTRON MICROSCOPY & 2.90 & \texttt{Q96S37} & Clean \\
+\texttt{9J5W} & Human URAT1 + benzbromarone & ELECTRON MICROSCOPY & 3.20 & \texttt{Q3ZAV1} & Flag \\
+\texttt{9J75} & URAT1 + verinurad & ELECTRON MICROSCOPY & 3.50 & \texttt{Q3ZAV1} & Flag \\
+\texttt{1HSZ} & ADH1B*1 (Arg47) + NAD+ & X-RAY DIFFRACTION & 2.20 & \texttt{P00325} & Clean \\
+\texttt{1HDY} & ADH1B*2 (His47) + NAD+ & X-RAY DIFFRACTION & 2.50 & \texttt{P00325} & Clean \\
+\texttt{1O01} & ALDH2 (wt Glu504/487) + NAD+ & X-RAY DIFFRACTION & 2.15 & \texttt{P05091} & Clean \\
+\texttt{3N80} & ALDH2 complex (3N80) & X-RAY DIFFRACTION & 1.50 & \texttt{P05091} & Clean \\
+\texttt{2E1Q} & Human/mammalian XDH/XO & X-RAY DIFFRACTION & 2.60 & \texttt{P47989} & Flag \\
+\texttt{6VXH} & Human ABCG2 urate efflux & ELECTRON MICROSCOPY & 4.00 & \texttt{Q9UNQ0} & Clean \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.94\textwidth]{../figures/fig4_pdb12_urat1_cryoem_and_adh1b_active_sites.png}
+\caption{2024--2025 \texttt{URAT1} cryo-EM aromatic pocket audit and atomic distances across \texttt{ADH1B}, \texttt{ALDH2}, and \texttt{XDH} (\texttt{[OBSERVED DATA]}).}
+\label{fig:fig4}
+\end{figure}
+
+\section{MSU Nucleation Phase Diagram and Limitations}
+A non-circular Van 't Hoff fit to in vitro MSU solubility data ($10$--$40^\circ$C; zero NHANES refit) yields $\Delta H_{\mathrm{sol}}=30.42$~kJ/mol ($R^2=0.9995$), with $C_{\mathrm{sat}}(37^\circ\mathrm{C})=6.80$~mg/dL and $C_{\mathrm{sat}}(30^\circ\mathrm{C})=5.18$~mg/dL (Figure~\ref{fig:fig5}). Coupling Van 't Hoff cooling with cartilage wetting angle $\theta$ and \texttt{NLRP3} priming reproduces the persistence of asymptomatic hyperuricemia above $6.8$~mg/dL, while Theorem~9 yields spontaneous IL-1$\beta$ decline (peak day $0.66$, day~10 = $48.0\%$ of peak) despite persistent crystals. Limitations include cross-sectional NHANES self-reported gout, lack of blood lactate directly inside NHANES (anion gap serves as proxy), unmodeled plasma binding in the acute hepatic acetaldehyde ODE proxy, and absence of wet-lab nucleation calorimetry.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig5_msu_nucleation_flare_phase_diagram.png}
+\caption{2D MSU Ostwald nucleation phase diagram, zero-refit NHANES penetrance comparison, and counterfactual scenario ensemble (\texttt{[EXPLORATORY SIMULATION]}).}
+\label{fig:fig5}
+\end{figure}
+
+\FloatBarrier
+\begin{thebibliography}{9}
+\bibitem{sakiyama2017} Sakiyama et al.\ (2017), Independent effects of \texttt{ADH1B} and \texttt{ALDH2} common dysfunctional variants on gout risk, \textit{Sci.\ Rep.} (\texttt{PMC5451470}).
+\bibitem{nhanes} CDC National Health and Nutrition Examination Survey (NHANES), 2015--2016 and 2017--2018 cycles.
+\bibitem{loeb1972} Loeb (1972), The influence of temperature on the solubility of monosodium urate, \textit{Arthritis Rheum.} 15:189--192.
+\bibitem{major2024} Major et al.\ (2024), A genome-wide association analysis reveals new pathogenic pathways in gout, \textit{Nat.\ Genet.} 56:2392--2406.
+\end{thebibliography}
+
+\end{document}
