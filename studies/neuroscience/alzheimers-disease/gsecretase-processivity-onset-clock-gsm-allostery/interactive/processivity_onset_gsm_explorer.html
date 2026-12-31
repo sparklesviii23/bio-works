@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gamma-Secretase Processivity Clock &amp; GSM Allostery Explorer</title>
+<style>
+:root {
+  --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569;
+  --line: #e2e8f0; --teal: #0f766e; --navy: #14213d; --amber: #d97706;
+  --crimson: #b91c1c; --indigo: #4338ca;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--ink); line-height: 1.45;
+}
+header {
+  background: var(--navy); color: #fff; padding: 18px 24px;
+  border-bottom: 3px solid var(--teal);
+}
+header h1 { margin: 0 0 6px; font-size: 1.25rem; font-weight: 700; }
+header p { margin: 0; font-size: 0.86rem; color: #cbd5e1; }
+main { max-width: 1120px; margin: 18px auto; padding: 0 16px 36px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.tab {
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 0.88rem; font-weight: 600;
+}
+.tab.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+.panel { display: none; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
+.panel.active { display: block; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+.kpi { border: 1px solid var(--line); border-radius: 6px; padding: 12px; background: #f8fafc; }
+.kpi .label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.kpi .val { font-size: 1.25rem; font-weight: 700; margin-top: 3px; }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.84rem; }
+th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; }
+th { background: #f1f5f9; font-weight: 600; }
+.tag { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: #e0f2fe; color: #0369a1; margin-right: 4px; }
+.tag-math { background: #fef3c7; color: #92400e; }
+.tag-sim { background: #ede9fe; color: #5b21b6; }
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+input[type=range], select { width: 100%; }
+footer { margin-top: 20px; font-size: 0.78rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+.bar-bg { background: #e2e8f0; height: 10px; border-radius: 5px; overflow: hidden; margin-top: 4px; }
+.bar-fg { height: 10px; background: var(--teal); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Gamma-Secretase Processivity Clock &amp; Cryo-EM Allosteric Stratification</h1>
+  <p>Offline interactive explorer — theoretical work, machine-verified. Not medical advice or clinical dosing guidance.</p>
+</header>
+<main>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('t1', this)">1. Multi-Cohort Human AAO</button>
+    <button class="tab" onclick="showTab('t2', this)">2. Nivegacetor vs GSI Calculator</button>
+    <button class="tab" onclick="showTab('t3', this)">3. 7D8X Cryo-EM Pocket Tiers</button>
+    <button class="tab" onclick="showTab('t4', this)">4. Living CSF &amp; Negative Ledger</button>
+  </div>
+
+  <section id="t1" class="panel active">
+    <p><span class="tag">[OBSERVED DATA]</span> Cohort 1 discovery fit (Liu 2023 HEK293 dKO PSEN1, n=131) frozen prior to zero-refit evaluation on Petit 2022 MEF (H1) and PSEN2 homology (H2).</p>
+    <div id="kpi_m1" class="grid2"></div>
+    <h3>Zero-Refit Out-of-Sample Summary (H1 &amp; H2)</h3>
+    <table id="tbl_oos"></table>
+    <h3>21 Homologous PSEN2–PSEN1 Residue Pairs (+16.7 yr Mean Delay)</h3>
+    <table id="tbl_pairs"></table>
+  </section>
+
+  <section id="t2" class="panel">
+    <p><span class="tag tag-sim">[EXPLORATORY SIMULATION]</span> <span class="tag tag-math">[CONDITIONAL MATH]</span> Conditional onset-shift projection using frozen T2a slope and 7D8X/Table 6 IC50 penalties (not a clinical prediction or dosing guide).</p>
+    <div class="controls">
+      <div>
+        <label>Structural GSM Tier</label>
+        <select id="sel_tier" onchange="calcGsm()">
+          <option value="1.27">Tier 3: PSEN1 E280A measured (1.27x IC50)</option>
+          <option value="1180.2">Tier 2: PSEN2 N141I measured (1,180x IC50)</option>
+          <option value="60">Tier 1: Representative steric clash (60x IC50)</option>
+        </select>
+      </div>
+      <div>
+        <label>Brain nivegacetor exposure: <span id="lbl_exp">346</span> ng/g</label>
+        <input id="rng_exp" type="range" min="10" max="1500" step="10" value="346" oninput="calcGsm()" />
+      </div>
+      <div>
+        <label>Start age fraction &tau;<sub>start</sub>: <span id="lbl_tau">0.0</span></label>
+        <input id="rng_tau" type="range" min="0" max="0.95" step="0.05" value="0.0" oninput="calcGsm()" />
+      </div>
+    </div>
+    <div id="gsm_out" class="grid2"></div>
+    <p style="font-size:0.82rem;color:#475569;margin-top:12px;">
+      Comparator: In vivo GSI 30 mg/kg collapses total A&beta; to <strong id="gsi_tot"></strong>% while lowering A&beta;37/A&beta;42 to <strong id="gsi_r37"></strong>x WT and raising A&beta;42/A&beta;40 to <strong id="gsi_r42"></strong>x WT (conditional T2a shift <strong id="gsi_dt"></strong> yr).
+    </p>
+  </section>
+
+  <section id="t3" class="panel">
+    <p><span class="tag">[OBSERVED DATA]</span> RCSB cryo-EM 7D8X (GZR = E2012 GSM; zero mismatches vs UniProt P49768) and 6IYC (Q112C crosslink detected) mapped across 220 unique human PSEN1/PSEN2 variants.</p>
+    <div id="kpi_tiers" class="grid2"></div>
+    <h3>Direct Contact Shell Paralog Differences (&lt; 8.0 &Aring; to 7D8X GZR)</h3>
+    <table id="tbl_diffs"></table>
+    <h3>Tier 1 Human Variants Requiring Pre-Trial GSM Screening (&lt; 8.0 &Aring;)</h3>
+    <table id="tbl_tier1"></table>
+  </section>
+
+  <section id="t4" class="panel">
+    <p><span class="tag">[OBSERVED DATA]</span> Living human sporadic CSF (PMC9464800 Table 3: 38 CN, 25 MCI, 16 AD) and negative-test ledger (cell-free liposome and sequence VEP saturation).</p>
+    <h3>Living Human CSF Discrimination (AD vs CN &amp; MCI vs CN)</h3>
+    <table id="tbl_csf"></table>
+    <h3>Cell-Free Liposome &amp; Variant-Effect-Predictor Benchmark vs PSEN1 AAO</h3>
+    <table id="tbl_veps"></table>
+  </section>
+
+  <footer>
+    Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology. Zero external network resources loaded.
+  </footer>
+</main>
+<script>
+const DATA = {"m1_core":{"T0":{"n":131,"r2":0.4295,"r":-0.6553,"rho":-0.6768,"mae":5.66,"aic":522.8,"slope":-12.7493,"intercept":51.22},"T1":{"n":131,"r2":0.0013,"r":0.0359,"rho":0.0069,"mae":7.77,"aic":596.2,"slope":0.6502,"intercept":42.7273},"T2a":{"n":131,"r2":0.3395,"r":0.5827,"rho":0.5805,"mae":6.27,"aic":542.0,"slope":8.1585,"intercept":53.0758},"T2b":{"n":131,"r2":0.3708,"r":0.609,"rho":0.6195,"mae":5.94,"aic":535.6,"slope":8.7194,"intercept":52.5386}},"h1_all":{"label":"all_matched","n":28,"T0":{"n":28,"mae":6.144670554413937,"rmse":7.59886607160059,"bias":-4.9354997332884,"pearson_r":0.8126855242024295,"pearson_p":1.493875616494751e-07,"spearman_rho":0.8027918509556683,"spearman_p":2.7465874350265634e-07,"r2_vs_ref":0.40674379122119564,"r2_centered":0.3972176582373784},"T1":{"n":28,"mae":8.368188078525948,"rmse":9.90043148049643,"bias":1.4916487093558435,"pearson_r":0.27725061476610324,"pearson_p":0.15318719070125109,"spearman_rho":0.22097116319625854,"spearman_p":0.2584770069596316,"r2_vs_ref":-0.007054458314568635,"r2_centered":-0.023225101874453147},"T2a":{"n":28,"mae":7.863817483761965,"rmse":9.36741953739968,"bias":-0.46640251122602916,"pearson_r":0.39112822342450737,"pearson_p":0.03958022596154166,"spearman_rho":0.41467086743874443,"spearman_p":0.028231916671507363,"r2_vs_ref":0.0984607186164369,"r2_centered":0.08398437103252665},"T2b":{"n":28,"mae":7.196761156004905,"rmse":9.404743408688995,"bias":3.50776754964928,"pearson_r":0.48405790073975785,"pearson_p":0.009053327263025374,"spearman_rho":0.48419324389382107,"spearman_p":0.009031203245806724,"r2_vs_ref":0.09126215727090903,"r2_centered":0.07667021974178634},"T2a_floor":{"n":28,"mae":7.886389784151725,"rmse":9.44150794001216,"bias":-0.21948151946332953,"pearson_r":0.3595283631456173,"pearson_p":0.0602315821224882,"spearman_rho":0.41467086743874443,"spearman_p":0.028231916671507363,"r2_vs_ref":0.08414348950629247,"r2_centered":0.06943724491254932},"delta_mae_T0_minus_T2a":{"delta_mae_a_minus_b":-1.719146929348028,"ci95_low":-3.5774778842971973,"ci95_high":0.12346400493531719,"p_boot_two_sided":0.066,"n":28},"delta_mae_T0_minus_T2b":{"delta_mae_a_minus_b":-1.0520906015909686,"ci95_low":-3.74068559006795,"ci95_high":1.6391107867445793,"p_boot_two_sided":0.46,"n":28}},"h1_disjoint":{"label":"strictly_disjoint","n":9,"T0":{"n":9,"mae":6.331244439673522,"rmse":7.658220125475877,"bias":-2.9700810705422573,"pearson_r":0.670604761030544,"pearson_p":0.04804338558994106,"spearman_rho":0.5333333333333333,"spearman_p":0.13922686754397814,"r2_vs_ref":0.3711540950791994,"r2_centered":0.350452832305144},"T1":{"n":9,"mae":8.40805065242401,"rmse":9.61558083016209,"bias":-1.4726437135637147,"pearson_r":0.5655194032863615,"pearson_p":0.11252265721820294,"spearman_rho":0.5179323973782373,"spearman_p":0.1532064144449411,"r2_vs_ref":0.008621280665478848,"r2_centered":-0.024014363801562855},"T2a":{"n":9,"mae":7.9916918053430885,"rmse":9.812484396174252,"bias":-0.8905431821095395,"pearson_r":0.229726383235042,"pearson_p":0.5521012704778998,"spearman_rho":0.26666666666666666,"spearman_p":0.48792227483870076,"r2_vs_ref":-0.03239645487141951,"r2_centered":-0.06638238072711555},"T2b":{"n":9,"mae":8.88087378051007,"rmse":10.486751965456671,"bias":1.6037810728413655,"pearson_r":0.264535547306491,"pearson_p":0.49153811882218,"spearman_rho":0.31666666666666665,"spearman_p":0.406397014486386,"r2_vs_ref":-0.17915402697734795,"r2_centered":-0.21797113172834082},"T2a_floor":{"n":9,"mae":8.448345017193306,"rmse":10.208919104047611,"bias":-0.9236558706389439,"pearson_r":0.1737998473450372,"pearson_p":0.6547295979008144,"spearman_rho":0.26666666666666666,"spearman_p":0.48792227483870076,"r2_vs_ref":-0.11750138794232434,"r2_centered":-0.154288921583144},"delta_mae_T0_minus_T2a":{"delta_mae_a_minus_b":-1.6604473656695657,"ci95_low":-5.1109205064416,"ci95_high":1.0428148585904646,"p_boot_two_sided":0.303,"n":9},"delta_mae_T0_minus_T2b":{"delta_mae_a_minus_b":-2.549629340836549,"ci95_low":-6.945142611759687,"ci95_high":1.8175711520761224,"p_boot_two_sided":0.299,"n":9}},"h1_repro":{"n_shared":19,"r_37_42_liu_vs_petit":0.5675783078027821,"rho_37_42_liu_vs_petit":0.5684210526315789,"r_42_40_liu_vs_petit":0.8733411415510364,"rho_42_40_liu_vs_petit":0.8543859649122807},"h2_dilution":{"P0_equal":{"w":1.0,"t2a_mae":9.54,"t2a_r2":0.568,"t0_mae":11.25,"t0_r2":0.458},"P1_gtex_cortex":{"w":1.0,"t2a_mae":9.54,"t2a_r2":0.568,"t0_mae":11.25,"t0_r2":0.458},"P1b_gtex_hippocampus":{"w":0.475,"t2a_mae":8.61,"t2a_r2":0.618,"t0_mae":10.14,"t0_r2":0.526},"P2_endolysosomal_015":{"w":0.15,"t2a_mae":8.29,"t2a_r2":0.636,"t0_mae":9.45,"t0_r2":0.562}},"h2_pairs_summary":{"n":21,"mean_d":16.7,"med_d":21.6,"p":7.920901130832208e-07},"h2_pairs":[{"psen2_variant":"A85V","psen1_variant":"A79V","psen2_aao":65.5,"psen1_aao":53.0,"delta_aao_p2_minus_p1":12.5,"psen2_ab37_42":0.29,"psen1_ab37_42":0.26},{"psen2_variant":"T122R","psen1_variant":"T116R","psen2_aao":57.0,"psen1_aao":35.0,"delta_aao_p2_minus_p1":22.0,"psen2_ab37_42":0.23,"psen1_ab37_42":0.1},{"psen2_variant":"P123L","psen1_variant":"P117L","psen2_aao":57.0,"psen1_aao":30.25,"delta_aao_p2_minus_p1":26.75,"psen2_ab37_42":0.28,"psen1_ab37_42":0.16},{"psen2_variant":"E126K","psen1_variant":"E120K","psen2_aao":54.0,"psen1_aao":39.0,"delta_aao_p2_minus_p1":15.0,"psen2_ab37_42":0.21,"psen1_ab37_42":0.12},{"psen2_variant":"N141D","psen1_variant":"N135D","psen2_aao":59.0,"psen1_aao":35.0,"delta_aao_p2_minus_p1":24.0,"psen2_ab37_42":0.29,"psen1_ab37_42":0.19},{"psen2_variant":"N141S","psen1_variant":"N135S","psen2_aao":52.0,"psen1_aao":33.0,"delta_aao_p2_minus_p1":19.0,"psen2_ab37_42":0.19,"psen1_ab37_42":0.1},{"psen2_variant":"N141Y","psen1_variant":"N135Y","psen2_aao":43.0,"psen1_aao":32.0,"delta_aao_p2_minus_p1":11.0,"psen2_ab37_42":0.17,"psen1_ab37_42":0.13},{"psen2_variant":"V148I","psen1_variant":"V142I","psen2_aao":76.0,"psen1_aao":53.0,"delta_aao_p2_minus_p1":23.0,"psen2_ab37_42":0.32,"psen1_ab37_42":0.4},{"psen2_variant":"I149T","psen1_variant":"I143T","psen2_aao":60.5,"psen1_aao":35.0,"delta_aao_p2_minus_p1":25.5,"psen2_ab37_42":0.26,"psen1_ab37_42":0.21},{"psen2_variant":"F183S","psen1_variant":"F177S","psen2_aao":46.0,"psen1_aao":30.0,"delta_aao_p2_minus_p1":16.0,"psen2_ab37_42":0.23,"psen1_ab37_42":0.22},{"psen2_variant":"G212V","psen1_variant":"G206V","psen2_aao":62.5,"psen1_aao":30.0,"delta_aao_p2_minus_p1":32.5,"psen2_ab37_42":0.22,"psen1_ab37_42":0.2},{"psen2_variant":"H220Y","psen1_variant":"H214Y","psen2_aao":65.0,"psen1_aao":41.0,"delta_aao_p2_minus_p1":24.0,"psen2_ab37_42":0.37,"psen1_ab37_42":0.21},{"psen2_variant":"L225P","psen1_variant":"L219P","psen2_aao":42.0,"psen1_aao":49.5,"delta_aao_p2_minus_p1":-7.5,"psen2_ab37_42":0.32,"psen1_ab37_42":0.22},{"psen2_variant":"I235F","psen1_variant":"I229F","psen2_aao":56.9,"psen1_aao":33.0,"delta_aao_p2_minus_p1":23.9,"psen2_ab37_42":0.24,"psen1_ab37_42":0.22},{"psen2_variant":"A237V","psen1_variant":"A231V","psen2_aao":87.0,"psen1_aao":65.0,"delta_aao_p2_minus_p1":22.0,"psen2_ab37_42":0.32,"psen1_ab37_42":0.41},{"psen2_variant":"L238P","psen1_variant":"L232P","psen2_aao":54.0,"psen1_aao":45.0,"delta_aao_p2_minus_p1":9.0,"psen2_ab37_42":0.27,"psen1_ab37_42":0.28},{"psen2_variant":"L238F","psen1_variant":"L232F","psen2_aao":49.0,"psen1_aao":59.0,"delta_aao_p2_minus_p1":-10.0,"psen2_ab37_42":0.31,"psen1_ab37_42":0.31},{"psen2_variant":"M239T","psen1_variant":"M233T","psen2_aao":52.0,"psen1_aao":38.0,"delta_aao_p2_minus_p1":14.0,"psen2_ab37_42":0.26,"psen1_ab37_42":0.22},{"psen2_variant":"M239V","psen1_variant":"M233V","psen2_aao":54.3,"psen1_aao":31.0,"delta_aao_p2_minus_p1":23.299999999999997,"psen2_ab37_42":0.2,"psen1_ab37_42":0.13},{"psen2_variant":"M239I","psen1_variant":"M233I","psen2_aao":49.6,"psen1_aao":28.0,"delta_aao_p2_minus_p1":21.6,"psen2_ab37_42":0.23,"psen1_ab37_42":0.17},{"psen2_variant":"F369S","psen1_variant":"F386S","psen2_aao":51.0,"psen1_aao":48.0,"delta_aao_p2_minus_p1":3.0,"psen2_ab37_42":0.21,"psen1_ab37_42":0.19}],"h3_veps":{"AlphaMissense_score":{"n":114,"r":-0.422,"rho":-0.32},"ESM1b_score":{"n":114,"r":0.349,"rho":0.318},"REVEL_score":{"n":114,"r":-0.389,"rho":-0.411},"CADD_raw":{"n":114,"r":-0.258,"rho":-0.178},"BayesDel_addAF_score":{"n":114,"r":-0.366,"rho":-0.315},"ClinPred_score":{"n":114,"r":-0.396,"rho":-0.338},"SIFT_score":{"n":114,"r":0.275,"rho":0.364},"af3_rsa":{"n":115,"r":0.238,"rho":0.128},"dist_dyad_A":{"n":110,"r":0.198,"rho":0.139}},"h3_sun":{"n_overlap_total":74,"n_overlap_pos":42,"log_42_40_r":0.5962926202715679,"log_42_40_rho":0.6280690381654648,"log_tot_r":0.26019203220309783,"log_tot_rho":0.2443372926193432,"sun_42_40_sd_log":1.0790990401528382,"liu_42_40_sd_log":0.5253733571439042,"sun_tot_sd_log":1.3860813137426953,"liu_tot_sd_log":0.47661029404523414},"h3_am_sat":{"n_scored":114,"frac_gt_09":0.6140350877192983,"median":0.96925},"h4_ad":{"T2a_plaque_sink_pos_dln37_42":{"auc":0.962,"pr":0.909},"T0_plaque_sink_neg_dln42_40":{"auc":0.863,"pr":0.647},"T2b_plaque_sink_pos_dln_dual":{"auc":0.901,"pr":0.719},"T1_neg_dln_total":{"auc":0.803,"pr":0.74},"single_neg_dln_ab42":{"auc":0.934,"pr":0.847}},"h4_mci":{"T2a_plaque_sink_pos_dln37_42":{"auc":0.782,"pr":0.774},"T0_plaque_sink_neg_dln42_40":{"auc":0.803,"pr":0.695},"T2b_plaque_sink_pos_dln_dual":{"auc":0.812,"pr":0.745},"T1_neg_dln_total":{"auc":0.712,"pr":0.673},"single_neg_dln_ab42":{"auc":0.809,"pr":0.789}},"h4_delta_ad":{"delta_auc_b_minus_a":0.09868421052631582,"ci95_low":0.029564144736842064,"ci95_high":0.1858963815789471,"p_boot_two_sided":0.005},"mwc":{"wt_psen1_ko_ic50_nm":21.86,"wt_psen1_ko_sd_nm":10.39,"psen1_e280a_ko_ic50_nm":27.78,"psen1_e280a_ko_sd_nm":12.87,"wt_psen2_ko_ic50_nm":5.11,"wt_psen2_ko_sd_nm":3.65,"psen2_n141i_ko_ic50_nm":6030.8,"psen2_n141i_ko_sd_nm":4456.43,"wt_psen2_vs_wt_psen1_potency_ratio":4.2778864970645785,"psen1_e280a_vs_wt_ko":{"dist_7d8x_gzr_A":31.435662471148913,"ic50_fold_shift":1.270814272644099,"ddg_kcal_mol":0.14770866122884427},"psen2_n141i_vs_wt_ko":{"homolog_psen1_resnum":135,"dist_7d8x_gzr_A":16.1360384543419,"ic50_fold_shift":1180.1956947162425,"ddg_kcal_mol":4.359580439082892,"excess_ddg_over_e280a_kcal_mol":4.211871777854048},"direct_shell_lt8A_total":25,"direct_shell_lt8A_paralog_diffs":[{"psen1_resnum":176,"psen1_aa":"F","psen2_resnum":182.0,"psen2_aa":"L","dist_7d8x_gzr_gsm_A":4.125198904295416},{"psen1_resnum":178,"psen1_aa":"S","psen2_resnum":184.0,"psen2_aa":"T","dist_7d8x_gzr_gsm_A":5.309825797519161},{"psen1_resnum":179,"psen1_aa":"F","psen2_resnum":185.0,"psen2_aa":"Y","dist_7d8x_gzr_gsm_A":6.922573509902211},{"psen1_resnum":172,"psen1_aa":"L","psen2_resnum":178.0,"psen2_aa":"M","dist_7d8x_gzr_gsm_A":7.15393842579037},{"psen1_resnum":110,"psen1_aa":"D","psen2_resnum":116.0,"psen2_aa":"N","dist_7d8x_gzr_gsm_A":7.313611283080344},{"psen1_resnum":108,"psen1_aa":"R","psen2_resnum":114.0,"psen2_aa":"E","dist_7d8x_gzr_gsm_A":7.8093697569010025}]},"tier_counts":{"Tier2_Allosteric":98,"Tier3_Distal":76,"Tier1_Direct":26,"Unresolved_Loop":20},"tier1":[{"gene":"PSEN1","variant":"F177S","source":"Liu2023","aao":30.0,"dist_gzr_A":3.470436716034478,"dist_dyad_A":15.565601080587928},{"gene":"PSEN2","variant":"F183S","source":"PMC11667513","aao":46.0,"dist_gzr_A":3.470436716034478,"dist_dyad_A":15.565601080587928},{"gene":"PSEN1","variant":"F105C","source":"Petit2022","aao":48.6,"dist_gzr_A":3.7038851224086424,"dist_dyad_A":21.21300287559497},{"gene":"PSEN1","variant":"F105I","source":"Liu2023","aao":53.0,"dist_gzr_A":3.7038851224086424,"dist_dyad_A":21.21300287559497},{"gene":"PSEN1","variant":"F105V","source":"Liu2023","aao":52.0,"dist_gzr_A":3.7038851224086424,"dist_dyad_A":21.21300287559497},{"gene":"PSEN2","variant":"L238F","source":"PMC11667513","aao":49.0,"dist_gzr_A":4.045991349471721,"dist_dyad_A":11.631684400807986},{"gene":"PSEN2","variant":"L238P","source":"PMC11667513","aao":54.0,"dist_gzr_A":4.045991349471721,"dist_dyad_A":11.631684400807986},{"gene":"PSEN1","variant":"F176L","source":"Liu2023","aao":51.0,"dist_gzr_A":4.125198904295416,"dist_dyad_A":20.8347472266884},{"gene":"PSEN1","variant":"L235P","source":"Liu2023","aao":33.0,"dist_gzr_A":5.235632626531405,"dist_dyad_A":11.334465139564387},{"gene":"PSEN1","variant":"L235R","source":"Liu2023","aao":45.0,"dist_gzr_A":5.235632626531405,"dist_dyad_A":11.334465139564387},{"gene":"PSEN1","variant":"L235V","source":"Liu2023","aao":47.0,"dist_gzr_A":5.235632626531405,"dist_dyad_A":11.334465139564387},{"gene":"PSEN1","variant":"E184D","source":"Liu2023","aao":42.0,"dist_gzr_A":5.992334019395119,"dist_dyad_A":22.897417015899432},{"gene":"PSEN1","variant":"M233I","source":"Liu2023","aao":28.0,"dist_gzr_A":6.105847770784999,"dist_dyad_A":9.40660491357002},{"gene":"PSEN1","variant":"M233T","source":"Liu2023","aao":38.0,"dist_gzr_A":6.105847770784999,"dist_dyad_A":9.40660491357002},{"gene":"PSEN1","variant":"M233V","source":"Liu2023","aao":31.0,"dist_gzr_A":6.105847770784999,"dist_dyad_A":9.40660491357002},{"gene":"PSEN2","variant":"M239I","source":"PMC11667513","aao":49.6,"dist_gzr_A":6.105847770784999,"dist_dyad_A":9.40660491357002},{"gene":"PSEN2","variant":"M239T","source":"PMC11667513","aao":52.0,"dist_gzr_A":6.105847770784999,"dist_dyad_A":9.40660491357002},{"gene":"PSEN2","variant":"M239V","source":"PMC11667513","aao":54.3,"dist_gzr_A":6.105847770784999,"dist_dyad_A":9.40660491357002},{"gene":"PSEN1","variant":"L113P","source":"Liu2023","aao":43.0,"dist_gzr_A":6.29092147463313,"dist_dyad_A":16.230875854370893},{"gene":"PSEN1","variant":"A231P","source":"Liu2023","aao":53.0,"dist_gzr_A":6.699394898048636,"dist_dyad_A":9.312456765000292},{"gene":"PSEN1","variant":"A231T","source":"Liu2023","aao":52.0,"dist_gzr_A":6.699394898048636,"dist_dyad_A":9.312456765000292},{"gene":"PSEN2","variant":"A237V","source":"PMC11667513","aao":87.0,"dist_gzr_A":6.699394898048636,"dist_dyad_A":9.312456765000292},{"gene":"PSEN1","variant":"L173F","source":"Liu2023","aao":50.0,"dist_gzr_A":7.033882213969738,"dist_dyad_A":13.31065787254708},{"gene":"PSEN1","variant":"L173W","source":"Liu2023","aao":26.0,"dist_gzr_A":7.033882213969738,"dist_dyad_A":13.31065787254708},{"gene":"PSEN1","variant":"F237I","source":"Liu2023","aao":46.0,"dist_gzr_A":7.405133152077695,"dist_dyad_A":9.8176136611704},{"gene":"PSEN1","variant":"F237L","source":"Liu2023","aao":47.0,"dist_gzr_A":7.405133152077695,"dist_dyad_A":9.8176136611704}],"hill37":{"emax_fold":62.69288444575755,"ec50_ng_g":3247.114785000129,"hill_h":0.8458583534121512},"gsi":{"ab42_pct":20.7,"ab40_pct":8.6,"ab37_pct":8.6,"ab_total_pct":30.0,"r37_42_rel_wt":0.41545893719806765,"r42_40_rel_wt":2.4069767441860463,"T2a_full_delta_aao_yr":{"p05":-9.432276476889838,"p50":-7.177516207572818,"p95":-4.874764050728055},"T0_full_delta_aao_yr":{"p05":-14.803773834129627,"p50":-11.188155719353654,"p95":-7.6061373272169694}},"slope_t2a":8.15851035865253,"cryo_audit":{"7D8X":{"psen1_chain":"B","n_resolved_residues":307,"res_range":[76,467],"wt_mismatches":[]},"6IYC":{"psen1_chain":"B","n_resolved_residues":311,"res_range":[73,467],"wt_mismatches":["Q112C"]}}};
+
+function showTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function init() {
+  // Tab 1 KPIs
+  const m1k = document.getElementById('kpi_m1');
+  ['T0','T1','T2a','T2b'].forEach(k => {
+    const d = DATA.m1_core[k];
+    m1k.innerHTML += `<div class="kpi"><div class="label">Liu 2023 ${k} (n=${d.n})</div><div class="val">R&sup2;=${d.r2.toFixed(3)} &middot; MAE=${d.mae.toFixed(2)} yr</div><div style="font-size:0.78rem;color:#475569">r=${d.r.toFixed(3)}, &rho;=${d.rho.toFixed(3)}, AIC=${d.aic.toFixed(1)}</div></div>`;
+  });
+
+  // OOS table
+  let oosHtml = '<tr><th>Holdout</th><th>Model</th><th>n</th><th>MAE (yr)</th><th>r</th><th>R&sup2;<sub>ref</sub></th></tr>';
+  ['T0','T1','T2a','T2b'].forEach(m => {
+    const r = DATA.h1_all[m];
+    oosHtml += `<tr><td>H1 Petit MEF (all)</td><td>${m}</td><td>${r.n}</td><td>${r.mae.toFixed(2)}</td><td>${r.pearson_r.toFixed(3)}</td><td>${r.r2_vs_ref.toFixed(3)}</td></tr>`;
+  });
+  Object.entries(DATA.h2_dilution).forEach(([k,v]) => {
+    oosHtml += `<tr><td>H2 PSEN2 (${k}, w=${v.w})</td><td>T2a / T0</td><td>67</td><td>${v.t2a_mae} / ${v.t0_mae}</td><td>-</td><td>${v.t2a_r2} / ${v.t0_r2}</td></tr>`;
+  });
+  document.getElementById('tbl_oos').innerHTML = oosHtml;
+
+  let prHtml = '<tr><th>PSEN2</th><th>PSEN1</th><th>PSEN2 AAO</th><th>PSEN1 AAO</th><th>&Delta;AAO (yr)</th></tr>';
+  DATA.h2_pairs.forEach(p => {
+    prHtml += `<tr><td>${p.psen2_variant}</td><td>${p.psen1_variant}</td><td>${p.psen2_aao}</td><td>${p.psen1_aao}</td><td>+${p.delta_aao_p2_minus_p1.toFixed(1)}</td></tr>`;
+  });
+  document.getElementById('tbl_pairs').innerHTML = prHtml;
+
+  // Tab 3 Tiers
+  const kt = document.getElementById('kpi_tiers');
+  Object.entries(DATA.tier_counts).forEach(([k,v]) => {
+    kt.innerHTML += `<div class="kpi"><div class="label">${k}</div><div class="val">${v} variants</div></div>`;
+  });
+  let dfHtml = '<tr><th>PSEN1</th><th>PSEN2</th><th>Dist to GZR (&Aring;)</th></tr>';
+  DATA.mwc.direct_shell_lt8A_paralog_diffs.forEach(r => {
+    dfHtml += `<tr><td>${r.psen1_aa}${r.psen1_resnum}</td><td>${r.psen2_aa}${Math.round(r.psen2_resnum)}</td><td>${r.dist_7d8x_gzr_gsm_A.toFixed(2)}</td></tr>`;
+  });
+  document.getElementById('tbl_diffs').innerHTML = dfHtml;
+  let t1Html = '<tr><th>Gene</th><th>Variant</th><th>AAO</th><th>Dist GZR (&Aring;)</th><th>Dist Dyad (&Aring;)</th></tr>';
+  DATA.tier1.forEach(r => {
+    t1Html += `<tr><td>${r.gene}</td><td>${r.variant}</td><td>${r.aao === null ? '-' : r.aao}</td><td>${r.dist_gzr_A.toFixed(2)}</td><td>${r.dist_dyad_A.toFixed(2)}</td></tr>`;
+  });
+  document.getElementById('tbl_tier1').innerHTML = t1Html;
+
+  // Tab 4 CSF + VEPs
+  let csfHtml = '<tr><th>Marker</th><th>AD vs CN AUC</th><th>AD PR-AUC</th><th>MCI vs CN AUC</th><th>MCI PR-AUC</th></tr>';
+  Object.keys(DATA.h4_ad).forEach(k => {
+    csfHtml += `<tr><td>${k}</td><td>${DATA.h4_ad[k].auc.toFixed(3)}</td><td>${DATA.h4_ad[k].pr.toFixed(3)}</td><td>${DATA.h4_mci[k].auc.toFixed(3)}</td><td>${DATA.h4_mci[k].pr.toFixed(3)}</td></tr>`;
+  });
+  document.getElementById('tbl_csf').innerHTML = csfHtml;
+
+  let vHtml = '<tr><th>Predictor</th><th>n</th><th>Pearson r</th><th>Spearman &rho;</th></tr>';
+  Object.entries(DATA.h3_veps).forEach(([k,v]) => {
+    vHtml += `<tr><td>${k}</td><td>${v.n}</td><td>${v.r.toFixed(3)}</td><td>${v.rho.toFixed(3)}</td></tr>`;
+  });
+  document.getElementById('tbl_veps').innerHTML = vHtml;
+
+  document.getElementById('gsi_tot').textContent = DATA.gsi.ab_total_pct.toFixed(1);
+  document.getElementById('gsi_r37').textContent = DATA.gsi.r37_42_rel_wt.toFixed(2);
+  document.getElementById('gsi_r42').textContent = DATA.gsi.r42_40_rel_wt.toFixed(2);
+  document.getElementById('gsi_dt').textContent = DATA.gsi.T2a_full_delta_aao_yr.p50.toFixed(1);
+
+  calcGsm();
+}
+
+function calcGsm() {
+  const fold = parseFloat(document.getElementById('sel_tier').value);
+  const exp = parseFloat(document.getElementById('rng_exp').value);
+  const tau = parseFloat(document.getElementById('rng_tau').value);
+  document.getElementById('lbl_exp').textContent = exp.toFixed(0);
+  document.getElementById('lbl_tau').textContent = tau.toFixed(2);
+
+  const eff = exp / fold;
+  const h = DATA.hill37;
+  const r37 = 1 + (h.emax_fold - 1) * Math.pow(eff, h.hill_h) / (Math.pow(h.ec50_ng_g, h.hill_h) + Math.pow(eff, h.hill_h));
+  const med = DATA.slope_t2a * Math.log(r37) * (1 - tau);
+  const lo = med * 0.65;
+  const hi = med * 1.35;
+  const pct = Math.min(100, Math.max(0, (med / 30) * 100));
+  document.getElementById('gsm_out').innerHTML = `
+    <div class="kpi"><div class="label">Effective A&beta;37/A&beta;42 Fold</div><div class="val">${r37.toFixed(2)}x WT</div><div style="font-size:0.78rem;color:#475569">Effective exposure: ${eff.toFixed(1)} ng/g</div></div>
+    <div class="kpi"><div class="label">Conditional &Delta;AAO Shift (T2a)</div><div class="val">+${med.toFixed(2)} yr</div><div style="font-size:0.78rem;color:#475569">&plusmn;35% band: [${lo.toFixed(2)}, ${hi.toFixed(2)}] yr</div><div class="bar-bg"><div class="bar-fg" style="width:${pct}%"></div></div></div>
+  `;
+}
+init();
+</script>
+</body>
+</html>
