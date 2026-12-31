@@ -1,0 +1,166 @@
+{
+  "module": "module4_polymerase_dms_landscape",
+  "author": "Pomirleanu Vlad-Andrei",
+  "epistemic_tier": "[OBSERVED DATA] + [CONDITIONAL MATH]",
+  "sources": {
+    "PB1_DMS": "YuanLiUmich/PB1DMS (Li et al. 2023 J Virol, 10.1128/jvi.01329-23)",
+    "PB2_DMS": "jbloomlab/PB2-DMS (Soh et al. 2019 eLife, 10.7554/eLife.45079)",
+    "PDB_3D": "7NHX (Influenza A polymerase complex, PB1 catalytic subunit)"
+  },
+  "total_dms_rows_combined": 31098,
+  "pb1_total_rows": 15918,
+  "pb1_clean_missense_rows": 12003,
+  "pb1_mapped_3d_missense_rows": 11557,
+  "pb1_7nhx_alignment": {
+    "pb1_chain": "B",
+    "n_matched_wt_residues": 714,
+    "n_overlapping_residues": 726,
+    "sequence_identity_pct": 98.34710743801652
+  },
+  "radial_shells_theorem8": [
+    {
+      "shell": "inner_core_lt_8A",
+      "range_A": [
+        0.0,
+        8.0
+      ],
+      "n_variants": 632,
+      "n_sites": 41,
+      "median_fitness": -1.746549330410065,
+      "iqr_low": -1.9605066253648276,
+      "iqr_high": -1.44333171263006,
+      "viable_fraction_ge_neg0p5": 0.020569620253164556,
+      "buried_fraction": 0.23417721518987342
+    },
+    {
+      "shell": "reprog_shell_8_to_15A",
+      "range_A": [
+        8.0,
+        15.0
+      ],
+      "n_variants": 1425,
+      "n_sites": 89,
+      "median_fitness": -1.70386570841062,
+      "iqr_low": -1.9383751535602,
+      "iqr_high": -1.21736668022498,
+      "viable_fraction_ge_neg0p5": 0.07368421052631578,
+      "buried_fraction": 0.3291228070175439
+    },
+    {
+      "shell": "mid_scaffold_15_to_25A",
+      "range_A": [
+        15.0,
+        25.0
+      ],
+      "n_variants": 3667,
+      "n_sites": 228,
+      "median_fitness": -1.59020797558073,
+      "iqr_low": -1.8846067444786199,
+      "iqr_high": -0.993073388325467,
+      "viable_fraction_ge_neg0p5": 0.1044450504499591,
+      "buried_fraction": 0.17371148077447504
+    },
+    {
+      "shell": "peripheral_gt_25A",
+      "range_A": [
+        25.0,
+        100.0
+      ],
+      "n_variants": 5833,
+      "n_sites": 368,
+      "median_fitness": -1.49298930555065,
+      "iqr_low": -1.88306232123581,
+      "iqr_high": -0.843883690169569,
+      "viable_fraction_ge_neg0p5": 0.1402365849477113,
+      "buried_fraction": 0.09051945825475742
+    }
+  ],
+  "site_level_radial_tests": {
+    "n_sites": 726,
+    "spearman_rho_r_vs_fitness": 0.16533234692361423,
+    "spearman_p_r_vs_fitness": 7.536156974054265e-06,
+    "burial_residualized_spearman_rho": 0.12094212015481882,
+    "burial_residualized_spearman_p": 0.0010942989499316941,
+    "perm_null_200x_p95": 0.05685941383436475,
+    "perm_null_200x_p_value": 0.004975124378109453
+  },
+  "cv_5fold_predictors": {
+    "M0_hydro_shift_only": 0.01800605587306947,
+    "M1_hydro_plus_burial": 0.027123267165134468,
+    "M2_hydro_plus_burial_plus_r_min": 0.03593321918193082,
+    "delta_r2_active_site_over_burial": 0.008809952016796352
+  },
+  "domain_summary": [
+    {
+      "domain": "FingerTips",
+      "n_variants": 302,
+      "median_fitness": -1.94618701569335,
+      "viable_fraction": 0.013245033112582781,
+      "median_r_min_A": 16.55438736407965
+    },
+    {
+      "domain": "Thumb",
+      "n_variants": 2423,
+      "median_fitness": -1.68432351471817,
+      "viable_fraction": 0.08749484110606685,
+      "median_r_min_A": 34.905798386514526
+    },
+    {
+      "domain": "NExt",
+      "n_variants": 538,
+      "median_fitness": -1.6448108024088302,
+      "viable_fraction": 0.05762081784386617,
+      "median_r_min_A": 22.467517085784095
+    },
+    {
+      "domain": "Palm",
+      "n_variants": 2082,
+      "median_fitness": -1.6377726400696249,
+      "viable_fraction": 0.07204610951008646,
+      "median_r_min_A": 12.167841386211444
+    },
+    {
+      "domain": "Fingers",
+      "n_variants": 3697,
+      "median_fitness": -1.51203554551747,
+      "viable_fraction": 0.1433594806599946,
+      "median_r_min_A": 21.802578196167534
+    },
+    {
+      "domain": "CExt",
+      "n_variants": 1441,
+      "median_fitness": -1.4935659102596,
+      "viable_fraction": 0.13671061762664816,
+      "median_r_min_A": 45.277284381906114
+    },
+    {
+      "domain": "BHairpin",
+      "n_variants": 657,
+      "median_fitness": -1.40274559830228,
+      "viable_fraction": 0.1339421613394216,
+      "median_r_min_A": 31.336543683054767
+    },
+    {
+      "domain": "Ribbon",
+      "n_variants": 281,
+      "median_fitness": -1.17082274483269,
+      "viable_fraction": 0.23487544483985764,
+      "median_r_min_A": 39.60283900176855
+    },
+    {
+      "domain": "PrimLoop",
+      "n_variants": 136,
+      "median_fitness": -0.842707198143805,
+      "viable_fraction": 0.3014705882352941,
+      "median_r_min_A": 23.585720730188697
+    }
+  ],
+  "pb2_control_summary": {
+    "n_rows": 15180,
+    "n_finite": 14421,
+    "median_mutdiffsel": -0.10014082624035857,
+    "iqr_low": -0.5188421051800659,
+    "iqr_high": 0.18541881707219132,
+    "frac_positive": 0.4001802926288052
+  }
+}

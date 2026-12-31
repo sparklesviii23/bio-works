@@ -1,0 +1,123 @@
+{
+  "module": "module1_symbolic_theorems",
+  "author": "Pomirleanu Vlad-Andrei",
+  "verification_note": "Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology.",
+  "epistemic_tier": "[CONDITIONAL MATH]",
+  "num_theorems": 10,
+  "all_symbolic_residuals_zero": true,
+  "total_random_numerical_draws": 5000,
+  "theorems": [
+    {
+      "theorem": "Theorem 1 \u2014 Unreactivated Head-Growth Proofreading-Processivity Catastrophe",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 2.704492689995531e-15,
+      "closed_forms": {
+        "L_head_unreactivated": "kp*(1 - eta0*q) / (koff + kpyro + kp*eta0*q)",
+        "L_head_ceiling_q_gt_0": "(1 - eta0*q) / (eta0*q) = (1 - eta0) / (eta0 - eta_eff)",
+        "L_tail_5to3": "kp*(1 - eta0*q) / koff (diverges as koff -> 0 for all q in [0,1])",
+        "eta_effective": "eta0*(1 - q) / (1 - eta0*q)"
+      }
+    },
+    {
+      "theorem": "Theorem 2 \u2014 Two-Step ATP Adenylylation Rescue Cycle",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 5.401984176611983e-13,
+      "closed_forms": {
+        "Pi_rescue": "k_aden / (k_aden + k_off_dead)",
+        "L_rescued": "kp*(1 - eta0*q) / (koff + kpyro + kp*eta0*q*(1 - Pi_rescue))",
+        "Pi_min_for_L_target": "1 - (kp*(1 - eta0*q)/L_target - koff - kpyro) / (kp*eta0*q)",
+        "C_NTP_per_incorporated_nt": "1 + k_pyro/kp + 2*eta0*q/(1 - eta0*q)"
+      }
+    },
+    {
+      "theorem": "Theorem 3 \u2014 Distributive Pause-Hydrolysis Theorem (q=0)",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 4.1562646754565222e-16,
+      "closed_forms": {
+        "p_kill_per_pause": "k_deact / (k_deact + k_on*E)",
+        "S_multi_L": "(1 - (koff/(kp+koff)) * (k_deact/(k_deact+k_on*E)))^L",
+        "L_mean_before_5p_death": "(kp/koff)*(1 + k_on*E/k_deact) + k_on*E/k_deact",
+        "tail_growth_3OH_limit": "k_deact -> 0 gives S_multi(L) = 1 identically"
+      }
+    },
+    {
+      "theorem": "Theorem 4 \u2014 Net Equilibrium Symmetry vs Kinetic Pyrophosphorolysis Sink",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 9.947598300641403e-14,
+      "closed_forms": {
+        "thermodynamic_equivalence": "K_eq(3'->5') == K_eq(5'->3') == exp(-dG0/RT)",
+        "kinetic_stall_ratio": "([PPi]/[NTP])_stall,kin = K_eq * (1 - k_pyro / (k_f * [NTP])) < K_eq",
+        "implication": "Pure 3'->5' head growth is not thermodynamically uphill; off-pathway k_pyro creates a kinetic stall penalty."
+      }
+    },
+    {
+      "theorem": "Theorem 5 \u2014 Monomer-Activated 3'-NTP Tail-Growth & Bronsted/Cyclization Barriers",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 1.1102230246251565e-16,
+      "closed_forms": {
+        "L_3ntp_tail_growth": "kp*(1 - eta0*q) / koff (isomorphic to 5'->3' proofreading)",
+        "bronsted_penalty": "k_3ntp / k_5ntp = 10^(-beta_nuc * (pKa_5OH - pKa_3OH))",
+        "rna_2p3p_cyclization_decay": "[3'-rNTP](t) = [3'-rNTP](0) * exp(-k_cyc * t)"
+      }
+    },
+    {
+      "theorem": "Theorem 6 \u2014 Two-Metal-Ion Role-Swap Symmetry & Translocation Factor",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 2.220446049250313e-16,
+      "closed_forms": {
+        "sn2_local_invariance": "dG_ts*(3'->5') == dG_ts*(5'->3') at ideal (d_AB*, d_nuc*, theta*)",
+        "translocation_rate": "v_pol = k_chem * K_trans / (1 + K_trans)",
+        "translocation_elasticity": "d(ln v_pol)/d(ln K_trans) = 1 / (1 + K_trans) in (0, 1)"
+      }
+    },
+    {
+      "theorem": "Theorem 7 \u2014 Sugar-Gate Steric Exclusion Bound (DNAP / RT)",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 1.6653345369377348e-16,
+      "closed_forms": {
+        "eta_rNTP": "1 / (1 + ([dNTP]/[rNTP]) * exp(ddG_steric / RT))",
+        "ddG_steric_min": "RT * ln(([rNTP]/[dNTP]) * (1 - eta_max) / eta_max)",
+        "in_vivo_100x_rNTP_excess_penalty": "RT * ln(100) = 11.87 kJ/mol at 37 C"
+      }
+    },
+    {
+      "theorem": "Theorem 8 \u2014 Radial Catalytic-Shell Mutational Tolerance Law",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 8.881784197001252e-15,
+      "closed_forms": {
+        "P_viable_r": "1 - exp(-tau_max * (r/r0)^gamma / eps0)",
+        "dP_viable_dr": "strictly positive for all r > 0, gamma > 0",
+        "critical_shell_radius_rc": "r0 * (eps0 / tau_max)^(1/gamma)"
+      }
+    },
+    {
+      "theorem": "Theorem 9 \u2014 Four-Class Millennium Problem #11 Joint Feasibility Polytope",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 3.4538883218521944e-16,
+      "closed_forms": {
+        "kp_speed_min": "v_min * (1 + K_trans) / K_trans",
+        "k_pyro_max": "kp*(1 - eta0*q)/L_min - koff - kp*eta0*q*(1 - Pi_rescue)",
+        "k_off_max_at_kpyro_0": "kp * ((1 - eta0*q)/L_min - eta0*q*(1 - Pi_rescue))"
+      }
+    },
+    {
+      "theorem": "Theorem 10 \u2014 Library Sample Complexity & 3'-Block Artifact Exclusion",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 3.3306690738754696e-16,
+      "closed_forms": {
+        "M_min_all_4_classes": "ln(1 - P_conf^(1/4)) / ln(1 - p_hit)",
+        "true_3to5_purity_fraction": "(J_blocked - alpha*J_unblocked) / ((1 - alpha)*J_unblocked)"
+      }
+    }
+  ]
+}

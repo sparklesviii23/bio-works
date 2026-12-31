@@ -1,0 +1,218 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.62in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{placeins}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+\setlength{\emergencystretch}{1.5em}
+\definecolor{navy}{HTML}{154360}
+\definecolor{teal}{HTML}{148F77}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,citecolor=navy}
+\title{\textbf{\color{navy}Thermodynamic, Proofreading, and Structural Bounds on Reverse-Direction ($3'\!\rightarrow\!5'$) Template-Directed Polymerases}}
+\author{Pomirleanu Vlad-Andrei}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every known cellular replicative polymerase extends nucleic acids in the $5'\!\rightarrow\!3'$ direction, whereas tRNA$^{\mathrm{His}}$ guanylyltransferase (Thg1) and Thg1-like proteins (TLPs) catalyze rare $3'\!\rightarrow\!5'$ templated addition. This study formulates ten symbolic theorems (\texttt{[CONDITIONAL MATH]}), tests them against live-parsed EuropePMC kinetics (\texttt{PMC11404450}, \texttt{PMC3985462}, \texttt{PMC3061083}, \texttt{PMC3701042}), a 16-structure RCSB PDB active-site audit, and 31{,}098 polymerase deep mutational scanning (DMS) variants (\texttt{[OBSERVED DATA]}), and evaluates four-class engineering targets specified by Millennium Problem \#11 (\texttt{Taq} DNAP, \texttt{T7} RNAP, \texttt{M-MLV} RT, and \texttt{Phi6} RdRP; \texttt{[EXPLORATORY SIMULATION]}). All ten theorems yield zero symbolic residual in \texttt{SymPy} across 5{,}000 randomized numerical checks. Net equilibrium symmetry demonstrates that $3'\!\rightarrow\!5'$ head growth is not thermodynamically uphill; rather, kinetic $5'$-triphosphate hydrolysis, proofreading-induced chain termination, and distributive pause death jointly constrain natural $3'\!\rightarrow\!5'$ enzymes. Across 15 holo crystal structures, catalytic inter-metal distance $d(\mathrm{MeA}\!-\!\mathrm{MeB})$ differs by only $+0.06$~\AA{} between $3'\!\rightarrow\!5'$ Thg1/TLP ($3.58$~\AA{}, $n=8$) and $5'\!\rightarrow\!3'$ four-class polymerases ($3.52$~\AA{}, $n=7$; Mann--Whitney $p=0.867$), supporting two-metal-ion role-swap symmetry. Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology. Scope note: theoretical modeling and public-data reanalysis, not medical advice or clinical dosing guidance.
+\end{abstract}
+
+\section{Introduction and Problem Statement}
+FutureHouse / Edison Scientific Millennium Problem \#11 (\url{https://millenniumproblems.bio}, verified live) specifies reverse-direction ($3'\!\rightarrow\!5'$) polymerases matching four $5'\!\rightarrow\!3'$ benchmark classes: \texttt{Taq} DNAP, \texttt{T7} RNA polymerase, \texttt{M-MLV} reverse transcriptase, and \texttt{Phi6} RNA-dependent RNA polymerase. While textbook arguments frequently invoke exonucleolytic proofreading collapse alone, all four target benchmarks operate without a proofreading exonuclease ($q=0$). A complete physical account therefore separates (i) equilibrium chemistry, (ii) unreactivated proofreading termination ($q>0$), (iii) off-pathway $5'$-PPP pyrophosphorolysis and distributive pause decay ($q=0$), (iv) two-metal-ion transition-state geometry, and (v) deoxy/ribo sugar-gate exclusion in cytosolic pools.
+
+\section{Symbolic Bounds (\texttt{[CONDITIONAL MATH]})}
+Ten closed-form theorems were derived and checked symbolically in \texttt{SymPy} (\path{src/module1_symbolic_theorems.py}), each verified over 500 random parameter draws (5{,}000 draws total; Table~\ref{tab:theorems}).
+
+\begin{table}[ht]
+\centering
+\caption{Summary of machine-verified symbolic theorems (\texttt{[CONDITIONAL MATH]}).}
+\label{tab:theorems}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrr}
+\toprule
+ID & Statement & SymPy Residual & Max Num. Error \\
+\midrule
+Theorem 1 & Unreactivated Head-Growth Proofreading-Processivity Catastrophe & 0 & 2.70e-15 \\
+Theorem 2 & Two-Step ATP Adenylylation Rescue Cycle & 0 & 5.40e-13 \\
+Theorem 3 & Distributive Pause-Hydrolysis Theorem (q=0) & 0 & 4.16e-16 \\
+Theorem 4 & Net Equilibrium Symmetry vs Kinetic Pyrophosphorolysis Sink & 0 & 9.95e-14 \\
+Theorem 5 & Monomer-Activated 3'-NTP Tail-Growth \& Bronsted/Cyclization Barriers & 0 & 1.11e-16 \\
+Theorem 6 & Two-Metal-Ion Role-Swap Symmetry \& Translocation Factor & 0 & 2.22e-16 \\
+Theorem 7 & Sugar-Gate Steric Exclusion Bound (DNAP / RT) & 0 & 1.67e-16 \\
+Theorem 8 & Radial Catalytic-Shell Mutational Tolerance Law & 0 & 8.88e-15 \\
+Theorem 9 & Four-Class Millennium Problem \#11 Joint Feasibility Polytope & 0 & 3.45e-16 \\
+Theorem 10 & Library Sample Complexity \& 3'-Block Artifact Exclusion & 0 & 3.33e-16 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Theorem~1 derives the unreactivated head-growth processivity ceiling:
+\begin{equation}
+\langle L_{\mathrm{head}} \rangle = \frac{k_p(1 - \eta_0 q)}{k_{\mathrm{off}} + k_{\mathrm{pyro}} + k_p \eta_0 q} \le \frac{1 - \eta_0 q}{\eta_0 q} \quad (q > 0),
+\end{equation}
+whereas tail-growth ($5'\!\rightarrow\!3'$) yields $\langle L_{\mathrm{tail}} \rangle = k_p(1-\eta_0 q)/k_{\mathrm{off}} \to +\infty$ as $k_{\mathrm{off}}\to 0$. Theorem~2 shows that two-step ATP adenylylation rescue (probability $\Pi_{\mathrm{rescue}} = k_{\mathrm{aden}}/(k_{\mathrm{aden}} + k_{\mathrm{off,dead}})$) lifts this ceiling at a bounded cost $C_{\mathrm{NTP}} = 1 + k_{\mathrm{pyro}}/k_p + 2\eta_0 q/(1-\eta_0 q)$. Theorem~4 confirms equilibrium symmetry ($K_{\mathrm{eq}}(3'\!\rightarrow\!5') = K_{\mathrm{eq}}(5'\!\rightarrow\!3')$) while deriving the kinetic stall ratio $([\mathrm{PPi}]/[\mathrm{NTP}])_{\mathrm{stall,kin}} = K_{\mathrm{eq}}(1 - k_{\mathrm{pyro}}/(k_f[\mathrm{NTP}]))$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.93\textwidth]{../figures/fig1_thermodynamic_proofreading_processivity_bounds.png}
+\caption{Symbolic thermodynamic, proofreading, rescue, and monomer-cyclization bounds (Theorems~1, 2, 4, and 5; \texttt{[CONDITIONAL MATH]}).}
+\label{fig:fig1}
+\end{figure}
+
+\section{Live Thg1/TLP Kinetics vs.\ Four-Class Benchmarks (\texttt{[OBSERVED DATA]})}
+Programmatic parsing of four EuropePMC JATS XML papers (\texttt{PMC11404450}, \texttt{PMC3985462}, \texttt{PMC3061083}, \texttt{PMC3701042}) yielded direct pre-steady-state and steady-state kinetic rates across 12 comparative entries (Figure~\ref{fig:fig2}). In \texttt{PMC3985462}, \texttt{ScThg1} exhibits a mean termination ratio $k_{\mathrm{ppr}}/k_{\mathrm{add}} = 3.68$ on mismatched base pairs versus $0.088$ on Watson--Crick pairs ($42.0\times$ switch; Mann--Whitney $p=0.067$, $n=4$ vs.\ $n=2$). In \texttt{PMC3061083}, \texttt{BtTLP} discriminates Watson--Crick $\mathrm{C73\!\rightarrow\!G}$ ($5{,}500~\mathrm{M^{-1}s^{-1}}$) over mismatched $\mathrm{A73\!\rightarrow\!G}$ ($108~\mathrm{M^{-1}s^{-1}}$) by $50.9\times$. Table~\ref{tab:gaps} lists the fold improvements separating the best live-parsed natural $3'\!\rightarrow\!5'$ TLP from each Millennium Problem \#11 target.
+
+\begin{table}[ht]
+\centering
+\caption{Fold gaps from the best natural $3'\!\rightarrow\!5'$ TLP to four $5'\!\rightarrow\!3'$ benchmarks (\texttt{[OBSERVED DATA]}).}
+\label{tab:gaps}
+\begin{tabular}{lrrr}
+\toprule
+Target Class & Speed Gap & Processivity Gap & Fidelity Gap \\
+\midrule
+DNAP & 735$\times$ & 8$\times$ & 333$\times$ \\
+RNAP & 2449$\times$ & 500$\times$ & 200$\times$ \\
+RT & 367$\times$ & 250$\times$ & 333$\times$ \\
+RdRP & 1469$\times$ & 1000$\times$ & 100$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig2_thg1_tlp_vs_four_class_kinetics.png}
+\caption{Live-parsed \texttt{ScThg1} termination switch (\texttt{PMC3985462}), speed--processivity atlas ($n=12$), and target fold gaps (\texttt{[OBSERVED DATA]}).}
+\label{fig:fig2}
+\end{figure}
+
+\section{16-PDB Two-Metal-Ion Active-Site Audit (\texttt{[OBSERVED DATA]})}
+Sixteen RCSB crystal structures (8 $3'\!\rightarrow\!5'$ Thg1/TLP; 8 $5'\!\rightarrow\!3'$ four-class polymerases) were audited for catalytic metal separation, coordinating acidic residues, engineered mutation annotations, non-catalytic $\mathrm{Ca^{2+}}$ traps, and sugar-gate distance from the nearest side-chain heavy atom to NTP $\mathrm{C2'}$ (Table~\ref{tab:pdbs}, Figure~\ref{fig:fig3}). Among holo structures ($n=8$ vs.\ $n=7$; \texttt{4MH8} is apo), mean inter-metal spacing is $3.58 \pm 0.62$~\AA{} for $3'\!\rightarrow\!5'$ Thg1/TLP and $3.52 \pm 0.57$~\AA{} for $5'\!\rightarrow\!3'$ polymerases ($\Delta = +0.06$~\AA{}, Mann--Whitney $p=0.867$). Automated hygiene flags identified engineered mutations on \texttt{1RTD} and \texttt{4MH8} and a non-catalytic $\mathrm{Ca^{2+}}$ trap on \texttt{3IAY}.
+
+\begin{table}[ht]
+\centering
+\caption{Sixteen audited PDB active-site complexes (\texttt{[OBSERVED DATA]}).}
+\label{tab:pdbs}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllrrr}
+\toprule
+PDB & Dir. & Complex & $d(\mathrm{MeA}\!-\!\mathrm{MeB})$ (\AA) & $\mathrm{C2'}$ Gate (\AA) & Mut. Count \\
+\midrule
+\texttt{3OTB} & 3'->5' & Human Thg1 + dGTP & 4.28 & 3.93 & 0 \\
+\texttt{3WBZ} & 3'->5' & C. albicans Thg1 + ATP & 3.03 & 3.79 & 0 \\
+\texttt{3WC0} & 3'->5' & C. albicans Thg1 + GTP & 3.47 & 4.38 & 0 \\
+\texttt{5XOX} & 3'->5' & S. cerevisiae Thg1 + GTP & 4.66 & 4.10 & 0 \\
+\texttt{4KGK} & 3'->5' & BtTLP + GTP & 3.27 & 4.88 & 0 \\
+\texttt{4KGM} & 3'->5' & BtTLP + ATP & 2.84 & 4.37 & 0 \\
+\texttt{5AXL} & 3'->5' & Archaeal TLP + GTP & 3.41 & 4.68 & 0 \\
+\texttt{5AXN} & 3'->5' & Archaeal TLP + tRNA + GDPNP & 3.65 & 5.27 & 0 \\
+\texttt{3KTQ} & 5'->3' & Taq DNAP + dCTP & 3.78 & 3.01 & 0 \\
+\texttt{1T7P} & 5'->3' & T7 DNAP + ddGTP & 3.70 & 3.14 & 0 \\
+\texttt{3IAY} & 5'->3' & Pol delta + dCTP (Ca trap) & 3.70 & 3.43 & 0 \\
+\texttt{1S76} & 5'->3' & T7 RNAP + AMPcPP & 2.70 & 3.87 & 0 \\
+\texttt{1RTD} & 5'->3' & HIV-1 RT + TTP & 2.72 & 2.99 & 3 \\
+\texttt{4MH8} & 5'->3' & M-MLV RT (apo) & -- & -- & 1 \\
+\texttt{1HI0} & 5'->3' & Phi6 RdRP + GTP & 4.00 & 4.17 & 0 \\
+\texttt{6T0V} & 5'->3' & Flu A PB1 RdRP + UTP & 4.01 & 4.00 & 0 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.94\textwidth]{../figures/fig3_pdb16_twometal_roleswap_geometry.png}
+\caption{Inter-metal spacing invariance (Theorem~6) and sugar-gate proximity across 16 audited PDB structures (\texttt{[OBSERVED DATA]}).}
+\label{fig:fig3}
+\end{figure}
+
+\section{Polymerase DMS Radial Tolerance (\texttt{[OBSERVED DATA]})}
+Analysis of 31,098 combined DMS rows (15,918 Influenza~A \texttt{PB1DMS} plus 15,180 \texttt{PB2-DMS} control rows) mapped 11,557 clean missense substitutions to \texttt{7NHX} chain~\texttt{B} (714/726 = 98.35\% wild-type identity). Consistent with Theorem~8, viability increases monotonically outward from the catalytic core (Table~\ref{tab:shells}, Figure~\ref{fig:fig4}). Site-level Spearman correlation with distance $r_{\min}$ is $\rho = +0.1653$ ($p=7.54\times 10^{-6}$, $n=726$); after residualizing on burial, $\rho = +0.1209$ ($p=1.09\times 10^{-3}$), exceeding the $200\times$ coordinate-permutation null ($p_{95}=0.0569$, empirical $p=0.0050$). Five-fold cross-validated $R^2$ rises from $0.0180$ (hydrophobicity only) to $0.0271$ ($+$burial) to $0.0359$ ($+r_{\min}$).
+
+\begin{table}[ht]
+\centering
+\caption{Zero-refit radial shell stratification of \texttt{PB1DMS} mapped to \texttt{7NHX} chain~\texttt{B} (\texttt{[OBSERVED DATA]}).}
+\label{tab:shells}
+\begin{tabular}{lrrrrr}
+\toprule
+Shell & Variants & Sites & Median Fit. & Viable ($\ge -0.5$) & Buried \\
+\midrule
+\texttt{inner\_core\_lt\_8A} & 632 & 41 & -1.747 & 2.1\% & 23.4\% \\
+\texttt{reprog\_shell\_8\_to\_15A} & 1,425 & 89 & -1.704 & 7.4\% & 32.9\% \\
+\texttt{mid\_scaffold\_15\_to\_25A} & 3,667 & 228 & -1.590 & 10.4\% & 17.4\% \\
+\texttt{peripheral\_gt\_25A} & 5,833 & 368 & -1.493 & 14.0\% & 9.1\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig4_polymerase_dms_radial_reprogrammability.png}
+\caption{Radial mutational tolerance across 31{,}098 combined DMS rows (\texttt{PB1} + \texttt{PB2} control; \texttt{[OBSERVED DATA]}).}
+\label{fig:fig4}
+\end{figure}
+
+\section{Four-Class Engineering Blueprint (\texttt{[EXPLORATORY SIMULATION]})}
+A 2,000-draw Monte Carlo ensemble evaluated three architectures across all four Millennium Problem \#11 classes (Table~\ref{tab:arch}, Figure~\ref{fig:fig5}): native TLPs (Architecture~A), monomer-activated $3'\!$-NTP tail growth (Architecture~B), and engineered TLPs incorporating a sliding clamp, suppressed $k_{\mathrm{pyro}}$, and ATP adenylylation rescue (Architecture~C). Only Architecture~C reaches non-zero joint pass rates across all four classes in the exploratory model. Table~\ref{tab:lib} summarizes Theorem~10 library sizes required to recover all four functional classes jointly.
+
+\begin{table}[ht]
+\centering
+\caption{Simulated joint pass rates (speed $\wedge$ processivity $\wedge$ fidelity; \texttt{[EXPLORATORY SIMULATION]}).}
+\label{tab:arch}
+\begin{tabular}{lrrr}
+\toprule
+Target Class & Arch.~A (Native) & Arch.~B ($3'\!$-NTP) & Arch.~C (Eng.\ TLP) \\
+\midrule
+3'->5' DNAP (Taq) & 0.0\% & 0.0\% & 63.1\% \\
+3'->5' RNAP (T7) & 0.0\% & 0.0\% & 13.1\% \\
+3'->5' RT (M-MLV) & 0.0\% & 0.0\% & 62.6\% \\
+3'->5' RdRP (Phi6) & 0.0\% & 0.0\% & 68.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Minimum screening complexity $M_{\min}$ to recover all four classes jointly (Theorem~10; \texttt{[CONDITIONAL MATH]}).}
+\label{tab:lib}
+\begin{tabular}{lrr}
+\toprule
+Per-Variant Hit Rate $p_{\mathrm{hit}}$ & 90\% Confidence & 95\% Confidence \\
+\midrule
+$10^{-2}$ & 364 & 435 \\
+$10^{-3}$ & 3,648 & 4,361 \\
+$10^{-4}$ & 36,497 & 43,627 \\
+$10^{-5}$ & 364,979 & 436,288 \\
+$10^{-6}$ & 3,649,802 & 4,362,893 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig5_millennium11_four_class_blueprint.png}
+\caption{Exploratory architecture pass rates, Theorem~7 sugar-gate burden at $37^\circ$C, and Theorem~10 library complexity (\texttt{[EXPLORATORY SIMULATION]}).}
+\label{fig:fig5}
+\end{figure}
+
+\FloatBarrier
+\section{Limitations and Experimental Controls}
+Three principal limitations remain. First, no wet-lab enzyme variants were synthesized or assayed; exploratory pass rates for Architecture~C depend on achieving clamp coupling and suppressed off-pathway hydrolysis experimentally. Second, live-parsed \texttt{ScThg1} termination-switch measurements (\texttt{PMC3985462}) span $n=4$ mismatched and $n=2$ Watson--Crick pairs ($p=0.067$). Third, alternative $3'\!$-rNTP monomers eliminate $5'$-PPP hydrolysis conceptually but incur RNA $2',3'$-cyclization decay and altered nucleophile $\mathrm{p}K_a$. Experimental follow-up should apply the four Theorem~10 artifact controls: $3'$-dideoxy/inverted-dT blocked templates, CIP-dephosphorylated $5'$-OH primer controls, direct polarity sequencing by $5'$-$\alpha$-$^{32}\mathrm{P}$ or LC-MS/MS, and non-hydrolyzable ATP analog separation.
+
+\begin{thebibliography}{9}
+\bibitem{pmc11404450} Live EuropePMC dataset \texttt{PMC11404450}: Thg1/TLP duplex binding and multi-nucleotide $3'\!\rightarrow\!5'$ kinetics.
+\bibitem{pmc3985462} Live EuropePMC dataset \texttt{PMC3985462}: \texttt{ScThg1} pyrophosphorolysis versus addition rate switch ($k_{\mathrm{ppr}}/k_{\mathrm{add}}$).
+\bibitem{pmc3061083} Live EuropePMC dataset \texttt{PMC3061083}: \texttt{yThg1} and \texttt{BtTLP} steady-state Watson--Crick discrimination.
+\bibitem{pmc3701042} Live EuropePMC dataset \texttt{PMC3701042}: \texttt{BtTLP} $5'$-end activation kinetics.
+\bibitem{li2023} Li et al.\ (2023), Influenza~A PB1 polymerase deep mutational scanning (\texttt{YuanLiUmich/PB1DMS}), \textit{J.\ Virol.}
+\bibitem{soh2019} Soh et al.\ (2019), Influenza~A PB2 deep mutational scanning (\texttt{jbloomlab/PB2-DMS}), \textit{eLife}.
+\end{thebibliography}
+
+\end{document}
