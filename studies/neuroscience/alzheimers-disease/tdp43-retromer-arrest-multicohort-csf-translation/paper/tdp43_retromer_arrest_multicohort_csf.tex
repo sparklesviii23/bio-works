@@ -1,0 +1,91 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.62in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{caption}
+\captionsetup{font=footnotesize,labelfont=bf}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black}
+
+\title{\textbf{Bulk-Transcriptomic Identifiability of Neuronal TDP-43 (LATE) and Retromer (VPS35/VPS29) Arrest Across 1,225 Human Cortical Profiles and Living CSF Proteomics}}
+\author{Theoretical Computational Biology Study (Public-Data Reanalysis)}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Nuclear TDP-43 loss (LATE-NC) triggers cryptic splicing of \textit{STMN2}/\textit{UNC13A} and alternative polyadenylation (APA) of the retromer complex (\textit{VPS35}/\textit{VPS29}), offering a plausible axonal mechanism behind partial responses in late-onset Alzheimer's disease (AD) anti-amyloid trials. This study evaluates whether a directional gene-expression signature frozen strictly on three independent human neuron \textit{TARDBP}-depletion datasets (\texttt{GSE252892}, \texttt{GSE121569}, \texttt{GSE122069}) isolates an occult AD arrest stratum across four bulk cortical cohorts (1,225 profiles; 1,136 unique donors after deduplicating 89 shared Banner Brain Bank donors), and audits detectability of TDP-43/retromer proxies in two 2026 human cerebrospinal fluid (CSF) mass-spectrometry cohorts (\texttt{PMC13071172}; \texttt{PMC13846432}, $n=1,104$). \textbf{[OBSERVED DATA]} In paired human postmortem FACS-sorted \textit{NeuN+} neuronal nuclei (\texttt{GSE126542}, $n=5$ donor pairs), the frozen \texttt{S\_core} signature separates TDP-43-negative nuclei in 5/5 donors ($p=0.028$), while \texttt{PMC12768243} FTLD-TDP tissue confirms \textit{VPS35} APA correlates with \textit{STMN2}-CE ($r=+0.247$, $p=3.29e-04$) and \textit{VPS35}/\textit{VPS29} proteins co-deplete ($r=+0.706$, $p=1.98e-24$). In bulk AD cortex, however, strong unadjusted signals ($g=+0.53$ to $+1.17$) collapse after pan-neuronal/pan-synaptic residualization: \texttt{GSE33000} prefrontal cortex shrinks to $g=+0.18$ (below 157 Huntington's disease controls, $g=+0.45$), and fusiform/temporal cohorts invert sign ($g=-0.53$ to $-0.30$), detecting only 50/649 (7.7\%, excess +2.6\% above 5\% control baseline) with poor duplicate-donor classification agreement ($\kappa=+0.181$). Untargeted CSF mass spectrometry detects \textit{VPS35}/\textit{STMN2}/\textit{UNC13A} at 0.0--1.3\%, while secreted synaptic-vesicle markers (\textit{NPTX2}, \textit{VGF}) decline across AD, FTD, and DLB alike. \textbf{[CONDITIONAL MATH]} Non-circular partial-identification bounds map the bulk-RNA-detected fraction (2.6--7.7\%) versus neuropathological LATE-NC prevalence (25--40\%) to distinct Phase 3 efficacy ceilings, indicating that cryptic-peptide and APA-resolved assays remain essential for living patient stratification.
+\end{abstract}
+
+\noindent\textbf{Verification Statement \& Scope.} Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology. This work represents theoretical modeling and public-data reanalysis, not medical advice or clinical dosing guidance.
+
+\section{Causal Human Neuron Anchor and Positive Controls}
+Three independent human neuronal \textit{TARDBP}-depletion datasets served strictly as causal discovery anchors with zero exposure to AD or HD brains: \texttt{GSE252892} (Day-7 NGN2 iNeurons, $n=3$ vs $3$), \texttt{GSE121569} (hESC-derived motor neurons, $n=6$ vs $6$), and \texttt{GSE122069} (SH-SY5Y neural cells, $n=7$ knockdown vs $3$ control). \textbf{[OBSERVED DATA]} All three verified strong \textit{TARDBP} depletion ($g=-5.09$, $-5.71$, $-1.80$). Meta-analytic depletion was led by \textit{RANBP1} ($g=-2.90$), \textit{UNC13B} ($-2.41$), \textit{STMN2} ($-2.36$), \textit{SORT1} ($-2.35$), \textit{PFKP} ($-2.25$), \textit{ELAVL3} ($-2.04$), and \textit{UNC13A} ($-1.10$). Frozen directional weights were evaluated zero-refit on paired human postmortem FACS-sorted \textit{NeuN+} neuronal nuclei (\texttt{GSE126542}, $n=5$ complete pairs). \texttt{S\_core} ranked TDP-43-negative nuclei above matched TDP-43-positive nuclei in 5/5 donors (paired $p=0.028$, AUC $= 0.64$), while \texttt{S\_core\_depleted} showed 4/5 ($p=0.114$) and total retromer-triad mRNA (\textit{VPS35}/\textit{VPS29}/\textit{VPS26B}) showed no depletion (2/5, $p=0.632$). In \texttt{PMC12768243} postmortem FTLD-TDP tissue, \textit{VPS35} APA correlated positively with \textit{STMN2}-CE ($r=+0.247$, $p=3.29e-04$, $n=208$), and \textit{VPS35} protein co-depleted tightly with \textit{VPS29} protein ($r=+0.706$, $p=1.98e-24$, $n=153$), confirming post-transcriptional APA/protein loss rather than bulk gene-level mRNA collapse (Fig.~\ref{fig:f1}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/F1_causal_tardbp_regulon_and_human_positive_control.pdf}
+\caption{\textbf{[OBSERVED DATA]} Causal human neuron \textit{TARDBP}-depletion regulon and postmortem positive controls with zero exposure to AD or HD brains. (A) Gene-level Hedges' $g$ across three independent knockdown labs (\texttt{GSE252892}, \texttt{GSE121569}, \texttt{GSE122069}). (B) Paired FACS-sorted human cortical neuronal nuclei (\texttt{GSE126542}, $n=5$ complete donor pairs). (C) Direct postmortem FTLD-TDP retromer protein co-loss (\texttt{PMC12768243}).}
+\label{fig:f1}
+\end{figure*}
+
+\section{Blind Multi-Region Human Holdout and Negative Tests}
+Frozen weights from Module 1 were projected zero-refit onto four public cortical cohorts totaling 1,225 profiles: \texttt{GSE33000} (PFC, $n=624$: 310 AD, 157 HD, 157 Ctrl), \texttt{GSE125583} (FG, $n=289$: 219 AD, 70 Ctrl), \texttt{GSE132903} (MTG, $n=195$: 97 AD, 98 Ctrl), and \texttt{GSE95587} (FG, $n=117$: 84 AD, 33 Ctrl). Programmatic audit identified exactly 89 Banner Brain Bank donor \texttt{caseid}s shared between \texttt{GSE125583} and \texttt{GSE95587}, yielding 1,136 unique donors. Every cohort was residualized by OLS against pan-neuronal/pan-synaptic markers (\textit{RBFOX3}, \textit{ENO2}, \textit{MAP2}, \textit{SNAP25}, \textit{SYP}), age, and sex, then benchmarked against 1,000 unrestricted background gene sets and 1,000 neuron-enriched random gene sets drawn from 400 shared genes.
+
+\textbf{[OBSERVED DATA]} Table~\ref{tab:cohorts} summarizes the central negative test. Before residualization, every AD cohort exhibited a large apparent arrest score ($g=+0.53$ to $+1.17$), reflecting massive pan-neuronal loss ($N_{\text{idx}}$ $g=-1.42$ in PFC, $-1.12$ in MTG, $-0.76$ in FG). After residualization, \texttt{GSE33000} AD shrank to $g=+0.18$ ($p=0.052$; random-bg $p=0.576$; neuron-bg $p=0.833$), whereas the 157 HD non-AD negative-control brains scored higher ($g=+0.45$, 18.5\% above Ctrl p95). All three temporal/fusiform AD cohorts inverted sign ($g=-0.53$, $-0.30$, $-0.46$; \texttt{GSE95587} remained $g=-0.56$ after adding RIN and PMI). Similarly, Braak stage correlated negatively with residualized \texttt{S\_core\_depleted} in both \texttt{GSE125583} ($\rho=-0.25$, $p=2.52e-05$) and \texttt{GSE95587} ($\rho=-0.25$, $p=0.007$), because while \textit{STMN2}, \textit{UNC13A}, and \textit{ACTL6B} dipped modestly below \textit{SNAP25}/\textit{SYP} in FG, ubiquitous/stress-responsive members (\textit{ELAVL3}, \textit{HDGFL2}, \textit{VPS35}, \textit{VPS29}, \textit{SORT1}, \textit{CTSD}, \textit{TARDBP}) rose relatively (Fig.~\ref{fig:f2}).
+
+\begin{table*}[t]
+\centering
+\caption{Zero-refit multi-cohort holdout performance of frozen \texttt{S\_core\_depleted} across four human brain banks (1,136 unique donors).}
+\label{tab:cohorts}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Cohort (Region) & AD / HD / Ctrl & Raw $g$ & Resid $g$ & Welch $p$ & Rand-bg $p$ & Neu-bg $p$ & AD $>$ Ctrl p95 & GMM $\Delta$BIC & HD Resid $g$ ($>$p95) \\
+\midrule
+\texttt{GSE33000} (PFC) & 310 / 157 / 157 & +1.17 & +0.18 & 0.052 & 0.576 & 0.833 & 11.6\% & -6.7 & +0.45 (18.5\%) \\
+\texttt{GSE125583} (FG) & 219 / 0 / 70 & +0.53 & -0.53 & 1.19e-04 & 0.050 & 0.015 & 3.2\% & +3.8 & --- \\
+\texttt{GSE132903} (MTG) & 97 / 0 / 98 & +0.65 & -0.30 & 0.036 & 0.327 & 0.274 & 5.2\% & +6.8 & --- \\
+\texttt{GSE95587} (FG) & 84 / 0 / 33 & +0.56 & -0.46 & 0.014 & 0.154 & 0.014 & 4.8\% & +5.4 & --- \\
+\midrule
+Deduplicated Pool & 649 / 0 / 330 & --- & -0.17 & --- & --- & --- & 7.7\% & --- & Wilson 95\% [5.9, 10.0]\% \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/F2_multicohort_ad_vs_hd_residualized.pdf}
+\caption{\textbf{[OBSERVED DATA]} Multi-region holdout and red-team controls. (A) Raw vs pan-neuronal/age/sex-residualized \texttt{S\_core\_depleted} across four AD cohorts and 157 HD controls. (B) Two-tier 1,000$\times$ permutation null benchmarks. (C) Technical reproducibility on the 89 Banner donors independently profiled in \texttt{GSE125583} and \texttt{GSE95587} ($r_{\text{raw}}=+0.91$ vs $r_{\text{resid}}=+0.49$, $\kappa=+0.18$).}
+\label{fig:f2}
+\end{figure*}
+
+Across the 649 unique deduplicated AD donors, 50/649 (7.7\%, excess +2.6\% above the 5\% control cutoff) exceeded Ctrl p95. Comparing 1-component vs 2-component Gaussian mixture models showed no discrete bimodality in \texttt{GSE125583} ($\Delta\text{BIC}=+3.8$), \texttt{GSE132903} ($+6.8$), or \texttt{GSE95587} ($+5.4$), while \texttt{GSE33000} exhibited modest non-normality ($-6.7$; Fig.~\ref{fig:f3}). Paired technical reproducibility across the 89 shared Banner donors dropped sharply after residualization (\texttt{S\_core\_depleted}: $r_{\text{raw}}=+0.909 \to r_{\text{resid}}=+0.492$, $\kappa=+0.181$; \texttt{S\_retromer\_triad}: $\kappa=-0.047$).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/F3_occult_stratum_gmm_and_retromer_coupling.pdf}
+\caption{\textbf{[OBSERVED DATA]} Residualized distribution, deduplicated prevalence, and core-retromer coupling. (A) \texttt{GSE33000} PFC histograms with Ctrl p95 cutoff and AD 2-vs-1 GMM $\Delta$BIC. (B) Control-anchored exceedance rates across AD cohorts, deduplicated pool, and HD negative control relative to the 25--40\% neuropathological LATE range. (C) Residualized \texttt{S\_core\_depleted} vs \texttt{S\_retromer\_triad} inside \texttt{GSE125583} AD donors.}
+\label{fig:f3}
+\end{figure*}
+
+\section{Living CSF Mass Spectrometry and Trial Ceiling Bounds}
+\textbf{[OBSERVED DATA]} Auditing \texttt{PMC13071172} (Discovery, Replication 1, Replication 2) and \texttt{PMC13846432} ($n=1,104$ ADNI TMT-MS) exposed near-total blind spots for direct TDP-43/retromer effectors: \textit{VPS35} (0.0--0.9\%), \textit{STMN2} (0.0--1.3\%), \textit{VPS26B} (0.0\%), \textit{UNC13A} (0.0\%), and \textit{TARDBP} (0.0\%) are absent or unquantifiable in untargeted CSF MS; \textit{VPS29} appears in ADNI TMT-MS but is flat in symptomatic AD (std coef $= +0.002$, $p=0.957$). Secreted synaptic-vesicle proteins decline non-specifically across AD, FTD, and DLB (\texttt{PMC13071172} Rep1: \textit{NPTX2} FTD $z=-2.76$, AD $-2.90$, DLB $-4.09$; \textit{VGF} DLB $-5.11$). Endolysosomal and myeloid markers shift lower in FTD relative to AD (\textit{SPP1} $z=-2.21$, \textit{LAMP2} $-1.48$, \textit{SORT1} $-1.33$, \textit{CTSL} $-1.11$). In ADNI ($n=1,104$), injury/shedding proteins surge early in asymptomatic AD (\textit{YWHAG} $+0.377$, \textit{GAP43} $+0.337$, \textit{MAPT} $+0.251$), whereas dense-core/synaptic secretion declines predominantly at symptomatic stages (\textit{NPTX2} $+0.020 \to -0.268$; \textit{VGF} $+0.049 \to -0.206$; Fig.~\ref{fig:f4}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/F4_csf_proteomics_and_trial_ceiling.pdf}
+\caption{\textbf{[OBSERVED DATA]} + \textbf{[CONDITIONAL MATH]} Living human CSF MS proxies and non-circular Phase 3 efficacy ceiling. (A) \texttt{PMC13071172} Replication 1 standardized differences vs SCD. (B) \texttt{PMC13846432} ADNI ($n=1,104$) TMT-MS divergence between asymptomatic and symptomatic AD. (C) 500-draw $\pm35\%$ Monte Carlo ceiling curve under $E_{\text{obs}} = \rho_{\text{pure}}[1 - \pi_{\text{TDP}}(1-\alpha_{\text{res}})]$ without calibrating parameters to trial outcomes.}
+\label{fig:f4}
+\end{figure*}
+
+\textbf{[CONDITIONAL MATH]} + \textbf{[EXPLORATORY SIMULATION]} For counterfactual efficacy $\rho_{\text{pure}}$ in pure A$\beta$/tau AD and residual responsiveness $\alpha_{\text{res}}$ within TDP-43-arrested strata, observed trial slowing satisfies $E_{\text{obs}} = \rho_{\text{pure}}[1 - \pi_{\text{TDP}}(1-\alpha_{\text{res}})]$. Using a seeded 500-draw $\pm35\%$ Monte Carlo ensemble around non-circular priors ($\rho_{\text{pure}}=0.45$, $\alpha_{\text{res}}=0.15$), the bulk-RNA-detected fraction (2.6--7.7\%) predicts median slowing of 40.7--42.7\% (sample-size ratio 0.91--0.97$\times$). Under neuropathological LATE-NC prevalence (25--40\%), median slowing compresses to 28.7--34.3\% (5th--95th MC [20.1, 46.6]\%), and pre-enrollment exclusion with a hypothetical cryptic-peptide assay ($\text{Se}=0.75$, $\text{Sp}=0.85$) lowers required trial sample size to 0.59--0.73$\times$.
+
+\section{Limitations and Translational Implications}
+Bulk gene-level RNA-seq cannot detect cryptic exon inclusions (\textit{STMN2}-CE, \textit{UNC13A}-CE, \textit{HDGFL2}-CE) or 3'UTR APA shifts (\textit{VPS35}), and pan-neuronal residualization cannot distinguish cell-type-specific loss in rare vulnerable neurons from glial upregulation of shared transcripts. Untargeted CSF mass spectrometry remains blind to direct intracellular TDP-43/retromer arrest. Consequently, future clinical trial stratification requires targeted cryptic-peptide immunoassays, splice-junction RNA diagnostics, or seed-amplification assays validated prospectively against autopsy LATE-NC staging.
+
+\end{document}

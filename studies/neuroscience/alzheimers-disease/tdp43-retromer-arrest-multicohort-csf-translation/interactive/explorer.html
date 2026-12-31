@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TDP-43 &amp; Retromer Arrest Across 1,136 Human Donors and CSF MS</title>
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#cbd5e1; --teal:#0f766e; --crimson:#b91c1c; --navy:#14213d; --amber:#b45309; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.45; }
+  header { background:var(--navy); color:#fff; padding:20px 24px; }
+  header h1 { margin:0 0 6px; font-size:20px; }
+  header p { margin:0; font-size:12.5px; color:#cbd5e1; }
+  main { max-width:1180px; margin:18px auto; padding:0 16px 40px; display:grid; gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+  .card h2 { margin:0 0 8px; font-size:15px; color:var(--navy); }
+  .note { font-size:12px; color:var(--muted); margin:0 0 10px; }
+  .grid4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; }
+  .kpi { background:#f1f5f9; border-radius:8px; padding:10px 12px; }
+  .kpi .lbl { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
+  .kpi .val { font-size:20px; font-weight:700; color:var(--navy); margin-top:2px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th, td { padding:6px 8px; border-bottom:1px solid #e2e8f0; text-align:right; }
+  th:first-child, td:first-child { text-align:left; }
+  th { background:#f1f5f9; color:var(--navy); font-weight:600; }
+  .controls { display:flex; flex-wrap:wrap; gap:18px; align-items:center; margin-bottom:10px; font-size:12.5px; }
+  .controls label { display:flex; flex-direction:column; gap:4px; min-width:185px; }
+  .bar-row { display:grid; grid-template-columns:92px 1fr 78px; gap:8px; align-items:center; margin:4px 0; font-size:12px; }
+  .bar-track { position:relative; height:14px; background:#e2e8f0; border-radius:4px; overflow:hidden; }
+  .bar-fill { position:absolute; top:0; height:100%; }
+  .tag { display:inline-block; font-size:10.5px; padding:2px 6px; border-radius:4px; font-weight:600; background:#e0f2fe; color:#075985; margin-right:6px; }
+  .tag.warn { background:#fef3c7; color:#92400e; }
+</style>
+</head>
+<body>
+<header>
+  <h1>TDP-43 (LATE) &amp; Retromer (VPS35/VPS29) Arrest: 1,225 Profiles (1,136 Unique Donors) &amp; Living CSF Proteomics</h1>
+  <p>Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology. Not medical advice or clinical dosing guidance.</p>
+</header>
+<main>
+  <section class="card">
+    <div class="grid4" id="kpi-grid"></div>
+  </section>
+  <section class="card">
+    <h2><span class="tag">[OBSERVED DATA]</span>Multi-Cohort Holdout: Raw vs Neuron-Residualized S_core_depleted</h2>
+    <p class="note">Frozen weights trained strictly on GSE252892, GSE121569, and GSE122069 (zero AD/HD exposure). Pan-neuronal residualization removes RBFOX3, ENO2, MAP2, SNAP25, SYP, age, and sex.</p>
+    <table>
+      <thead><tr><th>Cohort (Region)</th><th>AD / HD / Ctrl</th><th>Raw g</th><th>Resid g</th><th>Welch p</th><th>Rand-bg p</th><th>Neuron-bg p</th><th>AD &gt; Ctrl p95</th><th>GMM &Delta;BIC</th><th>HD Resid g</th></tr></thead>
+      <tbody id="cohort-body"></tbody>
+    </table>
+  </section>
+  <section class="card">
+    <h2><span class="tag">[OBSERVED DATA]</span>ADNI Living CSF TMT-MS (n = 1,104, PMC13846432): Asymptomatic vs Symptomatic AD</h2>
+    <p class="note">Direct intracellular TDP-43/retromer effectors (VPS35, STMN2, UNC13A, TARDBP) are 0.0&ndash;1.3% detectable in untargeted CSF MS (PMC13071172). Bars show standardized TMT-MS coefficient in symptomatic MCI/AD vs AT&minus; controls.</p>
+    <div id="csf-bars"></div>
+  </section>
+  <section class="card">
+    <h2><span class="tag warn">[CONDITIONAL MATH]</span>Interactive Phase 3 Anti-Amyloid Efficacy Ceiling Explorer</h2>
+    <p class="note">Algebraic identity: E_obs = rho_pure &times; [1 &minus; pi_TDP &times; (1 &minus; alpha_res)]. Parameters are adjusted independently without calibrating to clinical trial outcomes.</p>
+    <div class="controls">
+      <label>Occult TDP-43 fraction (&pi;<sub>TDP</sub>): <strong id="lbl-pi">32.5%</strong>
+        <input id="sl-pi" type="range" min="0" max="55" step="0.5" value="32.5"/></label>
+      <label>Pure A&beta;+tau efficacy (&rho;<sub>pure</sub>): <strong id="lbl-rho">45%</strong>
+        <input id="sl-rho" type="range" min="20" max="70" step="1" value="45"/></label>
+      <label>Residual response (&alpha;<sub>res</sub>): <strong id="lbl-alpha">15%</strong>
+        <input id="sl-alpha" type="range" min="0" max="60" step="1" value="15"/></label>
+      <label>Assay Sensitivity (Se): <strong id="lbl-se">75%</strong>
+        <input id="sl-se" type="range" min="40" max="98" step="1" value="75"/></label>
+      <label>Assay Specificity (Sp): <strong id="lbl-sp">85%</strong>
+        <input id="sl-sp" type="range" min="60" max="99" step="1" value="85"/></label>
+    </div>
+    <div class="grid4" id="sim-out"></div>
+  </section>
+</main>
+<script>
+const D = {"m1_summary": {"tardbp_qc": {"GSE252892_g": -5.08905247097373, "GSE121569_g": -5.706441991103442, "GSE122069_g": -1.795885619566006}, "genes": {"AARS1": {"group": "core", "meta_g": 0.196, "g252": 0.12, "g121": -0.37, "g122": 0.84}, "ACTL6B": {"group": "core", "meta_g": -0.73, "g252": -10.24, "g121": 0.21, "g122": 0.6}, "AGRN": {"group": "core", "meta_g": -0.645, "g252": -3.44, "g121": 0.77, "g122": 0.29}, "ATXN1": {"group": "core", "meta_g": 0.226, "g252": 1.17, "g121": -0.18, "g122": -0.31}, "CAMK2B": {"group": "core", "meta_g": -1.179, "g252": -11.71, "g121": -0.88, "g122": 0.34}, "CELF5": {"group": "core", "meta_g": -0.851, "g252": -7.18, "g121": -0.04, "g122": 0.49}, "CTSD": {"group": "retromer_apa", "meta_g": -1.18, "g252": -8.96, "g121": -0.95, "g122": 0.41}, "CYFIP2": {"group": "core", "meta_g": 0.619, "g252": 2.71, "g121": -0.91, "g122": 0.06}, "ELAVL3": {"group": "core", "meta_g": -2.045, "g252": -11.65, "g121": -2.59, "g122": -0.54}, "ELK1": {"group": "retromer_apa", "meta_g": 1.499, "g252": 25.05, "g121": 1.2, "g122": 0.29}, "EPB41L4A": {"group": "core", "meta_g": 1.115, "g252": 3.43, "g121": 0.35, "g122": -0.0}, "HDGFL2": {"group": "core", "meta_g": -0.03, "g252": 1.88, "g121": -1.31, "g122": -0.65}, "KALRN": {"group": "core", "meta_g": -0.77, "g252": -1.6, "g121": -0.45, "g122": -0.26}, "KCNQ2": {"group": "core", "meta_g": 1.262, "g252": 4.27, "g121": 0.41, "g122": 0.38}, "PFKP": {"group": "core", "meta_g": -2.247, "g252": -4.26, "g121": -5.83, "g122": -0.74}, "RANBP1": {"group": "core", "meta_g": -2.9, "g252": -9.65, "g121": -3.93, "g122": -2.7}, "RAP1GAP": {"group": "core", "meta_g": -1.622, "g252": -5.26, "g121": -2.01, "g122": 0.15}, "SFPQ": {"group": "retromer_apa", "meta_g": -1.743, "g252": -2.62, "g121": 0.39, "g122": -4.98}, "SNX1": {"group": "retromer_apa", "meta_g": 0.79, "g252": 2.81, "g121": 0.43, "g122": -0.87}, "SNX2": {"group": "retromer_apa", "meta_g": 0.479, "g252": 16.27, "g121": -1.11, "g122": -0.45}, "SNX27": {"group": "retromer_apa", "meta_g": -0.187, "g252": 0.36, "g121": 0.38, "g122": -1.3}, "SORT1": {"group": "retromer_apa", "meta_g": -2.346, "g252": -9.74, "g121": -1.04, "g122": -3.14}, "STMN2": {"group": "core", "meta_g": -2.361, "g252": -37.94, "g121": -8.2, "g122": -1.08}, "TMEM106B": {"group": "retromer_apa", "meta_g": -1.696, "g252": -2.18, "g121": 0.09, "g122": -3.41}, "UNC13A": {"group": "core", "meta_g": -1.097, "g252": -23.2, "g121": -0.39, "g122": 0.1}, "UNC13B": {"group": "core", "meta_g": -2.412, "g252": -4.9, "g121": -2.9, "g122": -1.34}, "VPS26A": {"group": "retromer_apa", "meta_g": -1.258, "g252": -10.67, "g121": 0.53, "g122": -1.3}, "VPS26B": {"group": "retromer_apa", "meta_g": 1.155, "g252": 2.73, "g121": 0.28, "g122": 0.45}, "VPS29": {"group": "retromer_apa", "meta_g": -1.576, "g252": -4.62, "g121": -0.12, "g122": -1.61}, "VPS35": {"group": "retromer_apa", "meta_g": -0.234, "g252": 0.98, "g121": -0.33, "g122": -1.35}}, "facs": {"S_core": {"n_ok": 5, "n": 5, "p": 0.028062260801774108, "g": 0.138, "auc": 0.64}, "S_core_depleted": {"n_ok": 4, "n": 5, "p": 0.11421849396823189, "g": 0.095, "auc": 0.56}, "S_retromer": {"n_ok": 1, "n": 5, "p": 0.7593559522633142, "g": -0.017, "auc": 0.44}, "S_retromer_triad": {"n_ok": 2, "n": 5, "p": 0.6319565959210367, "g": -0.067, "auc": 0.52}, "S_joint": {"n_ok": 5, "n": 5, "p": 0.08736903273895283, "g": 0.067, "auc": 0.6}}}, "m2_cohorts": {"GSE33000": {"region": "PFC", "counts": {"AD": 310, "HD": 157, "Ctrl": 157}, "raw_g": 1.167, "resid_g": 0.18, "p_resid": 0.051682787679888126, "bg_p": 0.576, "neu_p": 0.833, "ad_p95": 11.6, "dbic": -6.7, "hd_resid_g": 0.45, "hd_p95": 18.5}, "GSE125583": {"region": "FG", "counts": {"AD": 219, "HD": 0, "Ctrl": 70}, "raw_g": 0.528, "resid_g": -0.53, "p_resid": 0.00011886705267248962, "bg_p": 0.05, "neu_p": 0.015, "ad_p95": 3.2, "dbic": 3.8, "hd_resid_g": null, "hd_p95": null}, "GSE132903": {"region": "MTG", "counts": {"AD": 97, "HD": 0, "Ctrl": 98}, "raw_g": 0.648, "resid_g": -0.302, "p_resid": 0.03605972117926801, "bg_p": 0.327, "neu_p": 0.274, "ad_p95": 5.2, "dbic": 6.8, "hd_resid_g": null, "hd_p95": null}, "GSE95587": {"region": "FG", "counts": {"AD": 84, "HD": 0, "Ctrl": 33}, "raw_g": 0.561, "resid_g": -0.459, "p_resid": 0.014074740561254991, "bg_p": 0.154, "neu_p": 0.014, "ad_p95": 4.8, "dbic": 5.4, "hd_resid_g": null, "hd_p95": null}}, "dedup": {"n_ad_unique": 649, "n_ctrl_unique": 330, "n_ad_gt_ctrl_p95": 50, "ad_frac_gt_ctrl_p95": 0.07704160246533127, "ad_frac_gt_ctrl_p95_wilson95": [0.058924602507980844, 0.1001361578307933], "ctrl_frac_gt_ctrl_p95": 0.051515151515151514, "excess_above_ctrl_p95": 0.02552645095017976, "ad_frac_gt_ctrl_1p645sd": 0.07395993836671803, "sample_weighted_mean_resid_g": -0.1697993930798636}, "banner": [{"score": "S_core_depleted", "n_shared": 89, "pearson_r_raw": 0.9089722008535178, "pearson_p_raw": 8.132331516432631e-35, "pearson_r_resid": 0.4921274026667444, "pearson_p_resid": 9.674006910952562e-07, "spearman_rho_resid": 0.515764385427307, "cohens_kappa_p95": 0.18134034165571755}, {"score": "S_retromer_triad", "n_shared": 89, "pearson_r_raw": 0.8810966371288469, "pearson_p_raw": 4.9242728667345576e-30, "pearson_r_resid": 0.5191056404302716, "pearson_p_resid": 1.868742401604635e-07, "spearman_rho_resid": 0.5692713653387812, "cohens_kappa_p95": -0.047058823529411306}], "csf_detect": {"VPS35": {"PMC13071172_disc_pct": 0.0, "PMC13071172_rep1_pct": 0.89, "PMC13071172_rep2_pct": 0.0, "PMC13846432_adni_tmt_present": false}, "VPS29": {"PMC13071172_disc_pct": 0.0, "PMC13071172_rep1_pct": 0.0, "PMC13071172_rep2_pct": 0.0, "PMC13846432_adni_tmt_present": true}, "VPS26B": {"PMC13071172_disc_pct": 0.0, "PMC13071172_rep1_pct": 0.0, "PMC13071172_rep2_pct": 0.0, "PMC13846432_adni_tmt_present": false}, "VPS26A": {"PMC13071172_disc_pct": 0.0, "PMC13071172_rep1_pct": 0.0, "PMC13071172_rep2_pct": 0.0, "PMC13846432_adni_tmt_present": false}, "STMN2": {"PMC13071172_disc_pct": 0.0, "PMC13071172_rep1_pct": 0.0, "PMC13071172_rep2_pct": 1.2820512820512822, "PMC13846432_adni_tmt_present": false}, "UNC13A": {"PMC13071172_disc_pct": 0.0, "PMC13071172_rep1_pct": 0.0, "PMC13071172_rep2_pct": 0.0, "PMC13846432_adni_tmt_present": false}, "TARDBP": {"PMC13071172_disc_pct": 0.0, "PMC13071172_rep1_pct": 0.0, "PMC13071172_rep2_pct": 0.0, "PMC13846432_adni_tmt_present": false}}, "adni": {"CHGB": {"asym": 0.05, "sym": -0.143, "sym_p": 0.000109272201882174}, "CTSD": {"asym": -0.087, "sym": -0.059, "sym_p": 0.1139876476668}, "CTSL": {"asym": -0.026, "sym": -0.096, "sym_p": 0.00953010403601996}, "GAP43": {"asym": 0.337, "sym": 0.34, "sym_p": 3.22173045587849e-21}, "MAPT": {"asym": 0.251, "sym": 0.434, "sym_p": 8.76609819201254e-35}, "NEFL": {"asym": 0.197, "sym": 0.452, "sym_p": 4.74100466282837e-38}, "NPTX2": {"asym": 0.02, "sym": -0.268, "sym_p": 2.06162086297046e-13}, "NRGN": {"asym": 0.156, "sym": 0.231, "sym_p": 3.83877420928444e-10}, "PCSK1N": {"asym": -0.066, "sym": -0.097, "sym_p": 0.00907496719250743}, "SCG2": {"asym": 0.092, "sym": -0.163, "sym_p": 9.6861950360221e-06}, "SORT1": {"asym": 0.077, "sym": -0.055, "sym_p": 0.139040482107964}, "SYT1": {"asym": 0.276, "sym": 0.228, "sym_p": 4.88394212445141e-10}, "VGF": {"asym": 0.049, "sym": -0.206, "sym_p": 2.02542606085218e-08}, "VPS29": {"asym": -0.084, "sym": 0.002, "sym_p": 0.956747382561574}, "YWHAG": {"asym": 0.377, "sym": 0.58, "sym_p": 1.07411343916974e-66}}};
+(function(){
+  const kpi = document.getElementById("kpi-grid");
+  const cards = [
+    ["Deduplicated AD > Ctrl p95", `${D.dedup.n_ad_gt_ctrl_p95}/${D.dedup.n_ad_unique} (${(D.dedup.ad_frac_gt_ctrl_p95*100).toFixed(1)}%)`],
+    ["Excess Above 5% Baseline", `${(D.dedup.excess_above_ctrl_p95*100 >= 0 ? "+" : "") + (D.dedup.excess_above_ctrl_p95*100).toFixed(1)}%`],
+    ["Banner Dup. r_raw / r_resid", `${D.banner[0].pearson_r_raw.toFixed(2)} / ${D.banner[0].pearson_r_resid.toFixed(2)}`],
+    ["Banner p95 Kappa", `${D.banner[0].cohens_kappa_p95.toFixed(3)}`],
+  ];
+  kpi.innerHTML = cards.map(([l,v])=>`<div class="kpi"><div class="lbl">${l}</div><div class="val">${v}</div></div>`).join("");
+
+  const tb = document.getElementById("cohort-body");
+  tb.innerHTML = Object.entries(D.m2_cohorts).map(([k,c])=>`<tr>
+    <td><strong>${k}</strong> (${c.region})</td>
+    <td>${c.counts.AD} / ${c.counts.HD} / ${c.counts.Ctrl}</td>
+    <td>${c.raw_g>=0?"+":""}${c.raw_g.toFixed(2)}</td>
+    <td><strong>${c.resid_g>=0?"+":""}${c.resid_g.toFixed(2)}</strong></td>
+    <td>${c.p_resid<0.001?c.p_resid.toExponential(1):c.p_resid.toFixed(3)}</td>
+    <td>${c.bg_p.toFixed(3)}</td>
+    <td>${c.neu_p.toFixed(3)}</td>
+    <td>${c.ad_p95.toFixed(1)}%</td>
+    <td>${c.dbic>=0?"+":""}${c.dbic.toFixed(1)}</td>
+    <td>${c.hd_resid_g===null?"&mdash;":(c.hd_resid_g>=0?"+":"")+c.hd_resid_g.toFixed(2)+" ("+c.hd_p95.toFixed(1)+"%)"}</td>
+  </tr>`).join("");
+
+  const cb = document.getElementById("csf-bars");
+  const keys = ["NPTX2","VGF","SCG2","CHGB","PCSK1N","CTSL","CTSD","SORT1","VPS29","SYT1","NRGN","GAP43","MAPT","NEFL","YWHAG"].filter(k=>D.adni[k]);
+  cb.innerHTML = keys.map(g=>{
+    const v = D.adni[g].sym;
+    const pct = Math.min(48, Math.abs(v)/0.65*48);
+    const left = v>=0 ? 50 : 50 - pct;
+    const col = v>=0 ? "#b91c1c" : "#0f766e";
+    return `<div class="bar-row"><div><strong>${g}</strong></div><div class="bar-track"><div class="bar-fill" style="left:${left}%;width:${pct}%;background:${col}"></div></div><div>${v>=0?"+":""}${v.toFixed(3)}</div></div>`;
+  }).join("");
+
+  function upd(){
+    const pi = parseFloat(document.getElementById("sl-pi").value)/100;
+    const rho = parseFloat(document.getElementById("sl-rho").value)/100;
+    const alpha = parseFloat(document.getElementById("sl-alpha").value)/100;
+    const se = parseFloat(document.getElementById("sl-se").value)/100;
+    const sp = parseFloat(document.getElementById("sl-sp").value)/100;
+    document.getElementById("lbl-pi").textContent = (pi*100).toFixed(1)+"%";
+    document.getElementById("lbl-rho").textContent = (rho*100).toFixed(0)+"%";
+    document.getElementById("lbl-alpha").textContent = (alpha*100).toFixed(0)+"%";
+    document.getElementById("lbl-se").textContent = (se*100).toFixed(0)+"%";
+    document.getElementById("lbl-sp").textContent = (sp*100).toFixed(0)+"%";
+    const eUn = rho * (1 - pi * (1 - alpha));
+    const num = pi * (1 - se);
+    const piPost = num / Math.max(num + (1 - pi) * sp, 1e-9);
+    const eEn = rho * (1 - piPost * (1 - alpha));
+    const ss = Math.pow(eUn / Math.max(eEn, 1e-6), 2);
+    document.getElementById("sim-out").innerHTML = [
+      ["Unscreened E_obs", (eUn*100).toFixed(1)+"%"],
+      ["Post-Screen &pi;_TDP", (piPost*100).toFixed(1)+"%"],
+      ["Enriched E_obs", (eEn*100).toFixed(1)+"%"],
+      ["Sample-Size Ratio", ss.toFixed(2)+"x"],
+    ].map(([l,v])=>`<div class="kpi"><div class="lbl">${l}</div><div class="val">${v}</div></div>`).join("");
+  }
+  ["sl-pi","sl-rho","sl-alpha","sl-se","sl-sp"].forEach(id=>document.getElementById(id).addEventListener("input",upd));
+  upd();
+})();
+</script>
+</body>
+</html>

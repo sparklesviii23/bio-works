@@ -1,0 +1,33 @@
+# Bulk-Transcriptomic Identifiability of Neuronal TDP-43 (LATE) and Retromer (VPS35/VPS29) Arrest Across 1,225 Human Cortical Profiles (1,136 Unique Donors) and Living CSF Mass-Spectrometry Proxies
+
+**Verification Status:** Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology.
+
+**Scope Note:** This study performs theoretical modeling and public-data reanalysis. No output constitutes medical advice, diagnostic guidance, or clinical dosing recommendations.
+
+## Bottom-Line Findings
+
+1. **`[OBSERVED DATA]` Causal human-neuron `TARDBP` depletion anchors concordantly reproduce postmortem nuclear loss at single-target and sorted-nuclei resolution:** Across three independent human neuron knockdown datasets (`GSE252892`, `GSE121569`, `GSE122069`), `TARDBP` depletion reduces `RANBP1` (`meta g = -2.90`), `UNC13B` (`-2.41`), `STMN2` (`-2.36`), `SORT1` (`-2.35`), `PFKP` (`-2.25`), `ELAVL3` (`-2.04`), and `UNC13A` (`-1.10`). In paired FACS-sorted human postmortem `NeuN+/TDP-43-negative` vs `NeuN+/TDP-43-positive` cortical neuronal nuclei (`GSE126542`, `n = 5` complete donor pairs in the NCBI GRCh38.p13 TPM table), the frozen `S_core` signature scores higher in `5/5` TDP-43-negative nuclear fractions (paired `p = 0.028`, `AUC = 0.64`), driven strongly by `STMN2` (`log2 delta = -1.391`, `p = 0.013`). By contrast, total nuclear mRNA of `VPS35` (`-0.138`, `p = 0.182`), `VPS29` (`+0.082`, `p = 0.664`), and `VPS26B` (`+0.228`, `p = 0.280`) shows no net drop, whereas direct postmortem FTLD-TDP source data (`PMC12768243`) confirm `VPS35` alternative polyadenylation (APA) tracks `STMN2-CE` (`r = +0.247`, `p = 3.29e-04`) and `VPS35` protein strongly co-depletes with `VPS29` protein (`r = +0.706`, `p = 1.98e-24`).
+
+2. **`[OBSERVED DATA]` Bulk-brain gene-level RNA-seq fails to isolate the expected 25-40% AD TDP-43/retromer arrest stratum once neuronal loss is controlled (negative test):** Unadjusted `S_core_depleted` appears strongly elevated in AD across all four independent human cortical cohorts (`GSE33000 g = +1.17`, `GSE125583 g = +0.53`, `GSE132903 g = +0.65`, `GSE95587 g = +0.56`). After OLS residualization against pan-neuronal/pan-synaptic markers (`RBFOX3`, `ENO2`, `MAP2`, `SNAP25`, `SYP`), age, and sex, the effect collapses in `GSE33000` PFC (`g = +0.18`, `p = 0.052`, random-bg `p = 0.576`, neuron-enriched-bg `p = 0.833`) — where `157` Huntington's disease (HD) negative-control brains score substantially higher (`HD resid g = +0.45`, `18.5% > Ctrl p95`) — and **inverts sign** in `GSE125583` FG (`g = -0.53`), `GSE132903` MTG (`g = -0.30`), and `GSE95587` FG (`g = -0.46`; `g = -0.56` after adding `RIN` and `PMI`). Across `649` strictly deduplicated AD donors (excluding `89` Banner Brain Bank `caseid` duplicates shared by `GSE125583` and `GSE95587`), only **`50/649` (`7.7%`, Wilson 95% CI `[5.9%, 10.0%]`, excess `+2.6%` above the 5% control baseline)** exceed `Ctrl p95`. Cross-study technical reproducibility on the `89` paired Banner donors drops from `r_raw = +0.909` to `r_resid = +0.492` with binary high-arrest agreement `kappa = +0.181` (`S_retromer_triad kappa = -0.047`). Mixture modeling rejects discrete bimodality in all three temporal/fusiform AD cohorts (`Delta BIC = +3.8`, `+6.8`, `+5.4`), while `GSE33000` PFC shows modest skewness/tail separation (`Delta BIC = -6.7`).
+
+3. **`[OBSERVED DATA]` Living human CSF mass spectrometry (`PMC13071172` and `PMC13846432`, `n = 1,104` ADNI) cannot directly measure `VPS35`/`STMN2`/`UNC13A` arrest and reveals a two-stage synaptic/injury split:** Direct intracellular TDP-43/retromer effectors are absent or near-undetectable in untargeted CSF MS (`VPS35` `0.0%/0.89%/0.0%`; `STMN2` `0.0%/0.0%/1.28%`; `VPS26B`, `UNC13A`, `TARDBP` `0.0%` across all three `PMC13071172` cohorts; `VPS29` present in ADNI TMT-MS but flat in symptomatic AD, `std coef = +0.002`, `p = 0.957`). Secreted synaptic-vesicle markers (`NPTX2`, `VGF`, `SCG2`, `CHGB`) decline across *all* dementias in `PMC13071172` Replication 1 (deepest in DLB: `NPTX2 z = -4.09`, `VGF z = -5.11`), whereas endolysosomal/retromer-cargo and myeloid proteins separate FTD below AD (`SPP1 z = -2.21`, `LAMP2 z = -1.48`, `SORT1 z = -1.33`, `CTSL z = -1.11`). In ADNI TMT-MS (`n = 1,104`), neuronal injury/shedding proteins already surge in asymptomatic AD (`YWHAG +0.377`, `GAP43 +0.337`, `MAPT +0.251`) while `NPTX2` (`+0.020`) and `VGF` (`+0.049`) remain flat until symptomatic decline (`NPTX2 -0.268`, `VGF -0.206`).
+
+4. **`[CONDITIONAL MATH]` + `[EXPLORATORY SIMULATION]` Non-circular Phase 3 efficacy ceiling bounds:** Under the algebraic identity `E_obs = rho_pure * [1 - pi_TDP * (1 - alpha_res)]` (500-draw `+/-35%` MC around nominal priors `rho_pure = 0.45`, `alpha_res = 0.15`, zero calibration to trial outcomes), the bulk-RNA-detected bound (`pi = 2.6%–7.7%`) yields median observed slowing `40.7%–42.7%`, whereas neuropathological LATE-NC prevalence (`25%–40%`) compresses median slowing to `28.7%–34.3%` (5th-95th MC `[20.1%, 46.6%]`). Screening out the TDP-43-arrested stratum with a future cryptic-peptide assay (`Se = 0.75`, `Sp = 0.85`) yields modeled sample-size ratios of `0.59x–0.73x`.
+
+## Quantitative Cohort Summary (`[OBSERVED DATA]`, Frozen `S_core_depleted`)
+
+| Cohort (Region) | AD / HD / Ctrl | Raw `g` (AD-Ctrl) | Resid `g` (AD-Ctrl) | Welch `p` | Random-bg `p` | Neuron-bg `p` | AD `> Ctrl p95` | GMM `Delta BIC` | HD Resid `g` (`> p95`) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `GSE33000` (PFC) | 310 / 157 / 157 | +1.17 | +0.18 | 0.052 | 0.576 | 0.833 | 11.6% | -6.7 | +0.45 (18.5%) |
+| `GSE125583` (FG) | 219 / 0 / 70 | +0.53 | -0.53 | 1.19e-04 | 0.050 | 0.015 | 3.2% | +3.8 | — |
+| `GSE132903` (MTG) | 97 / 0 / 98 | +0.65 | -0.30 | 0.036 | 0.327 | 0.274 | 5.2% | +6.8 | — |
+| `GSE95587` (FG) | 84 / 0 / 33 | +0.56 | -0.46 | 0.014 | 0.154 | 0.014 | 4.8% | +5.4 | — |
+
+## Key Artifacts
+
+- Pre-registered protocol: [PROTOCOL.md](PROTOCOL.md)
+- Design decisions: [DESIGN_DECISIONS.md](DESIGN_DECISIONS.md)
+- Compiled manuscript PDF: [tdp43_retromer_arrest_multicohort_csf.pdf](paper/tdp43_retromer_arrest_multicohort_csf.pdf)
+- Offline interactive explorer: [explorer.html](interactive/explorer.html)
+- Figures: [F1](figures/F1_causal_tardbp_regulon_and_human_positive_control.pdf), [F2](figures/F2_multicohort_ad_vs_hd_residualized.pdf), [F3](figures/F3_occult_stratum_gmm_and_retromer_coupling.pdf), [F4](figures/F4_csf_proteomics_and_trial_ceiling.pdf)
+- Audit script: [audit/independent_verify.py](audit/independent_verify.py)
