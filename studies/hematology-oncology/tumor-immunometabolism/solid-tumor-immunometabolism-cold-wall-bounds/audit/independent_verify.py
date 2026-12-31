@@ -118,9 +118,15 @@ def main():
     pdf_p = os.path.join(STUDY, "paper", "solid_tumor_immunometabolism_cold_wall_bounds.pdf")
     if not os.path.exists(pdf_p) or os.path.getsize(pdf_p) < 50000:
         issues.append("Missing or empty compiled PDF")
-    for i in range(1, 6):
+    for i in range(1, 7):
         if not [f for f in os.listdir(os.path.join(STUDY, "figures")) if f.startswith(f"fig{i}_") and f.endswith(".png")]:
             issues.append(f"Missing figure fig{i}_*.png")
+
+    readme_raw = open(os.path.join(STUDY, "README.md"), encoding="utf-8").read()
+    if "Pomirleanu Vlad-Andrei" not in readme_raw:
+        issues.append("Missing author Pomirleanu Vlad-Andrei in README.md")
+    if "Cioban" in readme_raw:
+        issues.append("Unexpected co-author name in README.md")
 
     total_bytes = 0
     for root, dirs, files in os.walk(STUDY):

@@ -37,7 +37,7 @@ def _clean(obj):
 
 
 def main():
-    m2 = json.load(open(os.path.join(RES_DIR, "module2_geo4_human_ici_cohorts.json"), encoding="utf-8"))
+    m2 = json.load(open(os.path.join(RES_DIR, "module2_geo7_human_ici_cohorts.json"), encoding="utf-8"))
 
     # 1. Warburg MCT1 export-reversal phase diagram (Theorem 1; non-circular physical chemistry)
     pH_out_grid = [float(x) for x in np.round(np.linspace(6.2, 7.4, 25), 2)]

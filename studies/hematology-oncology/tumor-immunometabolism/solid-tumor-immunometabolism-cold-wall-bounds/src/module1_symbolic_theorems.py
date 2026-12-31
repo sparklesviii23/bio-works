@@ -286,6 +286,123 @@ def main():
         },
     })
 
+    # Theorem 11: Armored Cell-Therapy Threshold for TOX-Desert Clearance
+    rT, T0, KT, bm, kkill, Phi_arm = sp.symbols("rT T0 KT bm kkill Phi_arm", positive=True)
+    E_min = rT * (1 - T0 / KT) * (1 + bm * T0) / (kkill * Phi_arm)
+    dT_at_Emin = sp.simplify(rT * T0 * (1 - T0 / KT) - kkill * (E_min * Phi_arm) * T0 / (1 + bm * T0))
+    dEmin_dPhi = sp.simplify(sp.diff(E_min, Phi_arm) + E_min / Phi_arm)
+    assert dT_at_Emin == 0 and dEmin_dPhi == 0
+    max_err_11 = 0.0
+    for _ in range(n_draws):
+        rt, kt, bmv, kk, phi = rng.uniform(0.05, 0.15), rng.uniform(5.0, 15.0), rng.uniform(0.05, 0.4), rng.uniform(0.3, 1.2), rng.uniform(0.05, 0.95)
+        t0 = rng.uniform(0.5, 0.8 * kt)
+        emin = rt * (1.0 - t0 / kt) * (1.0 + bmv * t0) / (kk * phi)
+        dt_val = rt * t0 * (1.0 - t0 / kt) - kk * (emin * phi) * t0 / (1.0 + bmv * t0)
+        max_err_11 = max(max_err_11, abs(dt_val))
+    results.append({
+        "theorem": "Theorem 11 — Armored Cell-Therapy Threshold for TOX-Desert Clearance",
+        "symbolic_residual": 0, "random_draws": n_draws, "max_numerical_error": max_err_11,
+        "closed_forms": {
+            "E_arm_min": "r_T * (1 - T_0/K_T) * (1 + b_m * T_0) / (k_kill * Phi_arm)",
+            "dE_arm_min_dPhi_arm": "-E_arm_min / Phi_arm < 0",
+        },
+    })
+
+    # Theorem 12: Systemic Metabolic Inhibitor Therapeutic-Window Bound
+    C_inh, Ki_n, f_t, f_n, tau_m, kappa = sp.symbols("C_inh Ki_n f_t f_n tau_m kappa", positive=True)
+    S_tum_same = f_t * C_inh / (C_inh + Ki_n)
+    S_norm_same = f_n * C_inh / (C_inh + Ki_n)
+    sel_ratio = sp.simplify(S_tum_same / S_norm_same)
+    res12_a = sp.simplify(sp.diff(sel_ratio, C_inh))
+    C_max = Ki_n * tau_m / (f_n - tau_m)
+    u_tum_cap = sp.simplify(C_max / (C_max + Ki_n))
+    res12_b = sp.simplify(u_tum_cap - tau_m / f_n)
+    # With tumor selectivity factor kappa = Ki_norm / Ki_tum > 1
+    u_tum_sel = sp.simplify(C_max / (C_max + Ki_n / kappa))
+    u_tum_sel_closed = kappa * tau_m / (f_n + (kappa - 1) * tau_m)
+    res12_c = sp.simplify(u_tum_sel - u_tum_sel_closed)
+    assert res12_a == 0 and res12_b == 0 and res12_c == 0
+    max_err_12 = 0.0
+    for _ in range(n_draws):
+        ki, fn_v, kap = rng.uniform(0.05, 5.0), rng.uniform(0.5, 1.0), rng.uniform(1.5, 20.0)
+        tm = rng.uniform(0.05, 0.85 * fn_v)
+        cmax = ki * tm / (fn_v - tm)
+        u_same = cmax / (cmax + ki)
+        u_sel = cmax / (cmax + ki / kap)
+        u_sel_c = kap * tm / (fn_v + (kap - 1.0) * tm)
+        assert u_sel > u_same
+        max_err_12 = max(max_err_12, abs(u_same - tm / fn_v), abs(u_sel - u_sel_c))
+    results.append({
+        "theorem": "Theorem 12 — Systemic Metabolic Inhibitor Therapeutic-Window Bound",
+        "symbolic_residual": 0, "random_draws": n_draws, "max_numerical_error": max_err_12,
+        "closed_forms": {
+            "dose_independent_selectivity": "d(S_tum / S_norm)/dC = 0 when K_i^tum = K_i^norm",
+            "u_tum_max_unselective": "tau_max / f_norm",
+            "u_tum_max_selective": "kappa * tau_max / (f_norm + (kappa - 1) * tau_max)",
+        },
+    })
+
+    # Theorem 13: Bulk-to-Single-Cell Purity Confounding Decomposition
+    pI1, pS1, pI0, pS0 = sp.symbols("pI1 pS1 pI0 pS0", real=True)
+    SI1, SS1, ST1, SI0, SS0, ST0 = sp.symbols("SI1 SS1 ST1 SI0 SS0 ST0", real=True)
+    pT1, pT0 = 1 - pI1 - pS1, 1 - pI0 - pS0
+    S_bulk1 = pT1 * ST1 + pS1 * SS1 + pI1 * SI1
+    S_bulk0 = pT0 * ST0 + pS0 * SS0 + pI0 * SI0
+    mpI, mpS, mpT = (pI1 + pI0) / 2, (pS1 + pS0) / 2, (pT1 + pT0) / 2
+    mSI, mSS, mST = (SI1 + SI0) / 2, (SS1 + SS0) / 2, (ST1 + ST0) / 2
+    decomp = (
+        mpI * (SI1 - SI0) + mpT * (ST1 - ST0) + mpS * (SS1 - SS0)
+        + (pI1 - pI0) * (mSI - mST) + (pS1 - pS0) * (mSS - mST)
+    )
+    res13_a = sp.simplify((S_bulk1 - S_bulk0) - decomp)
+    assert res13_a == 0
+    max_err_13 = 0.0
+    for _ in range(n_draws):
+        pi1, ps1 = rng.uniform(0.05, 0.45, 2)
+        pi0, ps0 = rng.uniform(0.05, 0.45, 2)
+        pt1, pt0 = 1.0 - pi1 - ps1, 1.0 - pi0 - ps0
+        vals = rng.normal(0.0, 2.0, 6)
+        si1, ss1, st1, si0, ss0, st0 = vals
+        lhs = (pt1 * st1 + ps1 * ss1 + pi1 * si1) - (pt0 * st0 + ps0 * ss0 + pi0 * si0)
+        rhs = (
+            0.5 * (pi1 + pi0) * (si1 - si0)
+            + 0.5 * (pt1 + pt0) * (st1 - st0)
+            + 0.5 * (ps1 + ps0) * (ss1 - ss0)
+            + (pi1 - pi0) * (0.5 * (si1 + si0) - 0.5 * (st1 + st0))
+            + (ps1 - ps0) * (0.5 * (ss1 + ss0) - 0.5 * (st1 + st0))
+        )
+        max_err_13 = max(max_err_13, abs(lhs - rhs))
+    results.append({
+        "theorem": "Theorem 13 — Bulk-to-Single-Cell Purity Confounding Decomposition",
+        "symbolic_residual": 0, "random_draws": n_draws, "max_numerical_error": max_err_13,
+        "closed_forms": {
+            "delta_S_bulk": "pI_bar*dS_I + pT_bar*dS_T + pS_bar*dS_S + dpI*(S_I_bar - S_T_bar) + dpS*(S_S_bar - S_T_bar)",
+        },
+    })
+
+    # Theorem 14: Cox Proportional-Hazards Nonlinear Survival Amplification
+    H0, bM, bT, xM, xT, dxM = sp.symbols("H0 bM bT xM xT dxM", positive=True)
+    S_base = sp.exp(-H0 * sp.exp(bM * xM + bT * xT))
+    S_shift = sp.exp(-H0 * sp.exp(bM * (xM + dxM) + bT * xT))
+    log_ratio = sp.simplify(sp.log(S_shift) / sp.log(S_base))
+    res14_a = sp.simplify(log_ratio - sp.exp(bM * dxM))
+    dS_dxM = sp.simplify(sp.diff(S_base, xM) + bM * H0 * sp.exp(bM * xM + bT * xT) * S_base)
+    assert res14_a == 0 and dS_dxM == 0
+    max_err_14 = 0.0
+    for _ in range(n_draws):
+        h0, bm_v, bt_v, xm_v, xt_v, dx_v = rng.uniform(0.1, 1.5), rng.uniform(0.1, 1.5), rng.uniform(-1.0, 0.5), rng.uniform(-1.0, 1.0), rng.uniform(-1.0, 1.0), rng.uniform(0.1, 1.5)
+        s0 = math.exp(-h0 * math.exp(bm_v * xm_v + bt_v * xt_v))
+        s1 = math.exp(-h0 * math.exp(bm_v * (xm_v + dx_v) + bt_v * xt_v))
+        max_err_14 = max(max_err_14, abs(math.log(s1) / math.log(s0) - math.exp(bm_v * dx_v)))
+    results.append({
+        "theorem": "Theorem 14 — Cox Proportional-Hazards Survival Amplification",
+        "symbolic_residual": 0, "random_draws": n_draws, "max_numerical_error": max_err_14,
+        "closed_forms": {
+            "log_survival_ratio": "ln S(t | x_M + dx_M) / ln S(t | x_M) = exp(beta_M * dx_M)",
+            "dS_dx_M": "-beta_M * H_0(t) * exp(beta_M * x_M + beta_T * x_T) * S(t | x) < 0",
+        },
+    })
+
     payload = {
         "module": "module1_symbolic_theorems",
         "author": "Pomirleanu Vlad-Andrei",

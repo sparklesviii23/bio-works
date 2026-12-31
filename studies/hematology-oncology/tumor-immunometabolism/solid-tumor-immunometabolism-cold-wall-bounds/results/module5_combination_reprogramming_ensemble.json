@@ -5,6 +5,7 @@
   "note": "Parameterized ODE scenario ensemble (\u00b130% jitter); not clinical predictions or dosing guidance.",
   "n_draws": 2000,
   "horizon_days": 60,
+  "n_regimens": 9,
   "archetypes": [
     {
       "archetype_id": "hot_tpex",
@@ -14,14 +15,16 @@
         {
           "regimen_id": "untreated",
           "regimen_label": "Untreated",
-          "regression_prob_60d": 0.859,
-          "final_volume_median": 0.011285105519554,
+          "kind": "none",
+          "regression_prob_60d": 0.8745,
+          "final_volume_median": 0.014291450063955026,
           "final_volume_p05": 0.0001,
-          "final_volume_p95": 2.4753663859946684
+          "final_volume_p95": 2.293362318674282
         },
         {
           "regimen_id": "pd1_mono",
           "regimen_label": "Anti-PD-1 mono",
+          "kind": "systemic",
           "regression_prob_60d": 1.0,
           "final_volume_median": 0.0001,
           "final_volume_p05": 0.0001,
@@ -30,6 +33,7 @@
         {
           "regimen_id": "pd1_ido1",
           "regimen_label": "PD-1 + IDO1i (ECHO-301)",
+          "kind": "systemic",
           "regression_prob_60d": 1.0,
           "final_volume_median": 0.0001,
           "final_volume_p05": 0.0001,
@@ -38,6 +42,7 @@
         {
           "regimen_id": "pd1_lac",
           "regimen_label": "PD-1 + Lactate/MCT1",
+          "kind": "systemic",
           "regression_prob_60d": 1.0,
           "final_volume_median": 0.0001,
           "final_volume_p05": 0.0001,
@@ -46,6 +51,7 @@
         {
           "regimen_id": "pd1_ado",
           "regimen_label": "PD-1 + CD73/A2AR",
+          "kind": "systemic",
           "regression_prob_60d": 1.0,
           "final_volume_median": 0.0001,
           "final_volume_p05": 0.0001,
@@ -53,7 +59,35 @@
         },
         {
           "regimen_id": "triplet",
-          "regimen_label": "Triplet PD-1+Lac+Ado/Str",
+          "regimen_label": "Triplet (unconstrained)",
+          "kind": "systemic",
+          "regression_prob_60d": 1.0,
+          "final_volume_median": 0.0001,
+          "final_volume_p05": 0.0001,
+          "final_volume_p95": 0.0001
+        },
+        {
+          "regimen_id": "sys_triplet_toxcap",
+          "regimen_label": "Triplet (Thm 12 tox-cap)",
+          "kind": "systemic_capped",
+          "regression_prob_60d": 1.0,
+          "final_volume_median": 0.0001,
+          "final_volume_p05": 0.0001,
+          "final_volume_p95": 0.0001
+        },
+        {
+          "regimen_id": "armored_cart_metabolic",
+          "regimen_label": "Armored CAR-T (no stroma)",
+          "kind": "cart_metabolic",
+          "regression_prob_60d": 1.0,
+          "final_volume_median": 0.0001,
+          "final_volume_p05": 0.0001,
+          "final_volume_p95": 0.0001
+        },
+        {
+          "regimen_id": "armored_cart_full",
+          "regimen_label": "Armored CAR-T (+stroma)",
+          "kind": "cart_full",
           "regression_prob_60d": 1.0,
           "final_volume_median": 0.0001,
           "final_volume_p05": 0.0001,
@@ -69,50 +103,83 @@
         {
           "regimen_id": "untreated",
           "regimen_label": "Untreated",
+          "kind": "none",
           "regression_prob_60d": 0.002,
-          "final_volume_median": 7.822838561598551,
-          "final_volume_p05": 3.8612086711535683,
-          "final_volume_p95": 9.394925685614387
+          "final_volume_median": 7.761928299576599,
+          "final_volume_p05": 3.4932852634396516,
+          "final_volume_p95": 9.382646271098135
         },
         {
           "regimen_id": "pd1_mono",
           "regimen_label": "Anti-PD-1 mono",
-          "regression_prob_60d": 0.096,
-          "final_volume_median": 5.358040470464898,
-          "final_volume_p05": 0.30990348164475084,
-          "final_volume_p95": 8.833735224038882
+          "kind": "systemic",
+          "regression_prob_60d": 0.0875,
+          "final_volume_median": 5.318041009667546,
+          "final_volume_p05": 0.38385403389035244,
+          "final_volume_p95": 8.848606650927787
         },
         {
           "regimen_id": "pd1_ido1",
           "regimen_label": "PD-1 + IDO1i (ECHO-301)",
-          "regression_prob_60d": 0.1355,
-          "final_volume_median": 4.591688752278168,
-          "final_volume_p05": 0.16886967310251505,
-          "final_volume_p95": 8.767269039525965
+          "kind": "systemic",
+          "regression_prob_60d": 0.1425,
+          "final_volume_median": 4.461163103546152,
+          "final_volume_p05": 0.14965772749604458,
+          "final_volume_p95": 8.839684031419413
         },
         {
           "regimen_id": "pd1_lac",
           "regimen_label": "PD-1 + Lactate/MCT1",
-          "regression_prob_60d": 0.91,
-          "final_volume_median": 0.02807239960045184,
+          "kind": "systemic",
+          "regression_prob_60d": 0.907,
+          "final_volume_median": 0.022028260108363028,
           "final_volume_p05": 0.0001,
-          "final_volume_p95": 1.186054627580944
+          "final_volume_p95": 1.323001137264322
         },
         {
           "regimen_id": "pd1_ado",
           "regimen_label": "PD-1 + CD73/A2AR",
-          "regression_prob_60d": 0.2085,
-          "final_volume_median": 3.8031531975928825,
-          "final_volume_p05": 0.07417510452720637,
-          "final_volume_p95": 8.505754487788712
+          "kind": "systemic",
+          "regression_prob_60d": 0.1925,
+          "final_volume_median": 3.7680373175926416,
+          "final_volume_p05": 0.07271684010053367,
+          "final_volume_p95": 8.696620062313931
         },
         {
           "regimen_id": "triplet",
-          "regimen_label": "Triplet PD-1+Lac+Ado/Str",
-          "regression_prob_60d": 0.9995,
+          "regimen_label": "Triplet (unconstrained)",
+          "kind": "systemic",
+          "regression_prob_60d": 0.999,
           "final_volume_median": 0.0001,
           "final_volume_p05": 0.0001,
-          "final_volume_p95": 0.026058426709960718
+          "final_volume_p95": 0.03616073504779631
+        },
+        {
+          "regimen_id": "sys_triplet_toxcap",
+          "regimen_label": "Triplet (Thm 12 tox-cap)",
+          "kind": "systemic_capped",
+          "regression_prob_60d": 0.918,
+          "final_volume_median": 0.012620134402471485,
+          "final_volume_p05": 0.0001,
+          "final_volume_p95": 1.0945630921213372
+        },
+        {
+          "regimen_id": "armored_cart_metabolic",
+          "regimen_label": "Armored CAR-T (no stroma)",
+          "kind": "cart_metabolic",
+          "regression_prob_60d": 1.0,
+          "final_volume_median": 0.0001,
+          "final_volume_p05": 0.0001,
+          "final_volume_p95": 0.000246655778998689
+        },
+        {
+          "regimen_id": "armored_cart_full",
+          "regimen_label": "Armored CAR-T (+stroma)",
+          "kind": "cart_full",
+          "regression_prob_60d": 1.0,
+          "final_volume_median": 0.0001,
+          "final_volume_p05": 0.0001,
+          "final_volume_p95": 0.0001
         }
       ]
     },
@@ -124,50 +191,83 @@
         {
           "regimen_id": "untreated",
           "regimen_label": "Untreated",
+          "kind": "none",
           "regression_prob_60d": 0.0,
-          "final_volume_median": 8.928799320437555,
-          "final_volume_p05": 6.854715274737524,
-          "final_volume_p95": 9.684681990821622
+          "final_volume_median": 8.901265248418301,
+          "final_volume_p05": 6.876408322562502,
+          "final_volume_p95": 9.686546945435252
         },
         {
           "regimen_id": "pd1_mono",
           "regimen_label": "Anti-PD-1 mono",
-          "regression_prob_60d": 0.0005,
-          "final_volume_median": 8.395203084289609,
-          "final_volume_p05": 5.261412234481326,
-          "final_volume_p95": 9.539274623170005
+          "kind": "systemic",
+          "regression_prob_60d": 0.0,
+          "final_volume_median": 8.33860037048292,
+          "final_volume_p05": 5.0720800421890395,
+          "final_volume_p95": 9.517448799857364
         },
         {
           "regimen_id": "pd1_ido1",
           "regimen_label": "PD-1 + IDO1i (ECHO-301)",
-          "regression_prob_60d": 0.0,
-          "final_volume_median": 8.260583071305447,
-          "final_volume_p05": 4.931443918534489,
-          "final_volume_p95": 9.520243963306688
+          "kind": "systemic",
+          "regression_prob_60d": 0.0005,
+          "final_volume_median": 8.293010953293718,
+          "final_volume_p05": 4.934392393942376,
+          "final_volume_p95": 9.51012745914247
         },
         {
           "regimen_id": "pd1_lac",
           "regimen_label": "PD-1 + Lactate/MCT1",
-          "regression_prob_60d": 0.0035,
-          "final_volume_median": 7.892039238260013,
-          "final_volume_p05": 3.623910695854357,
-          "final_volume_p95": 9.436394258076508
+          "kind": "systemic",
+          "regression_prob_60d": 0.002,
+          "final_volume_median": 7.93275802301217,
+          "final_volume_p05": 3.7192045122080377,
+          "final_volume_p95": 9.429520204288576
         },
         {
           "regimen_id": "pd1_ado",
           "regimen_label": "PD-1 + CD73/A2AR",
-          "regression_prob_60d": 0.0565,
-          "final_volume_median": 5.344166028346732,
-          "final_volume_p05": 0.6229046705644268,
-          "final_volume_p95": 8.661116477482388
+          "kind": "systemic",
+          "regression_prob_60d": 0.055,
+          "final_volume_median": 5.480469998741217,
+          "final_volume_p05": 0.6460873341704253,
+          "final_volume_p95": 8.67687678097533
         },
         {
           "regimen_id": "triplet",
-          "regimen_label": "Triplet PD-1+Lac+Ado/Str",
-          "regression_prob_60d": 0.9285,
-          "final_volume_median": 0.016369228480329318,
+          "regimen_label": "Triplet (unconstrained)",
+          "kind": "systemic",
+          "regression_prob_60d": 0.9355,
+          "final_volume_median": 0.01517775849072333,
           "final_volume_p05": 0.0001,
-          "final_volume_p95": 0.9886706753149407
+          "final_volume_p95": 0.8464786444313145
+        },
+        {
+          "regimen_id": "sys_triplet_toxcap",
+          "regimen_label": "Triplet (Thm 12 tox-cap)",
+          "kind": "systemic_capped",
+          "regression_prob_60d": 0.859,
+          "final_volume_median": 0.05759702794986904,
+          "final_volume_p05": 0.00039218922291814286,
+          "final_volume_p95": 1.663018036689643
+        },
+        {
+          "regimen_id": "armored_cart_metabolic",
+          "regimen_label": "Armored CAR-T (no stroma)",
+          "kind": "cart_metabolic",
+          "regression_prob_60d": 0.806,
+          "final_volume_median": 0.015937178213534946,
+          "final_volume_p05": 0.0001,
+          "final_volume_p95": 3.8047317541314913
+        },
+        {
+          "regimen_id": "armored_cart_full",
+          "regimen_label": "Armored CAR-T (+stroma)",
+          "kind": "cart_full",
+          "regression_prob_60d": 1.0,
+          "final_volume_median": 0.0001,
+          "final_volume_p05": 0.0001,
+          "final_volume_p95": 0.0001
         }
       ]
     },
@@ -179,52 +279,236 @@
         {
           "regimen_id": "untreated",
           "regimen_label": "Untreated",
+          "kind": "none",
           "regression_prob_60d": 0.0,
-          "final_volume_median": 9.405899731566219,
-          "final_volume_p05": 8.020559779121951,
-          "final_volume_p95": 9.829164882684774
+          "final_volume_median": 9.400273285518265,
+          "final_volume_p05": 8.036054390465427,
+          "final_volume_p95": 9.833612735923351
         },
         {
           "regimen_id": "pd1_mono",
           "regimen_label": "Anti-PD-1 mono",
+          "kind": "systemic",
           "regression_prob_60d": 0.0,
-          "final_volume_median": 9.306066974698112,
-          "final_volume_p05": 7.9482591770257915,
-          "final_volume_p95": 9.798103661277203
+          "final_volume_median": 9.34364779546013,
+          "final_volume_p05": 7.930343193220043,
+          "final_volume_p95": 9.806321545361785
         },
         {
           "regimen_id": "pd1_ido1",
           "regimen_label": "PD-1 + IDO1i (ECHO-301)",
+          "kind": "systemic",
           "regression_prob_60d": 0.0,
-          "final_volume_median": 9.302901105969854,
-          "final_volume_p05": 7.8876605875039685,
-          "final_volume_p95": 9.801887215309542
+          "final_volume_median": 9.314165402484576,
+          "final_volume_p05": 7.919401474990965,
+          "final_volume_p95": 9.802901070175212
         },
         {
           "regimen_id": "pd1_lac",
           "regimen_label": "PD-1 + Lactate/MCT1",
+          "kind": "systemic",
           "regression_prob_60d": 0.0,
-          "final_volume_median": 9.176220120067061,
-          "final_volume_p05": 7.639331526142081,
-          "final_volume_p95": 9.77932607389881
+          "final_volume_median": 9.178544724939863,
+          "final_volume_p05": 7.550366623115365,
+          "final_volume_p95": 9.762892207545779
         },
         {
           "regimen_id": "pd1_ado",
           "regimen_label": "PD-1 + CD73/A2AR",
+          "kind": "systemic",
           "regression_prob_60d": 0.0,
-          "final_volume_median": 9.098622343657153,
-          "final_volume_p05": 7.5006710468778,
-          "final_volume_p95": 9.745632853834254
+          "final_volume_median": 9.129017829879496,
+          "final_volume_p05": 7.453759529303346,
+          "final_volume_p95": 9.766273825448044
         },
         {
           "regimen_id": "triplet",
-          "regimen_label": "Triplet PD-1+Lac+Ado/Str",
+          "regimen_label": "Triplet (unconstrained)",
+          "kind": "systemic",
           "regression_prob_60d": 0.0005,
-          "final_volume_median": 7.831577787687342,
-          "final_volume_p05": 3.851061993562821,
-          "final_volume_p95": 9.543835081001093
+          "final_volume_median": 7.903350860037909,
+          "final_volume_p05": 3.784064103838001,
+          "final_volume_p95": 9.511764465290131
+        },
+        {
+          "regimen_id": "sys_triplet_toxcap",
+          "regimen_label": "Triplet (Thm 12 tox-cap)",
+          "kind": "systemic_capped",
+          "regression_prob_60d": 0.0,
+          "final_volume_median": 8.271105951849298,
+          "final_volume_p05": 5.032902905280488,
+          "final_volume_p95": 9.614595902818023
+        },
+        {
+          "regimen_id": "armored_cart_metabolic",
+          "regimen_label": "Armored CAR-T (no stroma)",
+          "kind": "cart_metabolic",
+          "regression_prob_60d": 0.9295,
+          "final_volume_median": 0.003320494640419139,
+          "final_volume_p05": 0.0001,
+          "final_volume_p95": 1.1380516118039705
+        },
+        {
+          "regimen_id": "armored_cart_full",
+          "regimen_label": "Armored CAR-T (+stroma)",
+          "kind": "cart_full",
+          "regression_prob_60d": 1.0,
+          "final_volume_median": 0.0001,
+          "final_volume_p05": 0.0001,
+          "final_volume_p95": 0.0001
         }
       ]
+    }
+  ],
+  "theorem12_therapeutic_window_curves": [
+    {
+      "tau_over_f_norm": 0.25,
+      "points": [
+        {
+          "kappa": 1.0,
+          "u_tum_max": 0.25
+        },
+        {
+          "kappa": 2.0,
+          "u_tum_max": 0.4
+        },
+        {
+          "kappa": 3.0,
+          "u_tum_max": 0.5
+        },
+        {
+          "kappa": 5.0,
+          "u_tum_max": 0.625
+        },
+        {
+          "kappa": 8.0,
+          "u_tum_max": 0.7272727272727273
+        },
+        {
+          "kappa": 12.0,
+          "u_tum_max": 0.8
+        },
+        {
+          "kappa": 20.0,
+          "u_tum_max": 0.8695652173913043
+        }
+      ]
+    },
+    {
+      "tau_over_f_norm": 0.4,
+      "points": [
+        {
+          "kappa": 1.0,
+          "u_tum_max": 0.4
+        },
+        {
+          "kappa": 2.0,
+          "u_tum_max": 0.5714285714285715
+        },
+        {
+          "kappa": 3.0,
+          "u_tum_max": 0.6666666666666667
+        },
+        {
+          "kappa": 5.0,
+          "u_tum_max": 0.7692307692307692
+        },
+        {
+          "kappa": 8.0,
+          "u_tum_max": 0.8421052631578947
+        },
+        {
+          "kappa": 12.0,
+          "u_tum_max": 0.888888888888889
+        },
+        {
+          "kappa": 20.0,
+          "u_tum_max": 0.9302325581395348
+        }
+      ]
+    },
+    {
+      "tau_over_f_norm": 0.55,
+      "points": [
+        {
+          "kappa": 1.0,
+          "u_tum_max": 0.55
+        },
+        {
+          "kappa": 2.0,
+          "u_tum_max": 0.7096774193548387
+        },
+        {
+          "kappa": 3.0,
+          "u_tum_max": 0.7857142857142857
+        },
+        {
+          "kappa": 5.0,
+          "u_tum_max": 0.859375
+        },
+        {
+          "kappa": 8.0,
+          "u_tum_max": 0.9072164948453608
+        },
+        {
+          "kappa": 12.0,
+          "u_tum_max": 0.9361702127659575
+        },
+        {
+          "kappa": 20.0,
+          "u_tum_max": 0.9606986899563318
+        }
+      ]
+    }
+  ],
+  "theorem11_armored_cart_clearance_boundary": [
+    {
+      "b_stroma": 0.0,
+      "E_min_endogenous_TOX": 6.072715163624255,
+      "E_min_armored_metabolic_only": 0.1771137028298355,
+      "E_min_armored_plus_stroma": 0.1771137028298355
+    },
+    {
+      "b_stroma": 0.15,
+      "E_min_endogenous_TOX": 7.144370780734417,
+      "E_min_armored_metabolic_only": 0.20836906215274764,
+      "E_min_armored_plus_stroma": 0.1840142367063226
+    },
+    {
+      "b_stroma": 0.3,
+      "E_min_endogenous_TOX": 8.675307376606078,
+      "E_min_armored_metabolic_only": 0.25301957547119364,
+      "E_min_armored_plus_stroma": 0.1914742733295519
+    },
+    {
+      "b_stroma": 0.45,
+      "E_min_endogenous_TOX": 11.041300297498642,
+      "E_min_armored_metabolic_only": 0.32202491423606455,
+      "E_min_armored_plus_stroma": 0.19956473558291324
+    },
+    {
+      "b_stroma": 0.6,
+      "E_min_endogenous_TOX": 15.181787909060636,
+      "E_min_armored_metabolic_only": 0.44278425707458874,
+      "E_min_armored_plus_stroma": 0.20836906215274764
+    },
+    {
+      "b_stroma": 0.7,
+      "E_min_endogenous_TOX": 20.24238387874751,
+      "E_min_armored_metabolic_only": 0.590379009432785,
+      "E_min_armored_plus_stroma": 0.21468327615737637
+    },
+    {
+      "b_stroma": 0.8,
+      "E_min_endogenous_TOX": 30.36357581812128,
+      "E_min_armored_metabolic_only": 0.8855685141491777,
+      "E_min_armored_plus_stroma": 0.22139212853729437
+    },
+    {
+      "b_stroma": 0.88,
+      "E_min_endogenous_TOX": 50.60595969686879,
+      "E_min_armored_metabolic_only": 1.4759475235819626,
+      "E_min_armored_plus_stroma": 0.22706884978184036
     }
   ]
 }

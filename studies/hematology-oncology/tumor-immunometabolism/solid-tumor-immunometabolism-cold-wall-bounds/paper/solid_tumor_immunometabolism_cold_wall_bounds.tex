@@ -1,168 +1,116 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=0.62in]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{graphicx}
-\usepackage{booktabs}
-\usepackage{xcolor}
-\usepackage{hyperref}
-\usepackage{microtype}
-\usepackage{caption}
-\usepackage{placeins}
-\renewcommand{\topfraction}{0.9}
-\renewcommand{\textfraction}{0.05}
-\renewcommand{\floatpagefraction}{0.85}
-\setlength{\emergencystretch}{1.5em}
-\definecolor{navy}{HTML}{154360}
-\definecolor{teal}{HTML}{148F77}
-\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,citecolor=navy}
-\title{\textbf{\color{navy}Tumor Microenvironment Biochemistry, Metabolic-Exhaustion Barriers, and Checkpoint-Blockade Bounds in Solid Tumors}}
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,xcolor,microtype}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=blue!55!black}
+\title{\textbf{Solid-Tumor Immunometabolism, Microenvironmental Exclusion, and Checkpoint-Blockade Resistance Bounds (v2)}}
 \author{Pomirleanu Vlad-Andrei}
 \date{December 2026}
-
 \begin{document}
 \maketitle
-
 \begin{abstract}
-Immune checkpoint blockade fails in most solid-tumor patients despite intact antibody--receptor engagement. This study formulates ten symbolic biochemistry bounds (\texttt{[CONDITIONAL MATH]}, zero \texttt{SymPy} residual across 5{,}000 random draws), evaluates six frozen a-priori modules across four independent human anti-PD-1/ICI cohorts (\texttt{GSE78220}, \texttt{GSE91061}, \texttt{GSE126044}, \texttt{GSE176307}; $n=180$ pre-treatment patients, $240$ total biopsies), audits 12 RCSB PDB crystal and cryo-EM complexes (\texttt{PD-1}, \texttt{LDHA}, \texttt{MCT1}, \texttt{IDO1}, \texttt{CD73}, \texttt{A2AR}, \texttt{TIM-3}; \texttt{[OBSERVED DATA]}), and evaluates a 2{,}000-draw cold-to-hot combination ODE ensemble (\texttt{[EXPLORATORY SIMULATION]}). Zero-refit pooled weighted AUROC for predicting non-response reaches $0.661$ for the composite \texttt{MERI} index versus $0.636$ (\texttt{-PD-1/PD-L1}) and $0.617$ (\texttt{-Tpex/Cytolytic}), while \texttt{IDO1} tracks \texttt{IFNG} positively across every cohort ($\rho=+0.49$ to $+0.86$) alongside substantial \texttt{TDO2} parallel bypass ($0.33$--$0.47$). Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology. Scope note: theoretical modeling and public-data reanalysis, not medical advice or clinical dosing guidance.
+\noindent\textbf{Scope note:} Theoretical modeling and public-data reanalysis only; not medical advice or clinical dosing guidance.
+\textbf{Machine-verification note:} Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology.
+
+This study integrates fourteen symbolically verified biochemical resistance theorems (\texttt{[CONDITIONAL MATH]}, zero algebraic residuals across 7000 random numerical draws) with multi-modal public human and structural validation (\texttt{[OBSERVED DATA]}): seven full-RNA-seq immunotherapy cohorts ($n=264$ pre-treatment patients, $369$ total biopsies, 35/35 frozen panel genes), donor-level single-cell $\mathrm{CD8}^+$ T-cell deconvolution (\texttt{GSE120575}, 6869 $\mathrm{CD8}^+$ T cells across 48 unique biopsies), direct LC-MS human clear-cell renal cell carcinoma tumor interstitial fluid (TIF) metabolomics (\texttt{eLife 95652}, $n=46$ TIF vs.\ $n=27$ plasma), human GeoMx spatial transcriptomics (\texttt{GSE240531}, 112 AOIs), and twelve audited experimental structures. In purified $\mathrm{CD8}^+$ T cells, intrinsic $\mathrm{Tex}-\mathrm{Tpex}$ separates non-responders from responders with donor-level $\mathrm{AUROC}=0.820$ ($p=0.0003$; pre-treatment $\mathrm{AUROC}=0.922$, $p=0.0022$), contrasting sharply with inflated cell-level $p=5.96e-101$. Direct human TIF measurements show median lactate 10.26\,mM (exceeding Theorem~1's $\mathrm{MCT1}$ reversal ceiling at pH~6.5 in 46/46 tumors), median glucose 0.95\,mM, and AMP elevated 129-fold. Across bulk cohorts, negative and confounded regimes are retained transparently: in multivariable \texttt{GSE176307} bladder Cox models, high TMB dominates survival while bulk metabolic barrier expression is null, and in chemoradiotherapy-combined esophageal adenocarcinoma (\texttt{GSE165252}) baseline MERI is near chance. Exploratory 2,000-draw simulations (\texttt{[EXPLORATORY SIMULATION]}) quantify systemic toxicity-window caps (Theorem~12) and armored \texttt{CAR-T} thresholds required to clear $\mathrm{TOX}$-locked deserts (Theorem~11).
 \end{abstract}
 
-\section{Symbolic Bounds (\texttt{[CONDITIONAL MATH]})}
-Ten closed-form bounds were verified symbolically in \texttt{SymPy} (\path{src/module1_symbolic_theorems.py}; Table~\ref{tab:theorems}, Figure~\ref{fig:fig1}). For 1:1 $\mathrm{H}^+/\mathrm{Lac}^-$ symport via \texttt{MCT1}, export reverses above $L_{\mathrm{crit}} = L_{\mathrm{in}}\,10^{\mathrm{pH}_{\mathrm{out}}-\mathrm{pH}_{\mathrm{in}}}$. For $K$ independent suppressive barriers $b_j$, co-blocking \texttt{PD-1} ($b_1$) and a metabolic gate ($b_2$) yields exact super-additive synergy margin $\Delta_{12}-(\Delta_1+\Delta_2) = b_1 b_2 \prod_{j\ge 3}(1-b_j)>0$.
+\section{Symbolic Biochemistry Theorems (\texttt{[CONDITIONAL MATH]})}
+Table~\ref{tab:theorems} summarizes all fourteen exact algebraic identities verified via symbolic simplification (\texttt{residual == 0}) and random numerical evaluation across positive parameter domains.
 
-\begin{table}[ht]
-\centering
-\caption{Summary of ten machine-verified symbolic theorems (\texttt{[CONDITIONAL MATH]}).}
-\label{tab:theorems}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llrr}
-\toprule
-ID & Statement & SymPy Residual & Max Num. Error \\
-\midrule
-Theorem 1 & Warburg Lactate-MCT1 Export Reversal Threshold & 0 & 1.18e-21 \\
-Theorem 2 & Interstitial Glucose Competition Starvation Bound & 0 & 3.52e-16 \\
-Theorem 3 & IDO1-TDO2 Parallel Redundancy Bypass Floor & 0 & 8.88e-12 \\
-Theorem 4 & CD39-CD73-A2AR Residual Ceiling Under Full PD-1 Blockade & 0 & 1.67e-16 \\
-Theorem 5 & Collagen Stroma Diffusion-Exclusion Penetration Bound & 0 & 7.23e-10 \\
-Theorem 6 & Irreversible TOX Epigenetic Lock Rescue Fraction & 0 & 1.67e-16 \\
-Theorem 7 & Metabolic Self-Shielding Saddle-Node Eradication Peak & 0 & 5.06e-16 \\
-Theorem 8 & Multi-Barrier Super-Additive Combination Synergy & 0 & 1.67e-16 \\
-Theorem 9 & Inducible Adaptive Resistance Sign-Flip Condition & 0 & 4.35e-09 \\
-Theorem 10 & Affine Platform-Invariance of Standardized MERI Score & 0 & 2.44e-15 \\
-\bottomrule
-\end{tabular}}
-\end{table}
+\begin{table}[h!]\centering\small
+\caption{Summary of fourteen machine-verified symbolic bounds (\texttt{[CONDITIONAL MATH]}).}\label{tab:theorems}
+\begin{tabular}{rlccc}\toprule
+\# & Theorem & Residual & Draws & Max Err. \\\midrule
+1 & Warburg Lactate-MCT1 Export Reversal Threshold & 0 & 500 & \texttt{1.18e-21} \\
+2 & Interstitial Glucose Competition Starvation Bound & 0 & 500 & \texttt{3.52e-16} \\
+3 & IDO1-TDO2 Parallel Redundancy Bypass Floor & 0 & 500 & \texttt{8.88e-12} \\
+4 & CD39-CD73-A2AR Residual Ceiling Under Full PD-1 Blockade & 0 & 500 & \texttt{1.67e-16} \\
+5 & Collagen Stroma Diffusion-Exclusion Penetration Bound & 0 & 500 & \texttt{7.23e-10} \\
+6 & Irreversible TOX Epigenetic Lock Rescue Fraction & 0 & 500 & \texttt{1.67e-16} \\
+7 & Metabolic Self-Shielding Saddle-Node Eradication Peak & 0 & 500 & \texttt{5.06e-16} \\
+8 & Multi-Barrier Super-Additive Combination Synergy & 0 & 500 & \texttt{1.67e-16} \\
+9 & Inducible Adaptive Resistance Sign-Flip Condition & 0 & 500 & \texttt{4.35e-09} \\
+10 & Affine Platform-Invariance of Standardized MERI Score & 0 & 500 & \texttt{2.44e-15} \\
+11 & Armored Cell-Therapy Threshold for TOX-Desert Clearance & 0 & 500 & \texttt{1.11e-16} \\
+12 & Systemic Metabolic Inhibitor Therapeutic-Window Bound & 0 & 500 & \texttt{2.22e-16} \\
+13 & Bulk-to-Single-Cell Purity Confounding Decomposition & 0 & 500 & \texttt{1.33e-15} \\
+14 & Cox Proportional-Hazards Survival Amplification & 0 & 500 & \texttt{4.44e-15} \\
+\bottomrule\end{tabular}\end{table}
 
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.93\textwidth]{../figures/fig1_tme_biochemistry_symbolic_bounds.png}
-\caption{Symbolic bounds on \texttt{MCT1} lactate reversal, \texttt{IDO1/TDO2} bypass, \texttt{A2AR} residual ceiling, and metabolic self-shielding (\texttt{[CONDITIONAL MATH]}).}
-\label{fig:fig1}
+Key additions in v2 include the armored cell-therapy clearance threshold $E_{\mathrm{arm}}^{\min}$ (Theorem~11), defined by $E_{\mathrm{arm}}^{\min} = r_T(1-T_0/K_T)(1+b_m T_0)/(k_{\mathrm{kill}}\Phi_{\mathrm{arm}})$, the dose-independent systemic selectivity limit $u_{\mathrm{tum}}^{\max} = \tau_{\max}/f_{\mathrm{norm}}$ when $K_i^{\mathrm{tum}}=K_i^{\mathrm{norm}}$ versus $\kappa\tau_{\max}/(f_{\mathrm{norm}}+(\kappa-1)\tau_{\max})$ under tumor selectivity $\kappa$ (Theorem~12), the exact bulk-to-single-cell purity decomposition identity (Theorem~13), and proportional-hazards log-survival amplification (Theorem~14).
+
+\section{Seven-Cohort Human Immunotherapy Atlas (\texttt{[OBSERVED DATA]})}
+Table~\ref{tab:cohorts} lists zero-refit frozen-module performance across seven full-RNA-seq cohorts ($35/35$ panel genes present in every cohort). Weighted pooled ICI-6 AUROC for non-response is $\mathrm{MERI}=0.656$ vs.\ $-\mathrm{PD\text{-}1/PD\text{-}L1}=0.645$ and $-\mathrm{Tpex/Cytolytic}=0.632$ (all-7 pooled including adoptive TIL: 0.652).
+
+\begin{table}[h!]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Seven full-RNA-seq human immunotherapy cohorts (zero refitting; \texttt{[OBSERVED DATA]}).}\label{tab:cohorts}
+\resizebox{\linewidth}{!}{\begin{tabular}{llcccccc}\toprule
+Cohort & Cancer \& Therapy & $n$ (NR/R) & MERI & -PD1/L1 & -Tpex/Cyto & IDO1--IFNG $\rho$ & Med TDO2 \\\midrule
+GSE78220 & Melanoma (Pembrolizumab) & 28 (13/15) & 0.651 & 0.544 & 0.462 & +0.54 & 0.41 \\
+GSE91061 & Melanoma (Nivolumab, Pre) & 49 (39/10) & 0.585 & 0.592 & 0.628 & +0.86 & 0.36 \\
+GSE126044 & NSCLC (anti-PD-1) & 16 (11/5) & 0.836 & 0.836 & 0.982 & +0.49 & 0.47 \\
+GSE176307 & Urothelial Bladder (Atezolizumab/Pembro) & 87 (71/16) & 0.675 & 0.653 & 0.594 & +0.65 & 0.33 \\
+GSE135222 & NSCLC (anti-PD-1/PD-L1) & 27 (21/6) & 0.754 & 0.762 & 0.722 & +0.56 & 0.16 \\
+GSE165252 & Esophageal Adeno (PERFECT, Atezo+CRT) & 32 (20/12) & 0.546 & 0.596 & 0.637 & +0.63 & 0.47 \\
+GSE100797 & Melanoma (Adoptive TIL Therapy) & 25 (14/11) & 0.617 & 0.675 & 0.630 & +0.80 & 0.28 \\
+\bottomrule\end{tabular}}\end{table}
+
+In \texttt{GSE135222} (NSCLC, $n=27$), median-split $\mathrm{MERI}$ stratifies progression-free survival (log-rank $p=0.0172$). Conversely, in \texttt{GSE176307} (bladder, $n=87$), borderline univariable PFS separation (log-rank $p=0.0792$) attenuates in multivariable orthogonal Cox regression, where $\mathrm{TMB}_{\mathrm{high}}$ dominates (PFS $\mathrm{HR}=0.31$, $p=0.0003$; OS $\mathrm{HR}=0.33$, $p=0.0046$) and bulk \texttt{Metabolic\_Barrier\_z} is null (PFS $\mathrm{HR}=0.92$, $p=0.548$). Every cohort shows positive $\mathrm{IDO1}$--$\mathrm{IFNG}$ coupling ($\rho=+0.49$ to $+0.86$) and substantial $\mathrm{TDO2}$ bypass fraction ($0.16$--$0.47$), consistent with the negative clinical readout of $\mathrm{IDO1}$ monotherapy.
+
+\begin{figure}[h!]\centering
+\includegraphics[width=0.98\linewidth]{../figures/fig1_geo7_human_ici_and_survival.png}
+\caption{Seven-cohort zero-refit AUROC, ECHO-301 feedback/bypass signatures, and Kaplan--Meier / multivariable Cox survival analyses (\texttt{[OBSERVED DATA]}).}
 \end{figure}
 
-\section{Four-Cohort Human ICI Audit (\texttt{[OBSERVED DATA]})}
-Zero-refit evaluation of 35 frozen panel genes across three solid cancer types demonstrates consistent inducible \texttt{IDO1--IFNG} coupling alongside cancer-specific heterogeneity in baseline module AUROC (Table~\ref{tab:cohorts}, Figure~\ref{fig:fig2}).
+\section{Single-Cell Deconvolution and Spatial Architecture (\texttt{[OBSERVED DATA]})}
+To test Theorem~13 directly against tumor/CAF purity confounding, \texttt{GSE120575} ($\mathrm{CD45}^+$ FACS-sorted melanoma single cells; 6869 $\mathrm{CD8}^+$ T cells; 48 unique biopsies after collapsing technical \texttt{\_T\_enriched} aliquots) was aggregated strictly to donor-level pseudobulk ($\ge 10$ $\mathrm{CD8}^+$ cells/biopsy). Across all 48 biopsies, intrinsic $\mathrm{Tex}-\mathrm{Tpex}$ achieves $\mathrm{AUROC}=0.820$ (donor-level $p=0.0003$), rising to $\mathrm{AUROC}=0.922$ ($p=0.0022$) in pre-treatment biopsies ($n=19$). Cell-level testing yields $p=5.96e-101$, illustrating severe pseudoreplication inflation when donor clustering is ignored.
 
-\begin{table}[ht]
-\centering
-\caption{Zero-refit AUROC predicting non-response across four human ICI cohorts (\texttt{[OBSERVED DATA]}).}
-\label{tab:cohorts}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llrrrrr}
-\toprule
-Cohort & Cancer / Regimen & $n$ & \texttt{MERI} & \texttt{-PD1/PDL1} & \texttt{-Tpex/Cyto} & \texttt{IDO1--IFNG} $\rho$ \\
-\midrule
-\texttt{GSE78220} & Melanoma (Pembrolizumab) & 28 & 0.651 & 0.544 & 0.462 & +0.54 \\
-\texttt{GSE91061} & Melanoma (Nivolumab, Pre) & 49 & 0.585 & 0.592 & 0.628 & +0.86 \\
-\texttt{GSE126044} & NSCLC (anti-PD-1) & 16 & 0.836 & 0.836 & 0.982 & +0.49 \\
-\texttt{GSE176307} & Urothelial Bladder (Atezolizumab/Pembro) & 87 & 0.675 & 0.653 & 0.594 & +0.65 \\
-\midrule
-Pooled & Weighted (3 cancers) & 180 & 0.661 & 0.636 & 0.617 & -- \\
-\bottomrule
-\end{tabular}}
-\end{table}
+In \texttt{GSE240531} GeoMx DSP colorectal cancer (112 AOIs, 4 scans), stromal and metabolic programs exhibit sharp physical compartmentalization: \texttt{Stroma\_TGFB} localizes exclusively to $\mathrm{Vim}^+\mathrm{FAP}^+$ CAF sheaths (ROI $\mathrm{AUROC}=1.000$, scan $p=0.0286$) and peaks at the invasive margin over tumor core ($\mathrm{AUROC}=0.617$, $p=0.0483$); \texttt{Warburg\_Glycolysis} localizes to $\mathrm{PanCK}^+$ tumor nests (ROI $\mathrm{AUROC}=0.049$); and cytolytic T cells remain sequestered in CAF stroma (ROI $\mathrm{AUROC}=0.806$).
 
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.95\textwidth]{../figures/fig2_geo4_human_ici_cohort_validation.png}
-\caption{Four-cohort zero-refit AUROC, \texttt{ECHO-301} feedback/\texttt{TDO2} bypass, and paired \texttt{GSE91061} Pre$\rightarrow$On remodeling (\texttt{[OBSERVED DATA]}).}
-\label{fig:fig2}
+\begin{figure}[h!]\centering
+\includegraphics[width=0.98\linewidth]{../figures/fig2_sc_deconvolution_and_spatial.png}
+\caption{Donor-level single-cell $\mathrm{CD8}^+$ deconvolution (\texttt{GSE120575}), pseudoreplication audit, and human GeoMx spatial barrier segregation (\texttt{GSE240531}) (\texttt{[OBSERVED DATA]}).}
 \end{figure}
 
-\section{12-PDB Structural and Kinetics Audit (\texttt{[OBSERVED DATA]})}
-All 12 targeted checkpoint and metabolic-enzyme PDB structures parsed cleanly with automated engineered-mutation flagging on \texttt{4ZQK}, \texttt{5GGS}, \texttt{4H2I}, and \texttt{5IU4} (Table~\ref{tab:pdbs}, Figure~\ref{fig:fig3}). At $L_{\mathrm{in}}=4$~mM, interstitial acidification from pH~7.4 to 6.5 lowers $L_{\mathrm{crit}}$ from $6.34$~mM to $0.80$~mM. Median \texttt{TDO2} fractions leave $14.4\%$--$22.9\%$ residual kynurenine flux at $1~\mu$M epacadostat, while $5~\mu$M adenosine retains $63.2\%$ residual suppression under $100\%$ \texttt{PD-1} blockade (Figure~\ref{fig:fig4}).
+\section{Direct Human TIF Metabolomics and Structural Pocket Audit (\texttt{[OBSERVED DATA]})}
+Absolute LC-MS concentrations from human ccRCC (\texttt{eLife 95652}, $n=46$ Tumor IF, $n=27$ Plasma) ground Theorems~1--4 directly in millimolar chemistry. Median Tumor IF lactate reaches 10.26\,mM vs.\ 1.47\,mM plasma (7.0$\times$), exceeding $L_{\mathrm{crit}}=0.80$\,mM (pH~6.5, $L_{\mathrm{in}}=4$\,mM) in 46/46 (100.0\%) tumors and $L_{\mathrm{crit}}=4.00$\,mM (pH~7.2) in 43/46 (93.5\%). Median Tumor IF glucose falls to 0.95\,mM (56.5\% $<1.0$\,mM), while AMP increases 129$\times$. Murine PDAC TIF (\texttt{eLife 44235}) shows severe arginine depletion (1.6 vs.\ 140.3\,$\mu$M), though tail-bleed plasma lactate (5.36\,mM) limits murine lactate gradient inference. Twelve experimental PDB structures (\texttt{4ZQK}, \texttt{5GGS}, \texttt{5WT9}, \texttt{1I10}, \texttt{6LZ0}, \texttt{7CKO}, \texttt{5WN8}, \texttt{6E40}, \texttt{4H2I}, \texttt{2YDO}, \texttt{5IU4}, \texttt{6TXZ}) confirm catalytic contact geometry; engineered mutations are flagged on \texttt{4ZQK}, \texttt{5GGS}, \texttt{4H2I}, and \texttt{5IU4}.
 
-\begin{table}[ht]
-\centering
-\caption{Twelve audited RCSB PDB structures (\texttt{[OBSERVED DATA]}).}
-\label{tab:pdbs}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llllrr}
-\toprule
-PDB & Target & Complex & Method & Res.\ (\AA) & Mut. \\
-\midrule
-\texttt{4ZQK} & PD-1/PD-L1 & Human PD-1 + PD-L1 & X-RAY DIFFRACTION & 2.45 & 1 \\
-\texttt{5GGS} & PD-1/Pembro & Human PD-1 + Pembrolizumab Fab & X-RAY DIFFRACTION & 2.00 & 1 \\
-\texttt{5WT9} & PD-1/Nivo & Human PD-1 + Nivolumab Fab & X-RAY DIFFRACTION & 2.40 & 0 \\
-\texttt{1I10} & LDHA & Human LDHA + NADH + oxamate & X-RAY DIFFRACTION & 2.30 & 0 \\
-\texttt{6LZ0} & MCT1 & Human MCT1/CD147 + lactate & ELECTRON MICROSCOPY & 3.30 & 0 \\
-\texttt{7CKO} & MCT1 & Human MCT1/CD147 + AZD3965 & ELECTRON MICROSCOPY & 2.95 & 0 \\
-\texttt{5WN8} & IDO1 & Human IDO1 + epacadostat & X-RAY DIFFRACTION & 2.50 & 0 \\
-\texttt{6E40} & IDO1 & Human IDO1 + BMS-986205 & X-RAY DIFFRACTION & 2.31 & 0 \\
-\texttt{4H2I} & CD73 & Human CD73 + AMPCP (Zn2+) & X-RAY DIFFRACTION & 2.00 & 4 \\
-\texttt{2YDO} & A2AR & Human A2AR + adenosine & X-RAY DIFFRACTION & 3.00 & 0 \\
-\texttt{5IU4} & A2AR & Human A2AR + ZM241385 & X-RAY DIFFRACTION & 1.72 & 1 \\
-\texttt{6TXZ} & TIM-3 & Human TIM-3 IgV domain & X-RAY DIFFRACTION & 3.06 & 0 \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.94\textwidth]{../figures/fig3_pdb12_tme_enzymes_and_checkpoints_audit.png}
-\caption{Resolution, engineered-mutation flags, and active-site distances across 12 TME PDB structures (\texttt{[OBSERVED DATA]}).}
-\label{fig:fig3}
+\begin{figure}[h!]\centering
+\includegraphics[width=0.98\linewidth]{../figures/fig3_tif_metabolomics_and_mct1_wall.png}
+\caption{Direct human ccRCC LC-MS TIF metabolomics overlaid against Theorem~1 ($\mathrm{MCT1}$ reversal) and Theorems~3--4 kinetic floors (\texttt{[OBSERVED DATA + CONDITIONAL MATH]}).}
 \end{figure}
 
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.86\textwidth]{../figures/fig4_warburg_echo301_adenosine_kinetics.png}
-\caption{Warburg \texttt{MCT1} stall zone, \texttt{ECHO-301} \texttt{TDO2} bypass, and \texttt{A2AR} orthogonal suppression (\texttt{[OBSERVED DATA]}).}
-\label{fig:fig4}
+\begin{figure}[h!]\centering
+\includegraphics[width=0.98\linewidth]{../figures/fig4_pdb12_structural_pocket_audit.png}
+\caption{Twelve-structure PDB resolution, mutation hygiene, and atomic contact geometry audit (\texttt{[OBSERVED DATA]}).}
 \end{figure}
 
-\section{Cold-to-Hot Scenarios and Limitations (\texttt{[EXPLORATORY SIMULATION]})}
-Table~\ref{tab:arch} and Figure~\ref{fig:fig5} summarize 2{,}000-draw jittered ODE scenarios across four archetypes. Limitations include modest cohort sizes (especially \texttt{GSE126044}, $n=16$), bulk-RNA confounding of stromal versus tumor-cell transcripts, absence of direct interstitial lactate/adenosine mass spectrometry inside GEO cohorts, and lack of prospective clinical testing.
+\section{Armored \texttt{CAR-T} Ensemble and Dual-Cancer Adaptive Remodeling}
+In the 2,000-draw Monte Carlo ensemble (\texttt{[EXPLORATORY SIMULATION]}, $\pm 30\%$ parameter jitter), imposing Theorem~12's normal-tissue toxicity cap drops \texttt{warburg\_acid} triplet regression from 99.9\% to 91.8\%. In the \texttt{tox\_desert} archetype, systemic triplet yields 0.1\% (capped 0.0\%), whereas metabolically armored $\mathrm{TCF7}^+/\mathrm{c\text{-}Jun}$ \texttt{CAR-T} cells achieve 93.0\% without stroma penetration and 100.0\% with stroma targeting. Paired pre-to-on remodeling confirms significant inducible checkpoint/immune upregulation in \texttt{GSE91061} melanoma ($n=43$) and significant \texttt{CD274} induction with chemoradiation-linked \texttt{LDHA} reduction in \texttt{GSE165252} esophageal adenocarcinoma ($n=26$).
 
-\begin{table}[ht]
-\centering
-\caption{Simulated 60-day regression rates ($\pm 30\%$ jitter; \texttt{[EXPLORATORY SIMULATION]}).}
-\label{tab:arch}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lrrrrrr}
-\toprule
-Archetype & Untreated & PD-1 & PD-1+IDO1i & PD-1+Lac & PD-1+Ado & Triplet \\
-\midrule
-Hot Tpex-Rich & 85.9\% & 100.0\% & 100.0\% & 100.0\% & 100.0\% & 100.0\% \\
-Warburg Lactate-Acidotic & 0.2\% & 9.6\% & 13.6\% & 91.0\% & 20.8\% & 100.0\% \\
-Adenosine/Stroma-Excluded & 0.0\% & 0.1\% & 0.0\% & 0.4\% & 5.7\% & 92.8\% \\
-TOX-Locked Cold Desert & 0.0\% & 0.0\% & 0.0\% & 0.0\% & 0.0\% & 0.1\% \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.86\textwidth]{../figures/fig5_cold_to_hot_combination_reprogramming.png}
-\caption{Simulated regression matrix and Theorem~8 super-additive synergy margins (\texttt{[EXPLORATORY SIMULATION]}).}
-\label{fig:fig5}
+\begin{figure}[h!]\centering
+\includegraphics[width=0.98\linewidth]{../figures/fig5_cold_to_hot_and_armored_cart.png}
+\caption{Exploratory 9-regimen reprogramming matrix, Theorem~12 toxicity-window caps, Theorem~11 armored \texttt{CAR-T} clearance thresholds, and 60-day volume intervals (\texttt{[EXPLORATORY SIMULATION]}).}
 \end{figure}
 
-\FloatBarrier
-\begin{thebibliography}{9}
-\bibitem{gse78220} Hugo et al.\ (2016), Genomic and transcriptomic features of response to anti-PD-1 therapy in metastatic melanoma (\texttt{GSE78220}), \textit{Cell}.
-\bibitem{gse91061} Riaz et al.\ (2017), Tumor and microenvironment evolution during immunotherapy with nivolumab (\texttt{GSE91061}), \textit{Cell}.
-\bibitem{gse126044} Cho et al.\ (2020), Genome-wide identification of response markers to anti-PD-1 in NSCLC (\texttt{GSE126044}).
-\bibitem{gse176307} Rose et al.\ (2021), Urothelial bladder cancer immune checkpoint blockade cohort (\texttt{GSE176307}).
+\begin{figure}[h!]\centering
+\includegraphics[width=0.98\linewidth]{../figures/fig6_paired_adaptive_remodeling.png}
+\caption{Paired pre-to-on adaptive remodeling in \texttt{GSE91061} melanoma and \texttt{GSE165252} esophageal adenocarcinoma (\texttt{[OBSERVED DATA]}).}
+\end{figure}
+
+\section{Open Experimental Requirements}
+Three questions lie strictly outside public computational data: (1) human in vivo dose-limiting toxicity margins of systemic metabolic inhibitors across erythrocytes, myocardium, and retina; (2) direct paired pre/post measurement of interstitial pH and free extracellular adenosine in solid tumors; and (3) prospective randomized validation of single-cell $\mathrm{Tpex}/\mathrm{Tex}$ or $\mathrm{MERI}$-guided stratification.
+
+\clearpage
+\begin{thebibliography}{9}\small
+\bibitem{sade2018} Sade-Feldman M. et al. Defining T cell states associated with response to checkpoint immunotherapy in melanoma. \textit{Cell} 175, 998--1013 (2018). [\texttt{GSE120575}]
+\bibitem{abbott2024} Abbott K.L. et al. Metabolite profiling of human renal cell carcinoma reveals tissue-origin dominance in nutrient availability. \textit{eLife} 13, RP95652 (2024). [\texttt{PMC11126308}]
+\bibitem{sullivan2019} Sullivan M.R. et al. Quantification of microenvironmental metabolites in murine cancers reveals determinants of tumor nutrient availability. \textit{eLife} 8, e44235 (2019). [\texttt{PMC6510537}]
+\bibitem{hugo2016} Hugo W. et al. Genomic and transcriptomic features of response to anti-PD-1 therapy in metastatic melanoma. \textit{Cell} 165, 35--44 (2016). [\texttt{GSE78220}]
+\bibitem{riaz2017} Riaz N. et al. Tumor and microenvironment evolution during immunotherapy with nivolumab. \textit{Cell} 171, 934--949 (2017). [\texttt{GSE91061}]
+\bibitem{jung2019} Jung H. et al. DNA methylation loss promotes immune evasion of tumours with high mutation and copy number load. \textit{Nat. Commun.} 10, 4278 (2019). [\texttt{GSE135222}]
+\bibitem{vandenende2021} van den Ende T. et al. Neoadjuvant chemoradiotherapy combined with atezolizumab for resectable esophageal adenocarcinoma (PERFECT). \textit{Clin. Cancer Res.} 27, 3351--3359 (2021). [\texttt{GSE165252}]
+\bibitem{lauss2017} Lauss M. et al. Mutational and putative neoantigen load predict clinical benefit of adoptive T cell therapy in melanoma. \textit{Nat. Commun.} 8, 1738 (2017). [\texttt{GSE100797}]
+\bibitem{rose2021} Rose T.L. et al. Fibroblast growth factor receptor 3 alterations and response to immune checkpoint inhibition in metastatic urothelial cancer. \textit{Br. J. Cancer} 125, 1251--1262 (2021). [\texttt{GSE176307}]
 \end{thebibliography}
-
 \end{document}

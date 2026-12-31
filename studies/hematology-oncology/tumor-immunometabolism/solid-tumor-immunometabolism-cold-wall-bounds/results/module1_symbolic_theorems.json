@@ -3,9 +3,9 @@
   "author": "Pomirleanu Vlad-Andrei",
   "verification_note": "Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology.",
   "epistemic_tier": "[CONDITIONAL MATH]",
-  "num_theorems": 10,
+  "num_theorems": 14,
   "all_symbolic_residuals_zero": true,
-  "total_random_numerical_draws": 5000,
+  "total_random_numerical_draws": 7000,
   "theorems": [
     {
       "theorem": "Theorem 1 \u2014 Warburg Lactate-MCT1 Export Reversal Threshold",
@@ -107,6 +107,46 @@
       "max_numerical_error": 2.4424906541753444e-15,
       "closed_forms": {
         "z_invariance": "((a*x + b) - (a*mu + b)) / (a*sigma) == (x - mu) / sigma"
+      }
+    },
+    {
+      "theorem": "Theorem 11 \u2014 Armored Cell-Therapy Threshold for TOX-Desert Clearance",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 1.1102230246251565e-16,
+      "closed_forms": {
+        "E_arm_min": "r_T * (1 - T_0/K_T) * (1 + b_m * T_0) / (k_kill * Phi_arm)",
+        "dE_arm_min_dPhi_arm": "-E_arm_min / Phi_arm < 0"
+      }
+    },
+    {
+      "theorem": "Theorem 12 \u2014 Systemic Metabolic Inhibitor Therapeutic-Window Bound",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 2.220446049250313e-16,
+      "closed_forms": {
+        "dose_independent_selectivity": "d(S_tum / S_norm)/dC = 0 when K_i^tum = K_i^norm",
+        "u_tum_max_unselective": "tau_max / f_norm",
+        "u_tum_max_selective": "kappa * tau_max / (f_norm + (kappa - 1) * tau_max)"
+      }
+    },
+    {
+      "theorem": "Theorem 13 \u2014 Bulk-to-Single-Cell Purity Confounding Decomposition",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 1.3322676295501878e-15,
+      "closed_forms": {
+        "delta_S_bulk": "pI_bar*dS_I + pT_bar*dS_T + pS_bar*dS_S + dpI*(S_I_bar - S_T_bar) + dpS*(S_S_bar - S_T_bar)"
+      }
+    },
+    {
+      "theorem": "Theorem 14 \u2014 Cox Proportional-Hazards Survival Amplification",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 4.440892098500626e-15,
+      "closed_forms": {
+        "log_survival_ratio": "ln S(t | x_M + dx_M) / ln S(t | x_M) = exp(beta_M * dx_M)",
+        "dS_dx_M": "-beta_M * H_0(t) * exp(beta_M * x_M + beta_T * x_T) * S(t | x) < 0"
       }
     }
   ]
