@@ -1,0 +1,133 @@
+{
+  "module": "module1_symbolic_theorems",
+  "author": "Pomirleanu Vlad-Andrei",
+  "verification_note": "Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology.",
+  "epistemic_tier": "[CONDITIONAL MATH]",
+  "num_theorems": 8,
+  "all_symbolic_residuals_zero": true,
+  "total_random_numerical_draws": 4000,
+  "theorems": [
+    {
+      "theorem": "Theorem 1 \u2014 Exact Finite-Drive Hopfield-Ninio-Banerjee-Igoshin Network",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 2.2595017870608025e-07,
+      "max_bound_violation": 0.0,
+      "closed_forms": {
+        "eta_finite_drive": "(1/d) * ((1 + c)/(1 + d*c)) * ((1 + d*c/gamma)/(1 + c/gamma))",
+        "eta_equilibrium_gamma_1": "1/d",
+        "c_star_optimal_branching": "sqrt(gamma / d)",
+        "eta_min_finite_drive": "(1/d) * ((sqrt(d) + sqrt(gamma)) / (1 + sqrt(d*gamma)))^2 >= max(1/d^2, 1/(d*gamma))",
+        "delta_mu_min_kBT": "2 * ln((sqrt(d) - sqrt(d*eta_target)) / (d*sqrt(eta_target) - 1))"
+      },
+      "d_eta_dc_latex": "\\frac{\\left(d - 1\\right) \\left(\\gamma - 1\\right) \\left(c^{2} d - \\gamma\\right)}{d \\left(c + \\gamma\\right)^{2} \\left(c d + 1\\right)^{2}}"
+    },
+    {
+      "theorem": "Theorem 2 \u2014 Exact 3D Speed-Accuracy-Dissipation Pareto Frontier",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 5.258016244624741e-13,
+      "closed_forms": {
+        "eta_proof": "(1 + u) / (1 + f3 * u)",
+        "C_NTP_R": "1 + u = eta_proof * (f3 - 1) / (f3 * eta_proof - 1)",
+        "v_norm": "1 / (1 + u) = (f3 * eta_proof - 1) / (eta_proof * (f3 - 1))",
+        "identity": "C_NTP_R * v_norm = 1",
+        "elasticity_dln_eta_dln_v": "(f3 - 1) / (1 + f3 * u) in (0, f3 - 1)",
+        "divergence_wall": "eta_proof -> 1/f3+ implies C_NTP_R -> +oo and v_norm -> 0+"
+      },
+      "slope_latex": "\\frac{f_{3} - 1}{f_{3} u + 1}"
+    },
+    {
+      "theorem": "Theorem 3 \u2014 Induced-Fit vs Kinetic Proofreading Structural Identifiability",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 1.8189894035458565e-12,
+      "closed_forms": {
+        "non_identifiability_ridge": "A = I(f2) * F(f3) constant along negative-slope df3/df2 curve",
+        "universal_proofreading_identity": "F = C_NTP_W / C_NTP_R (exact, model-free across irreversible exit)",
+        "jacobian_det_CW_A_wrt_f2_f3": "-f_eq * u * (1 + f3*u) / ((1 + rR) * (1 + u)) != 0",
+        "exact_recovery": "u = C_R - 1; f3 = (C_W - 1)/(C_R - 1); F = C_W/C_R; I = A*C_R/C_W"
+      },
+      "jacobian_det_latex": "\\frac{f_{eq} u \\left(- f_{3} u - 1\\right)}{rR u + rR + u + 1}"
+    },
+    {
+      "theorem": "Theorem 4 \u2014 Exact N-Step TCR Cascade & Discriminatory Power Bound",
+      "symbolic_residual": 0,
+      "discrete_states_verified": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "random_draws": 500,
+      "max_numerical_error": 4.743858639244536e-09,
+      "closed_forms": {
+        "C_N_fraction": "(kp / (kp + koff))^N",
+        "EC50": "C_thresh * (koff / kon) * (1 + koff / kp)^N",
+        "alpha_local": "1 + N * koff / (kp + koff)",
+        "bounds": "1 <= alpha <= 1 + N; alpha == 1 iff N == 0"
+      },
+      "alpha_latex": "\\frac{N koff + koff + kp}{koff + kp}"
+    },
+    {
+      "theorem": "Theorem 5 \u2014 Sensitivity-Specificity-Delay Pareto Wall & Optimal N*",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 3.750588554852879e-15,
+      "closed_forms": {
+        "D_of_N": "rho * ((1 + rho*x) / (1 + x))^N",
+        "P_sensitivity_penalty": "(1 + x)^N",
+        "tau_delay": "N / (kp * (1 + x))",
+        "futile_phosphorylation_ratio": "Phi(N) = (1 + x)^N - 1 = P(N) - 1",
+        "N_star": "min(ln(P_max)/ln(1 + x), tau_max * kp * (1 + x))",
+        "pareto_elasticity_dlnD_dlnP": "ln((1 + rho*x)/(1 + x)) / ln(1 + x) in (0, rho - 1)"
+      },
+      "elasticity_latex": "\\frac{\\log{\\left(\\frac{\\rho x + 1}{x + 1} \\right)}}{\\log{\\left(x + 1 \\right)}}"
+    },
+    {
+      "theorem": "Theorem 6 \u2014 Unified Ribosome-TCR Thermodynamic Efficiency Bound",
+      "symbolic_residual": 0,
+      "geometric_sums_verified_N": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "random_draws": 500,
+      "max_numerical_error": 2.3283064365386963e-10,
+      "closed_forms": {
+        "efficiency_bound": "E_KPR = k_B T * ln(G_KPR) / (N_eff * Delta_mu_step) <= 1",
+        "ribosome_efficiency": "E_ribo = ln(F) / (C_GTP_R * Delta_mu_GTP / k_B T) <= 1 / C_GTP_R <= 1",
+        "tcr_total_phosphorylations_per_signal": "Phi_tot(N) = ((1+x)/x) * ((1+x)^N - 1)"
+      }
+    },
+    {
+      "theorem": "Theorem 7 \u2014 Concave Pareto-Plateau Epistasis Sign Law",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 2.312125364181683e-05,
+      "closed_forms": {
+        "f_prime": "beta * (1 - F) > 0",
+        "f_double_prime": "-beta^2 * F * (1 - F) < 0 strictly everywhere",
+        "non_paired_deleterious_epistasis": "eps_12 < 0 strictly (synergistic concave curvature)",
+        "wc_compensatory_epistasis": "eps_12^WC = (f(th0) - f(th0+d1)) + (f(th0) - f(th0+d2)) > 0 strictly"
+      },
+      "fpp_latex": "- \\frac{\\beta_{pos}^{2} \\left(1 - \\frac{1}{1 + e^{- \\beta_{pos} \\left(th - th_{0}\\right)}}\\right)}{1 + e^{- \\beta_{pos} \\left(th - th_{0}\\right)}}"
+    },
+    {
+      "theorem": "Theorem 8 \u2014 Arrhenius Pooling Bias & Coreceptor Shift Invariance",
+      "symbolic_residual": 0,
+      "random_draws": 500,
+      "max_numerical_error": 2.220446049250313e-16,
+      "closed_forms": {
+        "arrhenius_slope_bias": "(S_int * Ea_v - Ea_eta) * (1/(R*T2) - 1/(R*T1)) / Delta_ln_v_obs",
+        "zero_bias_condition": "T1 == T2 or Ea_eta == S_int * Ea_v",
+        "coreceptor_intercept_shift": "-ln(kappa)",
+        "coreceptor_alpha_shift": "0 identically (multiplicative on-rate / adhesion model)"
+      },
+      "bias_latex": "\\frac{\\left(- Ea_{\\eta} + Ea_{v} Sint\\right) \\left(- invRT_{1} + invRT_{2}\\right)}{- Ea_{v} \\left(- invRT_{1} + invRT_{2}\\right) + lnv_{int}}"
+    }
+  ]
+}
