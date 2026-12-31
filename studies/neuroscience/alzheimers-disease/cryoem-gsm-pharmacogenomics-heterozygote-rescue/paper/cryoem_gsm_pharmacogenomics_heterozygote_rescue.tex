@@ -1,0 +1,68 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.68in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,microtype,hyperref}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal}
+\setlength{\columnsep}{0.22in}
+\title{\textbf{Cryo-EM Enzyme--Substrate--Modulator Pharmacogenomics, Multi-Scaffold Resistance, and Heterozygote Allelic Rescue Across PSEN1, PSEN2, and APP}}
+\author{Theoretical Work, Machine-Verified --- Bio-Works Alzheimer's Research Program}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Rigid-body Kabsch superposition of human substrate-bound \texttt{6IYC} (\texttt{APP-C83}) onto modulator-bound \texttt{7D8X} (\texttt{GZR/E2012}) achieves RMSD $1.063\,\text{\AA}$ and reveals direct substrate--modulator overlap at \texttt{APP I702} ($0.32\,\text{\AA}$), \texttt{M706} ($0.40\,\text{\AA}$), and \texttt{L705} ($0.77\,\text{\AA}$). Testing zero-refit 3D distance (\texttt{M1}) and coupled MWC (\texttt{M2}) predictors against \texttt{ChEMBL1156480} acidic GSMs ($n=9$ mutants, $46$ rows) and \texttt{PMC6945062} \texttt{RO7019009} ($10$ mutants) yields honest negative tests (\texttt{M1} AUC $0.286$, \texttt{M2} AUC $0.381$) because refractory \texttt{V261F} ($27.1\,\text{\AA}$) and \texttt{R278I} ($33.6\,\text{\AA}$) act via distal \texttt{A}$\beta_{43}$ stalling rather than direct pocket collision. Second, a parameter-free subunit-competition model shows that $\theta=85.1\%$ cofactor displacement reproduces transfected \texttt{H4+PSEN2 N141I} potency loss ($4,326$ nM), whereas physiological knock-in \texttt{PSEN2 N141I/+} retains $69.0\%$ modeled extracellular \texttt{A}$\beta_{42}$ lowering at $200$ nM brain exposure via intact \texttt{WT PSEN1}. Finally, a 500-draw $\pm 35\%$ Monte Carlo map across 239 unique human \texttt{PSEN1}, \texttt{PSEN2}, and \texttt{APP} TMD variants anchored to Phase 1 human CSF \texttt{RG6289} (\texttt{PMC11713813}, $+500\%$ \texttt{A}$\beta_{37/40}$) classifies 222 homozygote-sensitive, 10 heterozygote-rescuable, and 7 at-risk resistant variants (including \texttt{APP L705V}). Scope note: theoretical modeling and public-data reanalysis, not medical advice or clinical dosing guidance. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology.
+\end{abstract}
+
+\section{Unified Three-Gene Cryo-EM Interface}
+\textbf{[OBSERVED DATA]} UniProt auditing confirms zero wild-type mismatches in \texttt{7D8X} Chain B and engineered \texttt{Q112C} in \texttt{6IYC} Chain B. Aligning \texttt{6IYC} Chain E onto \texttt{P05067} places the \texttt{APP} transmembrane entry region directly inside the \texttt{GZR} luminal cavity (Figure~1).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/F1_unified_cryoem_es_gsm_interface.pdf}
+\caption{\textbf{Unified \texttt{7D8X/6IYC} Enzyme--Substrate--Modulator Atlas.} (A) \texttt{APP-C83} distance to superposed \texttt{7D8X GZR}; (B) three-gene stratification ($n=239$); (C) pocket perturbation versus intrinsic \texttt{E--S} tilt.}
+\end{figure*}
+
+\section{Zero-Refit Multi-Scaffold Validation}
+\textbf{[OBSERVED DATA]} Both \texttt{M1} ($r=0.097$) and \texttt{M2} ($r=-0.282$) show limited power across distal \texttt{ChEMBL1156480} and \texttt{RO7019009} mutants (Figure~2). \texttt{AlphaMissense} (\texttt{M0}) appears high (AUC $1.000$) solely because $7/10$ \texttt{RO7019009} variants lack scores ($n=3$).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/F2_blind_multiscaffold_mutant_holdout.pdf}
+\caption{\textbf{Zero-Refit Multi-Scaffold Resistance Benchmarks.} (A) \texttt{ChEMBL1156480} acidic GSMs; (B) \texttt{RO7019009} 10-mutant ROC-AUC (\texttt{M0} $n=3$ missing-data caveat noted); (C) distal pore separation.}
+\end{figure*}
+
+\section{Heterozygote Rescue and Decision Map}
+\textbf{[CONDITIONAL MATH] / [EXPLORATORY SIMULATION]} Subunit competition reconciles transfected \texttt{H4+PSEN2 N141I} resistance with physiological heterozygote preservation (Figure~3). Table~1 lists the priority at-risk genotypes flagged by the 500-draw Monte Carlo decision map (Figure~4).
+
+\begin{table}[t]
+\centering
+\caption{Priority at-risk resistant human variants (median predicted drop $<50\%$).}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llrrr}
+\toprule
+Gene & Variant & $d_{\text{GZR}}$ ($\text{\AA}$) & Hom (\%) & Het (\%) \\
+\midrule
+\texttt{PSEN1} & \texttt{F177S} & 3.47 & 2.3 & 39.0 \\
+\texttt{PSEN1} & \texttt{L113P} & 6.29 & 6.9 & 41.3 \\
+\texttt{PSEN1} & \texttt{F105V} & 3.70 & 12.0 & 43.9 \\
+\texttt{PSEN1} & \texttt{F105I} & 3.70 & 12.0 & 43.9 \\
+\texttt{PSEN1} & \texttt{L235P} & 5.24 & 14.0 & 44.8 \\
+\texttt{PSEN1} & \texttt{F105C} & 3.70 & 14.4 & 45.1 \\
+\texttt{APP} & \texttt{L705V} & 0.77 & 17.2 & 46.5 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/F3_heterozygote_allelic_rescue_theorem.pdf}
+\caption{\textbf{Heterozygote Allelic Rescue and Subunit-Competition Theorem.} (A) Apparent \texttt{IC50} versus exogenous \texttt{PSEN2 N141I} cofactor displacement; (B) modeled five-scaffold \texttt{PS1 L166P} rescue (\texttt{PMC11837686}).}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/F4_human_phase1_csf_and_3gene_decision_map.pdf}
+\caption{\textbf{Three-Gene Pharmacogenomic Trial Decision Map.} (A) 500-draw $\pm 35\%$ MC counts across \texttt{PSEN1}, \texttt{PSEN2}, and \texttt{APP}; (B) homozygote versus physiological heterozygote \texttt{A}$\beta_{42}$ lowering anchored to Phase 1 human CSF \texttt{RG6289}.}
+\end{figure*}
+
+\end{document}

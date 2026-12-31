@@ -1,0 +1,61 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.68in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,microtype,hyperref}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal}
+\setlength{\columnsep}{0.22in}
+\title{\textbf{Causal-to-Human Translation of APOE3 Christchurch (R136S) Across Isogenic Knock-Ins, the APOE3ch Patient Brain, and 929 Sporadic Human Brains}}
+\author{Theoretical Work, Machine-Verified --- Bio-Works Alzheimer's Research Program}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Three rival mechanisms have been proposed for \texttt{APOE3 Christchurch (R136S)} protection against \texttt{PSEN1 E280A} dementia: HSPG/endolysosomal tau gating (\texttt{H\_A}), cGAS--STING Type-1 interferon suppression (\texttt{H\_B}), and lipid/OXPHOS/synaptic homeostasis (\texttt{H\_C}). Directional weights were calibrated strictly on engineered isogenic knock-ins (\texttt{GSE338592} human hiPSC neurons/astrocytes at clone level $3\times 3$; \texttt{GSE297743} humanized microglia under amyloid and tau) and frozen prior to zero-refit evaluation across the Colombian \texttt{E280A/APOE3ch} patient brain (\texttt{GSE206744}, $5{,}483$ nuclei, $N=1$) and 929 independent sporadic human brains (\texttt{GSE118553}, \texttt{GSE132903}, and \texttt{GSE33000} including $157$ Huntington's Disease specificity controls). Table~1 summarizes raw, neuron/age/sex-residualized, cerebellar-control, and AD-versus-HD specificity effect sizes alongside $1{,}000$-permutation random 22-gene nulls. Scope note: theoretical modeling and public-data reanalysis, not medical advice or clinical dosing guidance. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology.
+\end{abstract}
+
+\section{Causal Isogenic Discovery}
+\textbf{[OBSERVED DATA]} Signed Hedges' $g$ weights were frozen inside \texttt{module1\_frozen\_christchurch\_axes.json} prior to loading any postmortem human cohort (Figure~1).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/F1_isogenic_christchurch_causal_axes.pdf}
+\caption{\textbf{Causal Isogenic Discovery.} Perturbation strength and gene-level shifts for \texttt{H\_A}, \texttt{H\_B}, and \texttt{H\_C} in \texttt{GSE338592} ($3\times 3$ clone pseudobulk) and \texttt{GSE297743} (amyloid and tau).}
+\end{figure*}
+
+\section{Zero-Refit Human Translation and Specificity}
+\textbf{[OBSERVED DATA]} Table~1 compares \texttt{AsymAD} resilience (\texttt{GSE118553}), middle temporal gyrus (\texttt{GSE132903}), and prefrontal cortex AD versus Huntington's Disease (\texttt{GSE33000}). Figures~2--4 show regional patient contrasts, cross-cohort specificity, random-gene-set permutations, and exploratory systemic-risk trade-offs.
+
+\begin{table*}[t]
+\centering
+\caption{Zero-refit Hedges' $g$ across \texttt{GSE118553} (donor-mean association cortex vs.\ cerebellum), \texttt{GSE132903} MTG, and \texttt{GSE33000} PFC (AD vs.\ Ctrl and HD).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Axis & AsymAD--AD (Resid.) & Perm $p$ & Cereb. & MTG Resid. & PFC Ct--AD & PFC Ct--HD & PFC HD--AD Resid. \\
+\midrule
+\texttt{H\_A} HSPG/Endo & +0.05 (+0.02) & 0.908 & +0.44 & -0.34 & -0.55 & -0.06 & -0.07 \\
+\texttt{H\_B} cGAS/IFN & +0.84 (+0.67) & 0.118 & +0.59 & +0.05 & -0.71 & -0.32 & -0.01 \\
+\texttt{H\_C} Lipid/OXPHOS & +0.71 (+0.27) & 0.183 & +0.14 & +0.28 & +0.04 & -0.86 & +0.46 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/F2_apoech_patient_and_asymad_holdout.pdf}
+\caption{\textbf{Zero-Refit Human Patient and Sporadic AsymAD Holdouts.} (A) Colombian \texttt{E280A/APOE3ch} patient ($N=1$); (B) \texttt{GSE118553} donor-mean cortex versus cerebellum; (C) 1,000$\times$ random 22-gene null.}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/F3_819brain_ad_vs_huntington_specificity.pdf}
+\caption{\textbf{819-Brain Replication and Huntington's Specificity.} (A) \texttt{GSE132903} MTG ($n=195$); (B) \texttt{GSE33000} PFC AD vs.\ HD ($n=624$); (C) zero-refit ROC-AUC.}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/F4_random_null_permutation_and_therapeutic_tradeoff.pdf}
+\caption{\textbf{Red-Team Nulls and Exploratory Mimicry Trade-Off.} (A) \texttt{GSE33000} random 22-gene 95th percentile benchmark; (B) 500-draw $\pm 35\%$ MC net mimicry score incorporating systemic safety penalties (\texttt{PMC13892634}).}
+\end{figure*}
+
+\end{document}
