@@ -136,7 +136,7 @@ To eliminate shifting-test-set selection bias (D-optimal selects higher-leverage
 \hypersetup{{colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black}}
 
 \title{{\textbf{{Exact Identifiability, Sample-Complexity Phase Transition, and Optimal Combinatorial Design for Virtual-Cell Perturbation Prediction}}}}
-\author{{Theoretical Systems Biology Study (Symbolic Verification \& Public Perturb-Seq Reanalysis)}}
+\author{{Pomirleanu Vlad-Andrei}}
 \date{{December 2026}}
 
 \begin{{document}}
