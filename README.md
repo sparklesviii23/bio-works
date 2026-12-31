@@ -4,7 +4,7 @@
 
 Studies of RNA, the heart, blood, cancer and the brain, by Pomirleanu Vlad-Andrei. Each folder keeps the papers, proofs, data and programs of one study together, so the results can be checked.
 
-There are **32 studies**. They are machine-verified theoretical work using mathematics, simulations and public data. Machine verification checks that mathematical bounds follow from their stated assumptions; it does not verify that those assumptions hold in living biology. Nothing here is medical advice.
+There are **33 studies**. They are machine-verified theoretical work using mathematics, simulations and public data. Machine verification checks that mathematical bounds follow from their stated assumptions; it does not verify that those assumptions hold in living biology. Nothing here is medical advice.
 
 <h3 id="main-results"><img src=".github/assets/pixel/head-results.webp" width="100%" alt="Main results"></h3>
 
@@ -103,6 +103,7 @@ The [studies folder](studies/) is sorted by field, topic and study. The [project
 | <img src=".github/assets/pixel/synapse.png" width="32" alt=""> | [Synaptic memory](studies/neuroscience/synaptic-plasticity/synaptic-memory-limit/README.md) | How much does a synapse keep as new inputs arrive? | Brain | [Report](studies/neuroscience/synaptic-plasticity/synaptic-memory-limit/paper.pdf) · [Proofs](studies/neuroscience/synaptic-plasticity/synaptic-memory-limit/supplement.pdf) |
 | <img src=".github/assets/pixel/strand.png" width="32" alt=""> | [The Shannon capacity of living matter](studies/theoretical-biology/information-theory/shannon-model/README.md) | How much can DNA and RNA store when they fold? | Information | [Paper](studies/theoretical-biology/information-theory/shannon-model/shannon-living-matter/paper/main.pdf) |
 | <img src=".github/assets/pixel/gear.png" width="32" alt=""> | [Virtual-cell perturbation identifiability](studies/theoretical-biology/systems-biology/virtual-cell-perturbation-identifiability/README.md) | Five theorems, 232,532 human K562 & mouse primary DC Perturb-seq cells, Dixit 2016 time-series, STRING/Reactome negative test, and Nature Methods 2025 foundation-model audit | Systems | [Paper](studies/theoretical-biology/systems-biology/virtual-cell-perturbation-identifiability/paper/virtual_cell_perturbation_identifiability.pdf) · [Explorer](studies/theoretical-biology/systems-biology/virtual-cell-perturbation-identifiability/interactive/explorer.html) |
+| <img src=".github/assets/pixel/toggle.png" width="32" alt=""> | [Discrete CME feedback noise-suppression bounds](studies/theoretical-biology/systems-biology/stochastic-cme-feedback-noise-suppression-bounds/README.md) | Six exact theorems, `(1, √2, 2)` LVP prefactor ladder, rational dual-LP & Wonham-CME bounds, pure-AIF covariance barrier vs. AIF-PI, active dimer turnover audit, and 95,207-cell E. coli smFISH reanalysis | Systems | [Paper](studies/theoretical-biology/systems-biology/stochastic-cme-feedback-noise-suppression-bounds/paper/stochastic_cme_feedback_noise_suppression_bounds.pdf) · [Explorer](studies/theoretical-biology/systems-biology/stochastic-cme-feedback-noise-suppression-bounds/interactive/explorer.html) |
 
 <h3 id="credit-and-reuse"><img src=".github/assets/pixel/head-credit.webp" width="100%" alt="Credit and reuse"></h3>
 
