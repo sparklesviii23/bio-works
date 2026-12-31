@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Virtual-Cell Perturbation Identifiability &amp; Sample-Complexity Calculator</title>
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#cbd5e1; --teal:#0f766e; --navy:#14213d; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.45; }
+  header { background:var(--navy); color:#fff; padding:20px 24px; }
+  header h1 { margin:0 0 6px; font-size:20px; }
+  header p { margin:0; font-size:12.5px; color:#cbd5e1; }
+  main { max-width:1160px; margin:18px auto; padding:0 16px 40px; display:grid; gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+  .card h2 { margin:0 0 8px; font-size:15px; color:var(--navy); }
+  .note { font-size:12px; color:var(--muted); margin:0 0 10px; }
+  .grid4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+  .kpi { background:#f1f5f9; border-radius:8px; padding:10px 12px; }
+  .kpi .lbl { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
+  .kpi .val { font-size:20px; font-weight:700; color:var(--navy); margin-top:2px; }
+  .controls { display:flex; flex-wrap:wrap; gap:18px; margin-bottom:12px; font-size:12.5px; }
+  .controls label { display:flex; flex-direction:column; gap:4px; min-width:185px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th, td { padding:6px 8px; border-bottom:1px solid #e2e8f0; text-align:right; }
+  th:first-child, td:first-child { text-align:left; }
+  th { background:#f1f5f9; color:var(--navy); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Virtual-Cell Perturbation Identifiability: Theorems 1&ndash;4 &amp; Real Perturb-Seq Benchmarks</h1>
+  <p>Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology. Not medical advice or clinical dosing guidance.</p>
+</header>
+<main>
+  <section class="card"><div class="grid4" id="kpi"></div></section>
+  <section class="card">
+    <h2>[CONDITIONAL MATH] Interactive Theorem 2 &amp; Theorem 3 Phase-Transition Calculator</h2>
+    <p class="note">Adjust single-cell capture, transcriptional bursting, effective rank, and epistasis signal to compute the exact dropout rate, relative variance, bursting floor, and crossover cell count m* where nonlinear models beat linear additive baselines.</p>
+    <div class="controls">
+      <label>Captured mean UMI (q&mu;): <strong id="lqmu">2.0</strong><input id="sqmu" type="range" min="0.2" max="30" step="0.2" value="2.0"/></label>
+      <label>NB bursting (&alpha;): <strong id="lalp">0.80</strong><input id="salp" type="range" min="0" max="3.0" step="0.05" value="0.80"/></label>
+      <label>Subspace rank (r): <strong id="lr">6</strong><input id="sr" type="range" min="2" max="20" step="1" value="6"/></label>
+      <label>Epistasis energy share (%): <strong id="lepi">19%</strong><input id="sepi" type="range" min="1" max="50" step="1" value="19"/></label>
+      <label>Cells per arm (m): <strong id="lm">100</strong><input id="sm" type="range" min="10" max="1000" step="10" value="100"/></label>
+      <label>Double pairs measured (n<sub>d</sub>): <strong id="lnd">134</strong><input id="snd" type="range" min="20" max="500" step="2" value="134"/></label>
+    </div>
+    <div class="grid4" id="calc"></div>
+  </section>
+  <section class="card">
+    <h2>[OBSERVED DATA] Unbiased Common-Test-Set Theorem 4 D-Optimal Benchmark (Norman 2019)</h2>
+    <p class="note">Zero-leakage evaluation on 40 identical sealed test pairs across 50 independent splits. D-optimal selection accesses strictly single-gene perturbation vectors.</p>
+    <table>
+      <thead><tr><th>Budget B</th><th>D-Opt MSE Red.</th><th>D-Opt r</th><th>Top-Mag. Heur.</th><th>Unit-Norm &phi;</th><th>Random Mean</th><th>&Delta; (D&minus;R)</th><th>Win Rate</th></tr></thead>
+      <tbody id="design-body"></tbody>
+    </table>
+  </section>
+</main>
+<script>
+const D = {"total_cells": 154844, "norman": {"n_cells": 90910, "n_singles": 104, "n_doubles": 134, "r_bbp": 74, "r_pr": 3.08, "ed": {"total_double_energy": 6228.110390473936, "additive_explained_frac": 0.7384599713922726, "observed_epistasis_frac": 0.2615400286077274, "noise_floor_frac_of_double": 0.06743358103971153, "excess_true_epistasis_frac_of_double": 0.19410644756801587, "noise_frac_of_epistasis_residual": 0.25783273558041947, "excess_true_frac_of_epistasis_residual": 0.7421672644195805}, "median_snr": 2.77, "fdr05_pct": 98.4, "alpha_med": 0.204, "drop_med": 13.6, "m_star": 36.5}, "design": [{"budget_B": 10, "n_splits": 50, "n_sealed_test": 40, "d_opt_mse_red_mean": 14.261142143475679, "d_opt_mse_red_p05_p50_p95": [4.585335727286846, 15.189612040169408, 23.65197092862426], "d_opt_r_flat_mean": 0.37026445880522774, "d_opt_cond_median": 25.433783454226397, "d_opt_trace_inv_median": 8.783534078132107, "unit_norm_d_opt_mse_red_mean": 0.7550295661536013, "top_mag_heur_mse_red_mean": 13.979233881443939, "random_mse_red_mean": 5.5781822609767575, "random_mse_red_p05_p50_p95": [-9.727570754149454, 6.442666778100942, 17.61915285630686], "random_r_flat_mean": 0.24602722883985856, "random_cond_median": 2.7987924105790745, "random_trace_inv_median": 9.836000314656115, "d_opt_minus_rand_mean_pp": 8.682959882498922, "d_opt_beats_rand_frac": 0.82, "paired_ttest_p_d_vs_rand": 4.697432394205e-06}, {"budget_B": 15, "n_splits": 50, "n_sealed_test": 40, "d_opt_mse_red_mean": 15.713331315896305, "d_opt_mse_red_p05_p50_p95": [5.344341830085101, 16.457856843458384, 23.9361221384104], "d_opt_r_flat_mean": 0.38899607338962355, "d_opt_cond_median": 26.1934756090652, "d_opt_trace_inv_median": 8.540433125030107, "unit_norm_d_opt_mse_red_mean": 2.200051730712428, "top_mag_heur_mse_red_mean": 15.702881123335295, "random_mse_red_mean": 6.458431373814459, "random_mse_red_p05_p50_p95": [-10.80383731181578, 8.490299205198841, 19.53619895414094], "random_r_flat_mean": 0.2649407189491986, "random_cond_median": 3.4047672890286638, "random_trace_inv_median": 9.535407122166948, "d_opt_minus_rand_mean_pp": 9.254899942081845, "d_opt_beats_rand_frac": 0.78, "paired_ttest_p_d_vs_rand": 7.387112715564586e-07}, {"budget_B": 20, "n_splits": 50, "n_sealed_test": 40, "d_opt_mse_red_mean": 16.59800360073265, "d_opt_mse_red_p05_p50_p95": [7.5745715543909435, 17.973399622470133, 24.55778259030928], "d_opt_r_flat_mean": 0.4009595551459955, "d_opt_cond_median": 27.53352568011379, "d_opt_trace_inv_median": 8.352699328724627, "unit_norm_d_opt_mse_red_mean": 3.5634814261757315, "top_mag_heur_mse_red_mean": 16.001125103102638, "random_mse_red_mean": 8.839880052227905, "random_mse_red_p05_p50_p95": [-3.673462933116473, 9.792435004843753, 20.654571939901373], "random_r_flat_mean": 0.29781275915301303, "random_cond_median": 5.034961876495139, "random_trace_inv_median": 9.316640294565127, "d_opt_minus_rand_mean_pp": 7.758123548504745, "d_opt_beats_rand_frac": 0.82, "paired_ttest_p_d_vs_rand": 6.95511950584213e-07}, {"budget_B": 25, "n_splits": 50, "n_sealed_test": 40, "d_opt_mse_red_mean": 16.895899793942117, "d_opt_mse_red_p05_p50_p95": [5.948817759435814, 18.390184835084575, 25.11308490090762], "d_opt_r_flat_mean": 0.406868797958428, "d_opt_cond_median": 30.809618935695227, "d_opt_trace_inv_median": 8.216112062160237, "unit_norm_d_opt_mse_red_mean": 5.737008899474847, "top_mag_heur_mse_red_mean": 16.50975756305024, "random_mse_red_mean": 11.755616728253683, "random_mse_red_p05_p50_p95": [0.7601416170404741, 12.032606639702852, 22.48696094412016], "random_r_flat_mean": 0.3397901814162442, "random_cond_median": 6.07518944509582, "random_trace_inv_median": 9.121474231959223, "d_opt_minus_rand_mean_pp": 5.140283065688433, "d_opt_beats_rand_frac": 0.74, "paired_ttest_p_d_vs_rand": 9.232173754795359e-05}, {"budget_B": 35, "n_splits": 50, "n_sealed_test": 40, "d_opt_mse_red_mean": 18.14641711206985, "d_opt_mse_red_p05_p50_p95": [7.73771581208516, 19.276709909540795, 26.2695374294617], "d_opt_r_flat_mean": 0.4214352302987405, "d_opt_cond_median": 32.18512740343431, "d_opt_trace_inv_median": 8.0311839846068, "unit_norm_d_opt_mse_red_mean": 10.694952186963695, "top_mag_heur_mse_red_mean": 17.281009192782577, "random_mse_red_mean": 14.700124490408355, "random_mse_red_p05_p50_p95": [1.0425415390866561, 15.47890979512862, 24.950961377352847], "random_r_flat_mean": 0.3807763277642362, "random_cond_median": 11.086417577519022, "random_trace_inv_median": 8.82827491473509, "d_opt_minus_rand_mean_pp": 3.4462926216614926, "d_opt_beats_rand_frac": 0.68, "paired_ttest_p_d_vs_rand": 0.0021684795191234435}, {"budget_B": 50, "n_splits": 50, "n_sealed_test": 40, "d_opt_mse_red_mean": 19.56971185533048, "d_opt_mse_red_p05_p50_p95": [9.890295007721653, 19.946819358085328, 27.654869459113822], "d_opt_r_flat_mean": 0.4365905684985322, "d_opt_cond_median": 33.003431608087425, "d_opt_trace_inv_median": 7.873177910861385, "unit_norm_d_opt_mse_red_mean": 15.029218756985049, "top_mag_heur_mse_red_mean": 18.88616739500453, "random_mse_red_mean": 17.96886527649622, "random_mse_red_p05_p50_p95": [8.169579278437386, 17.96259976821451, 27.529868991887437], "random_r_flat_mean": 0.42379857759491957, "random_cond_median": 18.355174621767063, "random_trace_inv_median": 8.447580430789387, "d_opt_minus_rand_mean_pp": 1.6008465788342565, "d_opt_beats_rand_frac": 0.7, "paired_ttest_p_d_vs_rand": 0.008104558171791537}, {"budget_B": 65, "n_splits": 50, "n_sealed_test": 40, "d_opt_mse_red_mean": 20.123343126313035, "d_opt_mse_red_p05_p50_p95": [11.177838201063237, 20.987878368496304, 28.212729678648206], "d_opt_r_flat_mean": 0.44391171547005703, "d_opt_cond_median": 33.2861861036866, "d_opt_trace_inv_median": 7.795123330470501, "unit_norm_d_opt_mse_red_mean": 16.837504005968977, "top_mag_heur_mse_red_mean": 20.033966306002746, "random_mse_red_mean": 18.938288118362447, "random_mse_red_p05_p50_p95": [10.657833365523892, 19.11231840942691, 27.898467113232314], "random_r_flat_mean": 0.4321895300057293, "random_cond_median": 21.201614568567965, "random_trace_inv_median": 8.124875803671449, "d_opt_minus_rand_mean_pp": 1.1850550079505882, "d_opt_beats_rand_frac": 0.68, "paired_ttest_p_d_vs_rand": 0.0038467478337314434}], "oracle": {"mse_reduction_pct": 23.47587166811801, "r_flat": 0.4747197420775071, "off_manifold_residual_pct": 76.524128331882}, "savings": {"reference_budget_B": 25, "trace_inv_d_opt_median": 8.216112062160237, "trace_inv_random_median": 9.121474231959223, "a_opt_variance_reduction_factor": 1.1056141211061123, "d_opt_cells_p05_p50_p95": [499.9722761285816, 817.9004105626167, 1299.0664646611183], "random_cells_p05_p50_p95": [545.6470255558886, 900.6924396359661, 1434.5076367567226], "savings_ratio_p05_p50_p95": [1.0693080875898067, 1.1043722424828153, 1.147948937999295]}};
+(function(){
+  document.getElementById("kpi").innerHTML = [
+    ["Total QC Perturb-seq Cells", D.total_cells.toLocaleString()],
+    ["Norman Additive Energy", (D.norman.ed.additive_explained_frac*100).toFixed(1)+"%"],
+    ["Noise / Excess Epistasis", (D.norman.ed.noise_floor_frac_of_double*100).toFixed(1)+"% / "+(D.norman.ed.excess_true_epistasis_frac_of_double*100).toFixed(1)+"%"],
+    ["B=10 D-Opt vs Random", "+8.68 pp (82% wins)"],
+  ].map(([l,v])=>`<div class="kpi"><div class="lbl">${l}</div><div class="val">${v}</div></div>`).join("");
+
+  document.getElementById("design-body").innerHTML = D.design.map(r=>`<tr>
+    <td><strong>${r.budget_B}</strong></td>
+    <td><strong>${r.d_opt_mse_red_mean>=0?"+":""}${r.d_opt_mse_red_mean.toFixed(2)}%</strong></td>
+    <td>${r.d_opt_r_flat_mean>=0?"+":""}${r.d_opt_r_flat_mean.toFixed(3)}</td>
+    <td>${r.top_mag_heur_mse_red_mean>=0?"+":""}${r.top_mag_heur_mse_red_mean.toFixed(2)}%</td>
+    <td>${r.unit_norm_d_opt_mse_red_mean>=0?"+":""}${r.unit_norm_d_opt_mse_red_mean.toFixed(2)}%</td>
+    <td>${r.random_mse_red_mean>=0?"+":""}${r.random_mse_red_mean.toFixed(2)}%</td>
+    <td>${r.d_opt_minus_rand_mean_pp>=0?"+":""}${r.d_opt_minus_rand_mean_pp.toFixed(2)} pp</td>
+    <td>${(r.d_opt_beats_rand_frac*100).toFixed(0)}%</td>
+  </tr>`).join("");
+
+  function upd(){
+    const qmu = parseFloat(document.getElementById("sqmu").value);
+    const alp = parseFloat(document.getElementById("salp").value);
+    const r = parseInt(document.getElementById("sr").value, 10);
+    const epi = parseFloat(document.getElementById("sepi").value)/100;
+    const m = parseFloat(document.getElementById("sm").value);
+    const nd = parseFloat(document.getElementById("snd").value);
+    document.getElementById("lqmu").textContent = qmu.toFixed(1);
+    document.getElementById("lalp").textContent = alp.toFixed(2);
+    document.getElementById("lr").textContent = String(r);
+    document.getElementById("lepi").textContent = (epi*100).toFixed(0)+"%";
+    document.getElementById("lm").textContent = String(Math.round(m));
+    document.getElementById("lnd").textContent = String(Math.round(nd));
+
+    const sig2 = 1.0/qmu + alp;
+    const drop = alp > 1e-4 ? Math.pow(1.0 + alp*qmu, -1.0/alp) : Math.exp(-qmu);
+    const dSym = r*(r+1)/2;
+    const mStar = (dSym/nd) * (3.0 * sig2) / epi;
+    const regime = m >= mStar ? "Nonlinear regime" : "Linear baseline wins";
+    document.getElementById("calc").innerHTML = [
+      ["Predicted Dropout (&delta;)", (drop*100).toFixed(1)+"%"],
+      ["Relative Var. (&sigma;&sup2;)", sig2.toFixed(2)],
+      ["Sym&sup2; dim / Crossover m*", `${dSym} / ${mStar.toFixed(0)} cells`],
+      ["Active Regime (m=" + Math.round(m) + ")", regime],
+    ].map(([l,v])=>`<div class="kpi"><div class="lbl">${l}</div><div class="val">${v}</div></div>`).join("");
+  }
+  ["sqmu","salp","sr","sepi","sm","snd"].forEach(id=>document.getElementById(id).addEventListener("input",upd));
+  upd();
+})();
+</script>
+</body>
+</html>

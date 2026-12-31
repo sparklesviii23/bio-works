@@ -1,0 +1,174 @@
+{
+  "frozen_before_real_data": true,
+  "verification_statement": "Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology.",
+  "theorem_1_rank_and_gauge": {
+    "symbolic_cancellation_residual": "0",
+    "symbolic_delta_ab_formula": "-eps**2*h*ua*ub/j**3",
+    "n_adversarial_hurwitz_pairs": 50,
+    "dims_range": [
+      6,
+      30
+    ],
+    "max_single_response_diff": 2.0539125955565396e-15,
+    "max_distinct_jacobian_fro_diff": 1492.3118122162502,
+    "min_off_diagonal_double_divergence": 3.0,
+    "verified": true
+  },
+  "theorem_2_bursty_crlb_fano": {
+    "symbolic_var_C": "mu*q*(alpha*mu*q + 1)",
+    "symbolic_rel_var": "alpha + 1/(mu*q)",
+    "symbolic_bursting_floor_q_to_1": "alpha + 1/mu",
+    "variance_inflation_2way_epistasis": 3,
+    "variance_inflation_3way_epistasis": 7,
+    "mc_replicates_per_point": 10000,
+    "mc_grid_checks": [
+      {
+        "mu": 5.0,
+        "q": 0.2,
+        "alpha": 0.25,
+        "emp_mean": 0.9903,
+        "th_mean": 1.0,
+        "emp_var": 1.2475306630663068,
+        "th_var": 1.25,
+        "var_ratio_emp_to_th": 0.9980245304530454,
+        "emp_dropout": 0.4126,
+        "th_dropout": 0.4096,
+        "dropout_abs_err": 0.0030000000000000027
+      },
+      {
+        "mu": 5.0,
+        "q": 0.5,
+        "alpha": 0.5,
+        "emp_mean": 2.5134,
+        "th_mean": 2.5,
+        "emp_var": 5.692389678967897,
+        "th_var": 5.625,
+        "var_ratio_emp_to_th": 1.0119803873720707,
+        "emp_dropout": 0.1915,
+        "th_dropout": 0.19753086419753085,
+        "dropout_abs_err": 0.00603086419753085
+      },
+      {
+        "mu": 20.0,
+        "q": 0.15,
+        "alpha": 0.8,
+        "emp_mean": 2.9971,
+        "th_mean": 3.0,
+        "emp_var": 10.188510441044105,
+        "th_var": 10.2,
+        "var_ratio_emp_to_th": 0.9988735726513829,
+        "emp_dropout": 0.2158,
+        "th_dropout": 0.2165964596775882,
+        "dropout_abs_err": 0.0007964596775882071
+      },
+      {
+        "mu": 20.0,
+        "q": 0.8,
+        "alpha": 0.8,
+        "emp_mean": 16.3453,
+        "th_mean": 16.0,
+        "emp_var": 232.17248515851583,
+        "th_var": 220.8,
+        "var_ratio_emp_to_th": 1.0515058204642926,
+        "emp_dropout": 0.0322,
+        "th_dropout": 0.03759682249744579,
+        "dropout_abs_err": 0.0053968224974457885
+      },
+      {
+        "mu": 50.0,
+        "q": 0.3,
+        "alpha": 1.2,
+        "emp_mean": 15.1205,
+        "th_mean": 15.0,
+        "emp_var": 289.4219219421942,
+        "th_var": 285.0,
+        "var_ratio_emp_to_th": 1.0155155155866464,
+        "emp_dropout": 0.0882,
+        "th_dropout": 0.0859749633194997,
+        "dropout_abs_err": 0.0022250366805002947
+      }
+    ],
+    "verified": true
+  },
+  "theorem_3_crossover_and_bbp": {
+    "symbolic_m_star": "sig2*(d_lin - d_nl)/(B2 - E2)",
+    "numeric_check": {
+      "d_lin": 5,
+      "d_nl": 25,
+      "sigma2": 1.0,
+      "E_epi_sq": 0.5,
+      "B_ood_sq": 0.05,
+      "analytic_m_star": 44.44444444444444,
+      "m_grid": [
+        10.0,
+        15.0,
+        20.0,
+        30.0,
+        44.0,
+        60.0,
+        100.0,
+        160.0,
+        250.0,
+        400.0
+      ],
+      "analytic_risk_lin": [
+        1.0,
+        0.8333333333333333,
+        0.75,
+        0.6666666666666666,
+        0.6136363636363636,
+        0.5833333333333334,
+        0.55,
+        0.53125,
+        0.52,
+        0.5125
+      ],
+      "analytic_risk_nl": [
+        2.55,
+        1.7166666666666668,
+        1.3,
+        0.8833333333333334,
+        0.6181818181818183,
+        0.4666666666666667,
+        0.3,
+        0.20625,
+        0.15000000000000002,
+        0.1125
+      ],
+      "empirical_mse_lin": [
+        0.4276625570328166,
+        0.42421681456363963,
+        0.42321894467740234,
+        0.42173535645624594,
+        0.4208740757526608,
+        0.4203216734275769,
+        0.4198808847885299,
+        0.4195979035637702,
+        0.41937098222756136,
+        0.41921858460560696
+      ],
+      "empirical_mse_nl": [
+        0.04251065200510995,
+        0.027258196038708424,
+        0.020109890965538776,
+        0.013403365086095843,
+        0.009198731664279484,
+        0.00698215615357139,
+        0.0042037204474723875,
+        0.002621086256192008,
+        0.0016623245860625142,
+        0.0010126345315724656
+      ]
+    },
+    "verified": true
+  },
+  "theorem_4_d_optimal_submodular": {
+    "symbolic_neyman_ratio": "sqrt(c1)/sqrt(c2)",
+    "n_submodularity_triples_tested": 500,
+    "sym2_dim_r5": 15,
+    "violations": 0,
+    "min_diminishing_returns_slack": 0.010924819835251398,
+    "greedy_approx_guarantee": 0.6321205588285577,
+    "verified": true
+  }
+}

@@ -4,7 +4,7 @@
 
 Studies of RNA, the heart, blood, cancer and the brain, by Pomirleanu Vlad-Andrei. Each folder keeps the papers, proofs, data and programs of one study together, so the results can be checked.
 
-There are **28 studies**. They are machine-verified theoretical work using mathematics, simulations and public data. Machine verification checks that mathematical bounds follow from their stated assumptions; it does not verify that those assumptions hold in living biology. Nothing here is medical advice.
+There are **29 studies**. They are machine-verified theoretical work using mathematics, simulations and public data. Machine verification checks that mathematical bounds follow from their stated assumptions; it does not verify that those assumptions hold in living biology. Nothing here is medical advice.
 
 <h3 id="main-results"><img src=".github/assets/pixel/head-results.webp" width="100%" alt="Main results"></h3>
 
@@ -99,6 +99,7 @@ The [studies folder](studies/) is sorted by field, topic and study. The [project
 | <img src=".github/assets/pixel/brain.png" width="32" alt=""> | [Full-length APOE4, sex risk, axon death, co-pathology, immunity, chromatin clocks, snRNA-seq & PK/PD](studies/neuroscience/alzheimers-disease/apoe4-sex-axon-copathology-immune-snrna-pkpd/README.md) | 2L7B mutation audit, SSA sex bounds, SARM1 axon cliff, cryo-EM vs. proteostasis, T-cell/insulin/BBB, GSE138852 & ChEMBL/TfR1 | Brain | [PDF](studies/neuroscience/alzheimers-disease/apoe4-sex-axon-copathology-immune-snrna-pkpd/paper/alzheimer_systemic_cellular_biophysics.pdf) · [Lab](studies/neuroscience/alzheimers-disease/apoe4-sex-axon-copathology-immune-snrna-pkpd/interactive/systemic_biophysics_lab.html) |
 | <img src=".github/assets/pixel/synapse.png" width="32" alt=""> | [Synaptic memory](studies/neuroscience/synaptic-plasticity/synaptic-memory-limit/README.md) | How much does a synapse keep as new inputs arrive? | Brain | [Report](studies/neuroscience/synaptic-plasticity/synaptic-memory-limit/paper.pdf) · [Proofs](studies/neuroscience/synaptic-plasticity/synaptic-memory-limit/supplement.pdf) |
 | <img src=".github/assets/pixel/strand.png" width="32" alt=""> | [The Shannon capacity of living matter](studies/theoretical-biology/information-theory/shannon-model/README.md) | How much can DNA and RNA store when they fold? | Information | [Paper](studies/theoretical-biology/information-theory/shannon-model/shannon-living-matter/paper/main.pdf) |
+| <img src=".github/assets/pixel/gear.png" width="32" alt=""> | [Virtual-cell perturbation identifiability](studies/theoretical-biology/systems-biology/virtual-cell-perturbation-identifiability/README.md) | Why do linear baselines beat single-cell foundation models on Perturb-seq, and which double knockouts break the wall? | Systems | [Paper](studies/theoretical-biology/systems-biology/virtual-cell-perturbation-identifiability/paper/virtual_cell_perturbation_identifiability.pdf) · [Explorer](studies/theoretical-biology/systems-biology/virtual-cell-perturbation-identifiability/interactive/explorer.html) |
 
 <h3 id="credit-and-reuse"><img src=".github/assets/pixel/head-credit.webp" width="100%" alt="Credit and reuse"></h3>
 
