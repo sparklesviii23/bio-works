@@ -1,0 +1,29 @@
+\topic{When does variance equal additive error?}\label{pg:variance}
+\lead{Theorem 5 applies to the uniformly centered examples of Section 1. Carrying its lower bound over to a different sampling law requires an extra hypothesis. A $2\times2$ table shows why.}
+
+\sub{Theorem E. Exact condition and smallest counterexample}
+Let $J$ be a real table on a finite support, $w$ a probability law positive there and $\mathcal A$ the space of tables $a_{ij}=u_i+v_j$. Let $P$ denote orthogonal projection onto $\mathcal A$ in $L^2(w)$. Define $R_w=\min_{a\in\mathcal A}\E_w(J-a)^2$. Constants belong to $\mathcal A$, so the Pythagorean identity gives
+\[
+ R_w=\V_w(J)-\|P(J-\E_w J)\|_w^2\le\V_w(J).
+\]
+Equality holds exactly when $\E_w[J\mid i]=\E_w[J\mid j]=\E_w J$ almost surely. Indeed, row and column indicators span $\mathcal A$, and these equations express orthogonality to each indicator. Under equality every additive fit has error at least $\V_w(J)$. The best fit attains it.
+
+Let $X,Y$ be independent signs, $X$ fair and $\pr(Y=-1)=\epsilon\in(0,1)$. The table $J=XY$ has zero unweighted row and column means. Its variance is one. The best additive fit is $(1-2\epsilon)X$, since the residual $X(Y-\E Y)$ has both conditional means zero. Therefore
+\[
+ R_w=4\epsilon(1-\epsilon).
+\]
+At $\epsilon=1/4$ this is $3/4$, and as $\epsilon\downarrow0$ the ratio approaches zero with full support. A nonzero doubly centered table needs at least two rows and two columns, so the example is minimal.
+
+\sub{Theorem F. A sharp bound under changes of weight}
+Suppose $J\perp\mathcal A$ under a reference probability $q$. On the same support let $r=w/q>0$, $m=\min r$, $M=\max r$ and $\kappa=M/m$. Then the optimal universal constant depending only on $\kappa$ is
+\[
+ \boxed{\displaystyle R_w\ \ge\ \frac{4\kappa}{(1+\kappa)^2}\,\V_w(J).}
+\]
+\hiword{Proof.} Set $T=\E_q J^2>0$ (the zero case is immediate) and $d\nu=J^2dq/T$. For every additive $a$,
+\[
+ T^2=(\E_q[J(J-a)])^2\le\E_q[J^2/r]\,\E_w[(J-a)^2].
+\]
+Consequently $R_w\ge T/\E_\nu(1/r)$ and $\V_w(J)\le T\E_\nu r$. Since $r+mM/r\le m+M$, averaging and applying the arithmetic--geometric mean inequality yields $\E_\nu r\,\E_\nu(1/r)\le(m+M)^2/(4mM)$.
+
+\hiword{Sharp even with unchanged margins.} Under $q$, let $X,U,V$ be independent fair signs. Rows are $X$ and columns are $(U,V)$. Set $J=XV$, $r=1+\delta XU$ for $0\le\delta<1$. Both margins stay uniform. Under $w$, $\E[X\mid U,V]=\delta U$, and $V$ remains independent of $(X,U)$. Thus $\delta UV$ is additive with residual centered in both directions. Here $\V_w J=1$, $R_w=1-\delta^2$ and $\kappa=(1+\delta)/(1-\delta)$. This realizes equality for every finite $\kappa\ge1$.
+\par\hiword{Equality criterion.} For $m<M$ and $J\ne0$, equality requires $\E_w J=0$, equal $\nu$-masses at $m,M$ with no mass elsewhere, and $J-a=\lambda J/r$ for some additive $a$ and scalar $\lambda$. These are exactly the equality conditions above. Conversely they suffice, since $J/r$ is $w$-orthogonal to $\mathcal A$.

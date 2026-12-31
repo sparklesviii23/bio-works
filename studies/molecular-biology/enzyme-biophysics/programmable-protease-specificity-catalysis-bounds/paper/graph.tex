@@ -1,0 +1,31 @@
+\topic{Which missing entries erase the interaction?}\label{pg:graph}
+\lead{On a sparse table, cycles determine the part of the signal that no additive fit can reproduce. The relevant differences can involve six or more entries even when there is no complete $2\times2$ block.}
+
+\sub{Theorem G. Exact formula on arbitrary supports}
+Make a bipartite graph with one vertex per row and column, one edge per observed entry, oriented from rows to columns. Let $B$ be the vertex--edge incidence matrix, $W=\operatorname{diag}(w_e)$, and $C$ any matrix whose columns form a basis for $\ker B$. Regard $J$ as a vector indexed by edges. Then
+\[
+ R_w=(C^TJ)^T(C^TW^{-1}C)^{-1}(C^TJ)
+     =\max_{0\ne z\in\ker B}\frac{(z^TJ)^2}{z^TW^{-1}z},
+\]
+with both expressions defined as zero when the graph has no cycles.
+
+\hiword{Proof.} Additive tables form $\operatorname{im}B^T$ since one can negate the column potentials. The least-squares residual $e$ satisfies $BWe=0$, so $e=W^{-1}C\lambda$. As $J-e\in\operatorname{im}B^T$, we have $C^TW^{-1}C\lambda=C^TJ$. The matrix is positive definite because $C$ has independent columns and all retained weights are positive. Substitution in $e^TWe$ proves the first equality. For any $z\in\ker B$, $z^TJ=z^Te$ and weighted Cauchy--Schwarz gives the upper bound. When $e\ne0$, $z=We$ attains it. If $e=0$ all numerators vanish.
+
+Each edge outside a spanning forest defines a cycle with alternating signs. The extra edges show independence. Subtracting these cycles leaves a circulation on a forest, zero by leaf removal.
+
+\sub{Corollary. One cycle and fixed margins}
+For a support with exactly one cycle $L$, write $z_e=\pm1$ alternately on $L$, zero elsewhere. Then
+\[
+ R_w=\frac{(\sum_{e\in L}z_eJ_e)^2}{\sum_{e\in L}1/w_e}.
+\]
+If one cycle edge has weight tending to zero, $R_w\le w_e(z^TJ)^2\to0$ for fixed $J$. Removing the edge leaves a forest, on which every table is additive. On a $2\times2$ table the numerator is $(J_{11}-J_{12}-J_{21}+J_{22})^2$.
+
+Now fix a positive reference law $q$ and preserve both margins. Then $B(w-q)=0$, so $w=q+t z$ for one scalar $t$. If $J$ is centered under $q$, necessarily $J_e=c z_e/q_e$. For $c\ne0$, put $A=\sum_{L}1/q_e$, $D=\sum_{L}z_e/q_e^2$ and $H(t)=\sum_L1/(q_e+t z_e)$. Direct expansion gives
+\[
+ \frac{R_w}{\V_w J}=\frac{A^2}{H(t)(A+tD-t^2A^2)}.
+\]
+Indeed $\E_w J=ctA$ and $\E_w J^2=c^2(A+tD)$. On a pure even cycle of length $l$ with uniform $q$, $A=l^2$, $D=0$, $H=l^2/(1-l^2t^2)$. The ratio is exactly one for every positive margin-preserving reweighting.
+
+\hiword{A concrete six-entry example.} Give mass $1/6$ to each of $(1,1),(1,2),(2,2),(2,3),(3,3),(3,1)$, in this order. The alternating values $+1,-1,+1,-1,+1,-1$ have error $6^2/36=1$. No four observed entries form a rectangle. Removing any one entry makes the error zero after renormalization.
+\sub{Deletion in a general graph}
+If positive weights $w^{(n)}$ converge to $w^0$, drop every zero-weight edge and call the surviving support $D$. For fixed $J$ the errors converge to the error on $D$. Indeed the lower bound is $R_{w^0}\min_{e\in D}w^{(n)}_e/w^0_e$, and evaluating any fixed minimizing potentials on $D$ gives a matching upper limit. In the shared-edge graph the remaining cycle after deleting the shared edge has contrast equal to the difference of the original cycle contrasts when they have the same sign on that edge. Exactly this contrast survives.

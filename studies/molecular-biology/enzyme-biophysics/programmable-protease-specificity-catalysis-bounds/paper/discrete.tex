@@ -1,0 +1,35 @@
+\topic{How much independence do the tails allow?}\label{pg:discrete}
+\lead{Fix twenty binary variables with marginal probability $.65$ and count $S$. This marginal is a separate hypothesis. The count median cannot supply it. Here the joint law can be arbitrary.}
+
+\sub{Theorem B. Two orders of independence give different answers}
+Assume $q_{12}=.712$ and 13 is a median. Then $q_{17}$ ranges over $[0,3563/18000]$ under pairwise independence and $[0,131989/800000]$ under three-wise independence. In particular, $.165$ is possible in the first case. It exceeds the second maximum by only $.00001375$.
+
+\hiword{Reduction to a count law.} If every set of at most $r$ bits is independent, count the all-one subsets of size $j$ to get
+\[
+ \E\binom Sj=\binom{20}{j}(.65)^j\qquad (0\le j\le r). \tag{1}
+\]
+Conversely, for any law satisfying (1), choose a uniform subset of size $S$ to hold the ones. The probability of covering any particular $j$-set is $(.65)^j$. Inclusion--exclusion on prescribed zeros gives every pattern of size at most $r$ the independent probability. Thus (1) is exact for attainable count laws.
+
+\hiword{Pairwise bound.} Write $T=S-13$. Equation (1) gives $\E T=0$, $\E T^2=4.55$. For integers $-13\le t\le7$,
+\[
+ t^2+5t\ \ge -6\ind_{t\le-2}-4\ind_{t=-1}+36\ind_{t\ge4}.
+\]
+The left side has integer minimum $-6$ at $-3,-2$ and increases for $t\ge0$. The median implies $\pr(T<0)\le .5$, so $\pr(T=-1)\le .5-.288=.212$. Integration gives $36q_{17}\le 4.55+6(.288)+4(.212)$. For instance, take masses $(112,176,85,349,113,165)/1000$ on $(10,11,12,13,14,17)$. These give $q_{17}=.165$, $\E T=0$ and $\E T^2=4.55$.
+
+\hiword{Three-wise bound.} Now (1) gives $\E T^3=20(.65)(.35)(1-2\cdot.65)=-1.365$. Use the cubic
+\[
+ H(t)=t(t+1)(7t+92)\ \ge 156\ind_{t\le-2}+2400\ind_{t\ge4}.
+\]
+For $-13\le t\le-2$, $H(t)-156=(t+13)(t+2)(7t-6)\ge0$. In the middle $H$ is nonnegative on integers. For $t\ge4$ it increases from 2400. Thus $156(.288)+2400q_{17}\le7(-1.365)+99(4.55)=440.895$.
+
+\sub{Sharpness witnesses}
+The following lists give masses as integer numerators divided by the common denominator. Substitution verifies (1), the median and the required tails. Convex combinations fill both intervals.
+\tbl{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllr@{}}
+\toprule
+Endpoint & Counts & Numerators & Denominator \\ \midrule
+Both minima & $6,11,12,13,16$ & $37,539,280,605,539$ & $2000$\\
+Pair maximum & $10,11,12,13,17$ & $68,5116,3816,5437,3563$ & $18000$\\
+Triple maximum & $0,11,12,13,17$ & $38530,2495870,314886,4498835,1451879$ & $8800000$\\
+\bottomrule
+\end{tabular*}}
+\smallnote{The difference between $.165$ and the three-wise maximum is about $0.014$ of one observation per thousand. Treating a Monte Carlo frequency as an exact population constraint can reverse a conclusion.}

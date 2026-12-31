@@ -1,0 +1,70 @@
+\topic{The full region for eight-wise independence}\label{pg:fullset}
+Let $S$ count successes among twenty binary variables with common marginal $p$. Set $y=q_{12}=\pr(S\ge12)$ and $z=q_{17}=\pr(S\ge17)$. Consider the simultaneous sampling intervals
+\[
+  .67865\le y\le Y=.74376,\qquad Z=.13947\le z\le.19305 .
+\]
+There is no median constraint here. We solve for every feasible triple $(p,y,z)$ under eight-wise independence. Each statement is conditional on the specified intervals.
+
+\sub{Theorem. Exact marginal interval and sharp tail bounds}
+The feasible marginals form a single closed interval $[\alpha,\omega]$. The endpoints have certified enclosures of width $10^{-18}$.
+\[
+ \begin{aligned}
+ .678563946952312057 &< \alpha < .678563946952312058,\\
+ .683406742080474039 &< \omega < .683406742080474040.
+ \end{aligned}
+\]
+At either endpoint the count law is unique and $(y,z)=(Y,Z)$. The two individually sharp extrema, rounded to twelve places, are
+\[
+ \min y\simeq .731879892337,\qquad \max z\simeq .149318296711.
+\]
+Thus eight-wise independence can match the sampling intervals only in a restricted part of them. In particular the point frequency $.165$ itself exceeds the greatest feasible $q_{17}$ under these constraints.
+
+\sub{Three polynomial inequalities describe the joint region}
+Let $v(s)=(\binom{s}{0},\ldots,\binom{s}{8},\mathbf1_{\{s\ge12\}})^T$ and
+$m(p,y)=(\binom{20}{0},\ldots,\binom{20}{j}p^j,\ldots,\binom{20}{8}p^8,y)^T$. Thus $\E v(S)=m(p,y)$ is the factorial moment criterion together with the tail at 12. For each row $i$ define $V_i$ by taking the ten indicated columns $v(s)$, in order.
+\[
+\begin{array}{cl}
+ i & \text{Count set }D_i\\ \hline
+ 1 & 0,7,8,11,12,13,14,15,17,20\\
+ 2 & 0,7,8,11,13,14,15,16,17,20\\
+ 3 & 7,8,11,13,14,15,16,17,19,20\\
+ 4 & 0,7,8,11,13,14,16,17,18,20
+\end{array}
+\]
+All four matrices are invertible. Let $w_i=V_i^{-1}m(p,y)$ and let $U_i(p,y)$ sum those entries of $w_i$ indexed by counts at least 17. Within the displayed sampling intervals, a triple with $0\le p\le1$ is feasible \emph{if and only if}
+\[
+ \boxed{\quad \alpha\le p\le\omega,\qquad z\le \min_{1\le i\le3} U_i(p,y).\quad}
+\]
+The fourth row supplies a lower witness in the proof. Only the first three rows impose upper bounds.
+
+\hiword{Necessity of the polynomial bounds.} Let $d_i$ be the row vector satisfying $U_i=d_i m$. Rational matrix inversion and substitution at the 21 counts give $d_i v(s)\ge\mathbf1_{\{s\ge17\}}$ for $i=1,2,3$, with equality exactly on $D_i$. Taking expectations proves the bounds. Their slopes in $y$ are respectively $h_i=1659/31154,33656/23133,491/62$, all positive.
+\newpage
+\topic{A certificate for every marginal and both tails}\label{pg:fullend}
+\sub{Locating the interval and the extremal tail rates}
+Write $I=[.6785,.6835]$ and $F_i(p)=U_i(p,Y)-Z$. For $p\le.63$, the inequality $\binom{17}{8}z\le\binom{20}{8}p^8$ gives $z<Z$. On $[.63,.6785]$, $F_1<0$, and on $[.6835,1]$, $F_3<0$. These signs exclude all $p$ outside $I$.
+
+On $I$, $F_1$ is strictly increasing, $F_2,F_3$ are strictly decreasing and $F_2>0$. The only roots of $F_1$ and $F_3$ there are $\alpha$ and $\omega$, respectively. Positivity of $h_i$ forces $p\in[\alpha,\omega]$. At either endpoint equality forces $y=Y,z=Z$ and the law is confined to the corresponding contact set $D_i$. The invertible matrix then fixes its masses.
+
+For the converse, set $t=Y-y$. For $p\in[\alpha,\omega]$ the candidate region is
+\[
+ 0\le t\le T(p)=\min_{i\le3}F_i(p)/h_i,\qquad
+ Z\le z\le Z+\min_{i\le3}\{F_i(p)-h_it\}.
+\]
+It lies inside the supplied intervals since $F_2/h_2<Y-.67865$ and $Z+F_1<.19305$ on $I$.
+For either triple $G_i=F_i$ or $G_i=F_i/h_i$, the consecutive differences $G_1-G_2$ and $G_2-G_3$ increase strictly and cross zero in the following order, with roots rounded to twelve places.
+\[
+\begin{array}{lcc}
+ &G_1=G_2&G_2=G_3\\\hline
+ F_i&.682908681137&.683115853202\\
+ F_i/h_i&.678853770740&.681355646349
+\end{array}
+\]
+The minimum thus follows rows $1,2,3$ in sequence and peaks at the first crossing in each row of this table. These two peaks give the greatest $z$ at $y=Y$ and the least $y$ at $z=Z$, respectively.
+
+\sub{Attainment of every point}
+For the upper boundary choose a minimizing $i$. Its weights are affine in $t$, each of the form $f(p)-ht$. They are nonnegative by the following finite test. Bounds on $t$ are $0\le t\le F_i/h_i$ and $(h_i-h_j)t\ge F_i-F_j$ for $j\ne i$. On each side of $.68309$ in $I$, for each mass, substitute one of the resulting upper bounds when $h>0$ or lower bounds otherwise. At least one choice makes the resulting polynomial nonnegative on the whole subinterval. Row 1 is inactive on the right because it would require $t<0$. Hence $w_i$ is a probability law realizing the upper boundary.
+
+At $t=0$, $w_4$ has positive entries and $U_4(p,Y)<Z$. Mixing with the upper law gives $z=Z$. At $t=T(p)$ the upper law itself gives $z=Z$. Mix these two laws at fixed $p$ to realize $z=Z$ at every intermediate $t$, then mix vertically to realize every $z$ up to the upper boundary. The uniform-subset construction turns each count law into eight-wise independent bits.
+
+\smallskip
+\noindent\textit{Verification.} \texttt{fullset.py} checks the matrix identities and all signs using rational Bernstein coefficients. Consecutive coefficient differences certify derivative signs. Rational bisection and substitution enclose the roots and both extremal rates.

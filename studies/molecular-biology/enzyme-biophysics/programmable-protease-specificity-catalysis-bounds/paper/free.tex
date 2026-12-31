@@ -1,0 +1,32 @@
+\topic{What if the marginal is unknown?}\label{pg:free}
+\lead{The median does not fix a marginal. Letting it vary changes the maximum compatible order of independence. This question concerns all joint laws of binary outcomes with equal marginals.}
+
+\sub{Theorem D. Sharp maxima over every $p\in[0,1]$}
+Replace $.65$ in (1) by an unknown common probability $p$. Keep twenty outcomes. The largest feasible order of independence in each setting is as follows.
+\tbl{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+Constraints & Fixed $p=.65$ & Unknown $p$ & Attaining $p$\\ \midrule
+Both exact tails and median 13 & 2 & 3 & $21/32$\\
+Simultaneous intervals (2) alone & 3 & 8 & $87/128$\\
+\bottomrule
+\end{tabular*}}
+The interval condition allows both rates to move within their separate limits. It uses no median. The confidence rectangle is conservative, so the second row describes compatibility with that rectangle. It does not estimate an independence order from the simulation.
+
+\sub{Constructive half of the proof}
+For the exact summaries, put the following approximate masses at the counts shown. The rational values in \texttt{marginal.json} satisfy (1) through degree three at $p=21/32$.
+\tbl{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+$S$ & 0 & 11 & 12 & 13 & 14 & 17\\
+Mass & .003679093 & .284320907 & .023411695 & .418706587 & .104881718 & .165000000\\
+\bottomrule
+\end{tabular*}}
+For (2), a law at $p=87/128$ has support $\{0,7,8,11,12,13,14,15,17,20\}$. Its tails are $q_{12}=.74376$, $q_{17}\approx .14194169$. Direct rational substitution verifies (1) through degree eight. In both cases the uniform-subset construction on page~\pageref{pg:discrete} gives actual binary vectors with the claimed independence.
+
+\sub{Excluding a higher order for every marginal}
+It suffices to exclude orders four and nine, respectively, since a higher order implies all lower ones. With slacks as on page~\pageref{pg:chances}, feasibility is $Au=b(p)$, $u\ge0$. The matrix $A$ is constant. Its first $r+1$ rows encode factorial moments, and the corresponding right sides are $\binom{20}{j}p^j$. The remaining right sides are constant.
+
+For a closed interval $[l,h]$ find $y$ with $A^Ty\ge0$ and $y^Tb(p)<0$ throughout the interval. Such a vector excludes every feasible $u$ there, since then $0\le u^TA^Ty=b(p)^Ty<0$. To verify the strict sign, substitute $p=l+(h-l)t$ and expand $y^Tb(p)=\sum_{j=0}^r a_j t^j$. Each coefficient in the Bernstein basis is
+\[
+ \beta_k=\sum_{j=0}^k a_j\binom{k}{j}\Big/\binom{r}{j}.
+\]
+If all $\beta_k<0$, the polynomial is strictly negative on $0\le t\le1$ because the basis is nonnegative and sums to one. The checker \texttt{marginal.py} verifies all signs and the absence of gaps in exact rational covers of $[0,1]$ with 15 and 21 intervals respectively. Thus no unexamined marginal can support a higher order.

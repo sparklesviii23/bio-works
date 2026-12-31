@@ -1,0 +1,36 @@
+\topic{From exact constraints to sampled counts}\label{pg:chances}
+\lead{In 1,000 independent batches from one fixed count law, 712 counts reached 12 and 165 reached 17. Each total has a binomial sampling law, even though the totals are dependent.}
+
+\sub{A simultaneous confidence region}
+For each observed count $a$ invert the two binomial tests with tail probability $1/80$. For the lower limit solve $\pr_p(Y\ge a)=1/80$ and round down to five decimals. For the upper limit solve $\pr_p(Y\le a)=1/80$ and round up, with endpoints 0 or 1 for the extreme counts. Monotonicity makes each exclusion event a tail of probability at most $1/80$. A union bound over the four tails gives coverage at least $95\%$. Exact integer checks yield
+\[
+ .67865\le q_{12}\le.74376,\qquad .13947\le q_{17}\le.19305.\tag{2}
+\]
+For binomial mixtures, (2) implies the sharp range $[.529451905044,.690733589186]$ for $\E X$ (rounded). Both tail coefficients of each dual polynomial on page~\pageref{pg:cert} are positive, so taking the two lower or the two upper corners proves the respective bounds. The endpoint laws in \texttt{witnesses.json} attain them. Coverage here concerns repeated batches under the simulation law. No population median restriction enters (2).
+
+\sub{Theorem C. All twenty independence orders}
+Return to arbitrary bits of marginal $.65$. The table gives sharp ranges for $q_{17}$ under (1). The exact column imposes $q_{12}=.712$ and median 13. The interval column uses only the $q_{12}$ interval from (2). Compare that column to the observed $q_{17}$ interval separately.
+\tbl{\small\renewcommand{\arraystretch}{1.01}\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}crrrr@{}}
+\toprule
+Order & \multicolumn{2}{c}{Exact constraints} & \multicolumn{2}{c}{Interval constraint}\\
+$r$ & Minimum & Maximum & Minimum & Maximum\\ \midrule
+1 & .000000 & .500000 & .000000 & .743760\\
+2 & .000000 & .197944 & .000000 & .201876\\
+3 & .000000 & .164986 & .000000 & .167051\\
+4 & .000000 & .107554 & .000000 & .109511\\
+5 & .002656 & .104897 & .002384 & .106002\\
+6 & .002838 & .100175 & .002618 & .101757\\
+7 & .004776 & .086579 & .002633 & .090411\\
+8 & .014076 & .084431 & .012708 & .086952\\
+9 & .015575 & .083885 & .015526 & .084811\\
+10 & .017126 & .071365 & .016998 & .072860\\
+11 & .018487 & .069856 & .018212 & .070860\\
+12 & .019311 & .069129 & .019291 & .069369\\
+13 & .020139 & .067556 & .019701 & .068518\\
+14 & .043434 & .063099 & .036125 & .066397\\
+15 & .046883 & .050595 & .043010 & .052548\\
+16 & .047251 & .047475 & .045103 & .047769\\
+17--20 & \multicolumn{2}{c}{Infeasible} & \multicolumn{2}{c}{Infeasible}\\
+\bottomrule
+\end{tabular*}}
+\hiword{Proof by exact certificates.} Add nonnegative slack variables to express the constraints as $Au=b$, $u\ge0$. Let $d$ pick out counts 17 through 20. For $v=\pm d$ the checker exhibits $u,y$ with $Au=b$, $u\ge0$, $A^Ty\ge v$, $b^Ty=v^Tu$. Every feasible $u'$ therefore satisfies $v^Tu'\le b^Ty$. For infeasible rows it exhibits $A^Ty\ge0$, $b^Ty<0$. These rational witnesses are in \texttt{finite.json}. The interval for $r=3$ overlaps (2), whereas for $r=4$ the upper bound $.109511$ is below $.13947$. This comparison depends on the assumed $.65$ marginal.

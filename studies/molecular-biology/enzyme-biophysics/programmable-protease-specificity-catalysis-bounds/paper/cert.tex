@@ -1,0 +1,23 @@
+\topic{Polynomial certificates on the whole interval}\label{pg:cert}
+\lead{Each endpoint has two witnesses. An atomic law realizes it, and a polynomial excludes every better law. The proof uses rational arithmetic even when the exact contact points are irrational.}
+
+\sub{1. Match the candidate law to a polynomial}
+For a lower bound take $s=1$, for an upper bound $s=-1$. Write $h(x)=x$ or $x^2$. Let $g$ consist of $1,B_{17},B_{12}$, deleting an unused tail and appending $x$ when the mean is fixed. Append $B_{14}$ only at the lower mean with $M$. Write $b$ for the corresponding required expectations, taking $b_{14}=1/2$. For atoms $x_i$, weights $w_i$ and coefficients $c$, set $D=h-c^T g$. Solve
+\[
+ \sum_i w_i g(x_i)=b,\qquad D(x_i)=0\quad(\text{all atoms}),\qquad D'(x_i)=0\quad(0<x_i<1).
+\]
+Atoms shown at 0 or 1 are fixed. If $sD\ge0$ on $[0,1]$, integration proves the bound $c^Tb$. At the active median constraint $c_{14}<0$, so $c_{14}q_{14}\ge c_{14}/2$. At equality the atom law attains the bound. For variance subtract $.65^2$. Mixing the endpoint laws fills every intermediate value since the mean is fixed in the variance problems.
+
+\sub{2. Prove an exact solution exists}
+Let $F$ denote the square system above, $z$ the rational centers in \texttt{witnesses.json}, $d$ the number of variables, $A=F'(z)^{-1}$ and $r=10^{-36}$. Work on the closed maximum-norm ball of radius $r$. Each basis polynomial has degree-20 Bernstein coefficients in $[0,1]$. Differentiation replaces coefficients by scaled first differences. Thus derivatives of orders $j\le3$ have absolute value at most $40^j$. On the ball $|c_i|<2$, $0<w_i<1$, and there are at most four basis functions. Every second partial of $F$ is bounded by $9\cdot40^3<10^6$.
+\[
+ \|AF(z)\|_\infty<r/2,\qquad \|A\|_\infty d^2\,10^6 r<1/2 .
+\]
+The checker verifies both inequalities by exact elimination. The second bounds the derivative norm of $u\mapsto u-AF(u)$ on the ball by the mean value theorem. The first then makes this map a contraction into the ball. Its unique fixed point solves the equations. The checker verifies all applicable median inequalities, atom ordering and multiplier signs there.
+
+\sub{3. Exclude every other support}
+Divide $sD$ by $(x-x_i)^2$ at each interior atom, by $x$ at 0 and by $1-x$ at 1 when present. The equations make every division exact at the solution. For degree $l$, synthetic division by $x-a$ has quotient coefficients $\sum_{j>i}p_j a^{j-1-i}$. If the input coefficient error in $\ell^1$ is $e$, the output error is at most $le+l^2\|p\|_1r$ by $|a^j-\tilde a^j|\le jr$. Start at $e=r\sum_i\|g_i\|_1$ using power coefficients at the center.
+
+For remaining degree $m$, each Bernstein coefficient $\sum_{j\le k}p_j\binom{k}{j}/\binom{m}{j}$ strictly exceeds the final error. Hence the quotient is strictly positive on $[0,1]$. Equality requires support on the listed atoms. The mass columns of the invertible Jacobian are independent, so those masses are unique. This also proves the two box endpoints on page~\pageref{pg:chances}.
+
+\hiword{Example.} For the upper mean the majorant is approximately $0.447011619+0.304277511B_{17}+0.248710870B_{12}$. Its contact points are the three upper-mean atoms on page~\pageref{pg:bounds}. Integrating gives $0.674299548$ to nine places. The proof uses the enclosed coefficients, since rounding a touching polynomial can reverse its inequality.

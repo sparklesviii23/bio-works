@@ -1,0 +1,22 @@
+\topic{What follows from the four scalar models?}\label{pg:converses}
+\lead{The following statements specify the domains and converses of Theorems 1--4. Each example tests an inference that goes beyond the original identity.}
+
+\sub{1. A necessary mean condition and a sharp converse with two moments}
+For integrable $Z$ and $0<c<1$, strict convexity gives $\E e^{-Z}\le c\Rightarrow\E Z\ge-\log c$. Equality at that lower bound forces $Z$ constant. The converse fails even when $Z>0$. At $c=e^{-1}$ take $Z=1/2,3/2$ with equal chances. Then $\E Z=1$ but $\E e^{-Z}=c\cosh(1/2)>c$. Adding any positive shift below $\log\cosh(1/2)$ makes the mean inequality strict and still fails the test.
+
+\hiword{Sharp repair.} Suppose $a\le Z\le b$, with mean $\mu$ and variance $v>0$. Write $D(l,h)$ for the mean-$\mu$ law on $l,h$, assigning mass $(h-\mu)/(h-l)$ to $l$. Then
+\[
+ \E_{D(\mu-v/(b-\mu),\,b)} e^{-Z}
+ \ \le\ \E e^{-Z}\ \le\
+ \E_{D(a,\,\mu+v/(\mu-a))} e^{-Z}.
+\]
+The right endpoint being at most $c$ is necessary and sufficient for every compatible law to pass. In fact $v\le(\mu-a)(b-\mu)$ by averaging $(Z-a)(b-Z)\ge0$. Both displayed laws have the required moments. For the upper bound interpolate $f=e^{-x}$ at $a$ and doubly at $d=\mu+v/(\mu-a)$ by a quadratic $P$. The difference at any other $x$ is $f'''(\xi)(x-a)(x-d)^2/6\le0$, by applying Rolle's theorem three times after subtracting a multiple of the cubic to force another zero at $x$. Interpolation at $b$ with the other contact doubled reverses the sign. Averaging the quadratics uses just the given moments. Strict signs away from contacts give the unique equality laws. At $v=0$ both bounds reduce to $e^{-\mu}$.
+
+\sub{2. A zero partial derivative permits arbitrary path slopes}
+On a rectangle, $\partial_x F=0$ everywhere is equivalent to $F(x,y)=g(y)$ by the mean value theorem on each horizontal segment. If $g'(y_0)\ne0$, along $y=y_0+t(x-x_0)$ the derivative at $x_0$ is $tg'(y_0)$ and spans all real numbers. For example take $F=y$. A single stationary path does not imply a zero partial derivative either. For $F=x-y$ the derivative along $y=x$ vanishes although $\partial_x F=1$.
+
+\sub{3. Stationarity and the open interval}
+In the scalar special case, a positive rescaling gives $f(x)=x/[(a+bx)(c+dx)]$, all coefficients positive. The derivative has the sign of $ac-bdx^2$. Thus on $(0,1)$ the stationary point exists exactly when $ac<bd$, and it is then the unique maximizer. Otherwise the supremum is the unattained right limit. All four coefficients equal to 1 give a boundary counterexample. On $(0,1]$ that same boundary value is attained.
+
+\sub{4. A scalar inverse needs a range condition}
+For $L(z)=1/(1+e^z)$ with finite $z\ge0$, the range is $(0,1/2]$. Thus $L(z)\ge f$ is automatic for $f\le0$, equivalent to $0\le z\le\log((1-f)/f)$ for $0<f\le1/2$, and impossible for $f>1/2$. Requiring $z>0$ excludes equality at $1/2$. Allowing all real $z$ gives range $(0,1)$. For example, replacing $f=1$ by $.999$ yields a finite inverse on the real line for a requirement that originally had no solution.

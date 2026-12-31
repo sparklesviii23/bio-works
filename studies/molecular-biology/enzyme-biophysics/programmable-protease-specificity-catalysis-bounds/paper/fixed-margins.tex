@@ -1,0 +1,57 @@
+\topic{Sharp constants for a prescribed table}\label{pg:fixed}
+\lead{The change-of-weight bound is uniform over supports. If we know the support, the reference masses and both margins, a sharper constant is possible. The optimization over every table and every admissible law reduces to one-dimensional problems.}
+
+\sub{Theorem H. Reduction to vertices and edges}
+Retain the notation of Theorem G. Fix a positive reference law $q$, a nonempty cycle basis $C$ and a finite $K\ge1$. Write $Q=\operatorname{diag}(q)$ and
+\[
+ {\cal P}=\{w\ge0:B(w-q)=0,\ w_e/q_e\le K w_f/q_f\text{ for every } e,f\}.
+\]
+These equations preserve all row and column masses. Every ratio lies in $[1/K,K]$ because its $q$-average is one and the extreme ratios differ by at most a factor $K$. Write $w=q+Ct$, $J=Q^{-1}Cu$. These parametrize all admissible laws and all $q$-centered interactions when $w\in{\cal P}$ and $u\ne0$. Put
+\[
+ A=C^TQ^{-1}C,\quad H=C^TW^{-1}C,\quad
+ N=AH^{-1}A,\quad V=C^TQ^{-1}WQ^{-1}C-At t^TA.
+\]
+Then the best constant for $R_w\ge c_*\V_w J$ is
+\[
+ \boxed{\displaystyle c_*=\min_{w\text{ on a vertex or edge of }{\cal P}}
+ \lambda_{\min}(N,V),\qquad \lambda_{\min}(N,V)=\min_{u\ne0}\frac{u^TNu}{u^TVu}.}
+\]
+For a forest the only centered table is zero, so a ratio is unnecessary. For $K=1$ the polytope consists of $q$ and the constant is one.
+
+\hiword{Proof.} Theorem G gives $R_w=u^TNu$. Since $w^TJ=t^TAu$, the variance is $u^TVu$. Both forms are positive definite. In particular a constant $q$-centered table can only be zero. The minimum exists by compactness, normalizing $u$ to unit length.
+
+Fix a minimizing pair and slice $\mathcal P$ by the single equation $w^TJ=h$, with $h$ the pair's mean. On that slice $R_w$ is concave as an infimum of linear functions, and $\V_w J$ is affine. Thus $R_w-c_*\V_w J$ is concave, nonnegative and zero at the minimizer. Express its law as a convex combination of vertices of the slice. Every vertex used with positive weight must give zero. No slice vertex can be interior to a face of dimension two or more, since one linear equation leaves a line of feasible perturbations there. This proves the reduction.
+
+\hiword{All equality cases.} On the edges take the nullspaces of $N-c_*V$ wherever the determinant vanishes. For any one fixed $J$, mixtures of such optimal laws are optimal if their means agree and a single additive fit minimizes every component error. Conversely the slice decomposition above gives exactly such a mixture. Indeed, a minimizing fit at the mixture has nonnegative excess over each component minimum, with weighted sum zero.
+
+\hiword{Algebraic evaluation.} For algebraic $q,K$, parametrize each edge by $s\in[0,1]$ and clear positive denominators in $\det(N(s)-yV(s))$. For each distinct irreducible factor $F$ depending on $y$, test endpoints and constant branches. For other branches also test $F=F_s=0$, $F=F_y=0$ and intersections with other factors. These systems have finitely many solutions by coprimality in characteristic zero. A simple interior minimum has $F_s=0$ by implicit differentiation. Keeping real feasible roots and taking the smallest yields $c_*$ exactly, including repeated eigenvalues.
+\newpage
+\topic{Two cycles sharing one edge}\label{pg:theta}
+\lead{Three paths join the same row and column vertices. One is the shared edge and two have odd lengths of at least three. The relative weights, even on this small graph, determine whether the universal bound can be attained.}
+
+\sub{Corollary. A two-variable formula for any reference law}
+Orient all paths from the common row to the common column when listing edges. The incidence convention of Theorem G makes a circulation alternate in sign along a path. Index the paths $0,1,2$, with $0$ the shared edge. Define
+\[
+ v_0=(-1,-1)^T,\quad v_1=(1,0)^T,\quad v_2=(0,1)^T,\qquad
+ C_{ij,\cdot}=(-1)^{j-1}v_i^T
+\]
+for the $j$th edge of path $i$. The alternating flows balance internally and sum to zero at the endpoints. Every circulation arises in this way. In Theorem H the polygon is given by the ordered pairs of inequalities between $r_{ij}=1+(-1)^{j-1}v_i^Tt/q_{ij}$. For example, $H=\sum_i v_i v_i^T\sum_j 1/w_{ij}$. With $T=\operatorname{tr}(\operatorname{adj}(V)N)$, the smaller root along its boundary is
+\[
+ \lambda_-=\frac{T-\sqrt{T^2-4\det(V)\det(N)}}{2\det(V)}.
+\]
+Thus the preceding finite rule solves the prescribed positive $q$ case even when the path lengths differ. The following two extremes distinguish the effects of margins and weights.
+
+\sub{When can the universal constant be attained?}
+For $K>1$, let $m,M$ be the extreme ratios for a candidate law. Write the signed flows as $(w-q)_{ij}=(-1)^{j-1}d_i$ and $(qJ)_{ij}=(-1)^{j-1}z_i$, so $\sum d_i=\sum z_i=0$. Call a path active if $z_i\ne0$. Equality requires $M/m=K$ by strict decrease of the universal factor. On every active path $d_i\ne0$ and all ratios must be $m$ or $M$. Subject to these conditions, define $c_i=\ell_i\operatorname{sign}(d_i)$ for path length $\ell_i$, and $\gamma=(M+m-2)/(M-m)$. The two remaining tests are
+\[
+  \sum_i c_i z_i=0,\qquad
+  \frac{z_i}{d_i}(1+\gamma c_i)\text{ is the same on all three paths},
+\]
+where the second expression is set to zero on inactive paths.
+
+Indeed the mean under $w$ is $(M-m)\sum_i c_i z_i/2$ by alternation. Equality in Theorem F requires the additive fit $a=J-(2mM/(M+m))J/r$. On active edges this is proportional to $\operatorname{sign}(r-1)J$. The alternating sum of that signed table on path $i$ is exactly $(M-m)z_i(1+\gamma c_i)/(2d_i)$ by $r-1=(w-q)/q$. Equal sums are equivalent to additivity, since subtracting paths gives the two cycle contrasts. Conversely additivity implies $\E_q[Ja]=0$, hence equal $J^2q$ masses at the ratio extremes, and the two tests suffice by Theorem F.
+
+\hiword{Strict improvement.} If $\gamma=0$, a common value of zero would force $J=0$. A nonzero common value forces $z$ proportional to $d$, contradicting $\sum_i c_i d_i=\sum_i\ell_i|d_i|>0$. Hence if $q$ is constant along each long path, equality is impossible. At least one long path must be active, forcing symmetric deviations $M-1=1-m$ there. Compactness gives $c_*>4K/(1+K)^2$.
+
+\sub{A nonuniform law giving equality on the same support}
+Take two length-three paths, each with $q=(1/8,1/16,1/8)$, and shared mass $3/8$. Add $(1,-1,1)/40$ along each long path and subtract $2/40$ from the shared mass. The ratios on each long path are $(6/5,3/5,6/5)$, with $13/15$ on the shared edge. Set $J=(1,-2,1)$ on one path, its negative on the other and zero on the shared edge. It is $q$-centered. The additive fit has values $(1,2,1)/3$ and their negatives, with zero on the shared edge. Its path sums vanish and its residual equals $(4/5)J/r$. Thus $\E_w J=0$ and $R_w/\V_w J=8/9$, attaining the universal bound for $K=2$.

@@ -1,0 +1,23 @@
+\topic{Conclusions and verification}\label{pg:verification}
+\lead{The numerical study and the proofs answer different questions. A measured ranking score concerns one holdout. Theorems about attainable count distributions describe what specified summary statistics imply. An error bound concerns the particular probability law used to evaluate a fit.}
+
+\sub{Which assumptions change the answer?}
+\tbl{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{.21\linewidth}>{\raggedright\arraybackslash}p{.33\linewidth}>{\raggedright\arraybackslash}p{.385\linewidth}@{}}
+\toprule
+Problem & Assumption & Sharp result or counterexample\\\midrule
+Mean and variance & Only the mean is known & Two positive values defeat the converse to Jensen's bound. Two moments and a support interval give exact extremes.\\[4pt]
+Pass probability & The probability varies by batch & The actual mixture gives $16.5484\%$. Fixing the same mean gives $6.1088\%$.\\[4pt]
+Inverse problem & Both population tails and a median of 13 & Mean range $[.5836574,.6742995]$, rounded. A unique median removes the lower endpoint.\\[4pt]
+Stability & The two rates vary together & The upper optimizer first loses an atom at radius $.0403687265$ in the maximum norm.\\[4pt]
+Eight-wise independence & Simultaneous sampling intervals, no median & The feasible marginal interval has width $.0048428$. Three polynomial upper bounds suffice inside it.\\[4pt]
+Additive fits & Fixed margins and uniform mass on two squares sharing an edge & At ratio limit 3 the sharp error fraction is $45/53$. The extremizing pattern changes at $9/2$.\\
+\bottomrule
+\end{tabular*}}
+
+\sub{How to reproduce the proofs}
+From the study root, run \texttt{python3 paper/proofs/check.py}. This checks the arithmetic with integer and rational operations, using only the Python standard library. The files \texttt{verify.py} and \texttt{contact.py} bound continuous polynomials and the inverse problem. The files \texttt{independence.py}, \texttt{marginal.py} and \texttt{fullset.py} check finite distributions, separating inequalities and the complete region for order eight. The files \texttt{tables.py} and \texttt{squares.py} check graph examples and the two-branch matrix inequality. The proof directory contains the witness data and regeneration instructions.
+
+The mathematical arguments above establish why each finite certificate suffices. The programs check those certificates, including the signs on continuous intervals. This is a computer-assisted proof with human-readable deductions. It does not imply formal verification in a proof assistant.
+
+\sub{Scope}
+The sampling analysis presumes independent batches with a common count law. The inverse problems use explicitly stated constraints. They do not identify the distribution of performance in human cells. The reported empirical results remain those of the original study. The results establish no experimental solution to Problem 8 or priority in the literature. The full stability diagram outside the stated square and the classification of other support graphs by closed-form constants remain open in this analysis.

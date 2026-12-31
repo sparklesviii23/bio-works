@@ -4,9 +4,11 @@
 **Target:** FutureHouse / Edison Scientific Millennium Problem #08 (*Programmable proteases*, `https://millenniumproblems.bio`)  
 **Paper:** [programmable_protease_specificity_catalysis_bounds.pdf](paper/programmable_protease_specificity_catalysis_bounds.pdf)  
 **Interactive Explorer (100% offline):** [explorer.html](interactive/explorer.html)  
+**Mathematical proofs:** [Proofs and exact checks](paper/proofs/README.md)
+
 **Protocol:** [PROTOCOL.md](PROTOCOL.md) · **Design Decisions:** [DESIGN_DECISIONS.md](DESIGN_DECISIONS.md)
 
-> **Verification Statement & Scope:** Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology. This work represents theoretical modeling and public-data reanalysis, not experimental engineering validation, medical advice, or clinical guidance.
+> **Verification Statement & Scope:** Symbolic checks test the stated identities. The revised manuscript pairs analytic proofs with exact arithmetic certificates. Neither verifies the biological assumptions. This work represents theoretical modeling and public-data reanalysis, not experimental engineering validation, medical advice, or clinical guidance.
 
 ---
 
@@ -33,17 +35,17 @@ All 12 FutureHouse Millennium Problems were fetched live (`fetched_live = True`)
 
 ## 2. Core Findings Across Three Evidence Tiers
 
-1. **Six exact symbolic bounds (`[CONDITIONAL MATH]`, `SymPy` residual `= 0` across `14` checks):**
-   - **Theorem 1 (Proteome-survival specificity floor):** Clearing `≥80%` cleavage of a single intracellular target while keeping essential-proteome off-target survival `≥95%` at `37 °C` requires median **`43.13 kJ/mol`** (`5–95%: [41.52, 44.83]`), corresponding to **`24.1 bits`** (`5.6` strict subsites).
-   - **Theorem 2 (Binding–catalysis decoupling):** Tightening non-productive affinity (`K_S,off`) leaves `k_cat` identically unchanged (`∂ ln k_cat / ∂ ln K_S,off = 0`) when oxyanion/triad misalignment lowers `K_align`.
-   - **Theorem 3 (Sabatier product-inhibition volcano):** Concentrating binding energy on the retained N-terminal product (`α_N = 1.00`, `P6–P1`) traps multi-turnover flux; splitting recognition across `P` and `P'` or a distal exosite (`α_N = 0.50`) raises optimal intracellular velocity **`14.5×`**.
-   - **Theorem 4 (β-strand extension gate):** Local unfolding into the extended β-strand basin must cost `≤ 10.3 kJ/mol` (`[5.6, 14.7]`) for `80%` 24-hour cleavage at `100 nM` intracellular enzyme.
-   - **Theorem 5 (Epistasis regret bound):** Any additive subsite-independent approximation suffers irreducible MSE `≥ Var(J)` on pairwise-epistatic pockets (`0/500` numeric violations).
-   - **Theorem 6 (FutureHouse `≥17/20` binomial gate):** Clearing `≥17/20` (`>80%`) with `50%` pass probability requires per-site zero-shot success **`p₁ ≥ 0.819`**, and **`p₁ ≥ 0.910`** for `90%` pass probability.
+1. **Six conditional statements (`[CONDITIONAL MATH]`, `SymPy` residual `= 0` across `14` checks):**
+   - **Theorem 1 (Necessary condition in the model):** Clearing `≥80%` cleavage of a single intracellular target while keeping essential-proteome off-target survival `≥95%` at `37 °C` requires median **`43.13 kJ/mol`** (`5–95%: [41.52, 44.83]`), corresponding to **`24.1 bits`** (`5.6` strict subsites).
+   - **Theorem 2 (Partial derivative):** In the specified model `∂ ln k_cat / ∂ ln K_S,off = 0` with the other parameters fixed. It gives no universal derivative along a joint change.
+   - **Theorem 3 (Stationarity):** The scalar special case has an interior maximum only if its stationary point lies in the prescribed domain. The reported model comparison gives `14.5×`.
+   - **Theorem 4 (β-strand extension gate):** The illustrative model gives a median bound of `≤ 10.3 kJ/mol` (`[5.6, 14.7]`) for `80%` 24-hour cleavage at `100 nM` intracellular enzyme. The inverse requires a feasible input.
+   - **Theorem 5 (Epistasis regret bound):** The best additive approximation has MSE equal to the interaction variance when both conditional means are constant under the evaluation law. The uniform centered tests satisfy this condition (`0/500` numeric violations).
+   - **Theorem 6 (FutureHouse `≥17/20` binomial gate):** With a fixed common probability and independent trials, the 50% and 90% pass thresholds are approximately **`0.81945002`** and **`0.90978654`** respectively.
 
 2. **14-PDB active-site invariants & zero-refit audit of 19 prospective zero-shot TEV designs (`[OBSERVED DATA]`):**
    - Across `14` UniProt-audited crystal complexes (`1.20–3.08 Å`, separating `C->A`/`H->A` active-site traps from catalytically active states), **`34/47` (`72.3%`)** of bound `P4–P1` backbone positions occupy the extended β-sheet basin (`φ ∈ [-170°, -55°]`, `ψ ∈ [85°, 180°]`).
-   - Direct atomic test of Theorem 3: in `1LVB`, the `P6–P1` half contributes **`α_N = 0.824`** of all `4.5 Å` substrate contacts; in cleaved active product complex `1LVM`, the retained N-terminal fragment keeps **`75.3%`** of intact contacts.
+   - Structural observations related to Theorem 3. in `1LVB`, the `P6–P1` half contributes **`α_N = 0.824`** of all `4.5 Å` substrate contacts; in cleaved active product complex `1LVM`, the retained N-terminal fragment keeps **`75.3%`** of intact contacts.
    - On `19` prospectively tested zero-shot TEV designs (`Table-S8`, `0` unresolved sites on `1LVB`), success declines monotonically with proximity to the catalytic triad / oxyanion-hole strand (`T146–C151`): distal **`P6` (`mean 7.34 Å`) = `6/9` (`66.7%`)**, intermediate **`P2` (`3.56 Å`) = `3/7` (`42.9%`)**, and oxyanion-strand **`P3` (`1.53 Å`) = `0/3` (`0.0%`)**. Zero-parameter `d_min_oxyanion` alone reaches **ROC-AUC `0.744`** versus `PGCN` **`0.878`**.
 
 3. **Out-of-genotype zero-refit epistasis holdouts (`44,673` unique measurements, `[OBSERVED DATA]`):**
@@ -54,10 +56,10 @@ All 12 FutureHouse Millennium Problems were fetched live (`fetched_live = True`)
    - Low-complexity acidic repeats inflate real human `Enteropeptidase (DDDDK)` hits **`3.06×`** (`10` vs `3.3` i.i.d.; `10/10` in accessible loops) and `Caspase-3 (DEVD[GS])` **`1.56×`** (`25` vs `16.0`; `2` in essential accessible loops), while `HRV 3C (LEVLFQGP)` has **`0` hits** and `TEV WT (ENLYFQ[GS])` has **`1` hit** (`0` essential).
    - Over `4,000` sampled human proteins (`2,191,843` 7-mers), `TEV L2F` exceeds `TEV WT` in strong proteome-background-enriched hits (`≥7 nats`, `>1,097×` bg) by **`1.46×`**.
    - Accessible, locally unique 6-mer target coverage: **`K = 1` (`Q|[GSA]`) = `81.0%`** versus **`K = 8` orthogonal `P1` basis library = `99.3%`**.
-   - Simulated `20`-target FutureHouse pass probability (`1,000` trials, `±35%` uncertainty):
+   - Simulated batch counts and pass frequencies in 1,000 trials:
      - **Strategy A (`Single-Scaffold Full-Cleft Zero-Shot`):** median `1/20` (`[0, 3]`), `P(≥17/20) = 0.0%`.
      - **Strategy B (`Oxyanion-Shielded K=1 Q|[GSA]`):** median `6/20` (`[2, 10]`), `P(≥17/20) = 0.0%`.
-     - **Strategy C (`Pre-Indexed K=8 Basis + Distal Exosite`):** median `13/20` (`[8, 18]`), `P(≥12/20) = 71.2%`, **`P(≥17/20) = 16.5%`** — pinpointing the exact remaining gap (`p₁` must rise from `0.654` to `≥0.819` / `0.910`).
+     - **Strategy C (`Pre-Indexed K=8 Basis + Distal Exosite`):** median `13/20` (`[8, 18]`), `P(≥12/20) = 71.2%`, **`P(≥17/20) = 16.5%`**. Exact integration of the batch mixture gives 16.5484%. A median does not determine the mean or a fixed-probability threshold.
 
 ---
 
@@ -94,6 +96,9 @@ All 12 FutureHouse Millennium Problems were fetched live (`fetched_live = True`)
 | `1EKB` | Human Ser (Enteropeptidase) | `covalent_CMK` | `1.30` | `106.2` | `3.49` | `1/2` | `47.1%` |
 
 ## 5. Figures & Reproducibility
+
+Run the independent arithmetic checks with `python3 paper/proofs/check.py`. The [new mathematical figure](paper/bounds-figure.pdf) compares the count laws, feasible region and additive error bounds. The report generator rebuilds the paper from the saved results and checks the certificates.
+
 - [F1: Six Symbolic Bounds](figures/F1_symbolic_protease_specificity_and_sabatier_bounds.pdf) · [F2: 14-PDB Geometry & Table-S8](figures/F2_pdb14_active_site_geometry_and_zeroshot_cliff.pdf) · [F3: 44,673-Substrate Epistasis Holdouts](figures/F3_epistasis_holdouts_and_broadening_trap.pdf) · [F4: Human Proteome & Kinetics Frontier](figures/F4_human_proteome_offtarget_and_kinetics_frontier.pdf) · [F5: 20-Target Zero-Shot Blueprint](figures/F5_futurehouse20_zeroshot_architectural_blueprint.pdf)
 
 ```bash

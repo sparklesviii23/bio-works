@@ -1,0 +1,94 @@
+\topic{How far can the two tail rates move?}
+Let $x=q_{12}$ and $y=q_{17}$ be population rates. Among binomial mixtures for which 13 is a median, write $L(x,y)$ and $U(x,y)$ for the smallest and largest possible mean of the mixing variable. Consider the closed square
+\[
+ \mathcal Q=\{(x,y): |x-.712|\le .041,\ |y-.165|\le .041\}.
+\]
+\sub{Theorem. Sharp stability radius}
+Throughout $\mathcal Q$ both extrema exist and have unique optimizing laws. The lower law has atoms $0,a,b$ with $0<a<b$, and $q_{14}=1/2$. Its endpoint is real analytic with positive semidefinite Hessian of rank one. The upper law always has both median inequalities strict. At the center, in the order $(x,y)$, the gradients round to
+\[
+ \nabla L=(1.103648945322,\ .367363771779),\qquad
+ \nabla U=(.248710870210,\ .304277510914).
+\]
+Let $s_0\approx .599352001$ and $t_0\approx .683547174$ be the two interior upper contacts at the center, and put $u=1-B_{12}$, $v=1-B_{17}$, $R=u/v$. The upper law retains all three atoms $s_0,t_0,1$ exactly where $(1-x)/(1-y)<R(s_0)$. Elsewhere it has two atoms $s,1$ where $R(s)=(1-x)/(1-y)$.
+
+The largest \emph{open} square centered at $(.712,.165)$ retaining both original support patterns has radius
+\[
+ r_* =\frac{.835u(s_0)-.288v(s_0)}{u(s_0)+v(s_0)},
+ \qquad .0403687265194<r_*<.0403687265195 .
+\]
+Along $(x,y)=(.712-r,.165+r)$ the middle upper mass first vanishes at $r=r_*$. The upper endpoint is continuously differentiable across that transition, but its second derivative along the line jumps from zero to a strictly negative value. If 13 must be the unique median, $L$ is an unattained infimum throughout the square. Mixing in an arbitrarily small proportion of the upper law proves this assertion.
+
+\sub{Proof of the lower branch. Constructing the contacts}
+Write $F=(B_{12},B_{14},B_{17})$. For $a\in[.652,.720]$ and $b\in[.89,.94]$, solve for $c=(c_{12},c_{14},c_{17})$ by setting
+\[
+ D(z)=z-F(z)c,\qquad D(a)=D'(a)=D(b)=0 .
+\]
+Primes differentiate in $z$ with coefficients held fixed. The determinant of the rows $F(a),F'(a),F(b)$ is positive and $c_{14}<0$. For fixed $a$, the value $D'(b)$ is negative at $.89$ and positive at $.94$. The polynomial checks below certify these inequalities.
+
+At any root of $D'(b)=0$, Rolle's theorem gives two additional derivative zeros between $0,a,b$. There are at most four positive roots counting multiplicity in the odds variable $t=z/(1-z)$, since
+\[
+ (1+t)^{19} D'\big(t/(1+t)\big)
+ =(1+t)^{19}-\sum_{k=12,14,17} c_k k\binom{20}{k} t^{k-1}
+\]
+has at most four sign changes by $c_{14}<0$. Only powers 11 and 16 can carry a negative coefficient, so Descartes’ rule of signs applies. Thus the four derivative zeros are simple. Since $D'(0)=1$, $D$ is positive except at $0,a,b$, with $D''(a),D''(b)>0$.
+\newpage
+\topic{Why the lower endpoint curves in one direction}
+At a root of $D'(b)=0$, differentiation of the three interpolation equations in $b$ gives $\partial_b c=0$. Hence the total derivative of $D'(b)$ there is $D''(b)>0$. Every zero crosses upwards, so there is exactly one, defining an analytic function $b=b(a)$.
+
+\sub{Matching the rates}
+Use masses $1-p-q,p,q$ at $0,a,b$. Solve
+\[
+ p B_{14}(a)+qB_{14}(b)=1/2,\qquad
+ p B_{17}(a)+q B_{17}(b)=y,
+ \qquad X(a,y)=p B_{12}(a)+qB_{12}(b).
+\]
+For each strip of $y$ below, all three masses are positive throughout $a\in[l,.720]$. Also $X(l,y)>.753$ and $X(.720,y)<.671$.
+\[
+\begin{array}{c|cccc}
+ y &[.124,.150]&[.150,.170]&[.170,.190]&[.190,.206]\\
+ \hline
+ l &.667&.660&.655&.652
+\end{array}
+\]
+Continuity therefore supplies $X(a,y)=x$. The mass at $a$ gives $q_{13}>q_{14}=1/2$. Integrating $D\ge0$ proves $L=c_{12}x+c_{14}/2+c_{17}y$ because $c_{14}<0$. Equality requires $q_{14}=1/2$ and support on the three zeros, which fixes the masses uniquely.
+
+\sub{Curvature and gradients}
+Use a dot for differentiation along $b(a)$. Differentiating the contacts gives $F(a)\dot c=F(b)\dot c=0$, $F'(a)\dot c=D''(a)$ and $F'(b)\dot c=D''(b)\dot b$. Differentiate the three moments in $a$ at fixed $y$ and multiply by $\dot c$. The mass derivatives cancel, giving
+\[
+ X_a\dot c_{12}=pD''(a)+qD''(b)\dot b^{\,2}>0 .
+\]
+Thus $X_a\ne0$ and the inverse $a=a(x,y)$ is analytic. Differentiating $L$ gives $\nabla L=(c_{12},c_{17})$ because the coefficient derivatives cancel by the same contacts. The gradient depends on one scalar $a$, and $L_{xx}=\dot c_{12}/X_a>0$. This proves the claimed rank and sign.
+
+\sub{Reproducible sign checks}
+The script \texttt{contact.py} uses exact rational Bernstein coefficients on each indicated rectangle. For a polynomial $\sum h_j t^j$ on a rescaled unit interval the degree-$d$ coefficients are $\sum_{j\le i}h_j\binom ij/\binom dj$. Apply this in both coordinates. Strict coefficient signs imply strict polynomial signs.
+
+The script tests the contact determinant and its Cramer numerator for $c_{14}$ in degrees $(39,20)$. For $D'(b)$ it appends the identity column and the row at $b$ differentiated in the argument, checking the degree-39 determinant in $a$ at both ends of the $b$ interval. At $a=l$ it also checks $D'(.92)<0$ with $b=.92$, hence $b(l)>.92$. For the masses it checks the positive determinant and all three numerators in degrees $(20,20)$ over each strip's full rectangle. The end tests for $X$ use degree 20 in $b$, restricted to $[.92,.94]$ on the left. The cleared expressions are affine in $y$, so two tests per strip suffice.
+\newpage
+\topic{The first change of upper support}
+\sub{The affine region}
+The certified upper polynomial at the center has equality only at $s_0,t_0,1$. Its integral remains an upper bound as the rates vary. Determine the first two masses $m_1,m_2$ by
+\[
+ \begin{pmatrix}u(s_0)&u(t_0)\\v(s_0)&v(t_0)\end{pmatrix}
+ \binom{m_1}{m_2}=\binom{1-x}{1-y},\qquad m_3=1-m_1-m_2.
+\]
+The determinant $\Delta$ is positive. Indeed $R=u/v$ has $R'<0$ on $(0,1)$. In the odds variable, $(v-u)/u$ is a ratio whose numerator powers 12 through 16 all exceed the denominator powers 0 through 11. Cross multiplication of its derivative gives strict positivity.
+
+The checker evaluates the affine masses and median inequalities at the four corners of $\mathcal Q$ using the enclosed central contacts. Throughout the square, $m_1,m_3>0$ and both median inequalities are strict. Hence the upper polynomial is sharp exactly when
+\[
+ \Delta m_2=u(s_0)(1-y)-v(s_0)(1-x)\ge0.
+\]
+The minimum on the concentric square of radius $r$ occurs at $(.712-r,.165+r)$. Solving $m_2=0$ gives $r_*$ and the certified enclosure above. The upper mean in this region is affine, so its gradient consists of the two tail coefficients of the central upper polynomial.
+
+\sub{The two-atom region}
+When $m_2\le0$, the equation $R(s)=(1-x)/(1-y)$ has a unique solution in $[.599,s_0]$ because $R(.599)>.329/.794$. Put mass $w=(1-x)/u(s)=(1-y)/v(s)$ at $s$, and $1-w$ at 1. The bounds $.794\le w\le.329/u(.5994)$ and monotonicity of $B_{13},B_{14}$ verify strict median inequalities. To prove optimality define
+\[
+ G(s,z)=z-1+A(s)u(z)+C(s)v(z),\quad
+ G(s,s)=G_z(s,s)=0.
+\]
+Cramer's rule gives $A=[v-(1-s)B'_{17}]/T$, $C=[(1-s)B'_{12}-u]/T$ at $s$, with $T=v B'_{12}-u B'_{17}>0$. On $s\in[.599,.5994]$, $0<z\le.5994$, we have $G_{zz}<0$. The checker proves positivity of $-TG_{zz}/[z^{10}(1-z)^2]$ in Bernstein degrees $(39,6)$. Thus $G(s,z)\le0$ up to $s_0$, strictly except at $s$.
+
+At $s=s_0$ this is the central upper polynomial in residual form. For $s<s_0$, differentiating tangency gives $G_s(s,s)=0$ and $G_{sz}(s,s)=-G_{zz}(s,s)>0$. Since
+\[
+ G_s(s,z)=A'(s)v(z)\big(R(z)-R(s)\big),
+\]
+we obtain $A'<0$, $C'=-A'R(s)>0$ and $G_s(s,z)>0$ for $s<z<1$. Hence $G(s,z)<G(s_0,z)\le0$ for $s_0<z<1$. This proves sharpness and uniqueness. Here $U=1-A(1-x)-C(1-y)$. Its gradient is $(A,C)$ since $(1-x)A^{\prime}+(1-y)C^{\prime}=0$ by tangency. It matches the affine branch at the boundary. Along the specified line $s'(r)<0$, so $d^2U/dr^2=(C'-A')s'(r)<0$ immediately after the transition, with a strictly negative right limit.

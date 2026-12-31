@@ -1,0 +1,29 @@
+\topic{Fixed trials and a mixture of probabilities}\label{pg:mix}
+\lead{The simulation draws a fresh probability for each batch of twenty. Averaging over that draw gives a 16.5484\% chance of at least seventeen successes. Fixing the probability at 0.65 gives 4.4376\%. Both calculations follow exactly from their assumptions.}
+
+\sub{The fixed model and the mixture}
+Let $X\in[0,1]$ be the common probability in a batch and $S\mid X\sim\bin(20,X)$. Define
+\[
+ B_k(x)=\sum_{j=k}^{20}\binom{20}{j}x^j(1-x)^{20-j},\qquad q_k=\pr(S\ge k)=\E B_k(X).
+\]
+Differentiation cancels consecutive terms, leaving $B'_k(x)=k\binom{20}{k}x^{k-1}(1-x)^{20-k}$. Thus the fixed-$x$ tail is strictly increasing on $(0,1)$. For $k=17$, the unique roots at levels $0.5$ and $0.9$ round to $0.819450020591$ and $0.909786544693$. These are thresholds for constant $X$.
+
+\hiword{Exact evaluation of the simulation.} Module 5, case C, uses a product $X=\prod_{i=1}^{4}\min(U_i,c_i)$ with independent uniform $U_i$ on $[a_i,b_i]$. The lower clips never bind. The four triples $(a_i,b_i,c_i)$ are
+\[
+ (.84405,1.14195,1),\quad(.705,1.081,.99),\quad(.736,1.0304,.99),\quad(.752,1.0528,.99).
+\]
+Integrating the continuous part and the mass at each cap gives the moments below. Expand $B_k$ in powers of $x$ and use $\sum_{i=k}^j(-1)^{j-i}\binom ji=(-1)^{j-k}\binom{j-1}{k-1}$, by Pascal's rule. Thus
+\[
+ m_j=\E X^j=\prod_i\frac{(c_i^{j+1}-a_i^{j+1})/(j+1)+(b_i-c_i)c_i^j}{b_i-a_i},
+ \qquad q_k=\sum_{j=k}^{20}(-1)^{j-k}\binom{20}{j}\binom{j-1}{k-1}m_j .
+\]
+This gives $\E X=0.66725119$, $\V X=0.01359108$, $q_{12}=0.71960910$ and $q_{17}=0.16548375$. The count median is 13 because $q_{13}=0.60872$ and $q_{14}=0.48851$. Even substituting the true mean gives only $B_{17}(\E X)=0.06108801$. The tail depends on the distribution of $X$.
+
+\sub{What changes under mixing?}
+Write $I_i$ for the individual indicators, conditionally independent given $X$. For $i\ne j$, $\E I_iI_j=\E X^2$ and $\operatorname{Cov}(I_i,I_j)=\V X$. Thus
+\[
+ \V S=20\mu(1-\mu)+20\cdot19\,\V X,\qquad \mu=\E X.
+\]
+Within this class, pairwise independence forces $\V X=0$, hence full independence. This implication can fail for a finite collection of exchangeable variables. We give explicit examples below. A count median of 13 alone implies neither $\mu=.65$ nor independence.
+\sub{Monte Carlo comparison}
+\smallnote{The reported 165 passes in 1,000 trials differ from the model expectation by less than half a pass. The standard deviation of that count under independent batches is $\sqrt{1000q_{17}(1-q_{17})}=11.75$. The calculation concerns the ideal continuous random law of the code, without rounding effects of a pseudorandom generator.}

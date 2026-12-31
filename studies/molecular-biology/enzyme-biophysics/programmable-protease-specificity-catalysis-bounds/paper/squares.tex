@@ -1,0 +1,61 @@
+\topic{Two squares sharing an edge}\label{pg:squares}
+\sub{Theorem. The best constant changes formula at $\kappa=9/2$}
+Let the support consist of two 4-cycles with one common edge. Give each of the seven edges reference mass $1/7$. Preserve both row and column margins. Among positive weights $w$ with $\max_e w_e/\min_e w_e\le\kappa$ and nonzero reference-centered interactions $J$, set
+\[
+ h=\frac{\kappa-1}{\kappa+1},\qquad z=\frac{2h}{3-h},\qquad
+ \boxed{\displaystyle
+ \min_{w,J}\frac{R_w}{\V_w J}=
+ \min\left\{\frac{15(1-h^2)}{15-7h^2},\ \frac{9(1-z^2)}{9-z^2}\right\}.}
+\]
+For $0<h<1$ the sign of the first fraction minus the second is the sign of $11h-7$, by clearing denominators. Each fraction is strictly greater than $1-h^2=4\kappa/(1+\kappa)^2$, since $0<z<h$. For example, at $\kappa=3$ the sharp constant rises from $3/4$ to $45/53$.
+
+\sub{Coordinates and all equality cases}
+Index the shared edge first, then the three edges going around each outer path in order. With $\mathbf 1$ the all-ones vector, write
+\[
+ C^T=\begin{pmatrix}
+ -1&1&-1&1&0&0&0\\
+ -1&0&0&0&1&-1&1
+ \end{pmatrix},\qquad
+ 7w=\mathbf 1+C\binom{x}{y},\qquad J=Cu .
+\]
+These are all possibilities because the two independent cycles span the space of changes with zero margins. For $h>0$, up to rescaling $u$ and exchanging paths, the first fraction is attained at $(x,y)=(h,-h)$ with $u=(1,1)^T$. The second is attained at $(-z,-z)$ with $u=(1,-1)^T$. Only the smaller branch gives equality, with both allowed at the switch. When $h=0$ every nonzero $u$ gives equality.
+
+\sub{Proof. A two-dimensional matrix inequality}
+Put $D=7\operatorname{diag}(w)$, $A=C^TC$, $b=A(x,y)^T$. The cycle formula and direct expansion of variance give $7R_w=u^TNu$ and $7\V_w J=u^TWu$, where
+\[
+ N=A(C^TD^{-1}C)^{-1}A,\qquad
+ W=C^TDC-bb^T/7=
+ \begin{pmatrix}4-y&1-x-y\\1-x-y&4-x\end{pmatrix}-bb^T/7.
+\]
+The weight domain is a compact polygon. For each fixed $u\ne0$, intersect it with a line of constant $\E_w J$. Along such a chord, $\V_w J$ is affine and positive, while $R_w$ is concave as the minimum of affine functions. Thus a bound $R_w\ge g\V_w J$ at both ends holds throughout. Interior equality requires equality at both ends for the same $u$. It remains to check $N-gW\text{ is positive semidefinite}$ on the boundary for the claimed minimum $g$.
+\newpage
+\topic{Certifying the sharp constant for every ratio}
+\sub{Four boundary segments}
+The seven relative weights are $1-x-y$, $1\pm x$, $1\pm y$ with some repetitions. With opposite signs for $x,y$ the extreme deviations are $\pm\max(|x|,|y|)$. With matching signs the common edge gives one extreme, and the longer deviation on an outer path gives the other. Hence the boundary, up to path exchange, consists of these segments for $0\le t\le1$.
+\[
+ (h,-ht),\quad(ht,-h),\quad
+ \left(h-\frac{h(1+h)t}{3+h},\frac{2ht}{3+h}\right),\quad
+ \left(-\frac{2ht}{3-h},-h+\frac{h(1-h)t}{3-h}\right).
+\]
+
+\sub{An integer coefficient certificate}
+Writing $L=15-13(x+y)+7xy$, direct inversion gives
+\[
+ N=\frac{1}{L}A\begin{pmatrix}P&Q\\Q&R\end{pmatrix}A,\quad
+ P=(1-x^2)\left[1-y^2+(1-x-y)(3-y)\right],\quad
+ Q=-(1-x^2)(1-y^2),
+\]
+where $R=P(y,x)$. Here $L>0$ since it equals $\det(C^TD^{-1}C)(1-x-y)(1-x^2)(1-y^2)$.
+Substitute $t=V/(1+V)$ and $h=H/D_0$ with $D_0=11(1+U)$. Use $H=7U$ for $0<h<7/11$ and $H=7+11U$ for $7/11\le h<1$. Thus $U>0$ in the first case, $U\ge0$ in the second, and $V\ge0$. Write $g=c/d$ with $d=15D_0^2-7H^2$ or $9(3D_0-H)^2-4H^2$ on the respective branches. Let $Z$ be $D_0(1+V)$ for segments 1 and 2, multiplied by $3D_0+H$ or $3D_0-H$ for segments 3 and 4.
+
+The entries of $7d L Z^4(N-gW)$ are integer polynomials in $U,V$. The checker \texttt{squares.py} expands them exactly. Every nonzero coefficient of the trace and determinant is positive. Counts of positive coefficients, in that order, are
+\[
+\begin{array}{c|rrrr}
+ &1&2&3&4\\ \hline
+ h<7/11 &(25,72)&(25,72)&(45,153)&(45,152)\\
+ h\ge7/11 &(33,105)&(34,106)&(54,179)&(54,160).
+\end{array}
+\]
+Both constant-in-$V$ coefficients are positive for the allowed $U$, so both eigenvalues are positive for $t<1$. At $t=1$ divide trace and determinant by $(1+V)^4$ and $(1+V)^8$ respectively and take leading coefficients of degrees 4 and 8. The trace stays positive. The determinant vanishes only on segments 1 and 2 for $h\le7/11$ or segment 4 for $h\ge7/11$. The checker verifies the asserted null vectors.
+
+The only distinct boundary minimizers with the same $u$ are the two exchanges of $(h,-h)$. Between them $(x,y)=(s,-s)$ with $|s|<h$. For $u=(1,1)^T$ the ratio is $15(1-s^2)/(15-7s^2)$, strictly larger than its endpoint value. This excludes every interior equality case.

@@ -1,0 +1,38 @@
+\topic{What can two tail rates identify?}\label{pg:bounds}
+\lead{Suppose $q_{12}=0.712$ and $q_{17}=0.165$ hold exactly in the population. How tightly do these facts constrain the average probability $\mu=\E X$ if we forget the four-factor law?}
+
+\sub{Theorem A. Sharp intervals for binomial mixtures}
+Allow every distribution on $[0,1]$ for $X$. Write $M$ for the condition that 13 is a median, so $q_{13}\ge 1/2$ and $q_{14}\le 1/2$. Each row below gives the entire feasible interval. Values are rounded to twelve decimal places. Only the last two rows impose $\mu=.65$.
+\tbl{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Quantity & Constraints & Minimum & Maximum \\ \midrule
+$\mu$ & Both tails & .556608153364 & .674299547767\\
+$\mu$ & Both tails and $M$ & .583657411693 & .674299547767\\
+$\V X$ & Both tails, $M$, $\mu=.65$ & .021030823429 & .040287890999\\
+$\V X$ & $q_{17}=.165$, $\mu=.65$ only & .012650609176 & .057000281323\\
+\bottomrule
+\end{tabular*}}
+\smallnote{Population constraints are a hypothetical inverse problem. Section 4 reports simulated frequencies. Page~\pageref{pg:chances} allows sampling error.}
+
+\sub{Distributions that attain the bounds}
+Each row lists the support in increasing order and the matching masses. Decimals here are for orientation. The equations and rational enclosures on page~\pageref{pg:cert} specify the exact values.
+\tbl{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Endpoint & Support of $X$ & Probabilities \\ \midrule
+Mean, lower without $M$ & $0, .748962$ & $.256827, .743173$\\
+Mean, lower with $M$ & $0, .685369, .916358$ & $.187444, .696720, .115836$\\
+Mean, upper either way & $.599352, .683547, 1$ & $.617950, .246862, .135188$\\
+Variance, lower & $.276095, .635028, .862326$ & $.084840, .715318, .199842$\\
+Variance, upper & $0, .548914, .661280, 1$ & $.053601, .173422, .644101, .128875$\\
+One-tail variance, lower & $.589687, .859751$ & $.776673, .223327$\\
+One-tail variance, upper & $0, .721636, 1$ & $.113732, .848775, .037493$\\
+\bottomrule
+\end{tabular*}}
+\hiword{Median convention.} At the lower mean with $M$, exactly half the count law lies above 13. Requiring 13 to be the unique median removes that endpoint. The same number remains the infimum, since mixing in any positive fraction of the upper law makes both median inequalities strict. Uniqueness of the minimizing law follows on page~\pageref{pg:cert}.
+
+\sub{How much work does the mixture assumption do?}
+For arbitrary counts $0\le S\le20$, put $I_j=\ind_{S\ge j}$. Inspection of the integer intervals between jumps gives
+\[
+ 12I_{12}+I_{13}+4I_{17}\ \le S\ \le 11+2I_{12}+3I_{14}+4I_{17}.
+\]
+Hence $\E S/20\in[.4852,.7292]$ under both tails and $M$. The masses $(.288,.212,.335,.165)$ on $(0,12,13,17)$ attain the lower bound. On $(11,13,16,20)$ the same masses attain the upper bound. Each law is exchangeable after choosing a uniform subset of size $S$. This larger class permits a substantially wider interval.

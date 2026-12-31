@@ -1,0 +1,35 @@
+% Production layout for the manuscript and its mathematical proofs.
+\usepackage[paperwidth=612bp,paperheight=792bp,left=48bp,right=48bp,top=57bp,bottom=52bp,headsep=13bp,footskip=25bp]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,xcolor,microtype}
+\usepackage{newtxtext,newtxmath}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{accent}{HTML}{006C67}
+\definecolor{muted}{HTML}{415A70}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={Programmable Site-Specific Proteases | Specificity bounds and statistical identification},pdfauthor={Pomirleanu Vlad-Andrei}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{1.1em}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\running}{EMPIRICAL STUDY}
+\makeatletter
+\def\ps@study{\def\@oddhead{\color{accent}\sffamily\bfseries\footnotesize PROGRAMMABLE SITE-SPECIFIC PROTEASES\hfill\color{muted}\running}\let\@evenhead\@oddhead
+\def\@oddfoot{\color{muted}\sffamily\footnotesize Pomirleanu Vlad-Andrei\hfill\color{accent}\bfseries\thepage}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{study}
+\newcommand{\topic}[1]{\par\phantomsection\addcontentsline{toc}{section}{#1}{\color{ink}\fontsize{21}{24}\selectfont\bfseries #1\par}\vspace{1pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{accent}\fontsize{14}{16}\selectfont\bfseries #1\par}\nopagebreak}
+\newcommand{\lead}[1]{{\color{muted}\fontsize{12}{15}\selectfont #1\par}}
+\newcommand{\hiword}[1]{{\color{accent}\bfseries #1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\operatorname{Var}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\bin}{\operatorname{Bin}}
+\newcommand{\smallnote}[1]{\par{\small\color{muted}#1\par}}
+\newcommand{\tbl}[1]{\par\begingroup\centering #1\par\endgroup}
+\newcommand{\studycaption}[2]{\par\begingroup\small\color{muted}\hiword{#1.}\enspace #2\par\endgroup}
+\newcommand{\maintext}{\color{ink}\fontsize{11.35}{14.45}\selectfont
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}}
+\raggedbottom
