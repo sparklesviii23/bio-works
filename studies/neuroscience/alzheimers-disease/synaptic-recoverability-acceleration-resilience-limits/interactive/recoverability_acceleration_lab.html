@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synaptic Recoverability, Acceleration Holdout &amp; Resilience Explorer</title>
+<style>
+  :root { --navy:#14213d; --teal:#0f766e; --amber:#d97706; --crimson:#b91c1c; --slate:#475569; --bg:#f8fafc; --line:#e2e8f0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background:var(--bg); color:#0f172a; line-height:1.48; }
+  header { background:var(--navy); color:#fff; padding:18px 24px; }
+  header h1 { margin:0 0 4px 0; font-size:1.22rem; }
+  header p { margin:0; font-size:0.84rem; color:#cbd5e1; }
+  .tabs { display:flex; flex-wrap:wrap; gap:8px; padding:12px 24px; background:#fff; border-bottom:1px solid var(--line); }
+  .tab { border:1px solid var(--line); background:#fff; color:var(--navy); padding:8px 13px; border-radius:6px; cursor:pointer; font-weight:600; font-size:0.84rem; }
+  .tab.active { background:var(--navy); color:#fff; border-color:var(--navy); }
+  main { max-width:1160px; margin:18px auto; padding:0 18px 36px; }
+  .panel { display:none; }
+  .panel.active { display:block; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:14px; margin-bottom:14px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px 16px; margin-bottom:14px; }
+  .card h3 { margin:0 0 8px 0; font-size:0.95rem; color:var(--navy); }
+  .tag { display:inline-block; font-size:0.68rem; font-weight:700; padding:2px 6px; border-radius:4px; margin-right:5px; }
+  .t-obs { background:#dcfce7; color:#166534; }
+  .t-math { background:#e0e7ff; color:#3730a3; }
+  .t-sim { background:#fef3c7; color:#92400e; }
+  table { width:100%; border-collapse:collapse; font-size:0.81rem; margin-top:6px; }
+  th, td { padding:6px 8px; border-bottom:1px solid var(--line); text-align:left; }
+  th { color:var(--slate); background:#f8fafc; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; }
+  .sub { font-size:0.80rem; color:var(--slate); }
+  svg { width:100%; height:auto; display:block; }
+  footer { max-width:1160px; margin:0 auto 24px; padding:0 18px; font-size:0.76rem; color:var(--slate); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Synaptic Recoverability, Pre-Symptomatic Acceleration Holdout, Dementia Resistance &amp; Memory Erasure</h1>
+  <p>Theoretical work, machine-verified &amp; public-data reanalysis — zero external CDNs, 100% offline. Not medical advice or clinical dosing guidance.</p>
+</header>
+<nav class="tabs">
+  <button class="tab active" data-tab="p1">Area 5: Flagship Acceleration Holdout</button>
+  <button class="tab" data-tab="p2">Areas 1–2: Irreversibility &amp; Synapses</button>
+  <button class="tab" data-tab="p3">Areas 3, 4 &amp; 6: Resilience &amp; Subtypes</button>
+  <button class="tab" data-tab="p4">Area 7: Memory &amp; 7-Area Table</button>
+</nav>
+<main>
+  <section id="p1" class="panel active"></section>
+  <section id="p2" class="panel"></section>
+  <section id="p3" class="panel"></section>
+  <section id="p4" class="panel"></section>
+</main>
+<footer>Machine verification checks that mathematical bounds follow logically from stated assumptions; it does not verify that those assumptions hold in living biology.</footer>
+<script>
+const D = {"m1": {"dlbs_cv": {"M0_static": {"n": 194, "n_events": 86, "cv_auroc": 0.45542635658914726, "cv_pr_auc": 0.4598702724867142, "cv_brier": 0.2559802150706212}, "M1_velocity": {"n": 194, "n_events": 86, "cv_auroc": 0.5269164513350559, "cv_pr_auc": 0.4782892704984919, "cv_brier": 0.2518894004996871}, "M2_nonlinear_accel": {"n": 194, "n_events": 86, "cv_auroc": 0.5148578811369509, "cv_pr_auc": 0.47734151106757916, "cv_brier": 0.25379243987179545}}, "oasis": {"n_oasis2_eval_subjects": 55, "n_oasis2_progressors": 13, "dt_12_median_yr": 1.7522245037645447, "dt_12_iqr_yr": [1.3442847364818618, 2.079397672826831], "metrics": {"M0_static": {"n_subjects": 55, "n_progressors": 13, "auroc": 0.673992673992674, "auroc_ci95": [0.503448865436116, 0.8406655844155844], "pr_auc": 0.35281993587393023, "brier": 0.20797193408434747}, "M1_velocity": {"n_subjects": 55, "n_progressors": 13, "auroc": 0.34615384615384615, "auroc_ci95": [0.15861378205128204, 0.5389124925462133], "pr_auc": 0.20453516546563344, "brier": 0.2855151875815812}, "M2_nonlinear_accel": {"n_subjects": 55, "n_progressors": 13, "auroc": 0.3498168498168498, "auroc_ci95": [0.17026846669842025, 0.5714285714285714], "pr_auc": 0.20609211735470376, "brier": 0.28929917757510437}}, "paired_delta_M1_minus_M0": {"point_delta": -0.3278388278388279, "ci95": [-0.5021060379014924, -0.14658527131782947], "frac_positive": 0.0}, "paired_delta_M2_minus_M0": {"point_delta": -0.32417582417582425, "ci95": [-0.5024294772256729, -0.1383604811326799], "frac_positive": 0.001}, "interval_strata": {"dt_lt_1p5yr": {"n": 16, "n_events": 3, "M0_static_auroc": 0.5384615384615384, "M1_velocity_auroc": 0.5128205128205128, "M2_accel_auroc": 0.48717948717948717}, "dt_ge_1p5yr": {"n": 39, "n_events": 10, "M0_static_auroc": 0.7103448275862069, "M1_velocity_auroc": 0.30344827586206896, "M2_accel_auroc": 0.3137931034482759}}, "early_cdr_le_0p5_subset": {"n": 51, "n_events": 12, "M0_static_auroc": 0.7072649572649573, "M1_velocity_auroc": 0.3696581196581197, "M2_accel_auroc": 0.3717948717948718}, "univariate_auroc_checks": {"z_struct_t2_alone_auroc": 0.7564102564102564, "v_struct_alone_auroc": 0.6336996336996337, "z_cog_t2_alone_auroc": 0.6840659340659341, "v_cog_alone_auroc": 0.2673992673992674, "accel_cliff_alone_auroc": 0.7115384615384616}}, "noise": [{"name": "Structural MRI (nWBV)", "sigma_eps": 0.005, "sigma_v_per_yr": 0.006, "delta_t_crit_yr_snr1": 1.1785113019775793, "delta_t_snr2_yr": 2.3570226039551585}, {"name": "Cortical Thickness (mm)", "sigma_eps": 0.03, "sigma_v_per_yr": 0.015, "delta_t_crit_yr_snr1": 2.8284271247461903, "delta_t_snr2_yr": 5.656854249492381}, {"name": "Plasma p-tau217 (rel. CV)", "sigma_eps": 0.07, "sigma_v_per_yr": 0.12, "delta_t_crit_yr_snr1": 0.8249579113843055, "delta_t_snr2_yr": 1.649915822768611}, {"name": "MMSE (points)", "sigma_eps": 1.15, "sigma_v_per_yr": 0.9, "delta_t_crit_yr_snr1": 1.807050663032288, "delta_t_snr2_yr": 3.614101326064576}], "verdict": "NEGATIVE_TEST_STATIC_LEVELS_MATCH_OR_EXCEED_2POINT_DYNAMICS"}, "m2": {"sv2a": {"source": "PMID 39732507 / PMC11848342", "n_hc": 26, "n_amci_baseline": 30, "n_amci_2yr_fu": 21, "braak_1_2_tau_pct_change": -8.0, "braak_1_2_tau_p": 0.7, "braak_3_6_tau_pct_range": [9.0, 16.0], "braak_1_6_sv2a_all_sig_p_max": 0.005, "baseline_tau_vs_sv2a_change_b1_rs": -0.51, "baseline_tau_vs_sv2a_change_b2_rs": -0.52, "h2_prop_prediction_in_b1_b2": "Zero SV2A loss where local Delta_Tau <= 0 (inconsistent with observed p <= 0.005 decline across all Braak 1-6)", "h2_commit_prediction": "Cumulative baseline tau commits early Braak 1-2 synapses to ongoing loss after local tau plateaus (consistent with r_s = -0.51 to -0.52)"}, "stages": {"Stage_1_Protein": {"stress_index": 0.15, "structural_damage_index": 0.02, "overall_recovery": {"median": 0.9755886484976015, "p05": 0.9719037796073707, "p95": 0.9791445470748854}, "dimensions_median": {"AMPA_resp": 0.97851341679564, "P_rel": 0.9792350454558365, "ATP_ATP11": 0.979626738523955, "LTP_plasticity": 0.9697763682990008, "Partner_corr": 0.9708303505043194}, "dimensions_p05_p95": {"AMPA_resp": [0.9732931766769027, 0.9842581147187336], "P_rel": [0.9736533213926283, 0.984971238544879], "ATP_ATP11": [0.974725148391686, 0.9846525391296332], "LTP_plasticity": [0.9629421163359795, 0.9760037995285047], "Partner_corr": [0.9639265664459026, 0.9786263849995384]}}, "Stage_2_Signaling": {"stress_index": 0.45, "structural_damage_index": 0.04, "overall_recovery": {"median": 0.9537511456491782, "p05": 0.9469048855078588, "p95": 0.9612285575366775}, "dimensions_median": {"AMPA_resp": 0.9649431927308845, "P_rel": 0.9644208373347706, "ATP_ATP11": 0.9631944918230708, "LTP_plasticity": 0.9256072149414094, "Partner_corr": 0.9511894190084149}, "dimensions_p05_p95": {"AMPA_resp": [0.9555592209670463, 0.9734111277577769], "P_rel": [0.9556851084829076, 0.973672703173413], "ATP_ATP11": [0.9549192419261551, 0.9725826669904851], "LTP_plasticity": [0.9118163901205778, 0.9412450363215553], "Partner_corr": [0.9394304605939131, 0.9644443468597031]}}, "Stage_3_Metabolic": {"stress_index": 0.73, "structural_damage_index": 0.27, "overall_recovery": {"median": 0.7696462390721959, "p05": 0.7318938220608416, "p95": 0.8047113117758143}, "dimensions_median": {"AMPA_resp": 0.8208283138665113, "P_rel": 0.810157894517515, "ATP_ATP11": 0.7901934427459381, "LTP_plasticity": 0.6834247504138466, "Partner_corr": 0.7444524756933717}, "dimensions_p05_p95": {"AMPA_resp": [0.7756234726330247, 0.8630454758294432], "P_rel": [0.7668023701588144, 0.8559757741958872], "ATP_ATP11": [0.7360250166861668, 0.8375146278113498], "LTP_plasticity": [0.615768638045051, 0.7457600745821865], "Partner_corr": [0.6822104830189037, 0.8042474891776749]}}, "Stage_4_SynLoss": {"stress_index": 0.85, "structural_damage_index": 0.625, "overall_recovery": {"median": 0.36520111208052364, "p05": 0.26874109778668204, "p95": 0.4539757196641733}, "dimensions_median": {"AMPA_resp": 0.4727875296181876, "P_rel": 0.4507631341298351, "ATP_ATP11": 0.4347612319667308, "LTP_plasticity": 0.2166165228382932, "Partner_corr": 0.24620490684377636}, "dimensions_p05_p95": {"AMPA_resp": [0.3301224369800348, 0.5955479693345028], "P_rel": [0.3250983861241795, 0.5845256265460994], "ATP_ATP11": [0.3094523217007288, 0.5714890087745202], "LTP_plasticity": [0.0398402298850677, 0.38532103846684945], "Partner_corr": [0.06681758588067167, 0.43350683712808286]}}, "Stage_5_NeuronLoss": {"stress_index": 0.95, "structural_damage_index": 0.885, "overall_recovery": {"median": 0.09072507933118695, "p05": 0.018, "p95": 0.19557422937355526}, "dimensions_median": {"AMPA_resp": 0.11535459987650351, "P_rel": 0.12488081135834911, "ATP_ATP11": 0.1280906107093978, "LTP_plasticity": 0.02, "Partner_corr": 0.01}, "dimensions_p05_p95": {"AMPA_resp": [0.02, 0.3514689631189499], "P_rel": [0.02, 0.3398388194340307], "ATP_ATP11": [0.02, 0.35763161513135255], "LTP_plasticity": [0.02, 0.08365141950412114], "Partner_corr": [0.01, 0.1083725010832375]}}}, "dims": ["AMPA_resp", "P_rel", "ATP_ATP11", "LTP_plasticity", "Partner_corr"]}, "m3": {"sys": {"APOE_Reelin": {"genes_present": ["APOE", "CLU", "RELN", "DAB1", "LRP1", "LRP8", "VLDLR"], "n_asym_donors": 33, "n_ad_donors": 51, "n_ctrl_donors": 27, "d_asym_vs_ad_ctx": -0.19810742811390045, "p_asym_vs_ad_ctx": 0.4749877436796365, "d_asym_vs_ctrl_ctx": 0.03795446770842866, "p_asym_vs_ctrl_ctx": 0.7437465876382885, "d_asym_vs_ad_cerebellum_ctrl": 0.5813633475154208, "p_asym_vs_ad_cerebellum_ctrl": 0.054403347277429674}, "Microglia_Balance": {"genes_present": ["TREM2", "TYROBP", "PLCG2", "ABCA1", "ABCG1", "C1QA", "C3", "CD68", "P2RY12"], "n_asym_donors": 33, "n_ad_donors": 51, "n_ctrl_donors": 27, "d_asym_vs_ad_ctx": -0.10563168087494494, "p_asym_vs_ad_ctx": 0.8834943435054858, "d_asym_vs_ctrl_ctx": 0.7681803030438599, "p_asym_vs_ctrl_ctx": 0.006256266818460052, "d_asym_vs_ad_cerebellum_ctrl": 0.45430649047478056, "p_asym_vs_ad_cerebellum_ctrl": 0.07892727908317204}, "Tau_Regulation": {"genes_present": ["MAPT", "GSK3B", "AKT1", "PPP2CA", "CDK5", "BIN1", "HS6ST3"], "n_asym_donors": 33, "n_ad_donors": 51, "n_ctrl_donors": 27, "d_asym_vs_ad_ctx": 1.489957825316493, "p_asym_vs_ad_ctx": 5.318083314673865e-08, "d_asym_vs_ctrl_ctx": 0.22283278877482307, "p_asym_vs_ctrl_ctx": 0.8701657338233064, "d_asym_vs_ad_cerebellum_ctrl": -0.21541373922443374, "p_asym_vs_ad_cerebellum_ctrl": 0.24616191953980227}, "Mitochondria_OXPHOS": {"genes_present": ["NDUFS1", "NDUFB8", "COX4I1", "SOD2", "TFAM", "PPARGC1A"], "n_asym_donors": 33, "n_ad_donors": 51, "n_ctrl_donors": 27, "d_asym_vs_ad_ctx": 0.47933297398288255, "p_asym_vs_ad_ctx": 0.08344903576273115, "d_asym_vs_ctrl_ctx": 0.06952077073593507, "p_asym_vs_ctrl_ctx": 1.0, "d_asym_vs_ad_cerebellum_ctrl": 0.11592981991405235, "p_asym_vs_ad_cerebellum_ctrl": 0.9833786073496562}, "Proteostasis_Autophagy": {"genes_present": ["SQSTM1", "LAMP1", "LAMP2", "CTSD", "BECN1", "PSMB5", "GPX4", "HSP90AA1"], "n_asym_donors": 33, "n_ad_donors": 51, "n_ctrl_donors": 27, "d_asym_vs_ad_ctx": -0.09659219661053238, "p_asym_vs_ad_ctx": 0.35020138917929566, "d_asym_vs_ctrl_ctx": 0.04529441780337515, "p_asym_vs_ctrl_ctx": 0.9171595507366418, "d_asym_vs_ad_cerebellum_ctrl": -0.027693626310769503, "p_asym_vs_ad_cerebellum_ctrl": 0.9944591795290899}, "Network_Synapse": {"genes_present": ["PVALB", "GAD1", "SST", "NPTX2", "SYP", "SNAP25", "SYT1", "ANO3", "SLC1A2"], "n_asym_donors": 33, "n_ad_donors": 51, "n_ctrl_donors": 27, "d_asym_vs_ad_ctx": 1.1035553154786804, "p_asym_vs_ad_ctx": 1.6725657238850962e-05, "d_asym_vs_ctrl_ctx": -0.055508659302241276, "p_asym_vs_ctrl_ctx": 0.6030205496392297, "d_asym_vs_ad_cerebellum_ctrl": -0.2622334652402858, "p_asym_vs_ad_cerebellum_ctrl": 0.15455907764059612}}, "top_g": [{"gene": "NDUFB8", "system": "Mitochondria_OXPHOS", "d_asym_vs_ad": 1.4860101044359817, "p_asym_vs_ad": 3.7033204967946864e-08, "d_asym_vs_ctrl": 0.8902087968385679}, {"gene": "SNAP25", "system": "Network_Synapse", "d_asym_vs_ad": 1.4358680692514136, "p_asym_vs_ad": 4.3267287713364665e-08, "d_asym_vs_ctrl": 0.05654930597394739}, {"gene": "BIN1", "system": "Tau_Regulation", "d_asym_vs_ad": 1.2008128058251095, "p_asym_vs_ad": 2.740943109098246e-06, "d_asym_vs_ctrl": 0.29284194718185635}, {"gene": "CTSD", "system": "Proteostasis_Autophagy", "d_asym_vs_ad": -1.1737885853062024, "p_asym_vs_ad": 9.585424535749253e-07, "d_asym_vs_ctrl": -0.2116240913630501}, {"gene": "SYP", "system": "Network_Synapse", "d_asym_vs_ad": 1.1436850017200444, "p_asym_vs_ad": 5.551973554370871e-06, "d_asym_vs_ctrl": -0.14670477046994776}, {"gene": "COX4I1", "system": "Mitochondria_OXPHOS", "d_asym_vs_ad": 1.1042666803204837, "p_asym_vs_ad": 9.702213708197177e-06, "d_asym_vs_ctrl": 0.380622862655351}, {"gene": "CDK5", "system": "Tau_Regulation", "d_asym_vs_ad": 0.9218666987452317, "p_asym_vs_ad": 6.270305241666022e-05, "d_asym_vs_ctrl": -0.19887987962010395}, {"gene": "NPTX2", "system": "Network_Synapse", "d_asym_vs_ad": 0.9011356011270769, "p_asym_vs_ad": 0.0006349306825215773, "d_asym_vs_ctrl": 0.12395289339133247}, {"gene": "PPP2CA", "system": "Tau_Regulation", "d_asym_vs_ad": 0.8717435391584066, "p_asym_vs_ad": 0.0015788298152606256, "d_asym_vs_ctrl": 0.1048326684952529}, {"gene": "C1QA", "system": "Microglia_Balance", "d_asym_vs_ad": 0.7919913322051797, "p_asym_vs_ad": 0.0016809163192156706, "d_asym_vs_ctrl": 0.21660347950923925}], "sea": {"n_high_no_dementia": 11, "n_high_dementia": 31, "abeta_mean_no_dem": 0.8952501372727273, "abeta_mean_dem": 0.9106893254838709, "d_abeta": -0.1583610380699796, "p_abeta": 0.8412833622847008, "ptau_mean_no_dem": 0.6258960427272727, "ptau_mean_dem": 0.7686374032258066, "d_ptau": -1.1014763242324916, "p_ptau": 0.003213220259732642, "rival_null_note": "Pathology load differs materially even inside the High-ADNC tier; apparent resilience partly reflects lower continuous pTau/ABeta burden."}, "sub": {"n_total": 107, "subtypes": {"AD_dominant": {"n": 12, "age_mean": 69.5, "mmse_w2_mean": 29.083333333333332, "d_mmse_mean": -0.25, "d_mmse_sd": 1.2154310870109943}, "Low_burden_ref": {"n": 57, "age_mean": 60.824561403508774, "mmse_w2_mean": 29.385964912280702, "d_mmse_mean": -0.10526315789473684, "d_mmse_sd": 1.3454182903245553}, "Mixed_AD_Vascular": {"n": 5, "age_mean": 79.6, "mmse_w2_mean": 28.8, "d_mmse_mean": -1.6, "d_mmse_sd": 1.9493588689617927}, "Possible_LATE_like_atrophy": {"n": 11, "age_mean": 72.18181818181819, "mmse_w2_mean": 29.363636363636363, "d_mmse_mean": -0.18181818181818182, "d_mmse_sd": 1.6011359603844901}, "Vascular_dominant": {"n": 22, "age_mean": 76.22727272727273, "mmse_w2_mean": 29.227272727272727, "d_mmse_mean": -0.045454545454545456, "d_mmse_sd": 1.2140947137789433}}, "r2_1d_continuous_severity_rival": 0.010654521248546933, "r2_discrete_subtypes": 0.054190856572762236, "discrete_beats_1d_rival": true}, "fail": {"Preclinical_AHEAD_TB3": {"expected_anti_ab_slowing_pct": [45.0, 75.0], "residual_shares_pct": {"E1_late_timing": [5, 15], "E2_autonomous_tau": [10, 25], "E3_residual_soluble_ab": [10, 25], "E4_permanent_syn_loss": [5, 15], "E5_vascular_immune": [15, 30], "E6_LATE_copath": [10, 25]}}, "Early_LowMed_Tau_TB2": {"expected_anti_ab_slowing_pct": [32.0, 40.0], "residual_shares_pct": {"E1_late_timing": [15, 28], "E2_autonomous_tau": [20, 35], "E3_residual_soluble_ab": [5, 15], "E4_permanent_syn_loss": [10, 20], "E5_vascular_immune": [10, 20], "E6_LATE_copath": [10, 22]}}, "Early_High_Tau_TB2": {"expected_anti_ab_slowing_pct": [17.0, 25.0], "residual_shares_pct": {"E1_late_timing": [10, 20], "E2_autonomous_tau": [30, 48], "E3_residual_soluble_ab": [3, 10], "E4_permanent_syn_loss": [15, 28], "E5_vascular_immune": [8, 18], "E6_LATE_copath": [10, 22]}}, "Age_80plus_Mixed": {"expected_anti_ab_slowing_pct": [10.0, 22.0], "residual_shares_pct": {"E1_late_timing": [8, 16], "E2_autonomous_tau": [18, 30], "E3_residual_soluble_ab": [2, 8], "E4_permanent_syn_loss": [15, 26], "E5_vascular_immune": [15, 28], "E6_LATE_copath": [25, 45]}}}}, "m4": {"f_crit": 0.6666666666666667, "clf": {"n_total_synthetic": 500, "observables": ["cued_recall_gain", "neuromodulatory_rsa_boost", "regional_sv2a_pet_retention"], "overall_4way_accuracy": 0.89, "per_class_recall": {"M1_retrieval_gate": 0.896, "M2_weakening": 0.784, "M3_basis_rotation": 0.88, "M4_physical_loss": 1.0}, "confusion_matrix": [[112, 10, 3, 0], [10, 98, 14, 3], [0, 11, 110, 4], [0, 0, 0, 125]], "state_order": ["M1_retrieval_gate", "M2_weakening", "M3_basis_rotation", "M4_physical_loss"]}, "table": [{"area": "1. Point of irreversibility", "tag": "OBSERVED DATA + CONDITIONAL MATH", "status": "Braak 1-2 tau plateaus (-8%) while SV2A drops across all Braak 1-6 (p <= 0.005); Stage 3-to-4 separatrix mapped."}, {"area": "2. Functional synaptic restoration", "tag": "EXPLORATORY SIMULATION + OBSERVED DATA", "status": "Stage 3 median rec=0.77 vs Stage 4=0.37; partner correlation drops steepest."}, {"area": "3. Dementia-resistant brains", "tag": "OBSERVED DATA", "status": "GSE118553 6-system donor audit + SEA-AD High-ADNC pathology confound (pTau d=-1.10)."}, {"area": "4. Why amyloid removal fails", "tag": "CONDITIONAL MATH", "status": "6-mechanism stage-dominance bounds computed; DIAN-TU Tau NexGen counterfactual distinguishes E2 vs E4."}, {"area": "5. Pre-symptomatic acceleration (FLAGSHIP)", "tag": "OBSERVED DATA + CONDITIONAL MATH", "status": "DLBS->OASIS-2 zero-refit: M0=0.674, M1=0.346, M2=0.350 (NEGATIVE_TEST_STATIC_LEVELS_MATCH_OR_EXCEED_2POINT_DYNAMICS)."}, {"area": "6. Biologically meaningful groups", "tag": "OBSERVED DATA + CONDITIONAL MATH", "status": "DLBS matched MMSE >= 27: discrete subtypes R2=0.054 vs 1D severity R2=0.011."}, {"area": "7. Inaccessible vs destroyed memory", "tag": "CONDITIONAL MATH + EXPLORATORY SIMULATION", "status": "Fano threshold f_crit=0.67 (r=3); 3-observable 4-way accuracy=89.0%."}]}, "inv": {"oasis_n": 150, "gse_n": 112, "gse_g": 46}};
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  document.getElementById(b.dataset.tab).classList.add('active');
+}));
+
+function svgBars(items, maxV=1.0, signed=false) {
+  const W=460, H=190, pL=44, pB=32, pT=18, pR=12;
+  const minV = signed ? -maxV : 0, span = maxV - minV;
+  const y0 = pT + (maxV / span) * (H - pT - pB);
+  const gap = (W - pL - pR) / items.length, bw = gap * 0.62;
+  let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+  s += `<line x1="${pL}" y1="${y0}" x2="${W-pR}" y2="${y0}" stroke="#64748b" stroke-width="1"/>`;
+  items.forEach((it, idx) => {
+    const x = pL + idx * gap + (gap - bw) / 2;
+    const yv = pT + ((maxV - it.v) / span) * (H - pT - pB);
+    const top = Math.min(y0, yv), h = Math.max(1, Math.abs(y0 - yv));
+    s += `<rect x="${x.toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="${it.c}" rx="2"/>`;
+    s += `<text x="${(x+bw/2).toFixed(1)}" y="${(it.v>=0?top-4:top+h+11).toFixed(1)}" font-size="10" text-anchor="middle" fill="#0f172a">${it.txt||it.v.toFixed(2)}</text>`;
+    s += `<text x="${(x+bw/2).toFixed(1)}" y="${H-10}" font-size="9.5" text-anchor="middle" fill="#334155">${it.lbl}</text>`;
+  });
+  return s + '</svg>';
+}
+
+// P1
+(() => {
+  const o = D.m1.oasis, c = D.m1.dlbs_cv;
+  const bO = svgBars([
+    {lbl:'M0 static', v:o.metrics.M0_static.auroc, c:'#64748b', txt:o.metrics.M0_static.auroc.toFixed(3)},
+    {lbl:'M1 +vel', v:o.metrics.M1_velocity.auroc, c:'#d97706', txt:o.metrics.M1_velocity.auroc.toFixed(3)},
+    {lbl:'M2 +accel', v:o.metrics.M2_nonlinear_accel.auroc, c:'#0f766e', txt:o.metrics.M2_nonlinear_accel.auroc.toFixed(3)},
+  ], 1.0);
+  const nRows = D.m1.noise.map(r => `<tr><td><b>${r.name}</b></td><td class="num">${r.sigma_eps}</td><td class="num">${r.sigma_v_per_yr}</td><td class="num">${r.delta_t_crit_yr_snr1.toFixed(2)} yr</td></tr>`).join('');
+  document.getElementById('p1').innerHTML = `
+    <div class="grid">
+      <div class="card"><span class="tag t-obs">OBSERVED DATA</span><h3>OASIS-2 Zero-Refit External AUROC (n=${o.n_oasis2_eval_subjects}, ev=${o.n_oasis2_progressors})</h3>${bO}<p class="sub">Verdict: <b>${D.m1.verdict}</b>. Frozen strictly on DLBS Waves 1→2→3 before reading OASIS-2.</p></div>
+      <div class="card"><span class="tag t-math">CONDITIONAL MATH</span><h3>Analytical Velocity Noise Floor (Δt_crit = √2 σ_ε / σ_v)</h3>
+        <table><thead><tr><th>Modality</th><th class="num">σ_ε</th><th class="num">σ_v/yr</th><th class="num">Δt_crit</th></tr></thead><tbody>${nRows}</tbody></table>
+      </div>
+    </div>`;
+})();
+
+// P2
+(() => {
+  const sRows = Object.entries(D.m2.stages).map(([k, v]) => `<tr><td><b>${k.replace(/_/g,' ')}</b></td><td class="num">${v.dimensions_median.AMPA_resp.toFixed(2)}</td><td class="num">${v.dimensions_median.P_rel.toFixed(2)}</td><td class="num">${v.dimensions_median.ATP_ATP11.toFixed(2)}</td><td class="num">${v.dimensions_median.LTP_plasticity.toFixed(2)}</td><td class="num">${v.dimensions_median.Partner_corr.toFixed(2)}</td></tr>`).join('');
+  document.getElementById('p2').innerHTML = `
+    <div class="card"><span class="tag t-sim">EXPLORATORY SIMULATION</span><h3>5-Dimension Post-Rescue Recovery Across Stages 1–5 (500 ±35% Draws)</h3>
+      <table><thead><tr><th>Stage</th><th class="num">AMPA</th><th class="num">P_rel</th><th class="num">ATP</th><th class="num">LTP</th><th class="num">Partner r</th></tr></thead><tbody>${sRows}</tbody></table>
+      <p class="sub">Original functional partner correlation declines steepest once structural damage reaches Stage 4.</p>
+    </div>
+    <div class="card"><span class="tag t-obs">OBSERVED DATA</span><h3>Human Longitudinal SV2A PET vs Tau Braak 1–6 (PMC11848342)</h3>
+      <p class="sub">Braak 1–2 tau 2-yr change: <b>-8% (p=0.70, plateau)</b> vs Braak 3–6: <b>+9% to +16% (p ≤ 0.001)</b>. Yet SV2A drops significantly across <b>all Braak 1–6 (p ≤ 0.005)</b>, linked to baseline Braak 1/2 tau (r_s = -0.51 / -0.52).</p>
+    </div>`;
+})();
+
+// P3
+(() => {
+  const maxD = Math.max(...Object.values(D.m3.sys).map(v => Math.abs(v.d_asym_vs_ad_ctx)), 0.4) * 1.25;
+  const sBar = svgBars(Object.entries(D.m3.sys).map(([k, v]) => ({
+    lbl: k.split('_')[0], v: v.d_asym_vs_ad_ctx, c: v.d_asym_vs_ad_ctx >= 0 ? '#0f766e' : '#b91c1c'
+  })), maxD, true);
+  const gRows = D.m3.top_g.map(g => `<tr><td><b>${g.gene}</b></td><td>${g.system}</td><td class="num">${g.d_asym_vs_ad.toFixed(2)}</td><td class="num">${g.p_asym_vs_ad.toExponential(2)}</td></tr>`).join('');
+  document.getElementById('p3').innerHTML = `
+    <div class="grid">
+      <div class="card"><span class="tag t-obs">OBSERVED DATA</span><h3>GSE118553 6-System Donor-Level AsymAD vs AD (n=${D.inv.gse_n} donors)</h3>${sBar}</div>
+      <div class="card"><span class="tag t-obs">OBSERVED DATA</span><h3>Top Divergent Genes (AsymAD vs AD, Cortex Donor Mean)</h3>
+        <table><thead><tr><th>Gene</th><th>System</th><th class="num">d</th><th class="num">p</th></tr></thead><tbody>${gRows}</tbody></table>
+      </div>
+    </div>
+    <div class="card"><span class="tag t-obs">OBSERVED DATA</span><h3>SEA-AD High-ADNC Pathology Confound &amp; DLBS Matched-Cognition Subtypes</h3>
+      <p class="sub">High-ADNC No-Dementia (n=${D.m3.sea.n_high_no_dementia}) vs Dementia (n=${D.m3.sea.n_high_dementia}): continuous pTau d = <b>${D.m3.sea.d_ptau.toFixed(2)}</b> (p = ${D.m3.sea.p_ptau.toExponential(2)}). DLBS MMSE ≥ 27 discrete subtypes R² = <b>${D.m3.sub.r2_discrete_subtypes.toFixed(3)}</b> vs 1D severity rival R² = <b>${D.m3.sub.r2_1d_continuous_severity_rival.toFixed(3)}</b>.</p>
+    </div>`;
+})();
+
+// P4
+(() => {
+  const rows = D.m4.table.map(r => `<tr><td><b>${r.area}</b></td><td>${r.tag}</td><td>${r.status}</td></tr>`).join('');
+  document.getElementById('p4').innerHTML = `
+    <div class="card"><span class="tag t-math">CONDITIONAL MATH</span><h3>Fano–Shannon Erasure Limit &amp; 3-Observable Classifier</h3>
+      <p class="sub">Redundancy r = 3 critical erasure threshold: <b>f_crit = ${D.m4.f_crit.toFixed(3)}</b>. Synthetic 4-way accuracy (500 ±35% draws): <b>${(100*D.m4.clf.overall_4way_accuracy).toFixed(1)}%</b>.</p>
+    </div>
+    <div class="card"><h3>Unified 7-Area Recoverability &amp; Irreversibility Table</h3>
+      <table><thead><tr><th>Area</th><th>Epistemic Tag</th><th>Status / Finding</th></tr></thead><tbody>${rows}</tbody></table>
+    </div>`;
+})();
+</script>
+</body>
+</html>

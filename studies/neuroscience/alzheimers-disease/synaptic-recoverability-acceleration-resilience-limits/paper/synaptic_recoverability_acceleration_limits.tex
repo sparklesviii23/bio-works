@@ -1,0 +1,83 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.68in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{navy}{HTML}{14213D}
+\title{\textbf{\color{navy}Synaptic Recoverability, Pre-Symptomatic Acceleration Holdout, Dementia Resistance, and Memory Erasure Limits}}
+\author{Theoretical Biophysics and Longitudinal Human Reanalysis}
+\date{December 2026 \quad (Theoretical Work --- Machine-Verified)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Scope and Verification:} Theoretical work, machine-verified, and retrospective reanalysis of public datasets. Machine verification checks that mathematical bounds follow logically from stated assumptions; it does not verify that those assumptions hold in living biology. No statement herein constitutes medical advice or clinical dosing guidance.
+
+\noindent\textbf{Summary:} Seven recoverability questions in Alzheimer's disease are anchored by one pre-registered zero-refit longitudinal human validation study. (1) \textbf{Flagship Area~5 [OBSERVED DATA + CONDITIONAL MATH]:} Analytical noise-floor derivation shows 2-point finite-difference velocity crosses $\mathrm{SNR}=1$ only at $\Delta t_{\mathrm{crit}}=\sqrt{2}\,\sigma_\varepsilon/\sigma_v$ (1.18~yr MRI \texttt{nWBV}, 0.82~yr plasma \texttt{p-tau217}). Frozen strictly on \texttt{DLBS} (\texttt{ds004856}, $n=194$), zero-refit evaluation on independent \texttt{OASIS-2} ($n=55$ subjects, 13 progressors) yields AUROC 0.674 (\texttt{M0\_static}), 0.346 (\texttt{M1\_velocity}), and 0.350 (\texttt{M2\_nonlinear\_accel}). (2) \textbf{Areas~1--2 [OBSERVED DATA + EXPLORATORY SIMULATION]:} Human \texttt{SV2A PET} (\texttt{PMC11848342}) declines across all Braak 1--6 ($p\le 0.005$) despite Braak 1--2 tau plateau ($-8\%$, $p=0.70$); 5-dimension recovery drops from median 0.77 (Stage~3) to 0.37 (Stage~4). (3) \textbf{Areas~3, 4, 6 [OBSERVED DATA + CONDITIONAL MATH]:} Donor-collapsed \texttt{GSE118553} (112 donors, 46 genes) peaks at \texttt{Tau\_Regulation} ($d=+1.49$), while \texttt{SEA-AD} High-ADNC \texttt{No-dementia} carries lower continuous \texttt{pTau} ($d=-1.10$, $p=0.0032$). (4) \textbf{Area~7 [CONDITIONAL MATH + EXPLORATORY SIMULATION]:} Fano--Shannon erasure capacity breaks past $f_{\mathrm{crit}}=0.67$ ($r=3$), and a 3-observable protocol classifies 4 memory states at 89.0\% accuracy.
+\end{abstract}
+
+\section{Flagship Pre-Registered Acceleration Test (Area~5)}
+For two longitudinal measurements separated by interval $\Delta t$ with independent error SD $\sigma_\varepsilon$, the finite-difference velocity estimator $\hat{v}=(X_2-X_1)/\Delta t$ carries variance $2\sigma_\varepsilon^2/\Delta t^2$, crossing $\mathrm{SNR}=1$ at $\Delta t_{\mathrm{crit}}=\sqrt{2}\,\sigma_\varepsilon/\sigma_v$. Regularized logistic models were calibrated strictly on \texttt{DLBS} Waves~1--2 predicting Wave-3 deterioration and frozen prior to evaluating \texttt{OASIS-2} Visit~3--5 progression.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Discovery (\texttt{DLBS} 5-fold CV) vs.\ zero-refit external (\texttt{OASIS-2}) progression metrics.}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model & DLBS CV & OASIS AUROC & 95\% CI & Brier \\
+\midrule
+M0\_static & 0.455 & 0.674 & [0.503, 0.841] & 0.208 \\
+M1\_velocity & 0.527 & 0.346 & [0.159, 0.539] & 0.286 \\
+M2\_accel & 0.515 & 0.350 & [0.170, 0.571] & 0.289 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Paired bootstrap deltas on \texttt{OASIS-2} are \texttt{M1}$-$ \texttt{M0} $=-0.328$ [-0.502, -0.147] and \texttt{M2}$-$ \texttt{M0} $=-0.324$ [-0.502, -0.138], yielding verdict \texttt{NEGATIVE\_\allowbreak TEST\_\allowbreak STATIC\_\allowbreak LEVELS\_\allowbreak MATCH\_\allowbreak OR\_\allowbreak EXCEED\_\allowbreak 2POINT\_\allowbreak DYNAMICS}. Auditing the frozen \texttt{DLBS} coefficients exposes bidirectional regression-to-the-mean: healthy \texttt{DLBS} assigned a positive sign to structural slope (\texttt{v\_struct} $=+0.338$ in \texttt{M1}, $+0.501$ in \texttt{M2}), inverting against true atrophy in \texttt{OASIS-2} (univariate \texttt{nWBV} AUROC 0.756, \texttt{accel\_cliff} 0.712, \texttt{v\_struct} 0.634, \texttt{v\_cog} 0.267).
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/F1_flagship_acceleration_holdout.pdf}\caption{Analytical velocity noise floor, \texttt{DLBS} discovery vs.\ \texttt{OASIS-2} zero-refit external holdout, and interval stratification.}\end{figure}
+
+\section{Irreversibility \& Synaptic Restoration (Areas~1--2)}
+\textbf{[OBSERVED DATA]} In longitudinal human \texttt{SV2A PET} (\texttt{PMC11848342}, $n=21$ aMCI follow-ups), Braak 1--2 tau change is non-significant ($-8\%$, $p=0.70$) while Braak 3--6 rises $+9$--$16\%$ ($p\le 0.001$). Crucially, \texttt{SV2A} falls significantly across \emph{all} Braak 1--6 ($p\le 0.005$) and correlates with baseline Braak 1--2 tau ($r_s=-0.51/-0.52$), challenging a purely instantaneous proportional coupling model. \textbf{[EXPLORATORY SIMULATION]} Across 500 $\pm 35\%$ Monte Carlo draws spanning Stages~1--5, median 5-dimension recovery shifts from 0.77 (Stage~3) to 0.37 (Stage~4), with original functional partner correlation declining steepest.
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/F2_irreversibility_synaptic_restoration.pdf}\caption{Stage~1--5 irreversibility separatrix, 5-dimension recovery profiles, and \texttt{PMC11848342} Braak 1--2 plateau mismatch.}\end{figure}
+
+\section{Resilience, Failure Modes \& Subtypes (Areas~3, 4, 6)}
+\textbf{[OBSERVED DATA]} Collapsing \texttt{GSE118553} cortical arrays to 112 unique human donors (46 genes mapped via \texttt{GPL10558}) identifies \texttt{Tau\_Regulation} as the largest donor-level \texttt{AsymAD}-vs-\texttt{AD} composite shift ($d=+1.49$, $p=5.32\times 10^{-8}$, cerebellum ctrl $d=-0.22$). In \texttt{SEA-AD}, however, High-ADNC \texttt{No-dementia} ($n=11$) harbors materially lower continuous \texttt{CPS\_Global\_pTau} than High-ADNC \texttt{Dementia} ($n=31$, $d=-1.10$, $p=0.0032$), underscoring pathology-load confounding. \textbf{[CONDITIONAL MATH]} Stage-dependent residual bounds attribute preclinical failure more strongly to vascular/immune and \texttt{LATE} processes whereas high-tau symptomatic failure centers on autonomous tau and Stage-4 synaptic loss. In \texttt{DLBS} matched at \texttt{MMSE}$\ge 27$ ($n=107$), discrete proxy subtypes yield $R^2=0.054$ versus $R^2=0.011$ for a 1D continuous severity rival.
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{../figures/F3_resilience_failure_subtypes.pdf}\caption{Donor-level \texttt{GSE118553} resilience systems, \texttt{SEA-AD} pathology confound, 6-mechanism failure bounds, and matched-cognition subtypes.}\end{figure}
+
+\section{Memory Erasure Bounds \& 7-Area Table (Area~7)}
+Under coding redundancy factor $r=3$, Fano--Shannon erasure capacity drops below unit symbol decoding past $f_{\mathrm{crit}}=1-1/r=0.667$. Grounded in \texttt{roy.csv} (optogenetic AD rescue gain $+17.5$~pp) and \texttt{restoration.csv}, a 3-observable protocol achieves 89.0\% 4-way classification accuracy across 500 $\pm 35\%$ noisy synthetic cases.
+
+\begin{figure*}[t]\centering\includegraphics[width=0.92\textwidth]{../figures/F4_memory_erasure_and_synthesis.pdf}\caption{Fano--Shannon erasure bound, 4-state diagnostic confusion matrix, \texttt{roy.csv} anchor, and redundancy limit.}\end{figure*}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\caption{Consolidated summary across all seven recoverability and irreversibility areas.}
+\begin{tabular}{@{}p{4.3cm}p{4.0cm}p{7.9cm}@{}}
+\toprule
+Area & Epistemic Tag & Core Result / Limit \\
+\midrule
+1. Point of irreversibility & OBSERVED DATA + CONDITIONAL MATH & Braak 1-2 tau plateaus (-8\%) while SV2A drops across all Braak 1-6 (p <= 0.005); Stage 3-to-4 separatrix mapped. \\
+2. Functional synaptic restoration & EXPLORATORY SIMULATION + OBSERVED DATA & Stage 3 median rec=0.77 vs Stage 4=0.37; partner correlation drops steepest. \\
+3. Dementia-resistant brains & OBSERVED DATA & GSE118553 6-system donor audit + SEA-AD High-ADNC pathology confound (pTau d=-1.10). \\
+4. Why amyloid removal fails & CONDITIONAL MATH & 6-mechanism stage-dominance bounds computed; DIAN-TU Tau NexGen counterfactual distinguishes E2 vs E4. \\
+5. Pre-symptomatic acceleration (FLAGSHIP) & OBSERVED DATA + CONDITIONAL MATH & DLBS->OASIS-2 zero-refit: M0=0.674, M1=0.346, M2=0.350 (NEGATIVE\_\allowbreak TEST\_\allowbreak STATIC\_\allowbreak LEVELS\_\allowbreak MATCH\_\allowbreak OR\_\allowbreak EXCEED\_\allowbreak 2POINT\_\allowbreak DYNAMICS). \\
+6. Biologically meaningful groups & OBSERVED DATA + CONDITIONAL MATH & DLBS matched MMSE >= 27: discrete subtypes R2=0.054 vs 1D severity R2=0.011. \\
+7. Inaccessible vs destroyed memory & CONDITIONAL MATH + EXPLORATORY SIMULATION & Fano threshold f\_\allowbreak crit=0.67 (r=3); 3-observable 4-way accuracy=89.0\%. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\end{document}

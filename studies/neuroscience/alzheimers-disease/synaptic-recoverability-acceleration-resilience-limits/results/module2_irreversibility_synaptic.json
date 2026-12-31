@@ -1,0 +1,273 @@
+{
+  "module": "M2_irreversibility_and_synaptic_restoration",
+  "epistemic_tags": {
+    "sv2a_pet_braak_test": "OBSERVED DATA + CONDITIONAL MATH",
+    "edinburgh_and_restoration": "OBSERVED DATA",
+    "stage1_to_5_mc": "EXPLORATORY SIMULATION"
+  },
+  "sv2a_braak_test": {
+    "source": "PMID 39732507 / PMC11848342",
+    "n_hc": 26,
+    "n_amci_baseline": 30,
+    "n_amci_2yr_fu": 21,
+    "braak_1_2_tau_pct_change": -8.0,
+    "braak_1_2_tau_p": 0.7,
+    "braak_3_6_tau_pct_range": [
+      9.0,
+      16.0
+    ],
+    "braak_1_6_sv2a_all_sig_p_max": 0.005,
+    "baseline_tau_vs_sv2a_change_b1_rs": -0.51,
+    "baseline_tau_vs_sv2a_change_b2_rs": -0.52,
+    "h2_prop_prediction_in_b1_b2": "Zero SV2A loss where local Delta_Tau <= 0 (inconsistent with observed p <= 0.005 decline across all Braak 1-6)",
+    "h2_commit_prediction": "Cumulative baseline tau commits early Braak 1-2 synapses to ongoing loss after local tau plateaus (consistent with r_s = -0.51 to -0.52)"
+  },
+  "experimental_audits": {
+    "edinburgh_ps_summary": {
+      "n_rows": 2959,
+      "columns": [
+        "Unnamed: 0",
+        "Exp_Date",
+        "Slice_ID",
+        "Animal_ID",
+        "Sex",
+        "Abeta",
+        "Brain_homogenate",
+        "ROI",
+        "Survived_at_24h",
+        "Astrocyte_contact"
+      ],
+      "status_col": "Survived_at_24h",
+      "status_counts": {
+        "Y": 2090,
+        "N": 869
+      }
+    },
+    "network_restoration_csv": {
+      "damage": {
+        "n_runs": 384,
+        "accuracy_mean": 0.8838044754182451,
+        "accuracy_sd": 0.04933183933323821,
+        "success_mean": 0.46882891414141414,
+        "after_mean": 0.8354331893150254
+      },
+      "random_infer": {
+        "n_runs": 384,
+        "accuracy_mean": 0.8851934876104798,
+        "accuracy_sd": 0.07427746060967533,
+        "success_mean": 0.5070233585858586,
+        "after_mean": 0.84030120541351
+      },
+      "same_blind": {
+        "n_runs": 384,
+        "accuracy_mean": 0.7461837614425506,
+        "accuracy_sd": 0.08634360437989426,
+        "success_mean": 0.060527146464646464,
+        "after_mean": 0.6847318398832071
+      }
+    }
+  },
+  "stage1_to_5_mc_recovery": {
+    "n_draws": 500,
+    "jitter_pct": 35,
+    "stages": {
+      "Stage_1_Protein": {
+        "stress_index": 0.15,
+        "structural_damage_index": 0.02,
+        "overall_recovery": {
+          "median": 0.9755886484976015,
+          "p05": 0.9719037796073707,
+          "p95": 0.9791445470748854
+        },
+        "dimensions_median": {
+          "AMPA_resp": 0.97851341679564,
+          "P_rel": 0.9792350454558365,
+          "ATP_ATP11": 0.979626738523955,
+          "LTP_plasticity": 0.9697763682990008,
+          "Partner_corr": 0.9708303505043194
+        },
+        "dimensions_p05_p95": {
+          "AMPA_resp": [
+            0.9732931766769027,
+            0.9842581147187336
+          ],
+          "P_rel": [
+            0.9736533213926283,
+            0.984971238544879
+          ],
+          "ATP_ATP11": [
+            0.974725148391686,
+            0.9846525391296332
+          ],
+          "LTP_plasticity": [
+            0.9629421163359795,
+            0.9760037995285047
+          ],
+          "Partner_corr": [
+            0.9639265664459026,
+            0.9786263849995384
+          ]
+        }
+      },
+      "Stage_2_Signaling": {
+        "stress_index": 0.45,
+        "structural_damage_index": 0.04,
+        "overall_recovery": {
+          "median": 0.9537511456491782,
+          "p05": 0.9469048855078588,
+          "p95": 0.9612285575366775
+        },
+        "dimensions_median": {
+          "AMPA_resp": 0.9649431927308845,
+          "P_rel": 0.9644208373347706,
+          "ATP_ATP11": 0.9631944918230708,
+          "LTP_plasticity": 0.9256072149414094,
+          "Partner_corr": 0.9511894190084149
+        },
+        "dimensions_p05_p95": {
+          "AMPA_resp": [
+            0.9555592209670463,
+            0.9734111277577769
+          ],
+          "P_rel": [
+            0.9556851084829076,
+            0.973672703173413
+          ],
+          "ATP_ATP11": [
+            0.9549192419261551,
+            0.9725826669904851
+          ],
+          "LTP_plasticity": [
+            0.9118163901205778,
+            0.9412450363215553
+          ],
+          "Partner_corr": [
+            0.9394304605939131,
+            0.9644443468597031
+          ]
+        }
+      },
+      "Stage_3_Metabolic": {
+        "stress_index": 0.73,
+        "structural_damage_index": 0.27,
+        "overall_recovery": {
+          "median": 0.7696462390721959,
+          "p05": 0.7318938220608416,
+          "p95": 0.8047113117758143
+        },
+        "dimensions_median": {
+          "AMPA_resp": 0.8208283138665113,
+          "P_rel": 0.810157894517515,
+          "ATP_ATP11": 0.7901934427459381,
+          "LTP_plasticity": 0.6834247504138466,
+          "Partner_corr": 0.7444524756933717
+        },
+        "dimensions_p05_p95": {
+          "AMPA_resp": [
+            0.7756234726330247,
+            0.8630454758294432
+          ],
+          "P_rel": [
+            0.7668023701588144,
+            0.8559757741958872
+          ],
+          "ATP_ATP11": [
+            0.7360250166861668,
+            0.8375146278113498
+          ],
+          "LTP_plasticity": [
+            0.615768638045051,
+            0.7457600745821865
+          ],
+          "Partner_corr": [
+            0.6822104830189037,
+            0.8042474891776749
+          ]
+        }
+      },
+      "Stage_4_SynLoss": {
+        "stress_index": 0.85,
+        "structural_damage_index": 0.625,
+        "overall_recovery": {
+          "median": 0.36520111208052364,
+          "p05": 0.26874109778668204,
+          "p95": 0.4539757196641733
+        },
+        "dimensions_median": {
+          "AMPA_resp": 0.4727875296181876,
+          "P_rel": 0.4507631341298351,
+          "ATP_ATP11": 0.4347612319667308,
+          "LTP_plasticity": 0.2166165228382932,
+          "Partner_corr": 0.24620490684377636
+        },
+        "dimensions_p05_p95": {
+          "AMPA_resp": [
+            0.3301224369800348,
+            0.5955479693345028
+          ],
+          "P_rel": [
+            0.3250983861241795,
+            0.5845256265460994
+          ],
+          "ATP_ATP11": [
+            0.3094523217007288,
+            0.5714890087745202
+          ],
+          "LTP_plasticity": [
+            0.0398402298850677,
+            0.38532103846684945
+          ],
+          "Partner_corr": [
+            0.06681758588067167,
+            0.43350683712808286
+          ]
+        }
+      },
+      "Stage_5_NeuronLoss": {
+        "stress_index": 0.95,
+        "structural_damage_index": 0.885,
+        "overall_recovery": {
+          "median": 0.09072507933118695,
+          "p05": 0.018,
+          "p95": 0.19557422937355526
+        },
+        "dimensions_median": {
+          "AMPA_resp": 0.11535459987650351,
+          "P_rel": 0.12488081135834911,
+          "ATP_ATP11": 0.1280906107093978,
+          "LTP_plasticity": 0.02,
+          "Partner_corr": 0.01
+        },
+        "dimensions_p05_p95": {
+          "AMPA_resp": [
+            0.02,
+            0.3514689631189499
+          ],
+          "P_rel": [
+            0.02,
+            0.3398388194340307
+          ],
+          "ATP_ATP11": [
+            0.02,
+            0.35763161513135255
+          ],
+          "LTP_plasticity": [
+            0.02,
+            0.08365141950412114
+          ],
+          "Partner_corr": [
+            0.01,
+            0.1083725010832375
+          ]
+        }
+      }
+    },
+    "dimensions": [
+      "AMPA_resp",
+      "P_rel",
+      "ATP_ATP11",
+      "LTP_plasticity",
+      "Partner_corr"
+    ]
+  }
+}
