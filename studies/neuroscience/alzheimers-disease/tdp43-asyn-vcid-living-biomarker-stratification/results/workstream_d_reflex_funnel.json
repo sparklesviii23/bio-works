@@ -1,0 +1,302 @@
+{
+  "workstream": "D_blood_first_reflex_csf_2stage_funnel",
+  "seed": 42,
+  "mc_draws": 500,
+  "jitter_fraction": 0.35,
+  "n_donors_evaluated": 960,
+  "triage_cutoffs": {
+    "stage1_noninvasive_features": [
+      "plasma_sev_tdp43_z",
+      "blood_skin_asyn_saa_z",
+      "mri_amygdala_hipp_ratio_z",
+      "mri_wmh_volume_z",
+      "plasma_plgf_z",
+      "olfactory_upsit_deficit_z"
+    ],
+    "stage2_reflex_csf_features": [
+      "csf_hdgfl2_ip_nulisa_z",
+      "plasma_sev_tdp43_z",
+      "csf_asyn_saa_pos",
+      "blood_skin_asyn_saa_z",
+      "mri_amygdala_hipp_ratio_z",
+      "fdg_imt_ratio_z",
+      "olfactory_upsit_deficit_z",
+      "mri_wmh_volume_z",
+      "plasma_plgf_z"
+    ],
+    "prob_direct_enroll_lt": 0.4643,
+    "prob_direct_exclude_gt": 0.8841,
+    "direct_enroll_pct": 17.08,
+    "gray_zone_reflex_csf_pct": 24.9,
+    "direct_exclude_pct": 58.02,
+    "stage1_noninvasive_auc_oof": {
+      "median": 0.9231,
+      "mean": 0.9231,
+      "sd": 0.0086,
+      "ci95_low": 0.9055,
+      "ci95_high": 0.9398,
+      "point": 0.9236
+    },
+    "combined_2stage_auc_oof": {
+      "median": 0.9459,
+      "mean": 0.9461,
+      "sd": 0.0072,
+      "ci95_low": 0.9314,
+      "ci95_high": 0.9588,
+      "point": 0.9468
+    }
+  },
+  "funnels": {
+    "unstratified": {
+      "funnel": "1_unstratified_clarity_anchor",
+      "lp_rate_pct": {
+        "median": 0.0,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "lp_reduction_vs_all_csf_pct": {
+        "median": 100.0,
+        "mean": 100.0,
+        "sd": 0.0,
+        "ci95_low": 100.0,
+        "ci95_high": 100.0
+      },
+      "enrollment_rate_pct": {
+        "median": 99.8,
+        "mean": 91.12,
+        "sd": 11.62,
+        "ci95_low": 66.45,
+        "ci95_high": 100.0
+      },
+      "leaked_copath_pct": {
+        "median": 80.77,
+        "mean": 75.1,
+        "sd": 11.26,
+        "ci95_low": 52.37,
+        "ci95_high": 85.0
+      },
+      "vcid_in_randomized_pct": {
+        "median": 40.33,
+        "mean": 40.22,
+        "sd": 7.96,
+        "ci95_low": 27.06,
+        "ci95_high": 53.44
+      },
+      "predicted_lecanemab_aria_e_pct": {
+        "median": 13.43,
+        "mean": 13.42,
+        "sd": 0.84,
+        "ci95_low": 12.04,
+        "ci95_high": 14.81
+      },
+      "predicted_lecanemab_aria_h_pct": {
+        "median": 18.33,
+        "mean": 18.31,
+        "sd": 1.13,
+        "ci95_low": 16.44,
+        "ci95_high": 20.19
+      },
+      "cdr_sb_delta_18m": {
+        "median": 0.4364,
+        "mean": 0.4643,
+        "sd": 0.0554,
+        "ci95_low": 0.4156,
+        "ci95_high": 0.576
+      },
+      "n_randomized_90pct_power": {
+        "median": 864.7,
+        "mean": 980.6,
+        "sd": 479.4,
+        "ci95_low": 297.0,
+        "ci95_high": 2085.0
+      },
+      "n_screened_90pct_power": {
+        "median": 985.0,
+        "mean": 1097.8,
+        "sd": 563.9,
+        "ci95_low": 313.8,
+        "ci95_high": 2434.8
+      },
+      "n_lumbar_punctures_performed": {
+        "median": 0.0,
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      }
+    },
+    "all_patient_csf_lp": {
+      "funnel": "2_all_patient_lp_csf_panel",
+      "lp_rate_pct": {
+        "median": 100.0,
+        "mean": 92.39,
+        "sd": 10.8,
+        "ci95_low": 67.51,
+        "ci95_high": 100.0
+      },
+      "lp_reduction_vs_all_csf_pct": {
+        "median": 0.0,
+        "mean": 7.61,
+        "sd": 10.8,
+        "ci95_low": 0.0,
+        "ci95_high": 32.49
+      },
+      "enrollment_rate_pct": {
+        "median": 27.75,
+        "mean": 27.4,
+        "sd": 5.42,
+        "ci95_low": 18.06,
+        "ci95_high": 36.01
+      },
+      "leaked_copath_pct": {
+        "median": 30.16,
+        "mean": 30.0,
+        "sd": 6.1,
+        "ci95_low": 19.97,
+        "ci95_high": 39.42
+      },
+      "vcid_in_randomized_pct": {
+        "median": 12.18,
+        "mean": 12.17,
+        "sd": 2.42,
+        "ci95_low": 8.06,
+        "ci95_high": 16.02
+      },
+      "predicted_lecanemab_aria_e_pct": {
+        "median": 10.48,
+        "mean": 10.48,
+        "sd": 0.25,
+        "ci95_low": 10.05,
+        "ci95_high": 10.88
+      },
+      "predicted_lecanemab_aria_h_pct": {
+        "median": 14.33,
+        "mean": 14.33,
+        "sd": 0.34,
+        "ci95_low": 13.75,
+        "ci95_high": 14.87
+      },
+      "cdr_sb_delta_18m": {
+        "median": 0.6853,
+        "mean": 0.6861,
+        "sd": 0.03,
+        "ci95_low": 0.6397,
+        "ci95_high": 0.7354
+      },
+      "n_randomized_90pct_power": {
+        "median": 316.6,
+        "mean": 340.9,
+        "sd": 144.4,
+        "ci95_low": 131.9,
+        "ci95_high": 635.8
+      },
+      "n_screened_90pct_power": {
+        "median": 1170.3,
+        "mean": 1296.4,
+        "sd": 628.1,
+        "ci95_low": 458.9,
+        "ci95_high": 2766.4
+      },
+      "n_lumbar_punctures_performed": {
+        "median": 1074.8,
+        "mean": 1194.6,
+        "sd": 593.6,
+        "ci95_low": 407.3,
+        "ci95_high": 2642.4
+      }
+    },
+    "two_stage_reflex_csf": {
+      "funnel": "3_blood_mri_upsit_grayzone_reflex_csf",
+      "lp_rate_pct": {
+        "median": 24.55,
+        "mean": 24.75,
+        "sd": 5.05,
+        "ci95_low": 16.67,
+        "ci95_high": 33.0
+      },
+      "lp_reduction_vs_all_csf_pct": {
+        "median": 75.45,
+        "mean": 75.25,
+        "sd": 5.05,
+        "ci95_low": 67.0,
+        "ci95_high": 83.33
+      },
+      "enrollment_rate_pct": {
+        "median": 26.34,
+        "mean": 26.72,
+        "sd": 5.32,
+        "ci95_low": 18.08,
+        "ci95_high": 35.61
+      },
+      "leaked_copath_pct": {
+        "median": 29.64,
+        "mean": 29.76,
+        "sd": 6.07,
+        "ci95_low": 20.11,
+        "ci95_high": 39.86
+      },
+      "vcid_in_randomized_pct": {
+        "median": 11.93,
+        "mean": 11.8,
+        "sd": 2.32,
+        "ci95_low": 7.83,
+        "ci95_high": 15.66
+      },
+      "predicted_lecanemab_aria_e_pct": {
+        "median": 10.45,
+        "mean": 10.44,
+        "sd": 0.24,
+        "ci95_low": 10.02,
+        "ci95_high": 10.84
+      },
+      "predicted_lecanemab_aria_h_pct": {
+        "median": 14.29,
+        "mean": 14.28,
+        "sd": 0.33,
+        "ci95_low": 13.71,
+        "ci95_high": 14.82
+      },
+      "cdr_sb_delta_18m": {
+        "median": 0.6878,
+        "mean": 0.6873,
+        "sd": 0.0298,
+        "ci95_low": 0.6376,
+        "ci95_high": 0.7347
+      },
+      "n_randomized_90pct_power": {
+        "median": 327.3,
+        "mean": 339.4,
+        "sd": 139.2,
+        "ci95_low": 133.0,
+        "ci95_high": 610.2
+      },
+      "n_screened_90pct_power": {
+        "median": 1238.7,
+        "mean": 1325.5,
+        "sd": 621.3,
+        "ci95_low": 465.1,
+        "ci95_high": 2764.0
+      },
+      "n_lumbar_punctures_performed": {
+        "median": 296.5,
+        "mean": 327.4,
+        "sd": 167.8,
+        "ci95_low": 104.3,
+        "ci95_high": 734.7
+      }
+    }
+  },
+  "lp_reduction_summary_pct": {
+    "median": 75.45,
+    "mean": 75.25,
+    "sd": 5.05,
+    "ci95_low": 67.0,
+    "ci95_high": 83.33
+  },
+  "ci_95": [
+    67.0,
+    83.33
+  ]
+}

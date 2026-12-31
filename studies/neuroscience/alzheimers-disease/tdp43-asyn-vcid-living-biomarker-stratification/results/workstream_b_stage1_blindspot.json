@@ -1,0 +1,548 @@
+{
+  "workstream": "B_stage1_amygdala_blindspot_rescue",
+  "seed": 42,
+  "mc_bootstrap_draws": 500,
+  "n_full_cohort": 960,
+  "n_stage1_focal_subset": 305,
+  "n_pure_ad": 211,
+  "n_stage1_focal_pos": 94,
+  "trial1_benchmark_leaked_copath_pct": 35.35,
+  "headline_gains": {
+    "m2_fluid_only_stage1_auc": 0.7273,
+    "m3_triad_stage1_auc": 0.9467,
+    "m3_triad_stage1_auc_delta": 0.2194,
+    "m3_stage1_fnr_reduction_pp": 48.74,
+    "m2_stage1_leaked_copath_pct": 21.93,
+    "m3_stage1_leaked_copath_pct": 2.74,
+    "m4_full_cohort_auc": 0.9602,
+    "m4_full_cohort_leaked_copath_pct": 29.83,
+    "m4_vs_trial1_leak_reduction_pp": 5.52,
+    "m4_vs_trial1_leak_reduction_rel_pct": 15.62
+  },
+  "stage1_focal_ablation": {
+    "M0_ptau217_only": {
+      "features": [
+        "plasma_ptau217_z"
+      ],
+      "auc_oof": {
+        "median": 0.5833,
+        "mean": 0.5837,
+        "sd": 0.0356,
+        "ci95_low": 0.5125,
+        "ci95_high": 0.6484,
+        "point": 0.5828
+      },
+      "auc_severity_residualized_oof": {
+        "median": 0.5659,
+        "mean": 0.5651,
+        "sd": 0.0355,
+        "ci95_low": 0.4949,
+        "ci95_high": 0.6307,
+        "point": 0.5638
+      },
+      "sensitivity_at_86pct_spec": 0.2979,
+      "specificity_achieved": 0.8578,
+      "false_negative_rate_pct": {
+        "median": 70.56,
+        "mean": 70.47,
+        "sd": 4.46,
+        "ci95_low": 61.42,
+        "ci95_high": 78.89
+      },
+      "leaked_copath_in_enrolled_pct": {
+        "median": 26.8,
+        "mean": 26.8,
+        "sd": 2.65,
+        "ci95_low": 21.79,
+        "ci95_high": 31.99
+      },
+      "threshold_logit_at_86pct_spec": -0.5758
+    },
+    "M1_naive_nfl_severity": {
+      "features": [
+        "plasma_nfl_z"
+      ],
+      "auc_oof": {
+        "median": 0.6438,
+        "mean": 0.6424,
+        "sd": 0.0342,
+        "ci95_low": 0.5797,
+        "ci95_high": 0.7037,
+        "point": 0.6399
+      },
+      "auc_severity_residualized_oof": {
+        "median": 0.5696,
+        "mean": 0.5704,
+        "sd": 0.0342,
+        "ci95_low": 0.5015,
+        "ci95_high": 0.6346,
+        "point": 0.5706
+      },
+      "sensitivity_at_86pct_spec": 0.2128,
+      "specificity_achieved": 0.8578,
+      "false_negative_rate_pct": {
+        "median": 79.03,
+        "mean": 78.82,
+        "sd": 4.19,
+        "ci95_low": 70.17,
+        "ci95_high": 86.47
+      },
+      "leaked_copath_in_enrolled_pct": {
+        "median": 28.77,
+        "mean": 28.84,
+        "sd": 2.8,
+        "ci95_low": 23.48,
+        "ci95_high": 34.91
+      },
+      "threshold_logit_at_86pct_spec": -0.4065
+    },
+    "M2_trial1_fluid_only": {
+      "features": [
+        "csf_hdgfl2_ip_nulisa_z",
+        "plasma_sev_tdp43_z",
+        "csf_asyn_saa_pos",
+        "blood_skin_asyn_saa_z"
+      ],
+      "auc_oof": {
+        "median": 0.7262,
+        "mean": 0.7263,
+        "sd": 0.0333,
+        "ci95_low": 0.6636,
+        "ci95_high": 0.787,
+        "point": 0.7273
+      },
+      "auc_severity_residualized_oof": {
+        "median": 0.7211,
+        "mean": 0.7196,
+        "sd": 0.0338,
+        "ci95_low": 0.6507,
+        "ci95_high": 0.7807,
+        "point": 0.7168
+      },
+      "sensitivity_at_86pct_spec": 0.4574,
+      "specificity_achieved": 0.8578,
+      "false_negative_rate_pct": {
+        "median": 54.07,
+        "mean": 53.95,
+        "sd": 5.14,
+        "ci95_low": 44.27,
+        "ci95_high": 64.0
+      },
+      "leaked_copath_in_enrolled_pct": {
+        "median": 21.93,
+        "mean": 21.95,
+        "sd": 2.69,
+        "ci95_low": 16.63,
+        "ci95_high": 27.13
+      },
+      "threshold_logit_at_86pct_spec": -0.3378
+    },
+    "M2_plus_mri_amygdala_hipp": {
+      "features": [
+        "csf_hdgfl2_ip_nulisa_z",
+        "plasma_sev_tdp43_z",
+        "csf_asyn_saa_pos",
+        "blood_skin_asyn_saa_z",
+        "mri_amygdala_hipp_ratio_z"
+      ],
+      "auc_oof": {
+        "median": 0.8495,
+        "mean": 0.8493,
+        "sd": 0.0239,
+        "ci95_low": 0.7989,
+        "ci95_high": 0.8936,
+        "point": 0.8493
+      },
+      "auc_severity_residualized_oof": {
+        "median": 0.8361,
+        "mean": 0.8357,
+        "sd": 0.0248,
+        "ci95_low": 0.7843,
+        "ci95_high": 0.8805,
+        "point": 0.8361
+      },
+      "sensitivity_at_86pct_spec": 0.6702,
+      "specificity_achieved": 0.8578,
+      "false_negative_rate_pct": {
+        "median": 32.63,
+        "mean": 32.85,
+        "sd": 4.76,
+        "ci95_low": 23.62,
+        "ci95_high": 42.28
+      },
+      "leaked_copath_in_enrolled_pct": {
+        "median": 14.49,
+        "mean": 14.61,
+        "sd": 2.34,
+        "ci95_low": 10.07,
+        "ci95_high": 19.26
+      },
+      "threshold_logit_at_86pct_spec": -0.4034
+    },
+    "M2_plus_fdg_imt_ratio": {
+      "features": [
+        "csf_hdgfl2_ip_nulisa_z",
+        "plasma_sev_tdp43_z",
+        "csf_asyn_saa_pos",
+        "blood_skin_asyn_saa_z",
+        "fdg_imt_ratio_z"
+      ],
+      "auc_oof": {
+        "median": 0.8692,
+        "mean": 0.8692,
+        "sd": 0.0206,
+        "ci95_low": 0.8279,
+        "ci95_high": 0.9082,
+        "point": 0.8685
+      },
+      "auc_severity_residualized_oof": {
+        "median": 0.8581,
+        "mean": 0.8575,
+        "sd": 0.0223,
+        "ci95_low": 0.8129,
+        "ci95_high": 0.9002,
+        "point": 0.8592
+      },
+      "sensitivity_at_86pct_spec": 0.6702,
+      "specificity_achieved": 0.8578,
+      "false_negative_rate_pct": {
+        "median": 33.65,
+        "mean": 33.43,
+        "sd": 4.82,
+        "ci95_low": 24.18,
+        "ci95_high": 42.86
+      },
+      "leaked_copath_in_enrolled_pct": {
+        "median": 14.82,
+        "mean": 14.76,
+        "sd": 2.31,
+        "ci95_low": 10.51,
+        "ci95_high": 19.59
+      },
+      "threshold_logit_at_86pct_spec": -0.3708
+    },
+    "M2_plus_olfactory_upsit": {
+      "features": [
+        "csf_hdgfl2_ip_nulisa_z",
+        "plasma_sev_tdp43_z",
+        "csf_asyn_saa_pos",
+        "blood_skin_asyn_saa_z",
+        "olfactory_upsit_deficit_z"
+      ],
+      "auc_oof": {
+        "median": 0.818,
+        "mean": 0.8162,
+        "sd": 0.0275,
+        "ci95_low": 0.7646,
+        "ci95_high": 0.8703,
+        "point": 0.8153
+      },
+      "auc_severity_residualized_oof": {
+        "median": 0.8088,
+        "mean": 0.8059,
+        "sd": 0.0273,
+        "ci95_low": 0.7508,
+        "ci95_high": 0.8548,
+        "point": 0.8075
+      },
+      "sensitivity_at_86pct_spec": 0.6064,
+      "specificity_achieved": 0.8578,
+      "false_negative_rate_pct": {
+        "median": 39.71,
+        "mean": 39.49,
+        "sd": 5.38,
+        "ci95_low": 28.72,
+        "ci95_high": 50.0
+      },
+      "leaked_copath_in_enrolled_pct": {
+        "median": 16.99,
+        "mean": 17.07,
+        "sd": 2.53,
+        "ci95_low": 11.75,
+        "ci95_high": 22.17
+      },
+      "threshold_logit_at_86pct_spec": -0.3121
+    },
+    "M3_focal_multimodal_triad": {
+      "features": [
+        "csf_hdgfl2_ip_nulisa_z",
+        "plasma_sev_tdp43_z",
+        "csf_asyn_saa_pos",
+        "blood_skin_asyn_saa_z",
+        "mri_amygdala_hipp_ratio_z",
+        "fdg_imt_ratio_z",
+        "olfactory_upsit_deficit_z"
+      ],
+      "auc_oof": {
+        "median": 0.9482,
+        "mean": 0.9479,
+        "sd": 0.0132,
+        "ci95_low": 0.9212,
+        "ci95_high": 0.9718,
+        "point": 0.9467
+      },
+      "auc_severity_residualized_oof": {
+        "median": 0.9359,
+        "mean": 0.9345,
+        "sd": 0.0151,
+        "ci95_low": 0.901,
+        "ci95_high": 0.9589,
+        "point": 0.9336
+      },
+      "sensitivity_at_86pct_spec": 0.9468,
+      "specificity_achieved": 0.8578,
+      "false_negative_rate_pct": {
+        "median": 5.33,
+        "mean": 5.5,
+        "sd": 2.29,
+        "ci95_low": 1.78,
+        "ci95_high": 10.42
+      },
+      "leaked_copath_in_enrolled_pct": {
+        "median": 2.74,
+        "mean": 2.81,
+        "sd": 1.2,
+        "ci95_low": 0.97,
+        "ci95_high": 5.48
+      },
+      "threshold_logit_at_86pct_spec": -1.0577
+    }
+  },
+  "full_8stratum_evaluation": {
+    "M0_ptau217_only": {
+      "features": [
+        "plasma_ptau217_z"
+      ],
+      "auc_oof": {
+        "median": 0.6116,
+        "mean": 0.6118,
+        "sd": 0.0216,
+        "ci95_low": 0.5719,
+        "ci95_high": 0.6529,
+        "point": 0.6121
+      },
+      "auc_severity_residualized_oof": {
+        "median": 0.5596,
+        "mean": 0.5603,
+        "sd": 0.0219,
+        "ci95_low": 0.5186,
+        "ci95_high": 0.6055,
+        "point": 0.5619
+      },
+      "sensitivity_at_86pct_spec": 0.2884,
+      "specificity_achieved": 0.8578,
+      "false_negative_rate_pct": {
+        "median": 71.22,
+        "mean": 71.2,
+        "sd": 1.68,
+        "ci95_low": 68.2,
+        "ci95_high": 74.54
+      },
+      "leaked_copath_in_enrolled_pct": {
+        "median": 74.63,
+        "mean": 74.63,
+        "sd": 1.61,
+        "ci95_low": 71.66,
+        "ci95_high": 77.9
+      },
+      "threshold_logit_at_86pct_spec": 1.5856
+    },
+    "M1_naive_nfl_severity": {
+      "features": [
+        "plasma_nfl_z"
+      ],
+      "auc_oof": {
+        "median": 0.6829,
+        "mean": 0.6826,
+        "sd": 0.0205,
+        "ci95_low": 0.6398,
+        "ci95_high": 0.7211,
+        "point": 0.6839
+      },
+      "auc_severity_residualized_oof": {
+        "median": 0.5488,
+        "mean": 0.5487,
+        "sd": 0.0234,
+        "ci95_low": 0.5092,
+        "ci95_high": 0.5963,
+        "point": 0.549
+      },
+      "sensitivity_at_86pct_spec": 0.3431,
+      "specificity_achieved": 0.8578,
+      "false_negative_rate_pct": {
+        "median": 65.58,
+        "mean": 65.58,
+        "sd": 1.66,
+        "ci95_low": 62.32,
+        "ci95_high": 69.07
+      },
+      "leaked_copath_in_enrolled_pct": {
+        "median": 73.19,
+        "mean": 73.19,
+        "sd": 1.7,
+        "ci95_low": 69.78,
+        "ci95_high": 76.46
+      },
+      "threshold_logit_at_86pct_spec": 1.7328
+    },
+    "M2_trial1_fluid_only": {
+      "features": [
+        "csf_hdgfl2_ip_nulisa_z",
+        "plasma_sev_tdp43_z",
+        "csf_asyn_saa_pos",
+        "blood_skin_asyn_saa_z"
+      ],
+      "auc_oof": {
+        "median": 0.8577,
+        "mean": 0.8573,
+        "sd": 0.0119,
+        "ci95_low": 0.8321,
+        "ci95_high": 0.8798,
+        "point": 0.857
+      },
+      "auc_severity_residualized_oof": {
+        "median": 0.8088,
+        "mean": 0.8093,
+        "sd": 0.0139,
+        "ci95_low": 0.7832,
+        "ci95_high": 0.8354,
+        "point": 0.8095
+      },
+      "sensitivity_at_86pct_spec": 0.745,
+      "specificity_achieved": 0.8578,
+      "false_negative_rate_pct": {
+        "median": 25.62,
+        "mean": 25.6,
+        "sd": 1.53,
+        "ci95_low": 22.79,
+        "ci95_high": 28.64
+      },
+      "leaked_copath_in_enrolled_pct": {
+        "median": 51.26,
+        "mean": 51.34,
+        "sd": 2.56,
+        "ci95_low": 46.44,
+        "ci95_high": 56.28
+      },
+      "threshold_logit_at_86pct_spec": 1.2168
+    },
+    "M3_focal_multimodal_triad": {
+      "features": [
+        "csf_hdgfl2_ip_nulisa_z",
+        "plasma_sev_tdp43_z",
+        "csf_asyn_saa_pos",
+        "blood_skin_asyn_saa_z",
+        "mri_amygdala_hipp_ratio_z",
+        "fdg_imt_ratio_z",
+        "olfactory_upsit_deficit_z"
+      ],
+      "auc_oof": {
+        "median": 0.9155,
+        "mean": 0.9153,
+        "sd": 0.0091,
+        "ci95_low": 0.899,
+        "ci95_high": 0.9337,
+        "point": 0.9144
+      },
+      "auc_severity_residualized_oof": {
+        "median": 0.8713,
+        "mean": 0.8702,
+        "sd": 0.0108,
+        "ci95_low": 0.8456,
+        "ci95_high": 0.8889,
+        "point": 0.8705
+      },
+      "sensitivity_at_86pct_spec": 0.8318,
+      "specificity_achieved": 0.8578,
+      "false_negative_rate_pct": {
+        "median": 16.82,
+        "mean": 16.84,
+        "sd": 1.36,
+        "ci95_low": 13.95,
+        "ci95_high": 19.45
+      },
+      "leaked_copath_in_enrolled_pct": {
+        "median": 41.03,
+        "mean": 40.97,
+        "sd": 2.9,
+        "ci95_low": 34.96,
+        "ci95_high": 46.67
+      },
+      "threshold_logit_at_86pct_spec": 1.0629
+    },
+    "M4_full_8stratum_multimodal": {
+      "features": [
+        "csf_hdgfl2_ip_nulisa_z",
+        "plasma_sev_tdp43_z",
+        "csf_asyn_saa_pos",
+        "blood_skin_asyn_saa_z",
+        "mri_amygdala_hipp_ratio_z",
+        "fdg_imt_ratio_z",
+        "olfactory_upsit_deficit_z",
+        "mri_wmh_volume_z",
+        "plasma_plgf_z"
+      ],
+      "auc_oof": {
+        "median": 0.9607,
+        "mean": 0.9603,
+        "sd": 0.0059,
+        "ci95_low": 0.948,
+        "ci95_high": 0.9713,
+        "point": 0.9602
+      },
+      "auc_severity_residualized_oof": {
+        "median": 0.921,
+        "mean": 0.921,
+        "sd": 0.0087,
+        "ci95_low": 0.902,
+        "ci95_high": 0.9374,
+        "point": 0.9213
+      },
+      "sensitivity_at_86pct_spec": 0.8972,
+      "specificity_achieved": 0.8578,
+      "false_negative_rate_pct": {
+        "median": 10.19,
+        "mean": 10.25,
+        "sd": 1.1,
+        "ci95_low": 8.2,
+        "ci95_high": 12.43
+      },
+      "leaked_copath_in_enrolled_pct": {
+        "median": 29.83,
+        "mean": 29.89,
+        "sd": 2.76,
+        "ci95_low": 24.76,
+        "ci95_high": 35.69
+      },
+      "threshold_logit_at_86pct_spec": 0.857
+    }
+  },
+  "frozen_model_coefficients": {
+    "frozen_mixed_copath": {
+      "csf_hdgfl2_ip_nulisa_z": 0.668425,
+      "plasma_sev_tdp43_z": 0.340047,
+      "csf_asyn_saa_pos": 1.954537,
+      "blood_skin_asyn_saa_z": 0.232644,
+      "mri_amygdala_hipp_ratio_z": -0.739996,
+      "fdg_imt_ratio_z": 0.857043,
+      "olfactory_upsit_deficit_z": 0.792844,
+      "mri_wmh_volume_z": 0.840789,
+      "plasma_plgf_z": 0.75502
+    },
+    "frozen_mixed_copath_intercept": -1.57294,
+    "frozen_stage1_focal": {
+      "csf_hdgfl2_ip_nulisa_z": 0.59937,
+      "plasma_sev_tdp43_z": 0.327641,
+      "csf_asyn_saa_pos": 1.132213,
+      "blood_skin_asyn_saa_z": 0.199626,
+      "mri_amygdala_hipp_ratio_z": -1.27953,
+      "fdg_imt_ratio_z": 1.177893,
+      "olfactory_upsit_deficit_z": 1.079942
+    },
+    "frozen_stage1_focal_intercept": -3.179561
+  },
+  "ci_95": [
+    0.9212,
+    0.9718
+  ]
+}
