@@ -1,5 +1,5 @@
 \documentclass[10pt,twocolumn]{article}
-\usepackage[margin=0.62in]{geometry}
+\usepackage[margin=0.60in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -7,7 +7,7 @@
 \usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
 \usepackage{microtype}
 
-\title{\textbf{Activity--Specificity Pareto Identifiability, Active-Site Electrostatic Bounds, and Second-Shell Design in Rubisco}}
+\title{\textbf{Activity--Specificity Pareto Identifiability, Active-Site Electrostatic Bounds, Dynamic Gating, and Sequence Design in Rubisco}}
 \author{Pomirleanu Vlad-Andrei}
 \date{December 2026}
 
@@ -15,37 +15,46 @@
 \maketitle
 
 \begin{abstract}
-Whether the empirical trade-off between Rubisco carboxylation turnover ($k_{\text{cat},C}$) and $\text{CO}_2/\text{O}_2$ specificity ($S_{C/O}$) represents a hard biophysical ceiling or an evolutionary basin governs the feasibility of FutureHouse Millennium Problem~\#4 ($S_{C/O}\ge S_{C/O}(\textit{Galdieria partita})=238$ and $k_{\text{cat},C}\ge k_{\text{cat},C}(\textit{Zea mays})=4.1\,\text{s}^{-1}$). \textbf{[CONDITIONAL MATH]} Five machine-verified theorems (symbolic \texttt{sympy} residuals $0$) characterize the reversible 6-state catalytic cycle and $^{13}\text{C}$ KIE commitment factor, the LFER saturating Pareto ceiling $k_{\text{cat},C}^{\max}(S)=k_{\text{ceil}}/[1+(k_{\text{ceil}}/k_{7,0})(S/S_0)^{\beta/\alpha}]$ ($0/500$ concavity violations), the screened multipole discrimination bound ($\le 1.59\,\text{kJ/mol}$ pre-TS at $q_{\text{eff}}=+0.5e$), selection--trade-off confounding, and the minimum free-energy gap. \textbf{[OBSERVED DATA]} Across 211 wild-type species (260 QC records), the Theorem~2 saturating ceiling beats the pure Savir power law by $\Delta\text{AIC}=-41.70$ ($k_{\text{ceil}}=5.49\,\text{s}^{-1}$), while clade-adjusted models yield $\Delta\text{AIC}=-138.23$ yet preserve a significant within-clade slope ($\gamma_{\text{within}}=0.681$, $p=2.24e-06$). Direct thermodynamic probes support energetic coupling: purified \textit{in vitro} $\Delta^{13}\text{C}$ correlates with $\log_{10}k_{\text{cat},C}$ ($r=-0.950$, $p=0.0036$), 2-CABP release increases by $+14.72\,\text{kJ/mol}$ from \textit{R.~rubrum} to spinach (implied $\gamma=0.358$), and $k_{\text{on},C}$/$k_{\text{on},O}$ co-vary strongly inside Form~I ($r=+0.936$). Across 18 biological-assembly CABP structures (dimer-complete 18/18), zero-fit $E_{\parallel,\text{COO}}$ correlation with $\log_{10}S_{C/O}$ strengthens from $R=10\,\text{\AA}$ ($\rho=+0.347$) to $R=15\,\text{\AA}$ ($\rho=+0.565$, $p=0.023$), whereas static point-charge LOOCV ridge remains modest ($R^2=0.035$). Only 2/69 lab mutants (2.9\%) achieve Q1 ($+S,+k_{\text{cat}}$) shifts, all outside Form~I. Crucially, the excess gap above the species-level 95th-percentile envelope at $S_{C/O}=238$ is only $+1.32$ to $+2.33\,\text{kJ/mol}$, and Monte Carlo second-shell sensitivity mapping identifies convergent opposite-sign decoupling sites (\texttt{GLN401/404}, \texttt{GLY171/175}, \texttt{THR391}; 97--100\% Top-15 stability).
+Whether the Rubisco activity--specificity trade-off reflects a hard physical ceiling or an evolutionary basin governs FutureHouse Millennium Problem~\#4 ($S_{C/O}\ge 238$, $k_{\text{cat},C}\ge 4.1\,\text{s}^{-1}$). \textbf{[CONDITIONAL MATH]} Eight machine-verified theorems (symbolic \texttt{sympy} residuals $0$) formalize the 6-state catalytic cycle and $^{13}\text{C}$ KIE commitment, the LFER saturating Pareto ceiling, screened multipole bounds ($\le 1.59\,\text{kJ/mol}$ pre-TS), selection confounding, the minimum free-energy gap, spin-forbidden Marcus SET monopole-vs-dipole decoupling (Theorem~6), dynamic two-state Loop-6 gating (Theorem~7), and the Farquhar leaf-level $K_C^{\max}$ ceiling (Theorem~8: $K_C\le 24.4\,\mu\text{M}$ to beat C3 spinach). \textbf{[OBSERVED DATA]} Across 211 wild-type species (260 QC records), the saturating ceiling beats the Savir power law ($\Delta\text{AIC}=-41.70$), while clade-adjusted models preserve a significant within-clade slope ($\gamma_{\text{within}}=0.681$, $p=2.24e-06$). Direct probes corroborate energetic coupling: purified \textit{in vitro} $\Delta^{13}\text{C}$ vs $\log_{10}k_{\text{cat},C}$ ($r=-0.950$, $p=0.0036$), 2-CABP release ($+14.72\,\text{kJ/mol}$), and Form~I $k_{\text{on},C}$/$k_{\text{on},O}$ co-movement ($r=+0.936$). Blind validation on 8,760 \textit{Nature}~2025 DMS mutants (457/457 = 100\% \texttt{9I27} identity) exposes extreme core fragility (median fitness 0.005 at $<6\,\text{\AA}$, 0.063 at 6--12\,\AA, vs 0.781 at $>12\,\text{\AA}$). Across 18 biological-assembly \texttt{CAP} structures, zero-fit $E_{\parallel,\text{COO}}$ ($15\,\text{\AA}$) tracks $\log_{10}S_{C/O}$ ($\rho=+0.565$, $p=0.023$), while monopole potential $\Phi_{C2}$ ($15\,\text{\AA}$) tracks $\log k_{\text{on},O}$ ($\rho=-0.685$, $p=0.029$), directly supporting Theorem~6. \textbf{[EXPLORATORY SIMULATION]} Charge-balanced outer-second-shell dipole pairs (\texttt{G-2:Y20D+E:I326K}, \texttt{C-2:M26D+O:F314K}, \texttt{A:Q3R+C:P365E}) cancel $\Delta\Phi_{C2}$ to $<1.1\,\text{kJ/mol}$ and deliver $\sim 0.30$--$0.43\,\text{kJ/mol}$ per pair, implying 4--6 coordinated dipole pairs are required to span the $+1.32$--$+2.33\,\text{kJ/mol}$ excess gap at $S_{C/O}=238$.
 \end{abstract}
 
 \noindent\textbf{Verification Statement \& Scope.} Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology. This work represents theoretical modeling and public-data reanalysis, not experimental engineering validation, medical advice, or clinical guidance.
 
-\section{Five Machine-Verified Theorems}
-All five theorems were derived symbolically in \texttt{sympy} (exact residual $0$) and verified against randomized numerical checks (Figure~\ref{fig:f1}).
+\section{Eight Machine-Verified Theorems}
+All eight theorems were derived symbolically in \texttt{sympy} (exact residual $0$) and verified numerically (Figures~\ref{fig:f1} and~\ref{fig:f6}).
 
-\textbf{Theorem 1 (6-State Reversible Markovian Cycle \& KIE).} Evaluating steady-state flux for $E\rightleftharpoons ER\rightleftharpoons ER^*\to\{ERC,ERO\}\to EP\to E$ yields exact turnover $k_{\text{cat},C}=1/(1/k_3+1/k_7+1/k_{\text{rel}})$, catalytic efficiency $k_{\text{on},C}=[k_3/(k_3+k_4)]\,[k_5k_7/(k_6+k_7)]$, and specificity $S_{C/O}=[k_5k_7/(k_6+k_7)]/[k_9k_{11}/(k_{10}+k_{11})]$ (max numerical relative error $2.39e-10$ across 500 draws). For carboxylation commitment $c_f=k_7/k_6$, $\Delta^{13}\text{C}_{\text{obs}}-1=(\Delta^{13}\text{C}_{\text{int}}-1)/(1+c_f)$ decouples internal partitioning from steady-state rates.
-
-\textbf{Theorem 2 (LFER Saturating Pareto Ceiling).} Under $\Delta G_7^\ddagger=\Delta G_{7,0}^\ddagger+\beta\Delta\Delta G_{\text{stab}}^\ddagger$ and $\Delta\Delta G_{C/O}^\ddagger=\alpha\Delta\Delta G_{\text{stab}}^\ddagger$, eliminating $\Delta\Delta G_{\text{stab}}^\ddagger$ yields
+\textbf{Theorems 1--5 (Cycle, LFER Ceiling, Multipoles, Confounding, Gap).} Evaluating steady-state flux for the reversible 6-state cycle yields $k_{\text{cat},C}=1/(1/k_3+1/k_7+1/k_{\text{rel}})$, $S_{C/O}=[k_5k_7/(k_6+k_7)]/[k_9k_{11}/(k_{10}+k_{11})]$, and $\Delta^{13}\text{C}_{\text{obs}}-1=(\Delta^{13}\text{C}_{\text{int}}-1)/(1+c_f)$ (max rel err $2.39e-10$). Under LFER coupling (Theorem~2),
 \begin{equation}
-k_{\text{cat},C}^{\max}(S_{C/O})=\frac{k_{\text{ceil}}}{1+(k_{\text{ceil}}/k_{7,0})\,(S_{C/O}/S_0)^{\gamma}},\qquad \gamma=\frac{\beta}{\alpha}.
+k_{\text{cat},C}^{\max}(S_{C/O})=\frac{k_{\text{ceil}}}{1+(k_{\text{ceil}}/k_{7,0})\,(S_{C/O}/S_0)^{\beta/\alpha}},
 \end{equation}
-The curve exhibits a flat plateau $k_{\text{ceil}}$ at low $S_{C/O}$, an asymptotic log-log tail slope $-\gamma$, strict concavity $-\gamma^2 r/(1+r)^2<0$ ($0/500$ violations), and complete wall collapse at $\beta=0$.
+with strict log--log concavity ($0/500$ violations). For traceless EFG tensors (Theorem~3), $U_Q=-\frac{1}{2}Q_{zz}G_{zz}$; ligand screening ($q_{\text{eff}}=+0.50e$) plus Boltzmann averaging caps pre-TS multipoles at $1.59\,\text{kJ/mol}$ ($S_{\max}=1.90$), versus bare $\text{Mg}^{2+}$ axial $24.52\,\text{kJ/mol}$. Theorem~4 shows niche-only \textit{World~B} yields $r=-0.472$ vs hard-wall \textit{World~A} $r=-0.840$. Theorem~5 bounds the $25^\circ\text{C}$ shift from \textit{G.~partita} ($2.33\,\text{kJ/mol}$) and \textit{Z.~mays} ($2.76\,\text{kJ/mol}$).
 
-\textbf{Theorem 3 (Screened Multipole Discrimination Bound).} For linear quadrupolar gases inside a traceless EFG tensor ($\text{Tr}(\mathbf{G})=0$), Buckingham energy reduces identically to $U_Q=-\frac{1}{2}Q_{zz}G_{zz}$ (residual $0$). A bare unscreened $\text{Mg}^{2+}$ ($+2e$) monopole at $3.0\,\text{\AA}$ ($\varepsilon=4$) yields $24.52\,\text{kJ/mol}$ axial discrimination, overpredicting selectivity because it omits anionic $\text{KCX}/\text{Asp}/\text{Glu}$ coordination. Under ligand screening ($q_{\text{eff}}=+0.50e$) and room-temperature Boltzmann orientational averaging, pre-TS multipoles yield $1.59\,\text{kJ/mol}$ ($S_{\max}=1.90$), below the $10.81$--$13.57\,\text{kJ/mol}$ required for maize and \textit{G.~partita}, implicating emergent late-TS dipole stabilization. Coupling satisfies $\gamma=(|\mathbf{d}_7|\cos\theta_7)/(|\mathbf{d}_C|\cos\theta_C)$, collapsing as $\theta_7\to 90^\circ$.
+\textbf{Theorem 6 (Spin-Forbidden Marcus SET \& Decoupling).} Modeling $^3\text{O}_2$ SET via Marcus activation with monopole potential $\Phi$ yields co-variation slope $\partial\ln k_{\text{on},O}/\partial\ln k_{\text{on},C}|_\Phi=-e(\lambda+\Delta G_{\text{ET}})/(2\lambda q_{\text{TS}})$ (positive across 100\% of normal-region draws; typical Form~I slope $+0.917$). Zero-monopole shifts ($\Delta\Phi=0,\Delta E_{\parallel,\text{COO}}>0$) satisfy $\partial\ln k_{\text{on},O}=0$ and $\partial\ln S_{C/O}=\Delta\mu_{\text{TS}}\Delta E_{\parallel,\text{COO}}/(RT)$.
 
-\textbf{Theorem 4 (Selection--Trade-off Identifiability).} For net physiological flux $v_{\text{net}}=k_{\text{cat},C}(C-\Gamma^*)/(C+K_C(1+O/K_O))$ ($\Gamma^*=O/2S_{C/O}$), elasticity ratio $\eta_S/\eta_k=O/(2SC-O)$. Across 200 seeded Monte Carlo draws, \textit{World~A} (hard wall) yields $r=-0.840$ ([-0.870, -0.808]) while \textit{World~B} (zero hard wall, pure niche selection) still produces $r=-0.472$ ([-0.537, -0.408], within-niche slope $-0.14$).
+\textbf{Theorem 7 (Two-State Loop-6 Gating).} Under open/closed equilibrium $K_{\text{close}}=e^{-\Delta G_{\text{loop}}/RT}$ with $S_{\text{cl}}>S_{\text{op}}$, $d\ln k_{\text{cat},C}^{\text{eff}}/d\ln S_{C/O}^{\text{eff}}<0$ ($0/500$ violations; median $\gamma_{\text{loop}}=1.39$).
 
-\textbf{Theorem 5 (Minimum Free-Energy Gap).} At $25^\circ\text{C}$ ($RT=2.479\,\text{kJ/mol}$), bridging \textit{G.~partita} ($S=238, k_{\text{cat}}=1.6$) to target $k_{\text{cat}}=4.1$ requires $2.33\,\text{kJ/mol}$ ($0.56\,\text{kcal/mol}$); bridging \textit{Z.~mays} ($S=78.3$) to $S=238$ requires $2.76\,\text{kJ/mol}$.
+\textbf{Theorem 8 (Farquhar Leaf $K_C^{\max}$ Bound).} Exact inversion of net leaf assimilation yields
+\begin{equation}
+K_C^{\max}=\frac{1}{1+O_c/K_O}\left[\frac{k_{\text{cat},C}(C_c-O_c/2S)}{A_{\text{ref}}}-C_c\right].
+\end{equation}
+Over 500 Monte Carlo C3 leaf draws, $(S=238,k_{\text{cat}}=4.1)$ beats spinach only when $K_C\le 24.4\,\mu\text{M}$ ([24.0, 25.0]): gaining $+148.6\%$ at $K_C=6.6\,\mu\text{M}$ but losing $-19.4\%$ at maize $K_C=31.6\,\mu\text{M}$.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.98\textwidth]{../figures/F1_symbolic_pareto_and_multipole_bounds.pdf}
-\caption{\textbf{[CONDITIONAL MATH]} Machine-verified theoretical bounds: (A) Theorem~2 saturating ceiling vs pure power law and decoupled limit ($\beta=0$); (B) Theorem~3 bare vs screened Boltzmann-averaged multipole discrimination; (C) Theorem~4 selection confounding between hard-wall World~A and niche-only World~B.}
+\caption{\textbf{[CONDITIONAL MATH]} Theorems~2--4: saturating LFER ceiling, screened multipole bounds, and selection confounding.}
 \label{fig:f1}
 \end{figure*}
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/F6_spin_loop6_and_leaf_bounds.pdf}
+\caption{\textbf{[CONDITIONAL MATH]} Theorems~6--8: (A) Marcus SET monopole vs dipole vector; (B) dynamic Loop-6 gating; (C) Farquhar leaf assimilation gain vs C3 spinach.}
+\label{fig:f6}
+\end{figure*}
+
 \section{Global Kinetics Atlas \& Direct Barrier Probes}
-\textbf{[OBSERVED DATA]} From \texttt{flamholz/rubisco} \texttt{DatasetS4} (470 QC rows; 260 paired WT records collapsed to 211 species), the pure Savir power law ($M_1$) yields only $\gamma=0.129$ ($r=-0.200$, $\text{AIC}=-713.38$). Theorem~2 ($M_2$) captures a pronounced Form~I plateau ($k_{\text{ceil}}=5.49\,\text{s}^{-1}$, $S^*=114.4$, $\gamma=2.047$), outperforming $M_1$ by $\Delta\text{AIC}=-41.70$ (Figure~\ref{fig:f2}). Adding clade intercepts plus a common within-clade slope ($M_3$) achieves $\Delta\text{AIC}=-138.23$ vs $M_1$ and $\Delta\text{AIC}=-21.55$ vs clade intercepts alone ($\gamma_{\text{within}}=0.681$, partial $p=2.24e-06$). Table~\ref{tab:clades} reveals Simpson's structure: C3 plants ($n=140$) occupy a narrow flat basin ($\gamma=+0.032$, $p=0.902$), whereas C4/CAM, cyanobacteria, and red algae/diatoms each retain significant negative slopes. Post-2019 \textit{Gallionella} sp.~GWS1B ($k_{\text{cat},C}=25.8\,\text{s}^{-1}$ at $S\approx 10$) exceeds both the Savir ($4.30$) and Theorem~2 ($5.45$) species-mean predictions by $>4\times$.
+\textbf{[OBSERVED DATA]} Across 211 WT species (260 records; Table~\ref{tab:clades}, Figure~\ref{fig:f2}), the Savir power law ($M_1$, $\gamma=0.129$) loses to Theorem~2 ($M_2$, $k_{\text{ceil}}=5.49\,\text{s}^{-1}$, $\Delta\text{AIC}=-41.70$) and clade+within-clade slope ($M_3$, $\gamma_{\text{within}}=0.681$, $\Delta\text{AIC}=-138.23$ vs $M_1$, partial $p=2.24e-06$). Post-2019 \textit{Gallionella} GWS1B ($25.8\,\text{s}^{-1}$ at $S\approx 10$) exceeds Savir ($4.30$) and Theorem~2 ($5.45$) species means by $>4\times$. Direct probes (Figure~\ref{fig:f3}) confirm energetic coupling: purified \textit{in vitro} $\Delta^{13}\text{C}$ vs $\log_{10}k_{\text{cat},C}$ ($r=-0.950$, $p=0.0036$), 2-CABP release ($+14.72\,\text{kJ/mol}$, $n=2$, implied $\gamma=0.358$), $E_a$ ($+20.5\,\text{kJ/mol}$, $n=2$), and Form~I $k_{\text{on},C}$/$k_{\text{on},O}$ co-variation ($r=+0.936$, Shapley 88.3\% $\text{CO}_2$ gain).
 
 \begin{table*}[t]
 \centering
@@ -67,25 +76,23 @@ Form IB: Cyanobacteria & 8 & [43.0, 82.1] & [2.65, 14.40] & $+2.043\pm0.605$ & $
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.98\textwidth]{../figures/F2_global_kinetics_pareto_and_clade_decomposition.pdf}
-\caption{\textbf{[OBSERVED DATA]} Global Rubisco kinetics atlas ($n=211$ WT species): (A) Pareto non-dominated curve, Theorem~2 q95 ceiling, post-2019 GWS1B, and Millennium Problem~\#4 target; (B) global vs within-clade slopes; (C) rival model $\Delta\text{AIC}$.}
+\caption{\textbf{[OBSERVED DATA]} Global Rubisco kinetics atlas ($n=211$ WT species), within-clade slopes, and rival model $\Delta\text{AIC}$.}
 \label{fig:f2}
 \end{figure*}
-
-Direct barrier probes (Figure~\ref{fig:f3}) break Theorem~4 confounding. Excluding 22 whole-cell entries leaves 39 purified \textit{in vitro} $^{13}\text{C}$ KIE records (12 species): $\Delta^{13}\text{C}$ decreases sharply with $\log_{10}k_{\text{cat},C}$ ($r=-0.950$, $p=0.0036$, $n=6$) and trends upward with $\log_{10}S_{C/O}$ ($r=+0.586$, $\rho=+0.683$, $n=8$). Between \textit{R.~rubrum} and spinach ($n=2$ pair), 2-CABP release slows $379\times$ ($+14.72\,\text{kJ/mol}$), giving empirical $\alpha=0.320$, $\beta=0.114$, and $\gamma=0.358$, while $E_a$ rises $+20.5\,\text{kJ/mol}$ from \textit{Synechococcus} to spinach ($n=2$). Exact variance decomposition of $\log S_{C/O}=\log k_{\text{on},C}-\log k_{\text{on},O}$ reveals strong co-movement across all WT species ($n=183$, $r=+0.552$, Shapley share 49.0\% $\text{CO}_2$ gain / 51.0\% $\text{O}_2$ suppression) and extreme coupling within Form~I ($n=176$, $r=+0.936$, 88.3\% $\text{CO}_2$ gain; partial-id bounds reported in \texttt{results/}).
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.98\textwidth]{../figures/F3_thermodynamic_probes_kie_cabp_ea.pdf}
-\caption{\textbf{[OBSERVED DATA]} Direct barrier probes: (A) purified \textit{in vitro} $\Delta^{13}\text{C}$ vs $S_{C/O}$; (B) 2-CABP release and $E_a$ barrier shifts ($n=2$ curated pairs); (C) Shapley variance decomposition of $\log S_{C/O}$ into $k_{\text{on},C}$ gain vs $k_{\text{on},O}$ suppression.}
+\caption{\textbf{[OBSERVED DATA]} Purified \textit{in vitro} $^{13}\text{C}$ KIE, 2-CABP release and $E_a$ shifts, and $k_{\text{on},C}$ vs $k_{\text{on},O}$ decomposition.}
 \label{fig:f3}
 \end{figure*}
 
-\section{3D Active-Site Electrostatics \& Mutational Escape}
-\textbf{[OBSERVED DATA]} Biological-assembly coordinates were audited for 18 WT transition-state (\texttt{CAP}) complexes spanning Forms~ID, IB, IA/IC, II, II/III, and III, plus unactivated ground-state \texttt{1RCX} (\texttt{RUB}). Every \texttt{CAP} complex satisfies $\text{L}_2$ dimer interface completeness (18/18) and contains catalytic \texttt{MG} (18/18); 17/18 retain carbamylated \texttt{KCX} (automated audit flagged unmodified \texttt{LYS~201} in \texttt{1RBL} and 1 sequence discrepancy in \texttt{1BWV}). Chimeric entries \texttt{9Q0R}, \texttt{9PVB}, and \texttt{9PW5} (\textit{A.~thaliana} \texttt{rbcL} + heterologous \texttt{rbcS}) were excluded (Table~\ref{tab:pdb}, Figure~\ref{fig:f4}). Comparing ground-state \texttt{1RCX} to transition-state \texttt{8RUC}, $|\mathbf{E}|$ rises from $29.7$ to $66.0\,\text{MV/cm}$ as Loop~6 \texttt{Lys(NZ)--O(carb)} closes from $3.20$ to $2.73\,\text{\AA}$. Expanding the zero-fit Coulomb cutoff strengthens $E_{\parallel,\text{COO}}$ correlation with $\log_{10}S_{C/O}$ ($n=16$): $R=10\,\text{\AA}$ ($\rho=+0.347$, $p=0.188$), $R=12\,\text{\AA}$ ($\rho=+0.447$, $p=0.083$), $R=15\,\text{\AA}$ ($\rho=+0.565$, $p=0.023$), while omitting polar dipoles lowers $\rho$ to $+0.356$. However, static point-charge LOOCV ridge achieves only $R^2=0.035$ ($r=0.456$, $p=0.076$), highlighting the importance of dynamic loop motions and electronic polarization beyond static coordinates.
+\section{3D Electrostatics, 8,760-Mutant DMS \& Design Blueprint}
+\textbf{[OBSERVED DATA]} Across 18 biological-assembly \texttt{CAP} structures (Table~\ref{tab:pdb}, Figure~\ref{fig:f4}), all satisfy $\text{L}_2$ dimer completeness and carry \texttt{MG}; automated audit flagged unmodified \texttt{LYS~201} in \texttt{1RBL}, 1 sequence diff in \texttt{1BWV}, and excluded chimeras \texttt{9Q0R}, \texttt{9PVB}, and \texttt{9PW5}. Open-to-closed crystal pairs rigidify Loop~6 in 3/4 cases (\texttt{1RCX}$\to$\texttt{8RUC}: $B_{\text{ratio}}$ $0.894\to 0.786$, $d_{\text{Lys6}}$ $4.80\to 2.73\,\text{\AA}$; \texttt{1IWA}$\to$\texttt{1BWV}: $1.401\to 1.154$; \texttt{1GEH}$\to$\texttt{3A12}: $1.350\to 0.952$). Zero-fit $E_{\parallel,\text{COO}}$ rises from $10\,\text{\AA}$ ($\rho=+0.347$) to $15\,\text{\AA}$ ($\rho=+0.565$, $p=0.023$), while $\Phi_{C2}$ ($15\,\text{\AA}$) correlates negatively with $\log k_{\text{on},O}$ ($\rho=-0.685$, $p=0.029$, $n=10$), consistent with Theorem~6. Adding four correlated features in LOOCV ridge on $n=16$ overfits ($R^2=-0.877$ vs v1 $0.035$).
 
 \begin{table*}[t]
 \centering
-\caption{Biological-assembly active-site electrostatic panel (primary parameters: $\varepsilon=4$, $q_{\text{Mg}}=+2e$, $R=12\,\text{\AA}$).}
+\caption{Biological-assembly active-site electrostatic panel ($\varepsilon=4$, $q_{\text{Mg}}=+2e$, $R=12\,\text{\AA}$).}
 \label{tab:pdb}
 \scriptsize
 \begin{tabular}{llrrcccrrr}
@@ -117,33 +124,54 @@ PDB & Form & Res (\AA) & D/M/K & $|\mathbf{E}|$ & $E_{\parallel,\text{COO}}$ & $
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.98\textwidth]{../figures/F4_pdb_active_site_electrostatics_and_coordinates.pdf}
-\caption{\textbf{[OBSERVED DATA]} Zero-fit 3D electrostatics across 18 WT \texttt{CAP} structures: (A) $E_{\parallel,\text{COO}}$ vs $S_{C/O}$; (B) addition-axis vs cleavage-axis field coupling (Theorem~3); (C) zero-fit structural correlates and \texttt{1RCX}$\to$\texttt{8RUC} closure.}
+\caption{\textbf{[OBSERVED DATA]} Zero-fit 3D active-site electrostatics across 18 WT \texttt{CAP} assemblies.}
 \label{fig:f4}
 \end{figure*}
 
-\textbf{[OBSERVED DATA] + [EXPLORATORY SIMULATION]} Across 69 paired laboratory mutants (52 same-study; Figure~\ref{fig:f5}A), only 2 (2.9\%) enter Q1 ($+S,+k_{\text{cat}}$), both in low-$S$ Form~II/III enzymes (\textit{R.~rubrum} \texttt{RrCt} chimera; \textit{M.~burtonii} \texttt{E138V}), while 40 (58.0\%) degrade both traits. All three evolved \texttt{GWS1B} sites reported by McDonald et~al.\ (2025, \texttt{PMC12260525}) map distally on \texttt{5C2G}: \texttt{T29A} ($20.10\,\text{\AA}$), \texttt{E40K} ($15.91\,\text{\AA}$), and \texttt{R337C} ($18.59\,\text{\AA}$). Across 500 seeded Monte Carlo draws ($\pm 30\%$ dielectric/charge, $0.25\,\text{\AA}$ jitter), homologous second-shell residues (\texttt{GLN401/404}, \texttt{GLY171/175}, \texttt{THR391}) converge across \texttt{5C2G}, \texttt{8BDB}, and \texttt{1BWV} with opposite-sign decoupling and 97--100\% Top-15 rank stability (Table~\ref{tab:ss}, Figure~\ref{fig:f5}B). Because the excess gap at $S_{C/O}=238$ above the species 95th-percentile frontier is only $+1.32$ to $+2.33\,\text{kJ/mol}$ ($0.32$--$0.56\,\text{kcal/mol}$, Figure~\ref{fig:f5}C), breaking Millennium Problem~\#4 is constrained by a real local energetic coupling yet lies within the perturbation scale of coordinated second-shell tuning.
+Mapping all 8,760 \textit{Nature}~2025 DMS mutants (Prywes et~al.) onto \texttt{9I27} (457/457 = 100.0\% identity, offset~0; Table~\ref{tab:dms}, Figure~\ref{fig:f7}) exposes a steep mutational gradient: active core ($<6\,\text{\AA}$) is nearly dead, second shell ($6$--$12\,\text{\AA}$) stays strongly constrained, and distal regions ($>12\,\text{\AA}$) tolerate most substitutions---matching McDonald~2025 evolved \texttt{GWS1B} sites (\texttt{T29A} $20.1\,\text{\AA}$, \texttt{E40K} $15.9\,\text{\AA}$, \texttt{R337C} $18.6\,\text{\AA}$). In the high-confidence subset ($n=4912$), $V_{\max}$ and $K_m$ anti-correlate ($\rho=-0.760$), yielding 397 Q1 winners (8.1\%).
 
 \begin{table*}[t]
 \centering
-\caption{Top rank-stable second-shell orthogonal design sites (500 Monte Carlo draws, $\pm 30\%$ dielectric/charge, $0.25\,\text{\AA}$ jitter).}
-\label{tab:ss}
+\caption{Stratification of 8,760 \textit{Nature}~2025 DMS mutants by 3D structural shell on \texttt{9I27}.}
+\label{tab:dms}
 \small
-\begin{tabular}{lllrrlr}
+\begin{tabular}{lrrrrr}
 \toprule
-PDB & Form & Residue & Dist (\AA) & Orth.\ Score [p5, p95] & Sign & Top-15 Stab. \\
+Shell & Positions & Mutants & Fitness Median [IQR] & $K_m<0.95\times$ \& Fit$\ge 0.8$ & Q1 ($V_{\max}>1$, $K_m<0.98$) \\
 \midrule
-\texttt{5C2G} & Form II & \texttt{C:THR391} & 6.98 & 2.03 [1.38, 2.80] & Opposite & 100\% \\
-\texttt{5C2G} & Form II & \texttt{C:GLY162} & 10.92 & 1.49 [0.94, 2.21] & Same & 97\% \\
-\texttt{5C2G} & Form II & \texttt{A:GLU48} & 4.95 & 1.48 [1.09, 2.00] & Opposite & 99\% \\
-\texttt{8RUC} & Form IB & \texttt{G:CYS172} & 8.38 & 1.70 [1.14, 2.30] & Same & 100\% \\
-\texttt{8RUC} & Form IB & \texttt{G-2:VAL124} & 8.64 & 1.68 [1.11, 2.59] & Same & 100\% \\
-\texttt{8RUC} & Form IB & \texttt{G:PHE402} & 8.54 & 1.60 [1.04, 2.44] & Same & 99\% \\
-\texttt{8BDB} & Form ID & \texttt{O:GLN404} & 6.96 & 1.66 [1.23, 2.18] & Opposite & 100\% \\
-\texttt{8BDB} & Form ID & \texttt{O:GLY175} & 10.52 & 1.65 [1.01, 2.55] & Opposite & 99\% \\
-\texttt{8BDB} & Form ID & \texttt{O:ALA176} & 8.17 & 1.58 [1.11, 2.20] & Same & 99\% \\
-\texttt{1BWV} & Form ID & \texttt{E:GLN401} & 6.52 & 1.69 [1.20, 2.23] & Opposite & 100\% \\
-\texttt{1BWV} & Form ID & \texttt{E:GLY171} & 10.29 & 1.61 [1.01, 2.36] & Opposite & 99\% \\
-\texttt{1BWV} & Form ID & \texttt{E:GLY380} & 5.16 & 1.61 [1.12, 2.25] & Opposite & 100\% \\
+Active core (<6A) & 10 & 188 & 0.005 [-0.03, 0.03] & 0.0\% & 0.0\% \\
+Loop 6 & 11 & 209 & 0.070 [0.00, 0.81] & 0.0\% & 0.0\% \\
+Second shell (6-12A) & 53 & 1006 & 0.063 [-0.00, 0.49] & 0.7\% & 0.4\% \\
+Distal (>12A) & 383 & 7263 & 0.781 [0.28, 0.94] & 0.8\% & 2.0\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/F7_dms_8760_and_loop6_dynamics.pdf}
+\caption{\textbf{[OBSERVED DATA]} Blind \textit{Nature}~2025 DMS validation across 8,760 mutants and Theorem~6/7 dynamic tests.}
+\label{fig:f7}
+\end{figure*}
+
+\textbf{[EXPLORATORY SIMULATION]} Filtering outer-second-shell substitutions ($5$--$16\,\text{\AA}$) by steric clearance, buried-charge rejection, and 3D-aligned \texttt{9I27} DMS tolerance identifies convergent homologous designs across red algae (\texttt{1BWV}: 10 passed; \texttt{8BDB}: 12 passed), spinach (\texttt{8RUC}: 1), and \texttt{GWS1B} (\texttt{5C2G}: 3; Table~\ref{tab:bp}, Figures~\ref{fig:f5} and~\ref{fig:f8}). Charge-balanced dipole pairs cancel $\Delta\Phi_{C2}$ to $<3.5\,\text{kJ/mol}$ and deliver $\sim 0.30$--$0.43\,\text{kJ/mol}$ per pair, explaining why single-point mutagenesis hits only 2/69 Q1 outcomes and pointing to multi-site coordinated second-shell tuning.
+
+\begin{table*}[t]
+\centering
+\caption{Top charge-balanced outer-second-shell double-mutant dipole pairs (500 Monte Carlo draws, $\pm 30\%$ screening uncertainty).}
+\label{tab:bp}
+\small
+\begin{tabular}{lllrrrc}
+\toprule
+PDB & Form & Double-Mutant Pair & Add.\ $\Delta\Delta G^\ddagger_S$ & Add.\ $\Delta\Delta G^\ddagger_k$ & Net $\Delta\Phi_{C2}$ & Bal. \\
+\midrule
+\texttt{1BWV} & Form ID & \texttt{G-2:Y20D + E:L293K} & -0.418 & +0.405 & +1.1 & Y \\
+\texttt{1BWV} & Form ID & \texttt{G-2:Y20D + E:I326K} & -0.474 & +0.408 & +0.6 & Y \\
+\texttt{1BWV} & Form ID & \texttt{E:L293K + G-2:V68E} & -0.205 & +0.409 & +3.4 & Y \\
+\texttt{8BDB} & Form ID & \texttt{C-2:M26D + O:F314K} & -0.248 & +0.304 & -0.2 & Y \\
+\texttt{8BDB} & Form ID & \texttt{O:F314K + C-2:V72E} & -0.137 & +0.351 & -2.3 & Y \\
+\texttt{8BDB} & Form ID & \texttt{O:I329K + C-2:Y23D} & -0.505 & +0.401 & +0.1 & Y \\
+\texttt{5C2G} & Form II & \texttt{A:Q3R + C:P365E} & +0.426 & -0.279 & -0.2 & Y \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -151,11 +179,18 @@ PDB & Form & Residue & Dist (\AA) & Orth.\ Score [p5, p95] & Sign & Top-15 Stab.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.98\textwidth]{../figures/F5_mutational_escape_and_millennium4_roadmap.pdf}
-\caption{\textbf{[OBSERVED DATA] + [EXPLORATORY SIMULATION]} (A) Real laboratory mutant trajectory quadrants ($n=69$); (B) top second-shell orthogonal leverage targets on \texttt{5C2G}; (C) Millennium Problem~\#4 gap at $S_{C/O}=238$ relative to Theorem~2 and Savir q95 envelopes.}
+\caption{\textbf{[OBSERVED DATA] + [EXPLORATORY SIMULATION]} Real lab mutant quadrants ($n=69$), top \texttt{5C2G} orthogonal sites, and Millennium Problem~\#4 q95 gap.}
 \label{fig:f5}
 \end{figure*}
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/F8_sequence_design_blueprint.pdf}
+\caption{\textbf{[EXPLORATORY SIMULATION]} DMS-filtered, steric-screened top single-point designs on \texttt{1BWV} and \texttt{5C2G}.}
+\label{fig:f8}
+\end{figure*}
+
 \section{Limitations and Conclusions}
-Static crystal coordinates neglect Loop~6 flexibility, protonation dynamics, and explicit quantum polarization; curated 2-CABP and $E_a$ pairs remain limited ($n=2$); and \textit{GWS1B} mutant kinetics from \texttt{PMC12260525} lack paired $25^\circ\text{C}$ $(k_{\text{cat},C},S_{C/O})$ entries in \texttt{DatasetS4}. Within these bounds, the Rubisco trade-off is neither a mirage nor an impenetrable single-law barrier: a real within-clade energetic coupling coexists with a saturating Form~I ceiling, deep evolutionary clustering in C3 plants, and a modest $+1.32$--$+2.33\,\text{kJ/mol}$ excess gap at $S_{C/O}=238$. Experimental tests targeting the conserved second-shell opposite-sign decoupling pocket (using paired \textit{G.~partita} and maize controls) constitute the most direct path toward testing Millennium Problem~\#4.
+All theoretical bounds follow logically from their stated assumptions; experimental validation requires paired enzyme assays using \textit{G.~partita} and maize controls. Static crystal coordinates neglect explicit quantum polarization and full Loop-6 MD sampling, and 2-CABP/$E_a$ anchors remain small ($n=2$). Within these bounds, the Rubisco frontier is characterized by a real energetic trade-off, a saturating Form~I ceiling, a 3D leaf $K_C\le 24.4\,\mu\text{M}$ requirement, strong second-shell dipole and monopole separation, and an actionable multi-pair charge-balanced design strategy.
 
 \end{document}

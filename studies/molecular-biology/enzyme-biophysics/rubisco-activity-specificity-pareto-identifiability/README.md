@@ -1,4 +1,4 @@
-# Rubisco Activity–Specificity Pareto Frontier, Electrostatic Bounds & Second-Shell Design
+# Rubisco Activity–Specificity Pareto Frontier, Electrostatic Bounds & Sequence Design (v2)
 
 **Author:** Pomirleanu Vlad-Andrei  
 **Paper:** [rubisco_activity_specificity_pareto.pdf](paper/rubisco_activity_specificity_pareto.pdf)  
@@ -13,28 +13,31 @@
 
 Target: $S_{C/O} \ge 238$ (*Galdieria partita*) and $k_{\text{cat},C} \ge 4.1\,\text{s}^{-1}$ (*Zea mays*).
 
-The empirical Rubisco landscape reflects a **hybrid regime**: a real within-clade catalytic trade-off persists after removing phylogenetic intercepts, **yet** Form I enzymes hit a sharp saturating ceiling rather than a single global Savir power law, C3 plants remain clustered inside a narrow evolutionary box, Form II/III scaffolds operate **4–5× faster** than the Form I ceiling, and the excess free-energy gap above the species-level 95th-percentile envelope at $S_{C/O} = 238$ is only **`+1.32` to `+2.33` kJ/mol** (`0.32–0.56` kcal/mol).
+1. **Hybrid Pareto regime:** A real within-clade catalytic trade-off persists (`γ_within = 0.681`, `p = 2.24e-06`), **yet** Form I hits a sharp saturating ceiling (`k_ceil = 5.49 s^-1`, **`ΔAIC = -41.70`** vs Savir power law), C3 plants sit inside a flat box (`n = 140`, `p = 0.902`), and Form II/III scaffolds operate **4–5× faster**.
+2. **3D leaf-level bottleneck (Theorem 8):** Beating Millennium Problem #4 in a C3 leaf requires **`K_C <= 24.4 μM`** (`[24.0, 25.0]`). Keeping *G. partita* `K_C = 6.6 μM` yields **`+148.6%`** leaf gain over spinach; letting `K_C` slip to maize (`31.6 μM`) yields **`-19.4%`**.
+3. **Why single mutations rarely win (`Nature` 2025 DMS + `DatasetS4`):** Only `2/69` lab mutants (`2.9%`) reach Q1 (all Form II/III). In `8,760` Prywes 2025 DMS mutants (`457/457` = `100.0%` exact `9I27` alignment), core fitness collapses (`0.005`), `6–12 Å` stays constrained (`0.063`), and **`>12 Å`** opens up (`0.781`), matching McDonald 2025 distal evolved sites (`15.9–20.1 Å`).
+4. **Charge-balanced outer-shell stacking (Theorem 6 + Module 8):** Active-site monopole potential $\Phi_{C2}$ (`15 Å`) correlates significantly with $\log k_{\text{on},O}$ (**`r = -0.672`, `p = 0.033`, `ρ = -0.685`**), supporting Marcus SET electrostatic control. Charge-balanced outer-second-shell dipole pairs cancel `ΔΦ_C2` (`< 3.5 kJ/mol`) and deliver `~0.30–0.43 kJ/mol` per pair — implying **`4–6` coordinated dipole pairs** are needed to bridge the `+1.32` to `+2.33 kJ/mol` gap above the species q95 envelope.
 
 ---
 
-## 1. Five Machine-Verified Theorems (`[CONDITIONAL MATH]`)
+## 1. Eight Machine-Verified Theorems (`[CONDITIONAL MATH]`)
 
-- **Theorem 1 (6-State Reversible Markovian Cycle & $^{13}$C KIE):** Exact symbolic residuals `0` for $S_{C/O}$, $k_{\text{cat},C}$, $k_{\text{on},C}$, and $\Delta^{13}\text{C}_{\text{obs}}-1=(\Delta^{13}\text{C}_{\text{int}}-1)/(1+c_f)$; max relative error across `500` random draws is `2.39e-10`.
-- **Theorem 2 (LFER Saturating Pareto Ceiling):** Exact closed form $k_{\text{cat},C}^{\max}(S) = k_{\text{ceil}} / [1 + (k_{\text{ceil}}/k_{7,0})(S/S_0)^{\beta/\alpha}]$ with strict log-log concavity (`0/500` violations) and exact collapse to a flat ceiling as $\beta \to 0$.
-- **Theorem 3 (Screened Multipole Discrimination Bound):** Symbolic quadrupole identity residual `0` (`U_Q = -1/2 Q_zz G_zz`). An unscreened bare `Mg2+ (+2e)` monopole at `3.0 Å` (`ε=4`) yields `24.52 kJ/mol`, demonstrating why single-ion cartoons overpredict selectivity. Once ligand screening (`q_eff = +0.50e`) and room-temperature Boltzmann averaging are applied, pre-TS multipoles yield only `1.59 kJ/mol` ($S_{\max} = 1.90$), far below maize (`10.81 kJ/mol`) and *G. partita* (`13.57 kJ/mol`).
-- **Theorem 4 (Selection–Trade-off Identifiability):** Across `200` seeded Monte Carlo draws, *World A* (hard wall) yields median $r = -0.840$ (`[-0.870, -0.808]`) while *World B* (zero hard wall, pure niche selection) still yields median $r = -0.472$ (`[-0.537, -0.408]`, within-niche slope `-0.14`), confirming that pooled correlation alone cannot identify a hard physical wall.
-- **Theorem 5 (Minimum Free-Energy Gap at 25 °C):** From *G. partita* ($S=238, k_{\text{cat}}=1.6$) to target ($k_{\text{cat}}=4.1$) requires **`2.33 kJ/mol`** (`0.56 kcal/mol`); from *Z. mays* ($S=78.3$) to $S=238$ requires **`2.76 kJ/mol`** (`0.66 kcal/mol`).
+| Theorem | Exact Analytical Result | Symbolic Residual | Numeric Verification |
+|---|---|---|---|
+| **Thm. 1** (6-State Cycle & KIE) | $k_{\text{cat},C} = (1/k_3+1/k_7+1/k_{\text{rel}})^{-1}$, $\Delta^{13}\text{C}$ commitment | `0` | max rel err `2.39e-10` (500 draws) |
+| **Thm. 2** (LFER Pareto Ceiling) | $k_{\text{ceil}}/[1+(k_{\text{ceil}}/k_{7,0})(S/S_0)^{\beta/\alpha}]$ | `0` | `0/500` violations |
+| **Thm. 3** (Screened Multipole) | $U_Q=-\frac{1}{2}Q_{zz}G_{zz}$; pre-TS Boltz. `1.59 kJ/mol` | `0` | bare vs screened grid |
+| **Thm. 4** (Selection Confounding) | World A `r=-0.840` vs World B `r=-0.472` | `0` | 200 MC draws |
+| **Thm. 5** (Min Free-Energy Gap) | *G. partita*→target `2.33`; *Z. mays*→target `2.76 kJ/mol` | `0` | exact at 25 °C |
+| **Thm. 6** (Marcus SET Decoupling) | $\partial\ln k_{\text{on},O}/\partial\ln k_{\text{on},C}\|_\Phi = -e(\lambda+\Delta G)/2\lambda q_{\text{TS}}$ | `0` | `100%` pos. (500 draws) |
+| **Thm. 7** (Loop-6 Dynamic Gating) | Two-state $K_{\text{close}}$ trade-off, median $\gamma_{\text{loop}}=1.39$ | `0` | `0/500` violations |
+| **Thm. 8** (Farquhar Leaf $K_C^{\max}$) | $K_C^{\max} = 24.40\,\mu\text{M}$ vs C3 spinach | `0` | 500 leaf MC draws |
 
 ---
 
-## 2. Global Kinetics Atlas & Rival Model Comparison (`[OBSERVED DATA]`)
+## 2. Global Kinetics Atlas (`[OBSERVED DATA]`)
 
-Dataset: `flamholz/rubisco` `DatasetS4` (`523` rows, `470` QC `use == 1`, **`260`** paired WT records collapsed to **`211`** unique species).
-
-- **Savir power law (`M1`):** $\gamma = 0.129$, $r = -0.200$, `AIC = -713.38`.
-- **Theorem 2 saturating ceiling (`M2`):** $k_{\text{ceil}} = 5.49\,\text{s}^{-1}$, $S^* = 114.4$, $\gamma = 2.047$, **`ΔAIC = -41.70`** vs `M1`.
-- **Clade + within-clade slope (`M3`):** $\gamma_{\text{within}} = 0.681$ (`partial p = 2.24e-06`), **`ΔAIC = -138.23`** vs `M1`, **`ΔAIC = -21.55`** vs clade intercepts alone.
-- **Post-2019 *Gallionella* sp. GWS1B blind check (`Davidi 2020` / `McDonald 2025`):** Reported $k_{\text{cat},C} = 25.8\,\text{s}^{-1}$ at $S_{C/O} \approx 10$ vs predictions: Savir `4.30`, Theorem 2 `5.45`, Form I only `4.30\,\text{s}^{-1}$.
+Dataset: `flamholz/rubisco` `DatasetS4` (`260` paired WT records → **`211`** unique species).
 
 | Clade | Species `n` | $S_{C/O}$ range | $k_{\text{cat},C}$ range | $\gamma$ slope ± SE | Pearson `r` | `p` |
 |---|---:|---|---|---|---|---:|
@@ -43,24 +46,40 @@ Dataset: `flamholz/rubisco` `DatasetS4` (`523` rows, `470` QC `use == 1`, **`260
 | Form ID: Red algae/diatoms | 22 | [57.0, 238.0] | [0.83, 3.70] | +0.605 ± 0.254 | -0.470 | 0.027 |
 | Form IB: Cyanobacteria | 8 | [43.0, 82.1] | [2.65, 14.40] | +2.043 ± 0.605 | -0.810 | 0.015 |
 
----
-
-## 3. Direct Thermodynamic Barrier Probes (`[OBSERVED DATA]`)
-
-- **Purified *in vitro* $^{13}$C KIE (`AF_KIE_analysis.xlsx`, `39` records → `12` species; `22` whole-cell records excluded):** $\Delta^{13}\text{C}$ vs $\log_{10} k_{\text{cat},C}$ gives **$r = -0.950$ (`p = 0.0036`, $n=6$)**; vs $\log_{10} S_{C/O}$ gives $r = +0.586$ (`p = 0.127`, Spearman $\rho = +0.683$, $n=8$).
-- **2-CABP release barrier (`n=2` pair):** *R. rubrum* (`1.4 d`) vs *S. oleracea* (`530.0 d`) corresponds to **`+14.72 kJ/mol`** tighter transition-state-analog binding, yielding empirical $\alpha = 0.320$, $\beta = 0.114$, and implied $\gamma = 0.358$.
-- **Arrhenius $E_a(k_{\text{cat},C})$ (`n=2` pair):** *Synechococcus* PCC 6301 (`48.1 kJ/mol`) vs *S. oleracea* (`68.6 kJ/mol`), **`ΔEa = +20.5 kJ/mol`**.
-- **Exact $k_{\text{on},C}$ vs $k_{\text{on},O}$ variance decomposition (with partial-identification bounds):** Across all `n=183` WT species, $r(\log k_{\text{on},C}, \log k_{\text{on},O}) = +0.552$ (Shapley share: **`49.0%`** $\text{CO}_2$ gain vs **`51.0%`** $\text{O}_2$ suppression; partial-id $\text{CO}_2$ interval `[49.0%, 110.5%]`). Within Form I (`n=176`), $r = +0.936$ (Shapley share: **`88.3%`** $\text{CO}_2$ gain vs **`11.7%`** $\text{O}_2$ suppression).
+- **Direct barrier probes:** Purified *in vitro* $^{13}$C KIE (`39` records → `12` species, `22` whole-cell excluded): $\Delta^{13}\text{C}$ vs $\log_{10}k_{\text{cat},C}$ gives `r = -0.950` (`p = 0.0036`). 2-CABP release (`n=2`): **`+14.72 kJ/mol`** (implied `γ = 0.358`). Arrhenius $E_a$ (`n=2`): **`+20.5 kJ/mol`**. Form I (`n=176`) $k_{\text{on},C}$ vs $k_{\text{on},O}$: **`r = +0.936`** (`88.3% CO2 gain / 11.7% O2 suppression`).
 
 ---
 
-## 4. Biological-Assembly 3D Active-Site Electrostatics (`[OBSERVED DATA]`)
+## 3. Blind *Nature* 2025 DMS Validation (`8,760` Mutants on `9I27`, `[OBSERVED DATA]`)
 
-- **Panel audit:** `18` WT transition-state (`CAP`) biological-assembly structures spanning Forms ID, IB, IA/IC, II, II/III, and III, plus `1RCX` (unactivated RuBP ground state). **`18/18`** satisfy `L2` dimer neighbor completeness (`>=2` protein chains within `6.5 Å`), **`18/18`** contain catalytic `MG`, and **`17/18`** contain carbamylated `KCX` (automated audit detected unmodified `LYS 201` in `1RBL` and `1` sequence discrepancy in `1BWV`). Chimeric `At-rbcL + heterologous-rbcS` structures `9Q0R`, `9PVB`, and `9PW5` were excluded.
-- **Ground-state to transition-state closure (`1RCX` → `8RUC`):** Total active-site field $|\mathbf{E}|$ jumps from **`29.7` → `66.0` MV/cm** while Loop 6 `Lys(NZ)–O(carb)` closes from **`3.20` → `2.73` Å**.
-- **Zero-fit shell-radius sensitivity ($E_{\parallel,\text{COO}}$ vs $\log_{10} S_{C/O}$, $n=16$):** Expanding the Coulomb shell from `10 Å` (`ρ = +0.347`, `p = 0.188`) → `12 Å` (`ρ = +0.447`, `p = 0.083`) → **`15 Å` (`ρ = +0.565`, `p = 0.023`)** raises correlation monotonically, whereas dropping polar dipoles (`monopole_only`) degrades `ρ` to `+0.356` (`p = 0.176`). Static point-charge LOOCV ridge remains modest (`r = 0.456`, `p = 0.076`, $R^2_{\text{LOOCV}} = 0.035$), indicating dynamic/quantum polarization matters beyond static X-ray coordinates.
+Sequence identity vs `9I27` chain A: **`457/457` (`100.00%`, offset `0`)**. Neutral WT-like reference (`n=1393`): `Km_WT = 0.150 mM`, `Vmax_WT = 0.995`. High-confidence kinetic subset (`n=4912`): `Q1 (faster + tighter CO2)` = `397` (`8.1%`), Spearman `Vmax vs Km = -0.760` (`p <1e-300`).
 
-| PDB | Species | Form | Res (Å) | Muts | Dimer/MG/KCX | $|E|$ (MV/cm) | $E_{\parallel,\text{COO}}$ | `d(Mg–O)` (Å) | $S_{C/O}$ |
+| Structural Shell (`9I27`) | Positions | Mutants | Fitness Median [IQR] | `Km<0.95× & Fit≥0.8` | `Q1 (Vmax>1, Km<0.98)` |
+|---|---:|---:|---|---:|---:|
+| Active core (<6A) | 10 | 188 | 0.005 [-0.03, 0.03] | 0.0% | 0.0% |
+| Loop 6 | 11 | 209 | 0.070 [0.00, 0.81] | 0.0% | 0.0% |
+| Second shell (6-12A) | 53 | 1006 | 0.063 [-0.00, 0.49] | 0.7% | 0.4% |
+| Distal (>12A) | 383 | 7263 | 0.781 [0.28, 0.94] | 0.8% | 2.0% |
+
+---
+
+## 4. Biological-Assembly 3D Electrostatics & Charge-Balanced Design Blueprint
+
+- **`18/18` WT `CAP` assemblies** dimer-complete & `MG`-present; `17/18` `KCX`-present (caught unmodified `LYS 201` in `1RBL` and `1` sequence discrepancy in `1BWV`); chimeras `9Q0R`, `9PVB`, `9PW5` excluded.
+- **Open-to-closed Loop-6 rigidification:** `3/4` real crystal pairs rigidify upon closure (`1RCX→8RUC`: `B_ratio 0.894→0.786`, `dLys6 4.80→2.73 Å`; `1IWA→1BWV`: `1.401→1.154`; `1GEH→3A12`: `1.350→0.952`).
+- **Zero-fit shell-radius & monopole checks:** `E∥,COO` vs `log10(S)` rises from `10 Å` (`ρ=+0.347`) → `12 Å` (`ρ=+0.447`) → **`15 Å` (`ρ=+0.565, p=0.023`)**. `Φ_C2 (15 Å)` vs `log k_on,O` hits **`ρ=-0.685` (`p=0.029`, `n=10`)**. Honest negative test: expanding LOOCV ridge to `4` correlated features on `n=16` overfits (`R²=-0.877` vs v1 `0.035`).
+
+| PDB | Form | Charge-Balanced Double Mutant | Add. ΔΔG‡ S (kJ/mol) | Add. ΔΔG‡ kcat (kJ/mol) | Net ΔΦ_C2 (kJ/mol) | Balanced |
+|---|---|---|---:|---:|---:|:---:|
+| `1BWV` | Form ID | `G-2:Y20D + E:L293K` | -0.418 | +0.405 | +1.1 | Yes |
+| `1BWV` | Form ID | `G-2:Y20D + E:I326K` | -0.474 | +0.408 | +0.6 | Yes |
+| `1BWV` | Form ID | `E:L293K + G-2:V68E` | -0.205 | +0.409 | +3.4 | Yes |
+| `8BDB` | Form ID | `C-2:M26D + O:F314K` | -0.248 | +0.304 | -0.2 | Yes |
+| `8BDB` | Form ID | `O:F314K + C-2:V72E` | -0.137 | +0.351 | -2.3 | Yes |
+| `8BDB` | Form ID | `O:I329K + C-2:Y23D` | -0.505 | +0.401 | +0.1 | Yes |
+| `5C2G` | Form II | `A:Q3R + C:P365E` | +0.426 | -0.279 | -0.2 | Yes |
+
+| PDB | Species | Form | Res (Å) | Muts | D/M/K | $|E|$ (MV/cm) | $E_{\parallel,\text{COO}}$ | `d(Mg–O)` | $S_{C/O}$ |
 |---|---|---|---:|---:|:---:|---:|---:|---:|---:|
 | `1BWV` | Galdieria partita | Form ID | 2.40 | 1 | Y/Y/Y | 59.0 | -13.2 | 2.30 | 238.0 |
 | `8BDB` | Griffithsia monilis | Form ID | 1.70 | 0 | Y/Y/Y | 67.5 | -22.6 | 2.13 | 167.0 |
@@ -83,33 +102,8 @@ Dataset: `flamholz/rubisco` `DatasetS4` (`523` rows, `470` QC `use == 1`, **`260
 
 ---
 
-## 5. Mutational Trajectories, Post-2019 Blind Check & Second-Shell Design (`[OBSERVED DATA]` + `[EXPLORATORY SIMULATION]`)
-
-- **Real lab mutants (`DatasetS4`, `n=69` paired, `52` same-study):** `Q1 (+S, +kcat)` = **`2` (`2.9%`)**, `Q2 (-S, +kcat)` = `15`, `Q4 (+S, -kcat)` = `12`, `Q3 (-S, -kcat)` = **`40` (`58.0%`)**. Both `Q1` mutants occur in low-$S$ Form II/III scaffolds (*R. rubrum* `RrCt` chimera; *M. burtonii* `E138V`).
-- **McDonald 2025 (`PNAS`, `PMC12260525`) evolved GWS1B mutations mapped on `5C2G`:** `T29A` = **`20.10 Å`**, `E40K` = **`15.91 Å`**, `R337C` = **`18.59 Å`** from `CAP` (all distal `>15 Å` from the catalytic center).
-- **Rank-stable orthogonal second-shell sites (`500` MC draws, `±30%` dielectric/charge + `0.25 Å` jitter):** Convergent homologous residues (`GLN401/404`, `GLY171/175`, `THR391`) rank at the top with **`97–100%`** Top-15 stability and opposite-sign decoupling across `5C2G`, `8BDB`, and `1BWV`.
-
-| PDB | Form | Residue | Min Dist (Å) | Orthogonal Score [p5, p95] | Sign Coupling | Top-15 Stability |
-|---|---|---|---:|---|---|---:|
-| `5C2G` | Form II | `C:THR391` | 6.98 | 2.03 [1.38, 2.80] | Opposite | 100% |
-| `5C2G` | Form II | `C:GLY162` | 10.92 | 1.49 [0.94, 2.21] | Same | 97% |
-| `5C2G` | Form II | `A:GLU48` | 4.95 | 1.48 [1.09, 2.00] | Opposite | 99% |
-| `8RUC` | Form IB | `G:CYS172` | 8.38 | 1.70 [1.14, 2.30] | Same | 100% |
-| `8RUC` | Form IB | `G-2:VAL124` | 8.64 | 1.68 [1.11, 2.59] | Same | 100% |
-| `8RUC` | Form IB | `G:PHE402` | 8.54 | 1.60 [1.04, 2.44] | Same | 99% |
-| `8BDB` | Form ID | `O:GLN404` | 6.96 | 1.66 [1.23, 2.18] | Opposite | 100% |
-| `8BDB` | Form ID | `O:GLY175` | 10.52 | 1.65 [1.01, 2.55] | Opposite | 99% |
-| `8BDB` | Form ID | `O:ALA176` | 8.17 | 1.58 [1.11, 2.20] | Same | 99% |
-| `1BWV` | Form ID | `E:GLN401` | 6.52 | 1.69 [1.20, 2.23] | Opposite | 100% |
-| `1BWV` | Form ID | `E:GLY171` | 10.29 | 1.61 [1.01, 2.36] | Opposite | 99% |
-| `1BWV` | Form ID | `E:GLY380` | 5.16 | 1.61 [1.12, 2.25] | Opposite | 100% |
-
----
-
 ## Reproducibility
 
 ```bash
 bash run.sh
 ```
-
-Includes symbolic checks (`sympy`), empirical regression/bootstrap checks, `pytest -q`, and the strict epistemic audit gate (`audit/independent_verify.py`).

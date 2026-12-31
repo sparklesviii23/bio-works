@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build 100% offline interactive HTML explorer (zero external CDN or HTTP URLs).
+"""Build 100% offline v2 interactive HTML explorer (zero external URLs).
 
 Author: Pomirleanu Vlad-Andrei
 """
@@ -16,121 +16,110 @@ OUT.parent.mkdir(parents=True, exist_ok=True)
 
 
 def main() -> None:
-    m1 = json.loads((RESULTS / "module1_symbolic_theorems.json").read_text(encoding="utf-8"))
     m2 = json.loads((RESULTS / "module2_global_kinetics_pareto.json").read_text(encoding="utf-8"))
-    m3 = json.loads((RESULTS / "module3_kie_cabp_thermodynamics.json").read_text(encoding="utf-8"))
     m4 = json.loads((RESULTS / "module4_pdb_active_site_electrostatics.json").read_text(encoding="utf-8"))
-    m5 = json.loads((RESULTS / "module5_mutational_escape_and_design.json").read_text(encoding="utf-8"))
+    m6 = json.loads((RESULTS / "module6_spin_loop6_leaf_theorems.json").read_text(encoding="utf-8"))
+    m7 = json.loads((RESULTS / "module7_dms_loop6_and_monopole.json").read_text(encoding="utf-8"))
+    m8 = json.loads((RESULTS / "module8_sequence_design_blueprint.json").read_text(encoding="utf-8"))
 
     payload = {
-        "m1_prets": m1["theorem_3_multipole_electrostatics"]["preTS_summary"],
         "pareto_nd": m2["pareto_nondominated_species"],
         "benchmarks": m2["benchmarks"],
         "m2_fit": m2["models_species_level"],
         "q95": m2["quantile_frontiers_species_level"]["q95"],
-        "gws": m2["post2019_GWS1B_check"],
-        "kie": m3["in_vitro_13C_KIE"]["species_table"],
-        "cabp": {
-            "ddG_CABP": m3["CABP_release_LFER"]["ddG_CABP_kJ_mol"],
-            "alpha": m3["CABP_release_LFER"]["empirical_alpha_S_over_CABP"],
-            "beta": m3["CABP_release_LFER"]["empirical_beta_kcat_over_CABP"],
-            "gamma": m3["CABP_release_LFER"]["implied_gamma_beta_over_alpha"],
-        },
         "pdb_rows": m4["per_structure_summary"],
-        "mut_quads": m5["mutants_dataset_s4"]["quadrant_counts"],
-        "second_shell": {
-            pdb: info["top10_orthogonal_sites"][:6]
-            for pdb, info in m5["second_shell_mc_ranking"].items()
+        "dms_shells": m7["prywes2025_dms_validation"]["shell_stats"],
+        "dms_align": m7["prywes2025_dms_validation"]["alignment_9I27"],
+        "leaf_ref": m6["theorem_8_farquhar_leaf_bound"]["by_reference"]["Spinacia_oleracea_C3"],
+        "blueprints": {
+            pdb: {
+                "form": info["form"],
+                "doubles": info["top8_double_mutants"][:5],
+            }
+            for pdb, info in m8["scaffolds"].items()
         },
     }
-    blob = json.dumps(payload)
+    blob = json.dumps(payload, allow_nan=False)
 
     html = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rubisco Activity–Specificity Pareto Explorer</title>
+<title>Rubisco Pareto &amp; Design Explorer (v2)</title>
 <style>
-  :root {{ --bg:#0b1220; --card:#131c2e; --ink:#e5edf7; --mut:#94a3b8; --acc:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; }}
+  :root {{ --bg:#0b1220; --card:#131c2e; --ink:#e5edf7; --mut:#94a3b8; --acc:#38bdf8; --ok:#22c55e; --warn:#f59e0b; }}
   * {{ box-sizing:border-box; }}
   body {{ margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); padding:22px; line-height:1.45; }}
-  h1 {{ margin:0 0 4px; font-size:22px; }}
-  .sub {{ color:var(--mut); font-size:13px; margin-bottom:18px; }}
-  .grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; }}
-  .card {{ background:var(--card); border:1px solid #24324d; border-radius:12px; padding:16px; }}
+  h1 {{ margin:0 0 4px; font-size:21px; }}
+  .sub {{ color:var(--mut); font-size:13px; margin-bottom:16px; }}
   .kpi {{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:16px; }}
   .kbox {{ background:#0f172a; border:1px solid #24324d; border-radius:10px; padding:12px; }}
-  .kval {{ font-size:20px; font-weight:700; color:var(--acc); }}
+  .kval {{ font-size:19px; font-weight:700; color:var(--acc); }}
   .klbl {{ font-size:11px; color:var(--mut); }}
+  .grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; }}
+  .card {{ background:var(--card); border:1px solid #24324d; border-radius:12px; padding:16px; }}
   label {{ font-size:12px; color:var(--mut); display:flex; justify-content:space-between; margin-top:8px; }}
   input[type=range] {{ width:100%; accent-color:var(--acc); }}
   table {{ width:100%; border-collapse:collapse; font-size:12px; }}
   th,td {{ padding:6px 8px; border-bottom:1px solid #1e293b; text-align:left; }}
   th {{ color:var(--mut); font-weight:600; }}
   svg {{ width:100%; height:auto; background:#0f172a; border-radius:8px; }}
-  .pill {{ display:inline-block; padding:2px 8px; border-radius:99px; font-size:11px; background:#1e293b; color:var(--ok); }}
   .note {{ font-size:11px; color:var(--mut); margin-top:18px; }}
   @media (max-width:720px) {{ .kpi {{ grid-template-columns:repeat(2,1fr); }} }}
 </style>
 </head>
 <body>
-<h1>Rubisco Activity–Specificity Pareto &amp; Electrostatic Explorer</h1>
-<div class="sub">Author: Pomirleanu Vlad-Andrei · Offline interactive viewer (zero external requests) · Theoretical work, machine-verified</div>
+<h1>Rubisco Activity–Specificity Pareto &amp; Sequence Design Explorer (v2)</h1>
+<div class="sub">Author: Pomirleanu Vlad-Andrei · 8 Machine-Verified Theorems · Offline viewer (zero external requests)</div>
 
 <div class="kpi">
   <div class="kbox"><div class="kval" id="k-sp">—</div><div class="klbl">WT Species Audited</div></div>
-  <div class="kbox"><div class="kval" id="k-daic">—</div><div class="klbl">Thm. 2 ΔAIC vs Savir</div></div>
+  <div class="kbox"><div class="kval" id="k-dms">8,760</div><div class="klbl">Nature 2025 DMS Mutants</div></div>
+  <div class="kbox"><div class="kval" id="k-kc">—</div><div class="klbl">Max K<sub>C</sub> vs C3 Spinach (μM)</div></div>
   <div class="kbox"><div class="kval" id="k-gap">—</div><div class="klbl">q95 Gap at S=238 (kJ/mol)</div></div>
-  <div class="kbox"><div class="kval" id="k-pdb">—</div><div class="klbl">WT CABP Assemblies</div></div>
 </div>
 
 <div class="grid">
   <div class="card">
-    <h3 style="margin:0 0 8px">Theorem 2 Interactive Pareto Frontier</h3>
-    <svg id="pareto-svg" viewBox="0 0 520 310"></svg>
-    <label>Enolization ceiling k<sub>ceil</sub> (s⁻¹) <span id="v-kceil"></span></label>
-    <input id="s-kceil" type="range" min="3" max="30" step="0.5" value="8.0">
-    <label>Transition knee S* <span id="v-sstar"></span></label>
-    <input id="s-sstar" type="range" min="20" max="260" step="5" value="114">
-    <label>Coupling ratio γ = β/α <span id="v-gamma"></span></label>
-    <input id="s-gamma" type="range" min="0" max="2.5" step="0.05" value="1.15">
-    <div style="margin-top:8px;font-size:12px" id="sim-readout"></div>
+    <h3 style="margin:0 0 8px">Theorem 2 Pareto Frontier</h3>
+    <svg id="pareto-svg" viewBox="0 0 520 300"></svg>
+    <label>k<sub>ceil</sub> (s⁻¹) <span id="v-kc"></span></label>
+    <input id="s-kc" type="range" min="3" max="30" step="0.5" value="8">
+    <label>S* <span id="v-ss"></span></label>
+    <input id="s-ss" type="range" min="20" max="260" step="5" value="114">
+    <label>γ = β/α <span id="v-g"></span></label>
+    <input id="s-g" type="range" min="0" max="2.5" step="0.05" value="1.15">
   </div>
 
   <div class="card">
-    <h3 style="margin:0 0 8px">Biological-Assembly Active-Site Electrostatics</h3>
-    <div style="max-height:360px;overflow:auto">
-      <table id="pdb-table">
-        <thead><tr><th>PDB</th><th>Form</th><th>|E|</th><th>E∥<sub>COO</sub></th><th>d(Mg–O)</th><th>S<sub>C/O</sub></th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
+    <h3 style="margin:0 0 8px">Theorem 8 Farquhar Leaf K<sub>C</sub> Simulator</h3>
+    <label>Candidate K<sub>C</sub> (μM) <span id="v-leaf-kc"></span></label>
+    <input id="s-leaf-kc" type="range" min="3" max="40" step="0.5" value="12">
+    <label>Chloroplastic C<sub>c</sub> (μM) <span id="v-leaf-cc"></span></label>
+    <input id="s-leaf-cc" type="range" min="5" max="15" step="0.5" value="8">
+    <div id="leaf-out" style="margin-top:14px;font-size:14px"></div>
+    <h4 style="margin:18px 0 6px;font-size:13px">Prywes 2025 DMS by 3D Shell (9I27: 100% align)</h4>
+    <table id="dms-table"><thead><tr><th>Shell</th><th>n</th><th>Fit Med.</th><th>Q1%</th></tr></thead><tbody></tbody></table>
   </div>
 
   <div class="card">
-    <h3 style="margin:0 0 8px">Top Orthogonal Second-Shell Design Sites</h3>
+    <h3 style="margin:0 0 8px">Charge-Balanced Dipole-Pair Blueprint</h3>
     <label>Scaffold
-      <select id="sel-pdb" style="background:#0f172a;color:#e5edf7;border:1px solid #334155;border-radius:6px;padding:2px 6px">
-        <option value="5C2G">5C2G (GWS1B, Form II)</option>
-        <option value="8RUC">8RUC (Spinach, Form IB)</option>
-        <option value="8BDB">8BDB (G. monilis, Form ID)</option>
+      <select id="sel-bp" style="background:#0f172a;color:#e5edf7;border:1px solid #334155;border-radius:6px;padding:2px 6px">
         <option value="1BWV">1BWV (G. partita, Form ID)</option>
+        <option value="8BDB">8BDB (G. monilis, Form ID)</option>
+        <option value="5C2G">5C2G (GWS1B, Form II)</option>
       </select>
     </label>
-    <table id="ss-table" style="margin-top:10px">
-      <thead><tr><th>Residue</th><th>Dist (Å)</th><th>Score</th><th>Sign</th><th>Top-15</th></tr></thead>
-      <tbody></tbody>
-    </table>
+    <table id="bp-table" style="margin-top:10px"><thead><tr><th>Pair</th><th>ΔΔG‡<sub>S</sub></th><th>ΔΔG‡<sub>k</sub></th><th>Net ΔΦ</th></tr></thead><tbody></tbody></table>
   </div>
 
   <div class="card">
-    <h3 style="margin:0 0 8px">Purified In Vitro ¹³C KIE &amp; Mutant Quadrants</h3>
-    <table id="kie-table">
-      <thead><tr><th>Species</th><th>S<sub>C/O</sub></th><th>k<sub>cat</sub></th><th>Δ¹³C (‰)</th></tr></thead>
-      <tbody></tbody>
-    </table>
-    <div style="margin-top:12px;font-size:12px" id="mut-box"></div>
+    <h3 style="margin:0 0 8px">Biological-Assembly Electrostatics (18 CAP)</h3>
+    <div style="max-height:300px;overflow:auto">
+      <table id="pdb-table"><thead><tr><th>PDB</th><th>Form</th><th>|E|</th><th>E∥<sub>COO</sub></th><th>S<sub>C/O</sub></th></tr></thead><tbody></tbody></table>
+    </div>
   </div>
 </div>
 
@@ -139,108 +128,58 @@ def main() -> None:
 <script>
 const D = {blob};
 document.getElementById('k-sp').textContent = D.m2_fit.n;
-document.getElementById('k-daic').textContent = D.m2_fit.M2_theorem2_saturating.delta_aic_vs_M1.toFixed(1);
+document.getElementById('k-kc').textContent = D.leaf_ref.KC_max_median_uM.toFixed(1);
 document.getElementById('k-gap').textContent = '+' + D.q95.linear_powerlaw.ddG_excess_kJ_mol.toFixed(2) + ' to +' + D.q95.theorem2_saturating.ddG_excess_kJ_mol.toFixed(2);
-document.getElementById('k-pdb').textContent = D.pdb_rows.length;
 
-function drawPareto() {{
-  const kc = parseFloat(document.getElementById('s-kceil').value);
-  const ss = parseFloat(document.getElementById('s-sstar').value);
-  const g = parseFloat(document.getElementById('s-gamma').value);
-  document.getElementById('v-kceil').textContent = kc.toFixed(1);
-  document.getElementById('v-sstar').textContent = ss.toFixed(0);
-  document.getElementById('v-gamma').textContent = g.toFixed(2);
-
+function drawP() {{
+  const kc = +document.getElementById('s-kc').value, ss = +document.getElementById('s-ss').value, g = +document.getElementById('s-g').value;
+  document.getElementById('v-kc').textContent = kc.toFixed(1);
+  document.getElementById('v-ss').textContent = ss.toFixed(0);
+  document.getElementById('v-g').textContent = g.toFixed(2);
   const svg = document.getElementById('pareto-svg');
-  const W=520, H=310, ml=48, mr=16, mt=16, mb=34;
-  const xMin=Math.log10(1), xMax=Math.log10(350);
-  const yMin=Math.log10(0.4), yMax=Math.log10(38);
-  const sx = s => ml + (Math.log10(s)-xMin)/(xMax-xMin)*(W-ml-mr);
-  const sy = k => H-mb - (Math.log10(k)-yMin)/(yMax-yMin)*(H-mt-mb);
-
+  const W=520,H=300,ml=44,mr=14,mt=14,mb=30,xmin=0,xmax=Math.log10(350),ymin=Math.log10(0.4),ymax=Math.log10(38);
+  const sx = s => ml+(Math.log10(s)-xmin)/(xmax-xmin)*(W-ml-mr);
+  const sy = k => H-mb-(Math.log10(k)-ymin)/(ymax-ymin)*(H-mt-mb);
   let out = '';
-  [1,3,10,30,100,300].forEach(t => {{
-    const x=sx(t);
-    out += `<line x1="${{x}}" y1="${{mt}}" x2="${{x}}" y2="${{H-mb}}" stroke="#1e293b"/>`;
-    out += `<text x="${{x}}" y="${{H-mb+15}}" fill="#94a3b8" font-size="10" text-anchor="middle">${{t}}</text>`;
-  }});
-  [0.5,1,2,4,10,25].forEach(t => {{
-    const y=sy(t);
-    out += `<line x1="${{ml}}" y1="${{y}}" x2="${{W-mr}}" y2="${{y}}" stroke="#1e293b"/>`;
-    out += `<text x="${{ml-6}}" y="${{y+3}}" fill="#94a3b8" font-size="10" text-anchor="end">${{t}}</text>`;
-  }});
-  out += `<text x="${{W/2}}" y="${{H-5}}" fill="#94a3b8" font-size="11" text-anchor="middle">Specificity S (log scale)</text>`;
-  out += `<text x="13" y="${{H/2}}" fill="#94a3b8" font-size="11" text-anchor="middle" transform="rotate(-90 13 ${{H/2}})">kcat,C (s⁻¹)</text>`;
-
-  // Curve
-  let pts = [];
-  for (let i=0;i<=120;i++) {{
-    const s = Math.pow(10, xMin + (xMax-xMin)*i/120);
-    const k = kc / (1 + Math.pow(s/ss, g));
-    if (k >= 0.4 && k <= 38) pts.push(`${{sx(s).toFixed(1)}},${{sy(k).toFixed(1)}}`);
-  }}
-  out += `<polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="${{pts.join(' ')}}"/>`;
-
-  // Empirical non-dominated points
-  D.pareto_nd.forEach(p => {{
-    out += `<circle cx="${{sx(p.S)}}" cy="${{sy(p.kcat_C)}}" r="4" fill="#94a3b8" stroke="#0f172a"/>`;
-  }});
-  // GWS1B 2025
-  out += `<circle cx="${{sx(10)}}" cy="${{sy(25.8)}}" r="5.5" fill="#ef4444" stroke="#fff"/>`;
-  out += `<text x="${{sx(10)+8}}" y="${{sy(25.8)+4}}" fill="#fca5a5" font-size="9">GWS1B</text>`;
-  // Millennium #4 target
-  const tx = sx(D.benchmarks.target_millennium4.S_CO), ty = sy(D.benchmarks.target_millennium4.kcat_C);
-  out += `<circle cx="${{tx}}" cy="${{ty}}" r="6.5" fill="#facc15" stroke="#000"/>`;
-  out += `<text x="${{tx-6}}" y="${{ty-9}}" fill="#fde047" font-size="9" text-anchor="end">Target (238, 4.1)</text>`;
+  [1,3,10,30,100,300].forEach(t=>{{ out+=`<line x1="${{sx(t)}}" y1="${{mt}}" x2="${{sx(t)}}" y2="${{H-mb}}" stroke="#1e293b"/><text x="${{sx(t)}}" y="${{H-mb+14}}" fill="#94a3b8" font-size="10" text-anchor="middle">${{t}}</text>`; }});
+  [0.5,1,2,4,10,25].forEach(t=>{{ out+=`<line x1="${{ml}}" y1="${{sy(t)}}" x2="${{W-mr}}" y2="${{sy(t)}}" stroke="#1e293b"/><text x="${{ml-5}}" y="${{sy(t)+3}}" fill="#94a3b8" font-size="10" text-anchor="end">${{t}}</text>`; }});
+  let pts=[]; for(let i=0;i<=120;i++){{ const s=Math.pow(10,xmin+(xmax-xmin)*i/120); const k=kc/(1+Math.pow(s/ss,g)); if(k>=0.4&&k<=38) pts.push(`${{sx(s).toFixed(1)}},${{sy(k).toFixed(1)}}`); }}
+  out+=`<polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="${{pts.join(' ')}}"/>`;
+  D.pareto_nd.forEach(p=>{{ out+=`<circle cx="${{sx(p.S)}}" cy="${{sy(p.kcat_C)}}" r="3.8" fill="#94a3b8"/>`; }});
+  out+=`<circle cx="${{sx(10)}}" cy="${{sy(25.8)}}" r="5" fill="#ef4444"/><circle cx="${{sx(238)}}" cy="${{sy(4.1)}}" r="6" fill="#facc15" stroke="#000"/>`;
   svg.innerHTML = out;
-
-  const pred238 = kc / (1 + Math.pow(238/ss, g));
-  const ok = pred238 >= D.benchmarks.target_millennium4.kcat_C;
-  document.getElementById('sim-readout').innerHTML =
-    `Curve k<sub>cat</sub>(238) = <b>${{pred238.toFixed(2)}} s⁻¹</b> · ` +
-    `<span class="pill" style="color:${{ok?'#22c55e':'#f59e0b'}}">${{ok?'Meets target':'Below target'}}</span>`;
 }}
-['s-kceil','s-sstar','s-gamma'].forEach(id => document.getElementById(id).addEventListener('input', drawPareto));
-drawPareto();
+['s-kc','s-ss','s-g'].forEach(id=>document.getElementById(id).addEventListener('input', drawP)); drawP();
 
-const pdbBody = document.querySelector('#pdb-table tbody');
-D.pdb_rows.forEach(r => {{
-  const tr = document.createElement('tr');
-  tr.innerHTML = `<td><b>${{r.pdb}}</b></td><td>${{r.form}}</td><td>${{r.E_mag_MV_cm.toFixed(1)}}</td>`+
-    `<td>${{r.E_par_COO_MV_cm.toFixed(1)}}</td><td>${{r.d_Mg_Ocarb_A.toFixed(2)}}</td><td>${{r.S_CO===null?'—':r.S_CO.toFixed(1)}}</td>`;
-  pdbBody.appendChild(tr);
-}});
-
-function drawSS() {{
-  const k = document.getElementById('sel-pdb').value;
-  const tb = document.querySelector('#ss-table tbody');
-  tb.innerHTML = '';
-  (D.second_shell[k] || []).forEach(r => {{
-    const tr = document.createElement('tr');
-    tr.innerHTML = `<td><code>${{r.label}}</code></td><td>${{r.min_dist_A.toFixed(2)}}</td>`+
-      `<td>${{r.median_orth_score.toFixed(2)}}</td><td>${{r.opp_sign_decoupling?'Opposite':'Same'}}</td>`+
-      `<td>${{(r.top15_stability_frac*100).toFixed(0)}}%</td>`;
-    tb.appendChild(tr);
-  }});
+function drawLeaf() {{
+  const kc = +document.getElementById('s-leaf-kc').value, cc = +document.getElementById('s-leaf-cc').value;
+  document.getElementById('v-leaf-kc').textContent = kc.toFixed(1);
+  document.getElementById('v-leaf-cc').textContent = cc.toFixed(1);
+  const A_ref = 3.0*(cc-250/(2*93.4))/(cc+14*(1+250/500));
+  const A_tgt = 4.1*(cc-250/(2*238))/(cc+kc*(1+250/500));
+  const pct = (A_tgt/A_ref - 1)*100;
+  document.getElementById('leaf-out').innerHTML = `Net leaf gain vs Spinach C3: <b style="color:${{pct>=0?'#22c55e':'#f59e0b'}}">${{pct>=0?'+':''}}${{pct.toFixed(1)}}%</b>`;
 }}
-document.getElementById('sel-pdb').addEventListener('change', drawSS);
-drawSS();
+['s-leaf-kc','s-leaf-cc'].forEach(id=>document.getElementById(id).addEventListener('input', drawLeaf)); drawLeaf();
 
-const kieBody = document.querySelector('#kie-table tbody');
-D.kie.slice(0, 12).forEach(r => {{
-  const tr = document.createElement('tr');
-  tr.innerHTML = `<td>${{r.species}}</td><td>${{r.S_CO==null?'—':Number(r.S_CO).toFixed(1)}}</td>`+
-    `<td>${{r.kcat_C==null?'—':Number(r.kcat_C).toFixed(1)}}</td><td>${{Number(r.d13C_permil).toFixed(1)}}</td>`;
-  kieBody.appendChild(tr);
-}});
-document.getElementById('mut-box').innerHTML =
-  `<b>Lab mutant quadrants:</b> ` + Object.entries(D.mut_quads).map(([k,v]) => `${{k}}: <b>${{v}}</b>`).join(' · ');
+const dtb = document.querySelector('#dms-table tbody');
+Object.entries(D.dms_shells).forEach(([sh,v])=>{{ dtb.innerHTML += `<tr><td>${{sh}}</td><td>${{v.n_mutants}}</td><td>${{v.fitness_median.toFixed(3)}}</td><td>${{(v.frac_q1_vmax_km*100).toFixed(1)}}%</td></tr>`; }});
+
+function drawBP() {{
+  const k = document.getElementById('sel-bp').value;
+  const tb = document.querySelector('#bp-table tbody'); tb.innerHTML = '';
+  (D.blueprints[k].doubles||[]).forEach(d=>{{ tb.innerHTML += `<tr><td><code>${{d.pair}}</code></td><td>${{d.additive_ddG_S_gain_kJ.toFixed(2)}}</td><td>${{d.additive_ddG_k_gain_kJ.toFixed(2)}}</td><td>${{d.net_dPhi_C2_kJ_mol.toFixed(1)}}</td></tr>`; }});
+}}
+document.getElementById('sel-bp').addEventListener('change', drawBP); drawBP();
+
+const ptb = document.querySelector('#pdb-table tbody');
+D.pdb_rows.forEach(r=>{{ ptb.innerHTML += `<tr><td><b>${{r.pdb}}</b></td><td>${{r.form}}</td><td>${{r.E_mag_MV_cm.toFixed(1)}}</td><td>${{r.E_par_COO_MV_cm.toFixed(1)}}</td><td>${{r.S_CO===null?'—':r.S_CO.toFixed(1)}}</td></tr>`; }});
 </script>
 </body>
 </html>
 """
     OUT.write_text(html, encoding="utf-8")
-    print(f"Offline explorer written: {OUT} ({OUT.stat().st_size/1024:.1f} KiB)")
+    print(f"v2 Offline explorer written: {OUT} ({OUT.stat().st_size/1024:.1f} KiB)")
 
 
 if __name__ == "__main__":

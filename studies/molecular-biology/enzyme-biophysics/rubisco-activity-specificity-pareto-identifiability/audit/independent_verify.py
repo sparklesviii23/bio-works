@@ -134,7 +134,7 @@ def main() -> int:
     pdf = ROOT / "paper" / "rubisco_activity_specificity_pareto.pdf"
     if not pdf.exists() or pdf.stat().st_size < 10_000:
         issues.append("Missing or empty compiled PDF paper/rubisco_activity_specificity_pareto.pdf")
-    for i in range(1, 6):
+    for i in range(1, 9):
         if not list((ROOT / "figures").glob(f"F{i}_*.svg")):
             issues.append(f"Missing SVG figure F{i}")
         if not list((ROOT / "figures").glob(f"F{i}_*.pdf")):

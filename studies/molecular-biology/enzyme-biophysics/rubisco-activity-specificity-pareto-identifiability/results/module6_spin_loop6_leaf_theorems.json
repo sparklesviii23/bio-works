@@ -1,0 +1,208 @@
+{
+  "module": "module6_spin_loop6_leaf_theorems",
+  "theorem_6_spin_marcus_decoupling": {
+    "symbolic_residual_covar_slope": "0",
+    "symbolic_residual_dlnO_dE_coo": "0",
+    "symbolic_residual_dlnS_dE_coo": "0",
+    "symbolic_residual_dlnO_dG_coo": "0",
+    "covar_slope_formula": "d(ln k_on,O)/d(ln k_on,C)|_monopole = -e*(lam + dG_ET0 + e*Phi) / (2*lam*q_TS)",
+    "dipole_selectivity_formula": "d(ln S_C/O)/d(E_par_COO)|_Phi = dmu_TS / RT",
+    "numeric_draws": 500,
+    "frac_positive_covar_normal_region": 1.0,
+    "max_fd_rel_err": 1.9442886181164459e-10,
+    "illustrative_formI_slope": 0.9166666666666666,
+    "note": "In the Marcus normal region (lam + dG_ET > 0) with developing negative charge q_TS < 0, monopole potential shifts co-vary k_on,O and k_on,C positively (matching Form I empirical r=+0.936). Pure dipole/quadrupole shifts at constant Phi leave k_on,O untouched to first order."
+  },
+  "theorem_7_loop6_gating": {
+    "symbolic_residual_dln_k": "0",
+    "symbolic_residual_dln_S": "0",
+    "dln_k_dlnK_formula": "-(K_close * k_chem / k_open0) / (1 + K_close * k_chem / k_open0)",
+    "dln_S_dlnK_formula": "K_close * rho_C * (S_cl - S_op) / [(S_op + K_close*rho_C*S_cl)*(1 + K_close*rho_C)]",
+    "numeric_draws": 500,
+    "violations": 0,
+    "median_tradeoff_slope_gamma_loop": 1.3942379320836307,
+    "gamma_loop_p05_p95": [
+      0.0062907221512827185,
+      113.94219086373315
+    ],
+    "note": "Distal hinge mutations (>15 A from the catalytic center) shift K_close = exp(-dG_loop/RT), moving enzymes smoothly along a dynamic activity-specificity Pareto curve even with identical active-site chemical barriers."
+  },
+  "theorem_8_farquhar_leaf_bound": {
+    "symbolic_residual_KC_max": "0",
+    "KC_max_formula": "KC_max = [Cc / (1 + Oc/KO)] * [kcat*(Cc - Oc/(2*S)) / A_ref - 1]",
+    "deterministic_spinach_check": {
+      "Cc_uM": 8.0,
+      "Oc_uM": 250.0,
+      "A_spinach_s1": 0.6891383002289004,
+      "KC_max_to_beat_spinach_uM": 24.313970306862704
+    },
+    "mc_draws": 500,
+    "target_enzyme": {
+      "kcat_C": 4.1,
+      "S_CO": 238.0
+    },
+    "by_reference": {
+      "Spinacia_oleracea_C3": {
+        "ref_params": {
+          "kcat": 3.0,
+          "KC": 14.0,
+          "KO": 500.0,
+          "S": 93.4
+        },
+        "A_ref_median_s1": 0.6863748929218263,
+        "KC_max_median_uM": 24.397599632526784,
+        "KC_max_p05_p95_uM": [
+          23.952483199497262,
+          24.979829099053678
+        ],
+        "target_gains_by_KC": {
+          "KC_6_6_Gp": {
+            "median_pct_gain": 148.63884938549683,
+            "p05_p95_pct_gain": [
+              131.12589073812552,
+              176.1445999407766
+            ],
+            "frac_beats_ref": 1.0
+          },
+          "KC_12_C3": {
+            "median_pct_gain": 71.07368021453081,
+            "p05_p95_pct_gain": [
+              65.16000912152799,
+              82.07824681452463
+            ],
+            "frac_beats_ref": 1.0
+          },
+          "KC_31_6_Maize": {
+            "median_pct_gain": -19.436936253315842,
+            "p05_p95_pct_gain": [
+              -20.728498515737275,
+              -18.43089304748928
+            ],
+            "frac_beats_ref": 0.0
+          }
+        }
+      },
+      "Oryza_sativa_C3": {
+        "ref_params": {
+          "kcat": 2.9,
+          "KC": 10.0,
+          "KO": 350.0,
+          "S": 101.0
+        },
+        "A_ref_median_s1": 0.7744297713041687,
+        "KC_max_median_uM": 18.324147668580764,
+        "KC_max_p05_p95_uM": [
+          17.951063728969515,
+          18.616662803363777
+        ],
+        "target_gains_by_KC": {
+          "KC_6_6_Gp": {
+            "median_pct_gain": 103.5528481469996,
+            "p05_p95_pct_gain": [
+              93.61201087212193,
+              119.2088870636538
+            ],
+            "frac_beats_ref": 1.0
+          },
+          "KC_12_C3": {
+            "median_pct_gain": 37.47319819288699,
+            "p05_p95_pct_gain": [
+              35.28294463122959,
+              42.119494003781604
+            ],
+            "frac_beats_ref": 1.0
+          },
+          "KC_31_6_Maize": {
+            "median_pct_gain": -36.807705049309234,
+            "p05_p95_pct_gain": [
+              -38.56785999246214,
+              -34.51937293393401
+            ],
+            "frac_beats_ref": 0.0
+          }
+        }
+      },
+      "Galdieria_partita_ID": {
+        "ref_params": {
+          "kcat": 1.6,
+          "KC": 6.6,
+          "KO": 374.0,
+          "S": 238.0
+        },
+        "A_ref_median_s1": 0.6273904629627112,
+        "KC_max_median_uM": 24.344565872754664,
+        "KC_max_p05_p95_uM": [
+          22.22304519103401,
+          26.745040133138495
+        ],
+        "target_gains_by_KC": {
+          "KC_6_6_Gp": {
+            "median_pct_gain": 156.24999999999994,
+            "p05_p95_pct_gain": [
+              156.24999999999991,
+              156.25
+            ],
+            "frac_beats_ref": 1.0
+          },
+          "KC_12_C3": {
+            "median_pct_gain": 73.67021225386041,
+            "p05_p95_pct_gain": [
+              66.38880149641956,
+              80.6055480825938
+            ],
+            "frac_beats_ref": 1.0
+          },
+          "KC_31_6_Maize": {
+            "median_pct_gain": -19.956349291669646,
+            "p05_p95_pct_gain": [
+              -26.7922580058632,
+              -12.812367861954977
+            ],
+            "frac_beats_ref": 0.0
+          }
+        }
+      },
+      "Zea_mays_C4_at_C3_Cc": {
+        "ref_params": {
+          "kcat": 4.1,
+          "KC": 31.6,
+          "KO": 610.0,
+          "S": 78.3
+        },
+        "A_ref_median_s1": 0.49576632209456983,
+        "KC_max_median_uM": 37.816169549360964,
+        "KC_max_p05_p95_uM": [
+          36.42932915776613,
+          40.7013076307813
+        ],
+        "target_gains_by_KC": {
+          "KC_6_6_Gp": {
+            "median_pct_gain": 254.76916793169121,
+            "p05_p95_pct_gain": [
+              214.79307137095267,
+              319.0158605834244
+            ],
+            "frac_beats_ref": 1.0
+          },
+          "KC_12_C3": {
+            "median_pct_gain": 145.9874411503567,
+            "p05_p95_pct_gain": [
+              126.91465314194262,
+              178.76002595933068
+            ],
+            "frac_beats_ref": 1.0
+          },
+          "KC_31_6_Maize": {
+            "median_pct_gain": 16.696952019137903,
+            "p05_p95_pct_gain": [
+              12.403120085492874,
+              25.556647477576007
+            ],
+            "frac_beats_ref": 1.0
+          }
+        }
+      }
+    },
+    "critical_insight": "Meeting Millennium Problem #4 (S=238, kcat=4.1) does NOT guarantee higher C3 leaf flux if K_C degrades to maize levels (31.6 uM); leaf-level advantage over C3 spinach requires keeping K_C below KC_max (~24 uM median) \u2014 highlighting a 3D Pareto constraint (kcat, S, K_C)."
+  }
+}
