@@ -1,0 +1,134 @@
+{
+  "module": "module1_symbolic_theorems",
+  "n_theorems": 12,
+  "n_draws_per_theorem": 500,
+  "total_mc_evaluations": 6000,
+  "all_symbolic_residuals_zero": true,
+  "total_mc_violations": 0,
+  "lean_formalization_file": "formal/NitrogenaseRatchetBounds.lean",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "theorems": [
+    {
+      "id": "T1",
+      "name": "9-State Thorneley-Lowe CTMC Triple-Product & Microscopic 16+4w ATP Factorization",
+      "lean_theorem": "thorneley_lowe_triple_product / thorneley_lowe_microscopic_atp",
+      "exact_expression": "J_H2 / J_N2 = (1 + a)*(1 + b)*(1 + c); ATP_per_N2 = 12 + 4*(1 + a)*(1 + b)*(1 + c)",
+      "symbolic_residual_zero": true,
+      "n_mc_draws": 500,
+      "mc_violations": 0,
+      "max_relative_error": 6.1399925736339936e-15
+    },
+    {
+      "id": "T2",
+      "name": "Hyperbaric p_N2 Simpson-Burris Floor & Exact Michaelis-Menten Electron-Allocation Identity",
+      "lean_theorem": "simpson_burris_hyperbaric_floor / simpson_burris_strict_early_leak",
+      "exact_expression": "lim_{p_N2->oo} J_H2/J_N2 = (1+a)*(1+b) >= 1; f_NH3(p_N2) = f_max * p_N2 / (K_m_app + p_N2)",
+      "symbolic_residual_zero": true,
+      "n_mc_draws": 500,
+      "mc_violations": 0,
+      "max_relative_error": 4.96149468442668e-16
+    },
+    {
+      "id": "T3",
+      "name": "Super-Additive Multilinear Isozyme Waste Amplification (MoFe -> VFe -> FeFe)",
+      "lean_theorem": "isozyme_waste_superadditivity",
+      "exact_expression": "ATP_per_N2 - 16 = 4*(a + b + c) + 4*(a*b + a*c + b*c + a*b*c) > 4*(a + b + c)",
+      "symbolic_residual_zero": true,
+      "n_mc_draws": 500,
+      "mc_violations": 0,
+      "max_relative_error": 0.0
+    },
+    {
+      "id": "T4",
+      "name": "Selective H2 Competitive Inhibition, E2-Substrate Invariance & 2:1 N2-Gated HD Formation",
+      "lean_theorem": "selective_h2_inhibition_and_hd_stoichiometry",
+      "exact_expression": "d(J_H2/J_N2)/dp_H2 = (1+a)(1+b)*k_L4*k_rev/(k_re*p_N2*k_e) > 0; d(f_C2H4)/dp_H2 = 0; J_HD(p_N2=0) = 0",
+      "symbolic_residual_zero": true,
+      "n_mc_draws": 500,
+      "mc_violations": 0,
+      "max_relative_error": 0.0
+    },
+    {
+      "id": "T5",
+      "name": "Constant-Charge Reductive-Elimination Thermodynamic Trigger",
+      "lean_theorem": "coupled_reductive_elimination_trigger",
+      "exact_expression": "DeltaG_coupled = DeltaG_direct + DeltaG_HH < 0 <=> gamma_HH > 1 / K_direct",
+      "symbolic_residual_zero": true,
+      "n_mc_draws": 500,
+      "mc_violations": 0,
+      "max_relative_error": 0.0
+    },
+    {
+      "id": "T6",
+      "name": "Aerobic Passive-Membrane Gas-Selectivity Impossibility Bound (Conductance-G Invariant)",
+      "lean_theorem": "aerobic_passive_membrane_impossibility",
+      "exact_expression": "V_resp - kappa*((O_ext-O_crit)/N_ext)*J_fix = G*kappa*(O_crit-O_in) + G*kappa*(O_ext-O_crit)*N_in/N_ext >= 0",
+      "symbolic_residual_zero": true,
+      "n_mc_draws": 500,
+      "mc_violations": 0,
+      "max_relative_error": 0.0
+    },
+    {
+      "id": "T7",
+      "name": "3D Spherical Reaction-Diffusion Thiele-Biot O2-Depletion Exact Solution",
+      "lean_theorem": "SymPy_PDE_extension_of_T6",
+      "exact_expression": "O(0)/O_ext = Bi*phi / [phi*cosh(phi) + (Bi-1)*sinh(phi)]; unarmored phi_crit(0.1/250 uM) = 10.9066 (Da = 118.953)",
+      "symbolic_residual_zero": true,
+      "n_mc_draws": 500,
+      "mc_violations": 0,
+      "max_relative_error": 0.0,
+      "phi_crit_unarmored_air_to_100nM": 10.9066,
+      "damkohler_crit_unarmored": 118.953
+    },
+    {
+      "id": "T8",
+      "name": "Respiratory ATP-Coupling Self-Powering Threshold vs. Uncoupled Plastid Scavenging",
+      "lean_theorem": "respiratory_atp_coupling_feasibility",
+      "exact_expression": "ATP_net <= 0 <=> V_resp/J_fix >= (6 + 2*r_H2)/po_scav; total e-/N2 at threshold = (6 + 2*r_H2)*(1 + 4/po_scav)",
+      "symbolic_residual_zero": true,
+      "n_mc_draws": 500,
+      "mc_violations": 0,
+      "max_relative_error": 0.0
+    },
+    {
+      "id": "T9",
+      "name": "FeSII Conformational Switch Steady-State Resynthesis Ceiling & Burst-Recovery Bifurcation",
+      "lean_theorem": "fesii_shethna_switch_duty_cycle_bound",
+      "exact_expression": "J_ceil - J_eff(phi) = k_cat*k_syn*k_deg / [k_ox*O_b*(k_deg+(1-phi)*k_ox*O_b)] > 0; Y(phi)-Y(0) = k_cat*phi*T_b*(k_ox*O_b*T_rec - 1)",
+      "symbolic_residual_zero": true,
+      "n_mc_draws": 500,
+      "mc_violations": 0,
+      "max_relative_error": 0.0
+    },
+    {
+      "id": "T10",
+      "name": "Nucleotide- and FeSII-Gated [4Fe-4S]-to-P-Cluster Marcus Tunneling Attenuation",
+      "lean_theorem": "SymPy_Marcus_ET_extension",
+      "exact_expression": "ln(k_ET(R_on) / k_ET(R_off)) = beta_ET * (R_off - R_on)",
+      "symbolic_residual_zero": true,
+      "n_mc_draws": 500,
+      "mc_violations": 0,
+      "max_relative_error": 0.0
+    },
+    {
+      "id": "T11",
+      "name": "Sequential NifU/S-NifB-NifEN Biogenesis Weakest-Link Bound & Compact Archaeal NifB Rescue",
+      "lean_theorem": "nifb_sequential_maturation_pipeline_yield / archaeal_nifb_pipeline_dominance",
+      "exact_expression": "Y_tot = prod_i k_mat,i/(k_mat,i + k_ox,i*O_in) <= min_i Y_i; Y_3(meso) < Y_3(arch) < Y_2(arch, NifEN-bypass)",
+      "symbolic_residual_zero": true,
+      "n_mc_draws": 500,
+      "mc_violations": 0,
+      "max_relative_error": 0.0
+    },
+    {
+      "id": "T12",
+      "name": "Coupled Mitochondrial [Fe-S] Supply & NifB Radical-SAM Steady-State Holoenzyme Ceiling",
+      "lean_theorem": "mitochondrial_holoenzyme_steady_state_threshold",
+      "exact_expression": "J_FeS >= J_req*(k_deg + k_ox,DK*O_in)/(k_cat*Y_tot); O_in,max <= (k_mat,B/k_ox,B)*(k_cat*J_FeS/(J_req*k_deg) - 1)",
+      "symbolic_residual_zero": true,
+      "n_mc_draws": 500,
+      "mc_violations": 0,
+      "max_relative_error": 0.0
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "module": "module1_symbolic_theorems",
+  "epistemic_tag": "[CONDITIONAL MATH]",
+  "sympy_version": "1.14.0",
+  "n_theorems": 12,
+  "total_numerical_draws": 6000,
+  "all_symbolic_residuals_zero": true,
+  "max_numerical_error_overall": 7.516236522064901e-10,
+  "identifiability_design_comparison": {
+    "single_background_full_titration": {
+      "observables": "p_bound(L_1..L_K) across arbitrary K >= 1 ligand concentrations",
+      "jacobian_rank": 1,
+      "parameter_dim": 2,
+      "identifiable": false,
+      "gauge_invariant": "Kd_app = Kd * (1 + x), B_max = 1"
+    },
+    "two_background_thermometer_binding_only": {
+      "observables": "Kd_app fold-changes (r0, r1) in backgrounds x0 and alpha_bg * x0 (alpha_bg != 1)",
+      "jacobian_rank": 2,
+      "parameter_dim": 2,
+      "identifiable": true,
+      "det_J": "beta * (alpha_bg - 1) * x0 / ((1 + x0) * (1 + alpha_bg * x0))"
+    },
+    "dual_readout_abundance_plus_binding": {
+      "observables": "(p_fold, p_bound) at a single concentration L > 0",
+      "jacobian_rank": 2,
+      "parameter_dim": 2,
+      "identifiable": true,
+      "det_J": "-L / ((1 + x) * (L + Kd * (1 + x))^2)"
+    }
+  },
+  "theorems": [
+    {
+      "id": "T1",
+      "name": "Full-Titration 3-State Folding-Binding Gauge Non-Identifiability & Fisher Rank-1 Collapse",
+      "symbolic_residual": "0",
+      "residual_is_zero": true,
+      "jacobian_rank_single_background_titration": 1,
+      "parameter_dimension": 2,
+      "bmax_invariant": 1,
+      "n_random_draws": 500,
+      "max_numerical_error": 2.220446049250313e-16
+    },
+    {
+      "id": "T2",
+      "name": "Universal Positivity of Apparent Double-Mutant Coupling Under Independent Folding Destabilization",
+      "symbolic_residual": "0",
+      "residual_is_zero": true,
+      "all_draws_omega_gt_one": true,
+      "min_omega_fold_observed": 1.0000851120119192,
+      "sign_inversions_observed": 0,
+      "n_random_draws": 500,
+      "max_numerical_error": 8.881784197001252e-16
+    },
+    {
+      "id": "T3",
+      "name": "Orthosteric x Folding Cross-Cycle Multiplicative Independence",
+      "symbolic_residual": "0",
+      "residual_is_zero": true,
+      "n_random_draws": 500,
+      "max_numerical_error": 4.440892098500626e-16
+    },
+    {
+      "id": "T4",
+      "name": "Exact Degree-4 MWC Conformational Allostery Sign-Inversion Factorization",
+      "symbolic_residual": "0",
+      "residual_is_zero": true,
+      "L2_coefficient": "0",
+      "L4_coefficient": "0",
+      "n_random_draws": 500,
+      "max_numerical_error": 1.4006760285193403e-12
+    },
+    {
+      "id": "T5",
+      "name": "Binding-Only Allostery vs. Unfolding Sign-Separation Criterion",
+      "symbolic_residual": "0",
+      "residual_is_zero": true,
+      "subcritical_all_gt_one": true,
+      "supercritical_all_lt_one": true,
+      "n_random_draws": 500,
+      "max_numerical_error": 6.661338147750939e-16
+    },
+    {
+      "id": "T6",
+      "name": "MWC Fold-Change Dynamic-Range Ceiling & Switching-Amplitude Supremum",
+      "symbolic_residual": "0",
+      "residual_is_zero": true,
+      "all_draws_within_fold_ceiling": true,
+      "all_draws_within_amp_supremum": true,
+      "n_random_draws": 500,
+      "max_numerical_error": 3.3306690738754696e-16
+    },
+    {
+      "id": "T7",
+      "name": "Dual-Readout Abundance + Binding Full-Rank Jacobian & Microscopic Allostery Rescue",
+      "symbolic_residual": "0",
+      "residual_is_zero": true,
+      "jacobian_rank_dual_readout": 2,
+      "jacobian_determinant_formula": "-L / ((1 + x) * (L + Kd * (1 + x))^2)",
+      "n_random_draws": 500,
+      "max_numerical_error": 3.910984945691992e-14
+    },
+    {
+      "id": "T8",
+      "name": "Two-Background Thermodynamic Thermometer Full-Rank Jacobian & Exact Deconvolution",
+      "symbolic_residual": "0",
+      "residual_is_zero": true,
+      "jacobian_rank_two_background": 2,
+      "jacobian_determinant_formula": "beta * (alpha_bg - 1) * x0 / ((1 + x0) * (1 + alpha_bg * x0))",
+      "n_random_draws": 500,
+      "max_numerical_error": 6.266513845733622e-14
+    },
+    {
+      "id": "T9",
+      "name": "Rubin-Changeux Multi-Subunit MWC Hill Coefficient Global Supremum (n = 2, 3, 4)",
+      "symbolic_residual": "0",
+      "residual_is_zero": true,
+      "formula_nH_max": "1 + (n - 1) * ((1 - sqrt(c)) / (1 + sqrt(c)))^2",
+      "all_random_points_bounded_by_supremum": true,
+      "n_random_draws": 500,
+      "max_numerical_error": 7.516236522064901e-10
+    },
+    {
+      "id": "T10",
+      "name": "Single-Concentration DMS Occupancy Epistasis Cliff-to-Floor Arch Factorization",
+      "symbolic_residual": "0",
+      "residual_is_zero": true,
+      "plateau_cliff_negative_count": 183,
+      "unfolded_floor_positive_count": 317,
+      "n_random_draws": 500,
+      "max_numerical_error": 3.608224830031759e-16
+    },
+    {
+      "id": "T11",
+      "name": "Series-Spring Strain-Coupling vs. Surface-Loop Excursion Paradox (Lean Thm 10)",
+      "symbolic_residual": "0",
+      "residual_is_zero": true,
+      "all_draws_stiffer_strut_higher_energy": true,
+      "all_draws_stiffer_strut_lower_compliance": true,
+      "n_random_draws": 500,
+      "max_numerical_error": 7.66053886991358e-15
+    },
+    {
+      "id": "T12",
+      "name": "Parallel Surface-Loop Redundancy vs. Buried Bottleneck Conductance Sensitivity (Lean Thm 11)",
+      "symbolic_residual": "0",
+      "residual_is_zero": true,
+      "all_draws_bottleneck_dominates_loop": true,
+      "n_random_draws": 500,
+      "max_numerical_error": 1.1102230246251565e-15
+    }
+  ]
+}

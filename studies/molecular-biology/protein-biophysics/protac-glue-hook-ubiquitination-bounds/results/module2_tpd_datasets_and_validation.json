@@ -1,0 +1,6354 @@
+{
+  "module": "module2_tpd_datasets_and_validation",
+  "total_observed_quantitative_rows": 63267,
+  "cache_manifest": [
+    {
+      "filename": "protacdb_full.csv",
+      "url": "http://cadd.zju.edu.cn/protacdb/statics/binaryDownload/csv/protac/protac.csv",
+      "bytes": 10990165,
+      "sha256": "55def71491f650c071ac05c1826a38bc05f63f1d68bb6eab7b272fe022c5149e"
+    },
+    {
+      "filename": "protacdb4_decomposed.csv",
+      "url": "https://raw.githubusercontent.com/Yashigit27/PROTAC-degradation-prediction-regression-model/HEAD/data/04_decomposed_ok.csv",
+      "bytes": 3704616,
+      "sha256": "cf5b09bf08d16219e2fbfcda8ec29fb8091f01ac7f1fb6b4903057b2cda36a5c"
+    },
+    {
+      "filename": "fischerlab_PXD072306_esf492_crbn_glues.csv",
+      "url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/08/PXD072306/ip-esf_492_esf4_20241224_psms_filt_submit.csv",
+      "bytes": 2574681,
+      "sha256": "12e20d6c56c30e185e7c9fcfb0eddcb0668503853a0d6686d6fdaa4e98fa668d"
+    },
+    {
+      "filename": "fischerlab_PXD072306_esf251_crbn_glues.csv",
+      "url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/08/PXD072306/ip-esf_251_esf4_4112-4115-1_4160-4207_diann_directdia_RTdep_20230303_psms_filt_submit.csv",
+      "bytes": 4117413,
+      "sha256": "b0107a0558b744635986651b2135dc9a719ac6b670a6740d8cf0c0cff40086f9"
+    },
+    {
+      "filename": "pride_PXD084368_ash2l_protac_pg_matrix.tsv",
+      "url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD084368/report.pg_matrix_PhBus_ASH2L.tsv",
+      "bytes": 2183886,
+      "sha256": "3d8ce266c351653af64ed678bd863c722a1c7419110601708aab79119f68afd1"
+    },
+    {
+      "filename": "pride_PXD084368_sdrf.tsv",
+      "url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2026/12/PXD084368/PXD084368_community_annotated.sdrf.tsv",
+      "bytes": 12886,
+      "sha256": "178e70a2954fd221a077895ea2f33c44f426ccd11c7599a7d0b8f99eef8ea3a8"
+    }
+  ],
+  "protacdb_overview": {
+    "total_records": 15502,
+    "unique_targets_uniprot": 423,
+    "unique_e3_ligases": 23,
+    "n_dc50_numeric": 2599,
+    "n_dmax_numeric": 1768,
+    "n_kd_target_numeric": 486,
+    "n_kd_e3_numeric": 283,
+    "n_kd_ternary_numeric": 182,
+    "n_alpha_cooperativity_paired": 164,
+    "n_ternary_t_half_numeric": 38
+  },
+  "correlations_testing_theorems_2_and_6": {
+    "log10_DC50_vs_log10_Kd_target_exact": {
+      "n": 179,
+      "spearman_rho": 0.3720798358689654,
+      "spearman_p": 2.919717556991845e-07,
+      "pearson_r": 0.35535982789711384,
+      "pearson_p": 1.0535801379095326e-06
+    },
+    "log10_DC50_vs_log10_binary_affinity_target_all": {
+      "n": 638,
+      "spearman_rho": 0.42375534509297563,
+      "spearman_p": 3.4301520389582855e-29,
+      "pearson_r": 0.4209509469104762,
+      "pearson_p": 8.636470014314342e-29
+    },
+    "Dmax_vs_log10_Kd_target_exact": {
+      "n": 84,
+      "spearman_rho": -0.15591011486135414,
+      "spearman_p": 0.1567153767833764,
+      "pearson_r": -0.048124540007790595,
+      "pearson_p": 0.6637716274083849
+    },
+    "Dmax_vs_log10_binary_affinity_target_all": {
+      "n": 404,
+      "spearman_rho": -0.3640983468019343,
+      "spearman_p": 4.139331541749705e-14,
+      "pearson_r": -0.3029424803380946,
+      "pearson_p": 5.071139270636467e-10
+    },
+    "log10_DC50_vs_log10_Kd_E3_exact": {
+      "n": 117,
+      "spearman_rho": 0.4158914853733917,
+      "spearman_p": 3.1118843375073326e-06,
+      "pearson_r": 0.42616102596452504,
+      "pearson_p": 1.6626963347196072e-06
+    },
+    "log10_DC50_vs_log10_Kd_ternary": {
+      "n": 69,
+      "spearman_rho": 0.4244107439340262,
+      "spearman_p": 0.00027859328225361517,
+      "pearson_r": 0.4699423288069107,
+      "pearson_p": 4.620238713374335e-05
+    },
+    "Dmax_vs_log10_Kd_ternary": {
+      "n": 54,
+      "spearman_rho": -0.24366289065226682,
+      "spearman_p": 0.07581206413413724,
+      "pearson_r": -0.1715978965200937,
+      "pearson_p": 0.21471527779942778
+    },
+    "log10_DC50_vs_log10_alpha_cooperativity": {
+      "n": 55,
+      "spearman_rho": -0.2061762691193421,
+      "spearman_p": 0.13099203894575476,
+      "pearson_r": -0.23189497511949766,
+      "pearson_p": 0.08845839994624585
+    },
+    "Dmax_vs_log10_alpha_cooperativity": {
+      "n": 40,
+      "spearman_rho": 0.09740534471780958,
+      "spearman_p": 0.5498830669576006,
+      "pearson_r": -0.04493532714075995,
+      "pearson_p": 0.783067976665552
+    },
+    "log10_DC50_vs_log10_ternary_t_half_s": {
+      "n": 22,
+      "spearman_rho": -0.6088675758186842,
+      "spearman_p": 0.002635804419195043,
+      "pearson_r": -0.5585216648292619,
+      "pearson_p": 0.006899200234618026
+    },
+    "Dmax_vs_log10_ternary_t_half_s": {
+      "n": 21,
+      "spearman_rho": 0.4915373958674074,
+      "spearman_p": 0.023633449483457362,
+      "pearson_r": 0.43378076908160684,
+      "pearson_p": 0.049458996745469934
+    },
+    "log10_DC50_vs_log10_geom_mean_d_star": {
+      "n": 263,
+      "spearman_rho": 0.49849380756620776,
+      "spearman_p": 6.30541245299589e-18,
+      "pearson_r": 0.5300534188335462,
+      "pearson_p": 1.8676453185110224e-20
+    }
+  },
+  "e3_family_stratification": {
+    "CRBN": {
+      "n_records": 10862,
+      "n_dc50": 1892,
+      "median_dc50_nM": 17.999999999999996,
+      "iqr_dc50_nM": [
+        2.7075,
+        100.00000000000004
+      ],
+      "median_dmax_pct": 86.0,
+      "median_MW_Da": 843.921,
+      "median_TPSA_A2": 195.35,
+      "median_XLogP3": 4.74,
+      "median_RotBonds": 15.0
+    },
+    "Covalent_E3": {
+      "n_records": 144,
+      "n_dc50": 12,
+      "median_dc50_nM": 603.1999999999999,
+      "iqr_dc50_nM": [
+        249.73644430717414,
+        1224.9999999999995
+      ],
+      "median_dmax_pct": 80.5,
+      "median_MW_Da": 898.458,
+      "median_TPSA_A2": 167.29,
+      "median_XLogP3": 6.24,
+      "median_RotBonds": 18.0
+    },
+    "IAP_family": {
+      "n_records": 281,
+      "n_dc50": 42,
+      "median_dc50_nM": 81.00000000000001,
+      "iqr_dc50_nM": [
+        5.674999999999999,
+        4925.000000000002
+      ],
+      "median_dmax_pct": 84.6,
+      "median_MW_Da": 1073.375,
+      "median_TPSA_A2": 224.22,
+      "median_XLogP3": 4.64,
+      "median_RotBonds": 25.0
+    },
+    "MDM2": {
+      "n_records": 87,
+      "n_dc50": 6,
+      "median_dc50_nM": 636.8999999999997,
+      "iqr_dc50_nM": [
+        123.7,
+        2177.0
+      ],
+      "median_dmax_pct": 94.0,
+      "median_MW_Da": 1233.639,
+      "median_TPSA_A2": 216.79,
+      "median_XLogP3": 6.0,
+      "median_RotBonds": 23.0
+    },
+    "Other_E3": {
+      "n_records": 181,
+      "n_dc50": 14,
+      "median_dc50_nM": 95.99999999999997,
+      "iqr_dc50_nM": [
+        15.0,
+        431.8276361050479
+      ],
+      "median_dmax_pct": 80.0,
+      "median_MW_Da": 858.418,
+      "median_TPSA_A2": 162.16,
+      "median_XLogP3": 5.82,
+      "median_RotBonds": 15.0
+    },
+    "VHL": {
+      "n_records": 3947,
+      "n_dc50": 633,
+      "median_dc50_nM": 57.86,
+      "iqr_dc50_nM": [
+        9.500000000000002,
+        315.0
+      ],
+      "median_dmax_pct": 82.0,
+      "median_MW_Da": 1039.256,
+      "median_TPSA_A2": 217.31,
+      "median_XLogP3": 4.96,
+      "median_RotBonds": 21.0
+    }
+  },
+  "permeability_and_efflux_gating": {
+    "n_caco2_a2b": 72,
+    "median_caco2_a2b_nm_s": 0.07,
+    "iqr_caco2_a2b_nm_s": [
+      0.0575,
+      1.825
+    ],
+    "n_caco2_efflux_paired": 57,
+    "median_caco2_efflux_ratio_B2A_over_A2B": 9.363636363636363,
+    "frac_efflux_gt_2": 0.5964912280701754,
+    "n_pampa": 19,
+    "median_pampa_nm_s": 0.07999999999999999,
+    "frac_beyond_Ro5_MW_gt_700": 0.9378789833569862,
+    "frac_TPSA_gt_140": 0.9177525480583151
+  },
+  "paired_ternary_biophysical_benchmarks": [
+    {
+      "compound_id": "1",
+      "name": "PROTACDB_1",
+      "target": "BRD9",
+      "e3_ligase": "VHL",
+      "Kp_nM": 15.0,
+      "Ke_nM": 28.14249455894058,
+      "Kd_ternary_nM": 84.58132181516201,
+      "alpha": 0.3327270602419903,
+      "d_star_sqrt_KpKe_nM": 20.545983023065816,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 3.464050443802776,
+      "theoretical_fwhm_d_high_nM": 121.86237620740104,
+      "theoretical_fwhm_ratio": 35.17915751643113,
+      "doi": "10.1021/acs.jmedchem.8b01413"
+    },
+    {
+      "compound_id": "11",
+      "name": "PROTACDB_11",
+      "target": "BRD9",
+      "e3_ligase": "VHL",
+      "Kp_nM": 8.8,
+      "Ke_nM": 78.03845206050673,
+      "Kd_ternary_nM": 70.56911505750938,
+      "alpha": 1.1058442775839021,
+      "d_star_sqrt_KpKe_nM": 26.205693620518026,
+      "dc50_nM": 559.9999999999999,
+      "dmax_pct": 80.0,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 3.6526980105341806,
+      "theoretical_fwhm_d_high_nM": 188.0085285320447,
+      "theoretical_fwhm_ratio": 51.47113941252149,
+      "doi": "10.1021/acs.jmedchem.8b01413"
+    },
+    {
+      "compound_id": "22",
+      "name": "VZ185",
+      "target": "BRD9",
+      "e3_ligase": "VHL",
+      "Kp_nM": 5.1,
+      "Ke_nM": 30.166206257996713,
+      "Kd_ternary_nM": 30.740852297878785,
+      "alpha": 0.9813067629253167,
+      "d_star_sqrt_KpKe_nM": 12.403533847891222,
+      "dc50_nM": 1.76,
+      "dmax_pct": 95.0,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 1.8529752118686886,
+      "theoretical_fwhm_d_high_nM": 83.02736643769293,
+      "theoretical_fwhm_ratio": 44.80759694241214,
+      "doi": "10.1021/acs.jmedchem.8b01413"
+    },
+    {
+      "compound_id": "184",
+      "name": "SJF-6696",
+      "target": "p38delta",
+      "e3_ligase": "VHL",
+      "Kp_nM": 499.99999999999983,
+      "Ke_nM": 5000.000000000004,
+      "Kd_ternary_nM": 1200.0,
+      "alpha": 4.16666666666667,
+      "d_star_sqrt_KpKe_nM": 1581.13883008419,
+      "dc50_nM": 1160.0,
+      "dmax_pct": 25.1,
+      "t_half_s": 7.999999999999998,
+      "theoretical_fwhm_d_low_nM": 215.3462817045238,
+      "theoretical_fwhm_d_high_nM": 11609.20903863224,
+      "theoretical_fwhm_ratio": 53.90949380106415,
+      "doi": "10.1038/s41467-018-08027-7"
+    },
+    {
+      "compound_id": "185",
+      "name": "SJF-6683",
+      "target": "p38delta",
+      "e3_ligase": "VHL",
+      "Kp_nM": 549.9999999999998,
+      "Ke_nM": 3499.9999999999995,
+      "Kd_ternary_nM": 435.99999999999994,
+      "alpha": 8.027522935779816,
+      "d_star_sqrt_KpKe_nM": 1387.4436925511604,
+      "dc50_nM": 79.19999999999999,
+      "dmax_pct": 98.4,
+      "t_half_s": 37.99999999999999,
+      "theoretical_fwhm_d_low_nM": 204.89892922298168,
+      "theoretical_fwhm_d_high_nM": 9394.87584098166,
+      "theoretical_fwhm_ratio": 45.851268606473134,
+      "doi": "10.1038/s41467-018-08027-7"
+    },
+    {
+      "compound_id": "221",
+      "name": "BC5P",
+      "target": "BTK",
+      "e3_ligase": "cIAP1",
+      "Kp_nM": 258.9999999999999,
+      "Ke_nM": 6.999999999999999,
+      "Kd_ternary_nM": 474.00000000000017,
+      "alpha": 0.01476793248945147,
+      "d_star_sqrt_KpKe_nM": 42.57933771208752,
+      "dc50_nM": 181.99999999999997,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 4.195576589748555,
+      "theoretical_fwhm_d_high_nM": 432.1217742586014,
+      "theoretical_fwhm_ratio": 102.99460992189846,
+      "doi": "10.1038/s41589-020-00686-2"
+    },
+    {
+      "compound_id": "229",
+      "name": "PROTACDB_229",
+      "target": "BRD2",
+      "e3_ligase": "VHL",
+      "Kp_nM": 97.0,
+      "Ke_nM": 248.99999999999994,
+      "Kd_ternary_nM": 63.99999999999998,
+      "alpha": 3.8906250000000004,
+      "d_star_sqrt_KpKe_nM": 155.41235472123827,
+      "dc50_nM": 10.000000000000002,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 25.639867411340788,
+      "theoretical_fwhm_d_high_nM": 942.0095514736119,
+      "theoretical_fwhm_ratio": 36.740032089906634,
+      "doi": "10.1021/jacs.8b05807"
+    },
+    {
+      "compound_id": "229",
+      "name": "PROTACDB_229",
+      "target": "BRD4",
+      "e3_ligase": "VHL",
+      "Kp_nM": 27.999999999999996,
+      "Ke_nM": 248.99999999999994,
+      "Kd_ternary_nM": 26.000000000000004,
+      "alpha": 9.576923076923073,
+      "d_star_sqrt_KpKe_nM": 83.49850298059239,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 11.632376154792212,
+      "theoretical_fwhm_d_high_nM": 599.3616357675774,
+      "theoretical_fwhm_ratio": 51.5252969635664,
+      "doi": "10.1021/jacs.8b05807"
+    },
+    {
+      "compound_id": "230",
+      "name": "PROTACDB_230",
+      "target": "BRD2",
+      "e3_ligase": "VHL",
+      "Kp_nM": 110.99999999999997,
+      "Ke_nM": 603.0000000000002,
+      "Kd_ternary_nM": 499.99999999999983,
+      "alpha": 1.2060000000000008,
+      "d_star_sqrt_KpKe_nM": 258.7141279482047,
+      "dc50_nM": 2999.9999999999977,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 39.14879684690277,
+      "theoretical_fwhm_d_high_nM": 1709.7077149459153,
+      "theoretical_fwhm_ratio": 43.67203726929293,
+      "doi": "10.1021/jacs.8b05807"
+    },
+    {
+      "compound_id": "230",
+      "name": "PROTACDB_230",
+      "target": "BRD4",
+      "e3_ligase": "VHL",
+      "Kp_nM": 32.0,
+      "Ke_nM": 603.0000000000002,
+      "Kd_ternary_nM": 42.00000000000001,
+      "alpha": 14.35714285714286,
+      "d_star_sqrt_KpKe_nM": 138.91004283348272,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 16.433219000841177,
+      "theoretical_fwhm_d_high_nM": 1174.2069523330897,
+      "theoretical_fwhm_ratio": 71.45325284553104,
+      "doi": "10.1021/jacs.8b05807"
+    },
+    {
+      "compound_id": "310",
+      "name": "AT1",
+      "target": "BRD4",
+      "e3_ligase": "VHL",
+      "Kp_nM": 57.445626465380286,
+      "Ke_nM": 334.99999999999994,
+      "Kd_ternary_nM": 133.94028520202576,
+      "alpha": 2.5011145787446276,
+      "d_star_sqrt_KpKe_nM": 138.72377181255703,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 20.769349903859336,
+      "theoretical_fwhm_d_high_nM": 926.571363811749,
+      "theoretical_fwhm_ratio": 44.61243939270216,
+      "doi": "10.1038/nchembio.2329"
+    },
+    {
+      "compound_id": "331",
+      "name": "dFKBP-1",
+      "target": "FKBP12",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 13.999999999999996,
+      "Ke_nM": 24.999999999999996,
+      "Kd_ternary_nM": 236.0000000000001,
+      "alpha": 0.10593220338983045,
+      "d_star_sqrt_KpKe_nM": 18.708286933869704,
+      "dc50_nM": 32.0,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 3.1625379184096474,
+      "theoretical_fwhm_d_high_nM": 110.67060981706916,
+      "theoretical_fwhm_ratio": 34.99423964937702,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "335",
+      "name": "MZ1",
+      "target": "BRD2",
+      "e3_ligase": "VHL",
+      "Kp_nM": 60.99180272790762,
+      "Ke_nM": 65.99999999999997,
+      "Kd_ternary_nM": 25.92296279363144,
+      "alpha": 2.546005274374515,
+      "d_star_sqrt_KpKe_nM": 63.44650486860487,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 10.8827037147758,
+      "theoretical_fwhm_d_high_nM": 369.8951184875513,
+      "theoretical_fwhm_ratio": 33.989266654878485,
+      "doi": "10.1038/nchembio.2329"
+    },
+    {
+      "compound_id": "335",
+      "name": "MZ1",
+      "target": "BRD3",
+      "e3_ligase": "VHL",
+      "Kp_nM": 16.522711641858308,
+      "Ke_nM": 65.99999999999997,
+      "Kd_ternary_nM": 11.532562594670795,
+      "alpha": 5.72292579885919,
+      "d_star_sqrt_KpKe_nM": 33.022703831798026,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 5.207583658430707,
+      "theoretical_fwhm_d_high_nM": 209.40594331061965,
+      "theoretical_fwhm_ratio": 40.21172909466492,
+      "doi": "10.1038/nchembio.2329"
+    },
+    {
+      "compound_id": "335",
+      "name": "MZ1",
+      "target": "BRD4",
+      "e3_ligase": "VHL",
+      "Kp_nM": 24.18677324489564,
+      "Ke_nM": 65.99999999999997,
+      "Kd_ternary_nM": 10.17840851999958,
+      "alpha": 6.484314308107835,
+      "d_star_sqrt_KpKe_nM": 39.95406154777148,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 6.557217337083586,
+      "theoretical_fwhm_d_high_nM": 243.445802098898,
+      "theoretical_fwhm_ratio": 37.126389073932074,
+      "doi": "10.1038/nchembio.2329"
+    },
+    {
+      "compound_id": "335",
+      "name": "MZ1",
+      "target": "BRD4",
+      "e3_ligase": "VHL",
+      "Kp_nM": 26.000000000000004,
+      "Ke_nM": 69.00000000000001,
+      "Kd_ternary_nM": 9.000000000000002,
+      "alpha": 7.666666666666667,
+      "d_star_sqrt_KpKe_nM": 42.35563716909475,
+      "dc50_nM": 4.898979485566356,
+      "dmax_pct": 99.0,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 6.968226378919496,
+      "theoretical_fwhm_d_high_nM": 257.45432229745944,
+      "theoretical_fwhm_ratio": 36.94689413023644,
+      "doi": "10.1021/acs.jmedchem.6b01912"
+    },
+    {
+      "compound_id": "336",
+      "name": "MZ2",
+      "target": "BRD4",
+      "e3_ligase": "VHL",
+      "Kp_nM": 27.0,
+      "Ke_nM": 72.99999999999999,
+      "Kd_ternary_nM": 15.0,
+      "alpha": 4.866666666666665,
+      "d_star_sqrt_KpKe_nM": 44.395945760846224,
+      "dc50_nM": 6.32455532033676,
+      "dmax_pct": 99.5,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 7.292122882469187,
+      "theoretical_fwhm_d_high_nM": 270.2916601609157,
+      "theoretical_fwhm_ratio": 37.0662514218894,
+      "doi": "10.1021/acs.jmedchem.6b01912; 10.1021/acschembio.5b00216"
+    },
+    {
+      "compound_id": "339",
+      "name": "dBET6",
+      "target": "BRD4",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 46.0,
+      "Ke_nM": 263.99999999999994,
+      "Kd_ternary_nM": 33.0,
+      "alpha": 7.999999999999998,
+      "d_star_sqrt_KpKe_nM": 110.19981851164728,
+      "dc50_nM": 6.0,
+      "dmax_pct": 97.0,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 16.539096593977774,
+      "theoretical_fwhm_d_high_nM": 734.2601774526113,
+      "theoretical_fwhm_ratio": 44.39542228201089,
+      "doi": "10.1021/acschembio.1c00376"
+    },
+    {
+      "compound_id": "339",
+      "name": "dBET6",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 18.999999999999996,
+      "Ke_nM": 7.999999999999998,
+      "Kd_ternary_nM": 21.0,
+      "alpha": 0.3809523809523809,
+      "d_star_sqrt_KpKe_nM": 12.32882800593795,
+      "dc50_nM": 13.999999999999996,
+      "dmax_pct": 91.0,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 2.0466229011955974,
+      "theoretical_fwhm_d_high_nM": 74.2686891225562,
+      "theoretical_fwhm_ratio": 36.28840910515067,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "796",
+      "name": "PROTACDB_796",
+      "target": "SMARCA2",
+      "e3_ligase": "VHL",
+      "Kp_nM": 4500.000000000001,
+      "Ke_nM": 151.4331535694876,
+      "Kd_ternary_nM": 48.99999999999999,
+      "alpha": 3.090472521826278,
+      "d_star_sqrt_KpKe_nM": 825.4993586082877,
+      "dc50_nM": 299.99999999999994,
+      "dmax_pct": 65.0,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 86.62334926771109,
+      "theoretical_fwhm_d_high_nM": 7866.807238734928,
+      "theoretical_fwhm_ratio": 90.81624417941187,
+      "doi": "10.1038/s41589-019-0294-6"
+    },
+    {
+      "compound_id": "1535",
+      "name": "macroPROTAC-1",
+      "target": "BRD4",
+      "e3_ligase": "VHL",
+      "Kp_nM": 180.0,
+      "Ke_nM": 46.99999999999999,
+      "Kd_ternary_nM": 2.0,
+      "alpha": 23.499999999999996,
+      "d_star_sqrt_KpKe_nM": 91.97825830053534,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 14.577780623190847,
+      "theoretical_fwhm_d_high_nM": 580.3352525789508,
+      "theoretical_fwhm_ratio": 39.80957510471333,
+      "doi": "10.1002/anie.201914396"
+    },
+    {
+      "compound_id": "1535",
+      "name": "macroPROTAC-1",
+      "target": "BRD2",
+      "e3_ligase": "VHL",
+      "Kp_nM": 743.0,
+      "Ke_nM": 46.99999999999999,
+      "Kd_ternary_nM": 70.00000000000003,
+      "alpha": 0.671428571428571,
+      "d_star_sqrt_KpKe_nM": 186.87161368169322,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 23.05887750945851,
+      "theoretical_fwhm_d_high_nM": 1514.4275772173146,
+      "theoretical_fwhm_ratio": 65.6765524079007,
+      "doi": "10.1002/anie.201914396"
+    },
+    {
+      "compound_id": "1651",
+      "name": "MZP-61",
+      "target": "BRD4",
+      "e3_ligase": "VHL",
+      "Kp_nM": 3.0000000000000004,
+      "Ke_nM": 115.99999999999999,
+      "Kd_ternary_nM": 781.0000000000001,
+      "alpha": 0.1485275288092189,
+      "d_star_sqrt_KpKe_nM": 18.65475810617763,
+      "dc50_nM": 158.7450786638754,
+      "dmax_pct": 86.0,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 1.814345654740734,
+      "theoretical_fwhm_d_high_nM": 191.8046867699697,
+      "theoretical_fwhm_ratio": 105.71562605438497,
+      "doi": "10.1021/acs.jmedchem.6b01912"
+    },
+    {
+      "compound_id": "1652",
+      "name": "MZP-54",
+      "target": "BRD4",
+      "e3_ligase": "VHL",
+      "Kp_nM": 4.0,
+      "Ke_nM": 104.99999999999997,
+      "Kd_ternary_nM": 228.00000000000006,
+      "alpha": 0.46052631578947345,
+      "d_star_sqrt_KpKe_nM": 20.493901531919192,
+      "dc50_nM": 14.142135623730947,
+      "dmax_pct": 96.5,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 2.225160307167684,
+      "theoretical_fwhm_d_high_nM": 188.75044582050901,
+      "theoretical_fwhm_ratio": 84.82554951771623,
+      "doi": "10.1021/acs.jmedchem.6b01912"
+    },
+    {
+      "compound_id": "1653",
+      "name": "MZP-55",
+      "target": "BRD2",
+      "e3_ligase": "VHL",
+      "Kp_nM": 15.0,
+      "Ke_nM": 108.99999999999997,
+      "Kd_ternary_nM": 354.89716820510125,
+      "alpha": 0.3071312193085941,
+      "d_star_sqrt_KpKe_nM": 40.43513323831145,
+      "dc50_nM": null,
+      "dmax_pct": 26.0,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 5.841389800568805,
+      "theoretical_fwhm_d_high_nM": 279.89914315267697,
+      "theoretical_fwhm_ratio": 47.91653231657675,
+      "doi": "10.1021/acs.jmedchem.6b01912"
+    },
+    {
+      "compound_id": "1653",
+      "name": "MZP-55",
+      "target": "BRD3",
+      "e3_ligase": "VHL",
+      "Kp_nM": 20.71231517720798,
+      "Ke_nM": 108.99999999999997,
+      "Kd_ternary_nM": 256.84236410685827,
+      "alpha": 0.4243848182095495,
+      "d_star_sqrt_KpKe_nM": 47.51465410076842,
+      "dc50_nM": 19.999999999999996,
+      "dmax_pct": 92.0,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 7.223355832841264,
+      "theoretical_fwhm_d_high_nM": 312.54757574744036,
+      "theoretical_fwhm_ratio": 43.269026610378354,
+      "doi": "10.1021/acs.jmedchem.6b01912"
+    },
+    {
+      "compound_id": "1653",
+      "name": "MZP-55",
+      "target": "BRD4",
+      "e3_ligase": "VHL",
+      "Kp_nM": 17.66352173265569,
+      "Ke_nM": 108.99999999999997,
+      "Kd_ternary_nM": 201.1044504728823,
+      "alpha": 0.5420069011088243,
+      "d_star_sqrt_KpKe_nM": 43.878512609926396,
+      "dc50_nM": 15.999999999999998,
+      "dmax_pct": 94.0,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 6.511825915701934,
+      "theoretical_fwhm_d_high_nM": 295.6657462566593,
+      "theoretical_fwhm_ratio": 45.4044303524334,
+      "doi": "10.1021/acs.jmedchem.6b01912"
+    },
+    {
+      "compound_id": "1654",
+      "name": "MZ4",
+      "target": "BRD4",
+      "e3_ligase": "VHL",
+      "Kp_nM": 17.0,
+      "Ke_nM": 146.99999999999997,
+      "Kd_ternary_nM": 26.000000000000004,
+      "alpha": 5.653846153846152,
+      "d_star_sqrt_KpKe_nM": 49.989998999799944,
+      "dc50_nM": 100.00000000000004,
+      "dmax_pct": 96.5,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 7.000800173302906,
+      "theoretical_fwhm_d_high_nM": 356.9591958258968,
+      "theoretical_fwhm_ratio": 50.98834233080061,
+      "doi": "10.1021/acs.jmedchem.6b01912"
+    },
+    {
+      "compound_id": "2044",
+      "name": "JB170",
+      "target": "AURKA",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 374.99999999999994,
+      "Ke_nM": 6879.9999999999945,
+      "Kd_ternary_nM": 183.00000000000009,
+      "alpha": 37.595628415300496,
+      "d_star_sqrt_KpKe_nM": 1606.2378404209003,
+      "dc50_nM": 27.999999999999996,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 191.27149773158726,
+      "theoretical_fwhm_d_high_nM": 13488.67986395201,
+      "theoretical_fwhm_ratio": 70.52111801247447,
+      "doi": "10.1038/s41589-020-00652-y"
+    },
+    {
+      "compound_id": "3150",
+      "name": "CFT-1297",
+      "target": "BRD4",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 57.999999999999986,
+      "Ke_nM": 2100.0,
+      "Kd_ternary_nM": 4.0,
+      "alpha": 525.0,
+      "d_star_sqrt_KpKe_nM": 348.9985673323029,
+      "dc50_nM": 4.999999999999999,
+      "dmax_pct": 97.0,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 34.60830991674857,
+      "theoretical_fwhm_d_high_nM": 3519.385959412463,
+      "theoretical_fwhm_ratio": 101.69193375459426,
+      "doi": "10.1021/acschembio.1c00376"
+    },
+    {
+      "compound_id": "3245",
+      "name": "MS33",
+      "target": "WDR5",
+      "e3_ligase": "VHL",
+      "Kp_nM": 119.99999999999997,
+      "Ke_nM": 870.0000000000002,
+      "Kd_ternary_nM": 520.0,
+      "alpha": 1.6730769230769236,
+      "d_star_sqrt_KpKe_nM": 323.10988842807024,
+      "dc50_nM": 259.99999999999994,
+      "dmax_pct": 71.0,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 46.695871640918995,
+      "theoretical_fwhm_d_high_nM": 2235.743682071362,
+      "theoretical_fwhm_ratio": 47.878829616111254,
+      "doi": "10.1126/scitranslmed.abj1578"
+    },
+    {
+      "compound_id": "3254",
+      "name": "MS132",
+      "target": "WDR5",
+      "e3_ligase": "VHL",
+      "Kp_nM": 122.00000000000003,
+      "Ke_nM": 534.0000000000001,
+      "Kd_ternary_nM": 231.99999999999997,
+      "alpha": 2.301724137931035,
+      "d_star_sqrt_KpKe_nM": 255.2410625271726,
+      "dc50_nM": 92.00000000000001,
+      "dmax_pct": 73.0,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 39.79302782335719,
+      "theoretical_fwhm_d_high_nM": 1637.171222285334,
+      "theoretical_fwhm_ratio": 41.1421626309212,
+      "doi": "10.1021/acs.jmedchem.3c01521"
+    },
+    {
+      "compound_id": "3255",
+      "name": "MS67",
+      "target": "WDR5",
+      "e3_ligase": "VHL",
+      "Kp_nM": 62.99999999999999,
+      "Ke_nM": 139.99999999999994,
+      "Kd_ternary_nM": 52.00000000000001,
+      "alpha": 2.6923076923076907,
+      "d_star_sqrt_KpKe_nM": 93.91485505499114,
+      "dc50_nM": 12.90348790056394,
+      "dmax_pct": 89.5,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 15.66626506785326,
+      "theoretical_fwhm_d_high_nM": 562.9931551521114,
+      "theoretical_fwhm_ratio": 35.93665450659058,
+      "doi": "10.1126/scitranslmed.abj1578"
+    },
+    {
+      "compound_id": "4972",
+      "name": "JQ1-GcQ",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 41.00000000000001,
+      "Ke_nM": 939.0,
+      "Kd_ternary_nM": 121.00000000000003,
+      "alpha": 7.760330578512395,
+      "d_star_sqrt_KpKe_nM": 196.21162045098146,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 22.090877170408476,
+      "theoretical_fwhm_d_high_nM": 1742.755604633518,
+      "theoretical_fwhm_ratio": 78.89028539654377,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4972",
+      "name": "JQ1-GcQ",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 43.0,
+      "Ke_nM": 939.0,
+      "Kd_ternary_nM": 538.0,
+      "alpha": 1.745353159851301,
+      "d_star_sqrt_KpKe_nM": 200.94028963848936,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 22.904298652045213,
+      "theoretical_fwhm_d_high_nM": 1762.8568599019118,
+      "theoretical_fwhm_ratio": 76.96620126565192,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4973",
+      "name": "JQ1-AcQ",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 32.0,
+      "Ke_nM": 113.00000000000003,
+      "Kd_ternary_nM": 21.0,
+      "alpha": 5.380952380952382,
+      "d_star_sqrt_KpKe_nM": 60.13318551349164,
+      "dc50_nM": 41.00000000000001,
+      "dmax_pct": 65.0,
+      "t_half_s": 33.0,
+      "theoretical_fwhm_d_low_nM": 9.61923400619176,
+      "theoretical_fwhm_d_high_nM": 375.9135080477748,
+      "theoretical_fwhm_ratio": 39.07935993716389,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4973",
+      "name": "JQ1-AcQ",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 46.99999999999999,
+      "Ke_nM": 113.00000000000003,
+      "Kd_ternary_nM": 76.0,
+      "alpha": 1.4868421052631582,
+      "d_star_sqrt_KpKe_nM": 72.87660804400821,
+      "dc50_nM": 78.0,
+      "dmax_pct": 86.0,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 12.086385311495036,
+      "theoretical_fwhm_d_high_nM": 439.42004686453765,
+      "theoretical_fwhm_ratio": 36.35661411907968,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4975",
+      "name": "JQ1-IcQ",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 38.99999999999999,
+      "Ke_nM": 195.0,
+      "Kd_ternary_nM": 49.99999999999999,
+      "alpha": 3.9000000000000004,
+      "d_star_sqrt_KpKe_nM": 87.20665112249179,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 13.354472632748184,
+      "theoretical_fwhm_d_high_nM": 569.472131857219,
+      "theoretical_fwhm_ratio": 42.64280196739066,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4975",
+      "name": "JQ1-LcQ",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 48.99999999999999,
+      "Ke_nM": 85.00000000000001,
+      "Kd_ternary_nM": 9.000000000000002,
+      "alpha": 9.444444444444445,
+      "d_star_sqrt_KpKe_nM": 64.53681120105021,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 10.925396912679503,
+      "theoretical_fwhm_d_high_nM": 381.2218478915213,
+      "theoretical_fwhm_ratio": 34.89318062660892,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4975",
+      "name": "JQ1-IcQ",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 59.999999999999986,
+      "Ke_nM": 195.0,
+      "Kd_ternary_nM": 406.99999999999983,
+      "alpha": 0.4791154791154793,
+      "d_star_sqrt_KpKe_nM": 108.16653826391966,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 17.45724330086921,
+      "theoretical_fwhm_d_high_nM": 670.2089097548095,
+      "theoretical_fwhm_ratio": 38.391451514079506,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4975",
+      "name": "JQ1-LcQ",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 62.99999999999999,
+      "Ke_nM": 85.00000000000001,
+      "Kd_ternary_nM": 283.0,
+      "alpha": 0.3003533568904594,
+      "d_star_sqrt_KpKe_nM": 73.1778655059028,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 12.505669213048293,
+      "theoretical_fwhm_d_high_nM": 428.20579281056297,
+      "theoretical_fwhm_ratio": 34.240933892908124,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4976",
+      "name": "JQ1-VcQ",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 33.0,
+      "Ke_nM": 279.9999999999999,
+      "Kd_ternary_nM": 106.99999999999996,
+      "alpha": 2.616822429906542,
+      "d_star_sqrt_KpKe_nM": 96.12491872558331,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 13.508955215400022,
+      "theoretical_fwhm_d_high_nM": 683.9907196869331,
+      "theoretical_fwhm_ratio": 50.6323922746589,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4976",
+      "name": "JQ1-VcQ",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 55.000000000000014,
+      "Ke_nM": 279.9999999999999,
+      "Kd_ternary_nM": 432.99999999999994,
+      "alpha": 0.6466512702078521,
+      "d_star_sqrt_KpKe_nM": 124.09673645990856,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 18.955444205479353,
+      "theoretical_fwhm_d_high_nM": 812.4315016341546,
+      "theoretical_fwhm_ratio": 42.860061353735475,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4977",
+      "name": "JQ1-McQ",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 27.0,
+      "Ke_nM": 77.00000000000001,
+      "Kd_ternary_nM": 13.0,
+      "alpha": 5.923076923076924,
+      "d_star_sqrt_KpKe_nM": 45.596052460711995,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 7.453462995743536,
+      "theoretical_fwhm_d_high_nM": 278.9307468471045,
+      "theoretical_fwhm_ratio": 37.42297332211806,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4977",
+      "name": "JQ1-McQ",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 42.00000000000001,
+      "Ke_nM": 77.00000000000001,
+      "Kd_ternary_nM": 234.00000000000006,
+      "alpha": 0.32905982905982906,
+      "d_star_sqrt_KpKe_nM": 56.86826883245173,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 9.600056456942013,
+      "theoretical_fwhm_d_high_nM": 336.8730188728649,
+      "theoretical_fwhm_ratio": 35.090733099727196,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4978",
+      "name": "JQ1-PcQ",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 41.00000000000001,
+      "Ke_nM": 146.0,
+      "Kd_ternary_nM": 381.0000000000001,
+      "alpha": 0.3832020997375327,
+      "d_star_sqrt_KpKe_nM": 77.3692445355388,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 12.364905437192249,
+      "theoretical_fwhm_d_high_nM": 484.11207270496294,
+      "theoretical_fwhm_ratio": 39.15210473416223,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4978",
+      "name": "JQ1-PcQ",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 68.00000000000001,
+      "Ke_nM": 146.0,
+      "Kd_ternary_nM": 334.99999999999994,
+      "alpha": 0.4358208955223881,
+      "d_star_sqrt_KpKe_nM": 99.63934965664922,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 16.66060310201908,
+      "theoretical_fwhm_d_high_nM": 595.8967955245779,
+      "theoretical_fwhm_ratio": 35.76682019706488,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4979",
+      "name": "JQ1-FcQ",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 29.000000000000004,
+      "Ke_nM": 97.0,
+      "Kd_ternary_nM": 7.999999999999998,
+      "alpha": 12.125000000000004,
+      "d_star_sqrt_KpKe_nM": 53.03772242470448,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 8.534154051603508,
+      "theoretical_fwhm_d_high_nM": 329.61673564721434,
+      "theoretical_fwhm_ratio": 38.62324650505713,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4979",
+      "name": "JQ1-FcQ",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 33.0,
+      "Ke_nM": 97.0,
+      "Kd_ternary_nM": 278.99999999999994,
+      "alpha": 0.3476702508960574,
+      "d_star_sqrt_KpKe_nM": 56.57738063926254,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 9.222470208379889,
+      "theoretical_fwhm_d_high_nM": 347.0870523486702,
+      "theoretical_fwhm_ratio": 37.634933429580904,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4980",
+      "name": "JQ1-WcQ",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 18.999999999999996,
+      "Ke_nM": 66.99999999999997,
+      "Kd_ternary_nM": 42.00000000000001,
+      "alpha": 1.5952380952380942,
+      "d_star_sqrt_KpKe_nM": 35.67912554982254,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 5.7083104895855,
+      "theoretical_fwhm_d_high_nM": 223.00819170970465,
+      "theoretical_fwhm_ratio": 39.06728481510788,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4980",
+      "name": "JQ1-WcQ",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 26.000000000000004,
+      "Ke_nM": 66.99999999999997,
+      "Kd_ternary_nM": 74.00000000000003,
+      "alpha": 0.9054054054054047,
+      "d_star_sqrt_KpKe_nM": 41.73727350941841,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 6.883593359553544,
+      "theoretical_fwhm_d_high_nM": 253.06550067812017,
+      "theoretical_fwhm_ratio": 36.76357499050953,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4981",
+      "name": "JQ1-YcQ",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 57.00000000000001,
+      "Ke_nM": 103.99999999999999,
+      "Kd_ternary_nM": 277.0,
+      "alpha": 0.3754512635379061,
+      "d_star_sqrt_KpKe_nM": 76.99350621968063,
+      "dc50_nM": 512.9999999999999,
+      "dmax_pct": 71.0,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 13.000762295617221,
+      "theoretical_fwhm_d_high_nM": 455.9732625831053,
+      "theoretical_fwhm_ratio": 35.072809748765394,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4982",
+      "name": "JQ1-HcQ",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 31.0,
+      "Ke_nM": 589.9999999999998,
+      "Kd_ternary_nM": 113.00000000000003,
+      "alpha": 5.221238938053094,
+      "d_star_sqrt_KpKe_nM": 135.2405264704334,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 15.959828670239744,
+      "theoretical_fwhm_d_high_nM": 1146.0022772114935,
+      "theoretical_fwhm_ratio": 71.8054247880769,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4982",
+      "name": "JQ1-HcQ",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 41.00000000000001,
+      "Ke_nM": 589.9999999999998,
+      "Kd_ternary_nM": 747.0000000000001,
+      "alpha": 0.7898259705488617,
+      "d_star_sqrt_KpKe_nM": 155.5313473226539,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 19.610628728081338,
+      "theoretical_fwhm_d_high_nM": 1233.5147605625339,
+      "theoretical_fwhm_ratio": 62.900316846864214,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4983",
+      "name": "JQ1-ScQ",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 37.99999999999999,
+      "Ke_nM": 198.0,
+      "Kd_ternary_nM": 54.00000000000001,
+      "alpha": 3.666666666666666,
+      "d_star_sqrt_KpKe_nM": 86.74099376880575,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 13.205597847655383,
+      "theoretical_fwhm_d_high_nM": 569.7583772275675,
+      "theoretical_fwhm_ratio": 43.14521643022216,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4983",
+      "name": "JQ1-ScQ",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 48.99999999999999,
+      "Ke_nM": 198.0,
+      "Kd_ternary_nM": 158.00000000000003,
+      "alpha": 1.2531645569620251,
+      "d_star_sqrt_KpKe_nM": 98.49873095629201,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 15.511194857150429,
+      "theoretical_fwhm_d_high_nM": 625.4837289680177,
+      "theoretical_fwhm_ratio": 40.324664523163996,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4984",
+      "name": "JQ1-TcQ",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 27.0,
+      "Ke_nM": 269.0,
+      "Kd_ternary_nM": 48.99999999999999,
+      "alpha": 5.4897959183673475,
+      "d_star_sqrt_KpKe_nM": 85.22323626805074,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 11.615646394584132,
+      "theoretical_fwhm_d_high_nM": 625.277298677619,
+      "theoretical_fwhm_ratio": 53.83060722037462,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4984",
+      "name": "JQ1-TcQ",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 38.99999999999999,
+      "Ke_nM": 269.0,
+      "Kd_ternary_nM": 580.0,
+      "alpha": 0.46379310344827585,
+      "d_star_sqrt_KpKe_nM": 102.42558274181309,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 14.927977883608662,
+      "theoretical_fwhm_d_high_nM": 702.7743530836437,
+      "theoretical_fwhm_ratio": 47.07766574703394,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4985",
+      "name": "JQ1-NcQ",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 43.99999999999999,
+      "Ke_nM": 395.00000000000006,
+      "Kd_ternary_nM": 34.99999999999999,
+      "alpha": 11.28571428571429,
+      "d_star_sqrt_KpKe_nM": 131.83322798141597,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 18.333341643635436,
+      "theoretical_fwhm_d_high_nM": 947.9995702820285,
+      "theoretical_fwhm_ratio": 51.709044030777335,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4985",
+      "name": "JQ1-NcQ",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 72.99999999999999,
+      "Ke_nM": 395.00000000000006,
+      "Kd_ternary_nM": 691.9999999999998,
+      "alpha": 0.5708092485549136,
+      "d_star_sqrt_KpKe_nM": 169.8087159129354,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 25.71054366465455,
+      "theoretical_fwhm_d_high_nM": 1121.5243199870868,
+      "theoretical_fwhm_ratio": 43.62118260178594,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4986",
+      "name": "JQ1-QcQ",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 37.0,
+      "Ke_nM": 318.99999999999994,
+      "Kd_ternary_nM": 65.99999999999997,
+      "alpha": 4.833333333333335,
+      "d_star_sqrt_KpKe_nM": 108.6416126537157,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 15.222929815458713,
+      "theoretical_fwhm_d_high_nM": 775.3435207994039,
+      "theoretical_fwhm_ratio": 50.93260825600413,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4986",
+      "name": "JQ1-QcQ",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 66.99999999999997,
+      "Ke_nM": 318.99999999999994,
+      "Kd_ternary_nM": 716.0000000000001,
+      "alpha": 0.4455307262569831,
+      "d_star_sqrt_KpKe_nM": 146.19507515644972,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 22.539636625403205,
+      "theoretical_fwhm_d_high_nM": 948.2406640003957,
+      "theoretical_fwhm_ratio": 42.0699179742625,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4987",
+      "name": "JQ1-KcQ",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 10.000000000000002,
+      "Ke_nM": 26.000000000000004,
+      "Kd_ternary_nM": 118.00000000000004,
+      "alpha": 0.2203389830508474,
+      "d_star_sqrt_KpKe_nM": 16.124515496597102,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 2.6573813500583654,
+      "theoretical_fwhm_d_high_nM": 97.84068063633003,
+      "theoretical_fwhm_ratio": 36.818456874539706,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4988",
+      "name": "JQ1-RcQ",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 15.999999999999998,
+      "Ke_nM": 1008.9999999999995,
+      "Kd_ternary_nM": 831.0000000000003,
+      "alpha": 1.214199759326112,
+      "d_star_sqrt_KpKe_nM": 127.0590413941487,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 10.602682906783912,
+      "theoretical_fwhm_d_high_nM": 1522.63348266981,
+      "theoretical_fwhm_ratio": 143.6083202767088,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4988",
+      "name": "JQ1-RcQ",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 27.999999999999996,
+      "Ke_nM": 1008.9999999999995,
+      "Kd_ternary_nM": 851.9999999999997,
+      "alpha": 1.1842723004694835,
+      "d_star_sqrt_KpKe_nM": 168.0833126755895,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 16.691064556490574,
+      "theoretical_fwhm_d_high_nM": 1692.6421861458664,
+      "theoretical_fwhm_ratio": 101.41007965172939,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4990",
+      "name": "JQ1-FcN",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 27.999999999999996,
+      "Ke_nM": 27.0,
+      "Kd_ternary_nM": 6.0,
+      "alpha": 4.5,
+      "d_star_sqrt_KpKe_nM": 27.495454169735037,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 4.717198394072369,
+      "theoretical_fwhm_d_high_nM": 160.26461828486774,
+      "theoretical_fwhm_ratio": 33.9745342248603,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4990",
+      "name": "JQ1-FcN",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 59.999999999999986,
+      "Ke_nM": 27.0,
+      "Kd_ternary_nM": 79.0,
+      "alpha": 0.34177215189873417,
+      "d_star_sqrt_KpKe_nM": 40.24922359499621,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 6.714113600508526,
+      "theoretical_fwhm_d_high_nM": 241.28278077947624,
+      "theoretical_fwhm_ratio": 35.93665450659064,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4991",
+      "name": "JQ1-VcN",
+      "target": "BRD4",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 37.0,
+      "Ke_nM": 44.99999999999999,
+      "Kd_ternary_nM": 18.999999999999996,
+      "alpha": 2.368421052631579,
+      "d_star_sqrt_KpKe_nM": 40.80441152620633,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 6.989086457409826,
+      "theoretical_fwhm_d_high_nM": 238.22855964741547,
+      "theoretical_fwhm_ratio": 34.08579377278209,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4991",
+      "name": "JQ1-LcN",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 55.000000000000014,
+      "Ke_nM": 17.999999999999996,
+      "Kd_ternary_nM": 85.00000000000001,
+      "alpha": 0.21176470588235285,
+      "d_star_sqrt_KpKe_nM": 31.464265445104548,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 5.109748269856837,
+      "theoretical_fwhm_d_high_nM": 193.7473135105614,
+      "theoretical_fwhm_ratio": 37.917193426828,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "4991",
+      "name": "JQ1-VcN",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 46.99999999999999,
+      "Ke_nM": 44.99999999999999,
+      "Kd_ternary_nM": 108.00000000000003,
+      "alpha": 0.4166666666666665,
+      "d_star_sqrt_KpKe_nM": 45.98912915026767,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 7.889827747894543,
+      "theoretical_fwhm_d_high_nM": 268.06668885317606,
+      "theoretical_fwhm_ratio": 33.97624098000258,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "5634",
+      "name": "PROTACDB_5634",
+      "target": "WDR5",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 125.00000000000004,
+      "Ke_nM": 14800.000000000002,
+      "Kd_ternary_nM": 63.699999999999974,
+      "alpha": 232.33908948194676,
+      "d_star_sqrt_KpKe_nM": 1360.1470508735447,
+      "dc50_nM": 42.00000000000001,
+      "dmax_pct": 77.0,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 91.24834707821901,
+      "theoretical_fwhm_d_high_nM": 20274.339856415958,
+      "theoretical_fwhm_ratio": 222.1885711424075,
+      "doi": "10.1038/s41388-022-02340-8"
+    },
+    {
+      "compound_id": "6268",
+      "name": "JQ1-AcN",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 44.99999999999999,
+      "Ke_nM": 9.000000000000002,
+      "Kd_ternary_nM": 17.0,
+      "alpha": 0.5294117647058825,
+      "d_star_sqrt_KpKe_nM": 20.12461179749811,
+      "dc50_nM": 36.0,
+      "dmax_pct": 88.0,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 3.08180137678805,
+      "theoretical_fwhm_d_high_nM": 131.4166458132044,
+      "theoretical_fwhm_ratio": 42.64280196739056,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6269",
+      "name": "JQ1-NcN",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 34.00000000000001,
+      "Ke_nM": 122.99999999999994,
+      "Kd_ternary_nM": 27.999999999999996,
+      "alpha": 4.3928571428571415,
+      "d_star_sqrt_KpKe_nM": 64.66838485689897,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 10.316839466072622,
+      "theoretical_fwhm_d_high_nM": 405.35669996152296,
+      "theoretical_fwhm_ratio": 39.2907829277131,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6269",
+      "name": "JQ1-NcN",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 37.99999999999999,
+      "Ke_nM": 122.99999999999994,
+      "Kd_ternary_nM": 358.0,
+      "alpha": 0.34357541899441324,
+      "d_star_sqrt_KpKe_nM": 68.36665854054883,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 11.038472213296188,
+      "theoretical_fwhm_d_high_nM": 423.42816194889895,
+      "theoretical_fwhm_ratio": 38.35930858609821,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6270",
+      "name": "JQ1-RcN",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 15.0,
+      "Ke_nM": 72.99999999999999,
+      "Kd_ternary_nM": 131.99999999999997,
+      "alpha": 0.5530303030303031,
+      "d_star_sqrt_KpKe_nM": 33.09078421554859,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 5.086478051305647,
+      "theoretical_fwhm_d_high_nM": 215.27665881088873,
+      "theoretical_fwhm_ratio": 42.32332404454776,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6270",
+      "name": "JQ1-RcN",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 18.999999999999996,
+      "Ke_nM": 72.99999999999999,
+      "Kd_ternary_nM": 194.00000000000003,
+      "alpha": 0.3762886597938143,
+      "d_star_sqrt_KpKe_nM": 37.24244889907214,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 5.900384894221389,
+      "theoretical_fwhm_d_high_nM": 235.06941070206713,
+      "theoretical_fwhm_ratio": 39.83967400707793,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6271",
+      "name": "JQ1-DcN",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 59.000000000000014,
+      "Ke_nM": 48.00000000000001,
+      "Kd_ternary_nM": 133.0,
+      "alpha": 0.3609022556390978,
+      "d_star_sqrt_KpKe_nM": 53.21653878260029,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 9.113353061154157,
+      "theoretical_fwhm_d_high_nM": 310.7528020692471,
+      "theoretical_fwhm_ratio": 34.09862429162729,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6271",
+      "name": "JQ1-DcN",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 121.00000000000003,
+      "Ke_nM": 48.00000000000001,
+      "Kd_ternary_nM": 144.0,
+      "alpha": 0.33333333333333337,
+      "d_star_sqrt_KpKe_nM": 76.21023553303061,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 12.591895957662814,
+      "theoretical_fwhm_d_high_nM": 461.24904617445964,
+      "theoretical_fwhm_ratio": 36.63062716887888,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6273",
+      "name": "JQ1-EcN",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 38.99999999999999,
+      "Ke_nM": 23.0,
+      "Kd_ternary_nM": 46.99999999999999,
+      "alpha": 0.48936170212765967,
+      "d_star_sqrt_KpKe_nM": 29.949958263743873,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 5.0757076776286,
+      "theoretical_fwhm_d_high_nM": 176.7241253773469,
+      "theoretical_fwhm_ratio": 34.81763265372159,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6273",
+      "name": "JQ1-EcN",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 51.0,
+      "Ke_nM": 23.0,
+      "Kd_ternary_nM": 85.99999999999997,
+      "alpha": 0.26744186046511637,
+      "d_star_sqrt_KpKe_nM": 34.249087579087416,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 5.714083431562727,
+      "theoretical_fwhm_d_high_nM": 205.28226688478694,
+      "theoretical_fwhm_ratio": 35.92566845469474,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6274",
+      "name": "JQ1-QcN",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 27.0,
+      "Ke_nM": 26.000000000000004,
+      "Kd_ternary_nM": 6.999999999999999,
+      "alpha": 3.7142857142857153,
+      "d_star_sqrt_KpKe_nM": 26.495282598983543,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 4.54558567637234,
+      "theoretical_fwhm_d_high_nM": 154.4355447195619,
+      "theoretical_fwhm_ratio": 33.97483970488288,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6274",
+      "name": "JQ1-QcN",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 33.0,
+      "Ke_nM": 26.000000000000004,
+      "Kd_ternary_nM": 100.00000000000004,
+      "alpha": 0.2599999999999999,
+      "d_star_sqrt_KpKe_nM": 29.29163703175362,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 5.013043717450486,
+      "theoretical_fwhm_d_high_nM": 171.15350440956405,
+      "theoretical_fwhm_ratio": 34.14163411617097,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6275",
+      "name": "JQ1-GcN",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 26.000000000000004,
+      "Ke_nM": 82.00000000000001,
+      "Kd_ternary_nM": 15.0,
+      "alpha": 5.466666666666668,
+      "d_star_sqrt_KpKe_nM": 46.17358552246079,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": 43.20000000000001,
+      "theoretical_fwhm_d_low_nM": 7.474947498052643,
+      "theoretical_fwhm_d_high_nM": 285.2193945917906,
+      "theoretical_fwhm_ratio": 38.15670874826818,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6275",
+      "name": "JQ1-GcN",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 31.0,
+      "Ke_nM": 82.00000000000001,
+      "Kd_ternary_nM": 92.00000000000001,
+      "alpha": 0.8913043478260869,
+      "d_star_sqrt_KpKe_nM": 50.41825066382213,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 8.296994316839232,
+      "theoretical_fwhm_d_high_nM": 306.3760083384493,
+      "theoretical_fwhm_ratio": 36.926144172069804,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6276",
+      "name": "JQ1-HcN",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 46.0,
+      "Ke_nM": 130.99999999999994,
+      "Kd_ternary_nM": 74.00000000000003,
+      "alpha": 1.7702702702702688,
+      "d_star_sqrt_KpKe_nM": 77.62731478030138,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 12.691176301056174,
+      "theoretical_fwhm_d_high_nM": 474.81808282014924,
+      "theoretical_fwhm_ratio": 37.4132445690345,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6276",
+      "name": "JQ1-HcN",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 65.99999999999997,
+      "Ke_nM": 130.99999999999994,
+      "Kd_ternary_nM": 527.0000000000001,
+      "alpha": 0.2485768500948765,
+      "d_star_sqrt_KpKe_nM": 92.98386956886658,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 15.625974134351623,
+      "theoretical_fwhm_d_high_nM": 553.3095041411146,
+      "theoretical_fwhm_ratio": 35.40960066769453,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6277",
+      "name": "JQ1-IcN",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 42.00000000000001,
+      "Ke_nM": 37.99999999999999,
+      "Kd_ternary_nM": 13.0,
+      "alpha": 2.9230769230769225,
+      "d_star_sqrt_KpKe_nM": 39.949968710876355,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 6.851297475311,
+      "theoretical_fwhm_d_high_nM": 232.94857736819438,
+      "theoretical_fwhm_ratio": 34.000651439765456,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6277",
+      "name": "JQ1-IcN",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 81.00000000000003,
+      "Ke_nM": 37.99999999999999,
+      "Kd_ternary_nM": 118.00000000000004,
+      "alpha": 0.32203389830508455,
+      "d_star_sqrt_KpKe_nM": 55.47972602672079,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 9.281212844919537,
+      "theoretical_fwhm_d_high_nM": 331.6376912619637,
+      "theoretical_fwhm_ratio": 35.73215018374453,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6278",
+      "name": "JQ1-KcN",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 26.000000000000004,
+      "Ke_nM": 27.999999999999996,
+      "Kd_ternary_nM": 44.99999999999999,
+      "alpha": 0.6222222222222222,
+      "d_star_sqrt_KpKe_nM": 26.981475126464083,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 4.6281658250009485,
+      "theoretical_fwhm_d_high_nM": 157.2977346808554,
+      "theoretical_fwhm_ratio": 33.98705677984716,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6278",
+      "name": "JQ1-KcN",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 43.0,
+      "Ke_nM": 27.999999999999996,
+      "Kd_ternary_nM": 79.99999999999997,
+      "alpha": 0.3500000000000001,
+      "d_star_sqrt_KpKe_nM": 34.698703145794944,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 5.905154843797874,
+      "theoretical_fwhm_d_high_nM": 203.88965773938182,
+      "theoretical_fwhm_ratio": 34.5274024361148,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6279",
+      "name": "JQ1-McN",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 48.00000000000001,
+      "Ke_nM": 9.000000000000002,
+      "Kd_ternary_nM": 66.99999999999997,
+      "alpha": 0.1343283582089553,
+      "d_star_sqrt_KpKe_nM": 20.78460969082653,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 3.153634464877328,
+      "theoretical_fwhm_d_high_nM": 136.98480429842886,
+      "theoretical_fwhm_ratio": 43.43712177934908,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6280",
+      "name": "JQ1-PcN",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 37.99999999999999,
+      "Ke_nM": 7.999999999999998,
+      "Kd_ternary_nM": 15.0,
+      "alpha": 0.5333333333333332,
+      "d_star_sqrt_KpKe_nM": 17.435595774162692,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 2.688995042360098,
+      "theoretical_fwhm_d_high_nM": 113.0533880542907,
+      "theoretical_fwhm_ratio": 42.04298865313829,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6280",
+      "name": "JQ1-PcN",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 52.00000000000001,
+      "Ke_nM": 7.999999999999998,
+      "Kd_ternary_nM": 10.000000000000002,
+      "alpha": 0.7999999999999997,
+      "d_star_sqrt_KpKe_nM": 20.396078054371138,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 3.001822236393366,
+      "theoretical_fwhm_d_high_nM": 138.58248998109121,
+      "theoretical_fwhm_ratio": 46.16612146480583,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6281",
+      "name": "JQ1-ScN",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 23.0,
+      "Ke_nM": 13.999999999999996,
+      "Kd_ternary_nM": 26.000000000000004,
+      "alpha": 0.5384615384615382,
+      "d_star_sqrt_KpKe_nM": 17.94435844492636,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 3.045435684571821,
+      "theoretical_fwhm_d_high_nM": 105.73199809513358,
+      "theoretical_fwhm_ratio": 34.71818453785511,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6282",
+      "name": "JQ1-TcN",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 36.0,
+      "Ke_nM": 69.00000000000001,
+      "Kd_ternary_nM": 19.999999999999996,
+      "alpha": 3.4500000000000015,
+      "d_star_sqrt_KpKe_nM": 49.83974317750845,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 8.39285252809691,
+      "theoretical_fwhm_d_high_nM": 295.9661201819369,
+      "theoretical_fwhm_ratio": 35.26406775183116,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6282",
+      "name": "JQ1-TcN",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 38.99999999999999,
+      "Ke_nM": 69.00000000000001,
+      "Kd_ternary_nM": 171.00000000000009,
+      "alpha": 0.40350877192982443,
+      "d_star_sqrt_KpKe_nM": 51.87484939737175,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 8.773299758411923,
+      "theoretical_fwhm_d_high_nM": 306.7260978310751,
+      "theoretical_fwhm_ratio": 34.961315158185855,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6283",
+      "name": "JQ1-WcN",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 26.000000000000004,
+      "Ke_nM": 13.0,
+      "Kd_ternary_nM": 21.0,
+      "alpha": 0.6190476190476191,
+      "d_star_sqrt_KpKe_nM": 18.38477631085024,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 3.088140904387828,
+      "theoretical_fwhm_d_high_nM": 109.45096433901311,
+      "theoretical_fwhm_ratio": 35.44234791343173,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6283",
+      "name": "JQ1-WcN",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 42.00000000000001,
+      "Ke_nM": 13.0,
+      "Kd_ternary_nM": 33.0,
+      "alpha": 0.3939393939393939,
+      "d_star_sqrt_KpKe_nM": 23.366642891095847,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 3.7735049280012447,
+      "theoretical_fwhm_d_high_nM": 144.69306663638216,
+      "theoretical_fwhm_ratio": 38.34447533450642,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6284",
+      "name": "JQ1-YcN",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 71.0,
+      "Ke_nM": 43.99999999999999,
+      "Kd_ternary_nM": 151.0,
+      "alpha": 0.2913907284768211,
+      "d_star_sqrt_KpKe_nM": 55.892754449928475,
+      "dc50_nM": 1009.9999999999995,
+      "dmax_pct": 67.0,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 9.493195181444491,
+      "theoretical_fwhm_d_high_nM": 329.07782261826947,
+      "theoretical_fwhm_ratio": 34.66460094083905,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6285",
+      "name": "dBET6-cN",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 31.0,
+      "Ke_nM": 764.0000000000001,
+      "Kd_ternary_nM": 439.99999999999983,
+      "alpha": 1.7363636363636372,
+      "d_star_sqrt_KpKe_nM": 153.8960688256851,
+      "dc50_nM": 557.0000000000001,
+      "dmax_pct": 36.0,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 16.99496387187594,
+      "theoretical_fwhm_d_high_nM": 1393.5893114308642,
+      "theoretical_fwhm_ratio": 82.00013380063967,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6286",
+      "name": "JQ1-cN",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 15.999999999999998,
+      "Ke_nM": 326.0,
+      "Kd_ternary_nM": 538.0,
+      "alpha": 0.6059479553903345,
+      "d_star_sqrt_KpKe_nM": 72.22188034107114,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 8.379001790320501,
+      "theoretical_fwhm_d_high_nM": 622.5085195739641,
+      "theoretical_fwhm_ratio": 74.29387594750148,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6286",
+      "name": "JQ1-cN",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 22.000000000000004,
+      "Ke_nM": 326.0,
+      "Kd_ternary_nM": 390.00000000000006,
+      "alpha": 0.8358974358974358,
+      "d_star_sqrt_KpKe_nM": 84.68766143896052,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 10.60721689191081,
+      "theoretical_fwhm_d_high_nM": 676.1434288639314,
+      "theoretical_fwhm_ratio": 63.743716731159374,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6287",
+      "name": "JQ1-cQ",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 21.0,
+      "Ke_nM": 149.99999999999997,
+      "Kd_ternary_nM": 245.0000000000001,
+      "alpha": 0.6122448979591832,
+      "d_star_sqrt_KpKe_nM": 56.12486080160912,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 8.13181001744448,
+      "theoretical_fwhm_d_high_nM": 387.3676331889919,
+      "theoretical_fwhm_ratio": 47.636089918235314,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6287",
+      "name": "JQ1-cQ",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 36.0,
+      "Ke_nM": 149.99999999999997,
+      "Kd_ternary_nM": 267.00000000000006,
+      "alpha": 0.5617977528089886,
+      "d_star_sqrt_KpKe_nM": 73.48469228349533,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 11.528351629691372,
+      "theoretical_fwhm_d_high_nM": 468.4104175042897,
+      "theoretical_fwhm_ratio": 40.63117022713763,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6288",
+      "name": "JQ1-DcQ",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 85.00000000000001,
+      "Ke_nM": 516.0,
+      "Kd_ternary_nM": 798.0000000000002,
+      "alpha": 0.6466165413533833,
+      "d_star_sqrt_KpKe_nM": 209.42779185198896,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 31.16051266227771,
+      "theoretical_fwhm_d_high_nM": 1407.5506547456785,
+      "theoretical_fwhm_ratio": 45.17097231361122,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6288",
+      "name": "JQ1-DcQ",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 142.99999999999994,
+      "Ke_nM": 516.0,
+      "Kd_ternary_nM": 813.9999999999998,
+      "alpha": 0.633906633906634,
+      "d_star_sqrt_KpKe_nM": 271.6394669410172,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 43.34836570392554,
+      "theoretical_fwhm_d_high_nM": 1702.2095020601437,
+      "theoretical_fwhm_ratio": 39.26813558984982,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6289",
+      "name": "JQ1-EcQ",
+      "target": "BRD4 BD1",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 40.0,
+      "Ke_nM": 284.00000000000006,
+      "Kd_ternary_nM": 565.0000000000002,
+      "alpha": 0.5026548672566371,
+      "d_star_sqrt_KpKe_nM": 106.58330075579383,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 15.458415769652674,
+      "theoretical_fwhm_d_high_nM": 734.8747872535228,
+      "theoretical_fwhm_ratio": 47.53881628000967,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6289",
+      "name": "JQ1-EcQ",
+      "target": "BRD4 BD2",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 79.0,
+      "Ke_nM": 284.00000000000006,
+      "Kd_ternary_nM": 511.99999999999994,
+      "alpha": 0.5546875000000002,
+      "d_star_sqrt_KpKe_nM": 149.78651474682226,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 23.91303593975431,
+      "theoretical_fwhm_d_high_nM": 938.2330230475347,
+      "theoretical_fwhm_ratio": 39.2352115143927,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6290",
+      "name": "dFKBP-AcN",
+      "target": "FKBP12",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 29.000000000000004,
+      "Ke_nM": 18.999999999999996,
+      "Kd_ternary_nM": 202.99999999999997,
+      "alpha": 0.09359605911330049,
+      "d_star_sqrt_KpKe_nM": 23.473389188611005,
+      "dc50_nM": 48.00000000000001,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 3.995711454381592,
+      "theoretical_fwhm_d_high_nM": 137.89784530006244,
+      "theoretical_fwhm_ratio": 34.51146232014509,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6291",
+      "name": "dFKBP-AcQ",
+      "target": "FKBP12",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 62.00000000000001,
+      "Ke_nM": 213.00000000000009,
+      "Kd_ternary_nM": 909.0,
+      "alpha": 0.2343234323432344,
+      "d_star_sqrt_KpKe_nM": 114.91736161259537,
+      "dc50_nM": 585.9999999999998,
+      "dmax_pct": 96.0,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 18.438178549082636,
+      "theoretical_fwhm_d_high_nM": 716.2312679012989,
+      "theoretical_fwhm_ratio": 38.84501204903095,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6308",
+      "name": "dFKBP-IcN",
+      "target": "FKBP12",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 29.000000000000004,
+      "Ke_nM": 111.99999999999996,
+      "Kd_ternary_nM": 499.99999999999983,
+      "alpha": 0.224,
+      "d_star_sqrt_KpKe_nM": 56.99122739510002,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 9.023695745750501,
+      "theoretical_fwhm_d_high_nM": 359.9412138346496,
+      "theoretical_fwhm_ratio": 39.88844748052986,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6309",
+      "name": "dFKBP-IcQ",
+      "target": "FKBP12",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 21.0,
+      "Ke_nM": 167.99999999999997,
+      "Kd_ternary_nM": 756.0000000000002,
+      "alpha": 0.22222222222222213,
+      "d_star_sqrt_KpKe_nM": 59.39696961966999,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 8.437148977861796,
+      "theoretical_fwhm_d_high_nM": 418.15072950081816,
+      "theoretical_fwhm_ratio": 49.56066683165158,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6310",
+      "name": "dFKBP-LcN",
+      "target": "FKBP12",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 24.000000000000004,
+      "Ke_nM": 52.00000000000001,
+      "Kd_ternary_nM": 295.99999999999994,
+      "alpha": 0.17567567567567574,
+      "d_star_sqrt_KpKe_nM": 35.32704346531139,
+      "dc50_nM": 27.0,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 5.903366219148779,
+      "theoretical_fwhm_d_high_nM": 211.40480764209684,
+      "theoretical_fwhm_ratio": 35.81089158188458,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6311",
+      "name": "dFKBP-LcQ",
+      "target": "FKBP12",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 17.0,
+      "Ke_nM": 59.000000000000014,
+      "Kd_ternary_nM": 516.0,
+      "alpha": 0.11434108527131785,
+      "d_star_sqrt_KpKe_nM": 31.670175244226236,
+      "dc50_nM": 71.0,
+      "dmax_pct": 95.0,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 5.075784644511799,
+      "theoretical_fwhm_d_high_nM": 197.60491633239317,
+      "theoretical_fwhm_ratio": 38.930910228047956,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6316",
+      "name": "dFKBP-FcN",
+      "target": "FKBP12",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 44.99999999999999,
+      "Ke_nM": 101.00000000000003,
+      "Kd_ternary_nM": 358.0,
+      "alpha": 0.282122905027933,
+      "d_star_sqrt_KpKe_nM": 67.4166151627327,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 11.238083825054673,
+      "theoretical_fwhm_d_high_nM": 404.42837682587606,
+      "theoretical_fwhm_ratio": 35.98730736677954,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6317",
+      "name": "dFKBP-FcQ",
+      "target": "FKBP12",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 46.99999999999999,
+      "Ke_nM": 352.99999999999994,
+      "Kd_ternary_nM": 903.9999999999997,
+      "alpha": 0.3904867256637169,
+      "d_star_sqrt_KpKe_nM": 128.80605575826004,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 18.501823995710538,
+      "theoretical_fwhm_d_high_nM": 896.7223990373295,
+      "theoretical_fwhm_ratio": 48.46670248539958,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6318",
+      "name": "dFKBP-PcN",
+      "target": "FKBP12",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 34.00000000000001,
+      "Ke_nM": 19.999999999999996,
+      "Kd_ternary_nM": 174.0,
+      "alpha": 0.11494252873563217,
+      "d_star_sqrt_KpKe_nM": 26.076809620810597,
+      "dc50_nM": 94.0,
+      "dmax_pct": 98.0,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 4.418785067405324,
+      "theoretical_fwhm_d_high_nM": 153.88845341583698,
+      "theoretical_fwhm_ratio": 34.82596484517385,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "6319",
+      "name": "dFKBP-PcQ",
+      "target": "FKBP12",
+      "e3_ligase": "CRBN",
+      "Kp_nM": 26.000000000000004,
+      "Ke_nM": 158.00000000000003,
+      "Kd_ternary_nM": 1030.0000000000002,
+      "alpha": 0.15339805825242717,
+      "d_star_sqrt_KpKe_nM": 64.09368143584827,
+      "dc50_nM": 427.9999999999999,
+      "dmax_pct": 88.0,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 9.534865216453511,
+      "theoretical_fwhm_d_high_nM": 430.8398605269395,
+      "theoretical_fwhm_ratio": 45.18573160147829,
+      "doi": "10.1016/j.chembiol.2024.01.003"
+    },
+    {
+      "compound_id": "8497",
+      "name": "PROTACDB_8497",
+      "target": "BRD3 BD2",
+      "e3_ligase": "KLHDC2",
+      "Kp_nM": 987.0000000000003,
+      "Ke_nM": 304.00000000000006,
+      "Kd_ternary_nM": 18.999999999999996,
+      "alpha": 16.000000000000007,
+      "d_star_sqrt_KpKe_nM": 547.7663735571947,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 88.41451336387263,
+      "theoretical_fwhm_d_high_nM": 3393.650980864907,
+      "theoretical_fwhm_ratio": 38.38341525331065,
+      "doi": "10.1038/s41467-024-52966-3"
+    },
+    {
+      "compound_id": "8497",
+      "name": "PROTACDB_8497",
+      "target": "BRD2 BD2",
+      "e3_ligase": "KLHDC2",
+      "Kp_nM": 2090.0000000000005,
+      "Ke_nM": 304.00000000000006,
+      "Kd_ternary_nM": 207.99999999999997,
+      "alpha": 1.4615384615384621,
+      "d_star_sqrt_KpKe_nM": 797.0947246093153,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 116.23551663784656,
+      "theoretical_fwhm_d_high_nM": 5466.143381799414,
+      "theoretical_fwhm_ratio": 47.02644716442568,
+      "doi": "10.1038/s41467-024-52966-3"
+    },
+    {
+      "compound_id": "8497",
+      "name": "PROTACDB_8497",
+      "target": "BRD4 BD2",
+      "e3_ligase": "KLHDC2",
+      "Kp_nM": 1019.9999999999998,
+      "Ke_nM": 304.00000000000006,
+      "Kd_ternary_nM": 108.99999999999997,
+      "alpha": 2.7889908256880744,
+      "d_star_sqrt_KpKe_nM": 556.8482737694353,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 89.57133601350324,
+      "theoretical_fwhm_d_high_nM": 3461.821759064238,
+      "theoretical_fwhm_ratio": 38.64876771004459,
+      "doi": "10.1038/s41467-024-52966-3"
+    },
+    {
+      "compound_id": "9016",
+      "name": "OICR-40333",
+      "target": "WDR5",
+      "e3_ligase": "DCAF1",
+      "Kp_nM": 17.600000000000005,
+      "Ke_nM": 54.00000000000001,
+      "Kd_ternary_nM": 17.999999999999996,
+      "alpha": 3.000000000000001,
+      "d_star_sqrt_KpKe_nM": 30.82855818879632,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 5.0044823824725455,
+      "theoretical_fwhm_d_high_nM": 189.90975037271272,
+      "theoretical_fwhm_ratio": 37.94793064670252,
+      "doi": "10.1038/s41467-024-54500-x"
+    },
+    {
+      "compound_id": "9017",
+      "name": "OICR-40407",
+      "target": "WDR5",
+      "e3_ligase": "DCAF1",
+      "Kp_nM": 37.5,
+      "Ke_nM": 47.9,
+      "Kd_ternary_nM": 10.000000000000002,
+      "alpha": 4.789999999999999,
+      "d_star_sqrt_KpKe_nM": 42.38218965556169,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 7.252408221843183,
+      "theoretical_fwhm_d_high_nM": 247.67635040040352,
+      "theoretical_fwhm_ratio": 34.150911369610846,
+      "doi": "10.1038/s41467-024-54500-x"
+    },
+    {
+      "compound_id": "9018",
+      "name": "OICR-40792",
+      "target": "WDR5",
+      "e3_ligase": "DCAF1",
+      "Kp_nM": 80.80000000000003,
+      "Ke_nM": 39.29999999999999,
+      "Kd_ternary_nM": 13.0,
+      "alpha": 3.023076923076922,
+      "d_star_sqrt_KpKe_nM": 56.35104258130456,
+      "dc50_nM": null,
+      "dmax_pct": null,
+      "t_half_s": null,
+      "theoretical_fwhm_d_low_nM": 9.449167466600528,
+      "theoretical_fwhm_d_high_nM": 336.05500285861774,
+      "theoretical_fwhm_ratio": 35.56450915347342,
+      "doi": "10.1038/s41467-024-54500-x"
+    }
+  ],
+  "isoform_proofreading_pair_SJF6683_vs_SJF6696": [
+    {
+      "compound_id": "184",
+      "name": "SJF-6696",
+      "target": "p38delta",
+      "e3_ligase": "VHL",
+      "Kp_nM": 499.99999999999983,
+      "Ke_nM": 5000.000000000004,
+      "Kd_ternary_nM": 1200.0,
+      "alpha": 4.16666666666667,
+      "d_star_sqrt_KpKe_nM": 1581.13883008419,
+      "dc50_nM": 1160.0,
+      "dmax_pct": 25.1,
+      "t_half_s": 7.999999999999998,
+      "theoretical_fwhm_d_low_nM": 215.3462817045238,
+      "theoretical_fwhm_d_high_nM": 11609.20903863224,
+      "theoretical_fwhm_ratio": 53.90949380106415,
+      "doi": "10.1038/s41467-018-08027-7"
+    },
+    {
+      "compound_id": "185",
+      "name": "SJF-6683",
+      "target": "p38delta",
+      "e3_ligase": "VHL",
+      "Kp_nM": 549.9999999999998,
+      "Ke_nM": 3499.9999999999995,
+      "Kd_ternary_nM": 435.99999999999994,
+      "alpha": 8.027522935779816,
+      "d_star_sqrt_KpKe_nM": 1387.4436925511604,
+      "dc50_nM": 79.19999999999999,
+      "dmax_pct": 98.4,
+      "t_half_s": 37.99999999999999,
+      "theoretical_fwhm_d_low_nM": 204.89892922298168,
+      "theoretical_fwhm_d_high_nM": 9394.87584098166,
+      "theoretical_fwhm_ratio": 45.851268606473134,
+      "doi": "10.1038/s41467-018-08027-7"
+    }
+  ],
+  "out_of_scaffold_holdout_and_permutation_redteam": {
+    "n_clean_records": 2441,
+    "n_unique_uniprot_scaffolds": 194,
+    "cv_scheme": "5-fold GroupKFold strictly disjoint by target UniProt accession",
+    "random_forest_oof_spearman_rho": 0.41306781254272124,
+    "random_forest_oof_spearman_p": 3.22231487553273e-101,
+    "random_forest_oof_rmse_log10": 1.0911146608552926,
+    "random_forest_oof_r2": 0.13650317885530694,
+    "gbr_oof_spearman_rho": 0.39201530773536913,
+    "gbr_oof_rmse_log10": 1.0926281537481388,
+    "ridge_oof_spearman_rho": 0.39932375236034573,
+    "permutation_null_draws": 1000,
+    "permutation_null_95pct_abs_rho": 0.03859160289983522,
+    "permutation_null_max_abs_rho": 0.06380833196991431,
+    "permutation_empirical_p": 0.000999000999000999,
+    "top_feature_importances": {
+      "Rotatable Bond Count": 0.20563325122154552,
+      "Topological Polar Surface Area": 0.15858418266352722,
+      "Ring Count": 0.14837799782360608,
+      "Molecular Weight": 0.08822532936788637,
+      "Hydrogen Bond Donor Count": 0.07472599466402434,
+      "XLogP3": 0.07316331988685401,
+      "Hydrogen Bond Acceptor Count": 0.06702972900172603,
+      "linker_len": 0.06097799150305994,
+      "linker_oxygens": 0.03591219134535181,
+      "Heavy Atom Count": 0.03264357109132068,
+      "linker_rings": 0.024893973314043177,
+      "linker_nitrogens": 0.02025693253885685,
+      "is_CRBN": 0.005603770977937688,
+      "is_VHL": 0.003971764600260135
+    }
+  },
+  "whole_proteome_e3_competition_PXD084368": {
+    "accession": "PXD084368",
+    "total_protein_groups_raw": 9568,
+    "quantified_3plus_reps_per_arm": 9184,
+    "n_replicates_per_arm": 5,
+    "arms": [
+      "untreated",
+      "dTAG-13 (CRBN-recruiting PROTAC)",
+      "dTAG-13 + excess lenalidomide (CRBN E3 competitor)"
+    ],
+    "n_significantly_depleted_by_dTAG13_fdr05_l2fc1": 514,
+    "frac_attenuated_by_lenalidomide_competition": 0.9688715953307393,
+    "median_log2FC_dTAG13_alone": -1.3014236036851212,
+    "median_log2FC_with_lenalidomide_competitor": -0.509467643390348,
+    "median_fractional_rescue_by_E3_competition": 0.624052731034388,
+    "wilcoxon_paired_rescue_p": 1.2015373094935572e-83,
+    "top_depleted_and_rescued_proteins": [
+      {
+        "gene": "Rbpms",
+        "log2FC_dTAG13_vs_untreated": -4.0837149839155025,
+        "log2FC_dTAG13_plus_lenalidomide_vs_untreated": -1.0584964329794175,
+        "rescue_delta_log2": 3.025218550936085,
+        "rescue_fraction": 0.7408006099474352,
+        "fdr_dtag": 0.0002997863765132427
+      },
+      {
+        "gene": "Ociad2",
+        "log2FC_dTAG13_vs_untreated": -3.1630809790513865,
+        "log2FC_dTAG13_plus_lenalidomide_vs_untreated": -1.6528890702725576,
+        "rescue_delta_log2": 1.510191908778829,
+        "rescue_fraction": 0.4774433278125362,
+        "fdr_dtag": 6.10471836163059e-05
+      },
+      {
+        "gene": "Itga8",
+        "log2FC_dTAG13_vs_untreated": -2.96259934817801,
+        "log2FC_dTAG13_plus_lenalidomide_vs_untreated": -2.0224692154445805,
+        "rescue_delta_log2": 0.9401301327334295,
+        "rescue_fraction": 0.31733286288326734,
+        "fdr_dtag": 0.013666828876672686
+      },
+      {
+        "gene": "B3galnt1",
+        "log2FC_dTAG13_vs_untreated": -2.9126433984692532,
+        "log2FC_dTAG13_plus_lenalidomide_vs_untreated": -1.20377635672385,
+        "rescue_delta_log2": 1.7088670417454033,
+        "rescue_fraction": 0.5867065781700234,
+        "fdr_dtag": 0.0009367867515837983
+      },
+      {
+        "gene": "Cdc42ep5",
+        "log2FC_dTAG13_vs_untreated": -2.8197275999279405,
+        "log2FC_dTAG13_plus_lenalidomide_vs_untreated": -2.245168054732453,
+        "rescue_delta_log2": 0.5745595451954877,
+        "rescue_fraction": 0.20376420233293846,
+        "fdr_dtag": 2.1532456299619827e-05
+      },
+      {
+        "gene": "Tk1",
+        "log2FC_dTAG13_vs_untreated": -2.7904691750030537,
+        "log2FC_dTAG13_plus_lenalidomide_vs_untreated": -0.042068541674399995,
+        "rescue_delta_log2": 2.7484006333286537,
+        "rescue_fraction": 0.984924204842953,
+        "fdr_dtag": 3.751024385525015e-07
+      },
+      {
+        "gene": "Tm7sf3",
+        "log2FC_dTAG13_vs_untreated": -2.7735682231463805,
+        "log2FC_dTAG13_plus_lenalidomide_vs_untreated": -1.2206297300136164,
+        "rescue_delta_log2": 1.552938493132764,
+        "rescue_fraction": 0.5599063618385005,
+        "fdr_dtag": 0.0008887605074640664
+      },
+      {
+        "gene": "Sirpa",
+        "log2FC_dTAG13_vs_untreated": -2.762914172993664,
+        "log2FC_dTAG13_plus_lenalidomide_vs_untreated": -2.2267107212735553,
+        "rescue_delta_log2": 0.5362034517201089,
+        "rescue_fraction": 0.19407170043907784,
+        "fdr_dtag": 4.1527133588603034e-05
+      },
+      {
+        "gene": "Pclaf",
+        "log2FC_dTAG13_vs_untreated": -2.7598497866051126,
+        "log2FC_dTAG13_plus_lenalidomide_vs_untreated": -1.096301841100189,
+        "rescue_delta_log2": 1.6635479455049236,
+        "rescue_fraction": 0.6027675685752636,
+        "fdr_dtag": 8.28177795967472e-08
+      },
+      {
+        "gene": "Cand2",
+        "log2FC_dTAG13_vs_untreated": -2.725499232455036,
+        "log2FC_dTAG13_plus_lenalidomide_vs_untreated": -1.6799579251971934,
+        "rescue_delta_log2": 1.0455413072578423,
+        "rescue_fraction": 0.3836146034486514,
+        "fdr_dtag": 7.708500656553885e-06
+      },
+      {
+        "gene": "Kif21b",
+        "log2FC_dTAG13_vs_untreated": -2.6549300077279483,
+        "log2FC_dTAG13_plus_lenalidomide_vs_untreated": -0.6002715849427496,
+        "rescue_delta_log2": 2.0546584227851987,
+        "rescue_fraction": 0.7739030470876882,
+        "fdr_dtag": 0.00026729627730666877
+      },
+      {
+        "gene": "Grem1",
+        "log2FC_dTAG13_vs_untreated": -2.6421657706651445,
+        "log2FC_dTAG13_plus_lenalidomide_vs_untreated": -1.2525581171267817,
+        "rescue_delta_log2": 1.3896076535383628,
+        "rescue_fraction": 0.5259350752956504,
+        "fdr_dtag": 1.9955260386375926e-07
+      },
+      {
+        "gene": "Gas1",
+        "log2FC_dTAG13_vs_untreated": -2.594012491558056,
+        "log2FC_dTAG13_plus_lenalidomide_vs_untreated": -0.3853023100448567,
+        "rescue_delta_log2": 2.208710181513199,
+        "rescue_fraction": 0.8514647437902543,
+        "fdr_dtag": 7.249973402950922e-05
+      },
+      {
+        "gene": "Pdf",
+        "log2FC_dTAG13_vs_untreated": -2.542934953215628,
+        "log2FC_dTAG13_plus_lenalidomide_vs_untreated": -1.6072684070400243,
+        "rescue_delta_log2": 0.9356665461756037,
+        "rescue_fraction": 0.36794749507549196,
+        "fdr_dtag": 4.267206191995059e-05
+      },
+      {
+        "gene": "Cx3cl1",
+        "log2FC_dTAG13_vs_untreated": -2.5134983188186517,
+        "log2FC_dTAG13_plus_lenalidomide_vs_untreated": -1.063203819879881,
+        "rescue_delta_log2": 1.4502944989387707,
+        "rescue_fraction": 0.5770023747700024,
+        "fdr_dtag": 1.1115765491791271e-07
+      }
+    ],
+    "volcano_subsample": [
+      {
+        "gene": "Gm10778",
+        "l2fc_dtag": 0.372642234758775,
+        "l2fc_comp": 0.18226402299586653,
+        "neg_log10_fdr": 0.9156982103656899
+      },
+      {
+        "gene": "Syde2",
+        "l2fc_dtag": -0.3108712167403951,
+        "l2fc_comp": -0.6267516872563412,
+        "neg_log10_fdr": 3.2795471839780577
+      },
+      {
+        "gene": "Asdurf",
+        "l2fc_dtag": -0.34867907371215523,
+        "l2fc_comp": -0.3116179152599692,
+        "neg_log10_fdr": 1.625644288741121
+      },
+      {
+        "gene": "Slc9a6",
+        "l2fc_dtag": 0.8532861457373535,
+        "l2fc_comp": 0.6724014561792835,
+        "neg_log10_fdr": 4.055088416054285
+      },
+      {
+        "gene": "Prdm2",
+        "l2fc_dtag": 0.23934756187310668,
+        "l2fc_comp": -0.05702786319833564,
+        "neg_log10_fdr": 1.5803601570500296
+      },
+      {
+        "gene": "Faap100",
+        "l2fc_dtag": -0.2891296166567585,
+        "l2fc_comp": -0.3443354378277945,
+        "neg_log10_fdr": 1.7628363605179826
+      },
+      {
+        "gene": "Tprn",
+        "l2fc_dtag": 0.3260484620926043,
+        "l2fc_comp": 0.10445311664709678,
+        "neg_log10_fdr": 2.732119092737729
+      },
+      {
+        "gene": "Setx",
+        "l2fc_dtag": -0.04744218464261252,
+        "l2fc_comp": -0.04186115037509808,
+        "neg_log10_fdr": 0.41841809906812727
+      },
+      {
+        "gene": "Lgr4",
+        "l2fc_dtag": 0.100807446873862,
+        "l2fc_comp": -0.12568147677594155,
+        "neg_log10_fdr": 0.5228357469133714
+      },
+      {
+        "gene": "Baz2b",
+        "l2fc_dtag": -0.040292183395550296,
+        "l2fc_comp": -0.18782377424948749,
+        "neg_log10_fdr": 0.22870021489829317
+      },
+      {
+        "gene": "Tyw5",
+        "l2fc_dtag": 0.02033672284941801,
+        "l2fc_comp": -0.03131203346121225,
+        "neg_log10_fdr": 0.09400112836519328
+      },
+      {
+        "gene": "Phrf1",
+        "l2fc_dtag": 0.13401872683422766,
+        "l2fc_comp": 0.17185018029944743,
+        "neg_log10_fdr": 1.3555270511764428
+      },
+      {
+        "gene": "Hbb-bs",
+        "l2fc_dtag": 0.5179988279452203,
+        "l2fc_comp": 0.7482325267454755,
+        "neg_log10_fdr": 1.0231160079046633
+      },
+      {
+        "gene": "Kif16b",
+        "l2fc_dtag": -0.08858655402813298,
+        "l2fc_comp": 0.03171300519970899,
+        "neg_log10_fdr": 0.5259458678354537
+      },
+      {
+        "gene": "Bltp3a",
+        "l2fc_dtag": -0.2966956536163359,
+        "l2fc_comp": -0.10294626340321855,
+        "neg_log10_fdr": 2.246588022090578
+      },
+      {
+        "gene": "Ep300",
+        "l2fc_dtag": -0.09681919727349353,
+        "l2fc_comp": -0.11283649783660721,
+        "neg_log10_fdr": 1.2604013381040504
+      },
+      {
+        "gene": "Kif7",
+        "l2fc_dtag": 0.4942726385514611,
+        "l2fc_comp": 0.14500872100486362,
+        "neg_log10_fdr": 3.921463183070521
+      },
+      {
+        "gene": "Arxes1",
+        "l2fc_dtag": 0.9244524814161359,
+        "l2fc_comp": 0.6721114010265659,
+        "neg_log10_fdr": 6.157212405720291
+      },
+      {
+        "gene": "",
+        "l2fc_dtag": 0.6741696160967692,
+        "l2fc_comp": 0.6933931273030716,
+        "neg_log10_fdr": 2.301879364541455
+      },
+      {
+        "gene": "COL1A2",
+        "l2fc_dtag": -0.4820341739082892,
+        "l2fc_comp": 0.01517685456266804,
+        "neg_log10_fdr": 3.1991212188326363
+      },
+      {
+        "gene": "FGG",
+        "l2fc_dtag": -0.10802949027609543,
+        "l2fc_comp": -0.23474546302968946,
+        "neg_log10_fdr": 0.08639235955086091
+      },
+      {
+        "gene": "KRT9",
+        "l2fc_dtag": -1.3583933701714663,
+        "l2fc_comp": -1.0434739981985715,
+        "neg_log10_fdr": 0.9689178621239454
+      },
+      {
+        "gene": "IGK",
+        "l2fc_dtag": -0.6983300514749011,
+        "l2fc_comp": -0.41558223860645427,
+        "neg_log10_fdr": 0.8997379777938188
+      },
+      {
+        "gene": "APON",
+        "l2fc_dtag": 0.057554954537916814,
+        "l2fc_comp": 0.25042647727993383,
+        "neg_log10_fdr": 0.07391674080492007
+      },
+      {
+        "gene": "AFP",
+        "l2fc_dtag": 0.1676797674701831,
+        "l2fc_comp": 0.3572378836123207,
+        "neg_log10_fdr": 0.059122242167061474
+      },
+      {
+        "gene": "SERPINA5",
+        "l2fc_dtag": 0.04472180195759279,
+        "l2fc_comp": -0.011318040698100162,
+        "neg_log10_fdr": 0.030129533565388618
+      },
+      {
+        "gene": "Safb",
+        "l2fc_dtag": 0.059115959314404165,
+        "l2fc_comp": -0.10201910512014578,
+        "neg_log10_fdr": 0.8293233488555922
+      },
+      {
+        "gene": "Ptrhd1",
+        "l2fc_dtag": 0.4506794913512735,
+        "l2fc_comp": 0.06948928931673137,
+        "neg_log10_fdr": 2.440101750799473
+      },
+      {
+        "gene": "Nkapd1",
+        "l2fc_dtag": 0.25171142386873413,
+        "l2fc_comp": 0.03306932174259103,
+        "neg_log10_fdr": 3.6033726129144568
+      },
+      {
+        "gene": "Slc4a1ap",
+        "l2fc_dtag": 0.19417228284754984,
+        "l2fc_comp": -0.032287214740115644,
+        "neg_log10_fdr": 4.093619315495659
+      },
+      {
+        "gene": "Ascc3",
+        "l2fc_dtag": 0.1920883527054542,
+        "l2fc_comp": 0.08546238268038309,
+        "neg_log10_fdr": 2.9745659617790796
+      },
+      {
+        "gene": "Cep350",
+        "l2fc_dtag": -0.02911999694022782,
+        "l2fc_comp": -0.03755607470615274,
+        "neg_log10_fdr": 0.18199033376451054
+      },
+      {
+        "gene": "Uggt2",
+        "l2fc_dtag": 0.13090335201340508,
+        "l2fc_comp": 0.4314491737709609,
+        "neg_log10_fdr": 1.5499055114695894
+      },
+      {
+        "gene": "Plekha5",
+        "l2fc_dtag": 0.11547664439466487,
+        "l2fc_comp": 0.10314433698752623,
+        "neg_log10_fdr": 1.371977413856568
+      },
+      {
+        "gene": "Tsc22d2",
+        "l2fc_dtag": -0.15507372297606636,
+        "l2fc_comp": -0.17584458679136716,
+        "neg_log10_fdr": 1.310196863862876
+      },
+      {
+        "gene": "Cald1",
+        "l2fc_dtag": 0.2780072081703331,
+        "l2fc_comp": 0.23594965667123802,
+        "neg_log10_fdr": 4.140224570905708
+      },
+      {
+        "gene": "Tpr",
+        "l2fc_dtag": 0.16259411556503522,
+        "l2fc_comp": -0.027568030895146478,
+        "neg_log10_fdr": 3.5922065412949546
+      },
+      {
+        "gene": "Srp72",
+        "l2fc_dtag": -0.1630092511030483,
+        "l2fc_comp": -0.14603626158238825,
+        "neg_log10_fdr": 2.483674089166329
+      },
+      {
+        "gene": "2610008E11Rik",
+        "l2fc_dtag": -0.10523188545472806,
+        "l2fc_comp": 0.08345852971006451,
+        "neg_log10_fdr": 0.5620509316042648
+      },
+      {
+        "gene": "Trip12",
+        "l2fc_dtag": -0.19540295795837537,
+        "l2fc_comp": -0.06450436938691695,
+        "neg_log10_fdr": 1.93614742570398
+      },
+      {
+        "gene": "Pot1b",
+        "l2fc_dtag": 0.5283836608376404,
+        "l2fc_comp": 0.26822417415377586,
+        "neg_log10_fdr": 2.942366292642498
+      },
+      {
+        "gene": "Dpysl2",
+        "l2fc_dtag": 0.3526901401518998,
+        "l2fc_comp": 0.33769967725065086,
+        "neg_log10_fdr": 3.6390781502272045
+      },
+      {
+        "gene": "Myh11",
+        "l2fc_dtag": 2.5178225543408352,
+        "l2fc_comp": 2.4417957016008884,
+        "neg_log10_fdr": 8.336734148444044
+      },
+      {
+        "gene": "Unc5c",
+        "l2fc_dtag": -0.8420450279528104,
+        "l2fc_comp": -0.6499670876861927,
+        "neg_log10_fdr": 4.187252759241278
+      },
+      {
+        "gene": "Serpinb6b",
+        "l2fc_dtag": 0.35056267677552455,
+        "l2fc_comp": 0.5173822251345541,
+        "neg_log10_fdr": 1.170847693012936
+      },
+      {
+        "gene": "Cyth3",
+        "l2fc_dtag": -0.8390864550695127,
+        "l2fc_comp": -0.7452111741675012,
+        "neg_log10_fdr": 2.6088950285953074
+      },
+      {
+        "gene": "Ndufb11",
+        "l2fc_dtag": 0.4873319628354196,
+        "l2fc_comp": 0.27235772064187813,
+        "neg_log10_fdr": 4.067908319780791
+      },
+      {
+        "gene": "Scarb2",
+        "l2fc_dtag": 0.013647790976978769,
+        "l2fc_comp": 0.31902299115439803,
+        "neg_log10_fdr": 0.05748458841064276
+      },
+      {
+        "gene": "Cenpa",
+        "l2fc_dtag": -1.0652862029425023,
+        "l2fc_comp": -0.5109459011792872,
+        "neg_log10_fdr": 3.1594509215646656
+      },
+      {
+        "gene": "Kpna3",
+        "l2fc_dtag": -0.042740627666113085,
+        "l2fc_comp": -0.23681015655813908,
+        "neg_log10_fdr": 0.2005455147832864
+      },
+      {
+        "gene": "Rnf5",
+        "l2fc_dtag": 0.6112244982520423,
+        "l2fc_comp": 0.3518062555047372,
+        "neg_log10_fdr": 2.5969291078607677
+      },
+      {
+        "gene": "Rabep1",
+        "l2fc_dtag": 0.07841563393171924,
+        "l2fc_comp": 0.11207796505221168,
+        "neg_log10_fdr": 1.434779318867182
+      },
+      {
+        "gene": "Anxa8",
+        "l2fc_dtag": -0.30229838665307796,
+        "l2fc_comp": -0.7557319715772444,
+        "neg_log10_fdr": 4.6216156002554865
+      },
+      {
+        "gene": "Pnn",
+        "l2fc_dtag": -0.16386854288451502,
+        "l2fc_comp": -0.14496213904063282,
+        "neg_log10_fdr": 2.74944977502221
+      },
+      {
+        "gene": "Lsm2",
+        "l2fc_dtag": -0.13508878501670551,
+        "l2fc_comp": -0.004163558263847733,
+        "neg_log10_fdr": 0.8238408172256401
+      },
+      {
+        "gene": "Cavin1",
+        "l2fc_dtag": 0.19977525921166972,
+        "l2fc_comp": 0.12874898173090443,
+        "neg_log10_fdr": 2.32536902378473
+      },
+      {
+        "gene": "Bysl",
+        "l2fc_dtag": -0.2593370443932237,
+        "l2fc_comp": -0.3957207789128958,
+        "neg_log10_fdr": 2.1923739744158497
+      },
+      {
+        "gene": "Dnajb6",
+        "l2fc_dtag": -0.15480324801011136,
+        "l2fc_comp": 0.1444779105532561,
+        "neg_log10_fdr": 2.817072128477334
+      },
+      {
+        "gene": "Copb2",
+        "l2fc_dtag": 0.043314278298151265,
+        "l2fc_comp": 0.07476508738978538,
+        "neg_log10_fdr": 1.0322966200162491
+      },
+      {
+        "gene": "Acot1",
+        "l2fc_dtag": -1.6248814010591417,
+        "l2fc_comp": -0.8046330034664422,
+        "neg_log10_fdr": 5.4010132563420346
+      },
+      {
+        "gene": "Pkig",
+        "l2fc_dtag": -0.12619809320716513,
+        "l2fc_comp": 0.21223177426211493,
+        "neg_log10_fdr": 0.7028156266512103
+      },
+      {
+        "gene": "Grk6",
+        "l2fc_dtag": -0.193909514461307,
+        "l2fc_comp": -0.08795276332426027,
+        "neg_log10_fdr": 2.380024898109391
+      },
+      {
+        "gene": "Tspan6",
+        "l2fc_dtag": -0.7631001304191152,
+        "l2fc_comp": 0.03576765239271751,
+        "neg_log10_fdr": 6.487888853982506
+      },
+      {
+        "gene": "Tnfaip1",
+        "l2fc_dtag": -0.04206341960499316,
+        "l2fc_comp": 0.017909781161954186,
+        "neg_log10_fdr": 0.11667333765046115
+      },
+      {
+        "gene": "Dtnb",
+        "l2fc_dtag": -0.4526342431091166,
+        "l2fc_comp": -0.4996962451563185,
+        "neg_log10_fdr": 4.8423502655385615
+      },
+      {
+        "gene": "Baz1a",
+        "l2fc_dtag": 0.6803595742531634,
+        "l2fc_comp": -0.007577178966311493,
+        "neg_log10_fdr": 5.598379202614711
+      },
+      {
+        "gene": "Nsd1",
+        "l2fc_dtag": -0.8002208536536521,
+        "l2fc_comp": -0.44919042368838547,
+        "neg_log10_fdr": 4.376200483098658
+      },
+      {
+        "gene": "Hnrnpa2b1",
+        "l2fc_dtag": -0.15315358713022675,
+        "l2fc_comp": -0.12294396637374305,
+        "neg_log10_fdr": 3.5300005806512913
+      },
+      {
+        "gene": "Psmc3",
+        "l2fc_dtag": -0.12782221084871992,
+        "l2fc_comp": -0.1394451553152436,
+        "neg_log10_fdr": 3.4629193528845152
+      },
+      {
+        "gene": "Spsb2",
+        "l2fc_dtag": -0.25750051521265505,
+        "l2fc_comp": -0.6448569853296178,
+        "neg_log10_fdr": 1.060921089992016
+      },
+      {
+        "gene": "Hipk1",
+        "l2fc_dtag": -0.03761102458715371,
+        "l2fc_comp": 0.109676530847576,
+        "neg_log10_fdr": 0.07905248914046525
+      },
+      {
+        "gene": "Invs",
+        "l2fc_dtag": -0.20059939433341256,
+        "l2fc_comp": -0.08869448605717523,
+        "neg_log10_fdr": 1.9118608430526591
+      },
+      {
+        "gene": "Dnajb5",
+        "l2fc_dtag": -0.20699991292194397,
+        "l2fc_comp": 0.022666216740805822,
+        "neg_log10_fdr": 1.3264954554689545
+      },
+      {
+        "gene": "H3-3a;H3-5;H3c1;H3c2",
+        "l2fc_dtag": -0.7506129326648505,
+        "l2fc_comp": -0.44252458471687817,
+        "neg_log10_fdr": 2.4734696269323515
+      },
+      {
+        "gene": "Tk1",
+        "l2fc_dtag": -2.7904691750030537,
+        "l2fc_comp": -0.042068541674399995,
+        "neg_log10_fdr": 6.425850112478302
+      },
+      {
+        "gene": "Abcb1b",
+        "l2fc_dtag": -0.2195542135118842,
+        "l2fc_comp": -0.27294802474604296,
+        "neg_log10_fdr": 2.4636835456577857
+      },
+      {
+        "gene": "Spta1",
+        "l2fc_dtag": 1.3625420448841687,
+        "l2fc_comp": 0.6770763853437884,
+        "neg_log10_fdr": 3.7298818163073375
+      },
+      {
+        "gene": "Ncl",
+        "l2fc_dtag": -0.5150310319988947,
+        "l2fc_comp": -0.4058282622261906,
+        "neg_log10_fdr": 5.781933221681811
+      },
+      {
+        "gene": "Prkg1",
+        "l2fc_dtag": 0.562497755839253,
+        "l2fc_comp": 1.0699957655434318,
+        "neg_log10_fdr": 4.788804216174725
+      },
+      {
+        "gene": "Lynx1",
+        "l2fc_dtag": 0.4189469213125179,
+        "l2fc_comp": 1.0345456085696263,
+        "neg_log10_fdr": 1.402762077423698
+      },
+      {
+        "gene": "Tcea1",
+        "l2fc_dtag": -0.5600237400637127,
+        "l2fc_comp": -0.44300884494222004,
+        "neg_log10_fdr": 5.387799086170289
+      },
+      {
+        "gene": "Rara",
+        "l2fc_dtag": -0.38228516417267855,
+        "l2fc_comp": -0.06110348714297231,
+        "neg_log10_fdr": 1.0355766646261055
+      },
+      {
+        "gene": "Prkar2a",
+        "l2fc_dtag": -0.17231741210189,
+        "l2fc_comp": -0.04789185245869021,
+        "neg_log10_fdr": 2.519882433752381
+      },
+      {
+        "gene": "Dnmt1",
+        "l2fc_dtag": -1.0495554237518654,
+        "l2fc_comp": -0.3358190790595188,
+        "neg_log10_fdr": 4.913982179286871
+      },
+      {
+        "gene": "Anxa6",
+        "l2fc_dtag": -0.837820772364946,
+        "l2fc_comp": -0.2953610585413813,
+        "neg_log10_fdr": 6.427139297176455
+      },
+      {
+        "gene": "Gstm2",
+        "l2fc_dtag": -0.03961429183633669,
+        "l2fc_comp": 0.11597727134927283,
+        "neg_log10_fdr": 0.5752733569671792
+      },
+      {
+        "gene": "Zfp60",
+        "l2fc_dtag": -0.3208498806115472,
+        "l2fc_comp": 0.021778370852054252,
+        "neg_log10_fdr": 1.1380288284147153
+      },
+      {
+        "gene": "Eno1",
+        "l2fc_dtag": -0.17682794768604282,
+        "l2fc_comp": 0.0215650938703682,
+        "neg_log10_fdr": 2.09917094254693
+      },
+      {
+        "gene": "Ccn1",
+        "l2fc_dtag": 0.29701829972189486,
+        "l2fc_comp": -0.01681403637356027,
+        "neg_log10_fdr": 2.6256246947525708
+      },
+      {
+        "gene": "Mpv17",
+        "l2fc_dtag": -0.09794161630665599,
+        "l2fc_comp": 0.29907840062213964,
+        "neg_log10_fdr": 0.4944045018233157
+      },
+      {
+        "gene": "F3",
+        "l2fc_dtag": 1.0487958153532233,
+        "l2fc_comp": 0.8288165596068211,
+        "neg_log10_fdr": 6.665546091375951
+      },
+      {
+        "gene": "Emb",
+        "l2fc_dtag": -0.9039228265747177,
+        "l2fc_comp": -0.481605243723628,
+        "neg_log10_fdr": 2.884818399415388
+      },
+      {
+        "gene": "Furin",
+        "l2fc_dtag": 0.9566043036792173,
+        "l2fc_comp": 0.4801868103326896,
+        "neg_log10_fdr": 6.9193135956503315
+      },
+      {
+        "gene": "Hoxd11",
+        "l2fc_dtag": -0.906246604184421,
+        "l2fc_comp": -0.27669700655354035,
+        "neg_log10_fdr": 4.610038236497383
+      },
+      {
+        "gene": "Cdk11b",
+        "l2fc_dtag": 0.08229930763923932,
+        "l2fc_comp": -0.07842919631353595,
+        "neg_log10_fdr": 3.143907595823826
+      },
+      {
+        "gene": "Ubtf",
+        "l2fc_dtag": -0.4295327526354811,
+        "l2fc_comp": -0.4626203623375247,
+        "neg_log10_fdr": 3.276211620673429
+      },
+      {
+        "gene": "Acvr2a",
+        "l2fc_dtag": 0.22441952040831126,
+        "l2fc_comp": 0.10449377552137662,
+        "neg_log10_fdr": 0.4496282338525344
+      },
+      {
+        "gene": "Gjc1",
+        "l2fc_dtag": -1.1345393645779893,
+        "l2fc_comp": -0.6765836451279199,
+        "neg_log10_fdr": 3.0889453131012465
+      },
+      {
+        "gene": "Atxn10",
+        "l2fc_dtag": -0.07536062818065403,
+        "l2fc_comp": -0.08256304150279092,
+        "neg_log10_fdr": 0.9408432546449613
+      },
+      {
+        "gene": "Epha3",
+        "l2fc_dtag": 1.445433902052919,
+        "l2fc_comp": 0.9850267436201143,
+        "neg_log10_fdr": 5.546249208094478
+      },
+      {
+        "gene": "Nktr",
+        "l2fc_dtag": 0.3933174929866823,
+        "l2fc_comp": -0.043182357570742624,
+        "neg_log10_fdr": 1.7604025601651458
+      },
+      {
+        "gene": "Cd68",
+        "l2fc_dtag": 1.785676064747392,
+        "l2fc_comp": 0.47700403412830283,
+        "neg_log10_fdr": 2.849394184574928
+      },
+      {
+        "gene": "Ranbp1",
+        "l2fc_dtag": -0.4396573561828987,
+        "l2fc_comp": -0.159397778110133,
+        "neg_log10_fdr": 2.954105558735597
+      },
+      {
+        "gene": "Hspb7",
+        "l2fc_dtag": -0.6434612377802509,
+        "l2fc_comp": -0.5042419794779107,
+        "neg_log10_fdr": 3.0078677103382216
+      },
+      {
+        "gene": "Cd81",
+        "l2fc_dtag": -1.3594194627060254,
+        "l2fc_comp": -0.29220496901684356,
+        "neg_log10_fdr": 6.759625056540273
+      },
+      {
+        "gene": "Tagln",
+        "l2fc_dtag": -0.7074808006540323,
+        "l2fc_comp": 0.28279428434775156,
+        "neg_log10_fdr": 6.391208665698755
+      },
+      {
+        "gene": "Timp3",
+        "l2fc_dtag": 0.6736318952098088,
+        "l2fc_comp": 0.6924603529634226,
+        "neg_log10_fdr": 2.5316738696483494
+      },
+      {
+        "gene": "Kdm5c",
+        "l2fc_dtag": 0.2656295074633661,
+        "l2fc_comp": -0.05568368422041914,
+        "neg_log10_fdr": 1.8454277449683165
+      },
+      {
+        "gene": "Eps15",
+        "l2fc_dtag": 0.23843042375354884,
+        "l2fc_comp": -0.03282765262169818,
+        "neg_log10_fdr": 3.496969657651482
+      },
+      {
+        "gene": "Sdc2",
+        "l2fc_dtag": 0.47963413549400613,
+        "l2fc_comp": 0.31907334666283305,
+        "neg_log10_fdr": 1.7220777716245514
+      },
+      {
+        "gene": "Rab11b",
+        "l2fc_dtag": 0.07769844167178164,
+        "l2fc_comp": 0.1016738207011123,
+        "neg_log10_fdr": 0.9558906583835172
+      },
+      {
+        "gene": "Aldh3a2",
+        "l2fc_dtag": 0.2872283242837561,
+        "l2fc_comp": 0.34756066462036017,
+        "neg_log10_fdr": 3.2403087378365676
+      },
+      {
+        "gene": "Fosl2",
+        "l2fc_dtag": 0.02290768509671892,
+        "l2fc_comp": 0.1432723155042055,
+        "neg_log10_fdr": 0.31197464990476137
+      },
+      {
+        "gene": "Tbca",
+        "l2fc_dtag": 0.1354775767260712,
+        "l2fc_comp": 0.01818059014559381,
+        "neg_log10_fdr": 2.1648382354596265
+      },
+      {
+        "gene": "Ivl",
+        "l2fc_dtag": 3.0549067344827634,
+        "l2fc_comp": 1.8295137211349228,
+        "neg_log10_fdr": 8.105146713843169
+      },
+      {
+        "gene": "Psma2",
+        "l2fc_dtag": 0.06853288167312144,
+        "l2fc_comp": 0.03438337575980199,
+        "neg_log10_fdr": 0.5525082128031106
+      },
+      {
+        "gene": "Arsb",
+        "l2fc_dtag": -0.34780304921726923,
+        "l2fc_comp": -0.03179716077336181,
+        "neg_log10_fdr": 2.8620367765758186
+      },
+      {
+        "gene": "Acadl",
+        "l2fc_dtag": 0.011414592570243798,
+        "l2fc_comp": 0.18222716629216507,
+        "neg_log10_fdr": 0.09992535809490448
+      },
+      {
+        "gene": "Slc25a5",
+        "l2fc_dtag": -0.018350326068759415,
+        "l2fc_comp": 0.048853289721357385,
+        "neg_log10_fdr": 0.18904743200325014
+      },
+      {
+        "gene": "Ndufs6",
+        "l2fc_dtag": 0.12508622514923218,
+        "l2fc_comp": 0.10074258786098511,
+        "neg_log10_fdr": 0.8886179327264698
+      },
+      {
+        "gene": "Rpl10a",
+        "l2fc_dtag": -0.1684438258158849,
+        "l2fc_comp": -0.2581858548354745,
+        "neg_log10_fdr": 0.6302592633930063
+      },
+      {
+        "gene": "Pitpna",
+        "l2fc_dtag": -0.0027861403883449043,
+        "l2fc_comp": 0.03943885865764685,
+        "neg_log10_fdr": 0.03279234729936647
+      },
+      {
+        "gene": "Lipe",
+        "l2fc_dtag": 0.5097968057858289,
+        "l2fc_comp": 0.7855602615548669,
+        "neg_log10_fdr": 2.586665674051379
+      },
+      {
+        "gene": "Adprh",
+        "l2fc_dtag": 0.3715107272195013,
+        "l2fc_comp": 0.444442296114822,
+        "neg_log10_fdr": 4.929294534922935
+      },
+      {
+        "gene": "Rrp1",
+        "l2fc_dtag": -0.42824168909998406,
+        "l2fc_comp": -0.1278151518616717,
+        "neg_log10_fdr": 4.265352531845818
+      },
+      {
+        "gene": "Usp5",
+        "l2fc_dtag": 0.19779357732337033,
+        "l2fc_comp": 0.11271048005457374,
+        "neg_log10_fdr": 3.661245694661946
+      },
+      {
+        "gene": "Exosc10",
+        "l2fc_dtag": -0.1805591332938583,
+        "l2fc_comp": -0.38707223875690744,
+        "neg_log10_fdr": 2.483593089210055
+      },
+      {
+        "gene": "Loxl2",
+        "l2fc_dtag": 0.6234769553274937,
+        "l2fc_comp": 0.6863756303358421,
+        "neg_log10_fdr": 5.009221226424107
+      },
+      {
+        "gene": "Foxp1",
+        "l2fc_dtag": -0.5100545871401181,
+        "l2fc_comp": -0.41107017561505543,
+        "neg_log10_fdr": 3.886915399121492
+      },
+      {
+        "gene": "Vps33b",
+        "l2fc_dtag": 0.4954899393059051,
+        "l2fc_comp": 0.3466386601378346,
+        "neg_log10_fdr": 4.350347025802541
+      },
+      {
+        "gene": "Rab2b",
+        "l2fc_dtag": -0.10874081029262328,
+        "l2fc_comp": 0.032955781900938064,
+        "neg_log10_fdr": 1.2292784641799337
+      },
+      {
+        "gene": "Sirt6",
+        "l2fc_dtag": -0.30085024735421584,
+        "l2fc_comp": -0.4219020038075527,
+        "neg_log10_fdr": 2.5925719097801254
+      },
+      {
+        "gene": "Rac3",
+        "l2fc_dtag": 0.01125249398444339,
+        "l2fc_comp": 0.10551366558600961,
+        "neg_log10_fdr": 0.25959609022474395
+      },
+      {
+        "gene": "Ube2d1",
+        "l2fc_dtag": 0.4918924582638482,
+        "l2fc_comp": 0.35447643399919215,
+        "neg_log10_fdr": 1.9929446242898727
+      },
+      {
+        "gene": "Psme3",
+        "l2fc_dtag": 0.2222420183431204,
+        "l2fc_comp": -0.15149183618002482,
+        "neg_log10_fdr": 2.4795549200529674
+      },
+      {
+        "gene": "Snn",
+        "l2fc_dtag": 0.1814651449715825,
+        "l2fc_comp": -0.10270029774081735,
+        "neg_log10_fdr": 0.6807502313747302
+      },
+      {
+        "gene": "Timm10",
+        "l2fc_dtag": 0.21050051205401132,
+        "l2fc_comp": 0.17933643565784507,
+        "neg_log10_fdr": 1.2648619647636277
+      },
+      {
+        "gene": "Rps18",
+        "l2fc_dtag": -0.2571616294059602,
+        "l2fc_comp": -0.1395669765816976,
+        "neg_log10_fdr": 3.796275849420096
+      },
+      {
+        "gene": "Tbpl1",
+        "l2fc_dtag": 0.160246730838292,
+        "l2fc_comp": -0.28244884297037487,
+        "neg_log10_fdr": 1.5618781435961215
+      },
+      {
+        "gene": "Rhob",
+        "l2fc_dtag": 0.7851310510365082,
+        "l2fc_comp": 0.4225646736988544,
+        "neg_log10_fdr": 4.879929392455052
+      },
+      {
+        "gene": "Rps28",
+        "l2fc_dtag": -0.391311652279569,
+        "l2fc_comp": -0.3322065876724629,
+        "neg_log10_fdr": 2.209970889136786
+      },
+      {
+        "gene": "Rpl8",
+        "l2fc_dtag": -0.2021211864361625,
+        "l2fc_comp": -0.10796621770572301,
+        "neg_log10_fdr": 3.8073616632685496
+      },
+      {
+        "gene": "Cyth2",
+        "l2fc_dtag": 0.05790427040255253,
+        "l2fc_comp": 0.15515625526658994,
+        "neg_log10_fdr": 0.3055896405290755
+      },
+      {
+        "gene": "Eif5a",
+        "l2fc_dtag": -0.24367794010608534,
+        "l2fc_comp": -0.18268206476295745,
+        "neg_log10_fdr": 2.3506362741499753
+      },
+      {
+        "gene": "Ube2l3",
+        "l2fc_dtag": -0.047343687323316175,
+        "l2fc_comp": 0.030393633201462933,
+        "neg_log10_fdr": 0.3910391681780237
+      },
+      {
+        "gene": "Npr3",
+        "l2fc_dtag": -0.5669063264502334,
+        "l2fc_comp": -0.7634817542528047,
+        "neg_log10_fdr": 2.758645704901031
+      },
+      {
+        "gene": "Myo1f",
+        "l2fc_dtag": 0.060388256787049954,
+        "l2fc_comp": -0.0788403816226122,
+        "neg_log10_fdr": 0.1424857111633359
+      },
+      {
+        "gene": "Pebp1",
+        "l2fc_dtag": 0.19010708445545532,
+        "l2fc_comp": 0.27460075205408785,
+        "neg_log10_fdr": 2.3475013432087666
+      },
+      {
+        "gene": "Nfyc",
+        "l2fc_dtag": -0.3057939025695191,
+        "l2fc_comp": -0.48344088344765623,
+        "neg_log10_fdr": 1.8765526072384606
+      },
+      {
+        "gene": "Ext2",
+        "l2fc_dtag": 0.22610423700611548,
+        "l2fc_comp": 0.29098733573674096,
+        "neg_log10_fdr": 3.280127439986792
+      },
+      {
+        "gene": "Urod",
+        "l2fc_dtag": 0.5888850355674506,
+        "l2fc_comp": 0.2625742028446858,
+        "neg_log10_fdr": 4.242517679911411
+      },
+      {
+        "gene": "Sgcd",
+        "l2fc_dtag": -0.7042948101276458,
+        "l2fc_comp": -0.5217745937207887,
+        "neg_log10_fdr": 3.409372836613639
+      },
+      {
+        "gene": "Rpl19",
+        "l2fc_dtag": -0.19047907851436463,
+        "l2fc_comp": -0.13513239048010206,
+        "neg_log10_fdr": 1.1736770040481188
+      },
+      {
+        "gene": "Csrp2",
+        "l2fc_dtag": 0.6669885307791077,
+        "l2fc_comp": 0.7691171400684205,
+        "neg_log10_fdr": 6.080398578469357
+      },
+      {
+        "gene": "Evi5",
+        "l2fc_dtag": 0.11607591026183783,
+        "l2fc_comp": 0.03185934414850067,
+        "neg_log10_fdr": 1.9650528231755346
+      },
+      {
+        "gene": "Arhgef28",
+        "l2fc_dtag": 0.8270078173769271,
+        "l2fc_comp": 0.4952463368776421,
+        "neg_log10_fdr": 7.2242410741185905
+      },
+      {
+        "gene": "Smad4",
+        "l2fc_dtag": 0.046881328850009396,
+        "l2fc_comp": -0.1474095309045147,
+        "neg_log10_fdr": 0.2223057472624065
+      },
+      {
+        "gene": "Thumpd3",
+        "l2fc_dtag": -0.13660399546947133,
+        "l2fc_comp": -0.31040498259707405,
+        "neg_log10_fdr": 1.958352609271275
+      },
+      {
+        "gene": "Lypla1",
+        "l2fc_dtag": 0.5489223792234732,
+        "l2fc_comp": 0.19976559246721948,
+        "neg_log10_fdr": 4.076565128820752
+      },
+      {
+        "gene": "Dab2",
+        "l2fc_dtag": 0.06731898436280304,
+        "l2fc_comp": -0.4829667998213374,
+        "neg_log10_fdr": 0.5951724751049599
+      },
+      {
+        "gene": "Gabpb1",
+        "l2fc_dtag": -0.0625129863274374,
+        "l2fc_comp": -0.24036421745599412,
+        "neg_log10_fdr": 0.23553623718310407
+      },
+      {
+        "gene": "Col1a2",
+        "l2fc_dtag": -1.0224693951907433,
+        "l2fc_comp": -0.9757015861705334,
+        "neg_log10_fdr": 4.511298342237884
+      },
+      {
+        "gene": "Uba1",
+        "l2fc_dtag": -0.19910482587366474,
+        "l2fc_comp": 0.09294722958047075,
+        "neg_log10_fdr": 4.120977645577427
+      },
+      {
+        "gene": "Cdk7",
+        "l2fc_dtag": -0.2638403073672322,
+        "l2fc_comp": -0.1532518444051476,
+        "neg_log10_fdr": 2.8204436013663976
+      },
+      {
+        "gene": "Yes1",
+        "l2fc_dtag": 0.49083444660561426,
+        "l2fc_comp": 0.14197085610063453,
+        "neg_log10_fdr": 4.292791123437543
+      },
+      {
+        "gene": "Ptprg",
+        "l2fc_dtag": -0.41849511046467924,
+        "l2fc_comp": -0.1333477193051884,
+        "neg_log10_fdr": 2.700612061306857
+      },
+      {
+        "gene": "Atf4",
+        "l2fc_dtag": -1.1854651682552895,
+        "l2fc_comp": -0.5992509542131153,
+        "neg_log10_fdr": 2.178594773189429
+      },
+      {
+        "gene": "Plk1",
+        "l2fc_dtag": -1.4852286449312047,
+        "l2fc_comp": 0.011416801490234718,
+        "neg_log10_fdr": 6.391208665698755
+      },
+      {
+        "gene": "Ssrp1",
+        "l2fc_dtag": -0.7578639204876829,
+        "l2fc_comp": -0.3149733798762888,
+        "neg_log10_fdr": 4.201112588100713
+      },
+      {
+        "gene": "Rbm15",
+        "l2fc_dtag": -0.2466156474195209,
+        "l2fc_comp": -0.13192894630378404,
+        "neg_log10_fdr": 2.5694581140934662
+      },
+      {
+        "gene": "Traf3ip1",
+        "l2fc_dtag": 0.1383432571308525,
+        "l2fc_comp": 0.09714680290299071,
+        "neg_log10_fdr": 0.7919418633222101
+      },
+      {
+        "gene": "Fam219b",
+        "l2fc_dtag": -1.1758111332194368,
+        "l2fc_comp": -0.32603882639847725,
+        "neg_log10_fdr": 4.376332645780304
+      },
+      {
+        "gene": "Meaf6",
+        "l2fc_dtag": -0.4706556566853237,
+        "l2fc_comp": -0.3635936755766167,
+        "neg_log10_fdr": 3.3898252250098926
+      },
+      {
+        "gene": "Zup1",
+        "l2fc_dtag": 0.24810727216140904,
+        "l2fc_comp": -0.17663261322753243,
+        "neg_log10_fdr": 0.5845844557966676
+      },
+      {
+        "gene": "Fahd2a",
+        "l2fc_dtag": -0.494771521427527,
+        "l2fc_comp": -0.713640718849927,
+        "neg_log10_fdr": 3.3914100599147914
+      },
+      {
+        "gene": "Cyb5r4",
+        "l2fc_dtag": 0.6262972584919524,
+        "l2fc_comp": 0.13995623220651154,
+        "neg_log10_fdr": 6.898099786175804
+      },
+      {
+        "gene": "Mat2a",
+        "l2fc_dtag": -0.32910692214233705,
+        "l2fc_comp": -0.16095496501319673,
+        "neg_log10_fdr": 2.821690015698127
+      },
+      {
+        "gene": "Nlrx1",
+        "l2fc_dtag": -0.17518492295260657,
+        "l2fc_comp": -0.11301486077307388,
+        "neg_log10_fdr": 2.593195567499291
+      },
+      {
+        "gene": "Itprip",
+        "l2fc_dtag": -0.7633826180930434,
+        "l2fc_comp": -0.15552232785089615,
+        "neg_log10_fdr": 5.85513839124688
+      },
+      {
+        "gene": "Yeats2",
+        "l2fc_dtag": -0.40688642276799314,
+        "l2fc_comp": -0.3226173260311249,
+        "neg_log10_fdr": 3.3426693946174613
+      },
+      {
+        "gene": "Trmt1",
+        "l2fc_dtag": -0.2065400101944661,
+        "l2fc_comp": -0.23751513737830976,
+        "neg_log10_fdr": 2.391587793538592
+      },
+      {
+        "gene": "Slc25a33",
+        "l2fc_dtag": -0.08854744495236488,
+        "l2fc_comp": -0.03844198070288485,
+        "neg_log10_fdr": 0.10943198762516115
+      },
+      {
+        "gene": "Secisbp2",
+        "l2fc_dtag": 0.3050352156799008,
+        "l2fc_comp": -0.5861353299020138,
+        "neg_log10_fdr": 1.7678155187204267
+      },
+      {
+        "gene": "Tmem231",
+        "l2fc_dtag": 0.31820454114800256,
+        "l2fc_comp": 0.32560610148912517,
+        "neg_log10_fdr": 1.1819308053164066
+      },
+      {
+        "gene": "Tmem131l",
+        "l2fc_dtag": -0.6265564517465521,
+        "l2fc_comp": -0.4343904499043809,
+        "neg_log10_fdr": 2.894037998713541
+      },
+      {
+        "gene": "Yrdc",
+        "l2fc_dtag": -0.08908664483114848,
+        "l2fc_comp": -0.2717875018009117,
+        "neg_log10_fdr": 0.3792224301793245
+      },
+      {
+        "gene": "Tbrg1",
+        "l2fc_dtag": -0.9729224339959011,
+        "l2fc_comp": -0.3553408096413122,
+        "neg_log10_fdr": 2.8122450848264173
+      },
+      {
+        "gene": "",
+        "l2fc_dtag": 0.02757322738617418,
+        "l2fc_comp": 0.03807647781871637,
+        "neg_log10_fdr": 0.29433495264075293
+      },
+      {
+        "gene": "Eif3j1",
+        "l2fc_dtag": -0.10677502447447651,
+        "l2fc_comp": -0.17245731723220814,
+        "neg_log10_fdr": 0.9115629235264988
+      },
+      {
+        "gene": "Dab2ip",
+        "l2fc_dtag": 0.12540647569774777,
+        "l2fc_comp": 0.0477709461118252,
+        "neg_log10_fdr": 1.8035750341045163
+      },
+      {
+        "gene": "Mtcl1",
+        "l2fc_dtag": -0.14609543097522248,
+        "l2fc_comp": -0.27153232491965795,
+        "neg_log10_fdr": 0.9447891163246476
+      },
+      {
+        "gene": "Cfap418",
+        "l2fc_dtag": 0.013801872603210086,
+        "l2fc_comp": 0.19455314374986443,
+        "neg_log10_fdr": 0.10996969347972572
+      },
+      {
+        "gene": "Gpd1l",
+        "l2fc_dtag": 0.9524746108157096,
+        "l2fc_comp": 0.6457945285831812,
+        "neg_log10_fdr": 6.153658757312427
+      },
+      {
+        "gene": "Naf1",
+        "l2fc_dtag": -0.4680042059527416,
+        "l2fc_comp": -0.2927864364775843,
+        "neg_log10_fdr": 2.523082422372886
+      },
+      {
+        "gene": "Arhgef40",
+        "l2fc_dtag": -0.3196576235798432,
+        "l2fc_comp": 0.03698664440556243,
+        "neg_log10_fdr": 3.409372836613639
+      },
+      {
+        "gene": "Fam8a1",
+        "l2fc_dtag": 1.0245191233373845,
+        "l2fc_comp": 0.7441888274362398,
+        "neg_log10_fdr": 4.790704633102695
+      },
+      {
+        "gene": "Tbc1d24",
+        "l2fc_dtag": -0.4244000829304504,
+        "l2fc_comp": 0.10076696796589601,
+        "neg_log10_fdr": 3.1624874330953823
+      },
+      {
+        "gene": "Ankrd13c",
+        "l2fc_dtag": 0.2587309378655007,
+        "l2fc_comp": 0.24650136124261124,
+        "neg_log10_fdr": 1.3727932830998768
+      },
+      {
+        "gene": "Elapor2",
+        "l2fc_dtag": -2.045674789453116,
+        "l2fc_comp": -0.2318019181292179,
+        "neg_log10_fdr": 1.7930511733762224
+      },
+      {
+        "gene": "Heca",
+        "l2fc_dtag": -0.21797703882249309,
+        "l2fc_comp": 0.14096526341473847,
+        "neg_log10_fdr": 1.182502466268953
+      },
+      {
+        "gene": "Amz2",
+        "l2fc_dtag": 0.350532040987968,
+        "l2fc_comp": 0.13929104513850632,
+        "neg_log10_fdr": 1.830681588779073
+      },
+      {
+        "gene": "Abracl",
+        "l2fc_dtag": 0.41168785172296296,
+        "l2fc_comp": -0.03056651236360608,
+        "neg_log10_fdr": 0.5099761864712847
+      },
+      {
+        "gene": "Tmem65",
+        "l2fc_dtag": 0.2608912017155518,
+        "l2fc_comp": -0.01604708857999171,
+        "neg_log10_fdr": 1.182634681496547
+      },
+      {
+        "gene": "Lrrc47",
+        "l2fc_dtag": 0.15055856036588366,
+        "l2fc_comp": 0.016515862096962763,
+        "neg_log10_fdr": 2.945773975623548
+      },
+      {
+        "gene": "Whamm",
+        "l2fc_dtag": 0.5069754448471997,
+        "l2fc_comp": 0.1821053294239654,
+        "neg_log10_fdr": 2.1654261871674945
+      },
+      {
+        "gene": "Usp13",
+        "l2fc_dtag": -0.4929459977648385,
+        "l2fc_comp": -0.0009017979898509054,
+        "neg_log10_fdr": 2.857302097088154
+      },
+      {
+        "gene": "Iqsec2",
+        "l2fc_dtag": -0.39186812462783394,
+        "l2fc_comp": -0.21147977658277384,
+        "neg_log10_fdr": 2.4407709657151564
+      },
+      {
+        "gene": "Pofut3",
+        "l2fc_dtag": -0.7078784368582802,
+        "l2fc_comp": -0.12186111503893926,
+        "neg_log10_fdr": 1.6320756558716056
+      },
+      {
+        "gene": "Slc30a9",
+        "l2fc_dtag": 0.37415269318235644,
+        "l2fc_comp": 0.322964645118649,
+        "neg_log10_fdr": 4.454974594161125
+      },
+      {
+        "gene": "Neurl4",
+        "l2fc_dtag": -0.0456356436783274,
+        "l2fc_comp": 0.28146142536928664,
+        "neg_log10_fdr": 0.137802723964777
+      },
+      {
+        "gene": "Smim7",
+        "l2fc_dtag": 0.35238042561888605,
+        "l2fc_comp": 0.252035821112333,
+        "neg_log10_fdr": 1.1213894470697767
+      },
+      {
+        "gene": "Dhrs13",
+        "l2fc_dtag": 0.250686035478207,
+        "l2fc_comp": -0.006808664396338315,
+        "neg_log10_fdr": 2.668645970682965
+      },
+      {
+        "gene": "Pfas",
+        "l2fc_dtag": -0.8366986086530765,
+        "l2fc_comp": -0.5690551546705649,
+        "neg_log10_fdr": 6.391208665698755
+      },
+      {
+        "gene": "Med13",
+        "l2fc_dtag": -0.12739042389642208,
+        "l2fc_comp": -0.12218620625798238,
+        "neg_log10_fdr": 1.1766587883840167
+      },
+      {
+        "gene": "Gpr39",
+        "l2fc_dtag": 1.5674494609811553,
+        "l2fc_comp": 0.46407282280025086,
+        "neg_log10_fdr": 4.470223732229265
+      },
+      {
+        "gene": "Atp13a3",
+        "l2fc_dtag": 0.5684971621539745,
+        "l2fc_comp": 0.39921523926751235,
+        "neg_log10_fdr": 3.968739927365942
+      },
+      {
+        "gene": "Kif1b",
+        "l2fc_dtag": 0.16898376118020408,
+        "l2fc_comp": 0.05213239210342735,
+        "neg_log10_fdr": 3.0513610479341158
+      },
+      {
+        "gene": "Hnrnpd",
+        "l2fc_dtag": -0.4249797409390794,
+        "l2fc_comp": -0.3670731468076447,
+        "neg_log10_fdr": 2.412761590749906
+      },
+      {
+        "gene": "Igf1r",
+        "l2fc_dtag": 0.17610386823226776,
+        "l2fc_comp": 0.09110527430461701,
+        "neg_log10_fdr": 2.044485612065678
+      },
+      {
+        "gene": "Klf4",
+        "l2fc_dtag": -2.1160981856334367,
+        "l2fc_comp": -0.8920789419600297,
+        "neg_log10_fdr": 5.592151713833943
+      },
+      {
+        "gene": "Eif1a",
+        "l2fc_dtag": -0.7520959670566185,
+        "l2fc_comp": -0.44894346677983776,
+        "neg_log10_fdr": 1.4355304274480531
+      },
+      {
+        "gene": "Rbbp4",
+        "l2fc_dtag": -0.3499616428359609,
+        "l2fc_comp": -0.13945528988110567,
+        "neg_log10_fdr": 3.411508569956442
+      },
+      {
+        "gene": "Tmpo",
+        "l2fc_dtag": -0.4516764472567836,
+        "l2fc_comp": -0.42770915381029795,
+        "neg_log10_fdr": 4.575342172677889
+      },
+      {
+        "gene": "Lamb3",
+        "l2fc_dtag": 0.2092242592288187,
+        "l2fc_comp": 0.4693442373501995,
+        "neg_log10_fdr": 0.3277365087876647
+      },
+      {
+        "gene": "Fadd",
+        "l2fc_dtag": 0.13551139886613583,
+        "l2fc_comp": -0.09485375126394047,
+        "neg_log10_fdr": 0.9491576937261806
+      },
+      {
+        "gene": "Pafah1b3",
+        "l2fc_dtag": -0.5044954660455616,
+        "l2fc_comp": -0.1879114439375833,
+        "neg_log10_fdr": 4.209315975707092
+      },
+      {
+        "gene": "Lamb2",
+        "l2fc_dtag": 0.16987095062165025,
+        "l2fc_comp": -0.4856615881603261,
+        "neg_log10_fdr": 2.8958122341663697
+      },
+      {
+        "gene": "Prkg2",
+        "l2fc_dtag": -1.0927709202610352,
+        "l2fc_comp": -1.0120541161210994,
+        "neg_log10_fdr": 1.61407517055303
+      },
+      {
+        "gene": "Nt5e",
+        "l2fc_dtag": -1.7120269337635072,
+        "l2fc_comp": -1.7560876731390422,
+        "neg_log10_fdr": 6.67220878992008
+      },
+      {
+        "gene": "Igfbp7",
+        "l2fc_dtag": -1.063469943595436,
+        "l2fc_comp": 0.041201370799932135,
+        "neg_log10_fdr": 6.700811260359645
+      },
+      {
+        "gene": "Atrx",
+        "l2fc_dtag": -0.6109085981359961,
+        "l2fc_comp": -0.24132843257805092,
+        "neg_log10_fdr": 4.888881996653962
+      },
+      {
+        "gene": "Lasp1",
+        "l2fc_dtag": 0.06315943211512476,
+        "l2fc_comp": 0.23429138530789473,
+        "neg_log10_fdr": 0.6237224472464187
+      },
+      {
+        "gene": "Runx1t1",
+        "l2fc_dtag": -0.32623192327863215,
+        "l2fc_comp": -0.5303831733796098,
+        "neg_log10_fdr": 1.7756828413092143
+      },
+      {
+        "gene": "Ppp1r14b",
+        "l2fc_dtag": 0.3183702370490167,
+        "l2fc_comp": 0.22765004997351213,
+        "neg_log10_fdr": 2.3272614625706836
+      },
+      {
+        "gene": "Rhoc",
+        "l2fc_dtag": -0.11950148998306531,
+        "l2fc_comp": 0.042909934498716495,
+        "neg_log10_fdr": 0.44628711333704
+      },
+      {
+        "gene": "Six1",
+        "l2fc_dtag": -0.40867809226708474,
+        "l2fc_comp": -0.6162096350797164,
+        "neg_log10_fdr": 2.138822114943272
+      },
+      {
+        "gene": "Tfrc",
+        "l2fc_dtag": 0.2909771978231497,
+        "l2fc_comp": -0.2185839246893977,
+        "neg_log10_fdr": 3.0691271075035953
+      },
+      {
+        "gene": "Sorbs1",
+        "l2fc_dtag": -0.23492946435823825,
+        "l2fc_comp": 0.13432507448810682,
+        "neg_log10_fdr": 3.4942415271254483
+      },
+      {
+        "gene": "Vat1",
+        "l2fc_dtag": -0.173279537829643,
+        "l2fc_comp": 0.012362974356761924,
+        "neg_log10_fdr": 2.1681992750123067
+      },
+      {
+        "gene": "Map2k2",
+        "l2fc_dtag": 0.12361005349120546,
+        "l2fc_comp": 0.03838672518177688,
+        "neg_log10_fdr": 1.1628807425095538
+      },
+      {
+        "gene": "Arl13b",
+        "l2fc_dtag": 0.06602767341711058,
+        "l2fc_comp": -0.05397486305226451,
+        "neg_log10_fdr": 0.7970322207811771
+      },
+      {
+        "gene": "Ly6e",
+        "l2fc_dtag": -1.3537090656175685,
+        "l2fc_comp": -0.27231289552436877,
+        "neg_log10_fdr": 5.795969548915264
+      },
+      {
+        "gene": "Aktip",
+        "l2fc_dtag": 0.4649849107431656,
+        "l2fc_comp": 0.22402458916688417,
+        "neg_log10_fdr": 3.2403087378365676
+      },
+      {
+        "gene": "Sdc3",
+        "l2fc_dtag": 0.9002132899441442,
+        "l2fc_comp": 0.8353935709705098,
+        "neg_log10_fdr": 4.482879128061995
+      },
+      {
+        "gene": "Cr1l",
+        "l2fc_dtag": -0.04430798170190897,
+        "l2fc_comp": -0.4114518196877661,
+        "neg_log10_fdr": 0.6943027071241515
+      },
+      {
+        "gene": "Tusc1",
+        "l2fc_dtag": 0.06001108945527989,
+        "l2fc_comp": -0.10626015370959863,
+        "neg_log10_fdr": 0.23043645494989695
+      },
+      {
+        "gene": "Spty2d1",
+        "l2fc_dtag": -0.1597064493156033,
+        "l2fc_comp": -0.1236619251650275,
+        "neg_log10_fdr": 1.3527676663850114
+      },
+      {
+        "gene": "Cdk13",
+        "l2fc_dtag": -0.014478489924869109,
+        "l2fc_comp": -0.06605592655998294,
+        "neg_log10_fdr": 0.08278953684325299
+      },
+      {
+        "gene": "Myof",
+        "l2fc_dtag": 0.031185486008180163,
+        "l2fc_comp": 0.14150110476855104,
+        "neg_log10_fdr": 0.46859337168336535
+      },
+      {
+        "gene": "N4bp1",
+        "l2fc_dtag": -0.2856877372273381,
+        "l2fc_comp": -0.1233015509976525,
+        "neg_log10_fdr": 2.903390909010319
+      },
+      {
+        "gene": "Ddx11",
+        "l2fc_dtag": -1.3242105668814972,
+        "l2fc_comp": -0.2182120739686475,
+        "neg_log10_fdr": 5.821091462054236
+      },
+      {
+        "gene": "Nol4l",
+        "l2fc_dtag": -0.03289488126965168,
+        "l2fc_comp": 0.8230938136563246,
+        "neg_log10_fdr": 0.03160788868640474
+      },
+      {
+        "gene": "Jade3",
+        "l2fc_dtag": -0.07617815533533445,
+        "l2fc_comp": -0.3393248562228628,
+        "neg_log10_fdr": 0.3591536435831975
+      },
+      {
+        "gene": "Nipbl",
+        "l2fc_dtag": 0.02861593537537388,
+        "l2fc_comp": -0.10679758995961919,
+        "neg_log10_fdr": 0.34108034842266394
+      },
+      {
+        "gene": "U2surp",
+        "l2fc_dtag": 0.030060709102027516,
+        "l2fc_comp": -0.19855719178157472,
+        "neg_log10_fdr": 0.3514736855359236
+      },
+      {
+        "gene": "Dusp11",
+        "l2fc_dtag": -0.6983711064772784,
+        "l2fc_comp": -0.27093722144396537,
+        "neg_log10_fdr": 2.8707677622822136
+      },
+      {
+        "gene": "Ddias",
+        "l2fc_dtag": 0.020252370016383026,
+        "l2fc_comp": 0.09156095970591593,
+        "neg_log10_fdr": 0.1216876555084616
+      },
+      {
+        "gene": "Skic2",
+        "l2fc_dtag": -0.19109088466332125,
+        "l2fc_comp": -0.06365532673240182,
+        "neg_log10_fdr": 4.498788531919204
+      },
+      {
+        "gene": "Nsd3",
+        "l2fc_dtag": -0.06054598073753681,
+        "l2fc_comp": -0.023267723649972538,
+        "neg_log10_fdr": 0.33847723128136026
+      },
+      {
+        "gene": "Abcf1",
+        "l2fc_dtag": 0.24170945170088487,
+        "l2fc_comp": 0.016895522540103514,
+        "neg_log10_fdr": 2.598905752426649
+      },
+      {
+        "gene": "Nes",
+        "l2fc_dtag": -0.8397574854077803,
+        "l2fc_comp": 0.16972042072009685,
+        "neg_log10_fdr": 6.162228221904687
+      },
+      {
+        "gene": "Tatdn1",
+        "l2fc_dtag": -0.2725862643439463,
+        "l2fc_comp": -0.0348323583883996,
+        "neg_log10_fdr": 3.831990290368783
+      },
+      {
+        "gene": "Smarcd3",
+        "l2fc_dtag": -0.22485088109876017,
+        "l2fc_comp": -0.19370939544927523,
+        "neg_log10_fdr": 2.531936441495624
+      },
+      {
+        "gene": "Ccdc117",
+        "l2fc_dtag": -0.06261578822773828,
+        "l2fc_comp": -0.10385821951602381,
+        "neg_log10_fdr": 0.38151859241358754
+      },
+      {
+        "gene": "Ip6k1",
+        "l2fc_dtag": 0.3481210944141928,
+        "l2fc_comp": 0.20398761127085763,
+        "neg_log10_fdr": 2.4223807334075937
+      },
+      {
+        "gene": "Dync1li2",
+        "l2fc_dtag": 0.2569738188012636,
+        "l2fc_comp": 0.36900505782621806,
+        "neg_log10_fdr": 3.5654303783134496
+      },
+      {
+        "gene": "Rrm2b",
+        "l2fc_dtag": 0.7732767292117622,
+        "l2fc_comp": 0.2856077746100709,
+        "neg_log10_fdr": 4.262912348230864
+      },
+      {
+        "gene": "Hjurp",
+        "l2fc_dtag": -1.0100357178086874,
+        "l2fc_comp": -0.20402158033041928,
+        "neg_log10_fdr": 4.78585834578528
+      },
+      {
+        "gene": "2700097O09Rik",
+        "l2fc_dtag": 0.2458534409361306,
+        "l2fc_comp": -0.04485497925242754,
+        "neg_log10_fdr": 0.3577980642939184
+      },
+      {
+        "gene": "Mtnap1",
+        "l2fc_dtag": 0.11448929124056662,
+        "l2fc_comp": 0.06854762667001424,
+        "neg_log10_fdr": 0.3267641683052048
+      },
+      {
+        "gene": "Krit1",
+        "l2fc_dtag": 0.0978661262683076,
+        "l2fc_comp": 0.0884520073542916,
+        "neg_log10_fdr": 0.6177631549865555
+      },
+      {
+        "gene": "Npr2",
+        "l2fc_dtag": -0.7558023223117445,
+        "l2fc_comp": -0.03171957540712356,
+        "neg_log10_fdr": 5.440373739678778
+      },
+      {
+        "gene": "Tiam2",
+        "l2fc_dtag": -0.3369364998950779,
+        "l2fc_comp": -0.04727492837504599,
+        "neg_log10_fdr": 4.067475120603209
+      },
+      {
+        "gene": "Smg5",
+        "l2fc_dtag": 0.017705437724764295,
+        "l2fc_comp": -0.003348542135377386,
+        "neg_log10_fdr": 0.08596333156738471
+      },
+      {
+        "gene": "Usp34",
+        "l2fc_dtag": -0.17959413890399745,
+        "l2fc_comp": -0.06954021113521947,
+        "neg_log10_fdr": 2.63491917331104
+      },
+      {
+        "gene": "Syne2",
+        "l2fc_dtag": 0.02744144181849606,
+        "l2fc_comp": -0.4215787038405594,
+        "neg_log10_fdr": 0.19249051535932762
+      },
+      {
+        "gene": "Tm7sf2",
+        "l2fc_dtag": 0.525729664386656,
+        "l2fc_comp": 0.341171110466405,
+        "neg_log10_fdr": 1.988285816510479
+      },
+      {
+        "gene": "Msrb2",
+        "l2fc_dtag": -1.8779399172135562,
+        "l2fc_comp": -0.9033320815886547,
+        "neg_log10_fdr": 5.160968823987099
+      },
+      {
+        "gene": "Polr1h",
+        "l2fc_dtag": -0.20638789582611494,
+        "l2fc_comp": -0.2302766549940536,
+        "neg_log10_fdr": 1.1818235402846249
+      },
+      {
+        "gene": "Pik3ip1",
+        "l2fc_dtag": -0.38059188270965905,
+        "l2fc_comp": -0.2362883182183957,
+        "neg_log10_fdr": 0.5605621623212012
+      },
+      {
+        "gene": "Txndc16",
+        "l2fc_dtag": -0.22163826630753292,
+        "l2fc_comp": 0.12020997682462209,
+        "neg_log10_fdr": 1.632438281528806
+      },
+      {
+        "gene": "Fam117a",
+        "l2fc_dtag": -1.0154010308115566,
+        "l2fc_comp": -0.3457577424461036,
+        "neg_log10_fdr": 2.6242012327523274
+      },
+      {
+        "gene": "Mycbp2",
+        "l2fc_dtag": 0.44952604632424453,
+        "l2fc_comp": 0.05219142932599041,
+        "neg_log10_fdr": 4.765255505388461
+      },
+      {
+        "gene": "Maco1",
+        "l2fc_dtag": 0.3487192840760116,
+        "l2fc_comp": 0.21155582096892545,
+        "neg_log10_fdr": 3.6923270088649125
+      },
+      {
+        "gene": "Nsun6",
+        "l2fc_dtag": 0.08158375304130772,
+        "l2fc_comp": -0.11180202969834951,
+        "neg_log10_fdr": 0.9137727862089398
+      },
+      {
+        "gene": "Plekhm1",
+        "l2fc_dtag": 0.384513250787478,
+        "l2fc_comp": 0.2670697088411771,
+        "neg_log10_fdr": 3.4311998873648855
+      },
+      {
+        "gene": "Adgra3",
+        "l2fc_dtag": 0.17117704929022182,
+        "l2fc_comp": 0.07579709965727943,
+        "neg_log10_fdr": 1.0800693040397402
+      },
+      {
+        "gene": "Epg5",
+        "l2fc_dtag": -0.2407612275067379,
+        "l2fc_comp": -0.1561037903117466,
+        "neg_log10_fdr": 3.5220934116312934
+      },
+      {
+        "gene": "Plekhm2",
+        "l2fc_dtag": 0.3226897544083478,
+        "l2fc_comp": 0.2399847384811089,
+        "neg_log10_fdr": 2.7197723931773083
+      },
+      {
+        "gene": "Khnyn",
+        "l2fc_dtag": -0.5373681463525237,
+        "l2fc_comp": -0.280486424006682,
+        "neg_log10_fdr": 2.4948709033582968
+      },
+      {
+        "gene": "Sdccag8",
+        "l2fc_dtag": -0.4445554035189687,
+        "l2fc_comp": -0.146308055319885,
+        "neg_log10_fdr": 1.730762292727338
+      },
+      {
+        "gene": "Actr5",
+        "l2fc_dtag": 0.22795951542513038,
+        "l2fc_comp": -0.14608723161050108,
+        "neg_log10_fdr": 1.6571442549201678
+      },
+      {
+        "gene": "Vgll4",
+        "l2fc_dtag": 0.17600450470253293,
+        "l2fc_comp": -0.24221163060465756,
+        "neg_log10_fdr": 1.3323401636347352
+      },
+      {
+        "gene": "Trim56",
+        "l2fc_dtag": 0.050703444139017506,
+        "l2fc_comp": 0.023157602716686654,
+        "neg_log10_fdr": 0.5310527772430421
+      },
+      {
+        "gene": "Wipi2",
+        "l2fc_dtag": -0.3316313071513939,
+        "l2fc_comp": 0.18140060118208012,
+        "neg_log10_fdr": 2.7660809289014594
+      },
+      {
+        "gene": "Mis18bp1",
+        "l2fc_dtag": -0.8798640505095463,
+        "l2fc_comp": -0.42753522221119766,
+        "neg_log10_fdr": 4.658582805266854
+      },
+      {
+        "gene": "Pelo",
+        "l2fc_dtag": 0.06547174773359643,
+        "l2fc_comp": 0.1729692480057281,
+        "neg_log10_fdr": 0.9762910218182944
+      },
+      {
+        "gene": "Map3k11",
+        "l2fc_dtag": 0.14346013300185234,
+        "l2fc_comp": -0.1706307271023384,
+        "neg_log10_fdr": 0.3935019370107208
+      },
+      {
+        "gene": "Glrx5",
+        "l2fc_dtag": 0.17585624276309986,
+        "l2fc_comp": 0.2077484259687843,
+        "neg_log10_fdr": 1.1295066242091563
+      },
+      {
+        "gene": "Dpp8",
+        "l2fc_dtag": 0.3282105861547535,
+        "l2fc_comp": 0.22239369776817597,
+        "neg_log10_fdr": 4.949922557153493
+      },
+      {
+        "gene": "Pank4",
+        "l2fc_dtag": -0.535510288668199,
+        "l2fc_comp": -0.004894517167944201,
+        "neg_log10_fdr": 4.720066453836331
+      },
+      {
+        "gene": "Mrps26",
+        "l2fc_dtag": 0.029835090312147372,
+        "l2fc_comp": 0.029068651337077256,
+        "neg_log10_fdr": 0.15143398871678618
+      },
+      {
+        "gene": "Nrcam",
+        "l2fc_dtag": 0.26295850618975614,
+        "l2fc_comp": -0.02291782873246362,
+        "neg_log10_fdr": 0.3304041731679447
+      },
+      {
+        "gene": "Srgap3",
+        "l2fc_dtag": -1.1719335730670792,
+        "l2fc_comp": -0.19118795376541087,
+        "neg_log10_fdr": 5.070311610170317
+      },
+      {
+        "gene": "Haus4",
+        "l2fc_dtag": -0.6828820724172182,
+        "l2fc_comp": -0.2560745497483268,
+        "neg_log10_fdr": 3.747448684460008
+      },
+      {
+        "gene": "Tmem184b",
+        "l2fc_dtag": 0.01886664148351258,
+        "l2fc_comp": 0.32276250610239643,
+        "neg_log10_fdr": 0.035369926940275805
+      },
+      {
+        "gene": "Cwf19l2",
+        "l2fc_dtag": -0.2791119359998113,
+        "l2fc_comp": -0.0676907133723148,
+        "neg_log10_fdr": 2.029236624427909
+      },
+      {
+        "gene": "Htatsf1",
+        "l2fc_dtag": 0.39380566285227303,
+        "l2fc_comp": 0.11186420567269906,
+        "neg_log10_fdr": 3.7761847844096708
+      },
+      {
+        "gene": "Cdc42se2",
+        "l2fc_dtag": 0.07656216210176581,
+        "l2fc_comp": -0.18331252461105052,
+        "neg_log10_fdr": 1.433795859444985
+      },
+      {
+        "gene": "Mak16",
+        "l2fc_dtag": -0.3932808069694076,
+        "l2fc_comp": -0.26802015250751055,
+        "neg_log10_fdr": 2.4529110182207883
+      },
+      {
+        "gene": "Nabp1",
+        "l2fc_dtag": -0.5213757251150568,
+        "l2fc_comp": -0.5665897222176497,
+        "neg_log10_fdr": 1.73093766208572
+      },
+      {
+        "gene": "Cnot10",
+        "l2fc_dtag": 0.043755421303565356,
+        "l2fc_comp": 0.0700053279803825,
+        "neg_log10_fdr": 0.676386842065352
+      },
+      {
+        "gene": "Slc25a12",
+        "l2fc_dtag": -0.28634256584407325,
+        "l2fc_comp": 0.033724851405604994,
+        "neg_log10_fdr": 4.1115938742080695
+      },
+      {
+        "gene": "Mboat1",
+        "l2fc_dtag": -0.5506295204471172,
+        "l2fc_comp": -0.6603362105936164,
+        "neg_log10_fdr": 1.9474617925297446
+      },
+      {
+        "gene": "Nrdc",
+        "l2fc_dtag": 0.2821083662991555,
+        "l2fc_comp": 0.0033048198879228607,
+        "neg_log10_fdr": 3.4052566229349392
+      },
+      {
+        "gene": "Txlng",
+        "l2fc_dtag": 0.5249178014568869,
+        "l2fc_comp": 0.01769297839230788,
+        "neg_log10_fdr": 4.353958141689832
+      },
+      {
+        "gene": "Snx14",
+        "l2fc_dtag": 0.10132775132122518,
+        "l2fc_comp": 0.1012918675166965,
+        "neg_log10_fdr": 1.7186876135880151
+      },
+      {
+        "gene": "Iars2",
+        "l2fc_dtag": 0.06318287312464221,
+        "l2fc_comp": -0.019889550263727074,
+        "neg_log10_fdr": 0.5599077150581965
+      },
+      {
+        "gene": "Cox15",
+        "l2fc_dtag": 0.0780448657259889,
+        "l2fc_comp": -0.26628389311415646,
+        "neg_log10_fdr": 0.46127723916513
+      },
+      {
+        "gene": "Fbxo30",
+        "l2fc_dtag": -0.23102363265801173,
+        "l2fc_comp": -0.14665147392929256,
+        "neg_log10_fdr": 2.762627256086772
+      },
+      {
+        "gene": "Psmd5",
+        "l2fc_dtag": -0.19053040744482885,
+        "l2fc_comp": -0.10644799809683647,
+        "neg_log10_fdr": 3.6756288072433447
+      },
+      {
+        "gene": "Cyp20a1",
+        "l2fc_dtag": 0.02125171764987499,
+        "l2fc_comp": 0.1594982808301495,
+        "neg_log10_fdr": 0.3276526689757661
+      },
+      {
+        "gene": "Baiap2",
+        "l2fc_dtag": -1.8540268882020925,
+        "l2fc_comp": -0.9297323426327928,
+        "neg_log10_fdr": 6.409987571120647
+      },
+      {
+        "gene": "Nceh1",
+        "l2fc_dtag": 1.00759968806533,
+        "l2fc_comp": 0.5529761907397024,
+        "neg_log10_fdr": 4.9852276826731545
+      },
+      {
+        "gene": "Tmem214",
+        "l2fc_dtag": -0.25034966925636937,
+        "l2fc_comp": -0.0009786799586066763,
+        "neg_log10_fdr": 3.505456039793646
+      },
+      {
+        "gene": "Atrip",
+        "l2fc_dtag": -0.006508440337125165,
+        "l2fc_comp": -0.13163091771868807,
+        "neg_log10_fdr": 0.024279502030758585
+      },
+      {
+        "gene": "Lmln",
+        "l2fc_dtag": 0.030470548415685528,
+        "l2fc_comp": 0.07331529372011403,
+        "neg_log10_fdr": 0.02415155565452844
+      },
+      {
+        "gene": "Derl2",
+        "l2fc_dtag": 0.27652418559178926,
+        "l2fc_comp": 0.1933849795533895,
+        "neg_log10_fdr": 0.9453308922643664
+      },
+      {
+        "gene": "Pstk",
+        "l2fc_dtag": -0.6848855715496356,
+        "l2fc_comp": -0.3192501959349201,
+        "neg_log10_fdr": 2.923894661636381
+      },
+      {
+        "gene": "Elmo1",
+        "l2fc_dtag": -1.5199364398003148,
+        "l2fc_comp": -0.6841608474677692,
+        "neg_log10_fdr": 2.907375516385067
+      },
+      {
+        "gene": "Hus1",
+        "l2fc_dtag": 0.053611158820881855,
+        "l2fc_comp": 0.01644066024036661,
+        "neg_log10_fdr": 0.6483372673613468
+      },
+      {
+        "gene": "Gorab",
+        "l2fc_dtag": -0.09664299363649675,
+        "l2fc_comp": 0.14190359124073382,
+        "neg_log10_fdr": 0.8374900029121082
+      },
+      {
+        "gene": "Arf2",
+        "l2fc_dtag": 0.2179675778425576,
+        "l2fc_comp": 0.10844857053989188,
+        "neg_log10_fdr": 0.24943650464403472
+      },
+      {
+        "gene": "Tcp11l1",
+        "l2fc_dtag": 0.02025262352685786,
+        "l2fc_comp": 0.39963974386902734,
+        "neg_log10_fdr": 0.12331101521056446
+      },
+      {
+        "gene": "Cfap20",
+        "l2fc_dtag": 0.07977865252348693,
+        "l2fc_comp": 0.007545184146508177,
+        "neg_log10_fdr": 0.3968068933043863
+      },
+      {
+        "gene": "Pwp2",
+        "l2fc_dtag": 0.05198630540318305,
+        "l2fc_comp": -0.27691610623332963,
+        "neg_log10_fdr": 0.4576089032699966
+      },
+      {
+        "gene": "LRWD1",
+        "l2fc_dtag": -0.6205920986504054,
+        "l2fc_comp": -0.1930607478169435,
+        "neg_log10_fdr": 4.137008215644288
+      },
+      {
+        "gene": "Ssc5d",
+        "l2fc_dtag": 0.0023970542637101744,
+        "l2fc_comp": 0.080232275784752,
+        "neg_log10_fdr": 0.0135418551651646
+      },
+      {
+        "gene": "Snx17",
+        "l2fc_dtag": -0.0751388169790026,
+        "l2fc_comp": 0.3288677725932878,
+        "neg_log10_fdr": 0.5185345378949253
+      },
+      {
+        "gene": "Ttc12",
+        "l2fc_dtag": -0.28493384246495523,
+        "l2fc_comp": -0.22285829175978122,
+        "neg_log10_fdr": 3.39371989408666
+      },
+      {
+        "gene": "Ptges2",
+        "l2fc_dtag": 0.23045076695733258,
+        "l2fc_comp": 0.24663710357344115,
+        "neg_log10_fdr": 2.295453162365287
+      },
+      {
+        "gene": "Cip2a",
+        "l2fc_dtag": -0.5168863745170746,
+        "l2fc_comp": -0.013656323963349593,
+        "neg_log10_fdr": 4.6650938392364605
+      },
+      {
+        "gene": "Golim4",
+        "l2fc_dtag": 0.34112885729475906,
+        "l2fc_comp": 0.5908169748646053,
+        "neg_log10_fdr": 4.944175221886551
+      },
+      {
+        "gene": "Nkrf",
+        "l2fc_dtag": 0.11844102871883067,
+        "l2fc_comp": -0.2092782140320324,
+        "neg_log10_fdr": 1.111557199507125
+      },
+      {
+        "gene": "Ythdf3",
+        "l2fc_dtag": 0.0035874685987380417,
+        "l2fc_comp": -0.025446988953067518,
+        "neg_log10_fdr": 0.030129533565388618
+      },
+      {
+        "gene": "Tctn1",
+        "l2fc_dtag": 0.12191698209831969,
+        "l2fc_comp": -0.08615951534621402,
+        "neg_log10_fdr": 0.6603041422436102
+      },
+      {
+        "gene": "Wwp1",
+        "l2fc_dtag": 0.14041075719986296,
+        "l2fc_comp": 0.13648270554371678,
+        "neg_log10_fdr": 1.0468229613988964
+      },
+      {
+        "gene": "Efl1",
+        "l2fc_dtag": 0.23564817638014546,
+        "l2fc_comp": 0.14772237613614791,
+        "neg_log10_fdr": 4.203120088581302
+      },
+      {
+        "gene": "Gpat3",
+        "l2fc_dtag": -0.49897687238348,
+        "l2fc_comp": -0.5639192868110321,
+        "neg_log10_fdr": 3.7700293968803336
+      },
+      {
+        "gene": "Dock8",
+        "l2fc_dtag": -1.7688727877904604,
+        "l2fc_comp": -1.3562420836632612,
+        "neg_log10_fdr": 5.137450182524708
+      },
+      {
+        "gene": "Iws1",
+        "l2fc_dtag": -0.003289506427247346,
+        "l2fc_comp": -0.2028872029268065,
+        "neg_log10_fdr": 0.012170404801801881
+      },
+      {
+        "gene": "Tmem161b",
+        "l2fc_dtag": -0.17544536598542848,
+        "l2fc_comp": -0.27957845145130733,
+        "neg_log10_fdr": 0.4640301445118015
+      },
+      {
+        "gene": "",
+        "l2fc_dtag": -0.49013602373353393,
+        "l2fc_comp": -0.3793739002967236,
+        "neg_log10_fdr": 5.803674304816193
+      },
+      {
+        "gene": "Arhgap24",
+        "l2fc_dtag": 0.21372921577288295,
+        "l2fc_comp": -0.09578789284503486,
+        "neg_log10_fdr": 2.405315509869719
+      },
+      {
+        "gene": "Inpp5k",
+        "l2fc_dtag": 0.802252548905507,
+        "l2fc_comp": 0.21706328757223403,
+        "neg_log10_fdr": 2.169867783881373
+      },
+      {
+        "gene": "Cfap410",
+        "l2fc_dtag": 0.5158391633204786,
+        "l2fc_comp": 0.17008436372395863,
+        "neg_log10_fdr": 2.4271414376834053
+      },
+      {
+        "gene": "Cstf2t",
+        "l2fc_dtag": -0.011466001810262583,
+        "l2fc_comp": 0.01099800018996433,
+        "neg_log10_fdr": 0.061451696275505466
+      },
+      {
+        "gene": "Scai",
+        "l2fc_dtag": -0.1961066117155461,
+        "l2fc_comp": 0.35081451732821733,
+        "neg_log10_fdr": 1.439716604882546
+      },
+      {
+        "gene": "Iba57",
+        "l2fc_dtag": 0.4879941812371982,
+        "l2fc_comp": 0.2769744580820337,
+        "neg_log10_fdr": 3.1988503094014775
+      },
+      {
+        "gene": "Abi1",
+        "l2fc_dtag": -0.04862255541187821,
+        "l2fc_comp": -0.11222454147022276,
+        "neg_log10_fdr": 0.3264307767417973
+      },
+      {
+        "gene": "Prpf31",
+        "l2fc_dtag": -0.08350762941459777,
+        "l2fc_comp": -0.16983092451611626,
+        "neg_log10_fdr": 0.6216837634071357
+      },
+      {
+        "gene": "Smoc2",
+        "l2fc_dtag": -0.9370579351704116,
+        "l2fc_comp": 0.11832760159938616,
+        "neg_log10_fdr": 5.698042456063997
+      },
+      {
+        "gene": "Klhl11",
+        "l2fc_dtag": 0.11520712293453883,
+        "l2fc_comp": 0.12669826217000235,
+        "neg_log10_fdr": 0.6654560160629369
+      },
+      {
+        "gene": "Naa30",
+        "l2fc_dtag": 0.19767154453830926,
+        "l2fc_comp": 0.14177531254932063,
+        "neg_log10_fdr": 2.14348260239445
+      },
+      {
+        "gene": "Nedd4l",
+        "l2fc_dtag": 0.14454971102625436,
+        "l2fc_comp": 0.18692125223174116,
+        "neg_log10_fdr": 1.7503560619987983
+      },
+      {
+        "gene": "Pde5a",
+        "l2fc_dtag": -2.4999869111916944,
+        "l2fc_comp": -1.7399505231156738,
+        "neg_log10_fdr": 5.677953919189895
+      },
+      {
+        "gene": "Ppm1f",
+        "l2fc_dtag": -1.002843858771083,
+        "l2fc_comp": -0.1784543478175884,
+        "neg_log10_fdr": 5.9915999690185675
+      },
+      {
+        "gene": "Tshz3",
+        "l2fc_dtag": 0.30123136333608613,
+        "l2fc_comp": 0.2755727822721603,
+        "neg_log10_fdr": 1.8202440085836074
+      },
+      {
+        "gene": "Gcc2",
+        "l2fc_dtag": 0.15150846015125552,
+        "l2fc_comp": 0.15807262495934893,
+        "neg_log10_fdr": 2.8554677578196617
+      },
+      {
+        "gene": "Ints5",
+        "l2fc_dtag": -0.42786778206096443,
+        "l2fc_comp": -0.20189266561217423,
+        "neg_log10_fdr": 5.4252140284032615
+      },
+      {
+        "gene": "Myl6b",
+        "l2fc_dtag": -0.10957018167330546,
+        "l2fc_comp": 0.5505664797696426,
+        "neg_log10_fdr": 0.8512749125084366
+      },
+      {
+        "gene": "Nup42",
+        "l2fc_dtag": 0.022458641242010913,
+        "l2fc_comp": 0.03631811986934608,
+        "neg_log10_fdr": 0.08662208181430224
+      },
+      {
+        "gene": "Ints4",
+        "l2fc_dtag": -0.29388725050937126,
+        "l2fc_comp": -0.14790114931797405,
+        "neg_log10_fdr": 3.3798006765512536
+      },
+      {
+        "gene": "Ago3",
+        "l2fc_dtag": 0.0726089164341488,
+        "l2fc_comp": 0.0630013407354788,
+        "neg_log10_fdr": 0.4105753432915464
+      },
+      {
+        "gene": "N4bp2l2",
+        "l2fc_dtag": -0.1378244337883885,
+        "l2fc_comp": -0.30204131284042646,
+        "neg_log10_fdr": 0.5506970429644258
+      },
+      {
+        "gene": "Aldh1l2",
+        "l2fc_dtag": -1.313978506020952,
+        "l2fc_comp": -0.5462080649059189,
+        "neg_log10_fdr": 6.427139297176455
+      },
+      {
+        "gene": "Cox19",
+        "l2fc_dtag": 0.8550553084313357,
+        "l2fc_comp": 0.19677647458664183,
+        "neg_log10_fdr": 4.118087678666789
+      },
+      {
+        "gene": "Dync2li1",
+        "l2fc_dtag": -0.5846763562301049,
+        "l2fc_comp": -0.07452136769430595,
+        "neg_log10_fdr": 4.663260217898313
+      },
+      {
+        "gene": "Galm",
+        "l2fc_dtag": -0.3712442300233967,
+        "l2fc_comp": 0.2808364027692356,
+        "neg_log10_fdr": 3.897677320125303
+      },
+      {
+        "gene": "Wipf1",
+        "l2fc_dtag": -0.3667194961954934,
+        "l2fc_comp": -0.21025702033927374,
+        "neg_log10_fdr": 1.9527585668166767
+      },
+      {
+        "gene": "Kct2",
+        "l2fc_dtag": 0.44019227274067774,
+        "l2fc_comp": 0.26499563749259636,
+        "neg_log10_fdr": 2.2407558415608624
+      },
+      {
+        "gene": "Mmgt1",
+        "l2fc_dtag": 0.6002655030146791,
+        "l2fc_comp": 0.5073802037846917,
+        "neg_log10_fdr": 3.033517449405357
+      },
+      {
+        "gene": "Dctd",
+        "l2fc_dtag": -1.7692573148535757,
+        "l2fc_comp": -0.9616681234334479,
+        "neg_log10_fdr": 6.487888853982506
+      },
+      {
+        "gene": "Agfg1",
+        "l2fc_dtag": 0.03411413778825434,
+        "l2fc_comp": -0.03716212291821108,
+        "neg_log10_fdr": 0.2837574384529413
+      },
+      {
+        "gene": "Ipo11",
+        "l2fc_dtag": 0.13773751591174488,
+        "l2fc_comp": -0.0879177025884097,
+        "neg_log10_fdr": 1.935541023933549
+      },
+      {
+        "gene": "Inpp5b",
+        "l2fc_dtag": -0.42159910405818124,
+        "l2fc_comp": -0.234921982820385,
+        "neg_log10_fdr": 3.413185083333023
+      },
+      {
+        "gene": "Fbxo45",
+        "l2fc_dtag": 0.17394130366607996,
+        "l2fc_comp": 0.018818052731546686,
+        "neg_log10_fdr": 1.260427422179296
+      },
+      {
+        "gene": "Casc3",
+        "l2fc_dtag": 0.06409688803152136,
+        "l2fc_comp": -0.16009390166606252,
+        "neg_log10_fdr": 0.512293923947654
+      },
+      {
+        "gene": "Mrtfa",
+        "l2fc_dtag": -0.26026945063451024,
+        "l2fc_comp": -0.15556445190654244,
+        "neg_log10_fdr": 3.4629193528845152
+      },
+      {
+        "gene": "Sf3a1",
+        "l2fc_dtag": -0.23691915888349513,
+        "l2fc_comp": -0.214269055053677,
+        "neg_log10_fdr": 2.5866475033740657
+      },
+      {
+        "gene": "Sf3b4",
+        "l2fc_dtag": -0.290911467738205,
+        "l2fc_comp": -0.08664539426568396,
+        "neg_log10_fdr": 1.8414836317260965
+      },
+      {
+        "gene": "Bfar",
+        "l2fc_dtag": 0.6275203838392578,
+        "l2fc_comp": 0.5159861588566841,
+        "neg_log10_fdr": 4.199623096063256
+      },
+      {
+        "gene": "Fahd1",
+        "l2fc_dtag": 0.47370718146156676,
+        "l2fc_comp": 0.4251976111629041,
+        "neg_log10_fdr": 3.2392369880632748
+      },
+      {
+        "gene": "Eppk1",
+        "l2fc_dtag": 0.7407134693587523,
+        "l2fc_comp": -0.27266466903040154,
+        "neg_log10_fdr": 5.788362366840736
+      },
+      {
+        "gene": "Zdhhc3",
+        "l2fc_dtag": -0.17298917239072864,
+        "l2fc_comp": 0.27208332075647235,
+        "neg_log10_fdr": 1.5824461441119617
+      },
+      {
+        "gene": "Ubac2",
+        "l2fc_dtag": 0.685319902376957,
+        "l2fc_comp": 0.4300670572516445,
+        "neg_log10_fdr": 6.820024892633876
+      },
+      {
+        "gene": "Spart",
+        "l2fc_dtag": 0.21146954311342725,
+        "l2fc_comp": 0.051617797461048553,
+        "neg_log10_fdr": 3.0399373165025123
+      },
+      {
+        "gene": "Tctn3",
+        "l2fc_dtag": -0.12365485826199318,
+        "l2fc_comp": -0.07348699458822239,
+        "neg_log10_fdr": 0.1556916973726003
+      },
+      {
+        "gene": "Blzf1",
+        "l2fc_dtag": 0.4425409009343433,
+        "l2fc_comp": 0.25975206133518114,
+        "neg_log10_fdr": 3.77321835810843
+      },
+      {
+        "gene": "Nup58",
+        "l2fc_dtag": -0.023104126241364042,
+        "l2fc_comp": -0.026931035438920503,
+        "neg_log10_fdr": 0.14670554969596272
+      },
+      {
+        "gene": "Ppp1r8",
+        "l2fc_dtag": -0.255107496990405,
+        "l2fc_comp": -0.206758356963487,
+        "neg_log10_fdr": 2.806769537251925
+      },
+      {
+        "gene": "Saraf",
+        "l2fc_dtag": 0.775438018109913,
+        "l2fc_comp": 0.5040052999608449,
+        "neg_log10_fdr": 5.076231905385489
+      },
+      {
+        "gene": "Hexim1",
+        "l2fc_dtag": -0.8002998341589489,
+        "l2fc_comp": -0.1432962401318605,
+        "neg_log10_fdr": 6.918478387742117
+      },
+      {
+        "gene": "Luzp1",
+        "l2fc_dtag": 0.24285716903987264,
+        "l2fc_comp": 0.06198650575841569,
+        "neg_log10_fdr": 3.8073616632685496
+      },
+      {
+        "gene": "Actr1b",
+        "l2fc_dtag": 0.2031566848470696,
+        "l2fc_comp": 0.3142891423377847,
+        "neg_log10_fdr": 1.8537277180552567
+      },
+      {
+        "gene": "Banp",
+        "l2fc_dtag": -0.10627604922803968,
+        "l2fc_comp": -0.05443914732172317,
+        "neg_log10_fdr": 0.9570137750739894
+      },
+      {
+        "gene": "Rmc1",
+        "l2fc_dtag": 0.4501137889287605,
+        "l2fc_comp": 0.06001936217153059,
+        "neg_log10_fdr": 3.027578749143469
+      },
+      {
+        "gene": "Scrn2",
+        "l2fc_dtag": 0.3231888267663727,
+        "l2fc_comp": 0.24649845378808877,
+        "neg_log10_fdr": 2.4883695456757238
+      },
+      {
+        "gene": "Rdh10",
+        "l2fc_dtag": 0.4105208888039087,
+        "l2fc_comp": 0.2457366005292414,
+        "neg_log10_fdr": 3.1258469050440203
+      },
+      {
+        "gene": "Ak6",
+        "l2fc_dtag": -0.028441956502952337,
+        "l2fc_comp": 0.05502644039926352,
+        "neg_log10_fdr": 0.2991581814455044
+      },
+      {
+        "gene": "Rpusd1",
+        "l2fc_dtag": 0.07197740923439255,
+        "l2fc_comp": 0.11150920139533582,
+        "neg_log10_fdr": 0.37672200946973794
+      },
+      {
+        "gene": "Alg12",
+        "l2fc_dtag": 0.6073598777194142,
+        "l2fc_comp": 0.2997326946523309,
+        "neg_log10_fdr": 2.1331364006178584
+      },
+      {
+        "gene": "Zgpat",
+        "l2fc_dtag": 0.41408621324072215,
+        "l2fc_comp": 0.06631554946883966,
+        "neg_log10_fdr": 3.3914100599147914
+      },
+      {
+        "gene": "Stx18",
+        "l2fc_dtag": 0.1230152260091657,
+        "l2fc_comp": 0.11416631608975791,
+        "neg_log10_fdr": 1.996277196147388
+      },
+      {
+        "gene": "Naa40",
+        "l2fc_dtag": -0.34855363510626347,
+        "l2fc_comp": -0.1279955674195179,
+        "neg_log10_fdr": 2.8833584803678725
+      },
+      {
+        "gene": "Retreg1",
+        "l2fc_dtag": -1.1995718856249837,
+        "l2fc_comp": -0.29070928957931486,
+        "neg_log10_fdr": 5.031020765459495
+      },
+      {
+        "gene": "Lgalsl",
+        "l2fc_dtag": -1.548003142750801,
+        "l2fc_comp": -0.5482919157325519,
+        "neg_log10_fdr": 5.95297422761817
+      },
+      {
+        "gene": "Vps4a",
+        "l2fc_dtag": 0.32308190995848207,
+        "l2fc_comp": 0.15670801894806985,
+        "neg_log10_fdr": 2.6085885449262545
+      },
+      {
+        "gene": "Pofut2",
+        "l2fc_dtag": 0.3886163517176229,
+        "l2fc_comp": 0.2845075769542298,
+        "neg_log10_fdr": 4.376200483098658
+      },
+      {
+        "gene": "Taf9",
+        "l2fc_dtag": -0.14503157797799915,
+        "l2fc_comp": -0.005254697792157259,
+        "neg_log10_fdr": 0.38151859241358754
+      },
+      {
+        "gene": "",
+        "l2fc_dtag": 0.12567119022796547,
+        "l2fc_comp": 0.43857852680539366,
+        "neg_log10_fdr": 0.6646496352081503
+      },
+      {
+        "gene": "Bkgd",
+        "l2fc_dtag": 0.0036088890886318836,
+        "l2fc_comp": 0.09654086816872365,
+        "neg_log10_fdr": 0.0646062636645551
+      },
+      {
+        "gene": "Slc27a4",
+        "l2fc_dtag": 0.5235005814421321,
+        "l2fc_comp": 0.5239549878626377,
+        "neg_log10_fdr": 4.194662010337281
+      },
+      {
+        "gene": "Ppa2",
+        "l2fc_dtag": -0.39933948663345475,
+        "l2fc_comp": -0.11729550525834398,
+        "neg_log10_fdr": 5.175602144155198
+      },
+      {
+        "gene": "Ptov1",
+        "l2fc_dtag": -0.06357126928831036,
+        "l2fc_comp": 0.034196996350654985,
+        "neg_log10_fdr": 0.1941519287667251
+      },
+      {
+        "gene": "Csde1",
+        "l2fc_dtag": -0.07567758296524119,
+        "l2fc_comp": 0.020738579194333084,
+        "neg_log10_fdr": 1.3016941941391884
+      },
+      {
+        "gene": "Slc15a4",
+        "l2fc_dtag": 0.07877037417475563,
+        "l2fc_comp": 0.10991627255523184,
+        "neg_log10_fdr": 0.401927387116857
+      },
+      {
+        "gene": "Cdkal1",
+        "l2fc_dtag": -0.12056319935445359,
+        "l2fc_comp": -0.03619069796087615,
+        "neg_log10_fdr": 1.4464486290609444
+      },
+      {
+        "gene": "Gcsh",
+        "l2fc_dtag": -0.007627413290627771,
+        "l2fc_comp": 0.25777238383146184,
+        "neg_log10_fdr": 0.009538351939105582
+      },
+      {
+        "gene": "Depdc7",
+        "l2fc_dtag": -1.0481631422778435,
+        "l2fc_comp": -0.8501006844735244,
+        "neg_log10_fdr": 2.227509832934486
+      },
+      {
+        "gene": "Rabif",
+        "l2fc_dtag": 0.5105070551631847,
+        "l2fc_comp": 0.21866582333860052,
+        "neg_log10_fdr": 3.4521094582682497
+      },
+      {
+        "gene": "Dus3l",
+        "l2fc_dtag": -0.5181203084897987,
+        "l2fc_comp": -0.2590359074470001,
+        "neg_log10_fdr": 4.132718186214285
+      },
+      {
+        "gene": "Mapk8",
+        "l2fc_dtag": 0.15863345071440094,
+        "l2fc_comp": -0.01584327243764605,
+        "neg_log10_fdr": 0.33407870935840916
+      },
+      {
+        "gene": "Mtif2",
+        "l2fc_dtag": 0.2874442780337283,
+        "l2fc_comp": 0.1578810242904929,
+        "neg_log10_fdr": 2.9397065603181063
+      },
+      {
+        "gene": "Rpn1",
+        "l2fc_dtag": 0.16089622731808007,
+        "l2fc_comp": 0.21763118573708695,
+        "neg_log10_fdr": 1.9362693800013984
+      },
+      {
+        "gene": "Lpgat1",
+        "l2fc_dtag": -0.25471789814919177,
+        "l2fc_comp": 0.023276471950659072,
+        "neg_log10_fdr": 2.301663486586821
+      },
+      {
+        "gene": "Ugp2",
+        "l2fc_dtag": 0.2743835143551614,
+        "l2fc_comp": 0.20460024790617837,
+        "neg_log10_fdr": 4.188100715331455
+      },
+      {
+        "gene": "Dcbld2",
+        "l2fc_dtag": 0.2166652192070515,
+        "l2fc_comp": 0.11387540872909341,
+        "neg_log10_fdr": 1.785185836292229
+      },
+      {
+        "gene": "Wdr7",
+        "l2fc_dtag": 0.6717822095407229,
+        "l2fc_comp": 0.4571469360671152,
+        "neg_log10_fdr": 4.5685054043890245
+      },
+      {
+        "gene": "Rab31",
+        "l2fc_dtag": -0.25352418724186165,
+        "l2fc_comp": 0.01852351002905195,
+        "neg_log10_fdr": 2.9474501962195623
+      },
+      {
+        "gene": "Tcaf2",
+        "l2fc_dtag": -0.5620938745364086,
+        "l2fc_comp": 0.028029613615135673,
+        "neg_log10_fdr": 4.945133520410251
+      },
+      {
+        "gene": "Mrpl37",
+        "l2fc_dtag": -0.019596536244804952,
+        "l2fc_comp": -0.12540656950117324,
+        "neg_log10_fdr": 0.20903914975192545
+      },
+      {
+        "gene": "Ppp6r3",
+        "l2fc_dtag": 0.2978177208704693,
+        "l2fc_comp": -0.026994901465730692,
+        "neg_log10_fdr": 4.095795180865316
+      },
+      {
+        "gene": "Frk",
+        "l2fc_dtag": -0.04747939453254446,
+        "l2fc_comp": 0.011968225792511333,
+        "neg_log10_fdr": 0.3932339472599754
+      },
+      {
+        "gene": "Ppp4r3b",
+        "l2fc_dtag": -0.1155992585911747,
+        "l2fc_comp": -0.2757648864637048,
+        "neg_log10_fdr": 2.5091524307610675
+      },
+      {
+        "gene": "Wbp11",
+        "l2fc_dtag": -0.25250070202782027,
+        "l2fc_comp": -0.19299669094648308,
+        "neg_log10_fdr": 5.415277032156433
+      },
+      {
+        "gene": "Cic",
+        "l2fc_dtag": -0.02029172008630198,
+        "l2fc_comp": 0.04528824450036595,
+        "neg_log10_fdr": 0.15498913083049096
+      },
+      {
+        "gene": "Rnf31",
+        "l2fc_dtag": 0.11523957092724402,
+        "l2fc_comp": -0.01126651911625487,
+        "neg_log10_fdr": 2.0630323201605116
+      },
+      {
+        "gene": "Edem1",
+        "l2fc_dtag": 0.2903697583673761,
+        "l2fc_comp": 0.37283609096164483,
+        "neg_log10_fdr": 1.6680050596416016
+      },
+      {
+        "gene": "Nrbp1",
+        "l2fc_dtag": -0.1537129942502311,
+        "l2fc_comp": -0.1348669041567767,
+        "neg_log10_fdr": 1.4061365454100108
+      },
+      {
+        "gene": "Tnip2",
+        "l2fc_dtag": 0.6035904208597618,
+        "l2fc_comp": 0.025302450307355784,
+        "neg_log10_fdr": 1.3293409178471087
+      },
+      {
+        "gene": "Stk26",
+        "l2fc_dtag": -0.2766427319875113,
+        "l2fc_comp": 0.6229719799535225,
+        "neg_log10_fdr": 4.284320081302246
+      },
+      {
+        "gene": "Plpp3",
+        "l2fc_dtag": 1.4234281751344362,
+        "l2fc_comp": 1.2497946672434779,
+        "neg_log10_fdr": 5.679807628192999
+      },
+      {
+        "gene": "Smox",
+        "l2fc_dtag": 0.16299545263257542,
+        "l2fc_comp": 0.4737679348472952,
+        "neg_log10_fdr": 0.3767385755126171
+      },
+      {
+        "gene": "Reep3",
+        "l2fc_dtag": 0.3793231887902664,
+        "l2fc_comp": 0.19979347172611028,
+        "neg_log10_fdr": 3.3726512660326584
+      },
+      {
+        "gene": "Ngrn",
+        "l2fc_dtag": -0.740429604844465,
+        "l2fc_comp": -0.4508071531350062,
+        "neg_log10_fdr": 4.834413455827123
+      },
+      {
+        "gene": "Gstt3",
+        "l2fc_dtag": -0.8464594994914378,
+        "l2fc_comp": -0.1827191671048638,
+        "neg_log10_fdr": 5.744979583253424
+      },
+      {
+        "gene": "Eif2b1",
+        "l2fc_dtag": 0.3963625537432982,
+        "l2fc_comp": 0.07983061505952449,
+        "neg_log10_fdr": 3.3714001191737846
+      },
+      {
+        "gene": "Ptdss1",
+        "l2fc_dtag": 0.5663857352641912,
+        "l2fc_comp": 0.4583530495339403,
+        "neg_log10_fdr": 3.6703520426226985
+      },
+      {
+        "gene": "Tada1",
+        "l2fc_dtag": -0.3308489659306417,
+        "l2fc_comp": -0.3186071871071974,
+        "neg_log10_fdr": 3.5322424672449073
+      },
+      {
+        "gene": "Ndufs5",
+        "l2fc_dtag": 0.19360031898089147,
+        "l2fc_comp": 0.07932875345710855,
+        "neg_log10_fdr": 1.548687450147772
+      },
+      {
+        "gene": "Mtfr1",
+        "l2fc_dtag": -0.5118832793480195,
+        "l2fc_comp": -0.06402263843006395,
+        "neg_log10_fdr": 2.6065557924752647
+      },
+      {
+        "gene": "Pccb",
+        "l2fc_dtag": -0.17432739742446657,
+        "l2fc_comp": 0.07414629761750291,
+        "neg_log10_fdr": 1.7649899465874
+      },
+      {
+        "gene": "Cyp4f13",
+        "l2fc_dtag": 1.2406971455299676,
+        "l2fc_comp": 0.4749289136203849,
+        "neg_log10_fdr": 4.864240729075937
+      },
+      {
+        "gene": "Pcgf6",
+        "l2fc_dtag": -0.12415185525730621,
+        "l2fc_comp": -0.26278070178635105,
+        "neg_log10_fdr": 0.29505984988298434
+      },
+      {
+        "gene": "Nup155",
+        "l2fc_dtag": -0.09423683657472282,
+        "l2fc_comp": -0.03491597468451957,
+        "neg_log10_fdr": 1.212421345107253
+      },
+      {
+        "gene": "Bap1",
+        "l2fc_dtag": -0.2709734087065492,
+        "l2fc_comp": -0.12191396546871758,
+        "neg_log10_fdr": 1.0467149364308912
+      },
+      {
+        "gene": "Nsmce3",
+        "l2fc_dtag": -0.16523795586089918,
+        "l2fc_comp": -0.11714198966050304,
+        "neg_log10_fdr": 1.5461705873916658
+      },
+      {
+        "gene": "Zdhhc6",
+        "l2fc_dtag": -0.27537585413114485,
+        "l2fc_comp": -0.08838290697558904,
+        "neg_log10_fdr": 1.6841914272886378
+      },
+      {
+        "gene": "Cmc1",
+        "l2fc_dtag": 0.20325684939500377,
+        "l2fc_comp": 0.14251645757357068,
+        "neg_log10_fdr": 2.1337488754741627
+      },
+      {
+        "gene": "Lztr1",
+        "l2fc_dtag": -0.19638382593835502,
+        "l2fc_comp": 0.0525336269341139,
+        "neg_log10_fdr": 3.917215164843909
+      },
+      {
+        "gene": "Uqcrq",
+        "l2fc_dtag": 0.39313668560951953,
+        "l2fc_comp": 0.09871217649814312,
+        "neg_log10_fdr": 3.0118236253115556
+      },
+      {
+        "gene": "Sdhb",
+        "l2fc_dtag": 0.14451226328160516,
+        "l2fc_comp": 0.1465906319423027,
+        "neg_log10_fdr": 3.0931600484379826
+      },
+      {
+        "gene": "Nipsnap3b",
+        "l2fc_dtag": 0.13286948997262016,
+        "l2fc_comp": 0.13887918485820805,
+        "neg_log10_fdr": 1.740970610280447
+      },
+      {
+        "gene": "Tmem147",
+        "l2fc_dtag": 0.17714726336526354,
+        "l2fc_comp": -0.02308347953313472,
+        "neg_log10_fdr": 0.5850729549597546
+      },
+      {
+        "gene": "Rwdd1",
+        "l2fc_dtag": 0.07290804521206695,
+        "l2fc_comp": -0.026051971363102666,
+        "neg_log10_fdr": 0.19558595268779813
+      },
+      {
+        "gene": "Trappc2",
+        "l2fc_dtag": 0.48098418622475236,
+        "l2fc_comp": 0.3250832684829277,
+        "neg_log10_fdr": 2.023146095250298
+      },
+      {
+        "gene": "Haus2",
+        "l2fc_dtag": -0.2712226710074077,
+        "l2fc_comp": -0.06274241646616474,
+        "neg_log10_fdr": 2.2639966360485646
+      },
+      {
+        "gene": "Ykt6",
+        "l2fc_dtag": 0.2782359777211916,
+        "l2fc_comp": 0.1487636210406258,
+        "neg_log10_fdr": 4.110273669330276
+      },
+      {
+        "gene": "Hsbp1",
+        "l2fc_dtag": 0.8050932760105134,
+        "l2fc_comp": 0.602932599543955,
+        "neg_log10_fdr": 1.083051273270624
+      },
+      {
+        "gene": "Nudt8",
+        "l2fc_dtag": -0.3973319411402123,
+        "l2fc_comp": -0.3943254962492482,
+        "neg_log10_fdr": 2.6279199692381385
+      },
+      {
+        "gene": "Rpl14",
+        "l2fc_dtag": -0.2774197995010468,
+        "l2fc_comp": -0.16748833745597835,
+        "neg_log10_fdr": 2.177979121773459
+      },
+      {
+        "gene": "Mrps14",
+        "l2fc_dtag": 0.1199404115333671,
+        "l2fc_comp": -0.03184206035183479,
+        "neg_log10_fdr": 0.4642828894894249
+      },
+      {
+        "gene": "Borcs7",
+        "l2fc_dtag": 0.49876170952327925,
+        "l2fc_comp": 0.030989223903269192,
+        "neg_log10_fdr": 1.1967443427192206
+      },
+      {
+        "gene": "Ttc14",
+        "l2fc_dtag": -0.1428247119245114,
+        "l2fc_comp": -0.034218316113157954,
+        "neg_log10_fdr": 0.6610773575742227
+      },
+      {
+        "gene": "Fam133b",
+        "l2fc_dtag": -0.32201813587741057,
+        "l2fc_comp": 0.08255559936787549,
+        "neg_log10_fdr": 1.6314127760266615
+      },
+      {
+        "gene": "Katnbl1",
+        "l2fc_dtag": -0.3682337127670756,
+        "l2fc_comp": -0.4200149995045592,
+        "neg_log10_fdr": 0.9678286293328529
+      },
+      {
+        "gene": "Steap1",
+        "l2fc_dtag": -1.0596511484106337,
+        "l2fc_comp": -0.20435350717284706,
+        "neg_log10_fdr": 4.133482057314017
+      },
+      {
+        "gene": "Rpusd4",
+        "l2fc_dtag": -0.17663524213679338,
+        "l2fc_comp": -0.1315763861775423,
+        "neg_log10_fdr": 1.010108377315654
+      },
+      {
+        "gene": "Gemin6",
+        "l2fc_dtag": -0.1482048055975831,
+        "l2fc_comp": -0.1793876845636433,
+        "neg_log10_fdr": 2.2242902669778113
+      },
+      {
+        "gene": "Tbc1d15",
+        "l2fc_dtag": -0.16328671877153766,
+        "l2fc_comp": -0.1605734704240831,
+        "neg_log10_fdr": 3.0684031851634086
+      },
+      {
+        "gene": "Tmem192",
+        "l2fc_dtag": -0.16317024919658962,
+        "l2fc_comp": -0.0336738244563648,
+        "neg_log10_fdr": 1.8046897859608642
+      },
+      {
+        "gene": "Ndufs4",
+        "l2fc_dtag": 0.11525452772824707,
+        "l2fc_comp": 0.09919601658885924,
+        "neg_log10_fdr": 1.1744656330057355
+      },
+      {
+        "gene": "Rnf181",
+        "l2fc_dtag": 0.05357344870042624,
+        "l2fc_comp": 0.16357061277417628,
+        "neg_log10_fdr": 0.3111798115924549
+      },
+      {
+        "gene": "Gfod2",
+        "l2fc_dtag": 0.5666187240740932,
+        "l2fc_comp": 0.38741870724076577,
+        "neg_log10_fdr": 3.7745554299667585
+      },
+      {
+        "gene": "Hdhd3",
+        "l2fc_dtag": 0.16742031982081684,
+        "l2fc_comp": 0.42601221350516383,
+        "neg_log10_fdr": 1.3466927776463111
+      },
+      {
+        "gene": "Cep97",
+        "l2fc_dtag": 1.0123211491711288,
+        "l2fc_comp": 0.6300575575959719,
+        "neg_log10_fdr": 6.467751371672886
+      },
+      {
+        "gene": "Commd8",
+        "l2fc_dtag": -0.14933914927718206,
+        "l2fc_comp": -0.04254106465569407,
+        "neg_log10_fdr": 1.1793271421622336
+      },
+      {
+        "gene": "Ufsp1",
+        "l2fc_dtag": -0.2988763395656271,
+        "l2fc_comp": -0.1359805994091552,
+        "neg_log10_fdr": 1.6768719724588015
+      },
+      {
+        "gene": "Cs",
+        "l2fc_dtag": 0.3889314253467333,
+        "l2fc_comp": 0.4566442238099455,
+        "neg_log10_fdr": 3.7048828253683714
+      },
+      {
+        "gene": "Nt5c3a",
+        "l2fc_dtag": 0.3031477656559751,
+        "l2fc_comp": 0.1601060681012818,
+        "neg_log10_fdr": 2.8434804475745574
+      },
+      {
+        "gene": "Srsf9",
+        "l2fc_dtag": -0.3282857644835566,
+        "l2fc_comp": 0.06140791747464647,
+        "neg_log10_fdr": 2.6894363853673986
+      },
+      {
+        "gene": "Pgm1",
+        "l2fc_dtag": 0.13082846329448827,
+        "l2fc_comp": 0.2503108681332904,
+        "neg_log10_fdr": 1.8313656575822572
+      },
+      {
+        "gene": "Prpsap1",
+        "l2fc_dtag": 0.060777123065186345,
+        "l2fc_comp": -0.03579129908574785,
+        "neg_log10_fdr": 0.6022024964474655
+      },
+      {
+        "gene": "Maf1",
+        "l2fc_dtag": 0.19234648966259726,
+        "l2fc_comp": 0.0194658574327633,
+        "neg_log10_fdr": 1.963926738491318
+      },
+      {
+        "gene": "Gatd3",
+        "l2fc_dtag": 0.7056782636061989,
+        "l2fc_comp": 0.4926641614027645,
+        "neg_log10_fdr": 4.076536622612922
+      },
+      {
+        "gene": "Rtl8b",
+        "l2fc_dtag": 0.2700667189778869,
+        "l2fc_comp": 0.5422903826729097,
+        "neg_log10_fdr": 1.998078370034058
+      },
+      {
+        "gene": "Atp6v1f",
+        "l2fc_dtag": 0.2944356765763452,
+        "l2fc_comp": 0.2975724436574758,
+        "neg_log10_fdr": 2.9274083035460055
+      },
+      {
+        "gene": "Rpl34",
+        "l2fc_dtag": -0.3256139724003404,
+        "l2fc_comp": -0.2101979375464751,
+        "neg_log10_fdr": 3.54925902314929
+      },
+      {
+        "gene": "Snapc3",
+        "l2fc_dtag": -0.4076951882584119,
+        "l2fc_comp": -0.3029224809188946,
+        "neg_log10_fdr": 0.6905302450078765
+      },
+      {
+        "gene": "S100a14",
+        "l2fc_dtag": 0.09102413927073627,
+        "l2fc_comp": -0.7309876073435682,
+        "neg_log10_fdr": 0.13871014648991206
+      },
+      {
+        "gene": "Senp8",
+        "l2fc_dtag": 0.12493436748904685,
+        "l2fc_comp": 0.08335757972056257,
+        "neg_log10_fdr": 1.1316224167054543
+      },
+      {
+        "gene": "Plgrkt",
+        "l2fc_dtag": 0.6208506952780226,
+        "l2fc_comp": 0.34181570689736773,
+        "neg_log10_fdr": 3.6881475515746014
+      },
+      {
+        "gene": "Exoc2",
+        "l2fc_dtag": 0.43911840560702586,
+        "l2fc_comp": 0.16528159332064263,
+        "neg_log10_fdr": 4.498344409052703
+      },
+      {
+        "gene": "Shpk",
+        "l2fc_dtag": 0.7146671745966096,
+        "l2fc_comp": 0.4038836380670432,
+        "neg_log10_fdr": 3.2000262647852966
+      },
+      {
+        "gene": "Yju2",
+        "l2fc_dtag": -0.5132765755236832,
+        "l2fc_comp": -0.37799444363916734,
+        "neg_log10_fdr": 3.939378532385378
+      },
+      {
+        "gene": "Fam162a",
+        "l2fc_dtag": 0.6883592506773191,
+        "l2fc_comp": 0.5900745386312529,
+        "neg_log10_fdr": 4.4513503690629594
+      },
+      {
+        "gene": "Ap5s1",
+        "l2fc_dtag": -0.2320989900105488,
+        "l2fc_comp": -0.1517630464103874,
+        "neg_log10_fdr": 1.17408461066493
+      },
+      {
+        "gene": "Chmp4c",
+        "l2fc_dtag": 0.06074715971215383,
+        "l2fc_comp": -0.0041900337714331215,
+        "neg_log10_fdr": 0.07455024750617667
+      },
+      {
+        "gene": "Mrpl30",
+        "l2fc_dtag": 0.04378656369775413,
+        "l2fc_comp": -0.14248798712306865,
+        "neg_log10_fdr": 0.6507950597616315
+      },
+      {
+        "gene": "Prorsd1",
+        "l2fc_dtag": -0.6985015227759703,
+        "l2fc_comp": -0.25112926564604265,
+        "neg_log10_fdr": 3.794785997371274
+      },
+      {
+        "gene": "Fam210b",
+        "l2fc_dtag": -0.5923584636802914,
+        "l2fc_comp": -0.4783906021428841,
+        "neg_log10_fdr": 2.0591027507977704
+      },
+      {
+        "gene": "Dennd10",
+        "l2fc_dtag": 0.07505435179775688,
+        "l2fc_comp": 0.015411243259688234,
+        "neg_log10_fdr": 0.9954489171239882
+      },
+      {
+        "gene": "Sec11c",
+        "l2fc_dtag": 0.28667800702984536,
+        "l2fc_comp": 0.3119329612456987,
+        "neg_log10_fdr": 1.6020594550428426
+      },
+      {
+        "gene": "Isca1",
+        "l2fc_dtag": -0.3397835741613022,
+        "l2fc_comp": 0.15133539490042835,
+        "neg_log10_fdr": 3.2207681816672804
+      },
+      {
+        "gene": "Phospho2",
+        "l2fc_dtag": 0.04697329828166019,
+        "l2fc_comp": 0.17505710464665114,
+        "neg_log10_fdr": 0.389633580641438
+      },
+      {
+        "gene": "Phpt1",
+        "l2fc_dtag": -0.46116086646137333,
+        "l2fc_comp": -0.27576648627714206,
+        "neg_log10_fdr": 2.1411722457353193
+      },
+      {
+        "gene": "",
+        "l2fc_dtag": 0.7014656668905559,
+        "l2fc_comp": 0.353741811489499,
+        "neg_log10_fdr": 2.774347349227053
+      },
+      {
+        "gene": "Phkg2",
+        "l2fc_dtag": -0.2197790665650885,
+        "l2fc_comp": 0.40690664511194896,
+        "neg_log10_fdr": 0.9230343099622272
+      },
+      {
+        "gene": "Ngdn",
+        "l2fc_dtag": -0.1834169170795228,
+        "l2fc_comp": -0.3962938073917073,
+        "neg_log10_fdr": 2.6896834549543738
+      },
+      {
+        "gene": "Rpn2",
+        "l2fc_dtag": 0.09159834828666646,
+        "l2fc_comp": 0.2005582370945902,
+        "neg_log10_fdr": 0.7274495399986137
+      },
+      {
+        "gene": "Ddx59",
+        "l2fc_dtag": -0.37799595067301794,
+        "l2fc_comp": -0.20632579734989065,
+        "neg_log10_fdr": 1.9435149814075443
+      },
+      {
+        "gene": "Ampd2",
+        "l2fc_dtag": -0.7423142447398519,
+        "l2fc_comp": -0.16384884405184863,
+        "neg_log10_fdr": 6.475379270990405
+      },
+      {
+        "gene": "Syde1",
+        "l2fc_dtag": -0.04970317906682453,
+        "l2fc_comp": 0.20277136360089187,
+        "neg_log10_fdr": 0.43603144862909354
+      },
+      {
+        "gene": "Cpne8",
+        "l2fc_dtag": 0.39679611731604325,
+        "l2fc_comp": 0.0726016283056623,
+        "neg_log10_fdr": 2.8418944303812825
+      },
+      {
+        "gene": "Pgd",
+        "l2fc_dtag": -0.0026790457429513026,
+        "l2fc_comp": 0.14875152842956751,
+        "neg_log10_fdr": 0.018901511399749372
+      },
+      {
+        "gene": "Ciao2a",
+        "l2fc_dtag": -0.8422078342338573,
+        "l2fc_comp": -0.08750975182001497,
+        "neg_log10_fdr": 2.82853547233999
+      },
+      {
+        "gene": "Akr1e2",
+        "l2fc_dtag": -0.0035967750635848006,
+        "l2fc_comp": -0.2941478730483418,
+        "neg_log10_fdr": 0.0222321674682877
+      },
+      {
+        "gene": "Dtd1",
+        "l2fc_dtag": -0.8152212642083327,
+        "l2fc_comp": -0.47416746829895473,
+        "neg_log10_fdr": 5.574735141231782
+      },
+      {
+        "gene": "Atp13a1",
+        "l2fc_dtag": 0.14796170715617052,
+        "l2fc_comp": 0.15322768307013135,
+        "neg_log10_fdr": 2.41111463330165
+      },
+      {
+        "gene": "Pla2g12a",
+        "l2fc_dtag": -0.14531050861620187,
+        "l2fc_comp": -0.136863689961082,
+        "neg_log10_fdr": 1.5396364830781282
+      },
+      {
+        "gene": "Pold3",
+        "l2fc_dtag": -0.8143436635549506,
+        "l2fc_comp": -0.560383654157647,
+        "neg_log10_fdr": 5.252340063089994
+      },
+      {
+        "gene": "Magi3",
+        "l2fc_dtag": 0.26003918563887396,
+        "l2fc_comp": -0.0028370345104136163,
+        "neg_log10_fdr": 3.103036443719082
+      },
+      {
+        "gene": "Kif13a",
+        "l2fc_dtag": -0.15351506219587918,
+        "l2fc_comp": -0.15203835359004358,
+        "neg_log10_fdr": 1.6837007969371027
+      },
+      {
+        "gene": "Sall1",
+        "l2fc_dtag": -1.3564143643287334,
+        "l2fc_comp": -0.8337478948532393,
+        "neg_log10_fdr": 1.63725179899909
+      },
+      {
+        "gene": "Cse1l",
+        "l2fc_dtag": -0.3346075795337846,
+        "l2fc_comp": -0.10519923146918586,
+        "neg_log10_fdr": 3.5747260681242135
+      },
+      {
+        "gene": "Arhgef7",
+        "l2fc_dtag": 0.3576670298197868,
+        "l2fc_comp": 0.2280211769009668,
+        "neg_log10_fdr": 3.8290393730583374
+      },
+      {
+        "gene": "Irak1bp1",
+        "l2fc_dtag": -0.7670675550828534,
+        "l2fc_comp": -0.3453548587528825,
+        "neg_log10_fdr": 2.2747691110773958
+      },
+      {
+        "gene": "Zcchc17",
+        "l2fc_dtag": 0.6837769254661552,
+        "l2fc_comp": 0.20205886381322458,
+        "neg_log10_fdr": 4.256394630500608
+      },
+      {
+        "gene": "Asah2",
+        "l2fc_dtag": -0.48382740689916304,
+        "l2fc_comp": -0.160053183582491,
+        "neg_log10_fdr": 3.20878687947851
+      },
+      {
+        "gene": "Poglut2",
+        "l2fc_dtag": -0.325288481956882,
+        "l2fc_comp": -0.21199349788642152,
+        "neg_log10_fdr": 4.075838004587569
+      },
+      {
+        "gene": "Fibp",
+        "l2fc_dtag": -0.2758074783747304,
+        "l2fc_comp": -0.2087479701856232,
+        "neg_log10_fdr": 0.3092922113767186
+      },
+      {
+        "gene": "Copb1",
+        "l2fc_dtag": 0.0639919081776874,
+        "l2fc_comp": 0.10557420809520934,
+        "neg_log10_fdr": 1.2462798686364425
+      },
+      {
+        "gene": "Diablo",
+        "l2fc_dtag": 0.5427616117584542,
+        "l2fc_comp": 0.27456417857040094,
+        "neg_log10_fdr": 4.328966869409823
+      },
+      {
+        "gene": "Cdc20",
+        "l2fc_dtag": -1.5142541165532286,
+        "l2fc_comp": -0.24322732709422468,
+        "neg_log10_fdr": 6.445633519788153
+      },
+      {
+        "gene": "Riox1",
+        "l2fc_dtag": -0.19635658479869988,
+        "l2fc_comp": -0.3613571912720879,
+        "neg_log10_fdr": 1.51152631581832
+      },
+      {
+        "gene": "Rcl1",
+        "l2fc_dtag": -0.005319786403720883,
+        "l2fc_comp": -0.29811251921339377,
+        "neg_log10_fdr": 0.045024304664925505
+      },
+      {
+        "gene": "Myg1",
+        "l2fc_dtag": -0.7352256160839268,
+        "l2fc_comp": -0.38023047212089267,
+        "neg_log10_fdr": 6.820024892633876
+      },
+      {
+        "gene": "Stx6",
+        "l2fc_dtag": 0.04722776586368482,
+        "l2fc_comp": -0.0028399386712472108,
+        "neg_log10_fdr": 0.21821306033288954
+      },
+      {
+        "gene": "Cnot9",
+        "l2fc_dtag": -0.09904259597299259,
+        "l2fc_comp": -0.034488803369971066,
+        "neg_log10_fdr": 1.0769145204013424
+      },
+      {
+        "gene": "Capn15",
+        "l2fc_dtag": 0.06486366340008587,
+        "l2fc_comp": -0.051537411024877855,
+        "neg_log10_fdr": 0.447342288957499
+      },
+      {
+        "gene": "Txnrd2",
+        "l2fc_dtag": 1.1403482832789358,
+        "l2fc_comp": 0.5806393127456744,
+        "neg_log10_fdr": 7.709831484437475
+      },
+      {
+        "gene": "Reep6",
+        "l2fc_dtag": 0.24299108944477865,
+        "l2fc_comp": -0.29452988449332906,
+        "neg_log10_fdr": 1.7744684228936842
+      },
+      {
+        "gene": "C1galt1c1",
+        "l2fc_dtag": 0.23496103250941758,
+        "l2fc_comp": 0.0934116468950954,
+        "neg_log10_fdr": 1.1107325779305415
+      },
+      {
+        "gene": "Tlr2",
+        "l2fc_dtag": -1.0515235753502488,
+        "l2fc_comp": -0.7510622841509473,
+        "neg_log10_fdr": 2.659243477402041
+      },
+      {
+        "gene": "Dguok",
+        "l2fc_dtag": 0.43785188072766346,
+        "l2fc_comp": 0.32846740508816197,
+        "neg_log10_fdr": 4.232818839078995
+      },
+      {
+        "gene": "Copg2",
+        "l2fc_dtag": 0.579353792827277,
+        "l2fc_comp": 0.3856550078296692,
+        "neg_log10_fdr": 5.604721451928365
+      },
+      {
+        "gene": "Cbx8",
+        "l2fc_dtag": 0.19498668207928915,
+        "l2fc_comp": 0.09616688633454373,
+        "neg_log10_fdr": 1.706296142870545
+      },
+      {
+        "gene": "Tspan3",
+        "l2fc_dtag": -0.344034004321653,
+        "l2fc_comp": 0.13277527557569258,
+        "neg_log10_fdr": 1.582540416098164
+      },
+      {
+        "gene": "Rdh11",
+        "l2fc_dtag": 0.22025467116005615,
+        "l2fc_comp": 0.2636519258809713,
+        "neg_log10_fdr": 1.7782005985393552
+      },
+      {
+        "gene": "Azi2",
+        "l2fc_dtag": -0.025006220355329845,
+        "l2fc_comp": 0.021792502553285686,
+        "neg_log10_fdr": 0.08990779734878228
+      },
+      {
+        "gene": "Ca5b",
+        "l2fc_dtag": -1.3005023589299824,
+        "l2fc_comp": -0.8690369105888536,
+        "neg_log10_fdr": 5.5490426281974905
+      },
+      {
+        "gene": "Mfap5",
+        "l2fc_dtag": 1.1405556570424302,
+        "l2fc_comp": 0.5260568272852595,
+        "neg_log10_fdr": 2.8379535844088655
+      },
+      {
+        "gene": "Srr",
+        "l2fc_dtag": 0.9461150703115138,
+        "l2fc_comp": 0.9558921859721217,
+        "neg_log10_fdr": 4.059198814599892
+      },
+      {
+        "gene": "Tbl2",
+        "l2fc_dtag": 0.27838104620542126,
+        "l2fc_comp": 0.2613901899783606,
+        "neg_log10_fdr": 2.6254149059647833
+      },
+      {
+        "gene": "Akap8l",
+        "l2fc_dtag": 0.10692168550475145,
+        "l2fc_comp": 0.096721779107245,
+        "neg_log10_fdr": 0.9243691943448363
+      },
+      {
+        "gene": "Mpdu1",
+        "l2fc_dtag": -0.43457298776510456,
+        "l2fc_comp": -0.6024129260169424,
+        "neg_log10_fdr": 1.9899014397093162
+      },
+      {
+        "gene": "Cry2",
+        "l2fc_dtag": -0.19632815091500788,
+        "l2fc_comp": -0.26001544900489293,
+        "neg_log10_fdr": 1.4038898788449468
+      },
+      {
+        "gene": "Tagln3",
+        "l2fc_dtag": -0.08973595321361216,
+        "l2fc_comp": 0.1590443205555374,
+        "neg_log10_fdr": 0.843742064868858
+      },
+      {
+        "gene": "Hebp1",
+        "l2fc_dtag": -0.733806006629834,
+        "l2fc_comp": -0.6042034251229573,
+        "neg_log10_fdr": 4.081694861156329
+      },
+      {
+        "gene": "Ak2",
+        "l2fc_dtag": -0.20327140995806303,
+        "l2fc_comp": -0.1357090169260644,
+        "neg_log10_fdr": 2.6675175229976027
+      },
+      {
+        "gene": "Uxt",
+        "l2fc_dtag": -0.7539119764839022,
+        "l2fc_comp": -0.555398556908365,
+        "neg_log10_fdr": 3.8897816959752562
+      },
+      {
+        "gene": "Farsb",
+        "l2fc_dtag": 0.3031594777903237,
+        "l2fc_comp": 0.1266246272603766,
+        "neg_log10_fdr": 4.194009127578464
+      },
+      {
+        "gene": "Coro1b",
+        "l2fc_dtag": 0.2757030133161642,
+        "l2fc_comp": 0.2912522494001841,
+        "neg_log10_fdr": 3.3576264390537713
+      },
+      {
+        "gene": "Entpd5",
+        "l2fc_dtag": 0.3412232816862506,
+        "l2fc_comp": 0.6383379321638962,
+        "neg_log10_fdr": 4.349659663595035
+      },
+      {
+        "gene": "Asb1",
+        "l2fc_dtag": 0.9086491534214929,
+        "l2fc_comp": 0.3490060499425809,
+        "neg_log10_fdr": 2.7716717823299994
+      },
+      {
+        "gene": "Peg12",
+        "l2fc_dtag": -1.0550082962703975,
+        "l2fc_comp": -0.42683449375793003,
+        "neg_log10_fdr": 2.4113029421832364
+      },
+      {
+        "gene": "Efemp2",
+        "l2fc_dtag": -0.020399817979690482,
+        "l2fc_comp": 0.455051203651756,
+        "neg_log10_fdr": 0.31291313400396514
+      },
+      {
+        "gene": "Chrd",
+        "l2fc_dtag": -0.1364612212204772,
+        "l2fc_comp": 0.2813407603035536,
+        "neg_log10_fdr": 0.0686159764249338
+      },
+      {
+        "gene": "Vnn1",
+        "l2fc_dtag": 0.7592574710394828,
+        "l2fc_comp": 0.9195591918056145,
+        "neg_log10_fdr": 5.589667888210295
+      },
+      {
+        "gene": "Tjp2",
+        "l2fc_dtag": -0.30519388559984506,
+        "l2fc_comp": -0.3730127331501478,
+        "neg_log10_fdr": 4.729437171995669
+      },
+      {
+        "gene": "Recql",
+        "l2fc_dtag": 0.291073477981147,
+        "l2fc_comp": 0.13282253502799435,
+        "neg_log10_fdr": 2.9599611299460746
+      },
+      {
+        "gene": "Mapk13",
+        "l2fc_dtag": -0.6364684856314753,
+        "l2fc_comp": -0.14378697064634238,
+        "neg_log10_fdr": 3.6131922437059902
+      },
+      {
+        "gene": "Large1",
+        "l2fc_dtag": 0.2860093237625492,
+        "l2fc_comp": 0.19871025104369977,
+        "neg_log10_fdr": 3.2927277406644007
+      },
+      {
+        "gene": "Gdf11",
+        "l2fc_dtag": 0.43374845292133557,
+        "l2fc_comp": 0.8422806702030101,
+        "neg_log10_fdr": 0.6316050278548236
+      },
+      {
+        "gene": "Ube2a",
+        "l2fc_dtag": 0.12675394483645164,
+        "l2fc_comp": -0.25076795940887564,
+        "neg_log10_fdr": 0.8844470492558877
+      },
+      {
+        "gene": "Mecp2",
+        "l2fc_dtag": 0.19146646460499994,
+        "l2fc_comp": 0.18547218011473632,
+        "neg_log10_fdr": 2.8383743718430603
+      },
+      {
+        "gene": "Crlf3",
+        "l2fc_dtag": -0.2002689031156919,
+        "l2fc_comp": -0.19188435296316442,
+        "neg_log10_fdr": 1.494410575428747
+      },
+      {
+        "gene": "Hdac5",
+        "l2fc_dtag": -1.253302573543838,
+        "l2fc_comp": -0.70760757165991,
+        "neg_log10_fdr": 5.440373739678778
+      },
+      {
+        "gene": "Serpinb6c",
+        "l2fc_dtag": -0.3531247369004973,
+        "l2fc_comp": 0.2155071517540108,
+        "neg_log10_fdr": 1.0908286881202465
+      }
+    ]
+  },
+  "fischerlab_crbn_molecular_glue_proteomics_PXD072306": {
+    "accession": "PXD072306",
+    "laboratory": "Eric S. Fischer Lab (Dana-Farber Cancer Institute / Harvard Medical School)",
+    "esf492_precursor_rows": 14080,
+    "esf251_precursor_rows": 21557,
+    "total_diann_precursor_rows": 35637,
+    "esf492_unique_gene_groups": 2515,
+    "esf251_unique_gene_groups": 2673,
+    "n_significantly_recruited_fdr05_l2fc2": 6,
+    "selectivity_fraction_spared": 0.9976143141153081,
+    "bait_and_neosubstrate_quantification": {
+      "CRBN": {
+        "log2FC_glue_vs_control": 0.1092583147833821,
+        "pval": 0.5995539994205631,
+        "fdr": 0.9576904416177215
+      },
+      "DDB1": {
+        "log2FC_glue_vs_control": 0.21117620712595198,
+        "pval": 0.22202171889591596,
+        "fdr": 0.8966746001432759
+      },
+      "KAT2A": {
+        "log2FC_glue_vs_control": 16.43328090538251,
+        "pval": 0.00324744654037754,
+        "fdr": 0.2916902874660541
+      },
+      "KAT2A;KAT2B": {
+        "log2FC_glue_vs_control": 17.03757276840375,
+        "pval": 1.2162584452989338e-05,
+        "fdr": 0.011078142026423106
+      },
+      "TADA2B": {
+        "log2FC_glue_vs_control": 9.209893683859681,
+        "pval": 0.0010640539888396698,
+        "fdr": 0.14084714641746157
+      },
+      "SUPT20H": {
+        "log2FC_glue_vs_control": 10.804917883015491,
+        "pval": 5.309342484664095e-05,
+        "fdr": 0.0267059926978604
+      },
+      "ATXN7L2": {
+        "log2FC_glue_vs_control": 10.276584710945826,
+        "pval": 0.00034486391789851115,
+        "fdr": 0.05782218356765037
+      },
+      "MBIP": {
+        "log2FC_glue_vs_control": 8.033042622418467,
+        "pval": 0.05785750590903094,
+        "fdr": 0.8966746001432759
+      },
+      "GSPT1": {
+        "log2FC_glue_vs_control": 0.3661304193474795,
+        "pval": 0.7099693220190935,
+        "fdr": 1.0
+      },
+      "CSNK1A1": {
+        "log2FC_glue_vs_control": -2.4698151672951827,
+        "pval": 0.4023430430038755,
+        "fdr": 0.9026697173548144
+      },
+      "WIZ": {
+        "log2FC_glue_vs_control": 0.3585438434401169,
+        "pval": 0.14296126195053674,
+        "fdr": 0.8966746001432759
+      }
+    }
+  }
+}

@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Allosteric Networks vs. Folding-Destabilization Epistasis Explorer</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #1b2430;
+    --muted: #556270;
+    --blue: #0072B2;
+    --orange: #D55E00;
+    --green: #009E73;
+    --purple: #CC79A7;
+    --border: #dde3ec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  header {
+    background: #122033;
+    color: #ffffff;
+    padding: 1.5rem 2rem;
+    border-bottom: 4px solid var(--blue);
+  }
+  header h1 { margin: 0 0 0.4rem 0; font-size: 1.35rem; }
+  header p { margin: 0.25rem 0; font-size: 0.86rem; color: #cfd8e3; }
+  .notice {
+    background: #eef4fa;
+    border-left: 4px solid var(--blue);
+    padding: 0.7rem 1rem;
+    margin: 1rem 2rem 0 2rem;
+    font-size: 0.83rem;
+    color: #243447;
+    border-radius: 4px;
+  }
+  .tabs {
+    display: flex;
+    gap: 0.5rem;
+    padding: 1rem 2rem 0 2rem;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 0.55rem 1.05rem;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 6px 6px 0 0;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.88rem;
+  }
+  .tab-btn.active {
+    background: var(--blue);
+    color: #ffffff;
+    border-color: var(--blue);
+  }
+  main { padding: 0 2rem 2.5rem 2rem; }
+  .panel {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0 8px 8px 8px;
+    padding: 1.4rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .panel.active { display: block; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    gap: 1.4rem;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  .controls {
+    background: #f9fbfd;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1rem;
+  }
+  .ctrl { margin-bottom: 0.85rem; }
+  .ctrl label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+  .ctrl input[type=range] { width: 100%; }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+  .kpi {
+    background: #f8fafd;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.7rem 0.9rem;
+  }
+  .kpi .lbl { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+  .kpi .val { font-size: 1.18rem; font-weight: 700; color: var(--ink); margin-top: 0.15rem; }
+  canvas {
+    width: 100%;
+    height: 340px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #ffffff;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+    margin-top: 0.7rem;
+  }
+  th, td {
+    border-bottom: 1px solid var(--border);
+    padding: 0.48rem 0.6rem;
+    text-align: left;
+  }
+  th { background: #f2f5f9; font-weight: 700; }
+  .tag {
+    display: inline-block;
+    padding: 0.12rem 0.45rem;
+    border-radius: 4px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    background: #e6f2fa;
+    color: var(--blue);
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Allosteric Networks vs. Folding-Destabilization Epistasis: Sign-Inversion, Dual-Assay &amp; 3D Contact-Graph Explorer</h1>
+  <p><strong>Author:</strong> Pomirleanu Vlad-Andrei &nbsp;|&nbsp; Offline Interactive Biophysical Workbench (18 Lean Theorems + 564,534 Real Variant Observations + 16 RCSB PDB Structures)</p>
+</header>
+
+<div class="notice">
+  <div><strong>Verification disclosure:</strong> Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology.</div>
+  <div style="margin-top:0.25rem;"><strong>Scope note:</strong> theoretical modeling and public-data reanalysis, not medical advice or clinical dosing guidance.</div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('tab1', this)">1. MWC Sign-Inversion vs. Unfolding (Thms 1-6)</button>
+  <button class="tab-btn" onclick="switchTab('tab2', this)">2. Dual-Readout &amp; Thermometer Rescue (Thms 7-8)</button>
+  <button class="tab-btn" onclick="switchTab('tab4', this)">3. 3D Contact-Graph Strain &amp; Struts (Thms 10-11)</button>
+  <button class="tab-btn" onclick="switchTab('tab3', this)">4. Multi-Domain DMS &amp; 16-PDB Tables</button>
+</div>
+
+<main>
+  <section id="tab1" class="panel active">
+    <div class="grid-2">
+      <div class="controls">
+        <h3 style="margin-top:0;font-size:0.98rem;">Double-Mutant Cycle Parameters</h3>
+        <div class="ctrl">
+          <label><span>Mutant A shift factor (a)</span><span id="lbl_a">5.0</span></label>
+          <input type="range" id="sl_a" min="1.2" max="15.0" step="0.1" value="5.0" oninput="drawTab1()">
+        </div>
+        <div class="ctrl">
+          <label><span>Mutant B shift factor (b)</span><span id="lbl_b">6.0</span></label>
+          <input type="range" id="sl_b" min="1.2" max="15.0" step="0.1" value="6.0" oninput="drawTab1()">
+        </div>
+        <div class="ctrl">
+          <label><span>MWC selectivity c = Kr / Kt</span><span id="lbl_c">0.020</span></label>
+          <input type="range" id="sl_c" min="0.005" max="0.300" step="0.005" value="0.020" oninput="drawTab1()">
+        </div>
+        <div class="ctrl">
+          <label><span>Oligomer subunit count (n)</span><span id="lbl_n">4</span></label>
+          <input type="range" id="sl_n" min="1" max="6" step="1" value="4" oninput="drawTab1()">
+        </div>
+        <p style="font-size:0.80rem;color:var(--muted);margin-bottom:0;">
+          Orange curve: 3-state independent folding destabilization (ln Omega_fold &gt; 0 everywhere in Q_&gt;0, zero sign inversion).
+          Blue curve: 4-state MWC conformational switch (exact sign inversion across L_crit = (c * a * b)^(-1/2)).
+        </p>
+      </div>
+      <div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="lbl">MWC Inversion L_crit</div><div class="val" id="kpi_lcrit">1.291</div></div>
+          <div class="kpi"><div class="lbl">Monomer Affinity Ceiling (1/c)</div><div class="val" id="kpi_ceil">50.0x</div></div>
+          <div class="kpi"><div class="lbl">Max Switch Amplitude (n=1)</div><div class="val" id="kpi_amp">0.753</div></div>
+          <div class="kpi"><div class="lbl">Rubin-Changeux Hill Max n_H</div><div class="val" id="kpi_hill">2.700</div></div>
+        </div>
+        <canvas id="cv_mwc" width="820" height="340"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab2" class="panel">
+    <div class="grid-2">
+      <div class="controls">
+        <h3 style="margin-top:0;font-size:0.98rem;">Deconvolution Decoder Inputs</h3>
+        <div class="ctrl">
+          <label><span>Basal unfolded ratio (x0)</span><span id="lbl_x0">0.25</span></label>
+          <input type="range" id="sl_x0" min="0.02" max="3.00" step="0.02" value="0.25" oninput="drawTab2()">
+        </div>
+        <div class="ctrl">
+          <label><span>Intrinsic Kd / [L]</span><span id="lbl_kd">0.60</span></label>
+          <input type="range" id="sl_kd" min="0.05" max="4.00" step="0.05" value="0.60" oninput="drawTab2()">
+        </div>
+        <div class="ctrl">
+          <label><span>True folding factor (a)</span><span id="lbl_ta">6.0</span></label>
+          <input type="range" id="sl_ta" min="0.3" max="15.0" step="0.1" value="6.0" oninput="drawTab2()">
+        </div>
+        <div class="ctrl">
+          <label><span>True intrinsic binding factor (beta)</span><span id="lbl_tb">1.8</span></label>
+          <input type="range" id="sl_tb" min="0.3" max="8.0" step="0.1" value="1.8" oninput="drawTab2()">
+        </div>
+        <div class="ctrl">
+          <label><span>Thermometer bg shift (alpha_bg)</span><span id="lbl_bg">10.0</span></label>
+          <input type="range" id="sl_bg" min="1.5" max="25.0" step="0.5" value="10.0" oninput="drawTab2()">
+        </div>
+      </div>
+      <div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="lbl">1-Bg Apparent Kd Ratio (r0)</div><div class="val" id="kpi_r0">--</div></div>
+          <div class="kpi"><div class="lbl">Thermometer Bg Ratio (r1)</div><div class="val" id="kpi_r1">--</div></div>
+          <div class="kpi"><div class="lbl">Thm 7 Dual-Decoded (Kd_mut, x_mut)</div><div class="val" id="kpi_dual">--</div></div>
+          <div class="kpi"><div class="lbl">Thm 8 2-Bg Decoded (beta, a)</div><div class="val" id="kpi_th8">--</div></div>
+        </div>
+        <canvas id="cv_gauge" width="820" height="340"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab4" class="panel">
+    <div class="grid-2">
+      <div class="controls">
+        <h3 style="margin-top:0;font-size:0.98rem;">Series-Parallel Strut Relay (Thms 10-11)</h3>
+        <div class="ctrl">
+          <label><span>Effector switch stiffness (k_switch)</span><span id="lbl_ks">1.50</span></label>
+          <input type="range" id="sl_ks" min="0.20" max="5.00" step="0.10" value="1.50" oninput="drawTab4()">
+        </div>
+        <div class="ctrl">
+          <label><span>Buried bottleneck bridge (G_bridge)</span><span id="lbl_gb">1.20</span></label>
+          <input type="range" id="sl_gb" min="0.20" max="3.50" step="0.05" value="1.20" oninput="drawTab4()">
+        </div>
+        <div class="ctrl">
+          <label><span>Parallel surface loop 1 (G_loop1)</span><span id="lbl_gl1">1.00</span></label>
+          <input type="range" id="sl_gl1" min="0.20" max="3.00" step="0.05" value="1.00" oninput="drawTab4()">
+        </div>
+        <div class="ctrl">
+          <label><span>Parallel surface loop 2 (G_loop2)</span><span id="lbl_gl2">1.00</span></label>
+          <input type="range" id="sl_gl2" min="0.20" max="3.00" step="0.05" value="1.00" oninput="drawTab4()">
+        </div>
+        <div class="ctrl">
+          <label><span>Mutational knockdown factor (theta)</span><span id="lbl_th">0.25</span></label>
+          <input type="range" id="sl_th" min="0.05" max="0.90" step="0.05" value="0.25" oninput="drawTab4()">
+        </div>
+      </div>
+      <div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="lbl">Bottleneck Sensitivity S_bridge</div><div class="val" id="kpi_sb">--</div></div>
+          <div class="kpi"><div class="lbl">Surface Loop Sensitivity S_loop1</div><div class="val" id="kpi_sl1">--</div></div>
+          <div class="kpi"><div class="lbl">G_eff After Bridge vs Loop Hit</div><div class="val" id="kpi_ghit">--</div></div>
+          <div class="kpi"><div class="lbl">9-Track Mean Zero-Fit Spearman</div><div class="val" id="kpi_9tr">-0.28 -> +0.51</div></div>
+        </div>
+        <canvas id="cv_strain" width="820" height="235"></canvas>
+        <h3 style="font-size:0.95rem;margin:0.9rem 0 0.3rem 0;">Zero-Fit 3D Heavy-Atom Contact-Graph Laplacian Benchmark Across 9 Tracks <span class="tag">[OBSERVED DATA]</span></h3>
+        <table id="tbl_net">
+          <thead>
+            <tr>
+              <th>Protein-Partner Track</th>
+              <th>Distal Sites</th>
+              <th>Static dCA rho</th>
+              <th>Euclidean rho</th>
+              <th>Zero-Fit G_eff rho</th>
+              <th>Hotspot AUROC</th>
+              <th>200x Rewire / Node Null</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab3" class="panel">
+    <div class="kpi-row" id="emp_kpis"></div>
+    <h3 style="font-size:0.98rem;margin:0.8rem 0 0.3rem 0;">Paired ddPCA &amp; Multi-Background Holdout Benchmarks <span class="tag">[OBSERVED DATA]</span></h3>
+    <table id="tbl_dms">
+      <thead>
+        <tr>
+          <th>Dataset / Domain</th>
+          <th>Raw Observations</th>
+          <th>Baseline Linear / 1-Bg R2</th>
+          <th>Biophysical Deconvolved R2</th>
+          <th>Distal Fake-Epistasis Collapse</th>
+          <th>200x Spatial Null</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h3 style="font-size:0.98rem;margin:1.2rem 0 0.3rem 0;">16-Structure Paired Active (R) vs. Inactive (T) RCSB PDB Audit <span class="tag">[OBSERVED DATA]</span></h3>
+    <table id="tbl_pdb">
+      <thead>
+        <tr>
+          <th>System</th>
+          <th>UniProt</th>
+          <th>Active / Bound (R)</th>
+          <th>Inactive / Apo (T)</th>
+          <th>Shared C-alpha</th>
+          <th>Global RMSD (A)</th>
+          <th>Core RMSD (A)</th>
+          <th>Max Delta-C-alpha</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+</main>
+
+<script>
+const STUDY_DATA = {"m1":{"module":"module1_symbolic_theorems","epistemic_tag":"[CONDITIONAL MATH]","sympy_version":"1.14.0","n_theorems":12,"total_numerical_draws":6000,"all_symbolic_residuals_zero":true,"max_numerical_error_overall":7.516236522064901e-10,"identifiability_design_comparison":{"single_background_full_titration":{"observables":"p_bound(L_1..L_K) across arbitrary K >= 1 ligand concentrations","jacobian_rank":1,"parameter_dim":2,"identifiable":false,"gauge_invariant":"Kd_app = Kd * (1 + x), B_max = 1"},"two_background_thermometer_binding_only":{"observables":"Kd_app fold-changes (r0, r1) in backgrounds x0 and alpha_bg * x0 (alpha_bg != 1)","jacobian_rank":2,"parameter_dim":2,"identifiable":true,"det_J":"beta * (alpha_bg - 1) * x0 / ((1 + x0) * (1 + alpha_bg * x0))"},"dual_readout_abundance_plus_binding":{"observables":"(p_fold, p_bound) at a single concentration L > 0","jacobian_rank":2,"parameter_dim":2,"identifiable":true,"det_J":"-L / ((1 + x) * (L + Kd * (1 + x))^2)"}},"theorems":[{"id":"T1","name":"Full-Titration 3-State Folding-Binding Gauge Non-Identifiability & Fisher Rank-1 Collapse","symbolic_residual":"0","residual_is_zero":true,"jacobian_rank_single_background_titration":1,"parameter_dimension":2,"bmax_invariant":1,"n_random_draws":500,"max_numerical_error":2.220446049250313e-16},{"id":"T2","name":"Universal Positivity of Apparent Double-Mutant Coupling Under Independent Folding Destabilization","symbolic_residual":"0","residual_is_zero":true,"all_draws_omega_gt_one":true,"min_omega_fold_observed":1.0000851120119192,"sign_inversions_observed":0,"n_random_draws":500,"max_numerical_error":8.881784197001252e-16},{"id":"T3","name":"Orthosteric x Folding Cross-Cycle Multiplicative Independence","symbolic_residual":"0","residual_is_zero":true,"n_random_draws":500,"max_numerical_error":4.440892098500626e-16},{"id":"T4","name":"Exact Degree-4 MWC Conformational Allostery Sign-Inversion Factorization","symbolic_residual":"0","residual_is_zero":true,"L2_coefficient":"0","L4_coefficient":"0","n_random_draws":500,"max_numerical_error":1.4006760285193403e-12},{"id":"T5","name":"Binding-Only Allostery vs. Unfolding Sign-Separation Criterion","symbolic_residual":"0","residual_is_zero":true,"subcritical_all_gt_one":true,"supercritical_all_lt_one":true,"n_random_draws":500,"max_numerical_error":6.661338147750939e-16},{"id":"T6","name":"MWC Fold-Change Dynamic-Range Ceiling & Switching-Amplitude Supremum","symbolic_residual":"0","residual_is_zero":true,"all_draws_within_fold_ceiling":true,"all_draws_within_amp_supremum":true,"n_random_draws":500,"max_numerical_error":3.3306690738754696e-16},{"id":"T7","name":"Dual-Readout Abundance + Binding Full-Rank Jacobian & Microscopic Allostery Rescue","symbolic_residual":"0","residual_is_zero":true,"jacobian_rank_dual_readout":2,"jacobian_determinant_formula":"-L / ((1 + x) * (L + Kd * (1 + x))^2)","n_random_draws":500,"max_numerical_error":3.910984945691992e-14},{"id":"T8","name":"Two-Background Thermodynamic Thermometer Full-Rank Jacobian & Exact Deconvolution","symbolic_residual":"0","residual_is_zero":true,"jacobian_rank_two_background":2,"jacobian_determinant_formula":"beta * (alpha_bg - 1) * x0 / ((1 + x0) * (1 + alpha_bg * x0))","n_random_draws":500,"max_numerical_error":6.266513845733622e-14},{"id":"T9","name":"Rubin-Changeux Multi-Subunit MWC Hill Coefficient Global Supremum (n = 2, 3, 4)","symbolic_residual":"0","residual_is_zero":true,"formula_nH_max":"1 + (n - 1) * ((1 - sqrt(c)) / (1 + sqrt(c)))^2","all_random_points_bounded_by_supremum":true,"n_random_draws":500,"max_numerical_error":7.516236522064901e-10},{"id":"T10","name":"Single-Concentration DMS Occupancy Epistasis Cliff-to-Floor Arch Factorization","symbolic_residual":"0","residual_is_zero":true,"plateau_cliff_negative_count":183,"unfolded_floor_positive_count":317,"n_random_draws":500,"max_numerical_error":3.608224830031759e-16},{"id":"T11","name":"Series-Spring Strain-Coupling vs. Surface-Loop Excursion Paradox (Lean Thm 10)","symbolic_residual":"0","residual_is_zero":true,"all_draws_stiffer_strut_higher_energy":true,"all_draws_stiffer_strut_lower_compliance":true,"n_random_draws":500,"max_numerical_error":7.66053886991358e-15},{"id":"T12","name":"Parallel Surface-Loop Redundancy vs. Buried Bottleneck Conductance Sensitivity (Lean Thm 11)","symbolic_residual":"0","residual_is_zero":true,"all_draws_bottleneck_dominates_loop":true,"n_random_draws":500,"max_numerical_error":1.1102230246251565e-15}]},"m2":{"module":"module2_dms_allostery_deconvolution","epistemic_tag":"[OBSERVED DATA]","total_experimental_observations_audited":564534,"cache_manifest_sha256":[{"filename":"GRB2-SH3_Abundance.txt.gz","size_bytes":1455386,"sha256":"2cd892b96d420315d433405f608f024b5c3e0ea5866d9d29869fbcd282d7e9d2"},{"filename":"GRB2-SH3_Binding.txt.gz","size_bytes":748646,"sha256":"0065dbc41ecbf9055eae425b48fb641d1d1ef80a93198249dea90abca00606a4"},{"filename":"PSD95-PDZ3_Abundance.txt.gz","size_bytes":160050,"sha256":"941d61e08c8d8ecba0619d059348dc329f19d25cb581f8bcbffc56fbd400737e"},{"filename":"PSD95-PDZ3_Binding.txt.gz","size_bytes":186904,"sha256":"bbcf4c110d1a25eeb2a93fb293f95b403c3a477dfbac954b58fde0e7a7d92f28"},{"filename":"Faure2022_TableS7.xlsx","size_bytes":706298,"sha256":"58abcbd1a08ad9fed8778e3b3e8672bbca84ac5a576f1b0530ddd9f5164fbce2"},{"filename":"Weng2024_TableS5.xlsx","size_bytes":1761835,"sha256":"a517f2493f5edf5a70e2f6cfd948461f17a7bf8f1c0d495768a405bcdd5374df"},{"filename":"GB1_Wu2016_149k.csv","size_bytes":10934877,"sha256":"2f115d4eaf03b6083dcc22f7451b3ddfad41c9d8e519286c4e69b6d06db78f1c"},{"filename":"Tsuboyama2023_tables.zip","size_bytes":24125970,"sha256":"69f6d5a68ba961759879ab60b3f168b8fad1bce0b0b810ac490fe85001515890"}],"ddpca_double_mutant_deconvolution":{"GRB2_SH3":{"domain":"GRB2-SH3","pdb_reference":"2VWF","n_abundance_variants_raw":63367,"n_binding_variants_raw":33442,"n_complete_double_mutant_binding_cycles":32258,"n_directly_paired_double_mutants_abund_plus_bind":4603,"wt_dg_fold_kcal_mol":-0.8315,"wt_p_fold_boltzmann":0.799,"wt_dg_bind_kcal_mol":-1.045,"zero_refit_double_mutant_holdout":{"r2_linear_additive_unclipped":0.5706,"r2_linear_additive_clipped":0.5808,"r2_3state_thermodynamic_zero_refit":0.8253,"pearson_r_3state_zero_refit":0.9197,"spearman_rho_3state_zero_refit":0.9125,"r2_direct_theorem7_dual_readout_inversion":0.6609},"spatial_epistasis_deconvolution_tiers":{"all_cycles":{"n_cycles":32258,"n_apparent_epistatic_z_gt_2":6546,"apparent_epistatic_pct":20.29,"n_collapsed_fake_folding_epistasis":3564,"fake_folding_collapse_fraction_of_sig":0.5445,"n_residual_epistatic_z_gt_2":4751,"residual_epistatic_pct":14.73,"epistatic_mse_reduction_pct":50.37},"distal_gt_10A_noncontact_gt_8A":{"n_cycles":3793,"n_apparent_epistatic_z_gt_2":557,"apparent_epistatic_pct":14.68,"n_collapsed_fake_folding_epistasis":197,"fake_folding_collapse_fraction_of_sig":0.3537,"n_residual_epistatic_z_gt_2":579,"residual_epistatic_pct":15.26,"epistatic_mse_reduction_pct":17.01},"far_distal_gt_15A_noncontact_gt_8A":{"n_cycles":524,"n_apparent_epistatic_z_gt_2":67,"apparent_epistatic_pct":12.79,"n_collapsed_fake_folding_epistasis":25,"fake_folding_collapse_fraction_of_sig":0.3731,"n_residual_epistatic_z_gt_2":74,"residual_epistatic_pct":14.12,"epistatic_mse_reduction_pct":-3.66},"distal_destabilizing_gt_8A":{"n_cycles":1089,"n_apparent_epistatic_z_gt_2":305,"apparent_epistatic_pct":28.01,"n_collapsed_fake_folding_epistasis":225,"fake_folding_collapse_fraction_of_sig":0.7377,"n_residual_epistatic_z_gt_2":209,"residual_epistatic_pct":19.19,"epistatic_mse_reduction_pct":55.83},"direct_3D_contact_lt_8A":{"n_cycles":5080,"n_apparent_epistatic_z_gt_2":1394,"apparent_epistatic_pct":27.44,"n_collapsed_fake_folding_epistasis":726,"fake_folding_collapse_fraction_of_sig":0.5208,"n_residual_epistatic_z_gt_2":932,"residual_epistatic_pct":18.35,"epistatic_mse_reduction_pct":57.3}},"theorem3_orthosteric_x_folding_cross_cycles":{"n_cross_cycles":3683,"median_residual_epistasis":0.0096,"fraction_within_2sigma_multiplicative_independence":0.8941},"theorem10_vs_theorem2_destabilizing_arch":[{"regime":"Q1_folded_plateau","dgf_ab_range_kcal_mol":[-0.064,1.207],"n_cycles":535,"mean_raw_fitness_epistasis":-0.0445,"pct_negative_fitness_epistasis":68.79,"pct_positive_fitness_epistasis":31.21,"pct_omega_fold_gt_1":100.0,"median_omega_fold":1.3814},{"regime":"Q2_onset_cliff","dgf_ab_range_kcal_mol":[1.207,1.81],"n_cycles":534,"mean_raw_fitness_epistasis":-0.0267,"pct_negative_fitness_epistasis":59.36,"pct_positive_fitness_epistasis":40.64,"pct_omega_fold_gt_1":100.0,"median_omega_fold":1.7425},{"regime":"Q3_transition_zone","dgf_ab_range_kcal_mol":[1.81,2.491],"n_cycles":535,"mean_raw_fitness_epistasis":0.0372,"pct_negative_fitness_epistasis":47.29,"pct_positive_fitness_epistasis":52.71,"pct_omega_fold_gt_1":100.0,"median_omega_fold":2.5596},{"regime":"Q4_unfolded_floor","dgf_ab_range_kcal_mol":[2.491,5.003],"n_cycles":535,"mean_raw_fitness_epistasis":0.2424,"pct_negative_fitness_epistasis":24.3,"pct_positive_fitness_epistasis":75.7,"pct_omega_fold_gt_1":100.0,"median_omega_fold":3.4878}],"adversarial_200x_permuted_3d_distance_null":{"n_permutations":200,"observed_contact_lt8A_minus_distal_residual_rate":0.04295,"null_mean":0.00034,"null_sd":0.00655,"null_z_score":6.508,"empirical_p_value":0.00498}},"PSD95_PDZ3":{"domain":"PSD95-PDZ3","pdb_reference":"1BE9","n_abundance_variants_raw":6977,"n_binding_variants_raw":8252,"n_complete_double_mutant_binding_cycles":6459,"n_directly_paired_double_mutants_abund_plus_bind":3789,"wt_dg_fold_kcal_mol":-1.3094,"wt_p_fold_boltzmann":0.8978,"wt_dg_bind_kcal_mol":-0.7067,"zero_refit_double_mutant_holdout":{"r2_linear_additive_unclipped":-0.0803,"r2_linear_additive_clipped":0.1235,"r2_3state_thermodynamic_zero_refit":0.8707,"pearson_r_3state_zero_refit":0.9425,"spearman_rho_3state_zero_refit":0.884,"r2_direct_theorem7_dual_readout_inversion":0.839},"spatial_epistasis_deconvolution_tiers":{"all_cycles":{"n_cycles":6459,"n_apparent_epistatic_z_gt_2":1935,"apparent_epistatic_pct":29.96,"n_collapsed_fake_folding_epistasis":1321,"fake_folding_collapse_fraction_of_sig":0.6827,"n_residual_epistatic_z_gt_2":755,"residual_epistatic_pct":11.69,"epistatic_mse_reduction_pct":79.57},"distal_gt_10A_noncontact_gt_8A":{"n_cycles":1258,"n_apparent_epistatic_z_gt_2":324,"apparent_epistatic_pct":25.76,"n_collapsed_fake_folding_epistasis":190,"fake_folding_collapse_fraction_of_sig":0.5864,"n_residual_epistatic_z_gt_2":170,"residual_epistatic_pct":13.51,"epistatic_mse_reduction_pct":57.3},"far_distal_gt_15A_noncontact_gt_8A":{"n_cycles":0},"distal_destabilizing_gt_8A":{"n_cycles":455,"n_apparent_epistatic_z_gt_2":188,"apparent_epistatic_pct":41.32,"n_collapsed_fake_folding_epistasis":152,"fake_folding_collapse_fraction_of_sig":0.8085,"n_residual_epistatic_z_gt_2":52,"residual_epistatic_pct":11.43,"epistatic_mse_reduction_pct":78.29},"direct_3D_contact_lt_8A":{"n_cycles":450,"n_apparent_epistatic_z_gt_2":143,"apparent_epistatic_pct":31.78,"n_collapsed_fake_folding_epistasis":96,"fake_folding_collapse_fraction_of_sig":0.6713,"n_residual_epistatic_z_gt_2":62,"residual_epistatic_pct":13.78,"epistatic_mse_reduction_pct":84.32}},"theorem3_orthosteric_x_folding_cross_cycles":{"n_cross_cycles":56,"median_residual_epistasis":-0.027,"fraction_within_2sigma_multiplicative_independence":0.9464},"theorem10_vs_theorem2_destabilizing_arch":[{"regime":"Q1_folded_plateau","dgf_ab_range_kcal_mol":[-0.529,0.037],"n_cycles":214,"mean_raw_fitness_epistasis":-0.1259,"pct_negative_fitness_epistasis":84.58,"pct_positive_fitness_epistasis":15.42,"pct_omega_fold_gt_1":100.0,"median_omega_fold":1.1491},{"regime":"Q2_onset_cliff","dgf_ab_range_kcal_mol":[0.037,0.742],"n_cycles":214,"mean_raw_fitness_epistasis":-0.1536,"pct_negative_fitness_epistasis":85.05,"pct_positive_fitness_epistasis":14.95,"pct_omega_fold_gt_1":100.0,"median_omega_fold":1.3778},{"regime":"Q3_transition_zone","dgf_ab_range_kcal_mol":[0.742,2.153],"n_cycles":214,"mean_raw_fitness_epistasis":-0.0276,"pct_negative_fitness_epistasis":57.48,"pct_positive_fitness_epistasis":42.52,"pct_omega_fold_gt_1":100.0,"median_omega_fold":1.8112},{"regime":"Q4_unfolded_floor","dgf_ab_range_kcal_mol":[2.153,11.064],"n_cycles":214,"mean_raw_fitness_epistasis":0.498,"pct_negative_fitness_epistasis":9.81,"pct_positive_fitness_epistasis":90.19,"pct_omega_fold_gt_1":100.0,"median_omega_fold":3.0045}],"adversarial_200x_permuted_3d_distance_null":{"n_permutations":200,"observed_contact_lt8A_minus_distal_residual_rate":0.02245,"null_mean":-7e-05,"null_sd":0.01379,"null_z_score":1.633,"empirical_p_value":0.06468}}},"kras_multi_effector_allostery_atlas":{"n_total_table_rows":29928,"n_assays":8,"wt_dg_fold_kcal_mol":-0.2056,"effector_deconvolution_table":[{"assay":"RAF1","n_valid_mutants":3301,"n_distal_gt_10A_apparent_hits_gt_0p5_kcal":488,"n_distal_gt_10A_fake_folding_only":320,"fake_folding_fraction_distal_gt_10A":0.6557,"n_distal_gt_10A_true_allosteric":132,"n_distal_gt_15A_true_allosteric":72},{"assay":"PIK3CG","n_valid_mutants":3082,"n_distal_gt_10A_apparent_hits_gt_0p5_kcal":455,"n_distal_gt_10A_fake_folding_only":295,"fake_folding_fraction_distal_gt_10A":0.6484,"n_distal_gt_10A_true_allosteric":131,"n_distal_gt_15A_true_allosteric":36},{"assay":"RALGDS","n_valid_mutants":2983,"n_distal_gt_10A_apparent_hits_gt_0p5_kcal":384,"n_distal_gt_10A_fake_folding_only":258,"fake_folding_fraction_distal_gt_10A":0.6719,"n_distal_gt_10A_true_allosteric":94,"n_distal_gt_15A_true_allosteric":36},{"assay":"SOS1","n_valid_mutants":2984,"n_distal_gt_10A_apparent_hits_gt_0p5_kcal":645,"n_distal_gt_10A_fake_folding_only":321,"fake_folding_fraction_distal_gt_10A":0.4977,"n_distal_gt_10A_true_allosteric":285,"n_distal_gt_15A_true_allosteric":176},{"assay":"DARPin K27","n_valid_mutants":3264,"n_distal_gt_10A_apparent_hits_gt_0p5_kcal":483,"n_distal_gt_10A_fake_folding_only":279,"fake_folding_fraction_distal_gt_10A":0.5776,"n_distal_gt_10A_true_allosteric":197,"n_distal_gt_15A_true_allosteric":119},{"assay":"DARPin K55","n_valid_mutants":3342,"n_distal_gt_10A_apparent_hits_gt_0p5_kcal":532,"n_distal_gt_10A_fake_folding_only":271,"fake_folding_fraction_distal_gt_10A":0.5094,"n_distal_gt_10A_true_allosteric":231,"n_distal_gt_15A_true_allosteric":103},{"assay":"full length RAF1","n_valid_mutants":1195,"n_distal_gt_10A_apparent_hits_gt_0p5_kcal":176,"n_distal_gt_10A_fake_folding_only":89,"fake_folding_fraction_distal_gt_10A":0.5057,"n_distal_gt_10A_true_allosteric":88,"n_distal_gt_15A_true_allosteric":44}],"mwc_state_selectivity_and_multistate_comparison":{"n_pure_distal_folding_mutations":147,"n_distal_raf1_gt10A_allosteric_mutations":264,"opposite_sign_fraction_RAF1_R_vs_K27_T":0.0985,"pearson_r_RAF1_vs_GTP_DARPin_K55":0.7746,"pearson_r_RAF1_vs_GDP_DARPin_K27":0.7502},"spatial_distance_decay_200x_null":{"n_non_interface_residues":174,"spearman_rho_proximity_vs_allosteric_ddG":0.3859,"null_mean_rho":0.0048,"null_sd_rho":0.0722,"null_z_score":5.276,"empirical_p_value":0.00498},"honest_negative_test_static_loop_excursion":{"n_distal_residues_gt_10A":133,"spearman_rho_static_delta_ca_vs_allosteric_ddG":-0.182,"two_sided_p_value":0.03602,"mechanistic_finding":"Distal KRAS allostery propagates primarily through rigid buried beta-sheet and nucleotide-shell load-bearing struts (low static Delta-Calpha < 0.4 A) rather than high-excursion surface loops."},"kras_mwc_sign_inversion_regime":{"c_state_selectivity":0.02,"max_fold_change_ceiling_1_over_c":50.0,"L_crit_sign_inversion_threshold":1.2374}},"gb1_multi_background_thermometer_holdout":{"n_total_variants":149361,"n_train_nham_le_2":2168,"train_fraction_of_dataset":0.01452,"n_holdout_nham_ge_3":147193,"cross_study_doubles_nham2_zero_coupling":{"n_variants":2091,"r2_wt_multiplicative":0.4983,"r2_olson2014_3state_zero_refit":0.6646,"pearson_r_olson2014_3state":0.8156},"holdout_triples_nham3":{"n_variants":26019,"rung1_wt_single_bg_multiplicative_r2":0.0459,"rung2_linear_pairwise_no_sigmoid_r2":-0.9489,"rung3_cross_study_3state_zero_coupling_r2":0.2587,"rung4_two_bg_global_boltzmann_plus_contact_r2":0.725,"rung4_pearson_r":0.8552,"rung4_spearman_rho":0.6886},"holdout_quadruples_nham4":{"n_variants":121174,"rung1_wt_single_bg_multiplicative_r2":0.0186,"rung2_linear_pairwise_no_sigmoid_r2":-9.544,"rung3_cross_study_3state_zero_coupling_r2":0.0395,"rung4_two_bg_global_boltzmann_plus_contact_r2":0.5307,"rung4_pearson_r":0.7312,"rung4_spearman_rho":0.4294},"holdout_all_147193_multi_mutants":{"n_variants":147193,"rung1_wt_single_bg_multiplicative_r2":0.035,"rung2_linear_pairwise_no_sigmoid_r2":-6.8221,"rung3_cross_study_3state_zero_coupling_r2":0.1146,"rung4_two_bg_global_boltzmann_plus_contact_r2":0.5941,"rung4_pearson_r":0.7738,"rung4_spearman_rho":0.484},"theorem8a_cryptic_folding_unmasking_in_destabilized_V54G":{"thermometer_background":"V54G","v54g_wt_fitness":0.2658,"v54g_ddg_fold_kcal_mol":3.237,"n_wt_near_neutral_mutations_0p75_to_1p25":8,"n_cryptic_destabilizers_unmasked_lt_0p35x":2,"top_unmasked_examples":[{"mutation":"V39M","r0_in_WT":1.1705,"r1_in_V54G_thermometer":0.3538,"ratio_r1_over_r0":0.3022,"olson2014_ddg_fold_kcal_mol":0.411,"olson2014_ddg_bind_kcal_mol":0.05},{"mutation":"D40G","r0_in_WT":0.864,"r1_in_V54G_thermometer":0.2835,"ratio_r1_over_r0":0.3282,"olson2014_ddg_fold_kcal_mol":0.483,"olson2014_ddg_bind_kcal_mol":0.144},{"mutation":"D40T","r0_in_WT":1.1655,"r1_in_V54G_thermometer":0.663,"ratio_r1_over_r0":0.5689,"olson2014_ddg_fold_kcal_mol":-0.139,"olson2014_ddg_bind_kcal_mol":0.018},{"mutation":"D40E","r0_in_WT":0.8609,"r1_in_V54G_thermometer":0.4906,"ratio_r1_over_r0":0.5698,"olson2014_ddg_fold_kcal_mol":-0.242,"olson2014_ddg_bind_kcal_mol":0.145},{"mutation":"D40L","r0_in_WT":0.9073,"r1_in_V54G_thermometer":0.5366,"ratio_r1_over_r0":0.5914,"olson2014_ddg_fold_kcal_mol":0.05,"olson2014_ddg_bind_kcal_mol":0.134},{"mutation":"D40M","r0_in_WT":1.0935,"r1_in_V54G_thermometer":0.8059,"ratio_r1_over_r0":0.7369,"olson2014_ddg_fold_kcal_mol":-0.123,"olson2014_ddg_bind_kcal_mol":0.037}]}},"tsuboyama_cell_free_proteolysis_double_mutants":{"n_double_mutant_proteolysis_measurements":269516,"n_unique_domain_pair_grids":725,"pearson_r_additive_dG_fold":0.9718,"r2_additive_dG_fold":0.9441,"median_abs_dddG_fold_kcal_mol":0.12,"iqr_dddG_fold_kcal_mol":[-0.117,0.1232],"fraction_abs_dddG_lt_0p5_kcal_mol":0.9108,"fraction_abs_dddG_lt_0p25_kcal_mol":0.7379,"non_hnet_general_pairs_median_abs_dddG":0.1403,"targeted_hnet_contact_pairs_median_abs_dddG":0.1106}},"m3":{"module":"module3_pdb_audit","epistemic_tag":"[OBSERVED DATA]","n_structures_audited":16,"n_paired_conformational_systems":8,"n_uniprot_references":8,"pdbs_with_engineered_point_mutations":["1EFA","1PTY","2VWF"],"pdbs_with_any_struct_ref_seq_dif":["1BE9","1EFA","1FCC","1LBG","1PTY","2VWF","4OBE","6GOD"],"pdb_manifest":[{"pdb_id":"1A3N","sha256":"7cd2eb16d3469a3ef32864f33ee2ca09258b1b1fff2c1c83214b9af3087f93dd","size_bytes":560920,"method":"X-RAY DIFFRACTION","resolution_angstrom":1.8,"engineered_mutations":[],"cloning_or_tag_diffs":[]},{"pdb_id":"1AKE","sha256":"01f41b1b42318a1a5df7f650dbab881677aa0e8d825f7c42dd26ae16a94c0948","size_bytes":426810,"method":"X-RAY DIFFRACTION","resolution_angstrom":2.0,"engineered_mutations":[],"cloning_or_tag_diffs":[]},{"pdb_id":"1BE9","sha256":"70efbab006a296cc9dd71cbf5f502687f903e534361f2fd6a21b339580664ed1","size_bytes":151496,"method":"X-RAY DIFFRACTION","resolution_angstrom":1.82,"engineered_mutations":[],"cloning_or_tag_diffs":["A:ALA?? (DELETION)","A:ARG?? (DELETION)","A:ASP300GLU (CONFLICT)","A:ASP?? (DELETION)","A:GLN404SER (CONFLICT)","A:GLU403ASN (CONFLICT)","A:GLY411ARG (CONFLICT)","A:GLY413VAL (CONFLICT)","A:HIS?? (DELETION)","A:ILE?? (DELETION)","A:LEU301PHE (CONFLICT)","A:LEU405ARG (CONFLICT)","A:LEU410GLY (CONFLICT)","A:LEU?? (DELETION)","A:LYS?? (DELETION)","A:MET406VAL (CONFLICT)","A:SER412ILE (CONFLICT)","A:VAL328ILE (CONFLICT)","A:VAL?? (DELETION)"]},{"pdb_id":"1BFE","sha256":"6fafa1ee58388a018ae9f7974dcf4ffac42e14e9b34da4714c82b2d2dd4ea45d","size_bytes":136086,"method":"X-RAY DIFFRACTION","resolution_angstrom":2.3,"engineered_mutations":[],"cloning_or_tag_diffs":[]},{"pdb_id":"1EFA","sha256":"ab4d85ebd3d8e9954254443dc13d33aa0335257a6573532e22d1acdd56d51a1c","size_bytes":874829,"method":"X-RAY DIFFRACTION","resolution_angstrom":2.6,"engineered_mutations":["A:ALA109THR (ENGINEERED MUTATION)","B:ALA109THR (ENGINEERED MUTATION)","C:ALA109THR (ENGINEERED MUTATION)"],"cloning_or_tag_diffs":[]},{"pdb_id":"1FCC","sha256":"92f4be40355db395b7058ee5fd3f39772168b684cfe5736700e03ac498a26867","size_bytes":443502,"method":"X-RAY DIFFRACTION","resolution_angstrom":3.2,"engineered_mutations":[],"cloning_or_tag_diffs":["A:ASN315ASP (CONFLICT)","A:ASP312ASN (CONFLICT)","A:ASP356GLU (CONFLICT)","A:GLU272GLN (CONFLICT)","A:GLU283GLN (CONFLICT)","A:GLU294GLN (CONFLICT)","A:LEU358MET (CONFLICT)","B:ASN315ASP (CONFLICT)","B:ASP312ASN (CONFLICT)","B:ASP356GLU (CONFLICT)","B:GLU272GLN (CONFLICT)","B:GLU283GLN (CONFLICT)","B:GLU294GLN (CONFLICT)","B:LEU358MET (CONFLICT)"]},{"pdb_id":"1GRI","sha256":"6e3ab88ee43a7ba49817ea6c9ea9f8ff6fb3fd24de7554d2c9651042a506a983","size_bytes":370680,"method":"X-RAY DIFFRACTION","resolution_angstrom":3.1,"engineered_mutations":[],"cloning_or_tag_diffs":[]},{"pdb_id":"1HHO","sha256":"4d7b3ff09044c5d0a55f7adbfcfac71b0e33cbedd6c63896ecac5d865a05c434","size_bytes":304328,"method":"X-RAY DIFFRACTION","resolution_angstrom":2.1,"engineered_mutations":[],"cloning_or_tag_diffs":[]},{"pdb_id":"1LBG","sha256":"0e8e76823231445315beecc96c7ab7d22b0289b3d8545ab66e8e65ddb790ddca","size_bytes":511529,"method":"X-RAY DIFFRACTION","resolution_angstrom":4.8,"engineered_mutations":[],"cloning_or_tag_diffs":["A:ALA109THR (CONFLICT)","B:ALA109THR (CONFLICT)","C:ALA109THR (CONFLICT)","D:ALA109THR (CONFLICT)"]},{"pdb_id":"1PGA","sha256":"e8d9e171a9ca2b7e66b10568bf6d0122da8450e57ad632a7b4c13c6a71f7edf2","size_bytes":79913,"method":"X-RAY DIFFRACTION","resolution_angstrom":2.07,"engineered_mutations":[],"cloning_or_tag_diffs":[]},{"pdb_id":"1PTY","sha256":"6b421d5ed98d7acd69cb82ada902bb23a6f343a2aa1908f93050b617924d38cc","size_bytes":325062,"method":"X-RAY DIFFRACTION","resolution_angstrom":1.85,"engineered_mutations":["A:CYS215SER (ENGINEERED MUTATION)"],"cloning_or_tag_diffs":[]},{"pdb_id":"1T49","sha256":"061d2e01bb1a1e20fcf7d80b58be64e5e3cfe3eddd7d489c8123315cce427849","size_bytes":321666,"method":"X-RAY DIFFRACTION","resolution_angstrom":1.9,"engineered_mutations":[],"cloning_or_tag_diffs":[]},{"pdb_id":"2VWF","sha256":"c169141057808034112f3ad0a9fd8a248618f8f8ca6f5ed6a7bda18a79e24af0","size_bytes":112338,"method":"X-RAY DIFFRACTION","resolution_angstrom":1.58,"engineered_mutations":["A:PRO54ALA (ENGINEERED MUTATION)"],"cloning_or_tag_diffs":[]},{"pdb_id":"4AKE","sha256":"fcb2ff49a3e255797fee277ce28e0acace67f6e6ddf432841f8451f00cbde9e9","size_bytes":381852,"method":"X-RAY DIFFRACTION","resolution_angstrom":2.2,"engineered_mutations":[],"cloning_or_tag_diffs":[]},{"pdb_id":"4OBE","sha256":"bc5738721380320d37c216a8f4412ddd3f66fad375c60fc0d0626bc6c277e5d7","size_bytes":888328,"method":"X-RAY DIFFRACTION","resolution_angstrom":1.24,"engineered_mutations":[],"cloning_or_tag_diffs":["A:?0GLY (EXPRESSION TAG)","B:?0GLY (EXPRESSION TAG)"]},{"pdb_id":"6GOD","sha256":"7305ccc94cd251c1a403f27b68dd650d1ce8d591a1f9d7da6dac6d4b453920d7","size_bytes":239068,"method":"X-RAY DIFFRACTION","resolution_angstrom":1.71,"engineered_mutations":[],"cloning_or_tag_diffs":["A:?1SER (EXPRESSION TAG)"]}],"paired_conformational_systems":[{"system_id":"KRAS","label":"KRAS GTPase Switch I/II Relay","uniprot_id":"P01116","uniprot_sha256":"be58c42a464baafed08805898078839b0b47b559cec93fdb3cd7f8d95ab95ea6","r_pdb_id":"6GOD","r_state_label":"GMPPNP-bound active (R)","t_pdb_id":"4OBE","t_state_label":"GDP-bound inactive (T)","n_shared_ca_residues":168,"global_ca_rmsd_A":1.215,"core_ca_rmsd_A":0.3011,"median_delta_ca_A":0.3528,"p90_delta_ca_A":1.8524,"max_delta_ca_A":5.27,"max_delta_ca_residue":"E63 (PDB 63)","n_orthosteric_contact_lt_5A":29,"n_distal_gt_10A":101,"n_distal_gt_15A":66,"distal_gt_10A_max_delta_ca_A":5.27,"min_allosteric_pocket_dist_to_peak_WPD_A":null,"switch_region_displacements":{"Switch_I":{"n_residues":9,"mean_delta_ca_A":1.9300382471626807,"max_delta_ca_A":4.527757738997896},"Switch_II":{"n_residues":15,"mean_delta_ca_A":2.5656203120995076,"max_delta_ca_A":5.270014826339214},"P_loop":{"n_residues":8,"mean_delta_ca_A":0.25965606916718875,"max_delta_ca_A":0.37363448667615184}}},{"system_id":"PSD95_PDZ3","label":"PSD-95 PDZ3 Allosteric Sector Domain","uniprot_id":"P31016","uniprot_sha256":"bece231cab807858f33834c57926be43d68be46986028cc4b56a7e9a40ec61a0","r_pdb_id":"1BE9","r_state_label":"CRIPT peptide-bound","t_pdb_id":"1BFE","t_state_label":"Apo PDZ3","n_shared_ca_residues":110,"global_ca_rmsd_A":0.7676,"core_ca_rmsd_A":0.2762,"median_delta_ca_A":0.3415,"p90_delta_ca_A":1.0946,"max_delta_ca_A":4.6219,"max_delta_ca_residue":"S320 (PDB 320)","n_orthosteric_contact_lt_5A":15,"n_distal_gt_10A":57,"n_distal_gt_15A":14,"distal_gt_10A_max_delta_ca_A":1.5698,"min_allosteric_pocket_dist_to_peak_WPD_A":null,"switch_region_displacements":{"GLGF_loop":{"n_residues":7,"mean_delta_ca_A":0.23865086572414368,"max_delta_ca_A":0.38717985091541773},"Alpha2_pocket":{"n_residues":10,"mean_delta_ca_A":0.5704152012607286,"max_delta_ca_A":1.0403895338202043},"Distal_Alpha3":{"n_residues":10,"mean_delta_ca_A":0.5872446448791202,"max_delta_ca_A":1.1229712935423444}}},{"system_id":"GRB2_SH3","label":"GRB2 C-Terminal SH3 Signaling Domain","uniprot_id":"P62993","uniprot_sha256":"4cca2a03e2f42b8cd88b70a6df1963c9497ff62312b35e08f86d65fb94d8e72e","r_pdb_id":"2VWF","r_state_label":"Gab2 peptide-bound C-SH3","t_pdb_id":"1GRI","t_state_label":"Apo full-length GRB2 C-SH3","n_shared_ca_residues":56,"global_ca_rmsd_A":0.6195,"core_ca_rmsd_A":0.3204,"median_delta_ca_A":0.4024,"p90_delta_ca_A":0.9555,"max_delta_ca_A":2.1537,"max_delta_ca_residue":"N214 (PDB 56)","n_orthosteric_contact_lt_5A":15,"n_distal_gt_10A":22,"n_distal_gt_15A":8,"distal_gt_10A_max_delta_ca_A":2.1537,"min_allosteric_pocket_dist_to_peak_WPD_A":null,"switch_region_displacements":{"RT_loop":{"n_residues":14,"mean_delta_ca_A":0.5082505093602655,"max_delta_ca_A":1.5271275935874316},"nSrc_loop":{"n_residues":8,"mean_delta_ca_A":0.6127716962000713,"max_delta_ca_A":1.236216536864256},"3_10_pocket":{"n_residues":7,"mean_delta_ca_A":0.4117045476962378,"max_delta_ca_A":0.7514421169381744}}},{"system_id":"GB1","label":"Streptococcal Protein G B1 IgG-Binding Domain","uniprot_id":"P06654","uniprot_sha256":"e215eed6aad96e449ce1d3156965dbe8ba694eceec9423c73c8a472dc34b0e64","r_pdb_id":"1FCC","r_state_label":"Human IgG1 Fc-bound","t_pdb_id":"1PGA","t_state_label":"Apo GB1 (1.1 A)","n_shared_ca_residues":56,"global_ca_rmsd_A":0.5098,"core_ca_rmsd_A":0.3153,"median_delta_ca_A":0.3942,"p90_delta_ca_A":0.7765,"max_delta_ca_A":1.6166,"max_delta_ca_residue":"T237 (PDB 11)","n_orthosteric_contact_lt_5A":18,"n_distal_gt_10A":14,"n_distal_gt_15A":0,"distal_gt_10A_max_delta_ca_A":1.6166,"min_allosteric_pocket_dist_to_peak_WPD_A":null,"switch_region_displacements":{"Fc_helix_interface":{"n_residues":15,"mean_delta_ca_A":0.3184298435101626,"max_delta_ca_A":0.5778005302793349},"Beta3_interface":{"n_residues":6,"mean_delta_ca_A":0.5545382612254318,"max_delta_ca_A":0.8831416499294577}}},{"system_id":"HEMOGLOBIN_BETA","label":"Human Hemoglobin Beta-Subunit (Oxy R vs. Deoxy T)","uniprot_id":"P68871","uniprot_sha256":"a976e8ef07b298781398d4a66d52ddf13b796e991baa7e4e499732ecc6689107","r_pdb_id":"1HHO","r_state_label":"Oxyhemoglobin R-state","t_pdb_id":"1A3N","t_state_label":"Deoxyhemoglobin T-state","n_shared_ca_residues":145,"global_ca_rmsd_A":0.8855,"core_ca_rmsd_A":0.4346,"median_delta_ca_A":0.531,"p90_delta_ca_A":1.4236,"max_delta_ca_A":3.8682,"max_delta_ca_residue":"H147 (PDB 146)","n_orthosteric_contact_lt_5A":21,"n_distal_gt_10A":70,"n_distal_gt_15A":32,"distal_gt_10A_max_delta_ca_A":3.8682,"min_allosteric_pocket_dist_to_peak_WPD_A":null,"switch_region_displacements":{"F_helix_FG_corner":{"n_residues":15,"mean_delta_ca_A":1.316729098007227,"max_delta_ca_A":1.9803791586788788},"C_term_Bohr_salt_bridge":{"n_residues":8,"mean_delta_ca_A":1.2091877477409547,"max_delta_ca_A":3.8682140743397357}}},{"system_id":"LACI","label":"E. coli Lac Repressor MWC Allosteric Switch","uniprot_id":"P03023","uniprot_sha256":"30f9fa453ec0e0e66b37b74b999ae491fc8d5a8f3b2e6d3b5001606e48f5032d","r_pdb_id":"1EFA","r_state_label":"Operator DNA + ONPF anti-inducer (R)","t_pdb_id":"1LBG","t_state_label":"Tetrameric operator-complex comparison","n_shared_ca_residues":328,"global_ca_rmsd_A":1.5025,"core_ca_rmsd_A":0.8046,"median_delta_ca_A":1.0321,"p90_delta_ca_A":2.4602,"max_delta_ca_A":5.3886,"max_delta_ca_residue":"G310 (PDB 310)","n_orthosteric_contact_lt_5A":49,"n_distal_gt_10A":198,"n_distal_gt_15A":96,"distal_gt_10A_max_delta_ca_A":5.3886,"min_allosteric_pocket_dist_to_peak_WPD_A":null,"switch_region_displacements":{"DNA_headpiece_hinge":{"n_residues":13,"mean_delta_ca_A":1.4319287263488716,"max_delta_ca_A":2.9222733070047893},"Inducer_cleft":{"n_residues":16,"mean_delta_ca_A":0.7361651967152427,"max_delta_ca_A":2.2868220180973466},"Core_pivot":{"n_residues":16,"mean_delta_ca_A":1.063507477478252,"max_delta_ca_A":1.7952543200404725}}},{"system_id":"ADK","label":"E. coli Adenylate Kinase Large-Amplitude Hinge Switch","uniprot_id":"P69441","uniprot_sha256":"3ae8d595ccb64cd06683422d4a763221195ed6c95ff86c2a81d3da568b0387a5","r_pdb_id":"1AKE","r_state_label":"Ap5A-bound closed holo (R)","t_pdb_id":"4AKE","t_state_label":"Open apo state (T)","n_shared_ca_residues":214,"global_ca_rmsd_A":7.1307,"core_ca_rmsd_A":2.0562,"median_delta_ca_A":2.0636,"p90_delta_ca_A":15.5014,"max_delta_ca_A":23.4706,"max_delta_ca_residue":"T149 (PDB 149)","n_orthosteric_contact_lt_5A":45,"n_distal_gt_10A":90,"n_distal_gt_15A":33,"distal_gt_10A_max_delta_ca_A":23.4706,"min_allosteric_pocket_dist_to_peak_WPD_A":null,"switch_region_displacements":{"NMP_domain":{"n_residues":31,"mean_delta_ca_A":9.68480876947444,"max_delta_ca_A":17.14837312359227},"LID_domain":{"n_residues":38,"mean_delta_ca_A":14.551654936048674,"max_delta_ca_A":23.470647023180653}}},{"system_id":"PTP1B","label":"Human PTP1B Catalytic WPD Loop vs. Distal Allosteric Trap","uniprot_id":"P18031","uniprot_sha256":"ee6c1924abbaa6d912ccf3067d7d4d3ae00b344b73efc126feb98e4b1be0e18e","r_pdb_id":"1PTY","r_state_label":"pTyr-bound closed catalytic WPD (R)","t_pdb_id":"1T49","t_state_label":"Distal benzofuran allosteric-inhibited open WPD (T)","n_shared_ca_residues":281,"global_ca_rmsd_A":1.0275,"core_ca_rmsd_A":0.2342,"median_delta_ca_A":0.2846,"p90_delta_ca_A":1.1036,"max_delta_ca_A":6.1222,"max_delta_ca_residue":"F182 (PDB 182)","n_orthosteric_contact_lt_5A":19,"n_distal_gt_10A":213,"n_distal_gt_15A":145,"distal_gt_10A_max_delta_ca_A":6.0466,"min_allosteric_pocket_dist_to_peak_WPD_A":17.4743,"switch_region_displacements":{"WPD_loop":{"n_residues":9,"mean_delta_ca_A":3.170838597508501,"max_delta_ca_A":6.122161558484397},"Allosteric_alpha3_alpha6_alpha7":{"n_residues":20,"mean_delta_ca_A":1.1784132733602597,"max_delta_ca_A":3.8952449488092267}}}]},"m5":{"module":"module5_contact_network_strain_allostery","epistemic_tag":"[OBSERVED DATA]","model_free_parameters":0,"heavy_atom_contact_cutoff_A":4.5,"n_benchmark_tracks":9,"summary_across_9_tracks":{"tracks_with_negative_static_dca_correlation":9,"tracks_with_positive_laplacian_geff_correlation":9,"tracks_where_laplacian_geff_beats_euclidean":8,"mean_spearman_static_dca":-0.2812,"mean_spearman_euclidean_proximity":0.3538,"mean_spearman_laplacian_geff":0.5095},"theorem10_crystal_stiffness_vs_excursion_verification":{"kras_6GOD_vs_4OBE_spearman_k_tert_vs_delta_ca":-0.2082,"kras_two_sided_p_value":0.006143},"kras_cross_effector_topological_specificity":{"n_shared_non_interface_residues_RAF1_vs_K27":149,"spearman_rho_log_conductance_ratio_vs_differential_ddG":0.1735,"two_sided_p_value":0.034385},"kras_6partner_distal_gt10A_tracks":[{"partner":"RAF1","n_distal_gt_10A_residues":115,"spearman_rho_static_delta_ca":-0.3232,"spearman_rho_euclidean_proximity":0.2046,"spearman_rho_laplacian_current_flow":0.412,"spearman_rho_laplacian_effective_conductance_6GOD":0.6051,"spearman_rho_laplacian_effective_conductance_4OBE_inactive":0.5748,"gain_geff_over_euclidean":0.4005,"gain_geff_over_static_dca":0.9283,"hotspot_top25pct_auroc_static_dca":0.2845,"hotspot_top25pct_auroc_euclidean":0.5678,"hotspot_top25pct_auroc_laplacian_geff":0.8408,"node_permutation_200x_p_value":0.00498,"degree_preserving_rewire_200x_null_mean":0.3877,"degree_preserving_rewire_200x_z_score":4.01,"degree_preserving_rewire_200x_p_value":0.00498},{"partner":"PIK3CG","n_distal_gt_10A_residues":103,"spearman_rho_static_delta_ca":-0.3268,"spearman_rho_euclidean_proximity":0.3156,"spearman_rho_laplacian_current_flow":0.5271,"spearman_rho_laplacian_effective_conductance_6GOD":0.5671,"spearman_rho_laplacian_effective_conductance_4OBE_inactive":0.56,"gain_geff_over_euclidean":0.2516,"gain_geff_over_static_dca":0.8939,"hotspot_top25pct_auroc_static_dca":0.3252,"hotspot_top25pct_auroc_euclidean":0.6873,"hotspot_top25pct_auroc_laplacian_geff":0.8252,"node_permutation_200x_p_value":0.00498,"degree_preserving_rewire_200x_null_mean":0.3643,"degree_preserving_rewire_200x_z_score":3.375,"degree_preserving_rewire_200x_p_value":0.00498},{"partner":"RALGDS","n_distal_gt_10A_residues":103,"spearman_rho_static_delta_ca":-0.2317,"spearman_rho_euclidean_proximity":0.4047,"spearman_rho_laplacian_current_flow":0.4853,"spearman_rho_laplacian_effective_conductance_6GOD":0.5249,"spearman_rho_laplacian_effective_conductance_4OBE_inactive":0.4721,"gain_geff_over_euclidean":0.1202,"gain_geff_over_static_dca":0.7566,"hotspot_top25pct_auroc_static_dca":0.3442,"hotspot_top25pct_auroc_euclidean":0.6993,"hotspot_top25pct_auroc_laplacian_geff":0.8377,"node_permutation_200x_p_value":0.00498,"degree_preserving_rewire_200x_null_mean":0.3115,"degree_preserving_rewire_200x_z_score":3.469,"degree_preserving_rewire_200x_p_value":0.00498},{"partner":"SOS1","n_distal_gt_10A_residues":90,"spearman_rho_static_delta_ca":-0.2379,"spearman_rho_euclidean_proximity":0.4267,"spearman_rho_laplacian_current_flow":0.4003,"spearman_rho_laplacian_effective_conductance_6GOD":0.382,"spearman_rho_laplacian_effective_conductance_4OBE_inactive":0.3726,"gain_geff_over_euclidean":-0.0447,"gain_geff_over_static_dca":0.62,"hotspot_top25pct_auroc_static_dca":0.3816,"hotspot_top25pct_auroc_euclidean":0.6476,"hotspot_top25pct_auroc_laplacian_geff":0.5983,"node_permutation_200x_p_value":0.00498,"degree_preserving_rewire_200x_null_mean":0.2652,"degree_preserving_rewire_200x_z_score":1.793,"degree_preserving_rewire_200x_p_value":0.04975},{"partner":"DARPin K27","n_distal_gt_10A_residues":107,"spearman_rho_static_delta_ca":-0.1717,"spearman_rho_euclidean_proximity":0.3325,"spearman_rho_laplacian_current_flow":0.508,"spearman_rho_laplacian_effective_conductance_6GOD":0.4591,"spearman_rho_laplacian_effective_conductance_4OBE_inactive":0.4375,"gain_geff_over_euclidean":0.1266,"gain_geff_over_static_dca":0.6308,"hotspot_top25pct_auroc_static_dca":0.3889,"hotspot_top25pct_auroc_euclidean":0.6394,"hotspot_top25pct_auroc_laplacian_geff":0.7296,"node_permutation_200x_p_value":0.00498,"degree_preserving_rewire_200x_null_mean":0.2581,"degree_preserving_rewire_200x_z_score":3.659,"degree_preserving_rewire_200x_p_value":0.00498},{"partner":"DARPin K55","n_distal_gt_10A_residues":103,"spearman_rho_static_delta_ca":-0.3161,"spearman_rho_euclidean_proximity":0.5372,"spearman_rho_laplacian_current_flow":0.6127,"spearman_rho_laplacian_effective_conductance_6GOD":0.5997,"spearman_rho_laplacian_effective_conductance_4OBE_inactive":0.5853,"gain_geff_over_euclidean":0.0625,"gain_geff_over_static_dca":0.9158,"hotspot_top25pct_auroc_static_dca":0.2602,"hotspot_top25pct_auroc_euclidean":0.7378,"hotspot_top25pct_auroc_laplacian_geff":0.8332,"node_permutation_200x_p_value":0.00498,"degree_preserving_rewire_200x_null_mean":0.3186,"degree_preserving_rewire_200x_z_score":4.542,"degree_preserving_rewire_200x_p_value":0.00498}],"faure2022_domain_non_orthosteric_gt5A_tracks":[{"domain":"PSD95-PDZ3","pdb_id":"1BE9","n_non_orthosteric_gt_5A_residues":69,"spearman_rho_stiffness_vs_static_dca":-0.3496,"spearman_rho_static_delta_ca":-0.4244,"spearman_rho_euclidean_proximity":0.3399,"spearman_rho_laplacian_current_flow":0.3839,"spearman_rho_laplacian_effective_conductance":0.4268,"gain_geff_over_euclidean":0.0869,"hotspot_top25pct_auroc_static_dca":0.2778,"hotspot_top25pct_auroc_euclidean":0.6678,"hotspot_top25pct_auroc_laplacian_geff":0.7429,"node_permutation_200x_p_value":0.00498,"degree_preserving_rewire_200x_z_score":-1.261,"degree_preserving_rewire_200x_p_value":0.89055},{"domain":"GRB2-SH3","pdb_id":"2VWF","n_non_orthosteric_gt_5A_residues":41,"spearman_rho_stiffness_vs_static_dca":-0.3784,"spearman_rho_static_delta_ca":-0.2495,"spearman_rho_euclidean_proximity":0.3378,"spearman_rho_laplacian_current_flow":0.6516,"spearman_rho_laplacian_effective_conductance":0.5946,"gain_geff_over_euclidean":0.2568,"hotspot_top25pct_auroc_static_dca":0.4333,"hotspot_top25pct_auroc_euclidean":0.6455,"hotspot_top25pct_auroc_laplacian_geff":0.7636,"node_permutation_200x_p_value":0.00498,"degree_preserving_rewire_200x_z_score":1.284,"degree_preserving_rewire_200x_p_value":0.11443},{"domain":"GB1","pdb_id":"1FCC","n_non_orthosteric_gt_5A_residues":37,"spearman_rho_stiffness_vs_static_dca":-0.1425,"spearman_rho_static_delta_ca":-0.2499,"spearman_rho_euclidean_proximity":0.285,"spearman_rho_laplacian_current_flow":0.3962,"spearman_rho_laplacian_effective_conductance":0.4265,"gain_geff_over_euclidean":0.1415,"hotspot_top25pct_auroc_static_dca":0.3593,"hotspot_top25pct_auroc_euclidean":0.6259,"hotspot_top25pct_auroc_laplacian_geff":0.7185,"node_permutation_200x_p_value":0.00995,"degree_preserving_rewire_200x_z_score":-0.654,"degree_preserving_rewire_200x_p_value":0.75622}]}};
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'tab1') drawTab1();
+  if (id === 'tab2') drawTab2();
+  if (id === 'tab4') drawTab4();
+}
+
+function drawTab1() {
+  const a = parseFloat(document.getElementById('sl_a').value);
+  const b = parseFloat(document.getElementById('sl_b').value);
+  const c = parseFloat(document.getElementById('sl_c').value);
+  const n = parseInt(document.getElementById('sl_n').value, 10);
+  document.getElementById('lbl_a').textContent = a.toFixed(1);
+  document.getElementById('lbl_b').textContent = b.toFixed(1);
+  document.getElementById('lbl_c').textContent = c.toFixed(3);
+  document.getElementById('lbl_n').textContent = String(n);
+
+  const lcrit = 1.0 / Math.sqrt(c * a * b);
+  const sc = Math.sqrt(c);
+  const amp1 = (1.0 - sc) / (1.0 + sc);
+  const hillMax = 1.0 + (n - 1) * amp1 * amp1;
+
+  document.getElementById('kpi_lcrit').textContent = lcrit.toFixed(3);
+  document.getElementById('kpi_ceil').textContent = (1.0 / c).toFixed(1) + 'x';
+  document.getElementById('kpi_amp').textContent = amp1.toFixed(3);
+  document.getElementById('kpi_hill').textContent = hillMax.toFixed(3);
+
+  const cv = document.getElementById('cv_mwc');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const padL = 62, padR = 24, padT = 24, padB = 42;
+  const N = 260;
+  const logMin = -2.5, logMax = 2.5;
+  const xs = [], yFold = [], yMwc = [];
+  let yMin = -0.5, yMax = 0.5;
+  for (let i = 0; i <= N; i++) {
+    const lg = logMin + (logMax - logMin) * (i / N);
+    const u = Math.pow(10, lg);
+    const ofold = ((1 + a * b * u) * (1 + u)) / ((1 + a * u) * (1 + b * u));
+    const omwc = ((1 + a * b * u) * (1 + u) * (1 + c * a * u) * (1 + c * b * u)) /
+                 ((1 + a * u) * (1 + b * u) * (1 + c * a * b * u) * (1 + c * u));
+    const lf = Math.log(ofold), lm = Math.log(omwc);
+    xs.push(lg);
+    yFold.push(lf);
+    yMwc.push(lm);
+    if (lf > yMax) yMax = lf;
+    if (lm > yMax) yMax = lm;
+    if (lm < yMin) yMin = lm;
+  }
+  yMax *= 1.15;
+  yMin *= 1.15;
+
+  const mapX = lg => padL + ((lg - logMin) / (logMax - logMin)) * (W - padL - padR);
+  const mapY = yv => padT + ((yMax - yv) / (yMax - yMin)) * (H - padT - padB);
+
+  ctx.strokeStyle = '#444444';
+  ctx.setLineDash([5, 4]);
+  ctx.beginPath();
+  ctx.moveTo(padL, mapY(0));
+  ctx.lineTo(W - padR, mapY(0));
+  ctx.stroke();
+
+  const lgCrit = Math.log10(lcrit);
+  if (lgCrit >= logMin && lgCrit <= logMax) {
+    ctx.strokeStyle = '#009E73';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(mapX(lgCrit), padT);
+    ctx.lineTo(mapX(lgCrit), H - padB);
+    ctx.stroke();
+  }
+  ctx.setLineDash([]);
+
+  ctx.strokeStyle = '#222222';
+  ctx.lineWidth = 1.1;
+  ctx.beginPath();
+  ctx.moveTo(padL, padT);
+  ctx.lineTo(padL, H - padB);
+  ctx.lineTo(W - padR, H - padB);
+  ctx.stroke();
+
+  ctx.strokeStyle = '#D55E00';
+  ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  for (let i = 0; i <= N; i++) {
+    const px = mapX(xs[i]), py = mapY(yFold[i]);
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+
+  ctx.strokeStyle = '#0072B2';
+  ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  for (let i = 0; i <= N; i++) {
+    const px = mapX(xs[i]), py = mapY(yMwc[i]);
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+
+  ctx.fillStyle = '#222222';
+  ctx.font = '12px sans-serif';
+  for (let e = -2; e <= 2; e++) {
+    const px = mapX(e);
+    ctx.fillText('10^' + e, px - 14, H - 18);
+  }
+  ctx.fillText('log10(x or L)', W / 2 - 30, H - 4);
+  ctx.fillStyle = '#D55E00';
+  ctx.fillText('3-State Unfolding: ln(Omega_fold) > 0 everywhere', padL + 14, padT + 18);
+  ctx.fillStyle = '#0072B2';
+  ctx.fillText('4-State MWC Switch: ln(Omega_MWC) inverts at L_crit', padL + 14, padT + 36);
+}
+
+function drawTab2() {
+  const x0 = parseFloat(document.getElementById('sl_x0').value);
+  const kd = parseFloat(document.getElementById('sl_kd').value);
+  const a = parseFloat(document.getElementById('sl_ta').value);
+  const beta = parseFloat(document.getElementById('sl_tb').value);
+  const abg = parseFloat(document.getElementById('sl_bg').value);
+
+  document.getElementById('lbl_x0').textContent = x0.toFixed(2);
+  document.getElementById('lbl_kd').textContent = kd.toFixed(2);
+  document.getElementById('lbl_ta').textContent = a.toFixed(1);
+  document.getElementById('lbl_tb').textContent = beta.toFixed(1);
+  document.getElementById('lbl_bg').textContent = abg.toFixed(1);
+
+  const r0 = beta * (1 + a * x0) / (1 + x0);
+  const r1 = beta * (1 + a * abg * x0) / (1 + abg * x0);
+  const u0 = r0 * (1 + x0);
+  const u1 = r1 * (1 + abg * x0);
+  const betaHat = (abg * u0 - u1) / (abg - 1);
+  const aHat = (u1 - u0) / (x0 * (abg * u0 - u1));
+
+  const xMut = a * x0;
+  const kdMut = beta * kd;
+  const pF = 1.0 / (1.0 + xMut);
+  const pB = 1.0 / (1.0 + kdMut * (1.0 + xMut));
+  const xDec = (1.0 - pF) / pF;
+  const kdDec = 1.0 * pF * (1.0 - pB) / pB;
+
+  document.getElementById('kpi_r0').textContent = r0.toFixed(3) + 'x';
+  document.getElementById('kpi_r1').textContent = r1.toFixed(3) + 'x';
+  document.getElementById('kpi_dual').textContent = '(' + kdDec.toFixed(2) + ', ' + xDec.toFixed(2) + ')';
+  document.getElementById('kpi_th8').textContent = '(' + betaHat.toFixed(2) + ', ' + aHat.toFixed(2) + ')';
+
+  const cv = document.getElementById('cv_gauge');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  const padL = 62, padR = 24, padT = 24, padB = 42;
+  const logMin = -2.5, logMax = 2.5, N = 220;
+  const mapX = lg => padL + ((lg - logMin) / (logMax - logMin)) * (W - padL - padR);
+  const mapY = pv => padT + (1.0 - pv) * (H - padT - padB);
+
+  ctx.strokeStyle = '#222222';
+  ctx.lineWidth = 1.1;
+  ctx.beginPath();
+  ctx.moveTo(padL, padT);
+  ctx.lineTo(padL, H - padB);
+  ctx.lineTo(W - padR, H - padB);
+  ctx.stroke();
+
+  const drawIso = (kdEff, col, lw, dashed) => {
+    ctx.strokeStyle = col;
+    ctx.lineWidth = lw;
+    ctx.setLineDash(dashed ? [6, 5] : []);
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const lg = logMin + (logMax - logMin) * (i / N);
+      const L = Math.pow(10, lg);
+      const p = L / (L + kdEff);
+      const px = mapX(lg), py = mapY(p);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+  };
+
+  drawIso(kd * (1 + x0), '#333333', 2.0, false);
+  drawIso(kdMut * (1 + xMut), '#D55E00', 3.0, false);
+  drawIso((kd * r0) * (1 + x0), '#0072B2', 2.0, true);
+  drawIso(kdMut * (1 + abg * xMut), '#009E73', 2.2, false);
+  drawIso((kd * r0) * (1 + abg * x0), '#CC79A7', 2.2, true);
+
+  ctx.fillStyle = '#222222';
+  ctx.font = '12px sans-serif';
+  ctx.fillText('Bg0 (x0): True pleiotropic mutant (orange) overlaps pure-binding twin (blue dashed)', padL + 12, padT + 18);
+  ctx.fillStyle = '#009E73';
+  ctx.fillText('Thermometer Bg1 (alpha_bg * x0): True mutant (green) separates from twin (purple dashed)', padL + 12, padT + 36);
+}
+
+function drawTab4() {
+  const ks = parseFloat(document.getElementById('sl_ks').value);
+  const gb = parseFloat(document.getElementById('sl_gb').value);
+  const gl1 = parseFloat(document.getElementById('sl_gl1').value);
+  const gl2 = parseFloat(document.getElementById('sl_gl2').value);
+  const th = parseFloat(document.getElementById('sl_th').value);
+
+  document.getElementById('lbl_ks').textContent = ks.toFixed(2);
+  document.getElementById('lbl_gb').textContent = gb.toFixed(2);
+  document.getElementById('lbl_gl1').textContent = gl1.toFixed(2);
+  document.getElementById('lbl_gl2').textContent = gl2.toFixed(2);
+  document.getElementById('lbl_th').textContent = th.toFixed(2);
+
+  const sLoop = gl1 + gl2;
+  const sBridge = sLoop / (gb + sLoop);
+  const sLoop1 = (gl1 * gb) / (sLoop * (gb + sLoop));
+  const gHitB = (th * gb * sLoop) / (th * gb + sLoop);
+  const gHitL1 = (gb * (th * gl1 + gl2)) / (gb + th * gl1 + gl2);
+
+  document.getElementById('kpi_sb').textContent = sBridge.toFixed(3);
+  document.getElementById('kpi_sl1').textContent = sLoop1.toFixed(3);
+  document.getElementById('kpi_ghit').textContent = gHitB.toFixed(2) + ' vs ' + gHitL1.toFixed(2);
+
+  const cv = document.getElementById('cv_strain');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  const padL = 58, padR = 24, padT = 20, padB = 34;
+  const logMin = -1.5, logMax = 1.5, N = 200;
+  const mapX = lg => padL + ((lg - logMin) / (logMax - logMin)) * (W - padL - padR);
+  const mapY = yv => padT + (1.0 - yv) * (H - padT - padB);
+
+  ctx.strokeStyle = '#222222';
+  ctx.lineWidth = 1.1;
+  ctx.beginPath();
+  ctx.moveTo(padL, padT);
+  ctx.lineTo(padL, H - padB);
+  ctx.lineTo(W - padR, H - padB);
+  ctx.stroke();
+
+  // Blue: E_trans / ks, Orange: normalized compliance 1 / (1 + k_local)
+  ctx.strokeStyle = '#0072B2';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  for (let i = 0; i <= N; i++) {
+    const lg = logMin + (logMax - logMin) * (i / N);
+    const kl = Math.pow(10, lg);
+    const et = kl / (kl + ks);
+    const px = mapX(lg), py = mapY(et);
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+
+  ctx.strokeStyle = '#D55E00';
+  ctx.lineWidth = 2.2;
+  ctx.setLineDash([6, 4]);
+  ctx.beginPath();
+  for (let i = 0; i <= N; i++) {
+    const lg = logMin + (logMax - logMin) * (i / N);
+    const kl = Math.pow(10, lg);
+    const comp = 1.0 / (1.0 + kl);
+    const px = mapX(lg), py = mapY(comp);
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = '#0072B2';
+  ctx.font = '12px sans-serif';
+  ctx.fillText('Transmitted strain E_trans / (k_switch * d^2) rises monotonically with stiffness k_local', padL + 12, padT + 16);
+  ctx.fillStyle = '#D55E00';
+  ctx.fillText('Normalized local compliance 1 / (1 + k_local) falls monotonically with stiffness k_local', padL + 12, padT + 34);
+}
+
+function populateTables() {
+  const m1 = STUDY_DATA.m1;
+  const m2 = STUDY_DATA.m2;
+  const m3 = STUDY_DATA.m3;
+  const m5 = STUDY_DATA.m5;
+
+  const s9 = m5.summary_across_9_tracks;
+  document.getElementById('kpi_9tr').textContent = s9.mean_spearman_static_dca.toFixed(2) + ' -> +' + s9.mean_spearman_laplacian_geff.toFixed(2);
+
+  const netRows = [];
+  m5.kras_6partner_distal_gt10A_tracks.forEach(t => {
+    netRows.push([
+      'KRAS - ' + t.partner,
+      t.n_distal_gt_10A_residues + ' (>10 A)',
+      t.spearman_rho_static_delta_ca.toFixed(3),
+      '+' + t.spearman_rho_euclidean_proximity.toFixed(3),
+      '<strong>+' + t.spearman_rho_laplacian_effective_conductance_6GOD.toFixed(3) + '</strong> (4OBE +' + t.spearman_rho_laplacian_effective_conductance_4OBE_inactive.toFixed(3) + ')',
+      t.hotspot_top25pct_auroc_laplacian_geff.toFixed(3),
+      'Rewire z=+' + t.degree_preserving_rewire_200x_z_score.toFixed(2) + ' (p=' + t.degree_preserving_rewire_200x_p_value + ')'
+    ]);
+  });
+  m5.faure2022_domain_non_orthosteric_gt5A_tracks.forEach(t => {
+    netRows.push([
+      t.domain + ' (' + t.pdb_id + ')',
+      t.n_non_orthosteric_gt_5A_residues + ' (>5 A)',
+      t.spearman_rho_static_delta_ca.toFixed(3),
+      '+' + t.spearman_rho_euclidean_proximity.toFixed(3),
+      '<strong>+' + t.spearman_rho_laplacian_effective_conductance.toFixed(3) + '</strong>',
+      t.hotspot_top25pct_auroc_laplacian_geff.toFixed(3),
+      'Node p=' + t.node_permutation_200x_p_value + ' (Rewire z=' + t.degree_preserving_rewire_200x_z_score.toFixed(2) + ')'
+    ]);
+  });
+  document.querySelector('#tbl_net tbody').innerHTML = netRows.map(r => '<tr>' + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join('');
+
+  const kpis = [
+    ['Total Real Observations', m2.total_experimental_observations_audited.toLocaleString()],
+    ['Symbolic Theorems (Residual=0)', m1.n_theorems + ' / ' + m1.n_theorems + ' (6,000 draws)'],
+    ['PSD95-PDZ3 Zero-Refit R2', '-0.080 -> ' + m2.ddpca_double_mutant_deconvolution.PSD95_PDZ3.zero_refit_double_mutant_holdout.r2_3state_thermodynamic_zero_refit.toFixed(3)],
+    ['GRB2-SH3 Zero-Refit R2', '0.571 -> ' + m2.ddpca_double_mutant_deconvolution.GRB2_SH3.zero_refit_double_mutant_holdout.r2_3state_thermodynamic_zero_refit.toFixed(3)],
+    ['GB1 147,193-Holdout R2', '0.035 -> ' + m2.gb1_multi_background_thermometer_holdout.holdout_all_147193_multi_mutants.rung4_two_bg_global_boltzmann_plus_contact_r2.toFixed(3)],
+    ['Zero-Fit KRAS-RAF1 G_eff', 'rho=+0.605 (AUROC 0.841)'],
+  ];
+  document.getElementById('emp_kpis').innerHTML = kpis.map(k => `<div class="kpi"><div class="lbl">${k[0]}</div><div class="val">${k[1]}</div></div>`).join('');
+
+  const g = m2.ddpca_double_mutant_deconvolution.GRB2_SH3;
+  const p = m2.ddpca_double_mutant_deconvolution.PSD95_PDZ3;
+  const k = m2.kras_multi_effector_allostery_atlas;
+  const gb = m2.gb1_multi_background_thermometer_holdout;
+  const ts = m2.tsuboyama_cell_free_proteolysis_double_mutants;
+
+  const dmsRows = [
+    ['GRB2-SH3 (GSE184042 + 2VWF)', (g.n_abundance_variants_raw + g.n_binding_variants_raw).toLocaleString(), g.zero_refit_double_mutant_holdout.r2_linear_additive_unclipped.toFixed(3), g.zero_refit_double_mutant_holdout.r2_3state_thermodynamic_zero_refit.toFixed(3), (100 * g.spatial_epistasis_deconvolution_tiers.distal_destabilizing_gt_8A.fake_folding_collapse_fraction_of_sig).toFixed(1) + '% (destab.)', 'z=' + g.adversarial_200x_permuted_3d_distance_null.null_z_score + ' (p=' + g.adversarial_200x_permuted_3d_distance_null.empirical_p_value + ')'],
+    ['PSD95-PDZ3 (GSE184042 + 1BE9)', (p.n_abundance_variants_raw + p.n_binding_variants_raw).toLocaleString(), p.zero_refit_double_mutant_holdout.r2_linear_additive_unclipped.toFixed(3), p.zero_refit_double_mutant_holdout.r2_3state_thermodynamic_zero_refit.toFixed(3), (100 * p.spatial_epistasis_deconvolution_tiers.distal_destabilizing_gt_8A.fake_folding_collapse_fraction_of_sig).toFixed(1) + '% (destab.)', 'z=' + p.adversarial_200x_permuted_3d_distance_null.null_z_score + ' (p=' + p.adversarial_200x_permuted_3d_distance_null.empirical_p_value + ', sector tail)'],
+    ['KRAS 8-Assay Atlas (Weng 2024)', k.n_total_table_rows.toLocaleString(), 'Confounded 1-assay', '7-effector MoCHI ddG', '49.8% - 67.2% (>10 A)', 'z=' + k.spatial_distance_decay_200x_null.null_z_score + ' (p=' + k.spatial_distance_decay_200x_null.empirical_p_value + ')'],
+    ['GB1 4-Site Multi-Bg (Wu 2016)', gb.n_total_variants.toLocaleString(), gb.holdout_all_147193_multi_mutants.rung1_wt_single_bg_multiplicative_r2.toFixed(3) + ' (LinPair -6.82)', gb.holdout_all_147193_multi_mutants.rung4_two_bg_global_boltzmann_plus_contact_r2.toFixed(3) + ' (Triples 0.725)', 'V39M 0.30x / D40G 0.33x in V54G', 'Cross-study Doubles R2=0.665'],
+    ['Cell-Free Proteolysis (Tsuboyama 2023)', ts.n_double_mutant_proteolysis_measurements.toLocaleString(), '--', ts.r2_additive_dG_fold.toFixed(4) + ' (r=' + ts.pearson_r_additive_dG_fold.toFixed(4) + ')', '91.1% |dddG_fold| < 0.5 kcal/mol', '725 domain-pair grids'],
+  ];
+  document.querySelector('#tbl_dms tbody').innerHTML = dmsRows.map(r => '<tr>' + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join('');
+
+  document.querySelector('#tbl_pdb tbody').innerHTML = m3.paired_conformational_systems.map(s => `
+    <tr>
+      <td><strong>${s.system_id}</strong></td>
+      <td>${s.uniprot_id}</td>
+      <td>${s.r_pdb_id} (${s.r_state_label})</td>
+      <td>${s.t_pdb_id} (${s.t_state_label})</td>
+      <td>${s.n_shared_ca_residues}</td>
+      <td>${s.global_ca_rmsd_A.toFixed(2)}</td>
+      <td>${s.core_ca_rmsd_A.toFixed(2)}</td>
+      <td>${s.max_delta_ca_A.toFixed(2)} A @ ${s.max_delta_ca_residue}</td>
+    </tr>
+  `).join('');
+}
+
+populateTables();
+drawTab1();
+</script>
+</body>
+</html>

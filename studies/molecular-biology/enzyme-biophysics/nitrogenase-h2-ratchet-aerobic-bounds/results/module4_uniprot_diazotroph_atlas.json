@@ -1,0 +1,313 @@
+{
+  "module": "module4_uniprot_diazotroph_atlas",
+  "cache_sha256_16": {
+    "nifdk_pf00148.tsv.gz": "623abcac4e00cf75",
+    "nifh_ipr005977.tsv.gz": "9bf7974c78c5e52f",
+    "cyda_pf01654.tsv.gz": "cfb62c541932fb51",
+    "fesii_shethna_true.tsv.gz": "eeca872638d1a8e3",
+    "nifl_o2_sensor.tsv.gz": "c8ae574153933c92",
+    "hutc_ipr010248_negctrl.tsv.gz": "e60258d7c77fc506"
+  },
+  "dataset_totals": {
+    "n_pf00148_proteins": 12827,
+    "n_nifh_ipr005977_proteins": 2278,
+    "n_total_nitrogenase_superfamily_proteins": 15105,
+    "n_cyda_pf01654_proteins": 19514,
+    "n_true_fesii_shethna_proteins": 53,
+    "n_nifl_sensor_proteins": 187,
+    "n_verified_catalytic_diazotroph_organisms": 2040,
+    "n_non_diazotrophic_Bch_Chl_Nfl_only_organisms_filtered": 788
+  },
+  "pf00148_superfamily_hygiene_breakdown": {
+    "catalytic_MoFe_NifDK": 3873,
+    "non_nitrogenase_Bch_Chl_Nfl_homolog": 3516,
+    "catalytic_VFe_VnfDK": 160,
+    "catalytic_FeFe_AnfDK": 252,
+    "unclassified_PF00148": 178,
+    "cofactor_scaffold_NifEN": 4280,
+    "catalytic_alt_VFe_or_FeFe": 50,
+    "catalytic_unassigned_nitrogenase": 518
+  },
+  "ontology_hygiene_note": "IPR010248 annotates Histidine utilization repressor HutC (3,974 entries), NOT Shethna protein II FeSII. True FeSII (PDB 8RHP / UniProt Q44501, 122 aa [2Fe-2S] ferredoxin) maps to UniRef50_Q44501 + gene:fesII (and Shethna I to IPR048111), preventing a major ontology misannotation artifact.",
+  "guild_summary": {
+    "aerobic_or_microaerobic": {
+      "n_organisms": 1048,
+      "n_catalytic_subunits": 2293,
+      "pct_with_CydA_bd_oxidase": 73.19,
+      "pct_with_FeSII_ShethnaII": 3.15,
+      "pct_with_Shethna_I_or_II": 4.29,
+      "pct_with_NifL_O2_sensor": 14.79,
+      "pct_with_alt_VFe_or_FeFe": 8.3
+    },
+    "obligate_anaerobe": {
+      "n_organisms": 654,
+      "n_catalytic_subunits": 1804,
+      "pct_with_CydA_bd_oxidase": 41.59,
+      "pct_with_FeSII_ShethnaII": 0.0,
+      "pct_with_Shethna_I_or_II": 0.0,
+      "pct_with_NifL_O2_sensor": 0.15,
+      "pct_with_alt_VFe_or_FeFe": 14.37
+    },
+    "cyanobacteria_heterocystous": {
+      "n_organisms": 142,
+      "n_catalytic_subunits": 281,
+      "pct_with_CydA_bd_oxidase": 41.55,
+      "pct_with_FeSII_ShethnaII": 0.0,
+      "pct_with_Shethna_I_or_II": 0.0,
+      "pct_with_NifL_O2_sensor": 0.0,
+      "pct_with_alt_VFe_or_FeFe": 23.24
+    },
+    "cyanobacteria_non_heterocystous": {
+      "n_organisms": 76,
+      "n_catalytic_subunits": 158,
+      "pct_with_CydA_bd_oxidase": 47.37,
+      "pct_with_FeSII_ShethnaII": 0.0,
+      "pct_with_Shethna_I_or_II": 0.0,
+      "pct_with_NifL_O2_sensor": 0.0,
+      "pct_with_alt_VFe_or_FeFe": 0.0
+    },
+    "other_prokaryote": {
+      "n_organisms": 120,
+      "n_catalytic_subunits": 317,
+      "pct_with_CydA_bd_oxidase": 48.33,
+      "pct_with_FeSII_ShethnaII": 0.0,
+      "pct_with_Shethna_I_or_II": 0.0,
+      "pct_with_NifL_O2_sensor": 0.83,
+      "pct_with_alt_VFe_or_FeFe": 23.33
+    }
+  },
+  "hypothesis_tests": {
+    "cydA_bd_oxidase_aerobe_vs_anaerobe": {
+      "aerobe_pos": 767,
+      "aerobe_total": 1048,
+      "aerobe_pct": 73.19,
+      "anaerobe_pos": 272,
+      "anaerobe_total": 654,
+      "anaerobe_pct": 41.59,
+      "fisher_odds_ratio": 3.8334,
+      "fisher_p_value": 1.1537e-38,
+      "perm10000_diff_pct": 31.6,
+      "perm10000_z_score": 13.053,
+      "perm10000_p_value": 9.999000099990002e-05
+    },
+    "fesii_shethna_aerobe_restriction": {
+      "aerobe_pos": 33,
+      "aerobe_total": 1048,
+      "aerobe_pct": 3.15,
+      "anaerobe_pos": 0,
+      "anaerobe_total": 654,
+      "anaerobe_pct": 0.0,
+      "fisher_p_value": 9.2204e-08,
+      "pct_fesii_carriers_coencoding_cydA": 96.97,
+      "total_fesii_diazotroph_organisms": 33
+    },
+    "nifl_o2_sensor_aerobe_restriction": {
+      "aerobe_pos": 155,
+      "aerobe_total": 1048,
+      "aerobe_pct": 14.79,
+      "anaerobe_pos": 1,
+      "anaerobe_total": 654,
+      "anaerobe_pct": 0.15,
+      "fisher_p_value": 1.2991e-33
+    },
+    "alternative_VFe_FeFe_anaerobe_vs_aerobe": {
+      "anaerobe_pos": 94,
+      "anaerobe_pct": 14.37,
+      "aerobe_pos": 87,
+      "aerobe_pct": 8.3,
+      "fisher_odds_ratio_anaerobe_vs_aerobe": 1.8541,
+      "fisher_two_sided_p_value": 9.9226e-05
+    },
+    "alternative_VFe_FeFe_heterocyst_vs_nonheterocyst_cyanobacteria": {
+      "heterocyst_pos": 33,
+      "heterocyst_total": 142,
+      "heterocyst_pct": 23.24,
+      "nonheterocyst_pos": 0,
+      "nonheterocyst_total": 76,
+      "nonheterocyst_pct": 0.0,
+      "fisher_p_value": 1.6235e-07
+    }
+  },
+  "bioengineering_compartment_feasibility": [
+    {
+      "compartment": "Daytime_Chloroplast_Stroma_PSII_Active",
+      "radius_um": 2.0,
+      "O_ext_uM": 300.0,
+      "N_ext_uM": 500.0,
+      "O_crit_uM": 0.1,
+      "kappa_PO2_PN2": 2.0,
+      "po_scavenging": 0.0,
+      "available_Vresp_over_Jfix": 0.25,
+      "notes": "Endogenous PSII O2 evolution + zero ATP-coupled respiratory chain (po_scav=0)",
+      "theorem6_min_Vresp_over_Jfix": 1.1996,
+      "passes_theorem6_O2_scavenging": false,
+      "isozyme_feasibility": {
+        "MoFe": {
+          "ATP_per_N2_required": 17.41,
+          "min_total_electrons_per_N2": 13.5,
+          "net_external_ATP_at_avail_Vresp": 17.41,
+          "self_powering_Vresp_over_Jfix": null,
+          "feasible_O2_and_ATP": false
+        },
+        "VFe": {
+          "ATP_per_N2_required": 25.84,
+          "min_total_electrons_per_N2": 17.72,
+          "net_external_ATP_at_avail_Vresp": 25.84,
+          "self_powering_Vresp_over_Jfix": null,
+          "feasible_O2_and_ATP": false
+        },
+        "FeFe": {
+          "ATP_per_N2_required": 31.58,
+          "min_total_electrons_per_N2": 20.59,
+          "net_external_ATP_at_avail_Vresp": 31.58,
+          "self_powering_Vresp_over_Jfix": null,
+          "feasible_O2_and_ATP": false
+        }
+      }
+    },
+    {
+      "compartment": "Night_or_Root_NonPhotosynthetic_Plastid",
+      "radius_um": 2.0,
+      "O_ext_uM": 210.0,
+      "N_ext_uM": 500.0,
+      "O_crit_uM": 0.1,
+      "kappa_PO2_PN2": 2.0,
+      "po_scavenging": 0.0,
+      "available_Vresp_over_Jfix": 0.4,
+      "notes": "No PSII O2 evolution, but plastid PTOX scavenging is uncoupled from ATP synthesis (po_scav=0)",
+      "theorem6_min_Vresp_over_Jfix": 0.8396,
+      "passes_theorem6_O2_scavenging": false,
+      "isozyme_feasibility": {
+        "MoFe": {
+          "ATP_per_N2_required": 17.41,
+          "min_total_electrons_per_N2": 12.06,
+          "net_external_ATP_at_avail_Vresp": 17.41,
+          "self_powering_Vresp_over_Jfix": null,
+          "feasible_O2_and_ATP": false
+        },
+        "VFe": {
+          "ATP_per_N2_required": 25.84,
+          "min_total_electrons_per_N2": 16.28,
+          "net_external_ATP_at_avail_Vresp": 25.84,
+          "self_powering_Vresp_over_Jfix": null,
+          "feasible_O2_and_ATP": false
+        },
+        "FeFe": {
+          "ATP_per_N2_required": 31.58,
+          "min_total_electrons_per_N2": 19.15,
+          "net_external_ATP_at_avail_Vresp": 31.58,
+          "self_powering_Vresp_over_Jfix": null,
+          "feasible_O2_and_ATP": false
+        }
+      }
+    },
+    {
+      "compartment": "Plant_Mitochondrial_Matrix_Aerobically_Respiring",
+      "radius_um": 1.0,
+      "O_ext_uM": 180.0,
+      "N_ext_uM": 500.0,
+      "O_crit_uM": 0.1,
+      "kappa_PO2_PN2": 2.0,
+      "po_scavenging": 2.3,
+      "available_Vresp_over_Jfix": 4.5,
+      "notes": "Active COX/AOX respiratory O2 sink + oxidative phosphorylation ATP recycling (po_scav~2.3)",
+      "theorem6_min_Vresp_over_Jfix": 0.7196,
+      "passes_theorem6_O2_scavenging": true,
+      "isozyme_feasibility": {
+        "MoFe": {
+          "ATP_per_N2_required": 17.41,
+          "min_total_electrons_per_N2": 11.58,
+          "net_external_ATP_at_avail_Vresp": 0.0,
+          "self_powering_Vresp_over_Jfix": 3.784,
+          "feasible_O2_and_ATP": true
+        },
+        "VFe": {
+          "ATP_per_N2_required": 25.84,
+          "min_total_electrons_per_N2": 15.8,
+          "net_external_ATP_at_avail_Vresp": 5.14,
+          "self_powering_Vresp_over_Jfix": 5.617,
+          "feasible_O2_and_ATP": true
+        },
+        "FeFe": {
+          "ATP_per_N2_required": 31.58,
+          "min_total_electrons_per_N2": 18.67,
+          "net_external_ATP_at_avail_Vresp": 10.88,
+          "self_powering_Vresp_over_Jfix": 6.866,
+          "feasible_O2_and_ATP": true
+        }
+      }
+    },
+    {
+      "compartment": "Root_Nodule_Symbiosome_Leghemoglobin_Buffered",
+      "radius_um": 25.0,
+      "O_ext_uM": 0.05,
+      "N_ext_uM": 480.0,
+      "O_crit_uM": 0.1,
+      "kappa_PO2_PN2": 2.0,
+      "po_scavenging": 2.0,
+      "available_Vresp_over_Jfix": 3.8,
+      "notes": "Multicellular nodule cortex + leghemoglobin buffers free O_ext below O_crit while Cbb3/bd powers ATP",
+      "theorem6_min_Vresp_over_Jfix": 0.0,
+      "passes_theorem6_O2_scavenging": true,
+      "isozyme_feasibility": {
+        "MoFe": {
+          "ATP_per_N2_required": 17.41,
+          "min_total_electrons_per_N2": 8.7,
+          "net_external_ATP_at_avail_Vresp": 2.21,
+          "self_powering_Vresp_over_Jfix": 4.352,
+          "feasible_O2_and_ATP": true
+        },
+        "VFe": {
+          "ATP_per_N2_required": 25.84,
+          "min_total_electrons_per_N2": 12.92,
+          "net_external_ATP_at_avail_Vresp": 10.64,
+          "self_powering_Vresp_over_Jfix": 6.46,
+          "feasible_O2_and_ATP": true
+        },
+        "FeFe": {
+          "ATP_per_N2_required": 31.58,
+          "min_total_electrons_per_N2": 15.79,
+          "net_external_ATP_at_avail_Vresp": 16.38,
+          "self_powering_Vresp_over_Jfix": 7.896,
+          "feasible_O2_and_ATP": true
+        }
+      }
+    },
+    {
+      "compartment": "Azotobacter_vinelandii_Coupled_CydAB_Alginate",
+      "radius_um": 1.5,
+      "O_ext_uM": 250.0,
+      "N_ext_uM": 500.0,
+      "O_crit_uM": 0.1,
+      "kappa_PO2_PN2": 2.0,
+      "po_scavenging": 1.5,
+      "available_Vresp_over_Jfix": 8.0,
+      "notes": "Ultra-fast CydAB/NDH2 respiratory protection + FeSII transient burst clutch",
+      "theorem6_min_Vresp_over_Jfix": 0.9996,
+      "passes_theorem6_O2_scavenging": true,
+      "isozyme_feasibility": {
+        "MoFe": {
+          "ATP_per_N2_required": 17.41,
+          "min_total_electrons_per_N2": 12.7,
+          "net_external_ATP_at_avail_Vresp": 0.0,
+          "self_powering_Vresp_over_Jfix": 5.803,
+          "feasible_O2_and_ATP": true
+        },
+        "VFe": {
+          "ATP_per_N2_required": 25.84,
+          "min_total_electrons_per_N2": 16.92,
+          "net_external_ATP_at_avail_Vresp": 1.84,
+          "self_powering_Vresp_over_Jfix": 8.613,
+          "feasible_O2_and_ATP": true
+        },
+        "FeFe": {
+          "ATP_per_N2_required": 31.58,
+          "min_total_electrons_per_N2": 19.79,
+          "net_external_ATP_at_avail_Vresp": 7.58,
+          "self_powering_Vresp_over_Jfix": 10.528,
+          "feasible_O2_and_ATP": true
+        }
+      }
+    }
+  ]
+}

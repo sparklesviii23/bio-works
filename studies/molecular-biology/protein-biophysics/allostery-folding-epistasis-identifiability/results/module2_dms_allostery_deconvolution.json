@@ -1,0 +1,533 @@
+{
+  "module": "module2_dms_allostery_deconvolution",
+  "epistemic_tag": "[OBSERVED DATA]",
+  "total_experimental_observations_audited": 564534,
+  "cache_manifest_sha256": [
+    {
+      "filename": "GRB2-SH3_Abundance.txt.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE184nnn/GSE184042/suppl/GSE184042_fitness_GRB2-SH3_Abundance_supp.txt.gz",
+      "size_bytes": 1455386,
+      "sha256": "2cd892b96d420315d433405f608f024b5c3e0ea5866d9d29869fbcd282d7e9d2"
+    },
+    {
+      "filename": "GRB2-SH3_Binding.txt.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE184nnn/GSE184042/suppl/GSE184042_fitness_GRB2-SH3_Binding_supp.txt.gz",
+      "size_bytes": 748646,
+      "sha256": "0065dbc41ecbf9055eae425b48fb641d1d1ef80a93198249dea90abca00606a4"
+    },
+    {
+      "filename": "PSD95-PDZ3_Abundance.txt.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE184nnn/GSE184042/suppl/GSE184042_fitness_PSD95-PDZ3_Abundance_supp.txt.gz",
+      "size_bytes": 160050,
+      "sha256": "941d61e08c8d8ecba0619d059348dc329f19d25cb581f8bcbffc56fbd400737e"
+    },
+    {
+      "filename": "PSD95-PDZ3_Binding.txt.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE184nnn/GSE184042/suppl/GSE184042_fitness_PSD95-PDZ3_Binding_supp.txt.gz",
+      "size_bytes": 186904,
+      "sha256": "bbcf4c110d1a25eeb2a93fb293f95b403c3a477dfbac954b58fde0e7a7d92f28"
+    },
+    {
+      "filename": "Faure2022_TableS7.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-022-04586-4/MediaObjects/41586_2022_4586_MOESM10_ESM.xlsx",
+      "size_bytes": 706298,
+      "sha256": "58abcbd1a08ad9fed8778e3b3e8672bbca84ac5a576f1b0530ddd9f5164fbce2"
+    },
+    {
+      "filename": "Weng2024_TableS5.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-023-06954-0/MediaObjects/41586_2023_6954_MOESM6_ESM.xlsx",
+      "size_bytes": 1761835,
+      "sha256": "a517f2493f5edf5a70e2f6cfd948461f17a7bf8f1c0d495768a405bcdd5374df"
+    },
+    {
+      "filename": "GB1_Wu2016_149k.csv",
+      "source_url": "https://huggingface.co/datasets/SaProtHub/Dataset-GB1-fitness/resolve/main/dataset.csv",
+      "size_bytes": 10934877,
+      "sha256": "2f115d4eaf03b6083dcc22f7451b3ddfad41c9d8e519286c4e69b6d06db78f1c"
+    },
+    {
+      "filename": "Tsuboyama2023_tables.zip",
+      "source_url": "https://zenodo.org/api/records/7992926/files/Data_tables_for_figs.zip/content",
+      "size_bytes": 24125970,
+      "sha256": "69f6d5a68ba961759879ab60b3f168b8fad1bce0b0b810ac490fe85001515890"
+    }
+  ],
+  "ddpca_double_mutant_deconvolution": {
+    "GRB2_SH3": {
+      "domain": "GRB2-SH3",
+      "pdb_reference": "2VWF",
+      "n_abundance_variants_raw": 63367,
+      "n_binding_variants_raw": 33442,
+      "n_complete_double_mutant_binding_cycles": 32258,
+      "n_directly_paired_double_mutants_abund_plus_bind": 4603,
+      "wt_dg_fold_kcal_mol": -0.8315,
+      "wt_p_fold_boltzmann": 0.799,
+      "wt_dg_bind_kcal_mol": -1.045,
+      "zero_refit_double_mutant_holdout": {
+        "r2_linear_additive_unclipped": 0.5706,
+        "r2_linear_additive_clipped": 0.5808,
+        "r2_3state_thermodynamic_zero_refit": 0.8253,
+        "pearson_r_3state_zero_refit": 0.9197,
+        "spearman_rho_3state_zero_refit": 0.9125,
+        "r2_direct_theorem7_dual_readout_inversion": 0.6609
+      },
+      "spatial_epistasis_deconvolution_tiers": {
+        "all_cycles": {
+          "n_cycles": 32258,
+          "n_apparent_epistatic_z_gt_2": 6546,
+          "apparent_epistatic_pct": 20.29,
+          "n_collapsed_fake_folding_epistasis": 3564,
+          "fake_folding_collapse_fraction_of_sig": 0.5445,
+          "n_residual_epistatic_z_gt_2": 4751,
+          "residual_epistatic_pct": 14.73,
+          "epistatic_mse_reduction_pct": 50.37
+        },
+        "distal_gt_10A_noncontact_gt_8A": {
+          "n_cycles": 3793,
+          "n_apparent_epistatic_z_gt_2": 557,
+          "apparent_epistatic_pct": 14.68,
+          "n_collapsed_fake_folding_epistasis": 197,
+          "fake_folding_collapse_fraction_of_sig": 0.3537,
+          "n_residual_epistatic_z_gt_2": 579,
+          "residual_epistatic_pct": 15.26,
+          "epistatic_mse_reduction_pct": 17.01
+        },
+        "far_distal_gt_15A_noncontact_gt_8A": {
+          "n_cycles": 524,
+          "n_apparent_epistatic_z_gt_2": 67,
+          "apparent_epistatic_pct": 12.79,
+          "n_collapsed_fake_folding_epistasis": 25,
+          "fake_folding_collapse_fraction_of_sig": 0.3731,
+          "n_residual_epistatic_z_gt_2": 74,
+          "residual_epistatic_pct": 14.12,
+          "epistatic_mse_reduction_pct": -3.66
+        },
+        "distal_destabilizing_gt_8A": {
+          "n_cycles": 1089,
+          "n_apparent_epistatic_z_gt_2": 305,
+          "apparent_epistatic_pct": 28.01,
+          "n_collapsed_fake_folding_epistasis": 225,
+          "fake_folding_collapse_fraction_of_sig": 0.7377,
+          "n_residual_epistatic_z_gt_2": 209,
+          "residual_epistatic_pct": 19.19,
+          "epistatic_mse_reduction_pct": 55.83
+        },
+        "direct_3D_contact_lt_8A": {
+          "n_cycles": 5080,
+          "n_apparent_epistatic_z_gt_2": 1394,
+          "apparent_epistatic_pct": 27.44,
+          "n_collapsed_fake_folding_epistasis": 726,
+          "fake_folding_collapse_fraction_of_sig": 0.5208,
+          "n_residual_epistatic_z_gt_2": 932,
+          "residual_epistatic_pct": 18.35,
+          "epistatic_mse_reduction_pct": 57.3
+        }
+      },
+      "theorem3_orthosteric_x_folding_cross_cycles": {
+        "n_cross_cycles": 3683,
+        "median_residual_epistasis": 0.0096,
+        "fraction_within_2sigma_multiplicative_independence": 0.8941
+      },
+      "theorem10_vs_theorem2_destabilizing_arch": [
+        {
+          "regime": "Q1_folded_plateau",
+          "dgf_ab_range_kcal_mol": [
+            -0.064,
+            1.207
+          ],
+          "n_cycles": 535,
+          "mean_raw_fitness_epistasis": -0.0445,
+          "pct_negative_fitness_epistasis": 68.79,
+          "pct_positive_fitness_epistasis": 31.21,
+          "pct_omega_fold_gt_1": 100.0,
+          "median_omega_fold": 1.3814
+        },
+        {
+          "regime": "Q2_onset_cliff",
+          "dgf_ab_range_kcal_mol": [
+            1.207,
+            1.81
+          ],
+          "n_cycles": 534,
+          "mean_raw_fitness_epistasis": -0.0267,
+          "pct_negative_fitness_epistasis": 59.36,
+          "pct_positive_fitness_epistasis": 40.64,
+          "pct_omega_fold_gt_1": 100.0,
+          "median_omega_fold": 1.7425
+        },
+        {
+          "regime": "Q3_transition_zone",
+          "dgf_ab_range_kcal_mol": [
+            1.81,
+            2.491
+          ],
+          "n_cycles": 535,
+          "mean_raw_fitness_epistasis": 0.0372,
+          "pct_negative_fitness_epistasis": 47.29,
+          "pct_positive_fitness_epistasis": 52.71,
+          "pct_omega_fold_gt_1": 100.0,
+          "median_omega_fold": 2.5596
+        },
+        {
+          "regime": "Q4_unfolded_floor",
+          "dgf_ab_range_kcal_mol": [
+            2.491,
+            5.003
+          ],
+          "n_cycles": 535,
+          "mean_raw_fitness_epistasis": 0.2424,
+          "pct_negative_fitness_epistasis": 24.3,
+          "pct_positive_fitness_epistasis": 75.7,
+          "pct_omega_fold_gt_1": 100.0,
+          "median_omega_fold": 3.4878
+        }
+      ],
+      "adversarial_200x_permuted_3d_distance_null": {
+        "n_permutations": 200,
+        "observed_contact_lt8A_minus_distal_residual_rate": 0.04295,
+        "null_mean": 0.00034,
+        "null_sd": 0.00655,
+        "null_z_score": 6.508,
+        "empirical_p_value": 0.00498
+      }
+    },
+    "PSD95_PDZ3": {
+      "domain": "PSD95-PDZ3",
+      "pdb_reference": "1BE9",
+      "n_abundance_variants_raw": 6977,
+      "n_binding_variants_raw": 8252,
+      "n_complete_double_mutant_binding_cycles": 6459,
+      "n_directly_paired_double_mutants_abund_plus_bind": 3789,
+      "wt_dg_fold_kcal_mol": -1.3094,
+      "wt_p_fold_boltzmann": 0.8978,
+      "wt_dg_bind_kcal_mol": -0.7067,
+      "zero_refit_double_mutant_holdout": {
+        "r2_linear_additive_unclipped": -0.0803,
+        "r2_linear_additive_clipped": 0.1235,
+        "r2_3state_thermodynamic_zero_refit": 0.8707,
+        "pearson_r_3state_zero_refit": 0.9425,
+        "spearman_rho_3state_zero_refit": 0.884,
+        "r2_direct_theorem7_dual_readout_inversion": 0.839
+      },
+      "spatial_epistasis_deconvolution_tiers": {
+        "all_cycles": {
+          "n_cycles": 6459,
+          "n_apparent_epistatic_z_gt_2": 1935,
+          "apparent_epistatic_pct": 29.96,
+          "n_collapsed_fake_folding_epistasis": 1321,
+          "fake_folding_collapse_fraction_of_sig": 0.6827,
+          "n_residual_epistatic_z_gt_2": 755,
+          "residual_epistatic_pct": 11.69,
+          "epistatic_mse_reduction_pct": 79.57
+        },
+        "distal_gt_10A_noncontact_gt_8A": {
+          "n_cycles": 1258,
+          "n_apparent_epistatic_z_gt_2": 324,
+          "apparent_epistatic_pct": 25.76,
+          "n_collapsed_fake_folding_epistasis": 190,
+          "fake_folding_collapse_fraction_of_sig": 0.5864,
+          "n_residual_epistatic_z_gt_2": 170,
+          "residual_epistatic_pct": 13.51,
+          "epistatic_mse_reduction_pct": 57.3
+        },
+        "far_distal_gt_15A_noncontact_gt_8A": {
+          "n_cycles": 0
+        },
+        "distal_destabilizing_gt_8A": {
+          "n_cycles": 455,
+          "n_apparent_epistatic_z_gt_2": 188,
+          "apparent_epistatic_pct": 41.32,
+          "n_collapsed_fake_folding_epistasis": 152,
+          "fake_folding_collapse_fraction_of_sig": 0.8085,
+          "n_residual_epistatic_z_gt_2": 52,
+          "residual_epistatic_pct": 11.43,
+          "epistatic_mse_reduction_pct": 78.29
+        },
+        "direct_3D_contact_lt_8A": {
+          "n_cycles": 450,
+          "n_apparent_epistatic_z_gt_2": 143,
+          "apparent_epistatic_pct": 31.78,
+          "n_collapsed_fake_folding_epistasis": 96,
+          "fake_folding_collapse_fraction_of_sig": 0.6713,
+          "n_residual_epistatic_z_gt_2": 62,
+          "residual_epistatic_pct": 13.78,
+          "epistatic_mse_reduction_pct": 84.32
+        }
+      },
+      "theorem3_orthosteric_x_folding_cross_cycles": {
+        "n_cross_cycles": 56,
+        "median_residual_epistasis": -0.027,
+        "fraction_within_2sigma_multiplicative_independence": 0.9464
+      },
+      "theorem10_vs_theorem2_destabilizing_arch": [
+        {
+          "regime": "Q1_folded_plateau",
+          "dgf_ab_range_kcal_mol": [
+            -0.529,
+            0.037
+          ],
+          "n_cycles": 214,
+          "mean_raw_fitness_epistasis": -0.1259,
+          "pct_negative_fitness_epistasis": 84.58,
+          "pct_positive_fitness_epistasis": 15.42,
+          "pct_omega_fold_gt_1": 100.0,
+          "median_omega_fold": 1.1491
+        },
+        {
+          "regime": "Q2_onset_cliff",
+          "dgf_ab_range_kcal_mol": [
+            0.037,
+            0.742
+          ],
+          "n_cycles": 214,
+          "mean_raw_fitness_epistasis": -0.1536,
+          "pct_negative_fitness_epistasis": 85.05,
+          "pct_positive_fitness_epistasis": 14.95,
+          "pct_omega_fold_gt_1": 100.0,
+          "median_omega_fold": 1.3778
+        },
+        {
+          "regime": "Q3_transition_zone",
+          "dgf_ab_range_kcal_mol": [
+            0.742,
+            2.153
+          ],
+          "n_cycles": 214,
+          "mean_raw_fitness_epistasis": -0.0276,
+          "pct_negative_fitness_epistasis": 57.48,
+          "pct_positive_fitness_epistasis": 42.52,
+          "pct_omega_fold_gt_1": 100.0,
+          "median_omega_fold": 1.8112
+        },
+        {
+          "regime": "Q4_unfolded_floor",
+          "dgf_ab_range_kcal_mol": [
+            2.153,
+            11.064
+          ],
+          "n_cycles": 214,
+          "mean_raw_fitness_epistasis": 0.498,
+          "pct_negative_fitness_epistasis": 9.81,
+          "pct_positive_fitness_epistasis": 90.19,
+          "pct_omega_fold_gt_1": 100.0,
+          "median_omega_fold": 3.0045
+        }
+      ],
+      "adversarial_200x_permuted_3d_distance_null": {
+        "n_permutations": 200,
+        "observed_contact_lt8A_minus_distal_residual_rate": 0.02245,
+        "null_mean": -7e-05,
+        "null_sd": 0.01379,
+        "null_z_score": 1.633,
+        "empirical_p_value": 0.06468
+      }
+    }
+  },
+  "kras_multi_effector_allostery_atlas": {
+    "n_total_table_rows": 29928,
+    "n_assays": 8,
+    "wt_dg_fold_kcal_mol": -0.2056,
+    "effector_deconvolution_table": [
+      {
+        "assay": "RAF1",
+        "n_valid_mutants": 3301,
+        "n_distal_gt_10A_apparent_hits_gt_0p5_kcal": 488,
+        "n_distal_gt_10A_fake_folding_only": 320,
+        "fake_folding_fraction_distal_gt_10A": 0.6557,
+        "n_distal_gt_10A_true_allosteric": 132,
+        "n_distal_gt_15A_true_allosteric": 72
+      },
+      {
+        "assay": "PIK3CG",
+        "n_valid_mutants": 3082,
+        "n_distal_gt_10A_apparent_hits_gt_0p5_kcal": 455,
+        "n_distal_gt_10A_fake_folding_only": 295,
+        "fake_folding_fraction_distal_gt_10A": 0.6484,
+        "n_distal_gt_10A_true_allosteric": 131,
+        "n_distal_gt_15A_true_allosteric": 36
+      },
+      {
+        "assay": "RALGDS",
+        "n_valid_mutants": 2983,
+        "n_distal_gt_10A_apparent_hits_gt_0p5_kcal": 384,
+        "n_distal_gt_10A_fake_folding_only": 258,
+        "fake_folding_fraction_distal_gt_10A": 0.6719,
+        "n_distal_gt_10A_true_allosteric": 94,
+        "n_distal_gt_15A_true_allosteric": 36
+      },
+      {
+        "assay": "SOS1",
+        "n_valid_mutants": 2984,
+        "n_distal_gt_10A_apparent_hits_gt_0p5_kcal": 645,
+        "n_distal_gt_10A_fake_folding_only": 321,
+        "fake_folding_fraction_distal_gt_10A": 0.4977,
+        "n_distal_gt_10A_true_allosteric": 285,
+        "n_distal_gt_15A_true_allosteric": 176
+      },
+      {
+        "assay": "DARPin K27",
+        "n_valid_mutants": 3264,
+        "n_distal_gt_10A_apparent_hits_gt_0p5_kcal": 483,
+        "n_distal_gt_10A_fake_folding_only": 279,
+        "fake_folding_fraction_distal_gt_10A": 0.5776,
+        "n_distal_gt_10A_true_allosteric": 197,
+        "n_distal_gt_15A_true_allosteric": 119
+      },
+      {
+        "assay": "DARPin K55",
+        "n_valid_mutants": 3342,
+        "n_distal_gt_10A_apparent_hits_gt_0p5_kcal": 532,
+        "n_distal_gt_10A_fake_folding_only": 271,
+        "fake_folding_fraction_distal_gt_10A": 0.5094,
+        "n_distal_gt_10A_true_allosteric": 231,
+        "n_distal_gt_15A_true_allosteric": 103
+      },
+      {
+        "assay": "full length RAF1",
+        "n_valid_mutants": 1195,
+        "n_distal_gt_10A_apparent_hits_gt_0p5_kcal": 176,
+        "n_distal_gt_10A_fake_folding_only": 89,
+        "fake_folding_fraction_distal_gt_10A": 0.5057,
+        "n_distal_gt_10A_true_allosteric": 88,
+        "n_distal_gt_15A_true_allosteric": 44
+      }
+    ],
+    "mwc_state_selectivity_and_multistate_comparison": {
+      "n_pure_distal_folding_mutations": 147,
+      "n_distal_raf1_gt10A_allosteric_mutations": 264,
+      "opposite_sign_fraction_RAF1_R_vs_K27_T": 0.0985,
+      "pearson_r_RAF1_vs_GTP_DARPin_K55": 0.7746,
+      "pearson_r_RAF1_vs_GDP_DARPin_K27": 0.7502
+    },
+    "spatial_distance_decay_200x_null": {
+      "n_non_interface_residues": 174,
+      "spearman_rho_proximity_vs_allosteric_ddG": 0.3859,
+      "null_mean_rho": 0.0048,
+      "null_sd_rho": 0.0722,
+      "null_z_score": 5.276,
+      "empirical_p_value": 0.00498
+    },
+    "honest_negative_test_static_loop_excursion": {
+      "n_distal_residues_gt_10A": 133,
+      "spearman_rho_static_delta_ca_vs_allosteric_ddG": -0.182,
+      "two_sided_p_value": 0.03602,
+      "mechanistic_finding": "Distal KRAS allostery propagates primarily through rigid buried beta-sheet and nucleotide-shell load-bearing struts (low static Delta-Calpha < 0.4 A) rather than high-excursion surface loops."
+    },
+    "kras_mwc_sign_inversion_regime": {
+      "c_state_selectivity": 0.02,
+      "max_fold_change_ceiling_1_over_c": 50.0,
+      "L_crit_sign_inversion_threshold": 1.2374
+    }
+  },
+  "gb1_multi_background_thermometer_holdout": {
+    "n_total_variants": 149361,
+    "n_train_nham_le_2": 2168,
+    "train_fraction_of_dataset": 0.01452,
+    "n_holdout_nham_ge_3": 147193,
+    "cross_study_doubles_nham2_zero_coupling": {
+      "n_variants": 2091,
+      "r2_wt_multiplicative": 0.4983,
+      "r2_olson2014_3state_zero_refit": 0.6646,
+      "pearson_r_olson2014_3state": 0.8156
+    },
+    "holdout_triples_nham3": {
+      "n_variants": 26019,
+      "rung1_wt_single_bg_multiplicative_r2": 0.0459,
+      "rung2_linear_pairwise_no_sigmoid_r2": -0.9489,
+      "rung3_cross_study_3state_zero_coupling_r2": 0.2587,
+      "rung4_two_bg_global_boltzmann_plus_contact_r2": 0.725,
+      "rung4_pearson_r": 0.8552,
+      "rung4_spearman_rho": 0.6886
+    },
+    "holdout_quadruples_nham4": {
+      "n_variants": 121174,
+      "rung1_wt_single_bg_multiplicative_r2": 0.0186,
+      "rung2_linear_pairwise_no_sigmoid_r2": -9.544,
+      "rung3_cross_study_3state_zero_coupling_r2": 0.0395,
+      "rung4_two_bg_global_boltzmann_plus_contact_r2": 0.5307,
+      "rung4_pearson_r": 0.7312,
+      "rung4_spearman_rho": 0.4294
+    },
+    "holdout_all_147193_multi_mutants": {
+      "n_variants": 147193,
+      "rung1_wt_single_bg_multiplicative_r2": 0.035,
+      "rung2_linear_pairwise_no_sigmoid_r2": -6.8221,
+      "rung3_cross_study_3state_zero_coupling_r2": 0.1146,
+      "rung4_two_bg_global_boltzmann_plus_contact_r2": 0.5941,
+      "rung4_pearson_r": 0.7738,
+      "rung4_spearman_rho": 0.484
+    },
+    "theorem8a_cryptic_folding_unmasking_in_destabilized_V54G": {
+      "thermometer_background": "V54G",
+      "v54g_wt_fitness": 0.2658,
+      "v54g_ddg_fold_kcal_mol": 3.237,
+      "n_wt_near_neutral_mutations_0p75_to_1p25": 8,
+      "n_cryptic_destabilizers_unmasked_lt_0p35x": 2,
+      "top_unmasked_examples": [
+        {
+          "mutation": "V39M",
+          "r0_in_WT": 1.1705,
+          "r1_in_V54G_thermometer": 0.3538,
+          "ratio_r1_over_r0": 0.3022,
+          "olson2014_ddg_fold_kcal_mol": 0.411,
+          "olson2014_ddg_bind_kcal_mol": 0.05
+        },
+        {
+          "mutation": "D40G",
+          "r0_in_WT": 0.864,
+          "r1_in_V54G_thermometer": 0.2835,
+          "ratio_r1_over_r0": 0.3282,
+          "olson2014_ddg_fold_kcal_mol": 0.483,
+          "olson2014_ddg_bind_kcal_mol": 0.144
+        },
+        {
+          "mutation": "D40T",
+          "r0_in_WT": 1.1655,
+          "r1_in_V54G_thermometer": 0.663,
+          "ratio_r1_over_r0": 0.5689,
+          "olson2014_ddg_fold_kcal_mol": -0.139,
+          "olson2014_ddg_bind_kcal_mol": 0.018
+        },
+        {
+          "mutation": "D40E",
+          "r0_in_WT": 0.8609,
+          "r1_in_V54G_thermometer": 0.4906,
+          "ratio_r1_over_r0": 0.5698,
+          "olson2014_ddg_fold_kcal_mol": -0.242,
+          "olson2014_ddg_bind_kcal_mol": 0.145
+        },
+        {
+          "mutation": "D40L",
+          "r0_in_WT": 0.9073,
+          "r1_in_V54G_thermometer": 0.5366,
+          "ratio_r1_over_r0": 0.5914,
+          "olson2014_ddg_fold_kcal_mol": 0.05,
+          "olson2014_ddg_bind_kcal_mol": 0.134
+        },
+        {
+          "mutation": "D40M",
+          "r0_in_WT": 1.0935,
+          "r1_in_V54G_thermometer": 0.8059,
+          "ratio_r1_over_r0": 0.7369,
+          "olson2014_ddg_fold_kcal_mol": -0.123,
+          "olson2014_ddg_bind_kcal_mol": 0.037
+        }
+      ]
+    }
+  },
+  "tsuboyama_cell_free_proteolysis_double_mutants": {
+    "n_double_mutant_proteolysis_measurements": 269516,
+    "n_unique_domain_pair_grids": 725,
+    "pearson_r_additive_dG_fold": 0.9718,
+    "r2_additive_dG_fold": 0.9441,
+    "median_abs_dddG_fold_kcal_mol": 0.12,
+    "iqr_dddG_fold_kcal_mol": [
+      -0.117,
+      0.1232
+    ],
+    "fraction_abs_dddG_lt_0p5_kcal_mol": 0.9108,
+    "fraction_abs_dddG_lt_0p25_kcal_mol": 0.7379,
+    "non_hnet_general_pairs_median_abs_dddG": 0.1403,
+    "targeted_hnet_contact_pairs_median_abs_dddG": 0.1106
+  }
+}

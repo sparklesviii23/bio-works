@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mixed-Radix Genetic Code Capacity and H(3,4) Isoperimetric Explorer</title>
+<style>
+  :root {
+    --navy: #154360;
+    --teal: #148f77;
+    --amber: #d68910;
+    --coral: #c0392b;
+    --bg: #f4f6f7;
+    --card: #ffffff;
+    --ink: #1c2833;
+    --muted: #566573;
+    --border: #d5dbdb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.48;
+  }
+  header {
+    background: linear-gradient(135deg, #154360 0%, #0e6251 100%);
+    color: #fff;
+    padding: 1.4rem 2rem;
+  }
+  header h1 { margin: 0 0 0.35rem 0; font-size: 1.38rem; }
+  header p { margin: 0.2rem 0; font-size: 0.86rem; opacity: 0.92; }
+  .container { max-width: 1260px; margin: 1.2rem auto; padding: 0 1.2rem 2.4rem; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 0.9rem;
+    margin-bottom: 1.2rem;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--teal);
+    border-radius: 6px;
+    padding: 0.85rem 1rem;
+  }
+  .kpi .val { font-size: 1.38rem; font-weight: 700; color: var(--navy); }
+  .kpi .lbl { font-size: 0.80rem; color: var(--muted); }
+  .tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 0.55rem 1.05rem;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--navy);
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; }
+  .panel.active { display: block; }
+  .grid-2 { display: grid; grid-template-columns: 340px 1fr; gap: 1.3rem; align-items: start; }
+  @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+  .ctrl-group { margin-bottom: 0.85rem; }
+  .ctrl-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 0.25rem; color: var(--navy); }
+  input[type=range], select { width: 100%; }
+  .readout-box {
+    background: #f8f9f9;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.8rem;
+    font-size: 0.86rem;
+    margin-top: 0.6rem;
+  }
+  .readout-box div { margin-bottom: 0.35rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 0.6rem; }
+  th, td { border-bottom: 1px solid var(--border); padding: 0.42rem 0.55rem; text-align: left; }
+  th { background: #eef2f3; color: var(--navy); position: sticky; top: 0; }
+  .badge { display: inline-block; padding: 0.12rem 0.45rem; border-radius: 4px; font-size: 0.74rem; font-weight: 600; }
+  .b-quad { background: #fdebd0; color: #9c640c; }
+  .b-trip { background: #d1f2eb; color: #0e6251; }
+  .b-trap { background: #fadbd8; color: #922b21; }
+  footer { font-size: 0.78rem; color: var(--muted); margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 0.8rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Mixed-Radix (Triplet + Quadruplet) Genetic Code Capacity &amp; H(3,4) Isoperimetric Explorer</h1>
+  <p>Author: Pomirleanu Vlad-Andrei | Offline Interactive Study Companion (FutureHouse Millennium Problem #05 — The Quadruplet Cell)</p>
+  <p>Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology. Scope note: theoretical modeling and public-data reanalysis, not medical advice or clinical dosing guidance.</p>
+</header>
+
+<div class="container">
+  <div class="kpi-grid">
+    <div class="kpi"><div class="val">4 N3 + N4 &le; 256</div><div class="lbl">Exact Kraft-McMillan Mixed Capacity (Lean 4.36)</div></div>
+    <div class="kpi"><div class="val">134 / 138 (97.10%)</div><div class="lbl">Standard Genetic Code vs Universal H(3,4) Ceiling</div></div>
+    <div class="kpi"><div class="val">21,565 &rarr; 0</div><div class="lbl">E. coli U00096.3 Codons Cleared by Syn61 (12 Quad Channels)</div></div>
+    <div class="kpi"><div class="val">3,437 &rarr; 0 (290/290)</div><div class="lbl">Essential Slippery Windows Cleared + Pawl q &le; 4.08e-4</div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('tab1', this)">1. Kraft Capacity &amp; E. coli Yield-Survival Simulator</button>
+    <button class="tab-btn" onclick="showTab('tab2', this)">2. H(3,4) Isoperimetric Ceiling &amp; 27 Natural Genetic Codes</button>
+    <button class="tab-btn" onclick="showTab('tab3', this)">3. 16-PDB 70S Ribosome Audit &amp; 10-Channel qtRNA Crosstalk</button>
+    <button class="tab-btn" onclick="showTab('tab4', this)">4. Slippery-Motif Recoding &amp; Two-Checkpoint EF-G Pawl</button>
+  </div>
+
+  <div id="tab1" class="panel active">
+    <div class="grid-2">
+      <div>
+        <div class="ctrl-group">
+          <label>Blanked Triplet Prefixes (b): <span id="lbl_b">3</span> (Syn61 = 3)</label>
+          <input type="range" id="sl_b" min="0" max="16" value="3" oninput="updateSim()">
+        </div>
+        <div class="ctrl-group">
+          <label>E. coli U00096.3 Essential Prefix Target:</label>
+          <select id="sel_pref" onchange="updateSim()"></select>
+        </div>
+        <div class="ctrl-group">
+          <label>Per-Site Quadruplet Efficiency (p4): <span id="lbl_p4">0.80</span></label>
+          <input type="range" id="sl_p4" min="0.01" max="0.99" step="0.01" value="0.80" oninput="updateSim()">
+        </div>
+        <div class="ctrl-group">
+          <label>Programmed ncAA Sites in Target ORF (K): <span id="lbl_K">4</span></label>
+          <input type="range" id="sl_K" min="1" max="12" step="1" value="4" oninput="updateSim()">
+        </div>
+        <div class="ctrl-group">
+          <label>Orthogonal Ribosome Cross-Loading Leak (&epsilon;): <span id="lbl_eps">0.0010</span></label>
+          <input type="range" id="sl_eps" min="-5" max="-1" step="0.25" value="-3" oninput="updateSim()">
+        </div>
+        <div class="ctrl-group">
+          <label>Background +1 Frameshift Hazard per Codon (q): <span id="lbl_q">0.0010</span></label>
+          <input type="range" id="sl_q" min="-4.5" max="-2" step="0.25" value="-3" oninput="updateSim()">
+        </div>
+        <div class="readout-box" id="sim_readout"></div>
+      </div>
+      <div>
+        <canvas id="cv_pareto" width="760" height="410" style="width:100%;border:1px solid var(--border);border-radius:6px;background:#fff;"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab2" class="panel">
+    <p style="margin-top:0;font-size:0.88rem;color:var(--muted);">
+      Deterministic recursive slice decomposition in H(3,4) bounds every Standard-degeneracy code at &le; 138 sense-synonymous directed edges out of 576 (144 including pooled Stop). Across all 27 active NCBI natural genetic code tables, actual sense-synonymous counts achieve 90.0% to 97.30% of each table's exact degeneracy-matched graph-isoperimetric ceiling while sitting near the &lambda;<sub>2</sub> = 4.0 spectral Dirichlet floor.
+    </p>
+    <div style="max-height:460px;overflow:auto;">
+      <table id="tbl_codes">
+        <thead>
+          <tr>
+            <th>NCBI ID</th>
+            <th>Genetic Code Name</th>
+            <th>Stops</th>
+            <th>Sense Syn. Edges</th>
+            <th>Exact Theorem 6 Ceiling</th>
+            <th>Isoperimetric Optimality</th>
+            <th>Polar-Req. Rayleigh (Floor 4.0)</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="tab3" class="panel">
+    <div class="grid-2">
+      <div>
+        <h3 style="margin-top:0;color:var(--navy);font-size:1rem;">10-Channel All-Quadruplet Crosstalk (log10)</h3>
+        <canvas id="cv_ct" width="320" height="320" style="width:100%;border:1px solid var(--border);border-radius:6px;"></canvas>
+        <div class="readout-box" id="ct_summary"></div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 style="margin:0;color:var(--navy);font-size:1rem;">16 Experimental 70S Ribosome Structures</h3>
+          <label style="font-size:0.82rem;"><input type="checkbox" id="chk_nopar" onchange="renderPdbTable()"> Exclude Paromomycin (PAR) traps</label>
+        </div>
+        <div style="max-height:420px;overflow:auto;">
+          <table id="tbl_pdb">
+            <thead>
+              <tr>
+                <th>PDB</th>
+                <th>Class</th>
+                <th>Site</th>
+                <th>Codon</th>
+                <th>Loop nt</th>
+                <th>P32-P38 (A)</th>
+                <th>Max Loop P-P (A)</th>
+                <th>Latch (A)</th>
+                <th>Trap Flags</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab4" class="panel">
+    <div class="grid-2">
+      <div>
+        <div class="ctrl-group">
+          <label>32-38 Anticodon-Neck Misframing (&delta;<sub>loop</sub>): <span id="lbl_dl">0.0200</span></label>
+          <input type="range" id="sl_dl" min="-3.0" max="-0.7" step="0.05" value="-1.70" oninput="updatePawl()">
+        </div>
+        <div class="ctrl-group">
+          <label>EF-G / 16S C1397-A1503 Pawl Slip (&delta;<sub>pawl</sub>): <span id="lbl_dp">0.0200</span></label>
+          <input type="range" id="sl_dp" min="-3.0" max="-0.7" step="0.05" value="-1.70" oninput="updatePawl()">
+        </div>
+        <div class="ctrl-group">
+          <label><input type="checkbox" id="chk_syn_recode" checked onchange="updatePawl()"> Apply 3,437 AA-Preserving Synonymous Edits (L<sub>slip</sub> &rarr; 0)</label>
+        </div>
+        <div class="readout-box" id="pawl_readout"></div>
+      </div>
+      <div>
+        <h3 style="margin-top:0;color:var(--navy);font-size:1rem;">Top 10 Slippery-Rich E. coli K-12 Essential Genes (100% AA-Preserved Recoding)</h3>
+        <div style="max-height:380px;overflow:auto;">
+          <table id="tbl_slip">
+            <thead>
+              <tr>
+                <th>Gene</th>
+                <th>Locus</th>
+                <th>Codons</th>
+                <th>WT Slippery Windows</th>
+                <th>Recoded Windows</th>
+                <th>Min Synonymous Edits</th>
+                <th>Predicted Full-Length Yield</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Data caches verified by SHA-256: NCBI GenBank U00096.3 (4,300 valid ORFs, 1,334,336 codon tokens), SHIGEN PEC essential catalog (290 essential ORFs), NCBI GEO GSE99418 (4,176 tRNA DMS genotypes), eLife 76941 qtRNA atlas (2,624 loop-side variants, 236 efficiencies, 10x10 crosstalk), NCBI gc.prt (27 natural codes), and 16 RCSB PDB 70S structures.
+  </footer>
+</div>
+
+<script>
+const DATA = {"f3_iso":{"0":0,"1":0,"2":2,"3":6,"4":12,"5":14,"6":18,"7":24,"8":32,"9":36,"10":42,"11":50,"12":60,"13":66,"14":74,"15":84,"16":96},"focal_prefixes":{"UAG":{"essential_prefix_tokens":7,"genome_prefix_tokens":305,"essential_orfs_containing_prefix":7,"essential_quad_windows_by_4th_base":{"UAGU":0,"UAGC":0,"UAGA":0,"UAGG":0},"genome_quad_windows_by_4th_base":{"UAGU":0,"UAGC":0,"UAGA":0,"UAGG":0},"survival_at_p4_0_20_exact_min_quad_window":1.0,"survival_at_p4_0_20_prefix_collision":0.20971520000000007,"max_unblanked_p4_for_90pct_essential_survival_on_prefix":0.0149388,"max_unblanked_p4_for_90pct_essential_survival_on_min_4base":1.0},"UGA":{"essential_prefix_tokens":73,"genome_prefix_tokens":1245,"essential_orfs_containing_prefix":73,"essential_quad_windows_by_4th_base":{"UGAU":0,"UGAC":0,"UGAA":0,"UGAG":0},"genome_quad_windows_by_4th_base":{"UGAU":0,"UGAC":3,"UGAA":0,"UGAG":0},"survival_at_p4_0_20_exact_min_quad_window":1.0,"survival_at_p4_0_20_prefix_collision":8.424983333484609e-08,"max_unblanked_p4_for_90pct_essential_survival_on_prefix":0.0014423,"max_unblanked_p4_for_90pct_essential_survival_on_min_4base":1.0},"UAA":{"essential_prefix_tokens":210,"genome_prefix_tokens":2753,"essential_orfs_containing_prefix":210,"essential_quad_windows_by_4th_base":{"UAAU":0,"UAAC":0,"UAAA":0,"UAAG":0},"genome_quad_windows_by_4th_base":{"UAAU":0,"UAAC":0,"UAAA":0,"UAAG":0},"survival_at_p4_0_20_exact_min_quad_window":1.0,"survival_at_p4_0_20_prefix_collision":4.455508415646727e-21,"max_unblanked_p4_for_90pct_essential_survival_on_prefix":0.0005016,"max_unblanked_p4_for_90pct_essential_survival_on_min_4base":1.0},"AGG":{"essential_prefix_tokens":41,"genome_prefix_tokens":1439,"essential_orfs_containing_prefix":35,"essential_quad_windows_by_4th_base":{"AGGU":5,"AGGC":14,"AGGA":14,"AGGG":8},"genome_quad_windows_by_4th_base":{"AGGU":185,"AGGC":485,"AGGA":321,"AGGG":448},"survival_at_p4_0_20_exact_min_quad_window":0.3276800000000001,"survival_at_p4_0_20_prefix_collision":0.00010633823966279351,"max_unblanked_p4_for_90pct_essential_survival_on_prefix":0.0025665,"max_unblanked_p4_for_90pct_essential_survival_on_min_4base":0.0208516},"AGA":{"essential_prefix_tokens":82,"genome_prefix_tokens":2597,"essential_orfs_containing_prefix":68,"essential_quad_windows_by_4th_base":{"AGAU":8,"AGAC":18,"AGAA":30,"AGAG":26},"genome_quad_windows_by_4th_base":{"AGAU":336,"AGAC":565,"AGAA":931,"AGAG":765},"survival_at_p4_0_20_exact_min_quad_window":0.1677721600000001,"survival_at_p4_0_20_prefix_collision":1.130782121458171e-08,"max_unblanked_p4_for_90pct_essential_survival_on_prefix":0.0012841,"max_unblanked_p4_for_90pct_essential_survival_on_min_4base":0.0130837},"UCG":{"essential_prefix_tokens":695,"genome_prefix_tokens":11895,"essential_orfs_containing_prefix":200,"essential_quad_windows_by_4th_base":{"UCGU":68,"UCGC":287,"UCGA":156,"UCGG":184},"genome_quad_windows_by_4th_base":{"UCGU":1633,"UCGC":4720,"UCGA":2393,"UCGG":3149},"survival_at_p4_0_20_exact_min_quad_window":2.571100870814394e-07,"survival_at_p4_0_20_prefix_collision":4.441615493789426e-68,"max_unblanked_p4_for_90pct_essential_survival_on_prefix":0.0001516,"max_unblanked_p4_for_90pct_essential_survival_on_min_4base":0.0015482},"UCA":{"essential_prefix_tokens":418,"genome_prefix_tokens":9365,"essential_orfs_containing_prefix":183,"essential_quad_windows_by_4th_base":{"UCAU":51,"UCAC":141,"UCAA":101,"UCAG":125},"genome_quad_windows_by_4th_base":{"UCAU":1757,"UCAC":2793,"UCAA":2127,"UCAG":2688},"survival_at_p4_0_20_exact_min_quad_window":1.1417981541647711e-05,"survival_at_p4_0_20_prefix_collision":3.101805506546688e-41,"max_unblanked_p4_for_90pct_essential_survival_on_prefix":0.000252,"max_unblanked_p4_for_90pct_essential_survival_on_min_4base":0.0020638},"CCC":{"essential_prefix_tokens":278,"genome_prefix_tokens":7261,"essential_orfs_containing_prefix":138,"essential_quad_windows_by_4th_base":{"CCCU":49,"CCCC":32,"CCCA":69,"CCCG":128},"genome_quad_windows_by_4th_base":{"CCCU":1336,"CCCC":824,"CCCA":1712,"CCCG":3389},"survival_at_p4_0_20_exact_min_quad_window":0.0007922816251426448,"survival_at_p4_0_20_prefix_collision":1.1455561567390161e-27,"max_unblanked_p4_for_90pct_essential_survival_on_prefix":0.0003789,"max_unblanked_p4_for_90pct_essential_survival_on_min_4base":0.0032871},"CGG":{"essential_prefix_tokens":238,"genome_prefix_tokens":7112,"essential_orfs_containing_prefix":117,"essential_quad_windows_by_4th_base":{"CGGU":27,"CGGC":63,"CGGA":39,"CGGG":109},"genome_quad_windows_by_4th_base":{"CGGU":725,"CGGC":2029,"CGGA":1434,"CGGG":2924},"survival_at_p4_0_20_exact_min_quad_window":0.002417851639229262,"survival_at_p4_0_20_prefix_collision":8.61820666109697e-24,"max_unblanked_p4_for_90pct_essential_survival_on_prefix":0.0004426,"max_unblanked_p4_for_90pct_essential_survival_on_min_4base":0.0038946},"GGG":{"essential_prefix_tokens":775,"genome_prefix_tokens":14638,"essential_orfs_containing_prefix":217,"essential_quad_windows_by_4th_base":{"GGGU":71,"GGGC":324,"GGGA":196,"GGGG":184},"genome_quad_windows_by_4th_base":{"GGGU":1674,"GGGC":5889,"GGGA":3887,"GGGG":3188},"survival_at_p4_0_20_exact_min_quad_window":1.31640364585697e-07,"survival_at_p4_0_20_prefix_collision":7.847655298076078e-76,"max_unblanked_p4_for_90pct_essential_survival_on_prefix":0.0001359,"max_unblanked_p4_for_90pct_essential_survival_on_min_4base":0.0014829}},"genome_summary":{"total_fasta_records":4318,"valid_protein_coding_orfs":4300,"pseudogenes_excluded":18,"essential_protein_coding_orfs":290,"total_inframe_codon_tokens_genome":1334336,"total_inframe_codon_tokens_essential":104294,"median_essential_orf_codons":315.0,"max_essential_orf_codons":1487,"slippery_4base_windows_genome":48668,"slippery_4base_windows_essential":3437},"syn61":{"recoded_triplets":["UCG","UCA","UAG"],"genome_wide_codons_removed":21565,"essential_proteome_codons_removed":1120,"essential_orfs_with_recoded_codons":228,"essential_orfs_total":290,"essential_orfs_affected_pct":78.62},"pdb_summary":{"n_structures_total":16,"n_quadruplet_frameshift":10,"n_triplet_controls":6,"n_structures_with_chemical_traps":12,"n_paromomycin_trapped":8,"n_8nt_extended_loop_detected":5,"P32_P38_neck_width_A":{"quadruplet_mean":18.202,"quadruplet_sd":0.617,"quadruplet_n":8,"triplet_mean":17.54,"triplet_sd":0.352,"triplet_n":6,"mannwhitney_p":0.04262},"max_loop_P_span_A_full_loops":{"quadruplet_mean":20.256,"quadruplet_sd":1.486,"quadruplet_n":8,"triplet_mean":18.35,"triplet_sd":0.414,"triplet_n":6,"mannwhitney_p":0.03277},"asite_monitoring_latch_A1492_G530_min_A":{"quadruplet_mean":3.273,"quadruplet_sd":0.906,"triplet_mean":2.899,"triplet_sd":0.207,"mannwhitney_p":0.48182},"matched_paromomycin_control_4L47_vs_4LFZ":{"4L47_plus_PAR_latch_min_A":3.015,"4LFZ_minus_PAR_latch_min_A":2.924,"4L47_plus_PAR_P32_P38_A":18.646,"4LFZ_minus_PAR_P32_P38_A":18.645,"4L47_plus_PAR_dc_to_tRNA_A":2.986,"4LFZ_minus_PAR_dc_to_tRNA_A":3.56}},"pdb_structures":[{"pdb_id":"2UXB","group":"quadruplet_frameshift","site":"A-site","codon":"ACCU","res":3.1,"loop_nt":5,"p32_38":null,"max_p":15.352,"latch":2.843,"par":true,"traps":["PAR"]},{"pdb_id":"2UXD","group":"quadruplet_frameshift","site":"A-site","codon":"ACCU","res":3.2,"loop_nt":6,"p32_38":null,"max_p":14.877,"latch":2.707,"par":true,"traps":["PAR"]},{"pdb_id":"4L47","group":"quadruplet_frameshift","site":"A-site","codon":"CCCU","res":3.22,"loop_nt":8,"p32_38":18.646,"max_p":21.309,"latch":3.015,"par":true,"traps":["PAR","PPU"]},{"pdb_id":"4LFZ","group":"quadruplet_frameshift","site":"A-site","codon":"CCCU","res":3.92,"loop_nt":8,"p32_38":18.645,"max_p":21.309,"latch":2.924,"par":false,"traps":["PPU"]},{"pdb_id":"4L71","group":"quadruplet_frameshift","site":"A-site","codon":"CCCA","res":3.9,"loop_nt":8,"p32_38":18.644,"max_p":21.31,"latch":2.94,"par":true,"traps":["PAR","PPU"]},{"pdb_id":"4LEL","group":"quadruplet_frameshift","site":"A-site","codon":"CCGG","res":3.9,"loop_nt":8,"p32_38":18.341,"max_p":20.848,"latch":2.84,"par":true,"traps":["PAR","PPU"]},{"pdb_id":"1VVJ","group":"quadruplet_frameshift","site":"A-site","codon":"CCCG","res":3.44,"loop_nt":8,"p32_38":18.647,"max_p":21.31,"latch":2.897,"par":true,"traps":["PAR","PPU"]},{"pdb_id":"6NDK","group":"quadruplet_frameshift","site":"A-site","codon":"CCCU","res":3.64,"loop_nt":7,"p32_38":17.866,"max_p":19.869,"latch":3.734,"par":false,"traps":["PPU"]},{"pdb_id":"7K53","group":"quadruplet_frameshift","site":"A-site","codon":"CCCA","res":3.2,"loop_nt":7,"p32_38":17.909,"max_p":18.655,"latch":5.558,"par":false,"traps":[]},{"pdb_id":"8UX8","group":"quadruplet_frameshift","site":"P-site","codon":"CCCC","res":3.6,"loop_nt":7,"p32_38":16.915,"max_p":17.435,"latch":10.461,"par":false,"traps":[]},{"pdb_id":"7K00","group":"triplet_control","site":"A-site","codon":"triplet","res":1.98,"loop_nt":7,"p32_38":17.687,"max_p":18.604,"latch":2.789,"par":true,"traps":["PAR"]},{"pdb_id":"8B0X","group":"triplet_control","site":"P-site","codon":"triplet","res":1.55,"loop_nt":7,"p32_38":16.998,"max_p":17.975,"latch":12.347,"par":false,"traps":[]},{"pdb_id":"5IBB","group":"triplet_control","site":"A-site","codon":"UUC","res":2.96,"loop_nt":7,"p32_38":17.352,"max_p":18.193,"latch":2.771,"par":false,"traps":[]},{"pdb_id":"4V5D","group":"triplet_control","site":"A-site","codon":"UUC","res":3.5,"loop_nt":7,"p32_38":17.635,"max_p":18.057,"latch":3.138,"par":true,"traps":["PAR"]},{"pdb_id":"7K51","group":"triplet_control","site":"P-site","codon":"CCA","res":3.5,"loop_nt":7,"p32_38":17.52,"max_p":18.198,"latch":7.121,"par":false,"traps":["GCP"]},{"pdb_id":"7K52","group":"triplet_control","site":"P-site","codon":"CCA","res":3.4,"loop_nt":7,"p32_38":18.049,"max_p":19.071,"latch":7.573,"par":false,"traps":["GCP"]}],"natural_codes":[{"ncbi_id":1,"name":"Standard","n_stop_codons":3,"sense_synonymous_edges":134,"exact_sense_isoperimetric_ceiling":138,"sense_isoperimetric_optimality_pct":97.101,"all_label_synonymous_edges":138,"exact_all_label_isoperimetric_ceiling":144,"all_label_isoperimetric_optimality_pct":95.833,"polar_requirement_rayleigh":5.30404,"mean_squared_sense_mutation_pr_load":5.19357},{"ncbi_id":2,"name":"Vertebrate Mitochondrial","n_stop_codons":4,"sense_synonymous_edges":128,"exact_sense_isoperimetric_ceiling":132,"sense_isoperimetric_optimality_pct":96.97,"all_label_synonymous_edges":132,"exact_all_label_isoperimetric_ceiling":144,"all_label_isoperimetric_optimality_pct":91.667,"polar_requirement_rayleigh":5.26254,"mean_squared_sense_mutation_pr_load":5.17354},{"ncbi_id":3,"name":"Yeast Mitochondrial","n_stop_codons":2,"sense_synonymous_edges":130,"exact_sense_isoperimetric_ceiling":142,"sense_isoperimetric_optimality_pct":91.549,"all_label_synonymous_edges":132,"exact_all_label_isoperimetric_ceiling":144,"all_label_isoperimetric_optimality_pct":91.667,"polar_requirement_rayleigh":5.44163,"mean_squared_sense_mutation_pr_load":4.90125},{"ncbi_id":4,"name":"Mold Mitochondrial; Protozoan Mitochondrial; Coelenterate\n Mitochondrial; Mycoplasma; Spiroplasma","n_stop_codons":2,"sense_synonymous_edges":136,"exact_sense_isoperimetric_ceiling":140,"sense_isoperimetric_optimality_pct":97.143,"all_label_synonymous_edges":138,"exact_all_label_isoperimetric_ceiling":142,"all_label_isoperimetric_optimality_pct":97.183,"polar_requirement_rayleigh":5.28929,"mean_squared_sense_mutation_pr_load":5.20044},{"ncbi_id":5,"name":"Invertebrate Mitochondrial","n_stop_codons":2,"sense_synonymous_edges":138,"exact_sense_isoperimetric_ceiling":146,"sense_isoperimetric_optimality_pct":94.521,"all_label_synonymous_edges":140,"exact_all_label_isoperimetric_ceiling":148,"all_label_isoperimetric_optimality_pct":94.595,"polar_requirement_rayleigh":5.25725,"mean_squared_sense_mutation_pr_load":4.9997},{"ncbi_id":6,"name":"Ciliate Nuclear; Dasycladacean Nuclear; Hexamita Nuclear","n_stop_codons":1,"sense_synonymous_edges":140,"exact_sense_isoperimetric_ceiling":148,"sense_isoperimetric_optimality_pct":94.595,"all_label_synonymous_edges":140,"exact_all_label_isoperimetric_ceiling":148,"all_label_isoperimetric_optimality_pct":94.595,"polar_requirement_rayleigh":5.29678,"mean_squared_sense_mutation_pr_load":5.31595},{"ncbi_id":9,"name":"Echinoderm Mitochondrial; Flatworm Mitochondrial","n_stop_codons":2,"sense_synonymous_edges":142,"exact_sense_isoperimetric_ceiling":150,"sense_isoperimetric_optimality_pct":94.667,"all_label_synonymous_edges":144,"exact_all_label_isoperimetric_ceiling":152,"all_label_isoperimetric_optimality_pct":94.737,"polar_requirement_rayleigh":5.25235,"mean_squared_sense_mutation_pr_load":5.01815},{"ncbi_id":10,"name":"Euplotid Nuclear","n_stop_codons":2,"sense_synonymous_edges":138,"exact_sense_isoperimetric_ceiling":142,"sense_isoperimetric_optimality_pct":97.183,"all_label_synonymous_edges":140,"exact_all_label_isoperimetric_ceiling":144,"all_label_isoperimetric_optimality_pct":97.222,"polar_requirement_rayleigh":5.29952,"mean_squared_sense_mutation_pr_load":5.2397},{"ncbi_id":11,"name":"Bacterial, Archaeal and Plant Plastid","n_stop_codons":3,"sense_synonymous_edges":134,"exact_sense_isoperimetric_ceiling":138,"sense_isoperimetric_optimality_pct":97.101,"all_label_synonymous_edges":138,"exact_all_label_isoperimetric_ceiling":144,"all_label_isoperimetric_optimality_pct":95.833,"polar_requirement_rayleigh":5.30404,"mean_squared_sense_mutation_pr_load":5.19357},{"ncbi_id":12,"name":"Alternative Yeast Nuclear","n_stop_codons":3,"sense_synonymous_edges":126,"exact_sense_isoperimetric_ceiling":140,"sense_isoperimetric_optimality_pct":90.0,"all_label_synonymous_edges":130,"exact_all_label_isoperimetric_ceiling":146,"all_label_isoperimetric_optimality_pct":89.041,"polar_requirement_rayleigh":5.43365,"mean_squared_sense_mutation_pr_load":5.21335},{"ncbi_id":13,"name":"Ascidian Mitochondrial","n_stop_codons":2,"sense_synonymous_edges":134,"exact_sense_isoperimetric_ceiling":138,"sense_isoperimetric_optimality_pct":97.101,"all_label_synonymous_edges":136,"exact_all_label_isoperimetric_ceiling":140,"all_label_isoperimetric_optimality_pct":97.143,"polar_requirement_rayleigh":5.25608,"mean_squared_sense_mutation_pr_load":5.01387},{"ncbi_id":14,"name":"Alternative Flatworm Mitochondrial","n_stop_codons":1,"sense_synonymous_edges":146,"exact_sense_isoperimetric_ceiling":154,"sense_isoperimetric_optimality_pct":94.805,"all_label_synonymous_edges":146,"exact_all_label_isoperimetric_ceiling":154,"all_label_isoperimetric_optimality_pct":94.805,"polar_requirement_rayleigh":5.32045,"mean_squared_sense_mutation_pr_load":5.18434},{"ncbi_id":15,"name":"Blepharisma Macronuclear","n_stop_codons":2,"sense_synonymous_edges":136,"exact_sense_isoperimetric_ceiling":142,"sense_isoperimetric_optimality_pct":95.775,"all_label_synonymous_edges":138,"exact_all_label_isoperimetric_ceiling":144,"all_label_isoperimetric_optimality_pct":95.833,"polar_requirement_rayleigh":5.31507,"mean_squared_sense_mutation_pr_load":5.2779},{"ncbi_id":16,"name":"Chlorophycean Mitochondrial","n_stop_codons":2,"sense_synonymous_edges":136,"exact_sense_isoperimetric_ceiling":144,"sense_isoperimetric_optimality_pct":94.444,"all_label_synonymous_edges":138,"exact_all_label_isoperimetric_ceiling":146,"all_label_isoperimetric_optimality_pct":94.521,"polar_requirement_rayleigh":5.39931,"mean_squared_sense_mutation_pr_load":5.43081},{"ncbi_id":21,"name":"Trematode Mitochondrial","n_stop_codons":2,"sense_synonymous_edges":140,"exact_sense_isoperimetric_ceiling":148,"sense_isoperimetric_optimality_pct":94.595,"all_label_synonymous_edges":142,"exact_all_label_isoperimetric_ceiling":150,"all_label_isoperimetric_optimality_pct":94.667,"polar_requirement_rayleigh":5.25895,"mean_squared_sense_mutation_pr_load":4.99247},{"ncbi_id":22,"name":"Scenedesmus obliquus Mitochondrial","n_stop_codons":3,"sense_synonymous_edges":130,"exact_sense_isoperimetric_ceiling":140,"sense_isoperimetric_optimality_pct":92.857,"all_label_synonymous_edges":136,"exact_all_label_isoperimetric_ceiling":146,"all_label_isoperimetric_optimality_pct":93.151,"polar_requirement_rayleigh":5.39288,"mean_squared_sense_mutation_pr_load":5.54212},{"ncbi_id":23,"name":"Thraustochytrium Mitochondrial","n_stop_codons":4,"sense_synonymous_edges":130,"exact_sense_isoperimetric_ceiling":134,"sense_isoperimetric_optimality_pct":97.015,"all_label_synonymous_edges":138,"exact_all_label_isoperimetric_ceiling":146,"all_label_isoperimetric_optimality_pct":94.521,"polar_requirement_rayleigh":5.46051,"mean_squared_sense_mutation_pr_load":5.30719},{"ncbi_id":24,"name":"Rhabdopleuridae Mitochondrial","n_stop_codons":2,"sense_synonymous_edges":136,"exact_sense_isoperimetric_ceiling":144,"sense_isoperimetric_optimality_pct":94.444,"all_label_synonymous_edges":138,"exact_all_label_isoperimetric_ceiling":146,"all_label_isoperimetric_optimality_pct":94.521,"polar_requirement_rayleigh":5.32611,"mean_squared_sense_mutation_pr_load":5.26554},{"ncbi_id":25,"name":"Candidate Division SR1 and Gracilibacteria","n_stop_codons":2,"sense_synonymous_edges":136,"exact_sense_isoperimetric_ceiling":140,"sense_isoperimetric_optimality_pct":97.143,"all_label_synonymous_edges":138,"exact_all_label_isoperimetric_ceiling":142,"all_label_isoperimetric_optimality_pct":97.183,"polar_requirement_rayleigh":5.33032,"mean_squared_sense_mutation_pr_load":5.18251},{"ncbi_id":26,"name":"Pachysolen tannophilus Nuclear","n_stop_codons":3,"sense_synonymous_edges":126,"exact_sense_isoperimetric_ceiling":136,"sense_isoperimetric_optimality_pct":92.647,"all_label_synonymous_edges":130,"exact_all_label_isoperimetric_ceiling":142,"all_label_isoperimetric_optimality_pct":91.549,"polar_requirement_rayleigh":5.39433,"mean_squared_sense_mutation_pr_load":5.17361},{"ncbi_id":27,"name":"Karyorelict Nuclear","n_stop_codons":0,"sense_synonymous_edges":142,"exact_sense_isoperimetric_ceiling":150,"sense_isoperimetric_optimality_pct":94.667,"all_label_synonymous_edges":142,"exact_all_label_isoperimetric_ceiling":150,"all_label_isoperimetric_optimality_pct":94.667,"polar_requirement_rayleigh":5.2962,"mean_squared_sense_mutation_pr_load":5.34069},{"ncbi_id":28,"name":"Condylostoma Nuclear","n_stop_codons":0,"sense_synonymous_edges":142,"exact_sense_isoperimetric_ceiling":150,"sense_isoperimetric_optimality_pct":94.667,"all_label_synonymous_edges":142,"exact_all_label_isoperimetric_ceiling":150,"all_label_isoperimetric_optimality_pct":94.667,"polar_requirement_rayleigh":5.2962,"mean_squared_sense_mutation_pr_load":5.34069},{"ncbi_id":29,"name":"Mesodinium Nuclear","n_stop_codons":1,"sense_synonymous_edges":144,"exact_sense_isoperimetric_ceiling":148,"sense_isoperimetric_optimality_pct":97.297,"all_label_synonymous_edges":144,"exact_all_label_isoperimetric_ceiling":148,"all_label_isoperimetric_optimality_pct":97.297,"polar_requirement_rayleigh":5.43282,"mean_squared_sense_mutation_pr_load":5.5224},{"ncbi_id":30,"name":"Peritrich Nuclear","n_stop_codons":1,"sense_synonymous_edges":140,"exact_sense_isoperimetric_ceiling":148,"sense_isoperimetric_optimality_pct":94.595,"all_label_synonymous_edges":140,"exact_all_label_isoperimetric_ceiling":148,"all_label_isoperimetric_optimality_pct":94.595,"polar_requirement_rayleigh":5.62345,"mean_squared_sense_mutation_pr_load":6.55305},{"ncbi_id":31,"name":"Blastocrithidia Nuclear","n_stop_codons":0,"sense_synonymous_edges":142,"exact_sense_isoperimetric_ceiling":150,"sense_isoperimetric_optimality_pct":94.667,"all_label_synonymous_edges":142,"exact_all_label_isoperimetric_ceiling":150,"all_label_isoperimetric_optimality_pct":94.667,"polar_requirement_rayleigh":5.65815,"mean_squared_sense_mutation_pr_load":6.68403},{"ncbi_id":32,"name":"Balanophoraceae Plastid","n_stop_codons":2,"sense_synonymous_edges":136,"exact_sense_isoperimetric_ceiling":140,"sense_isoperimetric_optimality_pct":97.143,"all_label_synonymous_edges":138,"exact_all_label_isoperimetric_ceiling":142,"all_label_isoperimetric_optimality_pct":97.183,"polar_requirement_rayleigh":5.37953,"mean_squared_sense_mutation_pr_load":5.3883},{"ncbi_id":33,"name":"Cephalodiscidae Mitochondrial","n_stop_codons":1,"sense_synonymous_edges":140,"exact_sense_isoperimetric_ceiling":148,"sense_isoperimetric_optimality_pct":94.595,"all_label_synonymous_edges":140,"exact_all_label_isoperimetric_ceiling":148,"all_label_isoperimetric_optimality_pct":94.595,"polar_requirement_rayleigh":5.39072,"mean_squared_sense_mutation_pr_load":5.42796}],"perm_bench":{"n_permutations":10000,"sgc_sense_synonymous_edges":134,"theorem6_deterministic_global_ceiling":138,"random_mean_sense_edges":24.952,"random_sd_sense_edges":6.393,"random_max_sense_edges_in_10k":52,"sgc_sense_edges_z_score":17.06,"empirical_p_edges_ge_sgc":9.999000099990002e-05,"sgc_rayleigh_quotient":5.30404,"random_mean_rayleigh":9.14217,"random_sd_rayleigh":0.48796,"random_min_rayleigh_in_10k":6.97692,"sgc_rayleigh_z_score":-7.87,"empirical_p_rayleigh_le_sgc":9.999000099990002e-05},"crosstalk":{"n_channels":10,"n_matrix_measurements":100,"codons":["AGGG","TAGA","TCGG","GGGG","CCGG","CGTT","AGAA","TACA","CAGG","ACGG"],"qtrnas":["Trp-AGGG","G32-His-TAGA","A32-C38-Ser-TCGG","Gly-GGGG","Pro-CCGG","Arg-CGTT","Lys-AGAA","Tyr-TACA","Gln-CAGG","Thr-ACGG"],"cognate_diag_mean_log10":1.1758,"cognate_diag_min_log10":0.2223,"offtarget_mean_log10":-0.0457,"offtarget_max_log10":0.0294,"mean_per_channel_cognate_specificity_pct":95.976,"min_per_channel_cognate_specificity_pct":86.248,"matrix_log10":[[3.6298,-0.0667,0.0137,-0.0667,0.0278,-0.0693,-0.0068,-0.0137,0.0116,0.019],[-0.0132,3.5486,-0.0122,-0.0682,-0.0175,0.0085,-0.0219,-0.0105,-0.0019,-0.0161],[-0.0584,0.0119,1.5327,-0.0953,0.0294,-0.016,0.0102,-0.0064,0.0174,0.0261],[-0.1277,-0.1319,-0.0153,1.336,-0.1782,-0.1708,-0.0761,-0.0373,-0.1554,-0.0643],[-0.076,-0.0545,-0.0281,-0.1772,0.372,-0.0534,-0.0504,-0.024,-0.0289,-0.0229],[0.0183,0.0227,-0.0466,-0.0211,-0.0174,0.3103,-0.0646,-0.0605,-0.0761,-0.0018],[-0.0489,-0.0117,-0.0193,-0.1271,-0.0744,-0.0619,0.2864,-0.047,-0.0777,-0.0373],[-0.1593,-0.1227,-0.0585,-0.2209,-0.0934,-0.1064,-0.1409,0.2732,-0.1228,-0.0521],[-0.014,-0.0013,-0.0186,-0.1086,-0.0092,-0.0342,-0.0782,-0.0145,0.2468,-0.0051],[-0.0002,-0.013,-0.0134,-0.0441,-0.0218,-0.0519,-0.0205,0.0047,0.0141,0.2223]]},"dms":{"n_genotypes":4176,"n_biological_replicate_readouts":25056,"spearman_hamming_vs_fitness_rho":-0.4615,"spearman_hamming_vs_fitness_p":2.1530283000837884e-219,"n_single_mutants":14,"n_double_mutants_with_both_singles":87,"pairwise_epistasis_mean":-0.042,"pairwise_epistasis_median":-0.0243,"negative_epistasis_pct":78.16,"sign_epistasis_pairs_count":40,"sign_epistasis_pairs_pct":45.98,"by_hamming_distance":{"0":{"n_variants":1,"mean_ln_fitness":0.0,"median_ln_fitness":0.0,"viable_ge_minus0_2_pct":100.0,"near_neutral_ge_minus0_05_pct":100.0},"1":{"n_variants":14,"mean_ln_fitness":-0.0089,"median_ln_fitness":-0.007,"viable_ge_minus0_2_pct":100.0,"near_neutral_ge_minus0_05_pct":100.0},"2":{"n_variants":87,"mean_ln_fitness":-0.0594,"median_ln_fitness":-0.038,"viable_ge_minus0_2_pct":93.1,"near_neutral_ge_minus0_05_pct":58.62},"3":{"n_variants":293,"mean_ln_fitness":-0.1085,"median_ln_fitness":-0.0885,"viable_ge_minus0_2_pct":86.35,"near_neutral_ge_minus0_05_pct":30.38},"4":{"n_variants":645,"mean_ln_fitness":-0.1481,"median_ln_fitness":-0.1382,"viable_ge_minus0_2_pct":72.71,"near_neutral_ge_minus0_05_pct":16.9},"5":{"n_variants":966,"mean_ln_fitness":-0.1933,"median_ln_fitness":-0.1854,"viable_ge_minus0_2_pct":54.87,"near_neutral_ge_minus0_05_pct":11.59},"6":{"n_variants":1012,"mean_ln_fitness":-0.2405,"median_ln_fitness":-0.2357,"viable_ge_minus0_2_pct":40.71,"near_neutral_ge_minus0_05_pct":8.2},"7":{"n_variants":723,"mean_ln_fitness":-0.2729,"median_ln_fitness":-0.2716,"viable_ge_minus0_2_pct":30.43,"near_neutral_ge_minus0_05_pct":6.36},"8":{"n_variants":332,"mean_ln_fitness":-0.3091,"median_ln_fitness":-0.318,"viable_ge_minus0_2_pct":21.39,"near_neutral_ge_minus0_05_pct":5.12},"9":{"n_variants":92,"mean_ln_fitness":-0.35,"median_ln_fitness":-0.3698,"viable_ge_minus0_2_pct":16.3,"near_neutral_ge_minus0_05_pct":5.43},"10":{"n_variants":11,"mean_ln_fitness":-0.3533,"median_ln_fitness":-0.3977,"viable_ge_minus0_2_pct":18.18,"near_neutral_ge_minus0_05_pct":0.0}}},"m5_recoding":{"n_valid_genome_orfs":4300,"n_essential_orfs":290,"aa_sequence_100pct_preserved_verified":true,"genome_wide_inframe_slippery_windows_wt":48668,"genome_wide_inframe_slippery_windows_recoded":0,"genome_wide_min_synonymous_codon_edits":48668,"genome_wide_min_nucleotide_edits":48668,"essential_inframe_slippery_windows_wt":3437,"essential_inframe_slippery_windows_recoded":0,"essential_orfs_with_slippery_windows_wt":290,"essential_orfs_with_slippery_windows_wt_pct":100.0,"essential_min_synonymous_codon_edits":3437,"essential_min_nucleotide_edits":3437,"essential_codons_edited_fraction_pct":3.295,"essential_anyframe_homopolymer4_wt":3903,"essential_anyframe_homopolymer4_after_inframe_recode":1695,"essential_slippery_motif_breakdown_rna":{"AAAA":832,"AAAG":1801,"CCCA":69,"CCCC":32,"CCCU":49,"GGGA":196,"GGGG":184,"UUUC":144,"UUUU":130},"genome_slippery_motif_breakdown_rna":{"AAAA":11843,"AAAG":17295,"CCCA":1712,"CCCC":824,"CCCU":1336,"GGGA":3887,"GGGG":3188,"UUUC":4054,"UUUU":4529},"top_10_slippery_essential_orfs":[{"gene":"rpoC","locus_tag":"b3988","length_codons":1408,"wt_slippery_windows":46,"recoded_slippery_windows":0,"min_synonymous_codon_edits":46},{"gene":"topA","locus_tag":"b1274","length_codons":866,"wt_slippery_windows":41,"recoded_slippery_windows":0,"min_synonymous_codon_edits":41},{"gene":"dnaE","locus_tag":"b0184","length_codons":1161,"wt_slippery_windows":40,"recoded_slippery_windows":0,"min_synonymous_codon_edits":40},{"gene":"ftsK","locus_tag":"b0890","length_codons":1330,"wt_slippery_windows":38,"recoded_slippery_windows":0,"min_synonymous_codon_edits":38},{"gene":"leuS","locus_tag":"b0642","length_codons":861,"wt_slippery_windows":38,"recoded_slippery_windows":0,"min_synonymous_codon_edits":38},{"gene":"polA","locus_tag":"b3863","length_codons":929,"wt_slippery_windows":37,"recoded_slippery_windows":0,"min_synonymous_codon_edits":37},{"gene":"mukB","locus_tag":"b0924","length_codons":1487,"wt_slippery_windows":36,"recoded_slippery_windows":0,"min_synonymous_codon_edits":36},{"gene":"ileS","locus_tag":"b0026","length_codons":939,"wt_slippery_windows":36,"recoded_slippery_windows":0,"min_synonymous_codon_edits":36},{"gene":"rpoB","locus_tag":"b3987","length_codons":1343,"wt_slippery_windows":35,"recoded_slippery_windows":0,"min_synonymous_codon_edits":35},{"gene":"secA","locus_tag":"b0098","length_codons":902,"wt_slippery_windows":35,"recoded_slippery_windows":0,"min_synonymous_codon_edits":35}],"ablation_2x2_essential_proteome_retention":{"1_baseline_WT_motifs_single_checkpoint":{"q_slippery":0.01,"q_regular":0.002,"slippery_motifs_recoded":false,"median_essential_orf_yield_pct":49.313,"mean_essential_orf_yield_pct":49.498,"min_longest_essential_orf_yield_pct":3.813,"essential_orfs_ge_50pct_yield_count":143,"essential_orfs_ge_50pct_yield_pct":49.31,"essential_orfs_ge_75pct_yield_pct":10.34,"log10_joint_290_essential_proteome_weight":-102.693},"2_theorem7_only_synonymous_motif_recoding":{"q_slippery":0.01,"q_regular":0.002,"slippery_motifs_recoded":true,"median_essential_orf_yield_pct":53.226,"mean_essential_orf_yield_pct":53.335,"min_longest_essential_orf_yield_pct":5.095,"essential_orfs_ge_50pct_yield_count":171,"essential_orfs_ge_50pct_yield_pct":58.97,"essential_orfs_ge_75pct_yield_pct":14.48,"log10_joint_290_essential_proteome_weight":-90.679},"3_theorem8_only_twostage_pawl_unrecoded_motifs":{"q_slippery":0.01,"q_regular":0.000408,"slippery_motifs_recoded":false,"median_essential_orf_yield_pct":80.258,"mean_essential_orf_yield_pct":78.065,"min_longest_essential_orf_yield_pct":36.127,"essential_orfs_ge_50pct_yield_count":280,"essential_orfs_ge_50pct_yield_pct":96.55,"essential_orfs_ge_75pct_yield_pct":69.31,"log10_joint_290_essential_proteome_weight":-32.876},"4_combined_theorem7_recoding_plus_theorem8_pawl":{"q_slippery":0.01,"q_regular":0.000408,"slippery_motifs_recoded":true,"median_essential_orf_yield_pct":87.937,"mean_essential_orf_yield_pct":86.746,"min_longest_essential_orf_yield_pct":54.508,"essential_orfs_ge_50pct_yield_count":290,"essential_orfs_ge_50pct_yield_pct":100.0,"essential_orfs_ge_75pct_yield_pct":90.69,"log10_joint_290_essential_proteome_weight":-18.484}}},"m5_neck":{"n_active_libraries_analyzed":37,"mean_32x38_pairwise_interaction_variance_pct":11.64,"mean_total_loop_epistasis_variance_pct":62.77,"sign_epistasis_32_38_at_A37_count":152,"sign_epistasis_32_38_at_A37_tested":333,"sign_epistasis_32_38_at_A37_pct":45.65,"canonical_Y32_R38_neck_mean_enrichment":-1.216,"non_Y32_R38_neck_mean_enrichment":-1.0727,"non_watson_crick_32_38_mean_enrichment":-1.0153,"watson_crick_32_38_mean_enrichment":-1.3884,"mannwhitney_nonWC_gt_WC_32_38_p":7.198985674558721e-05,"mannwhitney_Y32_R38_gt_other_p":0.9449031430524434,"ranked_16_neck_32_38_pairs":[{"pair_32_38":"CU","mean_log_enrichment":-0.5949,"n_obs":148},{"pair_32_38":"AC","mean_log_enrichment":-0.6196,"n_obs":148},{"pair_32_38":"CC","mean_log_enrichment":-0.6896,"n_obs":148},{"pair_32_38":"AA","mean_log_enrichment":-0.7126,"n_obs":148},{"pair_32_38":"CA","mean_log_enrichment":-0.7173,"n_obs":148},{"pair_32_38":"UC","mean_log_enrichment":-0.8969,"n_obs":148},{"pair_32_38":"UA","mean_log_enrichment":-1.0885,"n_obs":148},{"pair_32_38":"GA","mean_log_enrichment":-1.1111,"n_obs":148},{"pair_32_38":"GU","mean_log_enrichment":-1.1664,"n_obs":148},{"pair_32_38":"UU","mean_log_enrichment":-1.2975,"n_obs":148},{"pair_32_38":"AU","mean_log_enrichment":-1.376,"n_obs":148},{"pair_32_38":"AG","mean_log_enrichment":-1.3837,"n_obs":148},{"pair_32_38":"UG","mean_log_enrichment":-1.436,"n_obs":148},{"pair_32_38":"GC","mean_log_enrichment":-1.4668,"n_obs":148},{"pair_32_38":"GG","mean_log_enrichment":-1.5579,"n_obs":148},{"pair_32_38":"CG","mean_log_enrichment":-1.6222,"n_obs":148}]},"m5_pawl":{"n_structures_with_16S_C1397_A1503_pawl":16,"n_structures_with_EFG_bound":2,"C1397_A1503_unrotated_7K00_A":27.578,"C1397_A1503_mid_transloc_7K51_A":28.246,"C1397_A1503_post_transloc_7K52_A":29.631,"C1397_A1503_plus1_frameshift_7K53_A":29.493,"N32_N38_C1p_width_A":{"quadruplet_mean":11.275,"quadruplet_sd":0.953,"triplet_mean":10.94,"triplet_sd":0.335,"mannwhitney_p":0.7458},"structures":[{"pdb_id":"2UXB","group":"quadruplet_frameshift","codon":"ACCU","d_16S_C1397_A1503_C1p_A":28.549,"neck_32_38_identity":null,"d_tRNA_N32_N38_C1p_A":null,"d_tRNA_N32_N38_base_min_A":null,"efg_present":false,"efg_domainIV_to_C1397_min_A":null},{"pdb_id":"2UXD","group":"quadruplet_frameshift","codon":"ACCU","d_16S_C1397_A1503_C1p_A":28.657,"neck_32_38_identity":null,"d_tRNA_N32_N38_C1p_A":null,"d_tRNA_N32_N38_base_min_A":null,"efg_present":false,"efg_domainIV_to_C1397_min_A":null},{"pdb_id":"4L47","group":"quadruplet_frameshift","codon":"CCCU","d_16S_C1397_A1503_C1p_A":27.654,"neck_32_38_identity":"U32-A38","d_tRNA_N32_N38_C1p_A":10.939,"d_tRNA_N32_N38_base_min_A":3.643,"efg_present":false,"efg_domainIV_to_C1397_min_A":null},{"pdb_id":"4LFZ","group":"quadruplet_frameshift","codon":"CCCU","d_16S_C1397_A1503_C1p_A":27.74,"neck_32_38_identity":"U32-A38","d_tRNA_N32_N38_C1p_A":10.939,"d_tRNA_N32_N38_base_min_A":3.643,"efg_present":false,"efg_domainIV_to_C1397_min_A":null},{"pdb_id":"4L71","group":"quadruplet_frameshift","codon":"CCCA","d_16S_C1397_A1503_C1p_A":27.63,"neck_32_38_identity":"U32-A38","d_tRNA_N32_N38_C1p_A":10.939,"d_tRNA_N32_N38_base_min_A":3.644,"efg_present":false,"efg_domainIV_to_C1397_min_A":null},{"pdb_id":"4LEL","group":"quadruplet_frameshift","codon":"CCGG","d_16S_C1397_A1503_C1p_A":27.953,"neck_32_38_identity":"U32-A38","d_tRNA_N32_N38_C1p_A":10.6,"d_tRNA_N32_N38_base_min_A":3.284,"efg_present":false,"efg_domainIV_to_C1397_min_A":null},{"pdb_id":"1VVJ","group":"quadruplet_frameshift","codon":"CCCG","d_16S_C1397_A1503_C1p_A":28.147,"neck_32_38_identity":"U32-A38","d_tRNA_N32_N38_C1p_A":10.94,"d_tRNA_N32_N38_base_min_A":3.645,"efg_present":false,"efg_domainIV_to_C1397_min_A":null},{"pdb_id":"6NDK","group":"quadruplet_frameshift","codon":"CCCU","d_16S_C1397_A1503_C1p_A":27.422,"neck_32_38_identity":"U32-A38","d_tRNA_N32_N38_C1p_A":13.575,"d_tRNA_N32_N38_base_min_A":3.176,"efg_present":false,"efg_domainIV_to_C1397_min_A":null},{"pdb_id":"7K53","group":"quadruplet_frameshift","codon":"CCCA","d_16S_C1397_A1503_C1p_A":29.493,"neck_32_38_identity":"U32-A38","d_tRNA_N32_N38_C1p_A":11.38,"d_tRNA_N32_N38_base_min_A":3.07,"efg_present":false,"efg_domainIV_to_C1397_min_A":null},{"pdb_id":"8UX8","group":"quadruplet_frameshift","codon":"CCCC","d_16S_C1397_A1503_C1p_A":28.627,"neck_32_38_identity":"A32-U38","d_tRNA_N32_N38_C1p_A":10.886,"d_tRNA_N32_N38_base_min_A":3.42,"efg_present":false,"efg_domainIV_to_C1397_min_A":null},{"pdb_id":"7K00","group":"triplet_control","codon":"triplet","d_16S_C1397_A1503_C1p_A":27.578,"neck_32_38_identity":"C32-A38","d_tRNA_N32_N38_C1p_A":10.68,"d_tRNA_N32_N38_base_min_A":3.202,"efg_present":false,"efg_domainIV_to_C1397_min_A":null},{"pdb_id":"8B0X","group":"triplet_control","codon":"triplet","d_16S_C1397_A1503_C1p_A":28.598,"neck_32_38_identity":"C32-A38","d_tRNA_N32_N38_C1p_A":11.133,"d_tRNA_N32_N38_base_min_A":2.912,"efg_present":false,"efg_domainIV_to_C1397_min_A":null},{"pdb_id":"5IBB","group":"triplet_control","codon":"UUC","d_16S_C1397_A1503_C1p_A":28.403,"neck_32_38_identity":"C32-A38","d_tRNA_N32_N38_C1p_A":11.106,"d_tRNA_N32_N38_base_min_A":2.996,"efg_present":false,"efg_domainIV_to_C1397_min_A":null},{"pdb_id":"4V5D","group":"triplet_control","codon":"UUC","d_16S_C1397_A1503_C1p_A":29.987,"neck_32_38_identity":"U32-A38","d_tRNA_N32_N38_C1p_A":10.446,"d_tRNA_N32_N38_base_min_A":3.199,"efg_present":false,"efg_domainIV_to_C1397_min_A":null},{"pdb_id":"7K51","group":"triplet_control","codon":"CCA","d_16S_C1397_A1503_C1p_A":28.246,"neck_32_38_identity":"U32-A38","d_tRNA_N32_N38_C1p_A":10.905,"d_tRNA_N32_N38_base_min_A":2.924,"efg_present":true,"efg_domainIV_to_C1397_min_A":14.183},{"pdb_id":"7K52","group":"triplet_control","codon":"CCA","d_16S_C1397_A1503_C1p_A":29.631,"neck_32_38_identity":"U32-A38","d_tRNA_N32_N38_C1p_A":11.367,"d_tRNA_N32_N38_base_min_A":3.282,"efg_present":true,"efg_domainIV_to_C1397_min_A":14.943}]}};
+
+function showTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function initExplorer() {
+  const sel = document.getElementById('sel_pref');
+  Object.keys(DATA.focal_prefixes).forEach(p => {
+    const opt = document.createElement('option');
+    opt.value = p;
+    const m = DATA.focal_prefixes[p].essential_prefix_tokens;
+    opt.textContent = p + ' (essential prefix tokens M = ' + m + ')';
+    if (p === 'AGG') opt.selected = true;
+    sel.appendChild(opt);
+  });
+  renderCodesTable();
+  renderPdbTable();
+  renderCrosstalk();
+  updateSim();
+  updatePawl();
+}
+
+function updatePawl() {
+  const dl = Math.pow(10, parseFloat(document.getElementById('sl_dl').value));
+  const dp = Math.pow(10, parseFloat(document.getElementById('sl_dp').value));
+  const recoded = document.getElementById('chk_syn_recode').checked;
+  document.getElementById('lbl_dl').textContent = dl.toFixed(4);
+  document.getElementById('lbl_dp').textContent = dp.toFixed(4);
+
+  const qRect = dl * dp;
+  const qRecyc = (dl * dp) / (1.0 - dl * (1.0 - dp));
+  const qHi = 0.01;
+  const yMukB = recoded ? Math.pow(1 - qRecyc, 1487) : Math.pow(1 - qHi, 36) * Math.pow(1 - qRecyc, 1487 - 36);
+  const yMed = recoded ? Math.pow(1 - qRecyc, 315) : Math.pow(1 - qHi, 11) * Math.pow(1 - qRecyc, 315 - 11);
+
+  document.getElementById('pawl_readout').innerHTML =
+    '<div><strong>Markov-Recycle Slippage q<sub>recycle</sub>:</strong> ' + qRecyc.toExponential(3) + ' /codon ' + (qRecyc < 5e-4 ? '<span class="badge b-trip">&lt; 5e-4 Target Met</span>' : '<span class="badge b-trap">&ge; 5e-4 Drift</span>') + '</div>' +
+    '<div><strong>Feed-Forward Rectified q<sub>rectify</sub>:</strong> ' + qRect.toExponential(3) + ' /codon</div>' +
+    '<div><strong>Median Essential ORF (315 cod.) Retention:</strong> ' + (100 * yMed).toFixed(2) + '%</div>' +
+    '<div><strong>Longest Essential ORF (mukB, 1,487 cod.) Retention:</strong> ' + (100 * yMukB).toFixed(2) + '%</div>' +
+    '<div><strong>32x38 Neck Sign Epistasis (PMC9094753):</strong> ' + DATA.m5_neck.sign_epistasis_32_38_at_A37_pct.toFixed(1) + '% (Non-WC &gt; WC p = ' + DATA.m5_neck.mannwhitney_nonWC_gt_WC_32_38_p.toExponential(2) + ')</div>';
+
+  const tb = document.querySelector('#tbl_slip tbody');
+  tb.innerHTML = '';
+  DATA.m5_recoding.top_10_slippery_essential_orfs.forEach(g => {
+    const yGene = recoded
+      ? Math.pow(1 - qRecyc, g.length_codons)
+      : Math.pow(1 - qHi, g.wt_slippery_windows) * Math.pow(1 - qRecyc, g.length_codons - g.wt_slippery_windows);
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><strong>' + g.gene + '</strong></td>' +
+      '<td>' + g.locus_tag + '</td>' +
+      '<td>' + g.length_codons + '</td>' +
+      '<td>' + g.wt_slippery_windows + '</td>' +
+      '<td><strong>0</strong></td>' +
+      '<td>' + g.min_synonymous_codon_edits + '</td>' +
+      '<td><strong>' + (100 * yGene).toFixed(2) + '%</strong></td>';
+    tb.appendChild(tr);
+  });
+}
+
+function updateSim() {
+  const b = parseInt(document.getElementById('sl_b').value, 10);
+  const p4 = parseFloat(document.getElementById('sl_p4').value);
+  const K = parseInt(document.getElementById('sl_K').value, 10);
+  const eps = Math.pow(10, parseFloat(document.getElementById('sl_eps').value));
+  const q = Math.pow(10, parseFloat(document.getElementById('sl_q').value));
+  const pref = document.getElementById('sel_pref').value;
+
+  document.getElementById('lbl_b').textContent = b;
+  document.getElementById('lbl_p4').textContent = p4.toFixed(2);
+  document.getElementById('lbl_K').textContent = K;
+  document.getElementById('lbl_eps').textContent = eps.toExponential(2);
+  document.getElementById('lbl_q').textContent = q.toExponential(2);
+
+  const n3 = 64 - b;
+  const n4Cap = 4 * b;
+  const fInfo = DATA.focal_prefixes[pref];
+  const mPref = fInfo.essential_prefix_tokens;
+  const qMap = fInfo.essential_quad_windows_by_4th_base;
+  const minQuad = Math.min(...Object.values(qMap));
+
+  const yTarget = Math.pow(p4, K);
+  const sUnblanked4 = Math.pow(1 - p4, minQuad);
+  const sOrth4 = Math.pow(1 - eps * p4, minQuad);
+  const lMax50 = (1.0 - 0.5) / (0.5 * q);
+
+  document.getElementById('sim_readout').innerHTML =
+    '<div><strong>Kraft-McMillan Capacity:</strong> ' + n3 + ' triplets + up to <strong>' + n4Cap + '</strong> collision-free quadruplets (4*' + n3 + ' + ' + n4Cap + ' = 256)</div>' +
+    '<div><strong>Target ' + K + '-ncAA Full-Length Yield:</strong> ' + (100 * yTarget).toFixed(2) + '%</div>' +
+    '<div><strong>Best 4-Base Window (' + pref + 'N) Essential Collisions:</strong> M = ' + minQuad + ' (3-base prefix M = ' + mPref + ')</div>' +
+    '<div><strong>WT Unblanked Host Survival:</strong> ' + (100 * sUnblanked4).toExponential(3) + '%</div>' +
+    '<div><strong>Orthogonal Ribosome (ribo-Q) Host Survival:</strong> ' + (100 * sOrth4).toFixed(3) + '%</div>' +
+    '<div><strong>Blanked Prefix Survival (M = 0, e.g. Syn61):</strong> 100.000%</div>' +
+    '<div><strong>Theorem 5 Viable ORF Cap (Y &ge; 50%):</strong> L<sub>max</sub> &le; ' + Math.round(lMax50) + ' codons (median E. coli essential ORF = 307 codons)</div>';
+
+  drawParetoCanvas(K, minQuad, eps, p4);
+}
+
+function drawParetoCanvas(K, M, eps, p4Cur) {
+  const cv = document.getElementById('cv_pareto');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  const padL = 62, padR = 26, padT = 34, padB = 46;
+  const pw = W - padL - padR, ph = H - padT - padB;
+
+  ctx.strokeStyle = '#aeb6bf';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(padL, padT);
+  ctx.lineTo(padL, padT + ph);
+  ctx.lineTo(padL + pw, padT + ph);
+  ctx.stroke();
+
+  ctx.fillStyle = '#154360';
+  ctx.font = 'bold 13px sans-serif';
+  ctx.fillText('Target K-Site Yield vs Essential-Proteome Survival (M = ' + M + ', K = ' + K + ')', padL, 20);
+  ctx.font = '12px sans-serif';
+  ctx.fillText('Target Full-Length Yield Y_K (%)', padL + pw / 2 - 80, H - 10);
+
+  for (let t = 0; t <= 100; t += 20) {
+    const x = padL + (t / 100) * pw;
+    const y = padT + ph - (t / 100) * ph;
+    ctx.fillStyle = '#566573';
+    ctx.font = '11px sans-serif';
+    ctx.fillText(t + '%', x - 10, padT + ph + 18);
+    ctx.fillText(t + '%', 18, y + 4);
+    ctx.strokeStyle = '#ebedef';
+    ctx.beginPath();
+    ctx.moveTo(padL, y);
+    ctx.lineTo(padL + pw, y);
+    ctx.stroke();
+  }
+
+  // Unblanked curve
+  ctx.strokeStyle = '#c0392b';
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  for (let i = 0; i <= 200; i++) {
+    const p = i / 200;
+    const yk = Math.pow(p, K);
+    const sh = Math.pow(1 - p, Math.max(1, M));
+    const px = padL + yk * pw;
+    const py = padT + ph - sh * ph;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+
+  // Orthogonal ribosome curve
+  ctx.strokeStyle = '#148f77';
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  for (let i = 0; i <= 200; i++) {
+    const p = i / 200;
+    const yk = Math.pow(p, K);
+    const sh = Math.pow(1 - eps * p, Math.max(1, M));
+    const px = padL + yk * pw;
+    const py = padT + ph - sh * ph;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+
+  // Syn61 blanked horizontal line S = 100%
+  ctx.strokeStyle = '#154360';
+  ctx.setLineDash([6, 4]);
+  ctx.beginPath();
+  ctx.moveTo(padL, padT);
+  ctx.lineTo(padL + pw, padT);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Current operating point markers
+  const yCur = Math.pow(p4Cur, K);
+  const sUnCur = Math.pow(1 - p4Cur, Math.max(1, M));
+  const sOrCur = Math.pow(1 - eps * p4Cur, Math.max(1, M));
+  [ [sUnCur, '#c0392b'], [sOrCur, '#148f77'] ].forEach(([sv, col]) => {
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.arc(padL + yCur * pw, padT + ph - sv * ph, 5.5, 0, 2 * Math.PI);
+    ctx.fill();
+  });
+
+  // Legend
+  ctx.font = '11.5px sans-serif';
+  ctx.fillStyle = '#c0392b'; ctx.fillText('— WT Unblanked Wall', padL + pw - 210, padT + 26);
+  ctx.fillStyle = '#148f77'; ctx.fillText('— Orthogonal Ribosome (ribo-Q)', padL + pw - 210, padT + 44);
+  ctx.fillStyle = '#154360'; ctx.fillText('-- Blanked Prefix (Syn61, M=0)', padL + pw - 210, padT + 62);
+}
+
+function renderCodesTable() {
+  const tb = document.querySelector('#tbl_codes tbody');
+  tb.innerHTML = '';
+  DATA.natural_codes.forEach(c => {
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><strong>' + c.ncbi_id + '</strong></td>' +
+      '<td>' + c.name + '</td>' +
+      '<td>' + c.n_stop_codons + '</td>' +
+      '<td>' + c.sense_synonymous_edges + ' / 576</td>' +
+      '<td>' + c.exact_sense_isoperimetric_ceiling + '</td>' +
+      '<td><strong>' + c.sense_isoperimetric_optimality_pct.toFixed(2) + '%</strong></td>' +
+      '<td>' + c.polar_requirement_rayleigh.toFixed(4) + '</td>';
+    tb.appendChild(tr);
+  });
+}
+
+function renderPdbTable() {
+  const noPar = document.getElementById('chk_nopar').checked;
+  const tb = document.querySelector('#tbl_pdb tbody');
+  tb.innerHTML = '';
+  DATA.pdb_structures.filter(s => !noPar || !s.par).forEach(s => {
+    const clsBadge = s.group === 'quadruplet_frameshift'
+      ? '<span class="badge b-quad">Quad / +1 FS</span>'
+      : '<span class="badge b-trip">Triplet Ctrl</span>';
+    const trapTxt = s.traps.length
+      ? s.traps.map(t => '<span class="badge b-trap">' + t + '</span>').join(' ')
+      : 'None';
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><strong>' + s.pdb_id + '</strong></td>' +
+      '<td>' + clsBadge + '</td>' +
+      '<td>' + s.site + '</td>' +
+      '<td>' + s.codon + '</td>' +
+      '<td>' + s.loop_nt + '</td>' +
+      '<td>' + (s.p32_38 !== null ? s.p32_38.toFixed(2) : '—') + '</td>' +
+      '<td><strong>' + (s.max_p !== null ? s.max_p.toFixed(2) : '—') + '</strong></td>' +
+      '<td>' + (s.latch !== null ? s.latch.toFixed(2) : '—') + '</td>' +
+      '<td>' + trapTxt + '</td>';
+    tb.appendChild(tr);
+  });
+}
+
+function renderCrosstalk() {
+  const ct = DATA.crosstalk;
+  const cv = document.getElementById('cv_ct');
+  const ctx = cv.getContext('2d');
+  const n = ct.n_channels;
+  const pad = 54;
+  const cell = (cv.width - pad - 10) / n;
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  for (let i = 0; i < n; i++) {
+    ctx.fillStyle = '#154360';
+    ctx.font = '9.5px sans-serif';
+    ctx.fillText(ct.codons[i], 4, pad + i * cell + 15);
+    ctx.save();
+    ctx.translate(pad + i * cell + 12, pad - 5);
+    ctx.rotate(-Math.PI / 3);
+    ctx.fillText(ct.codons[i], 0, 0);
+    ctx.restore();
+    for (let j = 0; j < n; j++) {
+      const v = ct.matrix_log10[i][j];
+      const norm = Math.max(0, Math.min(1, (v + 0.1) / 3.7));
+      const r = Math.round(25 + 215 * norm);
+      const g = Math.round(35 + 115 * Math.pow(norm, 1.5));
+      const b = Math.round(90 + 50 * (1 - norm));
+      ctx.fillStyle = 'rgb(' + r + ',' + g + ',' + b + ')';
+      ctx.fillRect(pad + j * cell, pad + i * cell, cell - 1, cell - 1);
+    }
+  }
+  document.getElementById('ct_summary').innerHTML =
+    '<div><strong>Mean Cognate Specificity:</strong> ' + ct.mean_per_channel_cognate_specificity_pct.toFixed(2) + '%</div>' +
+    '<div><strong>Cognate Diagonal Mean:</strong> +' + ct.cognate_diag_mean_log10.toFixed(2) + ' log10 luminescence</div>' +
+    '<div><strong>Off-Target Crosstalk Mean:</strong> ' + ct.offtarget_mean_log10.toFixed(3) + ' log10 luminescence</div>';
+}
+
+window.addEventListener('DOMContentLoaded', initExplorer);
+</script>
+</body>
+</html>

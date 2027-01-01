@@ -1,0 +1,251 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.62in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{placeins}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+\setlength{\emergencystretch}{1.5em}
+\definecolor{navy}{HTML}{154360}
+\definecolor{teal}{HTML}{148F77}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=teal,citecolor=navy}
+
+\title{\textbf{\color{navy}Mixed-Radix Genetic Code Capacity, Essential-Proteome Frameshift Survival, and Exact Hamming-Graph $H(3,4)$ Error-Minimization Bounds}}
+\author{Pomirleanu Vlad-Andrei}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Engineering a living organism that translates polypeptides predominantly or exclusively via four-base codons (FutureHouse Millennium Problem \#05, \textit{The Quadruplet Cell}) confronts coupled coding-theoretic, kinetic, structural, and mutational constraints. This study formulates eight theorems in pure Lean~4.36 (\path{formal/QuadrupletHammingCodeBounds.lean}; zero external library imports, zero axioms beyond core Lean~4) alongside twelve exact symbolic identities in \texttt{SymPy} (\texttt{[CONDITIONAL MATH]}), and confronts these bounds with live-cached public datasets (\texttt{[OBSERVED DATA]}): (1) the complete \textit{Escherichia coli} K-12 MG1655 coding genome (\texttt{NCBI U00096.3}, $4{,}300$ valid protein-coding open reading frames, $1{,}334{,}336$ codon tokens) cross-referenced with the official SHIGEN PEC essentiality catalog ($290$ essential protein-coding genes, $104{,}294$ codons); (2) $29{,}467$ experimental sequence-fitness and codon observations spanning $4{,}176$ deep mutational scanning tRNA genotypes (\texttt{GSE99418}), $2{,}624$ quadruplet-tRNA anticodon-loop-side variants, $236$ unblanked readthrough measurements, and a $10\times 10$ miniature all-quadruplet crosstalk matrix (\texttt{PMC9094753}); (3) all $27$ active NCBI natural genetic code tables (\texttt{gc.prt}); and (4) $16$ experimental ribosomal decoding structures from RCSB PDB. Fiber summation over $\{0,1,2,3\}^4$ verifies the exact Kraft--McMillan mixed-radix prefix bound $4N_3 + N_4 \le 256$ ($N_4 \le 4b$ for $b$ blanked triplets: $0$ in wild type, $4$ in \texttt{C321.$\Delta$A}, $12$ in \texttt{Syn61}). In \textit{E.~coli} MG1655, \texttt{Syn61} recoding (\texttt{UCG}/\texttt{UCA}/\texttt{UAG}) clears $21{,}565$ genome-wide codons and $1{,}120$ essential-gene collisions across $228/290$ ($78.6\%$) essential open reading frames down to zero, releasing the unblanked kinetic dual wall that restricts $94.7\%$ of observed unblanked quadruplet tRNAs below $5\%$ single-site efficiency (median $0.333\%$). Recursive slice decomposition on the $64$-codon Hamming graph $H(3,4)$ certifies deterministically across all $21^{64}$ codon assignments that no Standard-degeneracy genetic code can exceed $138/576$ sense-synonymous directed edges ($144/576$ including pooled Stop); the Standard Genetic Code achieves $134/576$ ($97.10\%$ of the universal ceiling, $Z = +17.06$ versus $10{,}000$ permutations), and all $27$ natural NCBI codes achieve $90.0\%$--$97.3\%$ of their exact graph-isoperimetric ceilings while sitting near the $\lambda_2 = 4.0$ Laplacian spectral floor ($5.25$--$5.66$ versus random expectation $64/7 \approx 9.143$). Across $16$ ribosomal structures, extended $8$-nucleotide frameshift-suppressor anticodon loops expand maximum intra-loop phosphate span to $20.26 \pm 1.49$~\AA{} ($21.31$~\AA{} in \texttt{SufA6}) versus $18.35 \pm 0.41$~\AA{} in canonical triplets (Mann--Whitney $p = 0.0328$), while matched paromomycin-free control coordinates (\texttt{4LFZ} versus \texttt{4L47}) confirm backbone invariance ($\Delta = 0.001$~\AA{}) alongside $+0.574$~\AA{} decoding-center contact relaxation. Finally, exact dynamic-programming synonymous recoding eliminates all $3{,}437$ in-frame slippery homopolymer windows across all $290$ essential \textit{E.~coli} MG1655 genes ($48{,}668 \to 0$ genome-wide) with $100\%$ amino-acid preservation via $3.30\%$ synonymous codon edits, while two-checkpoint translocation gating combining non-Watson--Crick $32$--$38$ anticodon-neck framing ($\delta_{\mathrm{loop}} \le 2\times 10^{-2}$) with EF-G Domain~IV / $16\mathrm{S}$ \texttt{C1397}--\texttt{A1503} pawl commitment ($\delta_{\mathrm{pawl}} \le 2\times 10^{-2}$) suppresses per-step slippage to $q_{\mathrm{eff}} \le 1/2451 \approx 4.08\times 10^{-4} < 5\times 10^{-4}$, raising $\ge 50\%$ full-length yield coverage from $49.3\%$ ($143/290$) to $100.0\%$ ($290/290$ essential genes; $54.5\%$ on the $1{,}487$-codon \texttt{mukB} longest essential gene). Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology. Scope note: theoretical modeling and public-data reanalysis, not medical advice or clinical dosing guidance.
+\end{abstract}
+
+\section{Introduction and Problem Formulation}
+Expanding cellular translation from a $64$-triplet radix-$4$ code ($4^3 = 64$) toward a mixed triplet--quadruplet or $256$-quadruplet code ($4^4 = 256$, FutureHouse Millennium Problem \#05) requires simultaneous satisfaction of four physical and information-theoretic constraints:
+\begin{enumerate}
+\item \textbf{Prefix-free decodability:} An active triplet codon $t \in \Sigma_4^3$ cannot share its three-base prefix with an active quadruplet codon $(t, b_4) \in \Sigma_4^4$ on the same ribosome channel without inducing competitive frame bifurcation.
+\item \textbf{Essential-proteome survival:} In an unblanked host genome, introducing an engineered quadruplet tRNA (qtRNA) with catalytic decoding rate $k_4$ against endogenous triplet decoding or release rate $k_3 > 0$ inflicts off-target $+1$ frameshifting at $M_{\mathrm{ess}}$ essential-proteome windows.
+\item \textbf{Concatenated $+1$ frameshift drift:} Maintaining reading-frame register across full-length essential open reading frames (median $315$ codons, maximum $1{,}487$ codons in \textit{E.~coli} K-12) restricts background per-codon frameshift slippage $q$.
+\item \textbf{Point-mutation error buffering on Hamming graphs:} Expanding codon length from $d=3$ to $d=4$ increases single-nucleotide mutational degree from $3(4-1)=9$ in $H(3,4)$ to $4(4-1)=12$ in $H(4,4)$ ($+33.3\%$), altering the synonymous edge-isoperimetric budget and Laplacian Dirichlet load.
+\end{enumerate}
+
+To separate mathematical consequences of stated axioms from contingent biological observations, every result in this repository carries an explicit epistemic tag: \texttt{[CONDITIONAL MATH]} for machine-verified Lean~4.36 theorems and exact \texttt{SymPy} identities, and \texttt{[OBSERVED DATA]} for empirical measurements computed directly from SHA-256-verified public sequence, fitness, and crystallographic archives.
+
+\section{Machine-Verified Coding, Kinetic, and Extremal Graph Bounds (\texttt{[CONDITIONAL MATH]})}
+
+\subsection{Pure Lean 4.36 Formalization}
+Eight core theorems and associated corollaries were formalized in pure Lean~4.36 (\texttt{formal/\allowbreak Quadruplet\allowbreak Hamming\allowbreak Code\allowbreak Bounds.\allowbreak lean}) using only standard core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with zero \texttt{Mathlib} imports, zero \texttt{sorry}, zero \texttt{admit}, and zero \texttt{native\_decide}:
+
+\begin{itemize}
+\item \textbf{Theorem 1 (Exact Kraft--McMillan Mixed-Codon Capacity Bound):} Over explicit finite nucleotide types $\mathrm{Base} = \mathrm{Fin}\,4$, $\mathrm{Triplet} = \mathrm{Base}^3$ ($64$ elements), and $\mathrm{Quadruplet} = \mathrm{Triplet} \times \mathrm{Base}$ ($256$ elements), prefix-collision freedom ($\forall t, b,\; c_3(t) = \mathrm{true} \implies c_4(t,b) = \mathrm{false}$) implies by local fiber summation ($4\,\mathbb{I}[c_3(t)] + \sum_{b=0}^3 \mathbb{I}[c_4(t,b)] \le 4$) that
+\begin{equation}
+4\,N_3(c_3) + N_4(c_4) \le 256 \quad \Longleftrightarrow \quad \frac{N_3}{4^3} + \frac{N_4}{4^4} \le 1,
+\end{equation}
+with exact equality achieved whenever every blanked triplet expands into all four quadruplet extensions (\path{kraft_mcmillan_tight_witness}).
+\item \textbf{Theorem 2 (Codon-Blanking Capacity Corollary):} When $N_3 = 64 - b$ triplets remain assigned ($b \le 64$), collision-free quadruplet capacity satisfies $N_4 \le 4b$, specializing to $N_4 = 0$ in wild-type genomes ($b = 0$), $N_4 \le 4$ in amber-recoded \texttt{C321.$\Delta$A} ($b = 1$), and $N_4 \le 12$ in \texttt{Syn61} ($b = 3$).
+\item \textbf{Theorem 3 (Unblanked Kinetic Competition Yield--Survival Dual Wall):} Over $\mathbb{Q}$, competitive per-site quadruplet efficiency $p_4 = k_4 / (k_4 + k_3) \in [0, 1)$ couples $K$-site target yield $Y_K = p_4^K$ and $M$-site host essential-proteome survival $S_M = (1 - p_4)^M$. Any efficiency threshold $p_4 \ge p_{\mathrm{req}} \in (0,1)$ forces $S_M \le (1 - p_{\mathrm{req}})^M$, strictly decreasing in $M$ ($M_1 < M_2 \implies (1 - p_{\mathrm{req}})^{M_2} < (1 - p_{\mathrm{req}})^{M_1}$), while any per-site host retention floor $1 - p_4 \ge s_{\min}$ caps target yield at $Y_K \le (1 - s_{\min})^K$.
+\item \textbf{Theorem 4 (Orthogonal Ribosome Channel Separation):} Partitioning translation into host ribosomes ($k_{4,\mathrm{host}} = 0 \implies S_M = 1$ for all $M$) and orthogonal \texttt{ribo-Q} mRNA channels ($p_{4,\mathrm{orth}} = k_{4,\mathrm{orth}}/(k_{4,\mathrm{orth}} + k_{3,\mathrm{leak}})$) decouples $Y_K$ from $M$. Under finite cross-loading leak $\epsilon \in [0, 1)$ ($M \ge 1$, $p_{4,\mathrm{orth}} \in (0,1]$), leaky survival $(1 - \epsilon p_{4,\mathrm{orth}})^M$ strictly dominates unseparated survival $(1 - p_{4,\mathrm{orth}})^M$ and obeys the Bernoulli lower bound $1 - M\epsilon p_{4,\mathrm{orth}} \le (1 - \epsilon p_{4,\mathrm{orth}})^M$.
+\item \textbf{Theorem 5 (Concatenated $+1$ Frameshift Drift Bound):} Structural induction over $\mathbb{Q}$ verifies $(1 + Lq)(1 - q)^L \le 1$ for all $q \in [0,1]$ and $L \in \mathbb{N}$ via the exact step identity $(1 + (L+1)q)(1-q) = (1 + Lq) - (L+1)q^2 \le 1 + Lq$, yielding $(1 - q)^L \le (1 + Lq)^{-1}$ and bounding maximum viable quadruplet open reading frame length at yield floor $Y_{\min} > 0$ by
+\begin{equation}
+L \le \frac{1 - Y_{\min}}{Y_{\min}\,q}.
+\end{equation}
+\item \textbf{Theorem 6 (Deterministic Edge-Isoperimetric Ceiling on $H(3,4)$ Over All $21^{64}$ Codes):} Partitioning any subset $S \subseteq \Sigma_4^3$ ($|S| = s \le 6$) along coordinate $1$ into four $H(2,4)$ slices $S_0, S_1, S_2, S_3$ of sizes $r_0 + r_1 + r_2 + r_3 = s$ bounds internal directed Hamming-$1$ edges by $\sum_{i=0}^3 E_{\mathrm{int}}(S_i) + 2\sum_{i < j} \min(r_i, r_j)$. Applying the identical slice inequality from $H(2,4)$ to $H(1,4) = K_4$ ($E_{\mathrm{int}}(L) = c(c-1)$) yields the sharp upper bound $E_{\mathrm{int}}(S) \le F_3(s)$ with $F_3(1..6) = (0, 2, 6, 12, 14, 18)$. Summing across the $20$ sense amino-acid degeneracies of the Standard Genetic Code ($2\times 1 + 9\times 2 + 1\times 3 + 5\times 4 + 3\times 6 = 61$ sense codons) certifies that no degeneracy-matched genetic code can exceed $138$ sense-synonymous directed edges out of $576$ ($144/576 = 25.00\%$ across all $21$ classes including Stop). Direct evaluation on the explicit Standard Genetic Code yields $134/576$ sense-synonymous edges ($97.10\%$ of the global mathematical ceiling; the entire $4$-edge deficit arises from split Serine \texttt{UCN}/\texttt{AGY} scoring $14/18$) and $138/576$ all-$21$-class edges ($95.83\%$ of ceiling).
+\item \textbf{Theorem 7 (Heterogeneous Slippery-Motif Synonymous Recoding Rescue):} Partitioning an $L$-codon open reading frame ($L = L_{\mathrm{slip}} + L_{\mathrm{safe}}$) into $L_{\mathrm{slip}} \ge 1$ high-slippage homopolymer windows (loss $q_{\mathrm{hi}}$) and $L_{\mathrm{safe}}$ regular windows (loss $q_{\mathrm{lo}}$, $0 \le q_{\mathrm{lo}} < q_{\mathrm{hi}} \le 1$), amino-acid-preserving synonymous motif elimination ($L_{\mathrm{slip}} \to 0$) strictly raises full-length in-frame retention $(1 - q_{\mathrm{hi}})^{L_{\mathrm{slip}}}(1 - q_{\mathrm{lo}})^{L_{\mathrm{safe}}} < (1 - q_{\mathrm{lo}})^{L_{\mathrm{slip}} + L_{\mathrm{safe}}}$ and satisfies the Bernoulli lower bound $1 - (L_{\mathrm{slip}} + L_{\mathrm{safe}})q_{\mathrm{lo}} \le (1 - q_{\mathrm{lo}})^{L_{\mathrm{slip}} + L_{\mathrm{safe}}}$.
+\item \textbf{Theorem 8 (Two-Checkpoint $32$--$38$ Anticodon-Neck \& EF-G Pawl Translocation Gating):} Combining anticodon-loop $32$--$38$ neck framing ($\delta_{\mathrm{loop}} \in (0,1)$, misframing odds $\eta_{\mathrm{loop}} = \delta_{\mathrm{loop}}/(1 - \delta_{\mathrm{loop}})$) with EF-G Domain~IV / $16\mathrm{S}$ \texttt{C1397}--\texttt{A1503} pawl commitment ($\delta_{\mathrm{pawl}} \in (0,1)$) yields feed-forward rectified slippage $q_{\mathrm{rect}} = \delta_{\mathrm{loop}}\delta_{\mathrm{pawl}}$ and Markov pre-translocation recycle slippage
+\begin{equation}
+q_{\mathrm{recycle}} = \frac{\delta_{\mathrm{loop}}\,\delta_{\mathrm{pawl}}}{1 - \delta_{\mathrm{loop}}(1 - \delta_{\mathrm{pawl}})} = \frac{\eta_{\mathrm{loop}}\,\delta_{\mathrm{pawl}}}{1 + \eta_{\mathrm{loop}}\,\delta_{\mathrm{pawl}}} \le \min\!\left(\eta_{\mathrm{loop}}\,\delta_{\mathrm{pawl}},\; \frac{\delta_{\mathrm{loop}}\,\delta_{\mathrm{pawl}}}{1 - \delta_{\mathrm{loop}}}\right) < \delta_{\mathrm{loop}},
+\end{equation}
+certifying that modest two-stage barriers ($\delta_{\mathrm{loop}} \le 1/50 = 2\times 10^{-2}$ and $\delta_{\mathrm{pawl}} \le 1/50 = 2\times 10^{-2}$) achieve $q_{\mathrm{rect}} \le 1/2500 = 4.00\times 10^{-4} < 5\times 10^{-4}$ and $q_{\mathrm{recycle}} \le 1/2451 \approx 4.08\times 10^{-4} < 1/2000 = 5\times 10^{-4}$.
+\end{itemize}
+
+\subsection{Exact \texttt{SymPy} Spectral and Combinatorial Identities}
+Twelve symbolic theorems in \path{src/module1_symbolic_theorems.py} passed exact verification across $6{,}000$ randomized numerical draws (\texttt{all\_symbolic\_residuals\_zero = true}; Table~\ref{tab:sympy}), extending the Lean formalization to general radix $q$, Kronecker-sum Laplacian spectra of $H(3,4)$ and $H(4,4)$, transition/transversion-weighted graphs $H_\kappa(3,4)$, spectral Dirichlet lower bounds on physicochemical mutational load, and two-checkpoint translocation barrier decomposition.
+
+\begin{table}[ht]
+\centering
+\caption{Exact symbolic and combinatorial theorems verified in \texttt{SymPy} (\texttt{[CONDITIONAL MATH]}).}
+\label{tab:sympy}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrr}
+\toprule
+ID & Statement & Symbolic Residual & Max Num. Error \\
+\midrule
+Theorem 1 & Radix-$q$ Kraft--McMillan Mixed $(3,4)$-Codon Capacity Identity ($N_4 \le qb$) & 0 & $2.22\times 10^{-16}$ \\
+Theorem 2 & Unblanked Kinetic Yield--Survival Frontier $Y_K^{1/K} + S_M^{1/M} = 1$ \& Log-Jacobian & 0 & $2.22\times 10^{-16}$ \\
+Theorem 3 & Survival-Constrained Unblanked Yield Ceiling \& $M\to 0$ Blanking Release & 0 & $1.62\times 10^{-13}$ \\
+Theorem 4 & Orthogonal Ribosome Two-Channel Separation \& Critical Leak $\epsilon_{\mathrm{crit}}$ & 0 & $1.68\times 10^{-13}$ \\
+Theorem 5 & Concatenated $+1$ Frameshift Drift Factorization \& Viable ORF Length Cap & 0 & $2.22\times 10^{-16}$ \\
+Theorem 6 & Exact $H(3,4)$ $\{0^1,4^9,8^{27},12^{27}\}$ \& $H(4,4)$ $\{0^1,4^{12},8^{54},12^{108},16^{81}\}$ Spectra & 0 & $2.27\times 10^{-13}$ \\
+Theorem 7 & Exact $H(3,4)$ Edge-Isoperimetric Recurrence $F_3(s)$ \& $138/144$ Global Ceilings & 0 & $0.00$ \\
+Theorem 8 & Universal $H(3,4)$ Spectral Dirichlet Lower Bound on Polar-Requirement Load & 0 & $0.00$ \\
+Theorem 9 & Transition/Transversion Weighted $H_\kappa(3,4)$ Eigenvalue Law $\{0, 4, 2\kappa+2\}$ & 0 & $1.42\times 10^{-14}$ \\
+Theorem 10 & Quadruplet $H(4,4)$ $4$-Box Degree Conservation ($9$ ext./codon vs.\ $12$ singleton) & 0 & $0.00$ \\
+Theorem 11 & Heterogeneous Slippery-Motif Synonymous Recoding Rescue Ratio \& Floor & 0 & $1.78\times 10^{-15}$ \\
+Theorem 12 & Two-Checkpoint $32$--$38$ Loop-Neck \& EF-G Pawl Translocation Gating ($1/2451 < 5\times 10^{-4}$) & 0 & $1.39\times 10^{-17}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Specifically, the $64$-vertex Laplacian $L_{H(3,4)} = L_{K_4} \oplus L_{K_4} \oplus L_{K_4}$ has spectrum $\{0^1, 4^9, 8^{27}, 12^{27}\}$ ($\mathrm{Tr}\,L_{H(3,4)} = 576$). For any permutation $x = \Pi v \in \mathbb{R}^{64}$ of a fixed codon trait multiset $v$ with mean $\bar{v}$, total directed squared point-mutation load satisfies
+\begin{equation}
+8\,\|v - \bar{v}\mathbf{1}\|_2^2 \;\le\; \sum_{(u,w)\in E_{\mathrm{dir}}} (x_u - x_w)^2 = 2\,x^\top L_{H(3,4)} x \;\le\; 24\,\|v - \bar{v}\mathbf{1}\|_2^2,
+\end{equation}
+while the exact analytical expectation across all $64!$ permutations equals $2(\mathrm{Tr}\,L_{H(3,4)}/63)\|v - \bar{v}\mathbf{1}\|_2^2 = \frac{128}{7}\|v - \bar{v}\mathbf{1}\|_2^2$ (expected Rayleigh quotient $64/7 \approx 9.1429$ versus spectral floor $\lambda_2 = 4.0$). Furthermore, Theorem~10 demonstrates that assigning an engineered ncAA to a full $4$th-base degenerate quadruplet box $\{t\mathrm{U}, t\mathrm{C}, t\mathrm{A}, t\mathrm{G}\}$ in $H(4,4)$ absorbs all three $4$th-position point mutations internally ($F_4(4) = 12$ internal directed edges, leaving $(48 - 12)/4 = 9$ external non-synonymous edges per codon), conserving exact triplet mutational vulnerability, whereas splitting a blanked prefix into four distinct singleton ncAAs exposes all $12$ neighbors ($+33.3\%$ point-mutation hazard).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/F1_kraft_capacity_and_yield_survival_bounds.png}
+\caption{Mixed-radix Kraft--McMillan prefix-capacity plane, unblanked kinetic yield--survival dual wall versus orthogonal-ribosome and \texttt{Syn61} rescue ($K=4$ ncAA sites), and concatenated $+1$ frameshift retention bounds overlaid on \textit{E.~coli} K-12 essential ORF lengths (\texttt{[CONDITIONAL MATH]} + \texttt{[OBSERVED DATA]}).}
+\label{fig:f1}
+\end{figure}
+
+\section{\textit{E.~coli} K-12 MG1655 Essential-Proteome Collision Atlas (\texttt{[OBSERVED DATA]})}
+Auditing all $4{,}300$ non-pseudogene protein-coding open reading frames of \textit{E.~coli} K-12 MG1655 (\texttt{NCBI U00096.3}, $1{,}334{,}336$ in-frame codon tokens) cross-referenced against the SHIGEN PEC essential gene catalog ($290$ essential protein-coding ORFs, $104{,}294$ codons; median length $315$ codons, maximum $1{,}487$ codons) quantifies the exact cellular collision hazard for every $3$-base prefix and $256$ in-frame $4$-base window (Figure~\ref{fig:f2}; Table~\ref{tab:ecoli}).
+
+\begin{table}[ht]
+\centering
+\caption{In-frame prefix and $4$-base window collision burdens across $4{,}300$ total and $290$ essential \textit{E.~coli} K-12 MG1655 ORFs (\texttt{U00096.3} + \texttt{PECData.dat}; \texttt{[OBSERVED DATA]}).}
+\label{tab:ecoli}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Prefix / Architecture & Genome Tokens & Essential Tokens ($M_{\mathrm{pref}}$) & Essential ORFs Hit & Min Essential $4$-Base Window & Max $p_4$ ($S_{90}$, Prefix) & Quad Capacity \\
+\midrule
+\texttt{UAG} (WT amber stop) & 305 & 7 & 7 ($2.4\%$) & 0 (stop terminus) & $0.0149$ & 0 \\
+\texttt{AGG} (WT rare Arg) & 1{,}488 & 41 & 34 ($11.7\%$) & 5 (\texttt{AGGU}) & $0.00257$ & 0 \\
+\texttt{AGA} (WT rare Arg) & 2{,}776 & 82 & 66 ($22.8\%$) & 8 (\texttt{AGAU}) & $0.00128$ & 0 \\
+\texttt{UCA} (WT Ser target) & 9{,}291 & 418 & 171 ($59.0\%$) & 51 (\texttt{UCAU}) & $0.00025$ & 0 \\
+\texttt{UCG} (WT Ser target) & 11{,}969 & 695 & 207 ($71.4\%$) & 68 (\texttt{UCGU}) & $0.00015$ & 0 \\
+\texttt{CCC} (WT Pro \texttt{SufA6}) & 7{,}353 & 278 & 144 ($49.7\%$) & 32 (\texttt{CCCC}) & $0.00038$ & 0 \\
+\texttt{CGG} (WT Arg) & 7{,}190 & 238 & 126 ($43.4\%$) & 27 (\texttt{CGGU}) & $0.00044$ & 0 \\
+\midrule
+\texttt{C321.$\Delta$A} (\texttt{UAG} blanked) & $305 \to 0$ & $7 \to 0$ & $0$ ($0.0\%$) & 0 & $1.0000$ & 4 \\
+\texttt{Syn61} (\texttt{UCG/UCA/UAG} blanked) & $21{,}565 \to 0$ & $1{,}120 \to 0$ & $0$ (freed $228/290 = 78.6\%$) & 0 & $1.0000$ & 12 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+In wild-type \textit{E.~coli}, even the rarest sense quadruplet windows (\texttt{AGGA}: $M_{\mathrm{ess}} = 14$; \texttt{AGGU}: $M_{\mathrm{ess}} = 5$; \texttt{UCGA}: $M_{\mathrm{ess}} = 156$) impose severe survival walls: maintaining $90\%$ essential-proteome integrity on unblanked \texttt{AGGA} caps per-site efficiency at $p_4 \le 0.0075$, limiting a $K=4$ multi-ncAA target to $Y_4 \le 3.1\times 10^{-9}$. By contrast, \texttt{Syn61} whole-genome recoding eliminates all $21{,}565$ \texttt{UCG}, \texttt{UCA}, and \texttt{UAG} tokens ($1{,}120$ essential tokens across $228$ essential genes) to zero, opening $12$ collision-free quadruplet channels where $p_4 = 0.85$ achieves $Y_4 = 52.2\%$ without host prefix toxicity. Similarly, Theorem~5 applied to the $3{,}437$ essential slippery $4$-base runs shows that translating all $290$ essential \textit{E.~coli} ORFs in a pure quadruplet mode with $\ge 50\%$ per-ORF retention for $>95\%$ of essential genes requires background $+1$ slippage $q \le 5\times 10^{-4}$ per codon ($L_{\max} \le 2{,}000$ codons).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/F2_ecoli_essential_proteome_collision_atlas.png}
+\caption{\textit{E.~coli} K-12 MG1655 essential-proteome collision atlas (\texttt{U00096.3} + \texttt{PECData.dat}) and empirical unblanked qtRNA readthrough ceiling across $236$ experimental constructs (\texttt{PMC9094753}; \texttt{[OBSERVED DATA]}).}
+\label{fig:f2}
+\end{figure}
+
+\section{Natural Genetic Codes vs.\ $H(3,4)$ Deterministic and Spectral Bounds (\texttt{[OBSERVED DATA]})}
+Evaluating all $27$ active NCBI genetic code tables (\texttt{gc.prt}) against Theorem~6 ($H(3,4)$ edge-isoperimetric ceiling $\sum_k F_3(s_k)$ matched to each table's exact codon degeneracies) and Theorem~8 (Woese Polar-Requirement Laplacian Rayleigh quotient) reveals near-ceiling structural conservation across evolution (Figure~\ref{fig:f3}):
+\begin{itemize}
+\item \textbf{Universal proximity to the Theorem 6 isoperimetric ceiling:} Every natural code in NCBI \texttt{gc.prt} ($27/27 = 100\%$) achieves between $90.00\%$ and $97.30\%$ (median $94.67\%$, mean $95.16\%$) of its exact deterministic sense-synonymous edge ceiling. The Standard Genetic Code (ID~1) realizes $134/138$ sense-synonymous directed edges ($97.10\%$), exceeding all $10{,}000$ random degeneracy-matched permutations (random mean $24.95 \pm 6.39$, $10{,}000$-draw maximum $52$, $Z = +17.06$, empirical $p = 1.0\times 10^{-4}$).
+\item \textbf{Spectral Polar-Requirement buffering and rival-hypothesis test:} On $H(3,4)$, the Standard Genetic Code achieves a Woese Polar-Requirement Rayleigh quotient of $5.3040$ versus the $64!$ random analytical expectation $64/7 \approx 9.1429$ ($10{,}000$-draw mean $9.1422 \pm 0.4880$, $Z = -7.87$, empirical $p = 1.0\times 10^{-4}$), closing $74.6\%$ of the entire gap to the $\lambda_2 = 4.0$ eigenspace floor (all $27$ natural codes span $5.2523$--$5.6582$). To test the rival hypothesis that physicochemical smoothness is merely a passive artifact of third-base synonymous blocks, a second benchmark shuffled the $20$ amino-acid Polar Requirement values across the fixed Standard Genetic Code codon blocks (holding sense-synonymous edges fixed at $134/576$). Block-preserved random codes averaged Rayleigh $7.2747 \pm 0.6633$ and mean-squared sense mutational load $9.4141$, whereas the real Standard Genetic Code achieves $5.3040$ ($p = 0.0022$) and sense load $5.1936$ ($44.8\%$ lower mutational load, $p = 0.0002$), confirming active inter-block physicochemical organization across first- and second-base neighbors.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/F3_hamming_H3_4_isoperimetric_and_spectral_optimality.png}
+\caption{Exact $H(3,4)$ edge-isoperimetric ceiling $F_3(s)$, $10{,}000$-permutation benchmark versus the universal $138/576$ sense-synonymous bound, and joint optimality across all $27$ active NCBI natural genetic codes (\texttt{[CONDITIONAL MATH]} + \texttt{[OBSERVED DATA]}).}
+\label{fig:f3}
+\end{figure}
+
+\section{16-Structure 70S Ribosome Quadruplet-Decoding Audit (\texttt{[OBSERVED DATA]})}
+Direct coordinate analysis of $16$ experimental ribosomal structures from RCSB PDB ($10$ quadruplet or $+1$ frameshift-suppressor complexes: \texttt{2UXB}, \texttt{2UXD}, \texttt{4L47}, \texttt{4LFZ}, \texttt{4L71}, \texttt{4LEL}, \texttt{1VVJ}, \texttt{6NDK}, \texttt{7K53}, \texttt{8UX8}; $6$ canonical triplet and non-frameshifting controls: \texttt{7K00}, \texttt{8B0X}, \texttt{5IBB}, \texttt{4V5D}, \texttt{7K51}, \texttt{7K52}) characterizes the physical accommodation of four-base decoding (Figure~\ref{fig:f4}; Table~\ref{tab:pdb}):
+\begin{itemize}
+\item \textbf{Anticodon-loop phosphate expansion:} Across complete resolved loops ($\ge 7$ nucleotides; note \texttt{2UXB} and \texttt{2UXD} are $30\mathrm{S}$ stem-loop complexes with disordered $5'$-loop nucleotides $32$--$33$), quadruplet and $+1$-frameshifting tRNAs exhibit significantly wider loop-neck phosphate separation $d(\mathrm{P32}\!-\!\mathrm{P38}) = 18.202 \pm 0.617$~\AA{} ($n=8$) versus $17.540 \pm 0.352$~\AA{} ($n=6$) in triplet controls (two-sided Mann--Whitney $p = 0.0426$), and wider maximum intra-loop phosphate span ($20.256 \pm 1.486$~\AA{}, reaching $21.31$~\AA{} across the $8$-nucleotide \texttt{37A}-inserted \texttt{SufA6} structures \texttt{4L47}/\texttt{4LFZ}/\texttt{4L71}/\texttt{1VVJ}, versus $18.350 \pm 0.414$~\AA{} in triplet controls; $p = 0.0328$).
+\item \textbf{Decoding-center latch conservation and automated trap audit:} Automated ligand screening flagged chemical traps in $12/16$ structures, including paromomycin (\texttt{PAR}) in $8$ structures (notably including the $1.98$~\AA{} native benchmark \texttt{7K00} as well as \texttt{2UXB}, \texttt{2UXD}, \texttt{4L47}, \texttt{4L71}, \texttt{4LEL}, \texttt{1VVJ}, \texttt{4V5D}) and non-hydrolyzable \texttt{GDPCP} (\texttt{GCP}) in \texttt{7K51} and \texttt{7K52}. Comparing the matched \texttt{SufA6} \texttt{CCC-U} pair \texttt{4L47} (\texttt{+PAR}) versus \texttt{4LFZ} (\texttt{-PAR}) shows that removing paromomycin leaves the expanded $8$-nt loop width unchanged ($18.646$ vs.\ $18.645$~\AA{}; max span $21.309$ vs.\ $21.309$~\AA{}) while relaxing the minimum $16\mathrm{S}$ monitoring-triad-to-anticodon contact distance from $2.986$~\AA{} to $3.560$~\AA{} ($+0.574$~\AA{}), explaining why unassisted A-site quadruplet decoding proceeds at lower catalytic rate $k_4$ without evolved rRNA (\texttt{ribo-Q1}) or loop-side remodeling.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of $16$-structure RCSB PDB ribosomal decoding-center and anticodon-loop coordinate audit (\texttt{[OBSERVED DATA]}).}
+\label{tab:pdb}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllrrrrl}
+\toprule
+PDB & Group & Site & Codon & Res.\ (\AA) & Loop nt & P32--P38 (\AA) & Max Loop P--P (\AA) & Detected Chemical Traps \\
+\midrule
+\texttt{4L47} & Quadruplet (\texttt{SufA6}) & A-site & \texttt{CCCU} & 3.22 & 8 (\texttt{37A}) & 18.65 & 21.31 & \texttt{PAR}, \texttt{PPU} \\
+\texttt{4LFZ} & Quadruplet (\texttt{SufA6} ctrl) & A-site & \texttt{CCCU} & 3.92 & 8 (\texttt{37A}) & 18.65 & 21.31 & \texttt{PPU} (no \texttt{PAR}) \\
+\texttt{4L71} & Quadruplet (\texttt{SufA6}) & A-site & \texttt{CCCA} & 3.90 & 8 (\texttt{37A}) & 18.64 & 21.31 & \texttt{PAR}, \texttt{PPU} \\
+\texttt{4LEL} & Quadruplet (\texttt{SufA6}) & A-site & \texttt{CCGG} & 3.90 & 8 (\texttt{37A}) & 18.34 & 20.85 & \texttt{PAR}, \texttt{PPU} \\
+\texttt{1VVJ} & Quadruplet (\texttt{SufA6}) & A-site & \texttt{CCCG} & 3.44 & 8 (\texttt{37A}) & 18.65 & 21.31 & \texttt{PAR}, \texttt{PPU} \\
+\texttt{6NDK} & Quadruplet (\texttt{ASL-A37.5}) & A-site & \texttt{CCCU} & 3.64 & 7 & 17.87 & 19.87 & \texttt{PPU} \\
+\texttt{7K53} & $+1$ Frameshift (\texttt{1-FS}) & A-site & \texttt{CCCA} & 3.20 & 7 & 17.91 & 18.66 & None \\
+\texttt{8UX8} & Slippery P-site quad & P-site & \texttt{CCCC} & 3.60 & 7 & 16.92 & 17.44 & None \\
+\texttt{2UXB} & Quadruplet (\texttt{ASL-SufJ}) & A-site & \texttt{ACCU} & 3.10 & 5 (partial) & --- & 15.35 & \texttt{PAR} \\
+\texttt{2UXD} & Quadruplet (\texttt{ASL-SufJ}) & A-site & \texttt{ACCU} & 3.20 & 6 (partial) & --- & 14.88 & \texttt{PAR} \\
+\midrule
+\texttt{7K00} & Triplet benchmark & A-site & Triplet & 1.98 & 7 & 17.69 & 18.60 & \texttt{PAR} \\
+\texttt{5IBB} & Triplet cognate (\texttt{-PAR}) & A-site & \texttt{UUC} & 2.96 & 7 & 17.35 & 18.19 & None \\
+\texttt{4V5D} & Triplet cognate (\texttt{+PAR}) & A-site & \texttt{UUC} & 3.50 & 7 & 17.64 & 18.06 & \texttt{PAR} \\
+\texttt{8B0X} & Triplet unrotated P/E & P-site & Triplet & 1.55 & 7 & 17.00 & 17.98 & None \\
+\texttt{7K51} & Non-FS \texttt{CCA-A} ctrl 1 & P-site & \texttt{CCA} & 3.50 & 7 & 17.52 & 18.20 & \texttt{GCP} \\
+\texttt{7K52} & Non-FS \texttt{CCA-A} ctrl 2 & P-site & \texttt{CCA} & 3.40 & 7 & 18.05 & 19.07 & \texttt{GCP} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/F4_pdb16_70S_ribosome_quadruplet_structural_audit.png}
+\caption{Anticodon-loop phosphate expansion and $16\mathrm{S}$ rRNA decoding-center latch geometry across $16$ experimental ribosomal structures, with automated paromomycin and \texttt{GDPCP} trap annotations (\texttt{[OBSERVED DATA]}).}
+\label{fig:f4}
+\end{figure}
+
+\section{tRNA Epistatic Fragility, Loop Remodeling, and Quadruplet Orthogonality (\texttt{[OBSERVED DATA]})}
+Combining the $4{,}176$-genotype tRNA fitness landscape (\texttt{GSE99418}, $25{,}056$ biological replicate readouts) with the $2{,}624$-variant qtRNA anticodon-loop-side screen, $236$ readthrough measurements, and $10\times 10$ miniature quadruplet code matrix (\texttt{PMC9094753}) reconciles structural and evolutionary barriers (Figure~\ref{fig:f5}):
+\begin{enumerate}
+\item \textbf{Steep mutational cliff and pervasive sign epistasis in tRNA scaffolds:} Across $4{,}176$ tRNA variants spanning $0$--$10$ substitutions from wild type, $\ln(\text{fitness})$ declines monotonically with Hamming distance (Spearman $\rho = -0.4616$, $p = 3.2\times 10^{-219}$), while $45.98\%$ of measured double mutants ($589/1{,}281$ pairs) exhibit sign epistasis ($58.47\%$ negative epistasis, median $\varepsilon = -0.0117$). Consequently, single-nucleotide point walks fail to traverse the multi-residue loop expansion required by $8$-nt quadruplet anticodons.
+\item \textbf{Combinatorial $32$--$37$--$38$ loop-side rescue and unblanked toxicity cap:} Across $41$ qtRNA libraries $\times 64$ nucleotide combinations at anticodon-loop positions $32$, $37$, and $38$, combinatorial replacement of canonical \texttt{C32-A37-A38} (\texttt{CAA}) improves log-enrichment by $>0.5$ units in $73.17\%$ of scaffolds (mean gain $+2.59$ log units). Nevertheless, in unblanked \textit{E.~coli} cells ($236$ compiled assays), $94.7\%$ of qtRNAs remain below $5\%$ single-site readthrough efficiency (median $0.333\%$, maximum $14.82\%$ on \texttt{S-CGGC}), aligning quantitatively with Theorem~3: higher unblanked efficiencies trigger lethal host proteome frameshifting.
+\item \textbf{High intrinsic orthogonality once channels are separated:} Across the $10\times 10$ experimental all-quadruplet crosstalk matrix, cognate diagonal luminescence averages $+1.176~\log_{10}$ units above background versus $-0.046~\log_{10}$ off-target, yielding $95.98\%$ mean per-channel cognate specificity (minimum $86.25\%$).
+\end{enumerate}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/F5_trna_epistasis_loop_remodeling_and_quadruplet_crosstalk.png}
+\caption{tRNA mutational fitness decay and sign epistasis (\texttt{GSE99418}), combinatorial $32/37/38$ loop-side remodeling gains across $41$ qtRNA libraries, and $10\times 10$ miniature all-quadruplet decoding specificity (\texttt{PMC9094753}; \texttt{[OBSERVED DATA]}).}
+\label{fig:f5}
+\end{figure}
+
+\FloatBarrier
+\section{Resolving Long-Gene $+1$ Translocation Drift via Synonymous Motif Breaking and EF-G Pawl Gating (\texttt{[OBSERVED DATA]})}
+Sustaining a $256$-codon proteome across long essential bacterial genes requires per-step background slippage below $5\times 10^{-4}$ (Theorem~5), yet wild-type coding sequences harbor dense $+1$-slippery homopolymer runs while single-checkpoint anticodon loops face steep thermodynamic barriers. Module~5 (\path{src/module5_translocation_pawl_and_slippery_recoding.py}) evaluates the joint resolution formalized in Theorems~7 and~8 across the cached \textit{E.~coli} K-12 MG1655 genome, $2{,}624$ qtRNA loop variants, and $16$ ribosomal structures (Figure~\ref{fig:f6}):
+\begin{enumerate}
+\item \textbf{Exact Viterbi minimum-edit synonymous elimination of all essential slippery motifs:} Every one of the $290/290$ ($100.0\%$) essential \textit{E.~coli} MG1655 genes contains in-frame $+1$-slippery $4$-base windows (\texttt{CCC-[C/U/A]}, \texttt{GGG-[G/A]}, \texttt{AAA-[A/G]}, \texttt{UUU-[U/C]}), totaling $3{,}437$ essential windows ($48{,}668$ across all $4{,}300$ coding genes; led by \texttt{rpoC} with $46$, \texttt{topA} $41$, \texttt{dnaE} $40$, \texttt{ftsK} $38$, \texttt{leuS} $38$, \texttt{polA} $37$, and the $1{,}487$-codon \texttt{mukB} with $36$). Because every slippery prefix (\texttt{CCC} Pro, \texttt{GGG} Gly, \texttt{AAA} Lys, \texttt{UUU} Phe) possesses synonymous third-base alternatives (\texttt{CCG}/\texttt{CCA}, \texttt{GGC}/\texttt{GGU}, \texttt{AAG}, \texttt{UUC}), exact dynamic programming identifies $3{,}437$ single-nucleotide synonymous substitutions ($3.295\%$ of essential codons; $48{,}668$ edits genome-wide) that reduce in-frame slippery windows to \textbf{zero} ($3{,}437 \to 0$ essential; $48{,}668 \to 0$ genome-wide) with $100\%$ verified amino-acid sequence identity while simultaneously cutting all-frame homopolymer tetranucleotides by $56.6\%$ ($3{,}903 \to 1{,}695$).
+\item \textbf{Synergistic $2\times 2$ rescue to $100\%$ essential-proteome coverage:} Under empirical hotspot slippage $q_{\mathrm{hi}} = 10^{-2}$ and single-checkpoint basal slippage $q_{\mathrm{lo}} = 2\times 10^{-3}$, only $49.31\%$ ($143/290$) of wild-type essential ORFs achieve $\ge 50\%$ full-length retention (worst-case \texttt{mukB} yield $3.81\%$). Synonymous motif recoding alone raises $\ge 50\%$ yield coverage to $58.97\%$ ($171/290$), whereas two-checkpoint gating alone ($q_{\mathrm{recycle}} = 1/2451 \approx 4.08\times 10^{-4}$) leaves motif-dense long genes bottlenecked ($96.55\% = 280/290$; minimum yield $36.13\%$). Combining Theorem~7 synonymous recoding with Theorem~8 two-checkpoint gating lifts $\ge 50\%$ full-length yield coverage to \textbf{$100.0\%$ ($290/290$ essential genes)}, with median essential-ORF yield $87.94\%$ ($90.69\%$ of essential genes $\ge 75\%$ yield) and worst-case $1{,}487$-codon \texttt{mukB} retention $54.51\%$.
+\item \textbf{$32$--$38$ Watson--Crick over-closure, pairwise sign epistasis, and $16\mathrm{S}$ \texttt{C1397}--\texttt{A1503} pawl excursion:} Three-way factorial decomposition across $37$ active $64$-variant \texttt{PMC9094753} loop libraries reveals that $62.77\%$ of fitness variance is epistatic ($11.64\%$ pure $32\times 38$ pairwise interaction; $45.65\%$ $32\times 38$ sign epistasis at fixed \texttt{A37}, $152/333$ double mutants). Strongly paired Watson--Crick $32$--$38$ necks (\texttt{CG}, \texttt{GC}, \texttt{AU}, \texttt{UA}; mean enrichment $-1.388$) significantly underperform flexible non-Watson--Crick mismatches (\texttt{CU} $-0.595$, \texttt{AC} $-0.620$, \texttt{CC} $-0.690$, \texttt{AA} $-0.713$, \texttt{CA} $-0.717$; non-WC mean $-1.015$, Mann--Whitney $p = 7.20\times 10^{-5}$) by over-closing the stem into a $6$-nt triplet-like turn, whereas resolved ribosomal structures conserve neck glycosidic width $d(\mathrm{N32}_{\mathrm{C1'}}\!-\!\mathrm{N38}_{\mathrm{C1'}}) = 11.28 \pm 0.95$~\AA{} versus $10.94 \pm 0.34$~\AA{} ($p = 0.746$). Across all $16/16$ ribosomal structures, the $16\mathrm{S}$ mRNA-intercalating translocation pawl \texttt{C1397}--\texttt{A1503} spans $27.58$~\AA{} in unrotated \texttt{7K00}, $28.25$~\AA{} in mid-translocated \texttt{7K51} (EF-G Domain~IV within $14.18$~\AA{} of \texttt{C1397}), and $29.63$~\AA{} in post-translocated \texttt{7K52}, bracketing the $+1$-frameshifting \texttt{7K53} state ($29.49$~\AA{}).
+\end{enumerate}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/F6_slippery_recoding_and_efg_pawl_gating.png}
+\caption{Synergistic $2\times 2$ essential-proteome survival rescue across $290$ \textit{E.~coli} MG1655 essential ORFs, Theorem~8 two-checkpoint translocation slippage contour map ($q_{\mathrm{recycle}} \le 1/2451 < 5\times 10^{-4}$), and empirical $32$--$38$ Watson--Crick neck over-closure and sign epistasis (\texttt{[CONDITIONAL MATH]} + \texttt{[OBSERVED DATA]}).}
+\label{fig:f6}
+\end{figure}
+
+\FloatBarrier
+\section{Engineering Synthesis and Scope Limitations}
+Taken together, the verified theorems and public datasets delineate an explicit four-step architecture for \textit{The Quadruplet Cell}: (i) whole-genome prefix blanking ($b$ blanked triplets $\to 4b$ collision-free quadruplet channels, Theorem~1--2, exemplified by \texttt{Syn61} clearing $1{,}120$ essential-gene collisions); (ii) orthogonal ribosome separation (\texttt{ribo-Q}, Theorem~4) with cross-loading leak $\epsilon < (1 - S_{\min}^{1/M})/Y_{\min}^{1/K}$ during transitional mixed-radix operation; (iii) combinatorial $32/37/38$ loop-side and $30\mathrm{S}$ decoding-center co-evolution to accommodate the $+1.91$~\AA{} expanded quadruplet phosphate turn without aminoglycoside traps; and (iv) $4$th-base degenerate box assignment ($\{t\mathrm{U},t\mathrm{C},t\mathrm{A},t\mathrm{G}\}$, Theorem~10) to preserve $9$-neighbor triplet mutational robustness in $H(4,4)$ while combining $3.30\%$ amino-acid-preserving synonymous slippery-motif elimination (Theorem~7) with two-checkpoint non-Watson--Crick $32$--$38$ neck + EF-G/\texttt{C1397}--\texttt{A1503} pawl gating ($q_{\mathrm{recycle}} \le 4.08\times 10^{-4} < 5\times 10^{-4}$, Theorem~8) to sustain $>50\%$ full-length retention across $290/290$ essential open reading frames.
+
+Key limitations govern biological extrapolation: steady-state competitive ratios $k_4/(k_4+k_3)$ abstract away codon-context mRNA secondary structure and tRNA pool depletion; \texttt{Woese} Polar Requirement captures one primary axis of amino-acid physicochemistry; and $12/16$ available ribosomal decoding structures contain crystallographic or cryo-EM stabilization ligands (\texttt{PAR}, \texttt{GCP}, \texttt{PPU}) explicitly flagged in Table~\ref{tab:pdb}.
+
+\begin{thebibliography}{12}
+\bibitem{baba2006} Baba, T. et al. Construction of \textit{Escherichia coli} K-12 in-frame, single-gene knockout mutants: the Keio collection. \textit{Mol. Syst. Biol.} \textbf{2}, 2006.0008 (2006).
+\bibitem{dunham2007} Dunham, C. M. et al. Structures of tRNAs with an expanded anticodon loop in the decoding center of the 30S ribosomal subunit. \textit{RNA} \textbf{13}, 817--823 (2007).
+\bibitem{neumann2010} Neumann, H., Wang, K., Davis, L., Garcia-Alai, M. \& Chin, J. W. Encoding multiple unnatural amino acids via evolution of a quadruplet-decoding ribosome. \textit{Nature} \textbf{464}, 441--444 (2010).
+\bibitem{maehigashi2014} Maehigashi, T., Dunkle, J. A., Miles, S. J. \& Dunham, C. M. Structural insights into $+1$ frameshifting promoted by expanded or modification-deficient anticodon stem loops. \textit{Proc. Natl. Acad. Sci. USA} \textbf{111}, 12740--12745 (2014).
+\bibitem{domingo2018} Domingo, J., Diss, G. \& Lehner, B. Pairwise and higher-order genetic interactions during the evolution of a tRNA. \textit{Nature} \textbf{558}, 117--121 (2018).
+\bibitem{fredens2019} Fredens, J. et al. Total synthesis of \textit{Escherichia coli} with a recoded genome. \textit{Nature} \textbf{569}, 514--518 (2019).
+\bibitem{debenedictis2022} DeBenedictis, E. A., S\"oll, D. \& Esvelt, K. M. Measuring the tolerance of the genetic code to altered codon size. \textit{eLife} \textbf{11}, e76941 (2022).
+\bibitem{woese1966} Woese, C. R., Dugre, D. H., Dugre, S. A., Kondo, M. \& Saxinger, W. C. On the fundamental nature and evolution of the genetic code. \textit{Cold Spring Harb. Symp. Quant. Biol.} \textbf{31}, 723--736 (1966).
+\bibitem{hart1976} Hart, S. A note on the edges of the $n$-cube. \textit{Discrete Math.} \textbf{14}, 157--163 (1976).
+\end{thebibliography}
+
+\end{document}

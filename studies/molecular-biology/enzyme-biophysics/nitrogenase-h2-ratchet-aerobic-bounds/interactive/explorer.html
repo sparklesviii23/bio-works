@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nitrogenase H2-Ratchet, Mo/V/Fe Stoichiometry &amp; Aerobic O2-Bounds Explorer</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #cbd5e1;
+    --mo: #0072b2;
+    --v: #d97706;
+    --fe: #c2410c;
+    --ok: #047857;
+    --bad: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  header {
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 1.4rem 2rem;
+    border-bottom: 3px solid #0072b2;
+  }
+  header h1 { margin: 0 0 0.35rem 0; font-size: 1.32rem; }
+  header p { margin: 0.2rem 0; font-size: 0.85rem; color: #cbd5e1; }
+  main { max-width: 1280px; margin: 1.2rem auto; padding: 0 1.2rem 2.5rem; }
+  .notice {
+    background: #eff6ff;
+    border-left: 4px solid #0072b2;
+    padding: 0.75rem 1rem;
+    font-size: 0.83rem;
+    margin-bottom: 1.2rem;
+    border-radius: 4px;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin-bottom: 1.2rem; }
+  @media (max-width: 920px) { .grid-2 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 1.1rem 1.2rem;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+  }
+  .card h2 { margin: 0 0 0.7rem 0; font-size: 1.05rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.45rem; }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-bottom: 0.85rem; }
+  .ctrl { display: flex; flex-direction: column; font-size: 0.81rem; }
+  .ctrl label { font-weight: 600; margin-bottom: 0.18rem; color: #1e293b; }
+  .ctrl input[type=range] { width: 100%; }
+  .presets { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.75rem; }
+  button {
+    background: #e2e8f0;
+    border: 1px solid #94a3b8;
+    border-radius: 5px;
+    padding: 0.32rem 0.65rem;
+    font-size: 0.79rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: #0f172a;
+  }
+  button:hover { background: #cbd5e1; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.55rem; margin-bottom: 0.8rem; }
+  .kpi {
+    background: #f1f5f9;
+    border-radius: 6px;
+    padding: 0.5rem 0.6rem;
+    text-align: center;
+  }
+  .kpi .lbl { font-size: 0.72rem; color: var(--muted); }
+  .kpi .val { font-size: 1.05rem; font-weight: 700; margin-top: 0.12rem; }
+  canvas { width: 100%; height: 230px; border: 1px solid #e2e8f0; border-radius: 6px; background: #fff; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.79rem; margin-top: 0.5rem; }
+  th, td { border-bottom: 1px solid #e2e8f0; padding: 0.38rem 0.45rem; text-align: left; }
+  th { background: #f1f5f9; font-weight: 700; }
+  .badge-ok { color: #065f46; background: #d1fae5; padding: 0.12rem 0.45rem; border-radius: 4px; font-weight: 700; }
+  .badge-bad { color: #991b1b; background: #fee2e2; padding: 0.12rem 0.45rem; border-radius: 4px; font-weight: 700; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Nitrogenase Obligate H<sub>2</sub>-Evolution Ratchet, Mo/V/Fe Stoichiometry &amp; Aerobic O<sub>2</sub>-Protection Bounds</h1>
+  <p>Author: Pomirleanu Vlad-Andrei &middot; FutureHouse Millennium Problem #12 (New Nitrogenases) &middot; 100% Offline Quantitative Workbench</p>
+</header>
+<main>
+  <div class="notice">
+    <strong>Verification &amp; Scope Statement:</strong> Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology. Scope note: theoretical modeling and public-data reanalysis, not medical advice or clinical dosing guidance.
+  </div>
+
+  <div class="grid-2">
+    <section class="card">
+      <h2>1. Thorneley&ndash;Lowe Triple-Product &amp; Hyperbaric p<sub>N2</sub> Explorer (Theorems 1&ndash;4)</h2>
+      <div class="presets">
+        <button type="button" onclick="setIsoPreset('MoFe')">MoFe (NifDK, 1 atm)</button>
+        <button type="button" onclick="setIsoPreset('MoFe50')">MoFe (50 atm Simpson&ndash;Burris)</button>
+        <button type="button" onclick="setIsoPreset('VFe')">VFe (VnfDGK, 1 atm)</button>
+        <button type="button" onclick="setIsoPreset('FeFe')">FeFe (AnfDGK, 1 atm)</button>
+        <button type="button" onclick="setIsoPreset('V70I')">MoFe &alpha;-V70I Narrow Gate</button>
+      </div>
+      <div class="controls">
+        <div class="ctrl">
+          <label>E<sub>2</sub> hydride leak ratio a = k<sub>L2</sub>/k<sub>e</sub>: <span id="val_a">0.063</span></label>
+          <input id="sl_a" type="range" min="0" max="1.2" step="0.005" value="0.063" oninput="updateRatchet()">
+        </div>
+        <div class="ctrl">
+          <label>E<sub>3</sub> hydride leak ratio b = k<sub>L3</sub>/k<sub>e</sub>: <span id="val_b">0.063</span></label>
+          <input id="sl_b" type="range" min="0" max="1.2" step="0.005" value="0.063" oninput="updateRatchet()">
+        </div>
+        <div class="ctrl">
+          <label>E<sub>4</sub> k<sub>re</sub>/k<sub>HP</sub> selectivity (atm<sup>&minus;1</sup>): <span id="val_kre">5.10</span></label>
+          <input id="sl_kre" type="range" min="0.15" max="8.0" step="0.05" value="5.10" oninput="updateRatchet()">
+        </div>
+        <div class="ctrl">
+          <label>N<sub>2</sub> partial pressure p<sub>N2</sub> (atm): <span id="val_pn2">1.00</span></label>
+          <input id="sl_pn2" type="range" min="0.05" max="50.0" step="0.05" value="1.00" oninput="updateRatchet()">
+        </div>
+        <div class="ctrl">
+          <label>Competing H<sub>2</sub> pressure p<sub>H2</sub> (atm): <span id="val_ph2">0.00</span></label>
+          <input id="sl_ph2" type="range" min="0.0" max="2.0" step="0.02" value="0.00" oninput="updateRatchet()">
+        </div>
+        <div class="ctrl">
+          <label>H<sub>2</sub> reversal ratio k<sub>rev</sub>/k<sub>e</sub> (atm<sup>&minus;1</sup>): <span id="val_krev">1.80</span></label>
+          <input id="sl_krev" type="range" min="0.0" max="4.0" step="0.05" value="1.80" oninput="updateRatchet()">
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="lbl">Evolved H<sub>2</sub> / N<sub>2</sub></div><div class="val" id="kpi_h2n2">1.35</div></div>
+        <div class="kpi"><div class="lbl">MgATP / N<sub>2</sub> (2 ATP/e<sup>&minus;</sup>)</div><div class="val" id="kpi_atp">17.41</div></div>
+        <div class="kpi"><div class="lbl">NH<sub>3</sub> e<sup>&minus;</sup> Allocation</div><div class="val" id="kpi_fnh3">68.9%</div></div>
+        <div class="kpi"><div class="lbl">Thm. 3 Cross-Epistasis</div><div class="val" id="kpi_cross">8.4%</div></div>
+      </div>
+      <canvas id="cv_ratchet" width="560" height="230"></canvas>
+    </section>
+
+    <section class="card">
+      <h2>2. Organellar Aerobic O<sub>2</sub>-Scavenging &amp; ATP-Coupling Explorer (Theorems 6&ndash;8 &amp; T7)</h2>
+      <div class="presets">
+        <button type="button" onclick="setCompPreset(0)">Daytime Chloroplast (PSII)</button>
+        <button type="button" onclick="setCompPreset(1)">Night / Root Plastid</button>
+        <button type="button" onclick="setCompPreset(2)">Plant Mitochondrial Matrix</button>
+        <button type="button" onclick="setCompPreset(3)">Leghemoglobin Nodule</button>
+        <button type="button" onclick="setCompPreset(4)">Azotobacter CydAB+FeSII</button>
+      </div>
+      <div class="controls">
+        <div class="ctrl">
+          <label>External O<sub>2</sub> concentration O<sub>ext</sub> (&mu;M): <span id="val_oext">180</span></label>
+          <input id="sl_oext" type="range" min="0.05" max="320" step="0.5" value="180" oninput="updateAerobic()">
+        </div>
+        <div class="ctrl">
+          <label>External N<sub>2</sub> concentration N<sub>ext</sub> (&mu;M): <span id="val_next">500</span></label>
+          <input id="sl_next" type="range" min="100" max="650" step="5" value="500" oninput="updateAerobic()">
+        </div>
+        <div class="ctrl">
+          <label>Membrane O<sub>2</sub>/N<sub>2</sub> selectivity &kappa; = P<sub>O2</sub>/P<sub>N2</sub>: <span id="val_kap">2.00</span></label>
+          <input id="sl_kap" type="range" min="0.5" max="3.0" step="0.05" value="2.00" oninput="updateAerobic()">
+        </div>
+        <div class="ctrl">
+          <label>Scavenging P/O coupling (ATP per 0.5 O<sub>2</sub>): <span id="val_po">2.30</span></label>
+          <input id="sl_po" type="range" min="0.0" max="2.5" step="0.05" value="2.30" oninput="updateAerobic()">
+        </div>
+        <div class="ctrl">
+          <label>Available respiratory ratio V<sub>resp</sub>/J<sub>fix</sub>: <span id="val_vavail">4.50</span></label>
+          <input id="sl_vavail" type="range" min="0.0" max="10.0" step="0.05" value="4.50" oninput="updateAerobic()">
+        </div>
+        <div class="ctrl">
+          <label>Compartment radius R (&mu;m, for Thiele Da): <span id="val_rad">1.00</span></label>
+          <input id="sl_rad" type="range" min="0.5" max="30.0" step="0.5" value="1.00" oninput="updateAerobic()">
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="lbl">Thm. 6 Min V<sub>resp</sub>/J<sub>fix</sub></div><div class="val" id="kpi_vmin">0.72</div></div>
+        <div class="kpi"><div class="lbl">Thm. 7 Self-Power V/J</div><div class="val" id="kpi_vself">3.78</div></div>
+        <div class="kpi"><div class="lbl">Net External ATP/N<sub>2</sub></div><div class="val" id="kpi_netatp">0.00</div></div>
+        <div class="kpi"><div class="lbl">Aerobic Status</div><div class="val" id="kpi_status"><span class="badge-ok">FEASIBLE</span></div></div>
+      </div>
+      <canvas id="cv_aerobic" width="560" height="230"></canvas>
+    </section>
+  </div>
+
+  <div class="grid-2">
+    <section class="card">
+      <h2>3. 16-Structure RCSB PDB Cofactor, Nucleotide-Trap &amp; FeSII Audit ([OBSERVED DATA])</h2>
+      <div style="overflow-x:auto; max-height: 370px;">
+        <table id="tbl_pdb">
+          <thead>
+            <tr>
+              <th>PDB</th><th>Isozyme</th><th>Res (&Aring;)</th><th>Fe2&ndash;Fe6 (&Aring;)</th>
+              <th>C&ndash;Fe (&Aring;)</th><th>P&rarr;M (&Aring;)</th><th>[4Fe-4S]&rarr;P (&Aring;)</th><th>k<sub>ET</sub>/k<sub>1N2C</sub></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. 15,105-Protein UniProt Diazotroph Ecological O<sub>2</sub>-Guild Atlas ([OBSERVED DATA])</h2>
+      <table id="tbl_uniprot">
+        <thead>
+          <tr>
+            <th>Ecological O<sub>2</sub> Guild</th><th>Species (n)</th><th>CydA bd-Oxidase</th>
+            <th>NifL O<sub>2</sub>-Sensor</th><th>FeSII Shethna II</th><th>Alt. VFe/FeFe</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p style="font-size:0.79rem; color:#334155; margin-top:0.7rem;">
+        <strong>Genomic Summary (2,040 verified catalytic diazotrophs; 788 Bch/Chl/Nfl-only organisms filtered):</strong>
+        Microaerobic cytochrome <em>bd</em> oxidase CydA enriches strongly in aerobic/microaerobic diazotrophs versus obligate anaerobes
+        (73.19% vs 41.59%, Fisher OR = 3.83, p = 1.15e-38; 10,000-permutation Z = +13.05). Conformational switch FeSII occurs strictly in
+        aerobic lineages (3.15% vs 0.00%, p = 9.22e-8), with 96.97% (32/33) co-encoding CydA. High-ATP-cost VFe/FeFe nitrogenases enrich
+        in obligate anaerobes vs aerobes (14.37% vs 8.30%, OR = 1.85, p = 9.92e-5) and in heterocystous Nostocales vs non-heterocystous
+        cyanobacteria (23.24% vs 0.00%, p = 1.56e-7).
+      </p>
+    </section>
+  </div>
+
+  <div class="grid-2">
+    <section class="card">
+      <h2>5. Mitochondrial Radical-SAM NifB &rarr; NifEN &rarr; NifDK Biogenesis Simulator (Theorems 9&ndash;10)</h2>
+      <div class="presets">
+        <button type="button" onclick="setNifbPreset('meso3')">3-Stage Mesophilic Bacterial NifB_Av</button>
+        <button type="button" onclick="setNifbPreset('arch3')">3-Stage Compact Archaeal NifB_Mt</button>
+        <button type="button" onclick="setNifbPreset('arch2')">2-Stage Archaeal NifEN-Bypass</button>
+      </div>
+      <div class="controls">
+        <div class="ctrl">
+          <label>Matrix residual O<sub>2</sub> O<sub>in</sub> (&mu;M): <span id="val_nb_oin">1.00</span></label>
+          <input id="sl_nb_oin" type="range" min="0.02" max="8.0" step="0.02" value="1.00" oninput="updateNifB()">
+        </div>
+        <div class="ctrl">
+          <label>Mitochondrial [Fe-S] supply J<sub>FeS</sub> (nM/s): <span id="val_nb_jfes">0.14</span></label>
+          <input id="sl_nb_jfes" type="range" min="0.02" max="0.50" step="0.01" value="0.14" oninput="updateNifB()">
+        </div>
+        <div class="ctrl">
+          <label>Soluble NifB maturation rate k<sub>mat,B</sub> (10<sup>&minus;3</sup>/s): <span id="val_nb_kmat">2.50</span></label>
+          <input id="sl_nb_kmat" type="range" min="0.20" max="6.0" step="0.10" value="2.50" oninput="updateNifB()">
+        </div>
+        <div class="ctrl">
+          <label>NifB [4Fe-4S] oxidation k<sub>ox,B</sub> (10<sup>&minus;3</sup> &mu;M<sup>&minus;1</sup>s<sup>&minus;1</sup>): <span id="val_nb_kox">0.60</span></label>
+          <input id="sl_nb_kox" type="range" min="0.15" max="3.0" step="0.05" value="0.60" oninput="updateNifB()">
+        </div>
+      </div>
+      <div style="margin-bottom:0.65rem; font-size:0.81rem;">
+        <label><input id="chk_nifen_bypass" type="checkbox" onchange="updateNifB()"> Enable 2-Stage NifEN-Bypass (Theorem 9B: compact NifB direct to apo-NifDK)</label>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="lbl">NifB Stage Yield Y<sub>B</sub></div><div class="val" id="kpi_nb_yb">80.7%</div></div>
+        <div class="kpi"><div class="lbl">Pipeline Yield Y<sub>tot</sub></div><div class="val" id="kpi_nb_ytot">60.7%</div></div>
+        <div class="kpi"><div class="lbl">Holo-NifDK Flux (&mu;M/s)</div><div class="val" id="kpi_nb_jfix">2.00</div></div>
+        <div class="kpi"><div class="lbl">Biogenesis Status</div><div class="val" id="kpi_nb_status"><span class="badge-ok">ACTIVE</span></div></div>
+      </div>
+      <canvas id="cv_nifb" width="560" height="215"></canvas>
+    </section>
+
+    <section class="card">
+      <h2>6. 3D Shrake&ndash;Rupley [Fe-S] Exposure &amp; Eukaryotic Organellar NifB Screens ([OBSERVED DATA])</h2>
+      <table>
+        <thead>
+          <tr><th>Structure / State</th><th>Cluster Atoms</th><th>1.40 &Aring; SASA (&Aring;<sup>2</sup>)</th><th>Exposure vs FeMo-co</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>7JMB</strong> Open 3-Cluster NifB (RS+AC1+AC2)</td><td>24 (3&times;SF4)</td><td>90.96</td><td>12.06&times;</td></tr>
+          <tr><td><strong>7BI7</strong> NifB Fusion Intermediate (RS+[8Fe-7S])</td><td>23 (SF4+CLF)</td><td>47.19</td><td>6.26&times;</td></tr>
+          <tr><td><strong>2AFH</strong> Unprotected NifH [4Fe-4S]</td><td>8 (SF4)</td><td>21.37</td><td>2.83&times;</td></tr>
+          <tr><td><strong>6Y1X</strong> Closed-Plug Resting Archaeal NifB</td><td>16 (2&times;SF4)</td><td>11.56</td><td>1.53&times;</td></tr>
+          <tr><td><strong>3U7Q</strong> Mature NifDK Buried FeMo-co (ICS)</td><td>18 (ICS)</td><td>7.54</td><td>1.00&times;</td></tr>
+          <tr><td><strong>3U7Q</strong> Mature NifDK Buried P-Cluster (CLF)</td><td>15 (CLF)</td><td>0.25</td><td>0.03&times;</td></tr>
+          <tr><td><strong>8RHP</strong> FeSII-Locked NifH [4Fe-4S]</td><td>8 (SF4)</td><td>0.00</td><td>0.00&times; (100% occluded)</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.79rem; color:#334155; margin-top:0.65rem;">
+        <strong>5,840-Protein Scaffold Genomics &amp; Organellar Screens:</strong> Across 1,512 full-length UniProt Radical-SAM NifB sequences
+        and 4,280 NifEN scaffolds, compact single-domain SAM-only NifB (~308 aa, lacking the aggregation-prone ~170 aa PF02579 NifX tail)
+        enriches in Archaea vs Bacteria (97.32% vs 5.50%, OR = 624.7, p = 1.37e-110) and drives natural NifEN-bypass (12.40% vs 0.60%,
+        OR = 23.4, p = 5.34e-12; exemplified by thermophilic <em>Roseiflexus</em> PMC11573651). In yeast mitochondria (28 orthologs, PMC6911178)
+        and tobacco organelles (30 orthologs, PMC9239050), functional NifB hits are 100% compact archaeal (2/3 vs 0/25, p = 0.00794;
+        3/3 vs 0/27, p = 0.000246; transgenic rice mitochondrial OsNifB_Mt = 137 nmol C<sub>2</sub>H<sub>4</sub>/min/mg, PMC9486962).
+      </p>
+    </section>
+  </div>
+</main>
+<script>
+const STUDY_DATA = {"theorems":[{"id":"T1","name":"9-State Thorneley-Lowe CTMC Triple-Product & Microscopic 16+4w ATP Factorization","lean_theorem":"thorneley_lowe_triple_product / thorneley_lowe_microscopic_atp","exact_expression":"J_H2 / J_N2 = (1 + a)*(1 + b)*(1 + c); ATP_per_N2 = 12 + 4*(1 + a)*(1 + b)*(1 + c)","symbolic_residual_zero":true,"n_mc_draws":500,"mc_violations":0,"max_relative_error":6.1399925736339936e-15},{"id":"T2","name":"Hyperbaric p_N2 Simpson-Burris Floor & Exact Michaelis-Menten Electron-Allocation Identity","lean_theorem":"simpson_burris_hyperbaric_floor / simpson_burris_strict_early_leak","exact_expression":"lim_{p_N2->oo} J_H2/J_N2 = (1+a)*(1+b) >= 1; f_NH3(p_N2) = f_max * p_N2 / (K_m_app + p_N2)","symbolic_residual_zero":true,"n_mc_draws":500,"mc_violations":0,"max_relative_error":4.96149468442668e-16},{"id":"T3","name":"Super-Additive Multilinear Isozyme Waste Amplification (MoFe -> VFe -> FeFe)","lean_theorem":"isozyme_waste_superadditivity","exact_expression":"ATP_per_N2 - 16 = 4*(a + b + c) + 4*(a*b + a*c + b*c + a*b*c) > 4*(a + b + c)","symbolic_residual_zero":true,"n_mc_draws":500,"mc_violations":0,"max_relative_error":0.0},{"id":"T4","name":"Selective H2 Competitive Inhibition, E2-Substrate Invariance & 2:1 N2-Gated HD Formation","lean_theorem":"selective_h2_inhibition_and_hd_stoichiometry","exact_expression":"d(J_H2/J_N2)/dp_H2 = (1+a)(1+b)*k_L4*k_rev/(k_re*p_N2*k_e) > 0; d(f_C2H4)/dp_H2 = 0; J_HD(p_N2=0) = 0","symbolic_residual_zero":true,"n_mc_draws":500,"mc_violations":0,"max_relative_error":0.0},{"id":"T5","name":"Constant-Charge Reductive-Elimination Thermodynamic Trigger","lean_theorem":"coupled_reductive_elimination_trigger","exact_expression":"DeltaG_coupled = DeltaG_direct + DeltaG_HH < 0 <=> gamma_HH > 1 / K_direct","symbolic_residual_zero":true,"n_mc_draws":500,"mc_violations":0,"max_relative_error":0.0},{"id":"T6","name":"Aerobic Passive-Membrane Gas-Selectivity Impossibility Bound (Conductance-G Invariant)","lean_theorem":"aerobic_passive_membrane_impossibility","exact_expression":"V_resp - kappa*((O_ext-O_crit)/N_ext)*J_fix = G*kappa*(O_crit-O_in) + G*kappa*(O_ext-O_crit)*N_in/N_ext >= 0","symbolic_residual_zero":true,"n_mc_draws":500,"mc_violations":0,"max_relative_error":0.0},{"id":"T7","name":"3D Spherical Reaction-Diffusion Thiele-Biot O2-Depletion Exact Solution","lean_theorem":"SymPy_PDE_extension_of_T6","exact_expression":"O(0)/O_ext = Bi*phi / [phi*cosh(phi) + (Bi-1)*sinh(phi)]; unarmored phi_crit(0.1/250 uM) = 10.9066 (Da = 118.953)","symbolic_residual_zero":true,"n_mc_draws":500,"mc_violations":0,"max_relative_error":0.0,"phi_crit_unarmored_air_to_100nM":10.9066,"damkohler_crit_unarmored":118.953},{"id":"T8","name":"Respiratory ATP-Coupling Self-Powering Threshold vs. Uncoupled Plastid Scavenging","lean_theorem":"respiratory_atp_coupling_feasibility","exact_expression":"ATP_net <= 0 <=> V_resp/J_fix >= (6 + 2*r_H2)/po_scav; total e-/N2 at threshold = (6 + 2*r_H2)*(1 + 4/po_scav)","symbolic_residual_zero":true,"n_mc_draws":500,"mc_violations":0,"max_relative_error":0.0},{"id":"T9","name":"FeSII Conformational Switch Steady-State Resynthesis Ceiling & Burst-Recovery Bifurcation","lean_theorem":"fesii_shethna_switch_duty_cycle_bound","exact_expression":"J_ceil - J_eff(phi) = k_cat*k_syn*k_deg / [k_ox*O_b*(k_deg+(1-phi)*k_ox*O_b)] > 0; Y(phi)-Y(0) = k_cat*phi*T_b*(k_ox*O_b*T_rec - 1)","symbolic_residual_zero":true,"n_mc_draws":500,"mc_violations":0,"max_relative_error":0.0},{"id":"T10","name":"Nucleotide- and FeSII-Gated [4Fe-4S]-to-P-Cluster Marcus Tunneling Attenuation","lean_theorem":"SymPy_Marcus_ET_extension","exact_expression":"ln(k_ET(R_on) / k_ET(R_off)) = beta_ET * (R_off - R_on)","symbolic_residual_zero":true,"n_mc_draws":500,"mc_violations":0,"max_relative_error":0.0},{"id":"T11","name":"Sequential NifU/S-NifB-NifEN Biogenesis Weakest-Link Bound & Compact Archaeal NifB Rescue","lean_theorem":"nifb_sequential_maturation_pipeline_yield / archaeal_nifb_pipeline_dominance","exact_expression":"Y_tot = prod_i k_mat,i/(k_mat,i + k_ox,i*O_in) <= min_i Y_i; Y_3(meso) < Y_3(arch) < Y_2(arch, NifEN-bypass)","symbolic_residual_zero":true,"n_mc_draws":500,"mc_violations":0,"max_relative_error":0.0},{"id":"T12","name":"Coupled Mitochondrial [Fe-S] Supply & NifB Radical-SAM Steady-State Holoenzyme Ceiling","lean_theorem":"mitochondrial_holoenzyme_steady_state_threshold","exact_expression":"J_FeS >= J_req*(k_deg + k_ox,DK*O_in)/(k_cat*Y_tot); O_in,max <= (k_mat,B/k_ox,B)*(k_cat*J_FeS/(J_req*k_deg) - 1)","symbolic_residual_zero":true,"n_mc_draws":500,"mc_violations":0,"max_relative_error":0.0}],"isozymes":{"MoFe":{"kre_over_kHP_per_atm_PMID30183278":5.1,"c_branch_1atm":0.1961,"early_leak_product_1pa_1pb":1.13,"symmetric_early_leak_a_eq_b":0.063,"H2_per_N2_1atm_modeled":1.3516,"H2_per_N2_1atm_observed":1.2974,"zero_fit_hyperbaric_x_E4_prediction_1atm":1.3516,"ATP_per_N2_1atm_at_2ATP_e":17.406,"ATP_floor_hyperbaric_pN2_inf":16.52,"f_NH3_1atm":0.6894,"f_NH3_max_hyperbaric":0.7264,"Km_app_N2_predicted_atm":0.0536,"wasted_H2_above_obligate_1":0.3516,"additive_single_stage_H2_waste":0.3221,"superadditive_cross_epistasis_H2_waste":0.0295,"wasted_ATP_above_16_floor":1.406,"superadditive_cross_ATP_penalty":0.118,"superadditive_share_of_waste_pct":8.38},"VFe":{"kre_over_kHP_per_atm_PMID30183278":2.0,"c_branch_1atm":0.5,"early_leak_product_1pa_1pb":2.3066,"symmetric_early_leak_a_eq_b":0.5187,"H2_per_N2_1atm_modeled":3.4599,"H2_per_N2_1atm_observed":3.4599,"zero_fit_hyperbaric_x_E4_prediction_1atm":5.25,"ATP_per_N2_1atm_at_2ATP_e":25.84,"ATP_floor_hyperbaric_pN2_inf":21.226,"f_NH3_1atm":0.4644,"f_NH3_max_hyperbaric":0.5653,"Km_app_N2_predicted_atm":0.2173,"wasted_H2_above_obligate_1":2.4599,"additive_single_stage_H2_waste":1.5375,"superadditive_cross_epistasis_H2_waste":0.9224,"wasted_ATP_above_16_floor":9.84,"superadditive_cross_ATP_penalty":3.69,"superadditive_share_of_waste_pct":37.5},"FeFe":{"kre_over_kHP_per_atm_PMID30183278":0.77,"c_branch_1atm":1.2987,"early_leak_product_1pa_1pb":2.13,"symmetric_early_leak_a_eq_b":0.4595,"H2_per_N2_1atm_modeled":4.8963,"H2_per_N2_1atm_observed":4.8963,"zero_fit_hyperbaric_x_E4_prediction_1atm":4.8963,"ATP_per_N2_1atm_at_2ATP_e":31.585,"ATP_floor_hyperbaric_pN2_inf":20.52,"f_NH3_1atm":0.3799,"f_NH3_max_hyperbaric":0.5848,"Km_app_N2_predicted_atm":0.5392,"wasted_H2_above_obligate_1":3.8963,"additive_single_stage_H2_waste":2.2176,"superadditive_cross_epistasis_H2_waste":1.6787,"wasted_ATP_above_16_floor":15.585,"superadditive_cross_ATP_penalty":6.715,"superadditive_share_of_waste_pct":43.08}},"simpson_burris":{"p_N2_atm":50.0,"H2_electron_flux_pct":27.3,"H2_electron_flux_sd_pct":2.4,"NH3_electron_flux_pct":72.7,"H2_per_N2_observed":1.1265,"ATP_per_N2_observed":16.506,"exceeds_obligate_1_floor_by":0.1265},"temperature_rows":[{"source_xml":"PMC13812686","temp_C":10.0,"temp_K":283.15,"MoFe_TOF_e_Ar_s":1.5,"MoFe_TOF_e_Ar_sd":0.1,"VFe_TOF_e_Ar_s":0.94,"VFe_TOF_e_Ar_sd":0.01,"MoFe_TOF_e_1atmN2_s":1.1,"MoFe_TOF_e_1atmN2_sd":0.1,"VFe_TOF_e_1atmN2_s":0.68,"VFe_TOF_e_1atmN2_sd":0.03,"MoFe_N2_to_Ar_flux_ratio":0.7333,"VFe_N2_to_Ar_flux_ratio":0.7234},{"source_xml":"PMC13812686","temp_C":20.0,"temp_K":293.15,"MoFe_TOF_e_Ar_s":8.5,"MoFe_TOF_e_Ar_sd":0.1,"VFe_TOF_e_Ar_s":6.3,"VFe_TOF_e_Ar_sd":0.1,"MoFe_TOF_e_1atmN2_s":6.4,"MoFe_TOF_e_1atmN2_sd":0.2,"VFe_TOF_e_1atmN2_s":4.9,"VFe_TOF_e_1atmN2_sd":0.1,"MoFe_N2_to_Ar_flux_ratio":0.7529,"VFe_N2_to_Ar_flux_ratio":0.7778},{"source_xml":"PMC13812686","temp_C":30.0,"temp_K":303.15,"MoFe_TOF_e_Ar_s":20.1,"MoFe_TOF_e_Ar_sd":0.4,"VFe_TOF_e_Ar_s":18.8,"VFe_TOF_e_Ar_sd":0.5,"MoFe_TOF_e_1atmN2_s":15.0,"MoFe_TOF_e_1atmN2_sd":0.2,"VFe_TOF_e_1atmN2_s":14.2,"VFe_TOF_e_1atmN2_sd":0.5,"MoFe_N2_to_Ar_flux_ratio":0.7463,"VFe_N2_to_Ar_flux_ratio":0.7553},{"source_xml":"PMC13812686","temp_C":40.0,"temp_K":313.15,"MoFe_TOF_e_Ar_s":38.4,"MoFe_TOF_e_Ar_sd":1.2,"VFe_TOF_e_Ar_s":32.4,"VFe_TOF_e_Ar_sd":0.7,"MoFe_TOF_e_1atmN2_s":28.4,"MoFe_TOF_e_1atmN2_sd":0.3,"VFe_TOF_e_1atmN2_s":26.4,"VFe_TOF_e_1atmN2_sd":0.6,"MoFe_N2_to_Ar_flux_ratio":0.7396,"VFe_N2_to_Ar_flux_ratio":0.8148},{"source_xml":"PMC13812686","temp_C":50.0,"temp_K":323.15,"MoFe_TOF_e_Ar_s":54.6,"MoFe_TOF_e_Ar_sd":2.1,"VFe_TOF_e_Ar_s":57.4,"VFe_TOF_e_Ar_sd":1.5,"MoFe_TOF_e_1atmN2_s":38.5,"MoFe_TOF_e_1atmN2_sd":1.7,"VFe_TOF_e_1atmN2_s":56.7,"VFe_TOF_e_1atmN2_sd":0.4,"MoFe_N2_to_Ar_flux_ratio":0.7051,"VFe_N2_to_Ar_flux_ratio":0.9878}],"pdb_structures":[{"pdb":"3U7Q","isozyme":"MoFe","resolution_A":1.0,"state":"E0 dithionite-reduced atomic ref (interstitial C)","trap_flag":"none","interstitial_atom":"CX(ICS)","fe2_fe6_A":2.578,"c_to_prism_fe_mean_A":2.0,"p_to_m_edge_A":13.13,"sf4_to_p_edge_A":null,"marcus_kET_ratio_vs_1N2C":null},{"pdb":"1M1N","isozyme":"MoFe","resolution_A":1.16,"state":"E0 dithionite-reduced (2002 interstitial N model)","trap_flag":"historical_CFN_nitride_label","interstitial_atom":"NX(CFN)","fe2_fe6_A":2.576,"c_to_prism_fe_mean_A":2.0,"p_to_m_edge_A":13.216,"sf4_to_p_edge_A":null,"marcus_kET_ratio_vs_1N2C":null},{"pdb":"1QGU","isozyme":"MoFe","resolution_A":1.6,"state":"K. pneumoniae E0 dithionite-reduced (pre-interstitial)","trap_flag":"pre2002_no_interstitial_atom","interstitial_atom":"none_modeled","fe2_fe6_A":2.589,"c_to_prism_fe_mean_A":null,"p_to_m_edge_A":13.304,"sf4_to_p_edge_A":null,"marcus_kET_ratio_vs_1N2C":null},{"pdb":"4TKV","isozyme":"MoFe","resolution_A":1.5,"state":"CO-inhibited turnover state (bridging CO replaces S2B)","trap_flag":"CO_inhibited_S2B_displaced","interstitial_atom":"CX(ICE)","fe2_fe6_A":2.491,"c_to_prism_fe_mean_A":1.991,"p_to_m_edge_A":13.935,"sf4_to_p_edge_A":null,"marcus_kET_ratio_vs_1N2C":null},{"pdb":"6VXT","isozyme":"MoFe","resolution_A":1.74,"state":"Turnover-activated MoFe with liberated H2S","trap_flag":"none","interstitial_atom":"CX(ICS)","fe2_fe6_A":2.586,"c_to_prism_fe_mean_A":2.001,"p_to_m_edge_A":13.269,"sf4_to_p_edge_A":null,"marcus_kET_ratio_vs_1N2C":null},{"pdb":"6UG0","isozyme":"MoFe","resolution_A":1.83,"state":"Belt-chalcogenide displaced putative N2/HDZ state","trap_flag":"belt_depleted_cryotrapped","interstitial_atom":"CX(ICE)+CX(ICZ)","fe2_fe6_A":2.546,"c_to_prism_fe_mean_A":2.006,"p_to_m_edge_A":13.162,"sf4_to_p_edge_A":null,"marcus_kET_ratio_vs_1N2C":null},{"pdb":"5N6Y","isozyme":"VFe","resolution_A":1.35,"state":"Resting VnfDGK (CO32- replaces belt S3A)","trap_flag":"none","interstitial_atom":"C1(8P8)","fe2_fe6_A":2.62,"c_to_prism_fe_mean_A":2.015,"p_to_m_edge_A":13.384,"sf4_to_p_edge_A":null,"marcus_kET_ratio_vs_1N2C":null},{"pdb":"6FEA","isozyme":"VFe","resolution_A":1.2,"state":"Turnover VnfDGK (bridging NH/OH replaces belt S2B)","trap_flag":"turnover_cryotrapped_N2B","interstitial_atom":"CX(D6N)","fe2_fe6_A":2.644,"c_to_prism_fe_mean_A":2.02,"p_to_m_edge_A":13.639,"sf4_to_p_edge_A":null,"marcus_kET_ratio_vs_1N2C":null},{"pdb":"7AIZ","isozyme":"VFe","resolution_A":1.05,"state":"High-CO VnfDGK atomic resolution (1.05 A)","trap_flag":"high_CO_inhibited","interstitial_atom":"CX(D6N)","fe2_fe6_A":2.572,"c_to_prism_fe_mean_A":2.017,"p_to_m_edge_A":13.997,"sf4_to_p_edge_A":null,"marcus_kET_ratio_vs_1N2C":null},{"pdb":"8BOQ","isozyme":"FeFe","resolution_A":1.547,"state":"Resting AnfDGK (8Fe-9S-C FeFeco, all 3 belt S intact)","trap_flag":"none","interstitial_atom":"CX(S5Q)","fe2_fe6_A":2.611,"c_to_prism_fe_mean_A":2.005,"p_to_m_edge_A":13.583,"sf4_to_p_edge_A":null,"marcus_kET_ratio_vs_1N2C":null},{"pdb":"8OIE","isozyme":"FeFe","resolution_A":2.35,"state":"R. capsulatus AnfH-AnfDGK transition-state complex","trap_flag":"ADP_AlF3_transition_state_trap","interstitial_atom":"CX(S5Q)","fe2_fe6_A":2.547,"c_to_prism_fe_mean_A":1.996,"p_to_m_edge_A":13.577,"sf4_to_p_edge_A":14.703,"marcus_kET_ratio_vs_1N2C":0.91879},{"pdb":"1N2C","isozyme":"MoFe","resolution_A":3.0,"state":"NifH-NifDK tight electron-transfer transition state","trap_flag":"ADP_AlF4_transition_state_trap","interstitial_atom":"none_modeled","fe2_fe6_A":2.478,"c_to_prism_fe_mean_A":null,"p_to_m_edge_A":13.108,"sf4_to_p_edge_A":14.626,"marcus_kET_ratio_vs_1N2C":1.0},{"pdb":"4WZB","isozyme":"MoFe","resolution_A":2.3,"state":"NifH-NifDK pre-hydrolysis MgAMPPCP complex","trap_flag":"AMPPCP_nonhydrolyzable_ATP_trap","interstitial_atom":"CX(ICS)","fe2_fe6_A":2.58,"c_to_prism_fe_mean_A":1.996,"p_to_m_edge_A":13.324,"sf4_to_p_edge_A":14.983,"marcus_kET_ratio_vs_1N2C":0.67523},{"pdb":"1G21","isozyme":"MoFe","resolution_A":3.0,"state":"Leu127Delta-NifH-NifDK locked docking complex","trap_flag":"NifH_Leu127Delta_deletion_trap","interstitial_atom":"none_modeled","fe2_fe6_A":2.582,"c_to_prism_fe_mean_A":null,"p_to_m_edge_A":12.934,"sf4_to_p_edge_A":14.929,"marcus_kET_ratio_vs_1N2C":0.71656},{"pdb":"2AFH","isozyme":"MoFe","resolution_A":2.1,"state":"Nucleotide-free NifH-NifDK retracted complex","trap_flag":"nucleotide_free_inactive_dock","interstitial_atom":"NX(CFN)","fe2_fe6_A":2.534,"c_to_prism_fe_mean_A":1.964,"p_to_m_edge_A":13.314,"sf4_to_p_edge_A":19.883,"marcus_kET_ratio_vs_1N2C":0.0030804},{"pdb":"8RHP","isozyme":"MoFe","resolution_A":2.89,"state":"Ternary MoFe-NifH-FeSII (Shethna) O2-protected complex","trap_flag":"oxidized_FeSII_conformational_lock","interstitial_atom":"CX(ICS)","fe2_fe6_A":2.631,"c_to_prism_fe_mean_A":2.001,"p_to_m_edge_A":13.444,"sf4_to_p_edge_A":39.253,"marcus_kET_ratio_vs_1N2C":1.7183e-12}],"uniprot_guilds":{"aerobic_or_microaerobic":{"n_organisms":1048,"n_catalytic_subunits":2293,"pct_with_CydA_bd_oxidase":73.19,"pct_with_FeSII_ShethnaII":3.15,"pct_with_Shethna_I_or_II":4.29,"pct_with_NifL_O2_sensor":14.79,"pct_with_alt_VFe_or_FeFe":8.3},"obligate_anaerobe":{"n_organisms":654,"n_catalytic_subunits":1804,"pct_with_CydA_bd_oxidase":41.59,"pct_with_FeSII_ShethnaII":0.0,"pct_with_Shethna_I_or_II":0.0,"pct_with_NifL_O2_sensor":0.15,"pct_with_alt_VFe_or_FeFe":14.37},"cyanobacteria_heterocystous":{"n_organisms":142,"n_catalytic_subunits":281,"pct_with_CydA_bd_oxidase":41.55,"pct_with_FeSII_ShethnaII":0.0,"pct_with_Shethna_I_or_II":0.0,"pct_with_NifL_O2_sensor":0.0,"pct_with_alt_VFe_or_FeFe":23.24},"cyanobacteria_non_heterocystous":{"n_organisms":76,"n_catalytic_subunits":158,"pct_with_CydA_bd_oxidase":47.37,"pct_with_FeSII_ShethnaII":0.0,"pct_with_Shethna_I_or_II":0.0,"pct_with_NifL_O2_sensor":0.0,"pct_with_alt_VFe_or_FeFe":0.0},"other_prokaryote":{"n_organisms":120,"n_catalytic_subunits":317,"pct_with_CydA_bd_oxidase":48.33,"pct_with_FeSII_ShethnaII":0.0,"pct_with_Shethna_I_or_II":0.0,"pct_with_NifL_O2_sensor":0.83,"pct_with_alt_VFe_or_FeFe":23.33}},"uniprot_totals":{"n_pf00148_proteins":12827,"n_nifh_ipr005977_proteins":2278,"n_total_nitrogenase_superfamily_proteins":15105,"n_cyda_pf01654_proteins":19514,"n_true_fesii_shethna_proteins":53,"n_nifl_sensor_proteins":187,"n_verified_catalytic_diazotroph_organisms":2040,"n_non_diazotrophic_Bch_Chl_Nfl_only_organisms_filtered":788},"compartments":[{"compartment":"Daytime_Chloroplast_Stroma_PSII_Active","radius_um":2.0,"O_ext_uM":300.0,"N_ext_uM":500.0,"O_crit_uM":0.1,"kappa_PO2_PN2":2.0,"po_scavenging":0.0,"available_Vresp_over_Jfix":0.25,"notes":"Endogenous PSII O2 evolution + zero ATP-coupled respiratory chain (po_scav=0)","theorem6_min_Vresp_over_Jfix":1.1996,"passes_theorem6_O2_scavenging":false,"isozyme_feasibility":{"MoFe":{"ATP_per_N2_required":17.41,"min_total_electrons_per_N2":13.5,"net_external_ATP_at_avail_Vresp":17.41,"self_powering_Vresp_over_Jfix":null,"feasible_O2_and_ATP":false},"VFe":{"ATP_per_N2_required":25.84,"min_total_electrons_per_N2":17.72,"net_external_ATP_at_avail_Vresp":25.84,"self_powering_Vresp_over_Jfix":null,"feasible_O2_and_ATP":false},"FeFe":{"ATP_per_N2_required":31.58,"min_total_electrons_per_N2":20.59,"net_external_ATP_at_avail_Vresp":31.58,"self_powering_Vresp_over_Jfix":null,"feasible_O2_and_ATP":false}}},{"compartment":"Night_or_Root_NonPhotosynthetic_Plastid","radius_um":2.0,"O_ext_uM":210.0,"N_ext_uM":500.0,"O_crit_uM":0.1,"kappa_PO2_PN2":2.0,"po_scavenging":0.0,"available_Vresp_over_Jfix":0.4,"notes":"No PSII O2 evolution, but plastid PTOX scavenging is uncoupled from ATP synthesis (po_scav=0)","theorem6_min_Vresp_over_Jfix":0.8396,"passes_theorem6_O2_scavenging":false,"isozyme_feasibility":{"MoFe":{"ATP_per_N2_required":17.41,"min_total_electrons_per_N2":12.06,"net_external_ATP_at_avail_Vresp":17.41,"self_powering_Vresp_over_Jfix":null,"feasible_O2_and_ATP":false},"VFe":{"ATP_per_N2_required":25.84,"min_total_electrons_per_N2":16.28,"net_external_ATP_at_avail_Vresp":25.84,"self_powering_Vresp_over_Jfix":null,"feasible_O2_and_ATP":false},"FeFe":{"ATP_per_N2_required":31.58,"min_total_electrons_per_N2":19.15,"net_external_ATP_at_avail_Vresp":31.58,"self_powering_Vresp_over_Jfix":null,"feasible_O2_and_ATP":false}}},{"compartment":"Plant_Mitochondrial_Matrix_Aerobically_Respiring","radius_um":1.0,"O_ext_uM":180.0,"N_ext_uM":500.0,"O_crit_uM":0.1,"kappa_PO2_PN2":2.0,"po_scavenging":2.3,"available_Vresp_over_Jfix":4.5,"notes":"Active COX/AOX respiratory O2 sink + oxidative phosphorylation ATP recycling (po_scav~2.3)","theorem6_min_Vresp_over_Jfix":0.7196,"passes_theorem6_O2_scavenging":true,"isozyme_feasibility":{"MoFe":{"ATP_per_N2_required":17.41,"min_total_electrons_per_N2":11.58,"net_external_ATP_at_avail_Vresp":0.0,"self_powering_Vresp_over_Jfix":3.784,"feasible_O2_and_ATP":true},"VFe":{"ATP_per_N2_required":25.84,"min_total_electrons_per_N2":15.8,"net_external_ATP_at_avail_Vresp":5.14,"self_powering_Vresp_over_Jfix":5.617,"feasible_O2_and_ATP":true},"FeFe":{"ATP_per_N2_required":31.58,"min_total_electrons_per_N2":18.67,"net_external_ATP_at_avail_Vresp":10.88,"self_powering_Vresp_over_Jfix":6.866,"feasible_O2_and_ATP":true}}},{"compartment":"Root_Nodule_Symbiosome_Leghemoglobin_Buffered","radius_um":25.0,"O_ext_uM":0.05,"N_ext_uM":480.0,"O_crit_uM":0.1,"kappa_PO2_PN2":2.0,"po_scavenging":2.0,"available_Vresp_over_Jfix":3.8,"notes":"Multicellular nodule cortex + leghemoglobin buffers free O_ext below O_crit while Cbb3/bd powers ATP","theorem6_min_Vresp_over_Jfix":0.0,"passes_theorem6_O2_scavenging":true,"isozyme_feasibility":{"MoFe":{"ATP_per_N2_required":17.41,"min_total_electrons_per_N2":8.7,"net_external_ATP_at_avail_Vresp":2.21,"self_powering_Vresp_over_Jfix":4.352,"feasible_O2_and_ATP":true},"VFe":{"ATP_per_N2_required":25.84,"min_total_electrons_per_N2":12.92,"net_external_ATP_at_avail_Vresp":10.64,"self_powering_Vresp_over_Jfix":6.46,"feasible_O2_and_ATP":true},"FeFe":{"ATP_per_N2_required":31.58,"min_total_electrons_per_N2":15.79,"net_external_ATP_at_avail_Vresp":16.38,"self_powering_Vresp_over_Jfix":7.896,"feasible_O2_and_ATP":true}}},{"compartment":"Azotobacter_vinelandii_Coupled_CydAB_Alginate","radius_um":1.5,"O_ext_uM":250.0,"N_ext_uM":500.0,"O_crit_uM":0.1,"kappa_PO2_PN2":2.0,"po_scavenging":1.5,"available_Vresp_over_Jfix":8.0,"notes":"Ultra-fast CydAB/NDH2 respiratory protection + FeSII transient burst clutch","theorem6_min_Vresp_over_Jfix":0.9996,"passes_theorem6_O2_scavenging":true,"isozyme_feasibility":{"MoFe":{"ATP_per_N2_required":17.41,"min_total_electrons_per_N2":12.7,"net_external_ATP_at_avail_Vresp":0.0,"self_powering_Vresp_over_Jfix":5.803,"feasible_O2_and_ATP":true},"VFe":{"ATP_per_N2_required":25.84,"min_total_electrons_per_N2":16.92,"net_external_ATP_at_avail_Vresp":1.84,"self_powering_Vresp_over_Jfix":8.613,"feasible_O2_and_ATP":true},"FeFe":{"ATP_per_N2_required":31.58,"min_total_electrons_per_N2":19.79,"net_external_ATP_at_avail_Vresp":7.58,"self_powering_Vresp_over_Jfix":10.528,"feasible_O2_and_ATP":true}}}],"nifb_sasa":{"probe_radius_A":1.4,"fibonacci_sphere_rays":256,"NifB_open_3cluster_7JMB_total_SASA_A2":90.96,"NifB_7JMB_per_cluster_A2":{"RS_cluster_SF4":60.02,"AC1_cluster_SF4":10.86,"AC2_cluster_SF4":20.08},"NifB_fusion_intermediate_7BI7_total_SASA_A2":47.19,"NifB_closed_plug_resting_archaeal_6Y1X_total_SASA_A2":11.56,"mature_NifDK_FeMoco_3U7Q_SASA_A2":7.54,"mature_NifDK_Pcluster_3U7Q_SASA_A2":0.25,"unprotected_NifH_4Fe4S_2AFH_SASA_A2":21.37,"FeSII_locked_NifH_4Fe4S_8RHP_SASA_A2":0.0,"exposure_ratio_NifB_7JMB_vs_FeMoco_3U7Q":12.06,"exposure_ratio_NifB_7JMB_vs_closed_archaeal_6Y1X":7.87},"nifb_genomics":{"n_raw_nifb_stream_entries":1560,"n_full_length_radical_sam_nifb":1513,"n_nifen_scaffold_proteins":4280,"n_total_biogenesis_proteins_audited":5840,"architecture_comparison":{"compact_SAM_only_count":186,"compact_SAM_only_median_len_aa":303.0,"compact_SAM_only_mean_cys_count":11.09,"compact_SAM_only_cys_per_100aa":3.66,"SAM_plus_NifX_fusion_count":1327,"SAM_plus_NifX_fusion_median_len_aa":493.0,"SAM_plus_NifX_fusion_mean_cys_count":15.54,"SAM_plus_NifX_fusion_cys_per_100aa":3.07,"pct_with_canonical_CXXXCXXC":98.88},"archaeal_compact_enrichment":{"archaea_compact_pos":109,"archaea_total":112,"archaea_compact_pct":97.32,"bacteria_compact_pos":77,"bacteria_total":1401,"bacteria_compact_pct":5.5,"fisher_odds_ratio":624.745,"fisher_p_value":1.3699e-110},"nifen_bypass_genomics":{"n_diazotroph_organisms_with_nifb":1293,"compact_nifb_orgs_total":129,"compact_nifb_orgs_lacking_NifEN":16,"compact_nifb_NifEN_bypass_pct":12.4,"fusion_nifb_orgs_total":1164,"fusion_nifb_orgs_lacking_NifEN":7,"fusion_nifb_NifEN_bypass_pct":0.6,"fisher_odds_ratio_bypass_in_compact":23.403,"fisher_p_value":5.3438e-12}},"nifb_screens":{"aerobic_yeast_mitochondria_vs_cytosol_PMC4855529":{"yNifH_mit_NH3_nmol_min_mg":826.0,"native_Av_NifH_NH3_nmol_min_mg":849.0,"mitochondrial_activity_retention_pct":97.29,"yNifH_cyt_air_C2H4_nmol_min_mg":"<0.01"},"yeast_mitochondrial_yNifB_Mi_PMC5601070":{"n_purifications":4,"mean_C2H4_nmol_min_assay":1.407,"negative_control_no_NifBco":0.04,"fold_above_background":35.2},"yeast_28_ortholog_screen_PMC6911178":{"total_orthologs_tested":28,"archaeal_active":2,"archaeal_tested":3,"bacterial_active":0,"bacterial_tested":25,"bacterial_soluble_inactive_or_unreconstituted":4,"fisher_p_value_archaeal_vs_bacterial":0.00793651,"max_reconstituted_NifDK_C2H4_nmol_min_mg":1331.0},"tobacco_30_ortholog_organelle_screen_PMC9239050":{"total_orthologs_tested":30,"archaeal_active":3,"archaeal_tested":3,"bacterial_active":0,"bacterial_tested":27,"fisher_p_value_archaeal_vs_bacterial":0.000246305,"purified_leaf_yields":[{"organelle":"Mitochondrion","variant":"NifBMi","yield_ug_per_g_leaf":3.31,"n_reps":4},{"organelle":"Mitochondrion","variant":"NifBMt","yield_ug_per_g_leaf":0.53,"n_reps":4},{"organelle":"Chloroplast","variant":"NifBMi","yield_ug_per_g_leaf":4.17,"n_reps":3},{"organelle":"Chloroplast","variant":"NifBMa","yield_ug_per_g_leaf":7.12,"n_reps":3}]},"transgenic_rice_mitochondrial_OsNifB_Mt_PMC9486962":{"reconstituted_C2H4_nmol_min_mg_NifDK":137.0,"fold_over_OsNifB_Mi":4.0},"thermophilic_NifEN_bypass_Roseiflexus_PMC11573651":{"NifDKAv":{"nh3_nmol_min_mg":849.0,"h2_under_N2_nmol_min_mg":716.0,"H2_per_N2":1.6867,"ATP_per_N2_at_2ATP_e":18.747},"NifDKRS":{"nh3_nmol_min_mg":149.0,"h2_under_N2_nmol_min_mg":122.0,"H2_per_N2":1.6376,"ATP_per_N2_at_2ATP_e":18.55}}},"nifb_model":{"biophysical_parameters":{"k_cat_fix_s":1.2,"k_deg_s":4.63e-05,"k_ox_DK_uM_s":4.621e-06,"k_ox_B_open_uM_s":0.0018484,"k_ox_B_arch_uM_s":0.00059693,"J_FeS_avail_uM_s":0.00014,"J_fix_target_uM_s":1.5},"pathways":{"Mesophilic_Bacterial_3Stage_NifUS_NifBAv_NifEN":{"exact_max_tolerable_O_in_uM":0.3079,"theorem10_NifB_upper_bound_O_in_uM":0.3839,"Y_tot_at_100nM_O2":0.707882,"Y_tot_at_1uM_O2":0.160148,"J_fix_at_100nM_O2_uM_s":2.5434,"J_fix_at_1uM_O2_uM_s":0.5284,"curve":[{"O_in_uM":0.001,"Y_tot":0.996006,"J_fix_uM_s":3.6139,"J_FeS_min_required_uM_s":5.8108e-05,"meets_target_flux":true},{"O_in_uM":0.005,"Y_tot":0.980321,"J_fix_uM_s":3.5556,"J_FeS_min_required_uM_s":5.9062e-05,"meets_target_flux":true},{"O_in_uM":0.01,"Y_tot":0.961348,"J_fix_uM_s":3.4851,"J_FeS_min_required_uM_s":6.0257e-05,"meets_target_flux":true},{"O_in_uM":0.025,"Y_tot":0.908302,"J_fix_uM_s":3.2878,"J_FeS_min_required_uM_s":6.3872e-05,"meets_target_flux":true},{"O_in_uM":0.05,"Y_tot":0.830992,"J_fix_uM_s":3.0005,"J_FeS_min_required_uM_s":6.9988e-05,"meets_target_flux":true},{"O_in_uM":0.1,"Y_tot":0.707882,"J_fix_uM_s":2.5434,"J_FeS_min_required_uM_s":8.2567e-05,"meets_target_flux":true},{"O_in_uM":0.25,"Y_tot":0.481597,"J_fix_uM_s":1.7051,"J_FeS_min_required_uM_s":0.00012316,"meets_target_flux":true},{"O_in_uM":0.5,"Y_tot":0.302548,"J_fix_uM_s":1.0457,"J_FeS_min_required_uM_s":0.00020082,"meets_target_flux":false},{"O_in_uM":1.0,"Y_tot":0.160148,"J_fix_uM_s":0.5284,"J_FeS_min_required_uM_s":0.00039742,"meets_target_flux":false},{"O_in_uM":2.5,"Y_tot":0.051695,"J_fix_uM_s":0.1501,"J_FeS_min_required_uM_s":0.0013988,"meets_target_flux":false},{"O_in_uM":5.0,"Y_tot":0.01714,"J_fix_uM_s":0.0415,"J_FeS_min_required_uM_s":0.0050612,"meets_target_flux":false},{"O_in_uM":10.0,"Y_tot":0.004497,"J_fix_uM_s":0.0082,"J_FeS_min_required_uM_s":0.025711,"meets_target_flux":false},{"O_in_uM":50.0,"Y_tot":9e-05,"J_fix_uM_s":0.0001,"J_FeS_min_required_uM_s":3.8646,"meets_target_flux":false},{"O_in_uM":250.0,"Y_tot":1e-06,"J_fix_uM_s":0.0,"J_FeS_min_required_uM_s":1616.7,"meets_target_flux":false}]},"Compact_Archaeal_3Stage_NifUS_NifBMt_NifEN":{"exact_max_tolerable_O_in_uM":1.5548,"theorem10_NifB_upper_bound_O_in_uM":5.9438,"Y_tot_at_100nM_O2":0.94696,"Y_tot_at_1uM_O2":0.607201,"J_fix_at_100nM_O2_uM_s":3.4024,"J_fix_at_1uM_O2_uM_s":2.0034,"curve":[{"O_in_uM":0.001,"Y_tot":0.999449,"J_fix_uM_s":3.6264,"J_FeS_min_required_uM_s":5.7908e-05,"meets_target_flux":true},{"O_in_uM":0.005,"Y_tot":0.997251,"J_fix_uM_s":3.617,"J_FeS_min_required_uM_s":5.8059e-05,"meets_target_flux":true},{"O_in_uM":0.01,"Y_tot":0.994512,"J_fix_uM_s":3.6053,"J_FeS_min_required_uM_s":5.8248e-05,"meets_target_flux":true},{"O_in_uM":0.025,"Y_tot":0.986359,"J_fix_uM_s":3.5704,"J_FeS_min_required_uM_s":5.8817e-05,"meets_target_flux":true},{"O_in_uM":0.05,"Y_tot":0.972976,"J_fix_uM_s":3.5132,"J_FeS_min_required_uM_s":5.9775e-05,"meets_target_flux":true},{"O_in_uM":0.1,"Y_tot":0.94696,"J_fix_uM_s":3.4024,"J_FeS_min_required_uM_s":6.1722e-05,"meets_target_flux":true},{"O_in_uM":0.25,"Y_tot":0.874487,"J_fix_uM_s":3.0961,"J_FeS_min_required_uM_s":6.7828e-05,"meets_target_flux":true},{"O_in_uM":0.5,"Y_tot":0.769865,"J_fix_uM_s":2.6609,"J_FeS_min_required_uM_s":7.8921e-05,"meets_target_flux":true},{"O_in_uM":1.0,"Y_tot":0.607201,"J_fix_uM_s":2.0034,"J_FeS_min_required_uM_s":0.00010482,"meets_target_flux":true},{"O_in_uM":2.5,"Y_tot":0.331547,"J_fix_uM_s":0.9629,"J_FeS_min_required_uM_s":0.0002181,"meets_target_flux":false},{"O_in_uM":5.0,"Y_tot":0.152227,"J_fix_uM_s":0.3685,"J_FeS_min_required_uM_s":0.00056988,"meets_target_flux":false},{"O_in_uM":10.0,"Y_tot":0.050405,"J_fix_uM_s":0.0915,"J_FeS_min_required_uM_s":0.0022941,"meets_target_flux":false},{"O_in_uM":50.0,"Y_tot":0.001288,"J_fix_uM_s":0.0008,"J_FeS_min_required_uM_s":0.26906,"meets_target_flux":false},{"O_in_uM":250.0,"Y_tot":1.4e-05,"J_fix_uM_s":0.0,"J_FeS_min_required_uM_s":106.06,"meets_target_flux":false}]},"Compact_Archaeal_2Stage_NifEN_Bypass":{"exact_max_tolerable_O_in_uM":2.5908,"theorem10_NifB_upper_bound_O_in_uM":5.9438,"Y_tot_at_100nM_O2":0.969662,"Y_tot_at_1uM_O2":0.752769,"J_fix_at_100nM_O2_uM_s":3.4839,"J_fix_at_1uM_O2_uM_s":2.4837,"curve":[{"O_in_uM":0.001,"Y_tot":0.999689,"J_fix_uM_s":3.6273,"J_FeS_min_required_uM_s":5.7894e-05,"meets_target_flux":true},{"O_in_uM":0.005,"Y_tot":0.998446,"J_fix_uM_s":3.6214,"J_FeS_min_required_uM_s":5.7989e-05,"meets_target_flux":true},{"O_in_uM":0.01,"Y_tot":0.996896,"J_fix_uM_s":3.6139,"J_FeS_min_required_uM_s":5.8108e-05,"meets_target_flux":true},{"O_in_uM":0.025,"Y_tot":0.992271,"J_fix_uM_s":3.5918,"J_FeS_min_required_uM_s":5.8467e-05,"meets_target_flux":true},{"O_in_uM":0.05,"Y_tot":0.984639,"J_fix_uM_s":3.5553,"J_FeS_min_required_uM_s":5.9066e-05,"meets_target_flux":true},{"O_in_uM":0.1,"Y_tot":0.969662,"J_fix_uM_s":3.4839,"J_FeS_min_required_uM_s":6.0277e-05,"meets_target_flux":true},{"O_in_uM":0.25,"Y_tot":0.926898,"J_fix_uM_s":3.2816,"J_FeS_min_required_uM_s":6.3992e-05,"meets_target_flux":true},{"O_in_uM":0.5,"Y_tot":0.862148,"J_fix_uM_s":2.9798,"J_FeS_min_required_uM_s":7.0473e-05,"meets_target_flux":true},{"O_in_uM":1.0,"Y_tot":0.752769,"J_fix_uM_s":2.4837,"J_FeS_min_required_uM_s":8.455e-05,"meets_target_flux":true},{"O_in_uM":2.5,"Y_tot":0.530257,"J_fix_uM_s":1.5399,"J_FeS_min_required_uM_s":0.00013637,"meets_target_flux":true},{"O_in_uM":5.0,"Y_tot":0.334698,"J_fix_uM_s":0.8102,"J_FeS_min_required_uM_s":0.00025919,"meets_target_flux":false},{"O_in_uM":10.0,"Y_tot":0.171244,"J_fix_uM_s":0.311,"J_FeS_min_required_uM_s":0.00067525,"meets_target_flux":false},{"O_in_uM":50.0,"Y_tot":0.016733,"J_fix_uM_s":0.0101,"J_FeS_min_required_uM_s":0.020718,"meets_target_flux":false},{"O_in_uM":250.0,"Y_tot":0.000863,"J_fix_uM_s":0.0001,"J_FeS_min_required_uM_s":1.7405,"meets_target_flux":false}]}}}};
+let currentRH2 = 1.352;
+
+function setIsoPreset(key) {
+  const map = {
+    MoFe:   {a: 0.063, b: 0.063, kre: 5.10, pn2: 1.0,  ph2: 0.0, krev: 1.8},
+    MoFe50: {a: 0.061, b: 0.061, kre: 5.10, pn2: 50.0, ph2: 0.0, krev: 1.8},
+    VFe:    {a: 0.519, b: 0.519, kre: 2.00, pn2: 1.0,  ph2: 0.0, krev: 1.8},
+    FeFe:   {a: 0.459, b: 0.459, kre: 0.77, pn2: 1.0,  ph2: 0.0, krev: 1.8},
+    V70I:   {a: 0.063, b: 0.063, kre: 0.052, pn2: 1.0, ph2: 0.0, krev: 1.8}
+  };
+  const p = map[key];
+  document.getElementById('sl_a').value = p.a;
+  document.getElementById('sl_b').value = p.b;
+  document.getElementById('sl_kre').value = p.kre;
+  document.getElementById('sl_pn2').value = p.pn2;
+  document.getElementById('sl_ph2').value = p.ph2;
+  document.getElementById('sl_krev').value = p.krev;
+  updateRatchet();
+}
+
+function updateRatchet() {
+  const a = parseFloat(document.getElementById('sl_a').value);
+  const b = parseFloat(document.getElementById('sl_b').value);
+  const kre = parseFloat(document.getElementById('sl_kre').value);
+  const pn2 = parseFloat(document.getElementById('sl_pn2').value);
+  const ph2 = parseFloat(document.getElementById('sl_ph2').value);
+  const krev = parseFloat(document.getElementById('sl_krev').value);
+
+  document.getElementById('val_a').textContent = a.toFixed(3);
+  document.getElementById('val_b').textContent = b.toFixed(3);
+  document.getElementById('val_kre').textContent = kre.toFixed(2);
+  document.getElementById('val_pn2').textContent = pn2.toFixed(2);
+  document.getElementById('val_ph2').textContent = ph2.toFixed(2);
+  document.getElementById('val_krev').textContent = krev.toFixed(2);
+
+  const c = (1.0 + krev * ph2) / (kre * pn2);
+  const h2n2 = (1.0 + a) * (1.0 + b) * (1.0 + c);
+  currentRH2 = h2n2;
+  const atp = 12.0 + 4.0 * h2n2;
+  const fnh3 = 100.0 * 3.0 / (3.0 + h2n2);
+  const ex = h2n2 - 1.0;
+  const lin = a + b + c;
+  const crossPct = ex > 1e-9 ? Math.max(0.0, 100.0 * (ex - lin) / ex) : 0.0;
+
+  document.getElementById('kpi_h2n2').textContent = h2n2.toFixed(3);
+  document.getElementById('kpi_atp').textContent = atp.toFixed(2);
+  document.getElementById('kpi_fnh3').textContent = fnh3.toFixed(1) + '%';
+  document.getElementById('kpi_cross').textContent = crossPct.toFixed(1) + '%';
+
+  drawRatchetChart(a, b, kre, pn2, ph2, krev);
+  updateAerobic();
+}
+
+function drawRatchetChart(a, b, kre, pn2Cur, ph2, krev) {
+  const cv = document.getElementById('cv_ratchet');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  const padL = 52, padR = 18, padT = 18, padB = 34;
+  const pw = W - padL - padR, ph = H - padT - padB;
+
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 1;
+  ctx.strokeRect(padL, padT, pw, ph);
+
+  const pMin = Math.log10(0.05), pMax = Math.log10(50.0);
+  const yMin = 0.0, yMax = 12.0;
+  const xOf = lp => padL + ((lp - pMin) / (pMax - pMin)) * pw;
+  const yOf = y => padT + ph - (Math.min(yMax, Math.max(yMin, y)) / yMax) * ph;
+
+  // 1:1 obligate floor
+  ctx.setLineDash([4, 4]);
+  ctx.strokeStyle = '#0f172a';
+  ctx.beginPath();
+  ctx.moveTo(padL, yOf(1.0));
+  ctx.lineTo(padL + pw, yOf(1.0));
+  ctx.stroke();
+
+  // Early leak hyperbaric floor (1+a)(1+b)
+  const floorVal = (1 + a) * (1 + b);
+  ctx.strokeStyle = '#047857';
+  ctx.beginPath();
+  ctx.moveTo(padL, yOf(floorVal));
+  ctx.lineTo(padL + pw, yOf(floorVal));
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Curve H2/N2 vs p_N2
+  ctx.strokeStyle = '#0072b2';
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  for (let i = 0; i <= 140; i++) {
+    const lp = pMin + (i / 140) * (pMax - pMin);
+    const p = Math.pow(10, lp);
+    const y = floorVal * (1.0 + (1.0 + krev * ph2) / (kre * p));
+    const xp = xOf(lp), yp = yOf(y);
+    if (i === 0) ctx.moveTo(xp, yp); else ctx.lineTo(xp, yp);
+  }
+  ctx.stroke();
+
+  // Current operating point
+  const curY = floorVal * (1.0 + (1.0 + krev * ph2) / (kre * pn2Cur));
+  ctx.fillStyle = '#c2410c';
+  ctx.beginPath();
+  ctx.arc(xOf(Math.log10(pn2Cur)), yOf(curY), 5.5, 0, 2 * Math.PI);
+  ctx.fill();
+
+  ctx.fillStyle = '#334155';
+  ctx.font = '11px sans-serif';
+  [0.05, 0.2, 1, 5, 50].forEach(pv => {
+    const xp = xOf(Math.log10(pv));
+    ctx.fillText(String(pv), xp - 8, H - 12);
+  });
+  [1, 3, 6, 9, 12].forEach(yv => {
+    ctx.fillText(String(yv), 24, yOf(yv) + 4);
+  });
+  ctx.fillText('p_N2 (atm, log scale)', W / 2 - 45, H - 2);
+  ctx.fillText('H2/N2 curve (blue) | Hyperbaric floor (green) | Obligate 1:1 floor (black)', padL + 6, padT + 14);
+}
+
+function setCompPreset(idx) {
+  const c = STUDY_DATA.compartments[idx];
+  document.getElementById('sl_oext').value = c.O_ext_uM;
+  document.getElementById('sl_next').value = c.N_ext_uM;
+  document.getElementById('sl_kap').value = c.kappa_PO2_PN2;
+  document.getElementById('sl_po').value = c.po_scavenging;
+  document.getElementById('sl_vavail').value = c.available_Vresp_over_Jfix;
+  document.getElementById('sl_rad').value = c.radius_um;
+  updateAerobic();
+}
+
+function updateAerobic() {
+  const oext = parseFloat(document.getElementById('sl_oext').value);
+  const next = parseFloat(document.getElementById('sl_next').value);
+  const kap = parseFloat(document.getElementById('sl_kap').value);
+  const po = parseFloat(document.getElementById('sl_po').value);
+  const vavail = parseFloat(document.getElementById('sl_vavail').value);
+  const rad = parseFloat(document.getElementById('sl_rad').value);
+  const ocrit = 0.10;
+
+  document.getElementById('val_oext').textContent = oext.toFixed(2);
+  document.getElementById('val_next').textContent = next.toFixed(0);
+  document.getElementById('val_kap').textContent = kap.toFixed(2);
+  document.getElementById('val_po').textContent = po.toFixed(2);
+  document.getElementById('val_vavail').textContent = vavail.toFixed(2);
+  document.getElementById('val_rad').textContent = rad.toFixed(2);
+
+  const vmin = kap * Math.max(0.0, oext - ocrit) / next;
+  const vself = po > 0.01 ? (6.0 + 2.0 * currentRH2) / po : Infinity;
+  const atpReq = 12.0 + 4.0 * currentRH2;
+  const netAtp = Math.max(0.0, atpReq - 2.0 * po * vavail);
+  const safeO2 = vavail + 1e-9 >= vmin;
+
+  document.getElementById('kpi_vmin').textContent = vmin.toFixed(3);
+  document.getElementById('kpi_vself').textContent = Number.isFinite(vself) ? vself.toFixed(2) : 'Uncoupled';
+  document.getElementById('kpi_netatp').textContent = netAtp.toFixed(2);
+  document.getElementById('kpi_status').innerHTML = (safeO2 && po > 0.0)
+    ? '<span class="badge-ok">O2 + ATP COUPLED</span>'
+    : (safeO2 ? '<span class="badge-bad">UNCOUPLED ATP DRAIN</span>' : '<span class="badge-bad">O2 INACTIVATION</span>');
+
+  drawAerobicChart(oext, ocrit, rad, vmin, vavail, po);
+}
+
+function drawAerobicChart(oext, ocrit, radUm, vmin, vavail, po) {
+  const cv = document.getElementById('cv_aerobic');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  const padL = 52, padR = 18, padT = 18, padB = 34;
+  const pw = W - padL - padR, ph = H - padT - padB;
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.strokeRect(padL, padT, pw, ph);
+
+  // Plot spherical radial O(r)/O_ext profile from r/R = 0 to 1 for phi = 2, 6, 10.91 (unarmored Bi=50)
+  const xOf = u => padL + u * pw;
+  const yOf = logRatio => {
+    const clamped = Math.max(-5.0, Math.min(0.0, logRatio));
+    return padT + ph - ((clamped + 5.0) / 5.0) * ph;
+  };
+
+  const targetLog = Math.log10(Math.min(1.0, ocrit / Math.max(ocrit, oext)));
+  ctx.setLineDash([4, 4]);
+  ctx.strokeStyle = '#b91c1c';
+  ctx.beginPath();
+  ctx.moveTo(padL, yOf(targetLog));
+  ctx.lineTo(padL + pw, yOf(targetLog));
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  const profiles = [
+    {phi: 3.0, col: '#94a3b8'},
+    {phi: 7.0, col: '#0072b2'},
+    {phi: 10.91, col: '#047857'}
+  ];
+  profiles.forEach(pr => {
+    ctx.strokeStyle = pr.col;
+    ctx.lineWidth = 2.1;
+    ctx.beginPath();
+    const denom = Math.sinh(pr.phi);
+    for (let i = 0; i <= 100; i++) {
+      const u = i / 100.0;
+      const ratio = u < 1e-4 ? (pr.phi / denom) : (Math.sinh(pr.phi * u) / (u * denom));
+      const xp = xOf(u), yp = yOf(Math.log10(Math.max(1e-5, ratio)));
+      if (i === 0) ctx.moveTo(xp, yp); else ctx.lineTo(xp, yp);
+    }
+    ctx.stroke();
+  });
+
+  const D_O2 = 2.0e-9;
+  const R_m = radUm * 1e-6;
+  const krespCrit = (10.9066 * 10.9066 * D_O2) / (R_m * R_m);
+  ctx.fillStyle = '#334155';
+  ctx.font = '11px sans-serif';
+  ctx.fillText('Radial coordinate r / R (0 = core, 1 = envelope)', W / 2 - 110, H - 4);
+  ctx.fillText('Spherical O(r)/O_ext (phi = 3 gray, 7 blue, 10.91 green) | R=' + radUm.toFixed(1) + ' um => k_resp,crit=' + krespCrit.toExponential(2) + ' /s', padL + 6, padT + 14);
+  [0, -1, -2, -3, -4, -5].forEach(lv => {
+    ctx.fillText('1e' + lv, 12, yOf(lv) + 4);
+  });
+}
+
+function populateTables() {
+  const tbP = document.querySelector('#tbl_pdb tbody');
+  STUDY_DATA.pdb_structures.forEach(s => {
+    const tr = document.createElement('tr');
+    const ket = s.marcus_kET_ratio_vs_1N2C !== null ? s.marcus_kET_ratio_vs_1N2C.toExponential(2) : '&mdash;';
+    tr.innerHTML = `<td><strong>${s.pdb}</strong></td><td>${s.isozyme}</td><td>${s.resolution_A.toFixed(2)}</td>
+      <td>${s.fe2_fe6_A !== null ? s.fe2_fe6_A.toFixed(3) : '&mdash;'}</td>
+      <td>${s.c_to_prism_fe_mean_A !== null ? s.c_to_prism_fe_mean_A.toFixed(3) : '&mdash;'}</td>
+      <td>${s.p_to_m_edge_A !== null ? s.p_to_m_edge_A.toFixed(2) : '&mdash;'}</td>
+      <td>${s.sf4_to_p_edge_A !== null ? s.sf4_to_p_edge_A.toFixed(2) : '&mdash;'}</td>
+      <td>${ket}</td>`;
+    tbP.appendChild(tr);
+  });
+
+  const tbU = document.querySelector('#tbl_uniprot tbody');
+  const labels = {
+    aerobic_or_microaerobic: 'Aerobic / microaerobic',
+    obligate_anaerobe: 'Obligate anaerobe',
+    cyanobacteria_heterocystous: 'Cyanobacteria (heterocystous)',
+    cyanobacteria_non_heterocystous: 'Cyanobacteria (non-heterocystous)',
+    other_prokaryote: 'Other prokaryotes'
+  };
+  Object.keys(labels).forEach(k => {
+    const g = STUDY_DATA.uniprot_guilds[k];
+    if (!g) return;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${labels[k]}</td><td>${g.n_organisms}</td><td>${g.pct_with_CydA_bd_oxidase.toFixed(2)}%</td>
+      <td>${g.pct_with_NifL_O2_sensor.toFixed(2)}%</td><td>${g.pct_with_FeSII_ShethnaII.toFixed(2)}%</td>
+      <td>${g.pct_with_alt_VFe_or_FeFe.toFixed(2)}%</td>`;
+    tbU.appendChild(tr);
+  });
+}
+
+function setNifbPreset(mode) {
+  if (mode === 'meso3') {
+    document.getElementById('sl_nb_oin').value = 1.00;
+    document.getElementById('sl_nb_jfes').value = 0.14;
+    document.getElementById('sl_nb_kmat').value = 0.50;
+    document.getElementById('sl_nb_kox').value = 1.85;
+    document.getElementById('chk_nifen_bypass').checked = false;
+  } else if (mode === 'arch3') {
+    document.getElementById('sl_nb_oin').value = 1.00;
+    document.getElementById('sl_nb_jfes').value = 0.14;
+    document.getElementById('sl_nb_kmat').value = 2.50;
+    document.getElementById('sl_nb_kox').value = 0.60;
+    document.getElementById('chk_nifen_bypass').checked = false;
+  } else {
+    document.getElementById('sl_nb_oin').value = 1.00;
+    document.getElementById('sl_nb_jfes').value = 0.14;
+    document.getElementById('sl_nb_kmat').value = 2.50;
+    document.getElementById('sl_nb_kox').value = 0.60;
+    document.getElementById('chk_nifen_bypass').checked = true;
+  }
+  updateNifB();
+}
+
+function updateNifB() {
+  const oin = parseFloat(document.getElementById('sl_nb_oin').value);
+  const jfes_nM = parseFloat(document.getElementById('sl_nb_jfes').value);
+  const jfes_uM = jfes_nM * 1e-3;
+  const kmatB = parseFloat(document.getElementById('sl_nb_kmat').value) * 1e-3;
+  const koxB = parseFloat(document.getElementById('sl_nb_kox').value) * 1e-3;
+  const bypass = document.getElementById('chk_nifen_bypass').checked;
+
+  document.getElementById('val_nb_oin').textContent = oin.toFixed(2);
+  document.getElementById('val_nb_jfes').textContent = jfes_nM.toFixed(2);
+  document.getElementById('val_nb_kmat').textContent = (kmatB * 1e3).toFixed(2);
+  document.getElementById('val_nb_kox').textContent = (koxB * 1e3).toFixed(2);
+
+  const koxU = 1.848e-3 * (21.37 / 90.96);
+  const koxEN = 1.848e-3 * (47.19 / 90.96);
+  const kdeg = 1.0 / (6.0 * 3600.0);
+  const koxDK = 4.621e-6;
+  const kcat = 1.20;
+  const jReq = 1.50;
+
+  const yU = 0.006 / (0.006 + koxU * oin);
+  const yB = kmatB / (kmatB + koxB * oin);
+  const yEN = bypass ? 1.0 : (0.004 / (0.004 + koxEN * oin));
+  const yTot = yU * yB * yEN;
+  const jFix = (kcat * jfes_uM * yTot) / (kdeg + koxDK * oin);
+
+  document.getElementById('kpi_nb_yb').textContent = (100 * yB).toFixed(1) + '%';
+  document.getElementById('kpi_nb_ytot').textContent = (100 * yTot).toFixed(1) + '%';
+  document.getElementById('kpi_nb_jfix').textContent = jFix.toFixed(2);
+  document.getElementById('kpi_nb_status').innerHTML = jFix >= jReq
+    ? '<span class="badge-ok">MEETS CROP FLUX</span>'
+    : '<span class="badge-bad">APO-NIFDK STARVED</span>';
+
+  const cv = document.getElementById('cv_nifb');
+  const ctx = cv.getContext('2d');
+  const W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  const padL = 48, padR = 16, padT = 18, padB = 32;
+  const pw = W - padL - padR, ph = H - padT - padB;
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.strokeRect(padL, padT, pw, ph);
+
+  const lMin = Math.log10(0.02), lMax = Math.log10(10.0), yMax = 4.0;
+  const xOf = lo => padL + ((lo - lMin) / (lMax - lMin)) * pw;
+  const yOf = y => padT + ph - (Math.min(yMax, Math.max(0, y)) / yMax) * ph;
+
+  // Shaded physiological mitochondrial O_in band [0.2, 2.0 uM]
+  ctx.fillStyle = 'rgba(209, 250, 229, 0.55)';
+  ctx.fillRect(xOf(Math.log10(0.2)), padT, xOf(Math.log10(2.0)) - xOf(Math.log10(0.2)), ph);
+
+  ctx.setLineDash([4, 4]);
+  ctx.strokeStyle = '#0f172a';
+  ctx.beginPath();
+  ctx.moveTo(padL, yOf(jReq));
+  ctx.lineTo(padL + pw, yOf(jReq));
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.strokeStyle = '#047857';
+  ctx.lineWidth = 2.3;
+  ctx.beginPath();
+  for (let i = 0; i <= 140; i++) {
+    const lo = lMin + (i / 140) * (lMax - lMin);
+    const ov = Math.pow(10, lo);
+    const yu = 0.006 / (0.006 + koxU * ov);
+    const yb = kmatB / (kmatB + koxB * ov);
+    const yen = bypass ? 1.0 : (0.004 / (0.004 + koxEN * ov));
+    const jf = (kcat * jfes_uM * yu * yb * yen) / (kdeg + koxDK * ov);
+    if (i === 0) ctx.moveTo(xOf(lo), yOf(jf)); else ctx.lineTo(xOf(lo), yOf(jf));
+  }
+  ctx.stroke();
+
+  ctx.fillStyle = '#c2410c';
+  ctx.beginPath();
+  ctx.arc(xOf(Math.log10(oin)), yOf(jFix), 5.5, 0, 2 * Math.PI);
+  ctx.fill();
+
+  ctx.fillStyle = '#334155';
+  ctx.font = '11px sans-serif';
+  [0.02, 0.1, 0.5, 2.0, 10.0].forEach(ov => ctx.fillText(String(ov), xOf(Math.log10(ov)) - 8, H - 10));
+  [0, 1.5, 3.0, 4.0].forEach(yv => ctx.fillText(yv.toFixed(1), 16, yOf(yv) + 4));
+  ctx.fillText('Matrix O_in (uM, green band = 0.2-2.0 uM respiring mito.) | Dashed = 1.5 uM/s target', padL + 6, padT + 13);
+}
+
+populateTables();
+updateRatchet();
+updateNifB();
+</script>
+</body>
+</html>

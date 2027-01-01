@@ -1,0 +1,324 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{enumitem}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!65!black,
+  citecolor=blue!65!black,
+  urlcolor=blue!65!black
+}
+
+\captionsetup{font=small,labelfont=bf}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\sloppy
+
+\title{\textbf{Allosteric Networks vs.\ Folding-Destabilization Epistasis:\\
+Exact MWC Sign-Inversion Identifiability, Dynamic-Range Ceilings, and Multi-Domain Biophysical DMS Audit}}
+\author{Pomirleanu Vlad-Andrei}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Distal mutations more than $10\text{--}15\,\text{\AA}$ from an orthosteric binding pocket frequently alter apparent ligand affinity and exhibit strong pairwise double-mutant epistasis in deep mutational scanning (DMS) assays. Distinguishing genuine long-range conformational allostery from global three-state folding destabilization---and predicting where genuine distal allostery resides directly from three-dimensional crystal coordinates---remains a central identifiability bottleneck in quantitative protein biophysics. Here twelve exact algebraic, differential, and elastic-network bounds are derived and machine-verified over exact rational arithmetic (eighteen formal theorems in pure Lean~4.36.0 core with zero external library dependencies, plus SymPy exact symbolic residuals equal to zero across $6,000$ numerical draws). Across every ligand concentration $[L] > 0$, a three-state folding--binding isotherm collapses to an invariant $B_{\max}=1$ Langmuir curve with effective dissociation constant $K_{d,\mathrm{app}} = K_d(1 + x)$ ($x = e^{\Delta G_f/RT}$), rendering single-background full-titration designs Fisher rank-deficient ($\operatorname{rank}(J)=1 < 2$, Theorem~1). Under independent folding destabilizations ($a > 1, b > 1$), the apparent thermodynamic double-mutant cycle ratio $\Omega_{\mathrm{fold}} = \frac{(1+abx)(1+x)}{(1+ax)(1+bx)}$ satisfies $(1+abx)(1+x) - (1+ax)(1+bx) = x(a-1)(b-1) > 0$, forcing strictly supra-multiplicative apparent coupling ($\Omega_{\mathrm{fold}} > 1$) everywhere in $\mathbb{Q}_{>0}$ with zero sign inversion (Theorem~2), whereas orthosteric-by-folding cross-cycles remain multiplicatively independent ($\Omega_{\mathrm{cross}} = 1$, Theorem~3). By contrast, a four-state Monod--Wyman--Changeux (MWC) conformational switch ($0 < c < 1$, basal conformational ratio $L = [T]_0/[R]_0 > 0$) obeys an exact degree-4 factorization in which both $L^2$ and $L^4$ cancel identically, yielding numerator-minus-denominator difference $(1-c)(a-1)(b-1)L(1 - c a b L^2)$ (Theorem~4) and forcing binding-only double-mutant coupling $\Omega_{\mathrm{MWC}}$ to invert sign across $L_{\mathrm{crit}} = (c a b)^{-1/2}$ within finite dynamic-range ceiling $(1, 1/s^2)$ and switching-amplitude supremum $(1-s)/(1+s)$ at $L^\star = 1/s$ (Theorems~5--6, 9). Biophysical identifiability is restored to full Jacobian rank~2 either by single-concentration paired abundance-plus-binding readouts (Theorem~7) or by binding-only measurements across two thermodynamic thermometer backgrounds $x_0$ and $\alpha_{\mathrm{bg}} x_0$ ($\alpha_{\mathrm{bg}} \neq 1$, Theorem~8). Furthermore, formalizing series-parallel mechanical spring relays over $\mathbb{Q}$ shows why static backbone displacement ($\Delta\mathrm{C}\alpha$) fails as an allosteric predictor: local compliance $1/k_{\mathrm{local}}$ and transmitted strain energy $E_{\mathrm{trans}} = \frac{k_{\mathrm{local}} k_{\mathrm{switch}}}{k_{\mathrm{local}} + k_{\mathrm{switch}}} d^2$ vary monotonically in opposite directions with local packing stiffness $k_{\mathrm{local}}$ (Lean Theorem~10), while buried single-path bottleneck struts strictly dominate redundant parallel surface loops in both fractional elasticity and finite mutational knockdowns (Lean Theorem~11). Reanalysis of $564,534$ public experimental variant observations across \texttt{GRB2-SH3}, \texttt{PSD95-PDZ3}, \texttt{KRAS} (seven binding partners), \texttt{GB1} ($149,361$ multi-background variants), and $269,516$ cell-free proteolytic double mutants, anchored to $16$ paired active ($R$) versus inactive ($T$) RCSB PDB structures and a zero-parameter 3D heavy-atom contact-graph Laplacian conductance model (flipping static $\Delta\mathrm{C}\alpha$ mean Spearman $\rho = -0.281$ across $9/9$ tracks to $+0.509$ across $9/9$ tracks, reaching $\rho = +0.605$, $\mathrm{AUROC} = 0.841$, $200\times$ degree-preserving rewiring null $z = +4.01, p = 0.0050$ on distal \texttt{KRAS--RAF1}), confirms these predictions end to end.
+\end{abstract}
+
+\vspace{0.35em}
+\noindent\textbf{Machine-verification statement:} Theoretical work, machine-verified. Machine verification checks that mathematical bounds follow logically from their stated assumptions; it does not verify that those assumptions hold in living biology.\\
+\textbf{Scope note:} theoretical modeling and public-data reanalysis, not medical advice or clinical dosing guidance.
+
+\section{Introduction}
+High-throughput mutational scans routinely uncover non-contacting distal residues ($>10\,\text{\AA}$ from the ligand interface) whose mutation weakens apparent binding and interacts non-additively in double-mutant cycles \cite{olson2014,faure2022,weng2024}. Two distinct physical mechanisms compete to explain these observations:
+\begin{enumerate}[nosep]
+  \item \textbf{Three-state global folding destabilization} ($U \rightleftharpoons F + L \rightleftharpoons FL$): distal core or surface mutations shift the unfolded-to-folded Boltzmann ratio $x = \exp(\Delta G_{\mathrm{fold}}/RT)$ without perturbing the folded binding pocket ($K_d$ invariant).
+  \item \textbf{Four-state conformational allostery} ($T \rightleftharpoons R$, $TL \rightleftharpoons RL$): within the folded ensemble, distal mutations shift the conformational equilibrium $L_{\mathrm{MWC}} = [T]_0/[R]_0$ between a high-affinity active state ($K_R$) and a lower-affinity inactive state ($K_T = K_R / c$, $0 < c < 1$) \cite{monod1965,rubin1966}.
+\end{enumerate}
+
+A widespread experimental intuition holds that collecting full multi-concentration ligand titration curves---rather than a single saturating or subsaturating DMS selection point---separates folding defects (often assumed to depress maximal plateau $B_{\max}$) from genuine affinity shifts. At thermodynamic equilibrium when folding interconverts rapidly relative to assay equilibration, ligand binding pulls the $U \rightleftharpoons F$ equilibrium completely to $FL$ as $[L] \to \infty$, preserving $B_{\max}=1$ identically. Section~2 formalizes the exact gauge symmetry, double-mutant cycle sign-separation laws, dynamic-range bounds, and experimental rescue theorems; Sections~3--4 test each mathematical relation across $564,534$ real experimental observations and $16$ paired RCSB PDB structures.
+
+\section{Exact Thermodynamic Identifiability and MWC Sign-Inversion Theory}
+All rational identities and order inequalities in Theorems~1--8, single-concentration occupancy factorization, and the elastic spring-network Theorems~10--11 are machine-verified over $\mathbb{Q}$ in \path{formal/AllosteryEpistasisIdentifiability.lean} under Lean~4.36.0 using standard core axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) and independently cross-checked symbolically in SymPy~1.14.0 across $6,000$ random draws (\texttt{all\_symbolic\_residuals\_zero = true}; Table~\ref{tab:theorems}).
+
+\begin{theorem}[Full-Titration Three-State Gauge Non-Identifiability]
+For ligand concentration $L > 0$, intrinsic folded dissociation constant $K_d > 0$, and unfolded-to-folded ratio $x > 0$, the three-state Boltzmann bound fraction satisfies
+\begin{equation}
+  p_{\mathrm{bound}}(L; K_d, x) = \frac{1}{1 + \frac{K_d}{L}(1 + x)} = \frac{L}{L + K_d(1 + x)}, \qquad \lim_{L \to \infty} p_{\mathrm{bound}}(L; K_d, x) = 1.
+\end{equation}
+Consequently, for every folding shift $a > 0$ and every concentration $L > 0$, a pure distal folding perturbation $(K_d, a x)$ generates the exact same titration curve as the pure intrinsic-binding perturbation $\left(\frac{K_d(1 + a x)}{1 + x}, x\right)$, and any $K$-concentration titration Jacobian $J = \partial \mathbf{p}_{\mathrm{bound}} / \partial(K_d, x)$ has rank $1 < 2$ ($\det(J^\top J) = 0$).
+\end{theorem}
+
+\begin{theorem}[Universal Positivity of Apparent Coupling Under Folding Destabilization]
+Let $K_{d,\mathrm{app}}(K_d, x) = K_d(1 + x)$. Under two independent folding shifts $x \mapsto a x$, $x \mapsto b x$, $x \mapsto a b x$ with invariant $K_d$, the thermodynamic double-mutant cycle ratio $\Omega_{\mathrm{fold}}(x,a,b) = \frac{K_{d,\mathrm{app}}(abx) K_{d,\mathrm{app}}(x)}{K_{d,\mathrm{app}}(ax) K_{d,\mathrm{app}}(bx)}$ obeys the exact cancellation
+\begin{equation}
+  (1 + a b x)(1 + x) - (1 + a x)(1 + b x) = x(a - 1)(b - 1).
+\end{equation}
+Hence $\Omega_{\mathrm{fold}}(x, a, b) > 1$ ($\Delta\Delta\Delta G_{\mathrm{app}} = RT \ln \Omega_{\mathrm{fold}} > 0$) for all $x > 0$, $a > 1$, $b > 1$, exhibiting zero sign inversion anywhere in $\mathbb{R}_{>0}^3$.
+\end{theorem}
+
+\begin{theorem}[Orthosteric $\times$ Folding Cross-Cycle Multiplicative Independence]
+Pairing a pure intrinsic-binding shift $K_d \mapsto \beta K_d$ ($\beta > 0$) with an independent distal folding shift $x \mapsto \alpha x$ ($\alpha > 0$) yields exact unit apparent cycle coupling $\Omega_{\mathrm{cross}}(K_d, x, \beta, \alpha) = 1$.
+\end{theorem}
+
+\begin{theorem}[Exact Degree-4 MWC Conformational Allostery Sign-Inversion Identity]
+For a four-state MWC conformational switch with apparent dissociation constant $K_{d,\mathrm{MWC}}(K_R, c, L) = K_R \frac{1 + L}{1 + c L}$ ($0 < c < 1$, conformational ratio $L = [T]_0/[R]_0 > 0$), two independent conformational perturbations $L \mapsto a L$ and $L \mapsto b L$ yield apparent cycle ratio $\Omega_{\mathrm{MWC}}(c,L,a,b) = N_{\mathrm{MWC}} / D_{\mathrm{MWC}}$ whose degree-4 polynomial difference exhibits exact cancellation of both $L^2$ and $L^4$:
+\begin{equation}
+\begin{aligned}
+  &(1 + abL)(1 + L)(1 + caL)(1 + cbL) - (1 + aL)(1 + bL)(1 + cabL)(1 + cL) \\
+  &\qquad = (1 - c)(a - 1)(b - 1) L (1 - c a b L^2).
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Binding-Only Sign-Separation Criterion]
+For $0 < c < 1$, $L > 0$, $a > 1$, and $b > 1$, Theorem~4 implies
+\begin{equation}
+  \Omega_{\mathrm{MWC}} > 1 \iff c a b L^2 < 1, \qquad \Omega_{\mathrm{MWC}} = 1 \iff c a b L^2 = 1, \qquad \Omega_{\mathrm{MWC}} < 1 \iff c a b L^2 > 1.
+\end{equation}
+Thus a two-conformation MWC switch inverts apparent double-mutant coupling from positive to negative once $L > L_{\mathrm{crit}} = (c a b)^{-1/2}$ as the $T$-state binding floor $K_T = K_R/c$ saturates, mathematically separating saturating conformational allostery from three-state unfolding using binding cycles alone (Figure~\ref{fig:f1}B).
+\end{theorem}
+
+\begin{theorem}[MWC Dynamic-Range Ceiling, Switching Supremum, and Hill Bound]
+For an $n$-subunit MWC switch parameterized by $s = c^{n/2} \in (0,1)$ and $L > 0$:
+\begin{equation}
+  1 < \frac{1 + L}{1 + L s^2} < \frac{1}{s^2}, \qquad \Delta p_R(L) = \frac{1}{1 + L s^2} - \frac{1}{1 + L} \le \frac{1 - s}{1 + s},
+\end{equation}
+with exact gap $\frac{1-s}{1+s} - \Delta p_R(L) = \frac{(1-s)(1-Ls)^2}{(1+s)(1+Ls^2)(1+L)} \ge 0$ vanishing uniquely at $L^\star = 1/s$ (Figure~\ref{fig:f1}C). Moreover, for an $n$-subunit MWC oligomer ($s_1 = \sqrt{c}$), the logarithmic Hill slope attains its global maximum at $(\alpha^\star = c^{-1/2}, L^\star = c^{-n/2})$ where $Y = 1/2$ and $n_{H,\max}(n,c) = 1 + (n-1)\left(\frac{1-\sqrt{c}}{1+\sqrt{c}}\right)^2$ (Theorem~9).
+\end{theorem}
+
+\begin{theorem}[Dual-Readout Abundance + Binding Bijective Rescue]
+Given folded abundance $p_F = \frac{1}{1+x} \in (0,1)$ and ligand binding $p_B = \frac{L}{L + K_d(1+x)} \in (0,1)$ at a single concentration $L > 0$, the Jacobian determinant equals $\det \frac{\partial(p_F, p_B)}{\partial(K_d, x)} = -\frac{L}{(1+x)(L + K_d(1+x))^2} \neq 0$, and rational decoders $x = \frac{1-p_F}{p_F}$ and $K_d = \frac{L p_F(1-p_B)}{p_B}$ uniquely recover $(x, K_d)$ and isolate microscopic binding coupling $\gamma_{\mathrm{allostery}} = \frac{K_{d,AB} K_{d,\mathrm{WT}}}{K_{d,A} K_{d,B}}$ invariant to arbitrary folding shifts.
+\end{theorem}
+
+\begin{theorem}[Two-Background Thermodynamic Thermometer Rescue]
+Measuring apparent $K_{d,\mathrm{app}}$ fold-changes $r_0 = \frac{\beta(1 + a x_0)}{1 + x_0}$ and $r_1 = \frac{\beta(1 + a \alpha_{\mathrm{bg}} x_0)}{1 + \alpha_{\mathrm{bg}} x_0}$ across two backgrounds with folding ratios $x_0 > 0$ and $\alpha_{\mathrm{bg}} x_0$ ($\alpha_{\mathrm{bg}} \neq 1$) yields nonzero Jacobian determinant $\frac{\beta(\alpha_{\mathrm{bg}}-1)x_0}{(1+x_0)(1+\alpha_{\mathrm{bg}}x_0)}$, discriminates pure binding ($r_1 = r_0 = \beta$) from pure folding ($r_1 \neq r_0$ for $a \neq 1$), and uniquely recovers $(\beta, a)$ via linear rational inversion of $u_0 = r_0(1+x_0)$ and $u_1 = r_1(1+\alpha_{\mathrm{bg}}x_0)$.
+\end{theorem}
+
+Finally, whereas full-titration $K_{d,\mathrm{app}}$ coupling under independent folding destabilization satisfies $\Omega_{\mathrm{fold}} > 1$ everywhere (Theorem~2), single-concentration bounded-occupancy epistasis $\varepsilon_{\mathrm{occ}}(z; a,b) = \frac{1}{1+abz} - \frac{1}{1+az} - \frac{1}{1+bz} + \frac{1}{1+z}$ ($z = \frac{x}{1 + L/K_d}$) factors as $\frac{z(a-1)(b-1)(abz^2 - 1)}{(1+z)(1+az)(1+bz)(1+abz)}$ (Lean Bonus Theorem~9 / Table~\ref{tab:theorems} T10), producing negative synergistic cliff epistasis on the folded plateau ($abz^2 < 1$) and positive diminishing-returns floor epistasis once single mutants saturate the unfolded floor ($abz^2 > 1$).
+
+To resolve structurally why static backbone displacement ($\Delta\mathrm{C}\alpha$ between active $R$ and inactive $T$ crystal structures) fails to identify distal allosteric hotspots, consider a mechanical spring-conductance network connecting a distal site to an orthosteric switch.
+
+\begin{theorem}[Series-Spring Strain-Coupling vs.\ Surface-Loop Excursion Paradox; Lean Theorem~10]
+Consider a local structural element of stiffness $k_{\mathrm{local}} > 0$ coupled in series to an orthosteric switch of stiffness $k_{\mathrm{switch}} > 0$ under conformational displacement $d > 0$, transmitting allosteric strain energy $E_{\mathrm{trans}}(k_{\mathrm{local}}) = \frac{k_{\mathrm{local}} k_{\mathrm{switch}}}{k_{\mathrm{local}} + k_{\mathrm{switch}}} d^2 < k_{\mathrm{local}} d^2$ while local positional compliance variance scales as $C_{\mathrm{local}}(k_{\mathrm{local}}) = 1 / k_{\mathrm{local}}$. For any $0 < k_1 < k_2$:
+\begin{equation}
+  E_{\mathrm{trans}}(k_2) - E_{\mathrm{trans}}(k_1) = \frac{(k_2 - k_1) k_{\mathrm{switch}}^2 d^2}{(k_2 + k_{\mathrm{switch}})(k_1 + k_{\mathrm{switch}})} > 0, \qquad \frac{1}{k_2} < \frac{1}{k_1}.
+\end{equation}
+Thus flexible surface loops ($k_{\mathrm{local}} \to 0$) exhibit large static/thermal excursion ($1/k_{\mathrm{local}} \to \infty$) yet transmit vanishing allosteric energy ($E_{\mathrm{trans}} \to 0$), whereas rigid buried structural struts ($k_{\mathrm{local}}$ large) minimize local displacement while maximizing transmitted strain energy.
+\end{theorem}
+
+\begin{theorem}[Parallel Loop Redundancy vs.\ Buried Bottleneck Conductance Sensitivity; Lean Theorem~11]
+In a series-parallel elastic conductance relay $G_{\mathrm{eff}}(G_B, G_{L1}, G_{L2}) = \frac{G_B(G_{L1} + G_{L2})}{G_B + G_{L1} + G_{L2}}$ where a single-path buried bridge satisfies bottleneck capacity $0 < G_B \le G_{L1} + G_{L2}$ in series with redundant parallel surface pathways $G_{L1}, G_{L2} > 0$, logarithmic sensitivities $S_X = \partial \ln G_{\mathrm{eff}} / \partial \ln G_X$ satisfy $S_B + S_{L1} + S_{L2} = 1$, $S_{L1} < S_B$, and for every finite mutational knockdown $0 \le \theta < 1$,
+\begin{equation}
+  G_{\mathrm{eff}}(\theta G_B, G_{L1}, G_{L2}) < G_{\mathrm{eff}}(G_B, \theta G_{L1}, G_{L2}).
+\end{equation}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact symbolic and machine-verified theorems (\texttt{[CONDITIONAL MATH]}, $500$ random numerical draws per theorem, $6,000$ total draws).}
+\label{tab:theorems}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clccc@{}}
+\toprule
+\textbf{ID} & \textbf{Theorem Statement} & \textbf{Lean~4.36} & \textbf{SymPy Resid.} & \textbf{Max Num.\ Err.} \\
+\midrule
+T1 & Full-titration 3-state gauge collapse \& rank-1 Fisher matrix & Verified & \texttt{0} & $2.22 \times 10^{-16}$ \\
+T2 & Universal positivity of $\Omega_{\mathrm{fold}} > 1$ under independent unfolding & Verified & \texttt{0} & $8.88 \times 10^{-16}$ \\
+T3 & Orthosteric $\times$ folding cross-cycle independence ($\Omega_{\mathrm{cross}} = 1$) & Verified & \texttt{0} & $4.44 \times 10^{-16}$ \\
+T4 & Exact degree-4 MWC factorization ($L^2, L^4$ cancellation) & Verified & \texttt{0} & $1.40 \times 10^{-12}$ \\
+T5 & Binding-only MWC vs.\ unfolding sign-separation ($L_{\mathrm{crit}} = (cab)^{-1/2}$) & Verified & \texttt{0} & $6.66 \times 10^{-16}$ \\
+T6 & MWC fold-change ceiling $1/s^2$ \& switching supremum $(1-s)/(1+s)$ & Verified & \texttt{0} & $3.33 \times 10^{-16}$ \\
+T7 & Dual-readout $(p_{\mathrm{fold}}, p_{\mathrm{bound}})$ rank-2 Jacobian \& coupling isolation & Verified & \texttt{0} & $3.91 \times 10^{-14}$ \\
+T8 & Two-background thermometer rank-2 Jacobian \& $(\beta,a)$ recovery & Verified & \texttt{0} & $6.27 \times 10^{-14}$ \\
+T9 & Rubin--Changeux $n$-subunit MWC Hill supremum ($n = 2,3,4$) & SymPy & \texttt{0} & $7.52 \times 10^{-10}$ \\
+T10 & Single-concentration DMS cliff-to-floor occupancy arch identity & Verified & \texttt{0} & $3.61 \times 10^{-16}$ \\
+T11 & Series-spring strain-coupling vs.\ surface-loop excursion paradox (Lean Thm~10) & Verified & \texttt{0} & $4.44 \times 10^{-16}$ \\
+T12 & Parallel surface-loop redundancy vs.\ buried bottleneck sensitivity (Lean Thm~11) & Verified & \texttt{0} & $4.44 \times 10^{-16}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/F1_gauge_nonidentifiability_and_mwc_sign_inversion.pdf}
+  \caption{\textbf{Thermodynamic gauge collapse, MWC sign-inversion separation, and switching supremum.} (\textbf{A}) Exact $B_{\max}=1$ titration overlap between pure distal folding $(K_d, a x_0)$ and pure intrinsic binding $(K_d(1+ax_0)/(1+x_0), x_0)$ across all $[L] > 0$ (Theorem~1). (\textbf{B}) Phase separation between universally positive three-state unfolding coupling $\ln \Omega_{\mathrm{fold}} > 0$ (Theorem~2) and sign-inverting four-state MWC conformational coupling $\ln \Omega_{\mathrm{MWC}}$ crossing zero at $L_{\mathrm{crit}} = (cab)^{-1/2}$ (Theorems~4--5). (\textbf{C}) Active-state MWC switching amplitude $\Delta p_R(L)$ attaining exact supremum $(1-s)/(1+s)$ at $L^\star = 1/s$ (Theorem~6).}
+  \label{fig:f1}
+\end{figure}
+
+\section{Empirical Audit Across 564,534 Biophysical Variant Measurements}
+
+\subsection{Paired ddPCA Double-Mutant Deconvolution in GRB2-SH3 and PSD95-PDZ3}
+To evaluate Theorems~1, 2, 3, 7, and 10 on large-scale paired abundance-plus-binding double-mutant cycles, processed DiMSum fitness tables from NCBI GEO \texttt{GSE184042} and MoCHI single-mutant free-energy tables from Faure et al.\ \cite{faure2022} were audited across \texttt{GRB2-SH3} ($63,367$ abundance + $33,442$ binding variants; $32,258$ complete four-genotype binding cycles; $\Delta G_{f,\mathrm{WT}} = -0.832\,\mathrm{kcal/mol}$, $p_{\mathrm{fold,WT}} = 0.799$) and \texttt{PSD95-PDZ3} ($6,977$ abundance + $8,252$ binding variants; $6,459$ complete cycles; $\Delta G_{f,\mathrm{WT}} = -1.309\,\mathrm{kcal/mol}$, $p_{\mathrm{fold,WT}} = 0.898$).
+
+Calibrating only the two-parameter inverse-variance-weighted affine Boltzmann readout link on wild-type plus single mutants ($N_{\mathrm{ham}} \le 1$) and predicting all $38,717$ double-mutant cycles zero-refit lifts out-of-sample double-mutant binding $R^2$ from $0.5706 \to 0.8247$ ($r = 0.922$) in \texttt{GRB2-SH3} and from $-0.0803 \to 0.8713$ ($r = 0.941$) in \texttt{PSD95-PDZ3} (Figure~\ref{fig:f2}A; Table~\ref{tab:dms}). Direct empirical Theorem~7 rational inversion using observed double-mutant abundance $f_{AB}^{\mathrm{abund}}$ without single-mutant folding summation achieves $R^2 = 0.8390$ across $3,789$ paired \texttt{PSD95-PDZ3} double mutants and $R^2 = 0.6606$ across $4,603$ paired \texttt{GRB2-SH3} double mutants.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../figures/F2_ddpca_double_mutant_deconvolution.pdf}
+  \caption{\textbf{Paired Abundance + Binding double-mutant cycle deconvolution (\texttt{GSE184042}).} (\textbf{A}) Zero-refit out-of-sample double-mutant binding $R^2$ across $32,258$ \texttt{GRB2-SH3} and $6,459$ \texttt{PSD95-PDZ3} cycles. (\textbf{B}) Collapse of apparent $|z|>2$ binding epistasis across spatial tiers once three-state folding nonlinearity is removed. (\textbf{C}) Empirical verification of Theorem~10 single-concentration cliff-to-floor epistasis sign arch across quartiles of $\Delta G_{f,AB}$, contrasted against $100.0\%$ universal positivity of $\Omega_{\mathrm{fold}} > 1$ (Theorem~2). (\textbf{D}) Enrichment $z$-scores against $200\times$ permuted-3D-distance adversarial nulls.}
+  \label{fig:f2}
+\end{figure}
+
+Deconvolution collapses $54.4\%$ of all apparent $|z|>2$ binding epistasis in \texttt{GRB2-SH3} ($68.3\%$ in \texttt{PSD95-PDZ3}) and collapses $73.8\%$ (\texttt{GRB2-SH3}, $55.8\%$ MSE reduction) and $80.8\%$ (\texttt{PSD95-PDZ3}, $78.3\%$ MSE reduction) of distal non-contacting destabilizing cycles ($d_{\mathrm{ortho}} > 8\,\text{\AA}$, $d_{AB} \ge 8\,\text{\AA}$, $\Delta\Delta G_{f} > 0.5\,\mathrm{kcal/mol}$; Figure~\ref{fig:f2}B). Across $3,683$ orthosteric-by-folding cross-cycles in \texttt{GRB2-SH3} ($56$ in \texttt{PSD95-PDZ3}), $89.6\%$ ($94.6\%$ in \texttt{PSD95-PDZ3}) lie within $2\sigma$ of multiplicative independence, matching Theorem~3. Stratifying distal destabilizing cycles into quartiles of $\Delta G_{f,AB}$ reproduces Theorem~10's exact cliff-to-floor arch: in \texttt{PSD95-PDZ3}, raw single-concentration binding epistasis shifts from $84.6\%$ negative in Q1 ($\bar{\varepsilon} = -0.126$) to $90.2\%$ positive on the unfolded floor Q4 ($\bar{\varepsilon} = +0.498$), whereas $\Omega_{\mathrm{fold}} > 1$ holds for $100.0\%$ of cycles in every quartile (Figure~\ref{fig:f2}C). Against $200\times$ 3D-coordinate permutation nulls, deconvolved residual epistasis in folding-dominated \texttt{GRB2-SH3} concentrates sharply in direct $<8\,\text{\AA}$ 3D contacts ($z = +6.51, p = 0.0050$), whereas \texttt{PSD95-PDZ3} exhibits a muted contact-versus-distal gap ($z = +1.63, p = 0.0647$) reflecting genuine non-contacting long-range sector coupling across its $\beta 2$--$\beta 3$--$\alpha 2$ allosteric relay (Figure~\ref{fig:f2}D) \cite{lockless1999,faure2022}.
+
+\subsection{KRAS Multi-Effector Allostery Atlas and Honest Static-Excursion Test}
+Auditing $29,928$ free-energy measurements across \texttt{folding} plus seven binding assays (\texttt{RAF1}, \texttt{PIK3CG}, \texttt{RALGDS}, \texttt{SOS1}, \texttt{DARPin K27}, \texttt{DARPin K55}, \texttt{full length RAF1}) in \texttt{KRAS} \cite{weng2024} shows that $49.8\%\text{--}67.2\%$ of apparent distal ($>10\,\text{\AA}$) binding hits ($65.6\%$ in \texttt{RAF1}, $67.2\%$ in \texttt{RALGDS}, $64.8\%$ in \texttt{PIK3CG}) are pure folding-destabilization artifacts eliminated by abundance deconvolution (Figure~\ref{fig:f3}A). Deconvolved \texttt{RAF1} allosteric magnitude obeys a strong 3D spatial decay away from the Switch-1 effector patch (Spearman $\rho = +0.386$, $z = +5.28$, $200\times$ permuted-3D-distance null $p = 0.0050$; Figure~\ref{fig:f3}C). Simultaneously, testing static $R \leftrightarrow T$ backbone displacement ($\Delta\mathrm{C}\alpha$ between active GMPPNP \texttt{6GOD} and inactive GDP \texttt{4OBE}) among distal residues ($d_{\mathrm{RAF1}} > 10\,\text{\AA}, n = 133$) yields a modest negative correlation ($\rho = -0.182, p = 0.0360$): long-range mechanical strain in \texttt{KRAS} propagates predominantly across rigid buried central $\beta$-sheet and nucleotide-pocket load-bearing struts ($\Delta\mathrm{C}\alpha < 0.4\,\text{\AA}$) rather than flexible solvent-exposed surface loops.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/F3_kras_multi_effector_allostery_atlas.pdf}
+  \caption{\textbf{KRAS 8-assay allostery deconvolution and structural propagation test ($n = 29,928$).} (\textbf{A}) Decomposition of distal ($>10\,\text{\AA}$) apparent binding perturbations into fake folding-only artifacts versus deconvolved allosteric mutations across seven \texttt{KRAS} binding partners. (\textbf{B}) Inter-partner correlation across distal allosteric sites comparing GTP-state binders (\texttt{RAF1} vs.\ \texttt{DARPin K55}, $r = 0.775$) and GDP-state \texttt{DARPin K27} ($9.9\%$ opposite-sign distal subset). (\textbf{C}) Positive 3D proximity decay ($\rho = +0.386, p = 0.0050$) versus honest negative test on static distal loop excursion ($\rho = -0.182, p = 0.0360$).}
+  \label{fig:f3}
+\end{figure}
+
+\subsection{GB1 149,361-Variant Thermometer Holdout and 269,516 Proteolytic Double Mutants}
+To test Theorem~8 out-of-background deconvolution against Theorem~1 single-background non-identifiability, the $149,361$-variant combinatorial \texttt{GB1} IgG-Fc binding landscape (\texttt{V39, D40, G41, V54}) \cite{wu2016} was partitioned strictly by mutational order: models were calibrated on $N_{\mathrm{ham}} \le 2$ ($n = 2,168$, $1.45\%$ of the dataset) and evaluated zero-refit across all $26,019$ triple mutants and $121,174$ quadruple mutants ($147,193$ held-out variants; Figure~\ref{fig:f4}A; Table~\ref{tab:dms}).
+\begin{itemize}[nosep]
+  \item \textbf{Rung~1 (Single-background WT multiplicative, $N_{\mathrm{ham}} \le 1$):} fails across triples ($R^2 = 0.0459$) and all $147,193$ multi-mutants ($R^2 = 0.0350$) because hyper-stable wild-type \texttt{GB1} ($\Delta G_{f,\mathrm{WT}} = -4.187\,\mathrm{kcal/mol}$, $p_{\mathrm{fold,WT}} = 0.9990$) masks cryptic folding destabilizations on its upper plateau.
+  \item \textbf{Rung~2 (Linear pairwise epistasis without global Boltzmann nonlinearity, $N_{\mathrm{ham}} \le 2$):} suffers catastrophic out-of-background overshoot ($R^2 = -0.9489$ on triples, $R^2 = -6.8221$ across all $147,193$ multi-mutants).
+  \item \textbf{Rung~3 (Cross-study zero-coupling 3-state parameters from Olson et al.\ 2014 / Faure et al.\ 2022):} predicts $2,091$ \texttt{Wu 2016} double mutants at $R^2 = 0.6646$ ($r = 0.816$) and lifts triple-mutant $R^2$ $5.6$-fold over Rung~1 to $0.2587$, using zero pairwise parameters.
+  \item \textbf{Rung~4 (Two-background global Boltzmann nonlinearity plus local $<4.5\,\text{\AA}$ contact couplings, $N_{\mathrm{ham}} \le 2$):} reaches zero-refit $R^2 = 0.7250$ ($r = 0.855$) across $26,019$ triples, $R^2 = 0.5307$ ($r = 0.731$) across $121,174$ quadruples, and $R^2 = 0.5941$ ($r = 0.774$) across all $147,193$ held-out variants.
+\end{itemize}
+Evaluating wild-type-benign single mutations ($0.75 \le r_0 \le 1.25$) inside the destabilized \texttt{V54G} thermometer background ($\Delta\Delta G_f = +3.237\,\mathrm{kcal/mol}$, $f_{\mathrm{V54G}} = 0.266$) directly unmasks cryptic folding destabilizers such as \texttt{V39M} ($r_0 = 1.171 \to r_1 = 0.354$, independent $\Delta\Delta G_f = +0.411$ vs.\ $\Delta\Delta G_b = +0.050\,\mathrm{kcal/mol}$) and \texttt{D40G} ($r_0 = 0.864 \to r_1 = 0.284$, $\Delta\Delta G_f = +0.483\,\mathrm{kcal/mol}$), whereas folding-stabilizing \texttt{D40M} ($\Delta\Delta G_f = -0.123\,\mathrm{kcal/mol}$) resists collapse ($r_1/r_0 = 0.737$; Figure~\ref{fig:f4}B).
+
+Independent audit of $269,516$ cell-free proteolytic double-mutant $\Delta G_{\mathrm{fold}}$ measurements across $725$ domain-pair grids from Tsuboyama et al.\ \cite{tsuboyama2023} confirms that microscopic folding free energies are additive to $R^2 = 0.9441$ ($r = 0.9718$) with median $|\Delta\Delta\Delta G_{\mathrm{fold}}| = 0.120\,\mathrm{kcal/mol}$ and $91.08\%$ within $\pm 0.5\,\mathrm{kcal/mol}$ (Figure~\ref{fig:f4}C), confirming that distal fake binding epistasis arises predominantly from the global Boltzmann nonlinearity rather than long-range microscopic $\Delta\Delta\Delta G_{\mathrm{fold}}$ coupling.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/F4_gb1_thermometer_holdout_and_proteolysis.pdf}
+  \caption{\textbf{Multi-background thermometer rescue in GB1 ($n=149,361$) and cell-free proteolysis additivity ($n=269,516$).} (\textbf{A}) Four-rung zero-refit out-of-background holdout $R^2$ trained on $N_{\mathrm{ham}} \le 2$ ($1.45\%$ of dataset) and evaluated on $26,019$ triples and $147,193$ $N_{\mathrm{ham}} \ge 3$ variants. (\textbf{B}) Theorem~8 cryptic folding unmasking inside destabilized thermometer background \texttt{V54G}. (\textbf{C}) Direct proteolytic $\Delta G_{\mathrm{fold}}$ double-mutant additivity across $725$ grids.}
+  \label{fig:f4}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of multi-domain public biophysical DMS benchmarks (\texttt{[OBSERVED DATA]}, $564,534$ total observations).}
+\label{tab:dms}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+\textbf{Dataset / Domain} & \textbf{Observations} & \textbf{Complete Cycles / Holdout} & \textbf{Baseline $R^2$} & \textbf{Biophysical $R^2$} & \textbf{Key Finding} \\
+\midrule
+\texttt{GRB2-SH3} (\texttt{GSE184042}) & $96,809$ & $32,258$ cycles & $0.5706$ & $0.8247$ & $73.8\%$ destab.\ fake collapse; null $p=0.0050$ \\
+\texttt{PSD95-PDZ3} (\texttt{GSE184042}) & $15,229$ & $6,459$ cycles & $-0.0803$ & $0.8713$ & $80.8\%$ destab.\ collapse; Thm~7 dual $R^2=0.839$ \\
+\texttt{Faure 2022 Table S7} & $3,691$ & $3$ domains & -- & -- & Cross-study \texttt{GB1} $N_{\mathrm{ham}}=2$ $R^2=0.6646$ \\
+\texttt{KRAS} 8-Assay (\texttt{Weng 2024}) & $29,928$ & $7$ binders + fold & -- & -- & $49.8\text{--}67.2\%$ distal fake; decay $p=0.0050$ \\
+\texttt{GB1} 4-Site (\texttt{Wu 2016}) & $149,361$ & $147,193$ $N_{\mathrm{ham}}\ge 3$ & $0.0350$ & $0.5941$ & Triples $R^2=0.7250$; LinPair $R^2=-6.8221$ \\
+Proteolysis (\texttt{Tsuboyama 2023}) & $269,516$ & $725$ pair grids & -- & $0.9441$ & Median $|\Delta\Delta\Delta G_f| = 0.120\,\mathrm{kcal/mol}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{16-Structure Paired Active vs.\ Inactive RCSB PDB Structural Audit}
+Sixteen experimental mmCIF structures spanning eight canonical paired active/holo ($R$) versus inactive/apo ($T$) systems were audited against reference UniProt sequences via core-anchored Kabsch $\mathrm{C}\alpha$ superposition (fitting rigid-body transformations on the $60\%$ immobile structural core; Table~\ref{tab:pdb}; Figure~\ref{fig:f5}). Core anchoring isolates localized switch movements with sub-angstrom core precision ($0.23\text{--}0.43\,\text{\AA}$ across seven of eight domains), automatically recovering known mechanistic relay peaks: \texttt{Glu63} ($5.27\,\text{\AA}$, Switch-2) in \texttt{KRAS} (\texttt{6GOD} vs.\ \texttt{4OBE}), \texttt{Ser320} ($4.62\,\text{\AA}$, carboxylate-binding loop) in \texttt{PSD95-PDZ3} (\texttt{1BE9} vs.\ \texttt{1BFE}), Perutz's Bohr-effect salt-bridge \texttt{His147/PDB His146} ($3.87\,\text{\AA}$) in \texttt{Hemoglobin} (\texttt{1HHO} vs.\ \texttt{1A3N}), \texttt{Thr149} ($23.47\,\text{\AA}$, LID domain apex) in \texttt{Adenylate Kinase} (\texttt{1AKE} vs.\ \texttt{4AKE}), and catalytic WPD-loop \texttt{Phe182} ($6.12\,\text{\AA}$) locked open by the distal benzofuran allosteric inhibitor $20\,\text{\AA}$ away in \texttt{PTP1B} (\texttt{1PTY} vs.\ \texttt{1T49}). Parsing \texttt{\_struct\_ref\_seq\_dif} flags engineered point mutations transparently on \texttt{['1EFA', '1PTY', '2VWF']} (including catalytic-trap \texttt{C215S} in \texttt{1PTY}), separated from cloning or expression tags on \texttt{['1BE9', '1FCC', '1LBG', '4OBE', '6GOD']}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/F5_pdb16_paired_conformational_audit.pdf}
+  \caption{\textbf{Sixteen-structure paired $R \leftrightarrow T$ RCSB PDB conformational audit.} (\textbf{A}) Immobile-core RMSD, global $\mathrm{C}\alpha$ RMSD, and 90th-percentile $\Delta\mathrm{C}\alpha$ across all eight paired conformational switches. (\textbf{B}) Core-anchored $\Delta\mathrm{C}\alpha$ profile of \texttt{KRAS} (\texttt{6GOD} vs.\ \texttt{4OBE}) isolating Switch-1 and Switch-2 (\texttt{E63}, $5.27\,\text{\AA}$). (\textbf{C}) Heavy-atom orthosteric distance versus bound-to-apo $\Delta\mathrm{C}\alpha$ across \texttt{PSD95-PDZ3} (\texttt{1BE9}/\texttt{1BFE}).}
+  \label{fig:f5}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Paired active/bound ($R$) versus inactive/apo ($T$) RCSB PDB structural audit (\texttt{[OBSERVED DATA]}).}
+\label{tab:pdb}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccrrrrl@{}}
+\toprule
+\textbf{System} & \textbf{UniProt} & \textbf{$R$ PDB} & \textbf{$T$ PDB} & \textbf{$N_{\mathrm{C}\alpha}$} & \textbf{Glob.\ (\AA)} & \textbf{Core (\AA)} & \textbf{Max $\Delta\mathrm{C}\alpha$} & \textbf{Peak Residue} \\
+\midrule
+\texttt{KRAS} & \texttt{P01116} & \texttt{6GOD} & \texttt{4OBE} & $168$ & $1.22$ & $0.30$ & $5.27\,\text{\AA}$ & \texttt{E63} (Switch-2) \\
+\texttt{PSD95-PDZ3} & \texttt{P31016} & \texttt{1BE9} & \texttt{1BFE} & $110$ & $0.77$ & $0.28$ & $4.62\,\text{\AA}$ & \texttt{S320} (GLGF flank) \\
+\texttt{GRB2-SH3} & \texttt{P62993} & \texttt{2VWF} & \texttt{1GRI} & $56$ & $0.62$ & $0.32$ & $2.15\,\text{\AA}$ & \texttt{N214} (C-term) \\
+\texttt{GB1} & \texttt{P06654} & \texttt{1FCC} & \texttt{1PGA} & $56$ & $0.51$ & $0.32$ & $1.62\,\text{\AA}$ & \texttt{T237} (PDB 11) \\
+\texttt{Hemoglobin-$\beta$} & \texttt{P68871} & \texttt{1HHO} & \texttt{1A3N} & $145$ & $0.89$ & $0.43$ & $3.87\,\text{\AA}$ & \texttt{H147} (Bohr His146) \\
+\texttt{LacI} & \texttt{P03023} & \texttt{1EFA} & \texttt{1LBG} & $328$ & $1.50$ & $0.80$ & $5.39\,\text{\AA}$ & \texttt{G310} (Core subdomain) \\
+\texttt{ADK} & \texttt{P69441} & \texttt{1AKE} & \texttt{4AKE} & $214$ & $7.13$ & $2.06$ & $23.47\,\text{\AA}$ & \texttt{T149} (LID apex) \\
+\texttt{PTP1B} & \texttt{P18031} & \texttt{1PTY} & \texttt{1T49} & $281$ & $1.03$ & $0.23$ & $6.12\,\text{\AA}$ & \texttt{F182} (WPD loop) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Zero-Fit 3D Contact-Graph Laplacian Strain Conductance Audit}
+To test Lean Theorems~10--11 directly against deconvolved experimental allosteric maps without fitted parameters, weighted heavy-atom Van der Waals contact graphs ($W_{ij} = |\{(a \in i, b \in j): \|\mathbf{r}_a - \mathbf{r}_b\|_2 < 4.5\,\text{\AA}\}|$, graph Laplacian $L = D - W$, Moore--Penrose pseudoinverse $L^+$) were constructed from wild-type RCSB PDB coordinates for \texttt{KRAS} (both active \texttt{6GOD} and inactive GDP \texttt{4OBE}), \texttt{PSD95-PDZ3} (\texttt{1BE9}, construct \texttt{311..394}), \texttt{GRB2-SH3} (\texttt{2VWF}), and \texttt{GB1} (\texttt{1FCC}). For each residue $i$, the zero-parameter series-parallel effective conductance to the orthosteric partner interface $\mathcal{S}_{\mathrm{ortho}}$ is $G_{\mathrm{eff}}(i) = \frac{1}{|\mathcal{S}_{\mathrm{ortho}}|} \sum_{s \in \mathcal{S}_{\mathrm{ortho}}} (L^+_{ii} + L^+_{ss} - 2 L^+_{is})^{-1}$ (Table~\ref{tab:net}; Figure~\ref{fig:f6}).
+
+Across all nine protein--partner tracks (six \texttt{KRAS} partners at distal sites $>10\,\text{\AA}$ plus \texttt{PSD95-PDZ3}, \texttt{GRB2-SH3}, and \texttt{GB1} at non-orthosteric sites $>5\,\text{\AA}$):
+\begin{enumerate}[nosep]
+  \item \textbf{Universal negative static-excursion paradox ($9/9$ tracks):} Static $R \leftrightarrow T$ backbone displacement $\Delta\mathrm{C}\alpha$ correlates negatively with deconvolved allosteric magnitude in every single track (mean Spearman $\rho = -0.281$, ranging from $-0.172$ to $-0.424$), and directly anti-correlates with 3D tertiary packing stiffness $k_{\mathrm{tert}}(i)$ in \texttt{KRAS} ($\rho = -0.208, p = 0.00614$), empirically confirming Lean Theorem~10.
+  \item \textbf{Zero-fit Laplacian effective conductance rescue ($9/9$ positive, $8/9$ beating Euclidean distance):} Parameter-free $G_{\mathrm{eff}}$ flips all nine tracks positive (mean Spearman $\rho = +0.509$ vs.\ $+0.354$ for Euclidean proximity), lifting distal ($>10\,\text{\AA}$) \texttt{KRAS--RAF1} prediction nearly threefold over Euclidean distance ($\rho = +0.605$, top-quartile hotspot $\mathrm{AUROC} = 0.841$; replicated zero-refit on inactive GDP \texttt{4OBE} at $\rho = +0.575$), \texttt{KRAS--PIK3CG} to $\rho = +0.567$ ($\mathrm{AUROC} = 0.825$), \texttt{KRAS--DARPin K55} to $\rho = +0.600$ ($\mathrm{AUROC} = 0.833$), and \texttt{GRB2-SH3} to $\rho = +0.595$ ($\mathrm{AUROC} = 0.764$). Differential log-conductance $\ln(G_{\mathrm{eff,RAF1}}/G_{\mathrm{eff,K27}})$ also captures cross-effector specificity ($\rho = +0.173, p = 0.0344$).
+  \item \textbf{Two-lobe bottleneck topology vs.\ single-core packing regime ($200\times$ Maslov--Sneppen degree-preserving rewiring null):} In two-lobe $168$-residue \texttt{KRAS}, $G_{\mathrm{eff}}$ significantly exceeds $200\times$ degree-sequence-preserving edge-rewired graphs across all $6/6$ partners ($z = +3.38$ to $+4.54, p = 0.0050$ on five partners; $z = +1.79, p = 0.0498$ on wrap-around \texttt{SOS1}), confirming multi-hop series-parallel bottleneck architecture (Lean Theorem~11). By contrast, in ultra-compact $55\text{--}84$-residue single-core domains (\texttt{PSD95-PDZ3}, \texttt{GRB2-SH3}, \texttt{GB1}; graph diameter $<3$ hops), $G_{\mathrm{eff}}$ strongly beats $200\times$ node-permutation nulls ($p \le 0.0050$) while matching degree-rewired graphs, indicating that single-core domain conductance is governed primarily by local buried packing degree $k_{\mathrm{tert}}$ (Lean Theorem~10).
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/F6_contact_network_strain_allostery.pdf}
+  \caption{\textbf{Series-parallel mechanical strain theory and zero-fit 3D contact-graph Laplacian allostery prediction.} (\textbf{A}) Opposite monotonicity of transmitted strain energy $E_{\mathrm{trans}}(k_{\mathrm{local}})$ versus local loop compliance $(1+k_{\mathrm{local}})^{-1}$ (Lean Theorem~10). (\textbf{B}) Zero-fit Spearman $\rho$ across nine distal/non-orthosteric protein--partner tracks comparing static $\Delta\mathrm{C}\alpha$ ($9/9$ negative), 3D Euclidean proximity, and Laplacian effective conductance $G_{\mathrm{eff}}$ ($9/9$ positive, $8/9$ exceeding Euclidean). (\textbf{C}) Distal top-quartile allosteric hotspot AUROC and $200\times$ degree-preserving rewiring versus node-permutation null regimes.}
+  \label{fig:f6}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Zero-parameter 3D heavy-atom contact-graph Laplacian allostery benchmark across nine experimental tracks (\texttt{[OBSERVED DATA]}).}
+\label{tab:net}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Protein--Partner Track} & \textbf{Sites} & \textbf{$\Delta\mathrm{C}\alpha$ $\rho$} & \textbf{Euclid.\ $\rho$} & \textbf{Laplacian $G_{\mathrm{eff}}$ $\rho$} & \textbf{Hotspot AUROC} & \textbf{$200\times$ Network Nulls} \\
+\midrule
+\texttt{KRAS -- RAF1} ($>10\,\text{\AA}$) & $115$ & $-0.3227$ & $+0.2054$ & $+0.6054$ (\texttt{4OBE} $+0.575$) & $0.8414$ & Rewire $z=+4.01, p=0.0050$ \\
+\texttt{KRAS -- PIK3CG} ($>10\,\text{\AA}$) & $103$ & $-0.3267$ & $+0.3164$ & $+0.5673$ (\texttt{4OBE} $+0.560$) & $0.8253$ & Rewire $z=+3.38, p=0.0050$ \\
+\texttt{KRAS -- RALGDS} ($>10\,\text{\AA}$) & $103$ & $-0.2315$ & $+0.4050$ & $+0.5250$ (\texttt{4OBE} $+0.472$) & $0.8382$ & Rewire $z=+3.47, p=0.0050$ \\
+\texttt{KRAS -- SOS1} ($>10\,\text{\AA}$) & $90$ & $-0.2381$ & $+0.4272$ & $+0.3822$ (\texttt{4OBE} $+0.373$) & $0.5982$ & Rewire $z=+1.79, p=0.0498$ \\
+\texttt{KRAS -- DARPin K27} ($>10\,\text{\AA}$) & $107$ & $-0.1717$ & $+0.3330$ & $+0.4590$ (\texttt{4OBE} $+0.438$) & $0.7297$ & Rewire $z=+3.66, p=0.0050$ \\
+\texttt{KRAS -- DARPin K55} ($>10\,\text{\AA}$) & $103$ & $-0.3161$ & $+0.5370$ & $+0.6001$ (\texttt{4OBE} $+0.585$) & $0.8333$ & Rewire $z=+4.54, p=0.0050$ \\
+\texttt{PSD95-PDZ3} (\texttt{1BE9}, $>5\,\text{\AA}$) & $69$ & $-0.4241$ & $+0.3396$ & $+0.4265$ & $0.7429$ & Node $p=0.0050$ / Rewire $z=-1.26$ \\
+\texttt{GRB2-SH3} (\texttt{2VWF}, $>5\,\text{\AA}$) & $41$ & $-0.2491$ & $+0.3380$ & $+0.5947$ & $0.7640$ & Node $p=0.0050$ / Rewire $z=+1.28$ \\
+\texttt{GB1} (\texttt{1FCC}, $>5\,\text{\AA}$) & $37$ & $-0.2504$ & $+0.2852$ & $+0.4264$ & $0.7185$ & Node $p=0.0050$ / Rewire $z=-0.65$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Limitations and Experimental Design Implications}
+Three physical caveats bound the applicability of Theorems~1--10. First, Theorem~1 assumes rapid equilibrium folding--binding interconversion without irreversible aggregation or proteolytic clearance during assay incubation; in vivo kinetic degradation converts unfolded chains into true $B_{\max}$ loss, which is precisely what abundance-PCA exploits experimentally to measure $p_{\mathrm{fold}}$ \cite{faure2022}. Second, while Theorem~5 demonstrates that two-state MWC double-mutant cycles invert sign across $L_{\mathrm{crit}} = (cab)^{-1/2}$, proteins such as \texttt{KRAS} populate multi-state ensembles coupled to nucleotide exchange, where rigid core $\beta$-sheet struts transmit strain across multiple effector pockets simultaneously rather than behaving as a single scalar switch (Figure~\ref{fig:f3}B--C). Third, as shown in the $149,361$-variant \texttt{GB1} holdout ladder (Figure~\ref{fig:f4}A), two-background Boltzmann deconvolution rescues global folding non-identifiability (Theorem~8), while mutations packed within $<4.5\,\text{\AA}$ direct steric contact additionally require local pairwise contact terms inside the Boltzmann exponent. Together, these analytical bounds and multi-domain empirical tests define clear experimental identifiability criteria for separating fake folding epistasis from genuine conformational allostery.
+
+\begin{thebibliography}{9}
+\bibitem{monod1965}
+Monod J, Wyman J, Changeux JP (1965) On the nature of allosteric transitions: a plausible model. \textit{Journal of Molecular Biology} 12(1):88--118.
+
+\bibitem{rubin1966}
+Rubin MM, Changeux JP (1966) On the nature of allosteric transitions: implications of non-exclusive ligand binding. \textit{Journal of Molecular Biology} 21(2):265--274.
+
+\bibitem{lockless1999}
+Lockless SW, Ranganathan R (1999) Evolutionarily conserved pathways of energetic connectivity in protein families. \textit{Science} 286(5438):295--299.
+
+\bibitem{olson2014}
+Olson CA, Wu NC, Sun R (2014) A comprehensive biophysical description of pairwise epistasis throughout an entire protein domain. \textit{Current Biology} 24(22):2643--2651.
+
+\bibitem{wu2016}
+Wu NC, Dai L, Olson CA, Lloyd-Smith JO, Sun R (2016) Adaptation in protein fitness landscapes is facilitated by indirect paths. \textit{eLife} 5:e16965.
+
+\bibitem{faure2022}
+Faure AJ, Domingo J, Schmiedel JM, Hidalgo-Carcedo C, Diss G, Lehner B (2022) Mapping the energetic and allosteric landscapes of protein binding domains. \textit{Nature} 604(7904):175--183.
+
+\bibitem{tsuboyama2023}
+Tsuboyama K, Dauparas J, Chen J, Laine E, Mohseni Behbahani Y, Weinstein JJ, Mangan NM, Ovchinnikov S, Rocklin GJ (2023) Mega-scale experimental analysis of protein folding stability in biology and design. \textit{Nature} 620(7973):434--444.
+
+\bibitem{weng2024}
+Weng C, Faure AJ, Escobedo A, Lehner B (2024) The energetic and allosteric landscape for KRAS inhibition. \textit{Nature} 626(7999):643--652.
+\end{thebibliography}
+
+\end{document}
