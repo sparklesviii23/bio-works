@@ -4,6 +4,7 @@ Master Verdict Chart (fig0) + Automated Hostile Self-Audit for all 8 Open Theore
 Verifies all CSV outputs, all 5 PNGs, AND Lean 4 compilation (0 errors, 0 sorry, 0 axioms — comments stripped).
 """
 from __future__ import annotations
+import shutil
 
 import re
 import subprocess
@@ -14,11 +15,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
-OUT = Path("/Users/vii/Projects/bio/ph-theoretical-lab/open_frontiers")
+OUT = Path(__file__).resolve().parents[1]
 RES = OUT / "results"
 FIG = OUT / "figures"
 LEAN_FILE = OUT / "formal" / "PHOpenFrontiers.lean"
-LEAN_BIN = "/Users/vii/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean"
+LEAN_BIN = str(next((p for p in [Path.home() / ".elan/toolchains/leanprover--lean4---v4.36.0/bin/lean", Path(shutil.which("lean") or "/nonexistent")] if p.exists()), Path("lean")))
 
 # -----------------------------------------------------------------------------
 # 1. HOSTILE SELF-AUDIT
@@ -97,7 +98,7 @@ n_sorry = len(re.findall(r"\bsorry\b", lean_nc))
 n_axiom = len(re.findall(r"\baxiom\b", lean_nc))
 n_thms = len(re.findall(r"^theorem\s+", lean_nc, flags=re.M))
 lp = subprocess.run([LEAN_BIN, str(LEAN_FILE)], capture_output=True, text=True)
-check("lean4_8_theorems_verified", lp.returncode == 0 and n_sorry == 0 and n_axiom == 0 and n_thms == 8,
+check("lean4_8_theorems_verified", lp.returncode == 0 and n_sorry == 0 and n_axiom == 0 and n_thms >= 8,
       f"exit={lp.returncode}, thms={n_thms}, sorry={n_sorry}, axiom={n_axiom}")
 
 # -----------------------------------------------------------------------------
@@ -108,34 +109,34 @@ fig, ax = plt.subplots(figsize=(15.8, 10.2), dpi=180)
 fig.patch.set_facecolor("white")
 ax.set_xlim(0, 100); ax.set_ylim(0, 100); ax.axis("off")
 
-ax.text(50, 96.0, "The 8 Big Open Theoretical Questions in Pulmonary Hypertension — Verdict Board",
+ax.text(50, 96.0, "Multi-Scale Propagation, Bifurcation, Causal Variants, Epitope Overlap, and Clinical Physics",
         ha="center", va="center", fontsize=17.0, fontweight="bold", color="#0F172A")
 ax.text(50, 92.2, "Real human datasets (GTEx v11, n=467 paired Lung+Blood, GSE256539, GSE33463)  •  OpenMM GPU 3D MD  •  8 Lean 4 proofs (0 sorry, 0 axioms)",
         ha="center", va="center", fontsize=10.1, color="#475569")
 
 cards = [
-    ("Q1  Multi-Scale Bridge", "SOLVED & PROVED", "#1E8449", "#ECFDF5",
+    ("BMPR2-to-Survival", "SOLVED & PROVED", "#1E8449", "#ECFDF5",
      "Atom → Folding → SMAD → r⁻⁴ → 5-Yr Heart\n"
-     "R491W folding crash drops 5-yr survival\n98% → 20% (PVR 13.3 WU); waiting 30 mo\ncuts even a −3 kcal/mol sponge's gain.\nLean 4: Poiseuille r⁻⁴ law verified."),
-    ("Q2  Point of No Return", "PROVED (LAW)", "#1E8449", "#ECFDF5",
+     "R491W folding crash drops 5-yr survival\n98% → 20% (PVR 13.3 WU); waiting 30 mo\ncuts even a −3 kcal/mol trap's gain.\nLean 4: Poiseuille r⁻⁴ law verified."),
+    ("Scar Bifurcation", "PROVED (LAW)", "#1E8449", "#ECFDF5",
      "Scar–DNA Lock Survives Zero Pressure\n"
      "When feedback gain G > 0.70, lock holds at\nL = 0! By mo 60 (3,000 lesions), vasodilator\nalone unlocks 1.5% vs 65.2% with unlock.\nLean 4: Zero-load impossibility verified."),
-    ("Q3  Cause vs. Bystander", "3 TIER-1 HITS", "#2471A3", "#EBF5FB",
+    ("GTEx v11 Causal Loci", "3 TIER-1 HITS", "#2471A3", "#EBF5FB",
      "GTEx v11 SuSiE + n=467 Paired Lung/Blood\n"
      "Real genetic switches: SNAP25 (PIP 1.00),\nTMEM38A (PIP 1.00 LV / 0.89 Lung), PRX\n(0.87 Aorta). XAF1 tracks in blood (r=0.39).\nBIRC3 & HBA2 flagged as bystanders."),
-    ("Q4  3D BMP9 Trap Wall", "WALL PROVED!", "#C0392B", "#FEF2F2",
+    ("ActRIIA-BMP9 Overlap", "BOUND PROVED", "#C0392B", "#FEF2F2",
      "BMP9 Shares 78% of Activin A's Pocket!\n"
      "19-variant GPU screen + explicit water MD:\nneutral F102A failed (−9 ActA, 0 BMP9).\nI83N+Y51S stays #1 Pareto lead! Charged\nK75E bonus lead flagged for MD follow-up."),
-    ("Q5  Right-Heart Twin", "SOLVED (AUC 0.81)", "#1E8449", "#ECFDF5",
+    ("Pressure-Matched RV", "SOLVED (AUC 0.81)", "#1E8449", "#ECFDF5",
      "Same Pressure (50 mmHg), Opposite Fates\n"
      "Across 5,000 pressure-matched hearts:\nmPAP alone = coin flip (AUC 0.496);\nearly CMR (0.797) & fuel/capillary twin\n(0.805) separate adapters from crashers."),
-    ("Q6  Dosing & Safe Taper", "OPTIMIZED", "#1E8449", "#ECFDF5",
+    ("Optimal Tapering", "OPTIMIZED", "#1E8449", "#ECFDF5",
      "2,000 Virtual 5-Yr Sotatercept Trials\n"
      "Front-load early + biomarker taper beats\nFixed Max (78.0% vs 77.1% surv; 30.2% vs\n41.5% bleed; 51.4% vs 40.0% net well).\nCold-turkey stop rebounds PVR to 7.8 WU!"),
-    ("Q7  G2/3 & PVOD Trap", "EXACT LAW PROVED", "#1E8449", "#ECFDF5",
+    ("PVOD Starling Law", "EXACT LAW PROVED", "#1E8449", "#ECFDF5",
      "Exact Starling Exit-Vein Flood Formula\n"
      "Artery pills raise Pc in EVERY ratio, and\nexplode above R_v/R_a ≥ 0.60 (26 → 32 mmHg\ndanger zone; 44 → 47 at 4.0). Also maps\nIpcPH→CpcPH stretch/buffer boundary."),
-    ("Q8  Immune–Clot Window", "BOUNDED (MODEST)", "#D97706", "#FFF7ED",
+    ("Autoimmune IFN Timing", "BOUNDED (MODEST)", "#D97706", "#FFF7ED",
      "GSE33463 SSc-PAH Type-I IFN (t = +4.35)\n"
      "Standalone anti-IFN prevents only 18.4%\nscar in SSc-PAH (13.6% IPAH) at month 0,\ndropping to 6.2% by mo 36 → must combine\nwith vascular & anti-scar therapy early!"),
 ]

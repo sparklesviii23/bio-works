@@ -226,7 +226,7 @@ def main() -> None:
     fig = plt.figure(figsize=(15.5, 10.6))
     gs = GridSpec(2, 2, figure=fig, hspace=0.40, wspace=0.28)
     fig.suptitle(
-        "Wall 6 — Catching PH Early Without a Heart Tube & Stopping the Fatal Lookalike Trap",
+        "Non-Invasive Screening Cascade and Pre-Treatment PVOD Safety Gating (n = 100,000)",
         fontsize=15.3, fontweight="bold", color=PALETTE["navy"], y=0.98,
     )
     fig.text(
@@ -251,7 +251,7 @@ def main() -> None:
     ax.set_xticklabels(names_s, fontsize=8.5)
     ax.set_ylim(0, max(float(d["unnecessary_catheters_per_1000"].max()), float(d["ppv_real_alarm_pct"].max())) * 1.25)
     ax.set_ylabel("Percent (%)  /  Count per 1,000 screened")
-    ax.set_title("A. Why Two Quick Steps Crush Single-Test False Alarms")
+    ax.set_title("A. Positive Predictive Value: Single Test Versus Two-Step Cascade")
     ax.legend(loc="upper center", fontsize=7.9)
     style_axes_clean(ax)
 
@@ -267,7 +267,7 @@ def main() -> None:
     ax.set_yticklabels(names_s, fontsize=8.8)
     ax.set_xlim(0, 118)
     ax.set_xlabel("% of EARLY/MILD PH cases caught before severe damage")
-    ax.set_title("B. Adding a 1-Minute Leg Raise Unmasks Early PH")
+    ax.set_title("B. Sensitivity Gain From Exercise/Leg-Raise Echocardiography")
     style_axes_clean(ax)
 
     # Panel C: PVOD Safety Gate — real international cohorts vs our holdout gate
@@ -286,7 +286,7 @@ def main() -> None:
     ax.set_xticklabels(lbls, fontsize=8.8)
     ax.set_ylim(0, 118)
     ax.set_ylabel("Percentage (%)")
-    ax.set_title("C. Rare Vein-Clog Lookalike (PVOD): Safety Check Before Pills")
+    ax.set_title("C. PVOD Pre-Treatment Discrimination (DLCO, HRCT, EIF2AK4)")
     ax.legend(loc="lower right", fontsize=8.0)
     style_axes_clean(ax)
 
@@ -303,7 +303,7 @@ def main() -> None:
     ax.set_yticklabels(["Blood alone", "Resting echo alone", "2-Step cascade", "BEST: 2-Step +\nPVOD safety gate"], fontsize=8.5)
     ax.set_xlim(0, float(d_cost["cost_per_true_ph_found_usd"].max()) * 1.48)
     ax.set_xlabel("Screening cost per real PH patient found (USD, lower = cheaper)")
-    ax.set_title("D. Saving Money AND Preventing Fatal Lung-Flooding Crises")
+    ax.set_title("D. Unnecessary Catheterizations and Acute Edema Risk Reduction")
     style_axes_clean(ax)
 
     save_figure(fig, "wall6_early_detection_pvod_simulator.png")

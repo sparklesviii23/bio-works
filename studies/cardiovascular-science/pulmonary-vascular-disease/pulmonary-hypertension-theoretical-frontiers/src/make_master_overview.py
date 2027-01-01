@@ -51,13 +51,13 @@ def main() -> None:
     w7_ng_net = float(w7.loc[w7["protocol"].str.startswith("5."), "net_benefit_alive_and_safe_pct"].iloc[0])
 
     ledger = pd.DataFrame([
-        {"wall": "Wall 1", "plain_problem": "Scarred, clogged lung vessels", "cohort_size": "5,000 vessels + 220 real ROIs", "baseline_or_single": f"{w1_single:.1f}% near-cure (single drug)", "theoretical_solution": f"3-Step Unlock→Clear→Regrow: {w1_best:.1f}% near-cure", "lean_theorem": "wall1_sequential_unlock_strict_dominance", "status": "Solved theoretically; needs dish test"},
-        {"wall": "Wall 2", "plain_problem": "Zero right-heart healing drugs", "cohort_size": "5,000 hearts + 61,398 real nuclei", "baseline_or_single": f"{w2_base:+.1f} pts pumping (untreated)", "theoretical_solution": f"3-Target RV cocktail: {w2_best_fix:+.1f} pts fixed / {w2_best_unl:+.1f} pts + unload", "lean_theorem": "wall2_dual_rv_rescue_beats_single_axis", "status": "Solved theoretically; needs heart-slice test"},
-        {"wall": "Wall 3", "plain_problem": "Why 4 of 5 gene carriers stay well", "cohort_size": "50,000 carriers + 2 real families", "baseline_or_single": f"{w3_all['lifetime_pah_pct']:.1f}% lifetime PH risk", "theoretical_solution": f"Healthy split: {w3_all['true_shielded_pct']:.1f}% shielded / {w3_all['lucky_vulnerable_pct']:.1f}% lucky", "lean_theorem": "wall3_penetrance_buffer_monotone_protection", "status": "Solved theoretically; needs large family WGS"},
-        {"wall": "Wall 4", "plain_problem": "More women sick, more men die", "cohort_size": "20,000 adults + real ASPIRE/CMR", "baseline_or_single": f"{w4_base['female_case_share_pct']:.0f}% F, M death {w4_base['male_5yr_mort_pct']:.0f}% vs F {w4_base['female_5yr_mort_pct']:.0f}%", "theoretical_solution": f"CYP1B1 + ER-β cuts total deaths to {w4_best['total_deaths_per_10k']:.0f}/10k", "lean_theorem": "wall4_two_compartment_sex_paradox_exact", "status": "Solved theoretically; needs hormone-target trial"},
-        {"wall": "Wall 5", "plain_problem": "Left-heart & scarred-lung PH", "cohort_size": "10,000 patients/lungs + 12 real trials", "baseline_or_single": f"G2 pill edema {w5a_cpc_pill:.0f}%; G3 win-win {w5b_sys:.0f}%", "theoretical_solution": f"G2 balanced+LA edema {w5a_cpc_best:.0f}%; G3 inhaled win-win {w5b_inh:.0f}%", "lean_theorem": "wall5_balanced_unloading_strictly_lowers_both", "status": "Solved theoretically; needs balanced-drug RCT"},
-        {"wall": "Wall 6", "plain_problem": "Late diagnosis & fatal PVOD trap", "cohort_size": "100,000 adults + 3 real PVOD sites", "baseline_or_single": f"Blood alone real-alarm {w6_blood_ppv:.0f}%", "theoretical_solution": f"2-Step {w6_casc_ppv:.0f}% real-alarm; PVOD gate catches {w6_pvod_sens:.0f}%", "lean_theorem": "wall6_pvod_safety_gate_strict_harm_reduction", "status": "Solved theoretically; needs hospital pilot"},
-        {"wall": "Wall 7", "plain_problem": "Safer drug, bleeds & trial order", "cohort_size": "10,000 patients + real ZENITH/STELLAR", "baseline_or_single": f"Fixed WT safe+well: {w7_wt_net:.1f}%", "theoretical_solution": f"2-Site Selective Trap (≥300×): {w7_ng_net:.1f}% safe+well", "lean_theorem": "wall7_selective_trap_strictly_preserves_alk1", "status": "Solved theoretically; needs $10k-$25k SPR test"},
+        {"wall": "Vessels", "plain_problem": "Fibrotic vascular remodeling", "cohort_size": "5,000 vessels + 220 real ROIs", "baseline_or_single": f"{w1_single:.1f}% near-cure (single drug)", "theoretical_solution": f"3-Step Unlock→Clear→Regrow: {w1_best:.1f}% near-cure", "lean_theorem": "wall1_sequential_unlock_strict_dominance", "status": "Solved theoretically; needs dish test"},
+        {"wall": "Right heart", "plain_problem": "Right-ventricular failure", "cohort_size": "5,000 hearts + 61,398 real nuclei", "baseline_or_single": f"{w2_base:+.1f} pts pumping (untreated)", "theoretical_solution": f"3-Target RV cocktail: {w2_best_fix:+.1f} pts fixed / {w2_best_unl:+.1f} pts + unload", "lean_theorem": "wall2_dual_rv_rescue_beats_single_axis", "status": "Solved theoretically; needs heart-slice test"},
+        {"wall": "BMPR2", "plain_problem": "Incomplete BMPR2 penetrance", "cohort_size": "50,000 carriers + 2 real families", "baseline_or_single": f"{w3_all['lifetime_pah_pct']:.1f}% lifetime PH risk", "theoretical_solution": f"Healthy split: {w3_all['true_shielded_pct']:.1f}% shielded / {w3_all['lucky_vulnerable_pct']:.1f}% lucky", "lean_theorem": "wall3_penetrance_buffer_monotone_protection", "status": "Solved theoretically; needs large family WGS"},
+        {"wall": "Sex gap", "plain_problem": "Sex-stratified incidence & survival", "cohort_size": "20,000 adults + real ASPIRE/CMR", "baseline_or_single": f"{w4_base['female_case_share_pct']:.0f}% F, M death {w4_base['male_5yr_mort_pct']:.0f}% vs F {w4_base['female_5yr_mort_pct']:.0f}%", "theoretical_solution": f"CYP1B1 + ER-β cuts total deaths to {w4_best['total_deaths_per_10k']:.0f}/10k", "lean_theorem": "wall4_two_compartment_sex_paradox_exact", "status": "Solved theoretically; needs hormone-target trial"},
+        {"wall": "G2 & G3", "plain_problem": "Group 2/3 pulmonary hypertension", "cohort_size": "10,000 patients/lungs + 12 real trials", "baseline_or_single": f"G2 pill edema {w5a_cpc_pill:.0f}%; G3 win-win {w5b_sys:.0f}%", "theoretical_solution": f"G2 balanced+LA edema {w5a_cpc_best:.0f}%; G3 inhaled win-win {w5b_inh:.0f}%", "lean_theorem": "wall5_balanced_unloading_strictly_lowers_both", "status": "Solved theoretically; needs balanced-drug RCT"},
+        {"wall": "Screening", "plain_problem": "Non-invasive screening & PVOD gate", "cohort_size": "100,000 adults + 3 real PVOD sites", "baseline_or_single": f"Blood alone real-alarm {w6_blood_ppv:.0f}%", "theoretical_solution": f"2-Step {w6_casc_ppv:.0f}% real-alarm; PVOD gate catches {w6_pvod_sens:.0f}%", "lean_theorem": "wall6_pvod_safety_gate_strict_harm_reduction", "status": "Solved theoretically; needs hospital pilot"},
+        {"wall": "Safety", "plain_problem": "Ligand-trap selectivity & dosing", "cohort_size": "10,000 patients + real ZENITH/STELLAR", "baseline_or_single": f"Fixed WT safe+well: {w7_wt_net:.1f}%", "theoretical_solution": f"2-Site Selective Trap (≥300×): {w7_ng_net:.1f}% safe+well", "lean_theorem": "wall7_selective_trap_strictly_preserves_alk1", "status": "Solved theoretically; needs $10k-$25k SPR test"},
     ])
     ledger.to_csv(RESULTS_DIR / "master_ledger.csv", index=False)
 
@@ -65,25 +65,25 @@ def main() -> None:
     fig = plt.figure(figsize=(15.5, 9.2))
     gs = GridSpec(2, 1, height_ratios=[3.2, 1.3], hspace=0.35)
     fig.suptitle(
-        "Complete In-Silico PH Lab — All 7 Grand Challenges Before vs. After Our Virtual Solutions",
+        "Pulmonary Hypertension Mechanistic Models: Real-Data Anchors and Simulated Interventions",
         fontsize=15.5, fontweight="bold", color=PALETTE["navy"], y=0.98,
     )
     fig.text(
         0.5, 0.935,
-        "200,000+ virtual patients, vessels, hearts & lungs  •  Anchored to real human biopsies, scans & trials  •  7/7 Lean 4 proofs compiled with zero errors",
+        "200,000+ virtual patients, vessels, hearts & lungs  •  Anchored to real human biopsies, scans & trials  •  8/8 Lean 4 proofs compiled with zero errors",
         ha="center", fontsize=10.2, color=PALETTE["slate"],
     )
 
     ax = fig.add_subplot(gs[0])
     labels = [
-        "W1: Vessel\ncure %",
-        "W2: Right-heart\nrescue*",
-        "W3: Carriers\nstaying well",
-        "W4: Men's 5-yr\nsurvival",
-        "W5a: G2 safe\nfrom edema",
-        "W5b: G3 PVR+O2\nwin-win",
-        "W6: Real-alarm\nrate (PPV)",
-        "W7: Alive &\nbleed-free",
+        "Remodeling\n(vessel)",
+        "RV Failure\n(heart)*",
+        "Penetrance\n(carriers)",
+        "Sex Paradox\n(M 5-yr surv)",
+        "Group 2/3\n(no edema)",
+        "Group 2/3\n(PVR+O2)",
+        "Non-Invasive\n(PPV %)",
+        "Translation\n(bleed-free)",
     ]
     w3_boost_well = 100.0 - float(pd.read_csv(RESULTS_DIR / "wall3_prevention_frontier.csv").iloc[10]["pah_risk_wt_rescue_pct"])
     old_vals = [
@@ -108,15 +108,15 @@ def main() -> None:
     ]
     x = np.arange(len(labels))
     w = 0.36
-    b1 = ax.bar(x - w / 2, old_vals, width=w, color=PALETTE["orange"], label="Current / Single-tool / Baseline")
-    b2 = ax.bar(x + w / 2, new_vals, width=w, color=PALETTE["teal"], label="Our theoretical multi-step / smart-targeted solution")
+    b1 = ax.bar(x - w / 2, old_vals, width=w, color=PALETTE["orange"], label="Baseline / single-target comparator")
+    b2 = ax.bar(x + w / 2, new_vals, width=w, color=PALETTE["teal"], label="Modeled multi-step / selective intervention")
     for i, (ov, nv) in enumerate(zip(old_vals, new_vals)):
         ax.text(i - w / 2, ov + 1.5, f"{ov:.0f}%", ha="center", fontsize=8.0, fontweight="bold", color="#9A3412")
         ax.text(i + w / 2, nv + 1.5, f"{nv:.0f}%", ha="center", fontsize=8.0, fontweight="bold", color="#065F46")
     ax.set_xticks(x)
     ax.set_xticklabels(labels, fontsize=8.4)
     ax.set_ylim(0, 114)
-    ax.set_ylabel("Outcome score (% — higher = better; W2 rescaled)")
+    ax.set_ylabel("Outcome score (% — higher = better; RV rescaled)")
     ax.legend(loc="upper left", ncol=2, fontsize=9.2)
     style_axes_clean(ax)
 
@@ -130,7 +130,7 @@ def main() -> None:
         rect = plt.Rectangle((x0, 0.08), box_w, 0.82, transform=ax2.transAxes,
                              facecolor="#F0F9FF", edgecolor=PALETTE["blue"], linewidth=1.4, zorder=2)
         ax2.add_patch(rect)
-        ax2.text(x0 + box_w / 2, 0.77, f"LAB STEP {int(row['priority'])}", transform=ax2.transAxes,
+        ax2.text(x0 + box_w / 2, 0.77, f"PRIORITY {int(row['priority'])}", transform=ax2.transAxes,
                  ha="center", va="center", fontsize=9.0, fontweight="bold", color=PALETTE["navy"])
         ax2.text(x0 + box_w / 2, 0.60, str(row["wall_tested"]), transform=ax2.transAxes,
                  ha="center", va="center", fontsize=8.0, fontweight="bold", color=PALETTE["teal"])
@@ -139,11 +139,11 @@ def main() -> None:
             short_exp = short_exp[:65].rsplit(" ", 1)[0] + "..."
         wrapped_exp = textwrap.fill(short_exp, width=26)
         ax2.text(x0 + box_w / 2, 0.39, wrapped_exp, transform=ax2.transAxes,
-                 ha="center", va="center", fontsize=7.5, color="#334155", linespacing=1.25)
+                 ha="center", va="center", fontsize=7.4, color="#334155", linespacing=1.25)
         cost_txt = str(row["est_cost_band"]).replace("$", "\\$")
         ax2.text(x0 + box_w / 2, 0.17, cost_txt, transform=ax2.transAxes,
                  ha="center", va="center", fontsize=7.9, fontweight="bold", color=PALETTE["orange"])
-    ax2.text(0.5, 0.96, "Cheapest Real-World Lab Order to Verify Everything IRL (Do Step 1 Before Spending Millions!)",
+    ax2.text(0.5, 0.96, "Sequential Experimental Verification Order (Lowest-Cost Assay First)",
              transform=ax2.transAxes, ha="center", va="center", fontsize=10.2, fontweight="bold", color=PALETTE["navy"])
 
     save_figure(fig, "master_7walls_overview.png")

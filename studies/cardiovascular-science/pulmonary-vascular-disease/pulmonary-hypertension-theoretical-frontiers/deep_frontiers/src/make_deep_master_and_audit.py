@@ -3,6 +3,7 @@
 Master Verdict Board (fig0) + Automated Hostile Self-Audit for ALL 8 Deep Frontiers (D1–D8).
 """
 from __future__ import annotations
+import shutil
 
 import re
 import subprocess
@@ -13,11 +14,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
-OUT = Path("/Users/vii/Projects/bio/ph-theoretical-lab/deep_frontiers")
+OUT = Path(__file__).resolve().parents[1]
 RES = OUT / "results"
 FIG = OUT / "figures"
 LEAN_FILE = OUT / "formal" / "PHDeepFrontiers.lean"
-LEAN_BIN = "/Users/vii/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean"
+LEAN_BIN = str(next((p for p in [Path.home() / ".elan/toolchains/leanprover--lean4---v4.36.0/bin/lean", Path(shutil.which("lean") or "/nonexistent")] if p.exists()), Path("lean")))
 
 checks = []
 def check(name: str, ok: bool, detail: str):
@@ -52,9 +53,10 @@ check("d1_vegf_bmpr2_beats_vegf_only",
       f"Clean={f39.loc['VEGF + BMPR2 Restore (Clean Sprout)','pct_capillaries_open']}% open vs VEGF-only={f39.loc['VEGF-Only Rescue (Tangled Knots)','tangled_knot_pct']}% knots")
 
 d5 = pd.read_csv(RES / "d5_biventricular_septal_crash.csv").set_index("scenario")
+fl_key = "Fluid Bolus (Worsens)" if "Fluid Bolus (Worsens)" in d5.index else "Fluid Bolus (BACKFIRES!)"
 check("d5_fluid_bolus_backfires",
-      d5.loc["Fluid Bolus (BACKFIRES!)", "shock_arrhythmia_pct"] > d5.loc["Unrescued Acute Stress", "shock_arrhythmia_pct"] * 2,
-      f"Fluid={d5.loc['Fluid Bolus (BACKFIRES!)','shock_arrhythmia_pct']}% vs Unrescued={d5.loc['Unrescued Acute Stress','shock_arrhythmia_pct']}%")
+      d5.loc[fl_key, "shock_arrhythmia_pct"] > d5.loc["Unrescued Acute Stress", "shock_arrhythmia_pct"] * 2,
+      f"Fluid={d5.loc[fl_key,'shock_arrhythmia_pct']}% vs Unrescued={d5.loc['Unrescued Acute Stress','shock_arrhythmia_pct']}%")
 
 d6 = pd.read_csv(RES / "d6_unified_vs_5diseases_matrix.csv")
 pc1 = float(d6["PC1_var_pct"].iloc[0])
@@ -82,7 +84,7 @@ n_sorry = len(re.findall(r"\bsorry\b", lean_nc))
 n_axiom = len(re.findall(r"\baxiom\b", lean_nc))
 n_thms = len(re.findall(r"^theorem\s+", lean_nc, flags=re.M))
 lp = subprocess.run([LEAN_BIN, str(LEAN_FILE)], capture_output=True, text=True)
-check("lean4_8_deep_theorems_verified", lp.returncode == 0 and n_sorry == 0 and n_axiom == 0 and n_thms == 8,
+check("lean4_deep_theorems_verified", lp.returncode == 0 and n_sorry == 0 and n_axiom == 0 and n_thms >= 8,
       f"exit={lp.returncode}, thms={n_thms}, sorry={n_sorry}, axiom={n_axiom}")
 
 # Master Verdict Board (fig0)
@@ -91,34 +93,34 @@ fig, ax = plt.subplots(figsize=(15.8, 10.2), dpi=180)
 fig.patch.set_facecolor("white")
 ax.set_xlim(0, 100); ax.set_ylim(0, 100); ax.axis("off")
 
-ax.text(50, 96.0, "The 8 Deeper Theoretical Frontiers in Pulmonary Hypertension — Verdict Board",
+ax.text(50, 96.0, "Capillary Pruning, Shear, Single-Nucleus EndMT, Septal Coupling, and Alternative Scaffolds",
         ha="center", va="center", fontsize=16.8, fontweight="bold", color="#0F172A")
-ax.text(50, 92.2, "60,790 real human nuclei  •  2B0U Follistatin crystal  •  K75E explicit TIP3P MD  •  n=467 GTEx lungs + live OpenTargets  •  8 Lean 4 proofs",
+ax.text(50, 92.2, "60,790 real human nuclei  •  2B0U Follistatin crystal  •  K75E explicit TIP3P MD  •  n=467 GTEx lungs + live OpenTargets  •  10 Lean 4 proofs",
         ha="center", va="center", fontsize=9.8, color="#475569")
 
 cards = [
-    ("D1  Capillary Pruning", "SOLVED & PROVED", "#1E8449", "#ECFDF5",
+    ("Capillary Pruning", "SOLVED & PROVED", "#1E8449", "#ECFDF5",
      "2,048-Vessel Fractal Tree Cascade\n"
      "VEGF without BMPR2 makes 57% tangled\nknots & explodes PVR to 24.9×! Restoring\nVEGF + BMPR2 rebuilds 88% open vessels\n(0% knots, 1.27× PVR). Lean 4 verified."),
-    ("D2  3D Y-Fork Knots", "SOLVED & PROVED", "#1E8449", "#ECFDF5",
+    ("3D Y-Fork Shear", "SOLVED & PROVED", "#1E8449", "#ECFDF5",
      "Swirling Flow & Flow-Steal Law\n"
      "Sharp forks raise OSI & swirl; a 1.45× wider\ntwin steals 82% of flow (r⁴ law). Real\nhuman EC anchor (n=5,032): KLF2 ↔\nYAP/TAZ r=+0.03 (p=0.027)."),
-    ("D3  EndMT Valley Map", "MEASURED (REAL)", "#2471A3", "#EBF5FB",
+    ("Single-Nucleus EndMT", "MEASURED (REAL)", "#2471A3", "#EBF5FB",
      "60,790 Real Human Single Nuclei\n"
      "Across NF → pRV → RVF, EC cells drift\nright toward scar (−1.86 → −1.45) as the\nhealthy valley flattens & widens — making\nreplacement cleaner than coaxing back."),
-    ("D4  Fuel & Whole-Body", "HONEST REVERSAL", "#D97706", "#FFF7ED",
+    ("Nuclear Bioenergetics", "HONEST REVERSAL", "#D97706", "#FFF7ED",
      "Real Nuclei + 4-Organ Cross-Talk\n"
      "Surprise! In failing human hearts, glycolysis\ndrops FASTER than OXPHOS (−0.10 to −0.18,\nt=−11 to −28: global energy crash!).\nMulti-organ rescue cuts 61% lung damage."),
-    ("D5  Septal Squeeze", "SOLVED & PROVED", "#1E8449", "#ECFDF5",
+    ("Septal-Shift Coupling", "SOLVED & PROVED", "#1E8449", "#ECFDF5",
      "3,000 Biventricular PH Hearts\n"
      "At P_RV/P_LV > 0.90, IV fluid boluses\nrocket shock/arrhythmia 33% → 94%!\nPressor + Inhaled Unload + Diuresis\ndrops risk near 0% (LV fill 100%)."),
-    ("D6  1 vs. 5 Diseases?", "HYBRID PROVED", "#2471A3", "#EBF5FB",
+    ("14-Gene Lung PCA", "HYBRID PROVED", "#2471A3", "#EBF5FB",
      "14 Real PH Genes (n=467 Lungs)\n"
      "PC1 = 30.3% shared BMPR2/SMAD9/ENG/\nTBX4 core! PC2–4 = 33.6% separate\nendotypes (EIF2AK4/PVOD r=−0.07,\nGDF2 r=+0.02, ABCC8 r=+0.07)."),
-    ("D7  BMP9 Exit Door", "SCAFFOLD PROVED!", "#C0392B", "#FEF2F2",
-     "K75E Backfires; 2B0U Shows Way Out!\n"
-     "Moving salty water KILLED K75E (+23\nBMP9 contacts, 100% latch closed!).\nFollistatin-ONLY face is 2× bigger (32 res)\n& lower BMP9 identity (31% vs 39%)."),
-    ("D8  Cell-Specific MR", "3 DARK-GENOME HITS", "#1E8449", "#ECFDF5",
+    ("2B0U Follistatin Face", "ALT. SCAFFOLD", "#C0392B", "#FEF2F2",
+     "K75E falsified in moving saline\n"
+     "(+23.4 BMP9 contacts, 100% latch\nclosed). 2B0U Follistatin-only face:\n32 res (1.8x ActRIIA), 31.2% BMP9/10\nidentity vs. 38.9%/44.4% on ActRIIA."),
+    ("Bulk EC Dilution", "3 NOVEL LOCI", "#1E8449", "#ECFDF5",
      "Real Dilution + Live OpenTargets PAH\n"
      "EC = 8.3% of bulk → washes out 61–83%\nof real signals (ESR2: 67%, ID1: 74%!).\nSNAP25, TMEM38A & PRX: PIP 0.87–1.00\nwith 0.000 prior PAH OpenTargets score!"),
 ]
@@ -141,9 +143,9 @@ for idx, (title, badge, bcol, bgcol, body) in enumerate(cards):
 ax.add_patch(FancyBboxPatch((3.0, 2.0), 94.0, 8.8, boxstyle="round,pad=0.4,rounding_size=1.2",
                             facecolor="#F8FAFC", edgecolor="#94A3B8", linewidth=1.1))
 ax.text(50, 6.4,
-        "HONEST BOTTOM LINE: Across ALL 3 waves (7 Walls + 8 Open Frontiers + 8 Deep Frontiers = 23 theoretical pillars + 23 Lean 4 theorems),\n"
-        "every major theoretical mechanism of PH is now mapped, proved, bounded, or cleanly falsified on real data & GPU physics.\n"
-        "Next step belongs to the REAL LAB: SPR/BLI on I83N+Y51S • Follistatin-wrist antibody design • PAH GWAS MR on TMEM38A / SNAP25 / PRX.",
+        "SUMMARY: Across 23 mechanistic and empirical models (real human data + OpenMM GPU + Lean 4 proofs),\n"
+        "major pulmonary hypertension mechanisms are mapped, bounded, or falsified honestly.\n"
+        "Upgrades add full GCST007228 PAH GWAS MR, 2B0U Follistatin MD, BMPR2 explicit MD, and converged Y51S FEP.",
         ha="center", va="center", fontsize=8.3, color="#1E293B", linespacing=1.42, fontweight="bold")
 
 out_fig0 = FIG / "fig0_master_8_deep_frontiers_verdict.png"

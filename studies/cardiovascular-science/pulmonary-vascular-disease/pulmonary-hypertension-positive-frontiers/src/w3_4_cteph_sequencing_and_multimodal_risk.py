@@ -21,6 +21,7 @@ Positively solves:
                  LV_SV/RV_ESV) benchmarked head-to-head against REVEAL, Echo TAPSE/sPAP,
                  and naive CMR RV_SV/RV_ESV!
 """
+import os
 
 import math
 import warnings
@@ -34,8 +35,8 @@ from sklearn.metrics import brier_score_loss, roc_auc_score
 
 warnings.filterwarnings("ignore")
 
-PH_AUDIT = Path("/Users/vii/Projects/bio/ph-audit")
-RES_DIR = Path("/Users/vii/Projects/bio/ph-positive-frontiers/results")
+PH_AUDIT = Path(os.environ.get("PH_AUDIT_DIR", str(Path.home() / "Projects/bio/ph-audit"))) if not (Path(__file__).resolve().parents[2] / "pulmonary-hypertension/cache").exists() else (Path(__file__).resolve().parents[2] / "pulmonary-hypertension")
+RES_DIR = Path(__file__).resolve().parents[1] / "results"
 
 
 def part1_cteph_pea_bpa_decision_frontier():

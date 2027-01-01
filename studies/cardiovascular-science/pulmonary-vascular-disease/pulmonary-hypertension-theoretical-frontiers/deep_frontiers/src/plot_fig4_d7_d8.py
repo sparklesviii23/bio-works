@@ -12,11 +12,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 
-OUT = Path("/Users/vii/Projects/bio/ph-theoretical-lab/deep_frontiers")
+OUT = Path(__file__).resolve().parents[1]
 RES = OUT / "results"
 FIG = OUT / "figures"
-W8_MD = Path("/Users/vii/Projects/bio/ph-positive-frontiers/results/w8_3_1ns_md_saltbridge_stability.csv")
-Q4_MD = Path("/Users/vii/Projects/bio/ph-theoretical-lab/open_frontiers/results/q4_winner_explicit_tip3p_md.csv")
+W8_MD = Path(__file__).resolve().parents[3] / "pulmonary-hypertension-positive-frontiers/results/w8_3_1ns_md_saltbridge_stability.csv"
+Q4_MD = Path(__file__).resolve().parents[2] / "open_frontiers/results/q4_winner_explicit_tip3p_md.csv"
 
 ep = pd.read_csv(RES / "d7_scaffold_epitope_comparison.csv")
 k75 = pd.read_csv(RES / "d7_k75e_explicit_tip3p_md.csv")
@@ -37,7 +37,7 @@ fig.patch.set_facecolor("white")
 gs = gridspec.GridSpec(2, 2, figure=fig, left=0.075, right=0.97, top=0.875, bottom=0.080, hspace=0.36, wspace=0.28)
 
 fig.suptitle(
-    "Deep Frontiers D7 & D8: Escaping the BMP9 Wall & Cell-Specific Causal Genetics",
+    "K75E Explicit-Solvent Falsification, 2B0U Follistatin Geometry, and Bulk EC Dilution",
     fontsize=16.0, fontweight="bold", color="#0F172A", y=0.968,
 )
 fig.text(
@@ -50,7 +50,7 @@ fig.text(
 ax = fig.add_subplot(gs[0, 0])
 ax.set_facecolor("#F8F9FA")
 v_list = ["I83N", "I83N_Y51S", "WINNER3", "K75E"]
-v_lbls = ["I83N\n(1-Spot)", "I83N+Y51S\n(#1 LEAD!)", "+F102A\n(Neutral Fail)", "+K75E\n(BACKFIRES!)"]
+v_lbls = ["I83N\n(1-Spot)", "I83N+Y51S\n(Top ActRIIA)", "+F102A\n(Neutral Fail)", "+K75E\n(Fails BMP9)"]
 xv = np.arange(len(v_list))
 bw = 0.25
 for j, (lig, lbl, col) in enumerate([
@@ -68,7 +68,7 @@ ax.axhline(0, color="#334155", lw=1.0)
 ax.set_xticks(xv); ax.set_xticklabels(v_lbls, fontsize=8.4, fontweight="bold", color="#1E293B")
 ax.set_ylim(-48, 36)
 ax.set_ylabel("Δ Heavy-Atom Contacts vs WT (moving TIP3P water)", fontsize=8.8, color="#334155")
-ax.set_title("A. D7: K75E Backfires on BMP9 (+23 Contacts, 100% Latch!)\n(GBn2 promised +8.3 kcal/mol; real salty water flipped it!)", fontsize=10.5, fontweight="bold", color="#0F172A", pad=9)
+ax.set_title("A. Explicit Saline MD: K75E Increases BMP9 Contacts (+23.4)\n(Contradicts implicit GBn2 +8.3 kcal/mol prediction)", fontsize=10.5, fontweight="bold", color="#0F172A", pad=9)
 ax.grid(axis="y", ls="--", alpha=0.6); ax.set_axisbelow(True)
 ax.legend(loc="lower left", fontsize=7.7, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
@@ -93,7 +93,7 @@ ax.set_xticklabels([
 ], fontsize=8.1, fontweight="bold", color="#1E293B")
 ax.set_ylim(0, 62)
 ax.set_ylabel("% Sequence Identity to Activin A (Lower = Easier to Spare!)", fontsize=8.7, color="#334155")
-ax.set_title("B. D7 Exit Door: 2B0U Follistatin-ONLY Epitope\n(Nearly 2× larger patch & lower BMP9/BMP10 identity!)", fontsize=10.5, fontweight="bold", color="#0F172A", pad=9)
+ax.set_title("B. 2B0U Follistatin-Only Wrist Epitope vs. ActRIIA\n(32 vs. 18 residues; 31.2% identity to BMP9 and BMP10)", fontsize=10.5, fontweight="bold", color="#0F172A", pad=9)
 ax.grid(axis="y", ls="--", alpha=0.6); ax.set_axisbelow(True)
 ax.legend(loc="upper right", fontsize=7.9, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
@@ -110,7 +110,7 @@ for i, r in sc_top.iterrows():
 ax.set_yticks(ysc); ax.set_yticklabels(sc_top["gene"], fontsize=8.4, fontweight="bold", color="#1E293B")
 ax.set_xlim(0, 122)
 ax.set_xlabel("% of True EC Signal Lost in Bulk Tissue (EC = 8.3% of nuclei)", fontsize=8.7, color="#334155")
-ax.set_title("C. D8: Why Bulk Tissue Hides Real PH Signals\n(60,790 real nuclei: ESR2, ID1, KLF2 & ACVRL1 are 67–74% diluted!)", fontsize=10.5, fontweight="bold", color="#0F172A", pad=9)
+ax.set_title("C. Bulk-Tissue Endothelial Signal Dilution (60,790 Nuclei)\n(EC = 8.3% of tissue; ESR2, ID1, KLF2, ACVRL1 diluted 67-74%)", fontsize=10.5, fontweight="bold", color="#0F172A", pad=9)
 ax.grid(axis="x", ls="--", alpha=0.6); ax.set_axisbelow(True)
 ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
 
@@ -143,13 +143,13 @@ for g, (dx, dy, ha) in lbl_mr.items():
                     ha=ha, fontsize=7.6, fontweight="bold", color="#0F172A",
                     arrowprops=dict(arrowstyle="-", color="#64748B", lw=0.7))
 ax.axvline(0.40, color="#1E8449", ls="--", lw=1.0)
-ax.text(0.68, 0.52, "NEW DARK-GENOME HITS:\nStrong DNA switch (PIP ≥ 0.4)\n+ ZERO prior OpenTargets PAH\n→ Prime for PAH GWAS MR!",
+ax.text(0.68, 0.52, "PREVIOUSLY UNASSOCIATED LOCI:\nStrong DNA switch (PIP ≥ 0.4)\n+ ZERO prior OpenTargets PAH\n→ Prime for PAH GWAS MR!",
         fontsize=7.3, fontweight="bold", color="#14532D", ha="center",
         bbox=dict(boxstyle="round,pad=0.28", facecolor="#ECFDF5", edgecolor="#10B981"))
 ax.set_xlim(-0.06, 1.09); ax.set_ylim(-0.08, 1.06)
 ax.set_xlabel("GTEx v11 Vascular Causal Switch Probability (max PIP)", fontsize=8.8, color="#334155")
 ax.set_ylabel("Live OpenTargets PAH Genetic Score (MONDO_0015924)", fontsize=8.7, color="#334155")
-ax.set_title("D. D8: Two-Arm Causal Map (Known vs. Dark-Genome)\n(ACVRL1 anchors both arms; TMEM38A/SNAP25/PRX are brand-new!)", fontsize=10.5, fontweight="bold", color="#0F172A", pad=9)
+ax.set_title("D. GTEx v11 SuSiE PIP vs. OpenTargets PAH Genetic Score\n(ACVRL1 anchors both; SNAP25/TMEM38A/PRX previously unassociated)", fontsize=10.5, fontweight="bold", color="#0F172A", pad=9)
 ax.grid(True, ls="--", alpha=0.6); ax.set_axisbelow(True)
 ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
 

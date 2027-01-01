@@ -240,7 +240,11 @@ Complex & RMSD ($\text{\AA}$) & Contacts & $\Delta$ vs.\ WT & Polar H-b & $\Delt
 \limitbox{
 Even after thermal annealing, raw forward-versus-reverse energies on \code{I83N} differ by $4.5$ to $8.0\,\text{kcal/mol}$.
 The \code{BMP9 ARG14--GLU33} salt bridge stays closed $90$--$100\%$ of the time in every variant.
-The two-site candidate \code{I83N+Y51S} is a strong lead against \code{BMP10} in simulation, but exact binding constants ($K_d$) on \code{Activin A}, \code{BMP9}, and \code{BMP10} require a real surface plasmon resonance (SPR) or biolayer interferometry (BLI) plate.
+Legacy filename note: \code{w8\_3\_1ns\_md\_saltbridge\_stability.csv} ran $500\,\text{ps}$ ($0.5\,\text{ns}$) per system with $1$ trajectory per system (\code{seed 9100}; $9 \times 0.5 = 4.5\,\text{ns}$ cumulative), so replicate uncertainty is unavailable in that legacy table.
+Structural provenance audit (\code{results/actriia\_starting\_structure\_provenance.csv}) notes that \code{7U5P} is an experimental \code{ActRIIA:Activin A} crystal complex, whereas \code{4FAO} substitutes \code{ActRIIA} onto \code{ActRIIB} and \code{7PPA} aligns \code{BMP10:BMPRII} by two-step superposition.
+Static CPU protonated geometry distinguishes distance-only polar N/O pairs ($< 3.5\,\text{\AA}$: $6$ ActA, $7$ BMP10, $4$ BMP9) from strict Baker--Hubbard geometric hydrogen bonds ($\angle(\text{D--H}\cdots\text{A}) \ge 120^\circ$: $1$ ActA, $0$ BMP10, $2$ BMP9 in WT).
+Contact counts do not determine experimental binding free energy ($K_d$), construct folding, selectivity, or reduced clinical bleeding (\code{results/actriia\_claim\_support\_audit.csv}).
+All four therapeutic claims require wet-lab SPR/BLI, DSF/SEC-MALS, cellular SMAD assays, and clinical trials.
 }
 
 % ==============================================================================
@@ -282,6 +286,40 @@ Implicit-solvent minimization separates severe misfolders from folded catalytic 
 It does not predict absolute cellular half-life, chaperone rescue, or individual patient penetrance.
 }
 
+\subsection*{Explicit-Solvent \code{TIP3P} + $150\,\text{mM}$ \code{NaCl} Validation (\code{3G2F}, $500\,\text{ps}$ per Variant)}
+Five canonical variants were simulated in explicit moving saline (\code{OpenMM 8.6.1 OpenCL}, $50\,\text{ps}$ NPT equilibration followed by $500\,\text{ps}$ production MD at $300\,\text{K}$, $1\,\text{bar}$; $53{,}138$--$53{,}788$ total atoms; \code{results/b5\_bmpr2\_3g2f\_explicit\_md.csv}).
+Crystal-contact inspection of \code{3G2F} confirms that catalytic \code{Lys230} forms a $2.76\,\text{\AA}$ salt bridge with \code{Glu243} (not \code{Arg248}) and \code{Arg491} hydrogen-bonds to both \code{Glu386} ($2.74\,\text{\AA}$) and the \code{Asp485} backbone carbonyl ($2.76\,\text{\AA}$).
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\caption{Explicit-solvent \code{TIP3P} + $150\,\text{mM}$ \code{NaCl} stability of \code{BMPR2} (\code{3G2F}) kinase variants (last $80\%$ of $500\,\text{ps}$).}
+\begin{tabular}{@{}l l r r r r r r r@{}}
+\toprule
+Variant & Role & gRMSD ($\text{\AA}$) & lRMSD ($\text{\AA}$) & \code{R491--E386} & \code{R491--D485} & \code{K230--E243} & Cav.\ 347 ($\text{\AA}$) & $\text{H}_2\text{O}$ @347 \\
+\midrule
+\code{WT} & WT & 0.98 & 0.39 & $2.72$ (100\%) & $2.87$ (100\%) & $2.72$ (100\%) & 5.53 & 0.50 \\
+\code{R491W} & Misfolding & 1.03 & 0.80 & $\mathbf{8.05}$ \textbf{(0\%)} & $2.88$ (100\%) & $2.73$ (100\%) & 5.57 & 0.10 \\
+\code{C347Y} & Misfolding & 1.03 & 0.43 & $2.74$ (100\%) & $2.82$ (100\%) & $2.68$ (100\%) & $\mathbf{5.78}$ & $\mathbf{1.05}$ \\
+\code{K230E} & Catalytic & 1.21 & 1.05 & $2.73$ (100\%) & $2.81$ (100\%) & $\mathbf{4.61}$ \textbf{(25\%)} & 5.49 & 0.15 \\
+\code{R332Q} & Catalytic & 1.17 & 0.48 & $2.71$ (100\%) & $2.85$ (100\%) & $2.71$ (100\%) & 5.54 & 0.15 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Explicit saline separates structural disruption from catalytic disruption without charge bias:
+\code{R491W} breaks the structural \code{Arg491--Glu386} bridge ($2.72 \to 8.05\,\text{\AA}$, $0\%$ occupancy) while leaving \code{Lys230--Glu243} intact ($2.73\,\text{\AA}$, $100\%$);
+charge-neutral \code{C347Y} keeps external bridges closed but expands the buried core cavity ($5.53 \to 5.78\,\text{\AA}$) and doubles core hydration ($0.50 \to 1.05$ water oxygens within $5\,\text{\AA}$);
+catalytic \code{K230E} breaks the ATP-pocket \code{Lys230--Glu243} bridge ($2.72 \to 4.61\,\text{\AA}$, $25\%$) while preserving \code{Arg491--Glu386}/\code{Asp485} ($100\%$);
+and HRD-motif \code{R332Q} retains all three bridges ($100\%$), consistent with direct catalytic-loop perturbation rather than local salt-bridge collapse.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/b5_bmpr2_explicit_md.png}
+\caption{Explicit-solvent \code{TIP3P} + $150\,\text{mM}$ \code{NaCl} molecular dynamics of five \code{BMPR2} (\code{3G2F}) kinase variants ($500\,\text{ps}$ each).}
+\end{figure}
+
 % ==============================================================================
 \section{Right-Heart Transcriptomics, Drug Potency, and Clinical Safety Anchors}
 % ==============================================================================
@@ -292,11 +330,20 @@ They die when the right side of the heart runs out of reserve and fails.
 This section brings together real human right-heart genes, measured drug potencies from ChEMBL, posted clinical trial side effects, and strict survival checks.
 }
 
-\subsection{Cross-cohort right-heart discovery with honest FDR reporting}
-Across $12{,}088$ genes measured in two human right-ventricle cohorts, $417$ genes show concordant nominal replication ($p < 0.05$ in both cohorts), compared to $145.1 \pm 10.9$ expected by chance (\textbf{$2.87\times$ enrichment}, empirical permutation $p = 0.0005$).
+\subsection{Cross-cohort right-heart discovery with honest FDR and donor-disjoint validation}
+Across $12{,}088$ genes measured in two human right-ventricle cohorts (\code{GSE240921} + \code{GSE345645}), $417$ genes show concordant nominal replication ($p < 0.05$ in both cohorts), compared to $145.1 \pm 10.9$ expected by chance (\textbf{$2.87\times$ enrichment}, empirical permutation $p = 0.0005$).
 A tighter meta-FDR set contains 114 replicated genes and 15 dual-organ genes shared with plexiform lung lesions (\code{DNAJC19}, \code{NFU1}, \code{CISD1}, \code{ATP5MG}, \code{OSMR}, \code{NOX4}, \code{ANGPT2}, \code{CA4}).
-Crucially, \textbf{zero of the 417 genes pass single-cohort false discovery correction ($q < 0.05$)} in either cohort alone.
-These hits are therefore exploratory pathway leads, not standalone proven biomarkers.
+Crucially, \textbf{zero of the 417 genes pass single-cohort false discovery correction ($q < 0.05$)} in either of those two cohorts alone.
+
+Adding a third independent human RV bulk cohort (\code{GSE198618}, $n = 32$: $14$ control, $11$ compensated, $7$ decompensated) yields genome-wide Spearman $\rho = +0.239$ ($p = 5.8{\times}10^{-155}$), $3{,}593$ genes passing 3-bulk meta $q < 0.05$ ($N = 214$ independent RVs, zero shared donors), and single-cohort \code{GSE198618} $q < 0.05$ validation for \code{OSMR} ($\log_2\text{FC} = +2.49$, $q < 0.01$), \code{NOX4} ($+2.82$, $q < 0.01$), \code{ANGPT2} ($+3.11$, $q < 0.01$), \code{CA4} ($-1.97$, $q = 0.03$), and \code{STAT3} ($+1.10$, $q = 0.01$).
+Because all $11$ donors in the single-nucleus RV archive (\code{P01343}--\code{P01697}; $61{,}398$ nuclei, aggregated to donor-level pseudobulk) also appear in \code{GSE345645}, the 4-layer meta-analysis explicitly excludes those $11$ overlapping donors from \code{GSE345645} ($n = 131$ remaining RVs: $25$ NF, $74$ pRV, $32$ RVF).
+Under zero donor double-counting, $3{,}427$ genes pass 4-layer meta $q < 0.05$, and $36$ panel genes match sign across all four layers (\code{b2\_rv\_4cohort\_meta\_and\_fdr.csv}, \code{b2\_rv\_celltype\_pseudobulk\_drivers.csv}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/b2_rv_4cohort_celltype_validation.png}
+\caption{Donor-disjoint four-layer human right-ventricle validation (\code{GSE240921}, \code{GSE345645}, \code{GSE198618}, and $11$-heart donor pseudobulk excluding the $11$ overlapping donors from \code{GSE345645}).}
+\end{figure}
 
 \subsection{Posted clinical trial safety and ChEMBL potencies}
 Posted ClinicalTrials.gov results for \code{ZENITH} (\code{NCT04896008}, high-risk PAH, $n = 86$ per arm) anchor downstream drug-safety simulations:
@@ -308,9 +355,11 @@ Live ChEMBL human potency anchors document median $\mathrm{IC}_{50}$ values of $
 
 \subsection{Leak-free landmarked survival calibration (ASPIRE)}
 An earlier leaky survival feature was replaced with strict landmarking at months 0, 6, 12, and 18.
-At the 12-month landmark (522 train, 239 test, 71 events), baseline-only AUROC is $0.755$ (Brier $0.175$) versus $0.769$ (Brier $0.171$) with longitudinal walk updates ($\Delta\text{AUROC} = +0.015$, 95\% CI $[-0.016, +0.044]$, bootstrap $p = 0.356$).
-At 6 months ($n = 227$, 61 events), the gain is $+0.018$ ($p = 0.074$).
-Repeat walk measurements help calibration modestly, but the gain does not reach formal significance in held-out testing.
+Point estimates improve modestly at all three landmarks, but every confidence interval includes zero:
+6 months ($0.740 \to 0.758$, $p = 0.074$);
+12 months (522 train, 239 test, 71 events; $0.755 \to 0.769$, Brier $0.175 \to 0.171$, $\Delta\text{AUROC} = +0.015$, 95\% CI $[-0.016, +0.044]$, $p = 0.356$);
+and 18 months ($0.772 \to 0.785$, $p = 0.592$).
+The evidence is compatible with modest calibration benefit but remains formally inconclusive.
 
 \limitbox{
 Single-cohort RNA sample sizes limit statistical power.
@@ -319,6 +368,15 @@ ChEMBL potency measures binding in isolated assays, not safety in pulmonary hype
 }
 
 % ==============================================================================
+\section{SPR Benchmark, Pose Perturbation, and Cohort-Overlap Audit}
+
+Three additional CPU validations bound the structural and lung-signature claims:
+\begin{enumerate}
+  \item \emph{Static contacts versus published SPR affinity:} Across five human \code{ActRIIA} complexes anchored to regulatory and published SPR ranges (\code{FDA~BLA~761363}, \code{EMA~Winrevair~EPAR}, \code{PMID}/published literature), static heavy-atom contact counts ($< 4.5$\,\AA) show no predictive correlation with $\Delta G_{\mathrm{exp}}$ (Pearson $r = +0.187$, $p = 0.764$; Spearman $\rho = -0.100$, $p = 0.873$). Across $50\times$ rigid-body perturbations ($\pm 1.0$\,\AA, $\pm 4.0^\circ$), \code{Activin A} \code{TYR51} remains $96\%$ zero-contact ($6.25$\,\AA), while \code{BMP10}/\code{BMP9} direct contacts ($< 4.5$\,\AA) arise mainly from the main-chain backbone (\code{bb} $= 9.4/6.1$ vs.\ \code{sc} $= 0.7/0.3$; phenolic ring second-shell $< 6.5$\,\AA\ $= 9.2/7.0$).
+  \item \emph{Cross-platform lung signature and \code{ASPIRE} baselines:} Naive \code{min(|t|)} top-30 selection across heterogeneous platforms failed under cross-cohort sign flips (held-out AUC $0.085\text{--}0.489$). A sample-level audit also uncovered that \code{GSE113439} and \code{GSE53408} share $22/23$ exact duplicate samples ($r = 0.99917\text{--}0.99933$), and \code{GSE254617} shares $68/83$ \code{PHBI\_\#\#\#} donors with \code{GSE117261}. On held-out \code{ASPIRE} 24-month mortality ($n = 294$, $35$ events), \code{Age+Sex} alone reaches AUC $0.723$ versus $0.740$ for the full 4-variable model (\code{6MWD} $0.665$, \code{WHO-FC} $0.524$).
+  \item \emph{1D pulsatile Womersley load:} A 15-generation asymmetric pulmonary tree adds $13.3\%\text{--}17.2\%$ oscillatory hydraulic power beyond 0D steady Poiseuille flow ($505.3$ steady $+$ $77.4$ osc.\ mW at $9.10$\,WU), motivating formal inclusion of harmonic power bounds.
+\end{enumerate}
+
 \section{Formal Verification and Next Experimental Steps}
 % ==============================================================================
 
@@ -328,7 +386,8 @@ This study stores its core physical laws in Lean~4 so that every conditional cla
 }
 
 The file \code{formal/PositiveFrontiers.lean} compiles cleanly in Lean~4 (\code{v4.36.0}) with zero errors, zero warnings, zero \code{sorry} placeholders, and zero custom axioms.
-It contains 26 main domain theorems (60 total declarations including ordered-field helper lemmas) covering receptor competition, thermodynamic cycles, survival bounds, and electrostatic audit rules.
+It contains 30 main domain theorems (64 total declarations including ordered-field helper lemmas) covering receptor competition, thermodynamic cycles, survival bounds, Stouffer variance contraction, staged BAR cycle closure, folding-vs-catalytic separation, and strict pulsatile hydraulic power excess (\code{pulsatile\_power\_strictly\_exceeds\_steady\_mean\_power}).
+Formal verification certifies deductive mathematical implications of the stated hypotheses, not empirical biological truth.
 
 Taken together, the surviving evidence supports three concrete, low-cost next steps in real laboratories:
 \begin{enumerate}

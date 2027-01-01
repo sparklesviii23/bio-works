@@ -15,6 +15,7 @@ Positively addresses PH Atlas Topics 20, 22, 23, and 24 on real human PH dataset
              biventricular-coupling estimators evaluated against naive TAPSE/sPAP and
              naive RV SV/ESV on the real human CMR+Echo+RHC+Outcome cohort (n=38).
 """
+import os
 
 import json
 import math
@@ -29,8 +30,8 @@ from sklearn.metrics import roc_auc_score
 
 warnings.filterwarnings("ignore")
 
-PH_AUDIT = Path("/Users/vii/Projects/bio/ph-audit")
-OUT_DIR = Path("/Users/vii/Projects/bio/ph-positive-frontiers")
+PH_AUDIT = Path(os.environ.get("PH_AUDIT_DIR", str(Path.home() / "Projects/bio/ph-audit"))) if not (Path(__file__).resolve().parents[2] / "pulmonary-hypertension/cache").exists() else (Path(__file__).resolve().parents[2] / "pulmonary-hypertension")
+OUT_DIR = Path(__file__).resolve().parents[1]
 RES_DIR = OUT_DIR / "results"
 FIG_DIR = OUT_DIR / "figures"
 RES_DIR.mkdir(parents=True, exist_ok=True)

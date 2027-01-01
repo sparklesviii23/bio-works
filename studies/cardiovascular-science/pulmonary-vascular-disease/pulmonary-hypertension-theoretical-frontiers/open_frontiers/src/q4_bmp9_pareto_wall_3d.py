@@ -16,6 +16,7 @@ Outputs:
   - figures/fig3_q4_bmp9_pareto_3d.png
 """
 from __future__ import annotations
+import os
 
 import time
 from pathlib import Path
@@ -29,9 +30,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 
-PDB_DIR = Path("/Users/vii/Projects/bio/ph-positive-frontiers/structures/atomistic_md")
-W8_MD = Path("/Users/vii/Projects/bio/ph-positive-frontiers/results/w8_3_1ns_md_saltbridge_stability.csv")
-OUT = Path("/Users/vii/Projects/bio/ph-theoretical-lab/open_frontiers")
+PDB_DIR = Path(os.environ.get("PH_PDB_DIR", str(Path.home() / "Projects/bio/ph-positive-frontiers/structures/atomistic_md")))
+W8_MD = Path("pulmonary-hypertension-positive-frontiers/results/w8_3_1ns_md_saltbridge_stability.csv")
+OUT = Path(__file__).resolve().parents[1]
 RES = OUT / "results"
 FIG = OUT / "figures"
 RES.mkdir(parents=True, exist_ok=True)

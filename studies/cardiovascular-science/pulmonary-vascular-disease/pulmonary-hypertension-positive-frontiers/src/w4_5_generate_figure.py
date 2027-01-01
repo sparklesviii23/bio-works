@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
+import os
 """
 Generate a 6-panel publication-grade synthesis figure for Wave 4 (All 12 Untouched PH Subfields).
-Saves to both /Users/vii/Projects/bio/ph-positive-frontiers/figures/wave4_untouched_subfields_atlas.png
+Saves to figures/wave4_untouched_subfields_atlas.png
 and the conversation artifact directory so it can be embedded directly in the Wave 4 report.
 """
 
@@ -12,9 +13,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-RES = Path("/Users/vii/Projects/bio/ph-positive-frontiers/results")
-FIG_DIR = Path("/Users/vii/Projects/bio/ph-positive-frontiers/figures")
-ART_DIR = Path("/Users/vii/.gemini/antigravity/brain/cc568e2a-3acb-43bc-b1f4-e900faaf3882")
+RES = Path(__file__).resolve().parents[1] / "results"
+FIG_DIR = Path(__file__).resolve().parents[1] / "figures"
+ART_DIR = Path(os.environ["PH_ARTIFACT_DIR"]) if "PH_ARTIFACT_DIR" in os.environ else None
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({

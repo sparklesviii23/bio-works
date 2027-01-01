@@ -2,8 +2,8 @@
 """
 Q1 & Q2 — Multi-Scale Bridge (Atoms -> 5-Yr Heart) & Exact 'Point of No Return' Bifurcation Law
 Reads real empirical anchors:
-  - /Users/vii/Projects/bio/ph-positive-frontiers/results/fix2_bmpr2_3g2f_true_ddg_fold.csv
-  - /Users/vii/Projects/bio/ph-theoretical-lab/results/wall1_empirical_axes.csv
+  - pulmonary-hypertension-positive-frontiers/results/fix2_bmpr2_3g2f_true_ddg_fold.csv
+  - results/wall1_empirical_axes.csv
 Outputs:
   - results/q1_multiscale_bmpr2_to_5yr.csv
   - results/q1_drug_timing_propagation.csv
@@ -21,7 +21,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 
-OUT = Path("/Users/vii/Projects/bio/ph-theoretical-lab/open_frontiers")
+OUT = Path(__file__).resolve().parents[1]
 RES = OUT / "results"
 FIG = OUT / "figures"
 RES.mkdir(parents=True, exist_ok=True)
@@ -30,8 +30,8 @@ FIG.mkdir(parents=True, exist_ok=True)
 RT_KCAL = 0.001987204259 * 310.15  # 37 C body temperature (0.616 kcal/mol)
 
 # Load real anchors
-bmpr2 = pd.read_csv("/Users/vii/Projects/bio/ph-positive-frontiers/results/fix2_bmpr2_3g2f_true_ddg_fold.csv")
-w1_axes = pd.read_csv("/Users/vii/Projects/bio/ph-theoretical-lab/results/wall1_empirical_axes.csv")
+bmpr2 = pd.read_csv(Path(__file__).resolve().parents[3] / "pulmonary-hypertension-positive-frontiers/results/fix2_bmpr2_3g2f_true_ddg_fold.csv")
+w1_axes = pd.read_csv(Path(__file__).resolve().parents[2] / "results/wall1_empirical_axes.csv")
 
 # -----------------------------------------------------------------------------
 # Q1 — MULTI-SCALE BRIDGE: 3D Atom Folding -> SMAD -> 60-mo Vessel -> Poiseuille -> RV
@@ -199,6 +199,35 @@ for beta_val, regime in [
 bif_df = pd.DataFrame(bif_rows)
 bif_df.to_csv(RES / "q2_bifurcation_point_of_no_return.csv", index=False)
 
+# Dimensionless bifurcation scaling & Hill cooperativity sensitivity sweep
+# Under E_tilde = E / K_h and G_tilde = (alpha * beta) / (gamma_E * gamma_K * K_h),
+# the zero-load steady state satisfies G_tilde * E_tilde^n / (1 + E_tilde^n) = E_tilde.
+# For n > 1, the exact saddle-node threshold is G_tilde_crit(n) = n / (n - 1)^((n - 1)/n),
+# INVARIANT to K_h! At n = 2, G_tilde_crit = 2 (so dimensional G_crit = 2 * K_h).
+sens_rows = []
+for n_hill in (1.0, 1.5, 2.0, 3.0, 4.0):
+    g_tilde_crit = 1.0 if n_hill == 1.0 else float(n_hill / ((n_hill - 1.0) ** ((n_hill - 1.0) / n_hill)))
+    bistable_at_zero = n_hill > 1.0
+    for kh_val in (0.15, 0.25, 0.35, 0.50, 0.75, 1.00):
+        # Verify numerically at G_tilde = 0.90 * G_tilde_crit vs 1.15 * G_tilde_crit (L = 0)
+        grid = np.linspace(1e-4, 6.0, 12000)
+        def has_pos_eq(gt):
+            f_val = gt * (grid ** n_hill) / (1.0 + grid ** n_hill) - grid
+            return bool(np.any(f_val > 0.0))
+        sens_rows.append({
+            "hill_n": n_hill,
+            "K_h_illustrative": kh_val,
+            "G_tilde_crit_dimensionless": round(g_tilde_crit, 4),
+            "G_dim_crit_equals_Gtilde_x_Kh": round(g_tilde_crit * kh_val, 4),
+            "zero_load_bistability_exists": bistable_at_zero,
+            "pos_eq_below_crit_0p9x": has_pos_eq(0.90 * g_tilde_crit) if bistable_at_zero else False,
+            "pos_eq_above_crit_1p15x": has_pos_eq(1.15 * g_tilde_crit) if bistable_at_zero else has_pos_eq(1.15),
+        })
+sens_df = pd.DataFrame(sens_rows)
+sens_df.to_csv(RES / "q2_dimensionless_bifurcation_sensitivity.csv", index=False)
+print("\n=== Q2 DIMENSIONLESS BIFURCATION SENSITIVITY (K_h & HILL n) ===")
+print(sens_df[sens_df["K_h_illustrative"].isin([0.15, 0.35, 1.00])].to_string(index=False))
+
 # Reversibility Horizon across 3,000 heterogeneous virtual lesions (duration 0..60 mo)
 rng = np.random.default_rng(20261230)
 n_les = 3000
@@ -266,12 +295,12 @@ fig.patch.set_facecolor("white")
 gs = gridspec.GridSpec(2, 2, figure=fig, left=0.07, right=0.97, top=0.875, bottom=0.075, hspace=0.34, wspace=0.23)
 
 fig.suptitle(
-    "Questions 1 & 2: From One Broken Atom to 5-Year Survival — & The 'Point of No Return'",
+    "Multi-Scale BMPR2 Folding-to-Survival Bridge and Zero-Load Scar Bifurcation",
     fontsize=16.0, fontweight="bold", color="#0F172A", y=0.968,
 )
 fig.text(
     0.5, 0.936,
-    "Anchored to real 3D BMPR2 folding energies (AMBER14+GBn2) & 220 real human vessel biopsies (GSE256539)  •  Plain-English theoretical proof",
+    "Anchored to 3D BMPR2 folding energies (AMBER14+GBn2) & human vessel biopsies (GSE256539)  •  Illustrative ODE model & Lean 4 deductive checks",
     ha="center", va="center", fontsize=10.1, color="#475569",
 )
 
@@ -288,7 +317,7 @@ ax.set_yticks(np.arange(len(plot_q1)))
 ax.set_yticklabels(plot_q1["variant"], fontsize=8.4, fontweight="bold", color="#1E293B")
 ax.set_xlim(0, 128)
 ax.set_xlabel("Predicted 5-Year Survival (%) via Atom→SMAD→r⁻⁴→Right-Heart Bridge", fontsize=9.0, color="#334155")
-ax.set_title("A. Q1 Bridge: 3D BMPR2 Mutation → 5-Yr Heart Fate\n(Poiseuille r⁻⁴ turns tiny folding losses into huge pressure spikes)", fontsize=10.9, fontweight="bold", color="#0F172A", pad=9)
+ax.set_title("A. Multi-Scale BMPR2 Folding to 5-Year Survival\n(Poiseuille r⁻⁴ scaling from 3G2F folding energies to PVR)", fontsize=10.9, fontweight="bold", color="#0F172A", pad=9)
 ax.grid(axis="x", linestyle="--", alpha=0.7); ax.set_axisbelow(True)
 ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
 
@@ -304,10 +333,10 @@ ax.fill_between(
     timing_df[timing_df["start_mo"] == 6.0]["survival_5yr_pct"].values,
     color="#FDEBD0", alpha=0.55, label="Penalty of Waiting 30 Months",
 )
-ax.set_xlabel("Stronger 3D Activin-A Sponge Binding (−ΔΔG, kcal/mol)", fontsize=9.2, color="#334155")
+ax.set_xlabel("Activin A Binding Stabilization (−ΔΔG, kcal/mol)", fontsize=9.2, color="#334155")
 ax.set_ylabel("Predicted 5-Year Survival (%)", fontsize=9.3, color="#334155")
 ax.set_ylim(10, 98)
-ax.set_title("B. Q1 Timing Amplification: Same Drug, Different Window\n(Even a −3 kcal/mol sponge loses huge power after scar lock)", fontsize=10.9, fontweight="bold", color="#0F172A", pad=9)
+ax.set_title("B. Treatment Timing Sensitivity Across Trap Affinities\n(Early month-6 vs. delayed month-30 initiation)", fontsize=10.9, fontweight="bold", color="#0F172A", pad=9)
 ax.grid(True, linestyle="--", alpha=0.7); ax.set_axisbelow(True)
 ax.legend(loc="lower right", fontsize=8.3, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
@@ -334,7 +363,7 @@ ax.annotate(
 ax.set_xlabel("Hemodynamic / Injury Load L  (L = 0 means pressure fully normalized)", fontsize=9.0, color="#334155")
 ax.set_ylabel("Epigenetic / Scar Lock State (E*)", fontsize=9.3, color="#334155")
 ax.set_xlim(-0.28, 0.62); ax.set_ylim(0, 2.35)
-ax.set_title(f"C. Q2 Bifurcation Proof: Exact 'Point of No Return'\n(When scar feedback gain G > G_crit = {G_crit:.2f}, lock survives L = 0)", fontsize=10.9, fontweight="bold", color="#0F172A", pad=9)
+ax.set_title(f"C. Coupled Scar-Epigenetic Saddle-Node Bifurcation\n(Dimensionless G̃_crit = 2 at n=2; G_crit = {G_crit:.2f} only for K_h = {K_h:.2f})", fontsize=10.4, fontweight="bold", color="#0F172A", pad=9)
 ax.grid(True, linestyle="--", alpha=0.7); ax.set_axisbelow(True)
 ax.legend(loc="lower right", fontsize=7.5, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
@@ -353,16 +382,16 @@ for _, r in hor_df.iterrows():
 ax.set_xlabel("Months of Untreated Disease Before Starting Therapy", fontsize=9.2, color="#334155")
 ax.set_ylabel("% of Lesions Successfully Unlocked", fontsize=9.3, color="#334155")
 ax.set_ylim(0, 114); ax.set_xlim(-2, 63)
-ax.set_title("D. Q2 Reversibility Horizon (n = 3,000 Virtual Lesions)\n(Vasodilator window slams shut; anti-scar unlock reopens it)", fontsize=10.9, fontweight="bold", color="#0F172A", pad=9)
+ax.set_title("D. Reversibility Horizon (n = 3,000 Simulated Lesions)\n(Vasodilator alone vs. anti-scar and epigenetic unlocking)", fontsize=10.9, fontweight="bold", color="#0F172A", pad=9)
 ax.grid(True, linestyle="--", alpha=0.7); ax.set_axisbelow(True)
 ax.legend(loc="center right", fontsize=8.2, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
 
 fig.text(
     0.5, 0.016,
-    "Formal Lean 4 theorems: q1_multiscale_poiseuille_amplification & q2_epigenetic_lock_hemodynamic_impossibility (PHOpenFrontiers.lean)  •  "
-    "Data: open_frontiers/results/q1_*.csv, q2_*.csv",
-    ha="center", va="center", fontsize=8.3, color="#64748B",
+    "Formal Lean 4 theorems: q1_multiscale_poiseuille_amplification & q2a/b/c bifurcation stability (PHOpenFrontiers.lean)  •  "
+    "Empirical clinical threshold remains unvalidated  •  open_frontiers/results/q1_*.csv, q2_*.csv",
+    ha="center", va="center", fontsize=8.2, color="#64748B",
 )
 
 out_png = FIG / "fig1_q1_q2_multiscale_tipping_point.png"

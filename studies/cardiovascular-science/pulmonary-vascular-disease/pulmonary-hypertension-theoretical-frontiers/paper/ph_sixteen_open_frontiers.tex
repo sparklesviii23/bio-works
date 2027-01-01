@@ -52,7 +52,7 @@
 \emergencystretch=2em
 
 \title{\textbf{\color{ink}Pulmonary Hypertension: Multi-Scale Propagation, Bifurcation, Causal Regulatory Variants, Epitope Geometry, Capillary Pruning, Single-Nucleus \code{EndMT}, and Biventricular Coupling}}
-\author{Pomirleanu Vlad-Andrei\thanks{Computational study integrating public human archives (\code{GTEx v11 SuSiE}, paired Lung+Blood, 60{,}790 single nuclei, \code{GSE256539}, \code{GSE33463}, live OpenTargets), RCSB structures (\code{7U5P}, \code{7PPA}, \code{4FAO}, \code{2B0U}), OpenMM explicit-solvent GPU MD, and 16 Lean~4 theorems. Nothing in this paper is medical advice.}}
+\author{Pomirleanu Vlad-Andrei\thanks{Computational study integrating public human archives (\code{GTEx v11 SuSiE}, paired Lung+Blood, full \code{GCST007228} PAH GWAS, 60{,}790 single nuclei, \code{GSE256539}, \code{GSE33463}, live OpenTargets), RCSB structures (\code{7U5P}, \code{7PPA}, \code{4FAO}, \code{2B0U}), OpenMM explicit-solvent GPU MD, and 22 main Lean~4 theorems. Nothing in this paper is medical advice.}}
 \date{}
 
 \begin{document}
@@ -64,12 +64,12 @@ This paper examines those sixteen questions in two parts.
 Part~I tests multi-scale propagation from \code{BMPR2} folding to 5-year survival, scar--epigenetic bifurcation at zero load, causal triage of candidate modifier genes, three-dimensional \code{ActRIIA}--\code{BMP9} epitope overlap, pressure-matched right-ventricular divergence, optimal dosing and tapering, Starling \code{PVOD} capillary filtration, and autoimmune interferon timing.
 Part~II tests fractal capillary pruning, three-dimensional Y-fork oscillatory shear, single-nucleus endothelial-to-mesenchymal transition (\code{EndMT}) landscapes, nuclear bioenergetics and multi-organ coupling, biventricular pericardial septal compression, 14-gene pulmonary co-expression architecture, alternative \code{2B0U} Follistatin scaffold geometry, and bulk endothelial dilution.
 
-Across both parts, 54 automated self-audit checks pass with zero failures (28/28 in Part~I, 26/26 in Part~II), and 16 main Lean~4 theorems compile with zero placeholders and zero custom axioms.
+Across both parts, 54 automated self-audit checks pass with zero failures (28/28 in Part~I, 26/26 in Part~II), and 23 main Lean~4 theorems compile with zero placeholders and zero custom axioms (13 in Part~I, 10 in Part~II).
 Three notable falsifications emerge honestly.
-First, both neutral \code{F102A} and charged \code{K75E} third-site substitutions on \code{ActRIIA-Fc} fail to disrupt \code{BMP9} in explicit moving salty water; real \code{2B0U} Follistatin geometry identifies a larger, less conserved wrist epitope instead.
+First, both neutral \code{F102A} and charged \code{K75E} third-site substitutions on \code{ActRIIA-Fc} fail to disrupt \code{BMP9} in explicit moving salty water; explicit-solvent \code{2B0U} Follistatin MD confirms tighter \code{Activin A} binding than \code{BMP9}/\code{BMP10} while showing substantial baseline wild-type \code{BMP} cross-reactivity.
 Second, failing human heart and vessel nuclei ($n > 45{,}000$) show global bioenergetic depression rather than a pure glycolysis surge.
 Third, standalone immune blockade prevents at most $18.4\%$ of scarring in autoimmune PH.
-Meanwhile, real \code{GTEx v11 SuSiE} fine-mapping flags \code{TMEM38A}, \code{SNAP25}, and \code{PRX} as previously unassociated PAH loci with strong regulatory variants ($\text{PIP} = 0.87$--$1.00$) and zero prior OpenTargets PAH score.
+Meanwhile, real \code{GTEx v11 SuSiE} fine-mapping flags \code{TMEM38A}, \code{SNAP25}, and \code{PRX} as previously unassociated loci with strong regulatory variants ($\text{PIP} = 0.87$--$1.00$), and full \code{GCST007228} Mendelian randomization replicates \code{BMPR2} ($\mathrm{OR} = 0.493$, $\mathrm{PP.H4} = 0.982$) while returning null sporadic-PAH estimates for \code{SNAP25}, \code{PRX}, and \code{TMEM38A}.
 \end{abstract}
 
 \tableofcontents
@@ -83,7 +83,7 @@ Meanwhile, real \code{GTEx v11 SuSiE} fine-mapping flags \code{TMEM38A}, \code{S
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{../open_frontiers/figures/fig0_master_8_open_questions_verdict.png}
-\caption{Summary of outcomes and falsifications across multi-scale propagation, bifurcation, causal triage, \code{BMP9} overlap, right-ventricular divergence, tapering, \code{PVOD} filtration, and autoimmune timing (28/28 audit PASS, 8 Lean~4 theorems).}
+\caption{Summary of outcomes and falsifications across multi-scale propagation, bifurcation, causal triage, \code{BMP9} overlap, right-ventricular divergence, tapering, \code{PVOD} filtration, and autoimmune timing (28/28 audit PASS, 12 Lean~4 theorems).}
 \end{figure}
 
 % ------------------------------------------------------------------------------
@@ -103,10 +103,12 @@ Severe misfolding \code{R491W} ($\Delta\Delta G_{\mathrm{MD}} = +80.92\,\text{kc
 Catalytic loss variants (\code{K230E}, \code{R332Q}, \code{R491Q}) cluster at $42.8\%$ survival.
 Waiting 30 months before starting even a strong $-3\,\text{kcal/mol}$ \code{Activin A} trap reduces its survival gain compared with month-6 initiation.
 
-\textbf{Scar--epigenetic bifurcation and reversibility horizon.}
-In the coupled scar--epigenetic model ($dE/dt = L + \alpha K - \gamma_E E$, $dK/dt = \beta E^2/(K_h^2 + E^2) - \gamma_K K$), when feedback gain $G = \alpha\beta/(\gamma_E\gamma_K)$ exceeds $G_{\mathrm{crit}} = 2K_h = 0.70$, the locked high-scar equilibrium persists even at zero hemodynamic load ($L = 0$; $G = 1.46$ gives $E^* = 1.37$).
-Across $3{,}000$ heterogeneous lesions over 60 months, pressure-lowering therapy alone unlocks $33.5\%$ at month~0 but only $1.5\%$ at month~60.
-Adding anti-scar and epigenetic unlocking maintains $99.4\%$ at month~0, $90.4\%$ at month~12, and $65.2\%$ at month~60.
+\textbf{Scar--epigenetic bifurcation and dimensionless scaling.}
+In the coupled scar--epigenetic model ($dE/dt = L + \alpha K - \gamma_E E$, $dK/dt = \beta E^n/(K_h^n + E^n) - \gamma_K K$), rescaling $\tilde{E} = E/K_h$ and $\tilde{G} = \alpha\beta/(\gamma_E\gamma_K K_h)$ gives an exact $K_h$-invariant saddle-node threshold $\tilde{G}_{\mathrm{crit}}(n) = n/(n-1)^{(n-1)/n}$ for every $n > 1$.
+For $n = 2$, $\tilde{G}_{\mathrm{crit}} = 2$ (so $G_{\mathrm{crit}} = 2K_h = 0.70$ holds solely for the illustrative parameter $K_h = 0.35$, not as a universal biological threshold).
+Non-cooperative feedback ($n = 1$) exhibits zero bistability at $L = 0$.
+Sensitivity checks across $K_h \in [0.15, 1.00]$ and $n \in \{1.0, 1.5, 2.0, 3.0, 4.0\}$ confirm this scaling (\code{q2\_dimensionless\_bifurcation\_sensitivity.csv}).
+Across $3{,}000$ heterogeneous simulated lesions over 60 months, pressure-lowering therapy alone unlocks $33.5\%$ at month~0 but only $1.5\%$ at month~60, whereas adding anti-scar and epigenetic unlocking maintains $99.4\%$ at month~0 and $65.2\%$ at month~60.
 
 \begin{figure}[H]
 \centering
@@ -154,9 +156,19 @@ Gene & $Z_{\mathrm{meta,9}}$ & Same sign & Max vasc.\ PIP & Blood--Lung $r$ & Se
 \end{figure}
 
 \limitbox{
-\code{GTEx v11 SuSiE} supplies the exposure arm (gene expression switch).
-Full two-sample Mendelian randomization still awaits restricted or public international PAH GWAS outcome summary statistics.
+Full two-sample Mendelian randomization and SuSiE-weighted Wakefield ABF colocalization against the complete Rhodes et~al.\ 2019 international PAH GWAS (\code{GCST007228}, $11{,}367{,}818$ SNPs; $2{,}085$ cases, $9{,}659$ controls) now resolves the sporadic-PAH outcome arm (\code{deep\_frontiers/results/b1\_gcst007228\_two\_sample\_mr.csv}).
+Positive controls replicate (\code{HLA-DPA1/DPB1} $\min p = 6.90{\times}10^{-20}$; \code{SOX17} $\min p = 5.13{\times}10^{-15}$; \code{BMPR2} $\min p = 4.97{\times}10^{-8}$).
+Whole-blood \code{BMPR2} IVW MR ($n = 2$, $F = 51.4$) yields $\mathrm{OR} = 0.493$ $[0.343, 0.710]$, $p = 1.42{\times}10^{-4}$, $q = 0.0024$, with $\mathrm{PP.H4} = 0.982$.
+In contrast, sporadic-PAH MR is a \textbf{powered null} for \code{SNAP25} (Aorta, $F = 327.0$, $\mathrm{OR} = 1.010$ $[0.984, 1.037]$, $p = 0.447$, $\mathrm{MDOR}_{80} = 1.04$, $\mathrm{PP.H4} = 0.050$) and \textbf{null} for \code{PRX} (Aorta, $F = 30.7$, $\mathrm{OR} = 0.935$, $p = 0.659$, $\mathrm{PP.H4} = 0.074$) and \code{TMEM38A} (Lung, $F = 61.1$, $\mathrm{OR} = 1.460$, $p = 0.382$, regional $\min p = 4.26{\times}10^{-6}$, $\mathrm{PP.H4} = 0.084$).
+Directional but underpowered trends appear for \code{RIMKLA} ($\mathrm{OR} = 0.534, p = 0.059$), \code{LTBP1} ($\mathrm{OR} = 1.325, p = 0.116$), \code{OGFRL1} ($\mathrm{OR} = 0.668, p = 0.123$), and \code{ACVRL1} ($\mathrm{OR} = 0.844, p = 0.136$; all $q = 0.462$).
+These results do not test rare-variant \code{BMPR2}-carrier penetrance modification, which requires family-based carrier GWAS.
 }
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../deep_frontiers/figures/fig5_b1_real_pah_gwas_mr_coloc.png}
+\caption{Complete two-sample Mendelian randomization and SuSiE-weighted Wakefield ABF colocalization against the full $11{,}367{,}818$-SNP Rhodes et~al.\ 2019 PAH GWAS (\code{GCST007228}; $2{,}085$ cases, $9{,}659$ controls). \textbf{BMPR2} replicates strongly ($\mathrm{OR} = 0.493$, $\mathrm{PP.H4} = 0.982$); sporadic-PAH estimates are null for \code{SNAP25}, \code{PRX}, and \code{TMEM38A}.}
+\end{figure}
 
 % ------------------------------------------------------------------------------
 \section{Three-Dimensional \code{ActRIIA}--\code{BMP9} Epitope Overlap and \code{F102A} Falsification}
@@ -213,7 +225,7 @@ Fourth, how much scar can immune blockers prevent on their own?
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{../deep_frontiers/figures/fig0_master_8_deep_frontiers_verdict.png}
-\caption{Summary of outcomes and falsifications across capillary pruning, 3D Y-fork shear, single-nucleus \code{EndMT}, nuclear bioenergetics, septal-shift coupling, 14-gene lung PCA, \code{2B0U} Follistatin geometry, and bulk endothelial dilution (26/26 audit PASS, 8 Lean~4 theorems).}
+\caption{Summary of outcomes and falsifications across capillary pruning, 3D Y-fork shear, single-nucleus \code{EndMT}, nuclear bioenergetics, septal-shift coupling, 14-gene lung PCA, \code{2B0U} Follistatin geometry, and bulk endothelial dilution (26/26 audit PASS, 10 Lean~4 theorems).}
 \end{figure}
 
 % ------------------------------------------------------------------------------
@@ -317,26 +329,66 @@ Joining \code{GTEx v11 SuSiE} PIPs with live OpenTargets PAH genetic scores conf
 \caption{Explicit salty-water falsification of \code{K75E} alongside \code{2B0U} Follistatin-only epitope divergence; real bulk endothelial dilution and live OpenTargets two-arm causal map.}
 \end{figure}
 
+\subsection*{Explicit-Solvent 3D MD of \code{2B0U} Follistatin Against \code{Activin A}, \code{BMP10}, and \code{BMP9}}
+In \code{2B0U}, Follistatin Chain~D forms the primary interface with \code{Activin A} Chain~A ($100$ heavy-atom contacts across $35$ residues vs.\ $17$ for Chain~C).
+Two constructs were simulated in explicit \code{TIP3P} + $150\,\text{mM}$ \code{NaCl} (\code{OpenMM 8.6.1 OpenCL}, $50\,\text{ps}$ NPT equilibration followed by $500\,\text{ps}$ for \code{ND+FSD1} wrist-only and $400\,\text{ps}$ for \code{ND+FSD1+FSD2} core; \code{BMP10}/\code{BMP9} superimposed onto \code{2B0U} via cystine-knot C$\alpha$ Kabsch alignment, $\text{RMSD} = 1.56/1.42\,\text{\AA}$).
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\caption{Explicit-solvent \code{TIP3P} + $150\,\text{mM}$ \code{NaCl} dynamics of \code{2B0U} Follistatin Chain~D (\code{b4\_follistatin\_2b0u\_explicit\_md.csv}).}
+\begin{tabular}{@{}l l r r r r r@{}}
+\toprule
+Construct & Ligand & $t$ (ps) & RMSD ($\text{\AA}$) & Drift ($\text{\AA}$) & Contacts / H-bonds & GBSA $\Delta E$ (kcal/mol) \\
+\midrule
+\code{ND+FSD1} (wrist) & \code{ActivinA\_2B0U} & 500 & 1.28 & $-0.07$ & $196.0 \pm 5.2$ / $9.6$ & $-59.31 \pm 3.12$ \\
+\code{ND+FSD1} (wrist) & \code{BMP10\_7PPA} & 500 & 1.86 & $-0.18$ & $193.7 \pm 3.9$ / $7.4$ & $-51.44 \pm 1.76$ \\
+\code{ND+FSD1} (wrist) & \code{BMP9\_4FAO} & 500 & 1.70 & $+0.93$ & $222.5 \pm 5.2$ / $6.5$ & $-54.05 \pm 3.20$ \\
+\code{ND+FSD1+FSD2} (core) & \code{ActivinA\_2B0U} & 400 & 1.46 & $+0.27$ & $403.6 \pm 6.0$ / $19.9$ & $-117.50 \pm 2.60$ \\
+\code{ND+FSD1+FSD2} (core) & \code{BMP10\_7PPA} & 400 & 1.73 & $+0.35$ & $352.6 \pm 4.6$ / $18.5$ & $-94.85 \pm 0.83$ \\
+\code{ND+FSD1+FSD2} (core) & \code{BMP9\_4FAO} & 400 & 1.48 & $+0.81$ & $332.3 \pm 4.0$ / $16.1$ & $-93.16 \pm 4.79$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both constructs bind \code{Activin A} more tightly than \code{BMP10} or \code{BMP9}, and \code{BMP9} drifts outward in both runs ($+0.93\,\text{\AA}$ wrist, $+0.81\,\text{\AA}$ core).
+Contrary to the static buried-surface expectation that adding \code{FSD2} would eliminate selectivity, the relative MM-GBSA margin actually \emph{widens} in the core construct ($+22.65\,\text{kcal/mol}$ vs.\ \code{BMP10}, $+24.34$ vs.\ \code{BMP9}) compared with wrist-only \code{ND+FSD1} ($+7.87$ and $+5.26\,\text{kcal/mol}$), while \code{ND+FSD1} lowers absolute \code{BMP} cross-binding ($-51.4/-54.1$ vs.\ $-94.9/-93.2\,\text{kcal/mol}$).
+This reveals an affinity-versus-selectivity trade-off and shows that wild-type Follistatin still retains substantial baseline \code{BMP9}/\code{BMP10} binding requiring mutational de-binding and wet-lab SPR.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{../deep_frontiers/figures/fig6_b4_follistatin_explicit_md.png}
+\caption{Explicit-solvent 3D MD of \code{2B0U} Follistatin Chain~D (\code{ND+FSD1} wrist vs.\ \code{ND+FSD1+FSD2} core) against \code{Activin A}, \code{BMP10}, and \code{BMP9}.}
+\end{figure}
+
 % ==============================================================================
-\section*{Part III --- Formal Lean~4 Proofs and Remaining Real-World Unknowns}
-\addcontentsline{toc}{section}{Part III --- Formal Lean 4 Proofs and Remaining Real-World Unknowns}
+\section*{Part III --- Donor-Level Audit, Model Identifiability, Live EC Stress, and Formal Proofs}
+\addcontentsline{toc}{section}{Part III --- Donor-Level Audit, Model Identifiability, Live EC Stress, and Formal Proofs}
 % ==============================================================================
 
 \plainbox{
-Sixteen additional mathematical laws---one for each analysis in Parts~I and~II---compile cleanly in Lean~4 with zero gaps.
-At this stage, the remaining unknowns sit firmly outside computers: real binding plates, real cells, restricted international DNA cohorts, and human trials.
+Twenty-three main mathematical laws---thirteen in Part~I and ten in Part~II---compile cleanly in Lean~4 with zero gaps.
+At this stage, the remaining unknowns sit firmly outside computers: real binding plates, real cells, family-based carrier DNA cohorts, and human trials.
 }
 
-Both formal files compile cleanly in Lean~4 (\code{v4.36.0}) with zero errors, zero warnings, zero \code{sorry} placeholders, and zero custom axioms:
+Additional validation scripts closed the remaining non-wet-lab checks across both companion modules:
 \begin{itemize}
-  \item \code{open\_frontiers/formal/PHOpenFrontiers.lean} (8 theorems covering propagation, bifurcation, causal triage, \code{BMP9} overlap, right-heart twin, tapering, \code{PVOD} filtration, and immune timing).
-  \item \code{deep\_frontiers/formal/PHDeepFrontiers.lean} (8 theorems covering pruning, Y-fork shear, \code{EndMT}, metabolism, septal coupling, 14-gene PCA, scaffold divergence, and bulk dilution).
+  \item \emph{Donor-level single-nucleus tests and live EC stress (\code{GSE303084}):} Across 11 human hearts, pooled-nucleus endothelial \code{KLF2}--\code{YAP/TAZ} correlation vanishes ($\bar{\rho} = +0.005$, $p = 0.705$), cardiomyocyte bioenergetics becomes null (Welch $p = 0.438$, \code{MixedLM} $p = 0.451$), endothelial shifts are borderline (Welch $p = 0.125$, \code{MixedLM} $p = 0.044$), and fibroblast remodeling survives (Welch $p = 0.023$, trend $p = 0.0087$, \code{MixedLM} $p = 0.0020$). Live donor-paired human EC shear/pressure (\code{GSE303084}, $n = 72$) confirms strong flow induction of \code{KLF2}, \code{KLF4}, \code{NOS3}, \code{BMPR2}, \code{SOX17}, and \code{ID1} and suppression of \code{ANGPT2} and \code{EDN1}, while \code{YAP1} ($p = 0.38$) and \code{WWTR1} ($p = 0.45$) mRNA remain flat. Quarantined \code{GSE14323} was replaced with human portopulmonary plasma \code{BMP9} reduction ($-43\%$, $p = 0.006$; \code{PMID~32312062}).
+  \item \emph{ODE identifiability, Sobol UQ, and \code{2B0U} knot fix:} Steady-state ODE Fisher information has effective rank $3/5$ ($\kappa = 2.31 \times 10^{20}$); Saltelli/Sobol ($N = 4{,}096$, $\pm 50\%$) gives sequential $>$ single $95.3\%$ and sequential $>$ simultaneous $0.4\%$. Aligning \code{BMP10}/\code{BMP9} onto \code{2B0U} using the deduplicated last 7 conserved cystine-knot cysteines reduces Kabsch RMSD from $5.1\text{--}5.7$\,\AA\ to $1.315/1.330$\,\AA, identifying consistent \code{ND}-domain redesign hotspots (\code{VAL15}, \code{GLN14}, \code{LEU16}, \code{ARG6}, \code{LYS18}, \code{MET50}).
+\end{itemize}
+
+Both formal files compile cleanly in Lean~4 (\code{v4.36.0}) with zero errors, zero warnings, zero \code{sorry} placeholders, and zero custom axioms.
+Formal verification certifies deductive consequences of the specified equations, NOT empirical biological truth, IV exclusion validity, or clinical irreversibility:
+\begin{itemize}
+  \item \code{open\_frontiers/formal/PHOpenFrontiers.lean} (13 public theorems + 13 helpers, including subcritical non-existence below $2K_h$, the 2D Routh--Hurwitz Jacobian stability dichotomy, Hill $n=1$ uniqueness, Wald-IV pleiotropy bias decomposition, and \code{ode\_steady\_state\_}\allowbreak\code{scale\_nonidentifiability}).
+  \item \code{deep\_frontiers/formal/PHDeepFrontiers.lean} (10 public theorems, including weak-instrument MR variance scaling and Follistatin wrist selectivity margin).
 \end{itemize}
 
 \limitbox{
 No computer simulation can replace the following real-world steps:
 (1) measuring exact binding of \code{I83N+Y51S} (and designing a Follistatin-wrist binder) in purified protein assays;
-(2) running full two-sample Mendelian randomization against restricted international PAH GWAS summary statistics for \code{TMEM38A}, \code{SNAP25}, and \code{PRX};
+(2) testing penetrance-modifier hypotheses in large family-based \code{BMPR2}-carrier WGS cohorts (distinct from sporadic PAH GWAS \code{GCST007228}, where \code{SNAP25}, \code{PRX}, and \code{TMEM38A} are null);
 (3) testing sequential vessel repair, multi-target right-heart support, and \code{PDE8A}/\code{LTBP1} perturbations in real human cells; and
 (4) evaluating safety across sexes, ages, pregnancy, and diverse global ancestries in clinical cohorts.
 }

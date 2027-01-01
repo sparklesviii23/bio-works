@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import os
 """
 FIX 1 — TRUE VERIFIED CHAIN-EXACT, FULL-BACKBONE CLASH-FREE ALIGNMENT + AMBER14+GBn2 MD
 FOR HUMAN ActRIIA BOUND TO:
@@ -27,9 +28,9 @@ import openmm as mm
 from openmm import app, unit
 from pdbfixer import PDBFixer
 
-ST_DIR = Path("/Users/vii/Projects/bio/ph-positive-frontiers/structures")
+ST_DIR = Path(os.environ.get("PH_STRUCT_DIR", str(Path.home() / "Projects/bio/ph-positive-frontiers/structures"))) if not (Path(__file__).resolve().parents[1] / "structures").exists() else (Path(__file__).resolve().parents[1] / "structures")
 PDB_OUT = ST_DIR / "atomistic_md"
-OUT_DIR = Path("/Users/vii/Projects/bio/ph-positive-frontiers/results")
+OUT_DIR = Path(__file__).resolve().parents[1] / "results"
 PDB_OUT.mkdir(parents=True, exist_ok=True)
 
 AA3_TO_1 = {

@@ -26,6 +26,7 @@ U8 (Microvascular Rarefaction / Angiogenesis) across FOUR independent human RV d
        - Cross-checks cell-type enrichment across human RV single-nucleus RNA-seq (11 donors,
          ~60,000 nuclei).
 """
+import os
 
 import gzip
 import re
@@ -42,8 +43,8 @@ from statsmodels.stats.multitest import multipletests
 
 warnings.filterwarnings("ignore")
 
-PH_AUDIT = Path("/Users/vii/Projects/bio/ph-audit")
-OUT_DIR = Path("/Users/vii/Projects/bio/ph-positive-frontiers")
+PH_AUDIT = Path(os.environ.get("PH_AUDIT_DIR", str(Path.home() / "Projects/bio/ph-audit"))) if not (Path(__file__).resolve().parents[2] / "pulmonary-hypertension/cache").exists() else (Path(__file__).resolve().parents[2] / "pulmonary-hypertension")
+OUT_DIR = Path(__file__).resolve().parents[1]
 RES_DIR = OUT_DIR / "results"
 RES_DIR.mkdir(parents=True, exist_ok=True)
 

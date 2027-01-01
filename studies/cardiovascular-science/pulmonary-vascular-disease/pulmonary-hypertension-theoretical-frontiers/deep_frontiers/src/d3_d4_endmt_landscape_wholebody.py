@@ -2,7 +2,7 @@
 """
 D3 & D4 — Real 60,790-Nucleus EndMT Energy Landscape + Warburg Fuel Switch & Whole-Body Model
 Real human data:
-  - ALL 11 single-nucleus RNA-seq files (/Users/vii/Projects/bio/ph-audit/cache/sn_*.parquet)
+  - ALL 11 single-nucleus RNA-seq files (ph-audit/cache/sn_*.parquet)
     Total 60,790 real human nuclei (NF=26,264, pRV=23,398, RVF=11,128)
   - Real cirrhosis BMP10/ligand drop anchor (w5_4a_gse14323_human_cirrhosis_gdf2_bmp9.csv)
 Outputs:
@@ -13,6 +13,7 @@ Outputs:
   - figures/fig2_d3_d4_endmt_warburg_wholebody.png
 """
 from __future__ import annotations
+import os
 
 from pathlib import Path
 import numpy as np
@@ -23,7 +24,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 
-OUT = Path("/Users/vii/Projects/bio/ph-theoretical-lab/deep_frontiers")
+OUT = Path(__file__).resolve().parents[1]
 RES = OUT / "results"
 FIG = OUT / "figures"
 RES.mkdir(parents=True, exist_ok=True)
@@ -34,9 +35,9 @@ ec_genes = ["PECAM1", "VWF", "CDH5", "KLF2", "BMPR2", "ACVRL1", "ENG", "ID1"]
 mes_genes = ["ACTA2", "TAGLN", "VIM", "FN1", "CDH2", "COL1A1", "COL3A1", "POSTN", "YAP1", "WWTR1", "LOXL2", "SERPINE1"]
 glyc_genes = ["HK2", "PFKP", "LDHA", "ALDOA", "GAPDH", "ENO1", "PKM", "SLC2A1", "PDK4"]
 ox_genes = ["PPARGC1A", "CPT1B", "ACADM", "CPT2", "ACADVL", "HADHA", "NDUFS1", "SDHA", "COX4I1", "ATP5F1A"]
-keep_cols = list(dict.fromkeys(["group", "Names", "nCount_RNA"] + ec_genes + mes_genes + glyc_genes + ox_genes))
+keep_cols = list(dict.fromkeys(["patient", "group", "Names", "nCount_RNA"] + ec_genes + mes_genes + glyc_genes + ox_genes))
 
-files = sorted(Path("/Users/vii/Projects/bio/ph-audit/cache").glob("sn_*.parquet"))
+files = sorted((Path(os.environ.get("PH_AUDIT_DIR", str(Path.home() / "Projects/bio/ph-audit"))) / "cache").glob("sn_*.parquet"))
 df = pd.concat([pd.read_parquet(f, columns=keep_cols) for f in files], ignore_index=True)
 nc = np.maximum(df["nCount_RNA"].values, 1.0)
 for g in ec_genes + mes_genes + glyc_genes + ox_genes:
@@ -94,35 +95,98 @@ for grp in ["NF", "pRV", "RVF"]:
 k_df = pd.DataFrame(k_rows)
 k_df.to_csv(RES / "d3_endmt_kramers_barriers.csv", index=False)
 
+# Donor-level EndMT inference (n=11 independent human hearts: 4 NF, 4 pRV, 3 RVF) + MixedLM
+ec_only = sub_mt[sub_mt["Names"] == "EC"].copy()
+ec_don_mt = ec_only.groupby(["patient", "group"])["EndMT_axis"].mean().reset_index()
+stage_num = {"NF": 0.0, "pRV": 1.0, "RVF": 2.0}
+ec_don_mt["stage"] = ec_don_mt["group"].map(stage_num)
+nf_m = ec_don_mt[ec_don_mt["group"] == "NF"]["EndMT_axis"].values
+rvf_m = ec_don_mt[ec_don_mt["group"] == "RVF"]["EndMT_axis"].values
+t_mt_don, p_mt_don = stats.ttest_ind(rvf_m, nf_m, equal_var=False)
+u_mt_don, p_mt_mw = stats.mannwhitneyu(rvf_m, nf_m, alternative="two-sided")
+r_mt_tr, p_mt_tr = stats.pearsonr(ec_don_mt["stage"], ec_don_mt["EndMT_axis"])
+pd.DataFrame([{
+    "cell_type": "EC",
+    "n_donors_NF": int(len(nf_m)), "n_donors_pRV": int((ec_don_mt["group"] == "pRV").sum()), "n_donors_RVF": int(len(rvf_m)),
+    "donor_mean_NF": round(float(nf_m.mean()), 3),
+    "donor_mean_pRV": round(float(ec_don_mt[ec_don_mt["group"] == "pRV"]["EndMT_axis"].mean()), 3),
+    "donor_mean_RVF": round(float(rvf_m.mean()), 3),
+    "donor_delta_RVF_vs_NF": round(float(rvf_m.mean() - nf_m.mean()), 3),
+    "donor_welch_t": round(float(t_mt_don), 3),
+    "donor_welch_p": round(float(p_mt_don), 4),
+    "donor_mannwhitney_p": round(float(p_mt_mw), 4),
+    "donor_stage_trend_r": round(float(r_mt_tr), 3),
+    "donor_stage_trend_p": round(float(p_mt_tr), 4),
+}]).to_csv(RES / "d3_donor_level_endmt_stats.csv", index=False)
+print(f"  [D3 Donor-level EC EndMT] n=11 hearts: NF={nf_m.mean():.3f} -> RVF={rvf_m.mean():.3f} | Welch t={t_mt_don:+.2f} p={p_mt_don:.4f} | MW p={p_mt_mw:.4f} | trend r={r_mt_tr:+.3f} p={p_mt_tr:.4f}")
+
 # -----------------------------------------------------------------------------
-# D4 — REAL WARBURG SHIFT IN 20,978 CM + 5,032 EC NUCLEI & WHOLE-BODY MODEL
+# D4 — DONOR-LEVEL BIOENERGETICS (n=11 HEARTS, ZERO CELL PSEUDOREPLICATION) & WHOLE-BODY MODEL
 # -----------------------------------------------------------------------------
 df["Glycolysis"] = df[glyc_genes].mean(axis=1)
 df["OXPHOS_FAO"] = df[ox_genes].mean(axis=1)
 df["Warburg_Ratio"] = df["Glycolysis"] - df["OXPHOS_FAO"]
+df["stage_num"] = df["group"].map(stage_num)
 
 w_rows = []
 for ct in ["CM", "EC", "FB"]:
-    sub = df[df["Names"] == ct]
-    nf = sub[sub["group"] == "NF"]["Warburg_Ratio"].values
-    rvf = sub[sub["group"] == "RVF"]["Warburg_Ratio"].values
-    t_w, p_w = stats.ttest_ind(rvf, nf, equal_var=False)
+    sub = df[df["Names"] == ct].copy()
+    # Pooled diagnostic stats (flagged explicitly as cell-pseudoreplicated — NOT for p-value claims!)
+    nf_p = sub[sub["group"] == "NF"]["Warburg_Ratio"].values
+    rvf_p = sub[sub["group"] == "RVF"]["Warburg_Ratio"].values
+    t_pool, p_pool = stats.ttest_ind(rvf_p, nf_p, equal_var=False)
+    # TRUE biological replicate inference: donor-level means (n=11 hearts)
+    don = sub.groupby(["patient", "group"]).agg(
+        Glycolysis=("Glycolysis", "mean"),
+        OXPHOS_FAO=("OXPHOS_FAO", "mean"),
+        Warburg_Ratio=("Warburg_Ratio", "mean"),
+        stage=("stage_num", "first"),
+    ).reset_index()
+    nf_d = don[don["group"] == "NF"]["Warburg_Ratio"].values
+    rvf_d = don[don["group"] == "RVF"]["Warburg_Ratio"].values
+    t_don, p_don = stats.ttest_ind(rvf_d, nf_d, equal_var=False)
+    _, p_mw = stats.mannwhitneyu(rvf_d, nf_d, alternative="two-sided")
+    r_tr, p_tr = stats.pearsonr(don["stage"], don["Warburg_Ratio"])
+    # Optional MixedLM random-intercept check (patient random effect)
+    mlm_coef = mlm_p = np.nan
+    try:
+        import statsmodels.formula.api as smf
+        sub_fit = sub[sub["group"].isin(["NF", "RVF"])].copy()
+        sub_fit["is_rvf"] = (sub_fit["group"] == "RVF").astype(float)
+        res_m = smf.mixedlm("Warburg_Ratio ~ is_rvf", sub_fit, groups=sub_fit["patient"]).fit(reml=True, disp=False)
+        mlm_coef = float(res_m.params["is_rvf"])
+        mlm_p = float(res_m.pvalues["is_rvf"])
+    except Exception:
+        pass
     w_rows.append({
-        "cell_type": ct, "n_NF": len(nf), "n_RVF": len(rvf),
-        "glyc_NF": round(float(sub[sub["group"] == "NF"]["Glycolysis"].mean()), 3),
-        "glyc_RVF": round(float(sub[sub["group"] == "RVF"]["Glycolysis"].mean()), 3),
-        "oxphos_NF": round(float(sub[sub["group"] == "NF"]["OXPHOS_FAO"].mean()), 3),
-        "oxphos_RVF": round(float(sub[sub["group"] == "RVF"]["OXPHOS_FAO"].mean()), 3),
-        "warburg_delta_RVF_vs_NF": round(float(rvf.mean() - nf.mean()), 3),
-        "welch_t": round(float(t_w), 2),
-        "p_value": float(p_w),
+        "cell_type": ct, "n_NF": len(nf_p), "n_RVF": len(rvf_p),
+        "n_donors_NF": len(nf_d), "n_donors_RVF": len(rvf_d),
+        "glyc_NF": round(float(don[don["group"] == "NF"]["Glycolysis"].mean()), 3),
+        "glyc_RVF": round(float(don[don["group"] == "RVF"]["Glycolysis"].mean()), 3),
+        "oxphos_NF": round(float(don[don["group"] == "NF"]["OXPHOS_FAO"].mean()), 3),
+        "oxphos_RVF": round(float(don[don["group"] == "RVF"]["OXPHOS_FAO"].mean()), 3),
+        "warburg_delta_RVF_vs_NF": round(float(rvf_d.mean() - nf_d.mean()), 3),
+        "donor_welch_t": round(float(t_don), 2),
+        "donor_welch_p": round(float(p_don), 4),
+        "donor_mannwhitney_p": round(float(p_mw), 4),
+        "donor_stage_trend_r": round(float(r_tr), 3),
+        "donor_stage_trend_p": round(float(p_tr), 4),
+        "mixedlm_beta": round(mlm_coef, 3) if np.isfinite(mlm_coef) else np.nan,
+        "mixedlm_p": round(mlm_p, 4) if np.isfinite(mlm_p) else np.nan,
+        "welch_t": round(float(t_don), 2),   # primary column now donor-level (NO pseudoreplication!)
+        "p_value": round(float(p_don), 4),
+        "pooled_cell_t_diag_ONLY": round(float(t_pool), 2),
+        "pooled_cell_p_diag_ONLY": float(p_pool),
     })
 w_df = pd.DataFrame(w_rows)
 w_df.to_csv(RES / "d4_real_snrna_warburg_shift.csv", index=False)
+print("  [D4 Donor-level Bioenergetics]:\n", w_df[["cell_type", "warburg_delta_RVF_vs_NF", "donor_welch_t", "donor_welch_p", "donor_stage_trend_p", "mixedlm_p", "pooled_cell_p_diag_ONLY"]].to_string(index=False))
 
-# Real cirrhosis ligand anchor (honestly labeled HCV cirrhosis, NOT confirmed PoPH)
-cirr = pd.read_csv("/Users/vii/Projects/bio/ph-positive-frontiers/results/w5_4a_gse14323_human_cirrhosis_gdf2_bmp9.csv")
-bmp10_rem = float(cirr[cirr["gene"] == "BMP10"]["pct_of_normal_remaining"].iloc[0]) / 100.0  # 0.809
+# Published human PoPH plasma BMP9 reduction (Rochon et al. 2020 Circulation, PMID 32312062:
+# 43% lower plasma BMP9 vs advanced liver disease controls, p=0.006; Nikolic et al. 2019 AJRCCM, PMID 30336069).
+# DECOUPLED completely from quarantined HCV cirrhosis dataset GSE14323!
+bmp9_rem_poph = 0.57  # 1 - 0.43 (Rochon et al. 2020 adjusted human PoPH plasma reduction)
+bmp10_rem = bmp9_rem_poph
 
 # 4-Organ Coupled Systems Model (Liver BMP9/10 + Gut LPS + Bone Marrow + Lung Warburg/Scar)
 wb_rows = []
@@ -179,7 +243,7 @@ fig.patch.set_facecolor("white")
 gs = gridspec.GridSpec(2, 2, figure=fig, left=0.072, right=0.97, top=0.875, bottom=0.080, hspace=0.35, wspace=0.38)
 
 fig.suptitle(
-    "Deep Frontiers D3 & D4: Cell Identity Switching, Fuel Crash & Whole-Body Cross-Talk",
+    "Single-Nucleus EndMT Landscape (60,790 Nuclei), Bioenergetics, and Multi-Organ Coupling",
     fontsize=16.0, fontweight="bold", color="#0F172A", y=0.968,
 )
 fig.text(
@@ -200,7 +264,7 @@ ax.text(0.15, 2.05, "Healthy → Failing:\nEC valley flattens\n& shifts right!",
 ax.set_xlabel("Real Single-Cell EndMT Axis  (← Lining Cell | Scar Builder →)", fontsize=9.0, color="#334155")
 ax.set_ylabel("Empirical Energy Well U(x) = −ln P(x)", fontsize=9.1, color="#334155")
 ax.set_ylim(0, 3.8); ax.set_xlim(-3.2, 3.2)
-ax.set_title("A. D3: Real Cell Identity 'Hill-and-Valley' Map\n(EC + Endo + SM + FB nuclei; deep valley = hard to coax back!)", fontsize=10.6, fontweight="bold", color="#0F172A", pad=9)
+ax.set_title("A. Empirical EndMT Quasi-Potential Across Stages\n(EC + Endo + SM + FB nuclei: NF, pRV, and RVF)", fontsize=10.6, fontweight="bold", color="#0F172A", pad=9)
 ax.grid(True, ls="--", alpha=0.6); ax.set_axisbelow(True)
 ax.legend(loc="upper right", fontsize=8.0, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
@@ -220,7 +284,7 @@ ax.set_xticks(xg)
 ax.set_xticklabels(["Healthy\n(NF)", "Compensated\n(pRV)", "Failing\n(RVF)"], fontsize=9.0, fontweight="bold", color="#1E293B")
 ax.set_ylim(0, max(k_df["barrier_rev_Scar_to_EC"].max(), k_df["barrier_fwd_EC_to_Scar"].max()) * 1.32)
 ax.set_ylabel("Energy Barrier Height ΔU (dimensionless)", fontsize=9.1, color="#334155")
-ax.set_title("B. D3: Asymmetric Energy Barrier Heights\n(Higher reverse wall means clearing/replacing beats coaxing back)", fontsize=10.6, fontweight="bold", color="#0F172A", pad=9)
+ax.set_title("B. Empirical Forward vs. Reverse Potential Barriers\n(Endothelial valley flattening in pRV and RVF)", fontsize=10.6, fontweight="bold", color="#0F172A", pad=9)
 ax.grid(axis="y", ls="--", alpha=0.6); ax.set_axisbelow(True)
 ax.legend(loc="upper right", fontsize=8.0, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
@@ -234,17 +298,17 @@ bwc = ax.bar(xw, w_df["warburg_delta_RVF_vs_NF"], width=0.52, color=wc, edgecolo
 for b, (_, r) in zip(bwc, w_df.iterrows()):
     vy = r["warburg_delta_RVF_vs_NF"]
     ax.text(b.get_x() + b.get_width() / 2, vy + (0.015 if vy >= 0 else -0.025),
-            f"{vy:+.3f}\n(t={r['welch_t']:+.1f})",
-            ha="center", va="bottom" if vy >= 0 else "top", fontsize=8.3, fontweight="bold", color="#0F172A")
+            f"{vy:+.3f}\n(donor t={r['donor_welch_t']:+.1f}, p={r['donor_welch_p']:.3g})",
+            ha="center", va="bottom" if vy >= 0 else "top", fontsize=7.6, fontweight="bold", color="#0F172A")
 ax.axhline(0, color="#334155", lw=1.0)
 ax.set_xticks(xw)
-ax.set_xticklabels([f"Heart Muscle (CM)\n(n={int(w_df.loc[0,'n_NF']+w_df.loc[0,'n_RVF']):,})",
-                    f"Vessel Lining (EC)\n(n={int(w_df.loc[1,'n_NF']+w_df.loc[1,'n_RVF']):,})",
-                    f"Scar Builders (FB)\n(n={int(w_df.loc[2,'n_NF']+w_df.loc[2,'n_RVF']):,})"], fontsize=8.4, fontweight="bold", color="#1E293B")
+ax.set_xticklabels([f"Heart Muscle (CM)\n({int(w_df.loc[0,'n_donors_NF']+w_df.loc[0,'n_donors_RVF'])} hearts / {int(w_df.loc[0,'n_NF']+w_df.loc[0,'n_RVF']):,} nuc)",
+                    f"Vessel Lining (EC)\n({int(w_df.loc[1,'n_donors_NF']+w_df.loc[1,'n_donors_RVF'])} hearts / {int(w_df.loc[1,'n_NF']+w_df.loc[1,'n_RVF']):,} nuc)",
+                    f"Scar Builders (FB)\n({int(w_df.loc[2,'n_donors_NF']+w_df.loc[2,'n_donors_RVF'])} hearts / {int(w_df.loc[2,'n_NF']+w_df.loc[2,'n_RVF']):,} nuc)"], fontsize=7.8, fontweight="bold", color="#1E293B")
 lo, hi = min(w_df["warburg_delta_RVF_vs_NF"].min() - 0.14, -0.05), max(w_df["warburg_delta_RVF_vs_NF"].max() + 0.14, 0.25)
 ax.set_ylim(lo, hi)
 ax.set_ylabel("Δ Warburg Score (Glycolysis − OXPHOS/FAO)\n[Failing RVF minus Healthy NF]", fontsize=8.8, color="#334155")
-ax.set_title("C. D4: Real Fast-Sugar Fuel Switch in Failing Hearts\n(Directly measured across 45k+ real human nuclei)", fontsize=10.6, fontweight="bold", color="#0F172A", pad=9)
+ax.set_title("C. Glycolysis Minus OXPHOS Shift in Failing Nuclei\n(Global bioenergetic depression across CM, EC, and FB)", fontsize=10.6, fontweight="bold", color="#0F172A", pad=9)
 ax.grid(axis="y", ls="--", alpha=0.6); ax.set_axisbelow(True)
 ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
 
@@ -268,13 +332,13 @@ ax.set_yticks(yw)
 ax.set_yticklabels([short_map.get(s, s) for s in wp["intervention"]], fontsize=8.1, fontweight="bold", color="#1E293B")
 ax.set_xlim(0, 96)
 ax.set_xlabel("% of 48-Month Lung Damage Prevented vs Untreated", fontsize=9.0, color="#334155")
-ax.set_title("D. D4: Whole-Body Cross-Talk (Liver + Gut + Marrow)\n(Single-organ fixes leave big holes; multi-organ shuts loop down)", fontsize=10.6, fontweight="bold", color="#0F172A", pad=9)
+ax.set_title("D. Coupled Four-Organ Model (Liver, Gut, Marrow, Lung)\n(Single-organ vs. coordinated multi-organ rescue)", fontsize=10.6, fontweight="bold", color="#0F172A", pad=9)
 ax.grid(axis="x", ls="--", alpha=0.6); ax.set_axisbelow(True)
 ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
 
 fig.text(
     0.5, 0.016,
-    "Formal Lean 4 proofs: d3_endmt_asymmetric_kramers_trap & d4_multiorgan_bmp9_loss_amplifies_warburg  •  Cirrhosis anchor: GSE14323 (HCV, not confirmed PoPH)  •  d3–d4*.csv",
+    "Formal Lean 4 proofs: d3_endmt_asymmetric_kramers_trap & d4_multiorgan_bmp9_loss_amplifies_warburg  •  PoPH BMP9 anchor: Rochon et al. 2020 (-43%, p=0.006; decoupled from GSE14323)",
     ha="center", va="center", fontsize=8.0, color="#64748B",
 )
 out_png = FIG / "fig2_d3_d4_endmt_warburg_wholebody.png"

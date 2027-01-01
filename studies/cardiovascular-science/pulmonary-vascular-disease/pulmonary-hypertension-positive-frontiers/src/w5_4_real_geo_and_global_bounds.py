@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import os
 """
 Wave 5 — Pillar D: Real Human Cirrhosis Liver Transcriptomics (GSE14323, n=124, GPL571)
 + Real ClinicalTrials.gov Empirical Adverse Event & Outcome Extractor
@@ -22,10 +23,10 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-RES = Path("/Users/vii/Projects/bio/ph-positive-frontiers/results")
+RES = Path(__file__).resolve().parents[1] / "results"
 GEO_DIR = RES / "w5_geo"
 CT_DIR = RES / "w5_trials/posted"
-PH_AUDIT = Path("/Users/vii/Projects/bio/ph-audit")
+PH_AUDIT = Path(os.environ.get("PH_AUDIT_DIR", str(Path.home() / "Projects/bio/ph-audit"))) if not (Path(__file__).resolve().parents[2] / "pulmonary-hypertension/cache").exists() else (Path(__file__).resolve().parents[2] / "pulmonary-hypertension")
 
 
 def analyze_gse14323_human_cirrhosis_bmp9():

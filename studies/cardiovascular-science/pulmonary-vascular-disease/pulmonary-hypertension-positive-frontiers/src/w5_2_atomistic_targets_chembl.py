@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import os
 """
 Wave 5 — Pillar B: REAL ChEMBL Experimental nM Bioactivity Profiles + REAL Atomistic 3D Crystal
 Structure Analysis of EPAS1+Belzutifan (7W80), BMPR2 Kinase (3G2F), and KCNK3/TASK-1 (6RV2)
@@ -21,9 +22,9 @@ import numpy as np
 import pandas as pd
 from Bio.PDB import MMCIFParser
 
-RES = Path("/Users/vii/Projects/bio/ph-positive-frontiers/results")
+RES = Path(__file__).resolve().parents[1] / "results"
 CHEMBL_DIR = RES / "w5_chembl"
-ST_DIR = Path("/Users/vii/Projects/bio/ph-positive-frontiers/structures")
+ST_DIR = Path(os.environ.get("PH_STRUCT_DIR", str(Path.home() / "Projects/bio/ph-positive-frontiers/structures"))) if not (Path(__file__).resolve().parents[1] / "structures").exists() else (Path(__file__).resolve().parents[1] / "structures")
 
 
 def summarize_chembl_bioactivities():

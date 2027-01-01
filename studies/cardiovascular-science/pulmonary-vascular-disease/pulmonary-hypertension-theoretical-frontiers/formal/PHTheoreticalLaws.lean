@@ -3,11 +3,11 @@
   ======================
   Seven zero-dependency, ZERO-`sorry`, ZERO-axiom machine-verified Lean 4 theorems —
   one governing mathematical law for EACH of the 7 Part B Grand Challenges of
-  Pulmonary Hypertension studied in `/Users/vii/Projects/bio/ph-theoretical-lab/`.
+  Pulmonary Hypertension studied in `./`.
 
   Verified with:
-    /Users/vii/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean \
-      /Users/vii/Projects/bio/ph-theoretical-lab/formal/PHTheoreticalLaws.lean
+    lean \
+      formal/PHTheoreticalLaws.lean
 
   Epistemic Scope:
     Each theorem is a universally valid conditional law over any strictly ordered
@@ -293,6 +293,61 @@ theorem wall7_selective_trap_strictly_preserves_alk1
       OrderedField.left_distrib k_sel c k_wt,
       OrderedField.mul_comm k_sel k_wt]
   exact add_lt_add_right (k_wt * k_sel) (mul_lt_mul_of_pos_right hc hsel)
+
+-- ============================================================================
+-- CORRELATED STOUFFER VARIANCE INFLATION (Shared Controls / Non-Independence)
+-- ============================================================================
+/-- When k standardized statistics share positive off-diagonal covariance sum C_off > 0
+    (e.g. shared controls across contrasts from the same dataset), the naive Stouffer
+    statistic squared S^2 / k STRICTLY overstates the covariance-adjusted chi-square
+    S^2 / (k + C_off) whenever S^2 > 0 and k > 0. -/
+theorem correlated_stouffer_variance_inflation
+    (S_sq k C_off : K)
+    (hS : 𝟎 < S_sq) (hk : 𝟎 < k) (hC : 𝟎 < C_off) :
+    S_sq / (k + C_off) < S_sq / k := by
+  have hlt : k < k + C_off := by
+    have h := OrderedField.add_lt_add_left k hC
+    rw [add_zero] at h
+    exact h
+  exact div_lt_div_of_pos_left hS hk hlt
+
+-- ============================================================================
+-- DERSIMONIAN-LAIRD RANDOM-EFFECTS VARIANCE WIDENING (Heterogeneity τ² > 0)
+-- ============================================================================
+/-- For any two independent studies with within-study variances v1, v2 > 0 and
+    positive between-study heterogeneity τ² > 0, each random-effects precision
+    weight 1/(v_i + τ²) is strictly smaller than its fixed-effects weight 1/v_i,
+    so total inverse-variance precision strictly decreases and pooled meta-analytic
+    variance strictly increases. -/
+theorem random_effects_heterogeneity_widens_variance
+    (v1 v2 tau2 : K)
+    (hv1 : 𝟎 < v1) (hv2 : 𝟎 < v2) (ht : 𝟎 < tau2) :
+    𝟏 / (v1 + tau2) < 𝟏 / v1 ∧
+    𝟏 / (v2 + tau2) < 𝟏 / v2 ∧
+    (𝟏 / (𝟏 / v1 + 𝟏 / v2)) < (𝟏 / (𝟏 / (v1 + tau2) + 𝟏 / (v2 + tau2))) := by
+  have h1 : v1 < v1 + tau2 := by
+    have h := OrderedField.add_lt_add_left v1 ht
+    rw [add_zero] at h; exact h
+  have h2 : v2 < v2 + tau2 := by
+    have h := OrderedField.add_lt_add_left v2 ht
+    rw [add_zero] at h; exact h
+  have hw1 : 𝟏 / (v1 + tau2) < 𝟏 / v1 := div_lt_div_of_pos_left OrderedField.zero_lt_one hv1 h1
+  have hw2 : 𝟏 / (v2 + tau2) < 𝟏 / v2 := div_lt_div_of_pos_left OrderedField.zero_lt_one hv2 h2
+  have hdiv_pos : ∀ a b : K, 𝟎 < a → 𝟎 < b → 𝟎 < a / b := by
+    intro a b ha hb
+    rw [OrderedField.lt_div_iff hb]
+    have h0 : 𝟎 * b = 𝟎 := by rw [OrderedField.mul_comm, mul_zero]
+    rw [h0]; exact ha
+  have hW_re_pos : 𝟎 < (𝟏 / (v1 + tau2) + 𝟏 / (v2 + tau2)) :=
+    OrderedField.add_pos
+      (hdiv_pos 𝟏 (v1 + tau2) OrderedField.zero_lt_one (OrderedField.add_pos hv1 ht))
+      (hdiv_pos 𝟏 (v2 + tau2) OrderedField.zero_lt_one (OrderedField.add_pos hv2 ht))
+  have hW_lt : (𝟏 / (v1 + tau2) + 𝟏 / (v2 + tau2)) < (𝟏 / v1 + 𝟏 / v2) := by
+    have s1 := OrderedField.add_lt_add_left (𝟏 / (v1 + tau2)) hw2
+    have s2 := add_lt_add_right (𝟏 / v2) hw1
+    exact OrderedField.lt_of_lt_of_le s1 (OrderedField.le_of_lt s2)
+  have hvar := div_lt_div_of_pos_left OrderedField.zero_lt_one hW_re_pos hW_lt
+  exact ⟨hw1, hw2, hvar⟩
 
 end Proofs
 end PHTheoreticalLab

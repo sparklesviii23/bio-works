@@ -9,6 +9,7 @@ Leave-One-Ligand-Out CV across ALL 8 ActRIIA ligands & 10 native co-crystals, an
 3D atomic saturation mutagenesis on human ActRIIA (P27037 / 7U5P numbering) to design
 BMP9/10-sparing, Activin-A/B-preserving sotatercept variants.
 """
+import os
 
 import gzip
 import math
@@ -27,8 +28,8 @@ from sklearn.linear_model import Ridge
 
 warnings.filterwarnings("ignore")
 
-PH_AUDIT = Path("/Users/vii/Projects/bio/ph-audit")
-OUT_DIR = Path("/Users/vii/Projects/bio/ph-positive-frontiers")
+PH_AUDIT = Path(os.environ.get("PH_AUDIT_DIR", str(Path.home() / "Projects/bio/ph-audit"))) if not (Path(__file__).resolve().parents[2] / "pulmonary-hypertension/cache").exists() else (Path(__file__).resolve().parents[2] / "pulmonary-hypertension")
+OUT_DIR = Path(__file__).resolve().parents[1]
 STRUCT_DIR = OUT_DIR / "structures"
 RES_DIR = OUT_DIR / "results"
 RES_DIR.mkdir(parents=True, exist_ok=True)

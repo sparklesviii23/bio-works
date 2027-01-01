@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import os
 """
 HOSTILE AUDIT OF THEORY 2 & OUR EXPLICIT-SOLVENT FEP/BAR ENGINE (Attacks A, C, D)
 
@@ -27,10 +28,10 @@ import openmm as mm
 from openmm import app, unit
 from pdbfixer import PDBFixer
 
-sys.path.insert(0, "/Users/vii/Projects/bio/ph-positive-frontiers/src")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import w6_2_explicit_tip3p_fep_bar_i83n_highoverlap as fep
 
-PDB_DIR = Path("/Users/vii/Projects/bio/ph-positive-frontiers/structures/atomistic_md")
+PDB_DIR = Path(os.environ.get("PH_PDB_DIR", str(Path.home() / "Projects/bio/ph-positive-frontiers/structures/atomistic_md"))) if not (Path(__file__).resolve().parents[1] / "structures/atomistic_md").exists() else (Path(__file__).resolve().parents[1] / "structures/atomistic_md")
 HYDROPHOBIC = {"ALA", "VAL", "ILE", "LEU", "MET", "PHE", "TRP", "PRO", "TYR"}
 POLAR_CHG = {"ASN", "GLN", "SER", "THR", "ASP", "GLU", "LYS", "ARG", "HIS", "CYS"}
 

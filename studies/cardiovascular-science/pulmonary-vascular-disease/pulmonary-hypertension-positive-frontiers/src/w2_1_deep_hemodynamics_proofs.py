@@ -21,6 +21,7 @@ Deepens Frontier 1 (Topics 20, 22, 23, 24) with:
      shock reserve (Delta_PVR_crit) from simple bedside observables: MAP/mPAP, RCPP_min,
      and Pulsatile Power Fraction W_osc/W_tot across all 9 real CDG-NCSU PH patients!
 """
+import os
 
 import math
 import warnings
@@ -33,8 +34,8 @@ from sklearn.linear_model import Ridge
 
 warnings.filterwarnings("ignore")
 
-PH_AUDIT = Path("/Users/vii/Projects/bio/ph-audit")
-OUT_DIR = Path("/Users/vii/Projects/bio/ph-positive-frontiers")
+PH_AUDIT = Path(os.environ.get("PH_AUDIT_DIR", str(Path.home() / "Projects/bio/ph-audit"))) if not (Path(__file__).resolve().parents[2] / "pulmonary-hypertension/cache").exists() else (Path(__file__).resolve().parents[2] / "pulmonary-hypertension")
+OUT_DIR = Path(__file__).resolve().parents[1]
 RES_DIR = OUT_DIR / "results"
 
 

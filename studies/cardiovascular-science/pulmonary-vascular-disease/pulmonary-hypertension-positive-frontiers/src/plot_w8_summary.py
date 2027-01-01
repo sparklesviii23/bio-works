@@ -11,7 +11,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 
-ROOT = Path("/Users/vii/Projects/bio/ph-positive-frontiers")
+ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
 FIG = ROOT / "figures"
 FIG.mkdir(parents=True, exist_ok=True)

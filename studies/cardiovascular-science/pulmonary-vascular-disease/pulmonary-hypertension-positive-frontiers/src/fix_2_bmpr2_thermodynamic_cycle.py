@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import os
 """
 FIX 2 — TRUE FOLDED-MINUS-UNFOLDED THERMODYNAMIC CYCLE FOR BMPR2 (3G2F) HPAH MUTATIONS
 Fixes Kill #2 from hostile_audit_self.py (Spearman(dQ, ddG) = -0.835 charge reference bias!):
@@ -19,8 +20,8 @@ import openmm as mm
 from openmm import app, unit
 from pdbfixer import PDBFixer
 
-PDB_DIR = Path("/Users/vii/Projects/bio/ph-positive-frontiers/structures/atomistic_md")
-OUT_DIR = Path("/Users/vii/Projects/bio/ph-positive-frontiers/results")
+PDB_DIR = Path(os.environ.get("PH_PDB_DIR", str(Path.home() / "Projects/bio/ph-positive-frontiers/structures/atomistic_md"))) if not (Path(__file__).resolve().parents[1] / "structures/atomistic_md").exists() else (Path(__file__).resolve().parents[1] / "structures/atomistic_md")
+OUT_DIR = Path(__file__).resolve().parents[1] / "results"
 KJ_TO_KCAL = 1.0 / 4.184
 AA1_TO_3 = {
     "A":"ALA","R":"ARG","N":"ASN","D":"ASP","C":"CYS","Q":"GLN","E":"GLU","G":"GLY",

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
+import os
 """
-HOSTILE ADVERSARIAL SELF-AUDIT OF /Users/vii/Projects/bio/ph-positive-frontiers
+SELF-AUDIT OF pulmonary-hypertension-positive-frontiers
 Zero mercy: actively tries to break, falsify, and expose every bug, misalignment,
 leakage, immortal-time bias, underpowering, charge artifact, autocorrelation, and
 hand-tuned parameter across Pillar B + Waves 2, 3, 4, 5, and 6.
@@ -17,11 +18,11 @@ from scipy import stats
 from sklearn.metrics import roc_auc_score
 from Bio.PDB import PDBParser
 
-ROOT = Path("/Users/vii/Projects/bio/ph-positive-frontiers")
+ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
 SRC = ROOT / "src"
 PDB_MD = ROOT / "structures/atomistic_md"
-PH_AUDIT = Path("/Users/vii/Projects/bio/ph-audit")
+PH_AUDIT = Path(os.environ.get("PH_AUDIT_DIR", str(Path.home() / "Projects/bio/ph-audit"))) if not (Path(__file__).resolve().parents[2] / "pulmonary-hypertension/cache").exists() else (Path(__file__).resolve().parents[2] / "pulmonary-hypertension")
 
 
 def attack_1_crystal_alignment_and_fep():

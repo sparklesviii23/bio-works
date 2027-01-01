@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import os
 """
 Generate 4-panel Wave 5 publication figure: REAL ATOMISTIC PHYSICS + REAL HUMAN DATA ONLY
 (Zero hand-tuned toy numbers on any panel!)
@@ -10,9 +11,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-RES = Path("/Users/vii/Projects/bio/ph-positive-frontiers/results")
-FIG_DIR = Path("/Users/vii/Projects/bio/ph-positive-frontiers/figures")
-ART_DIR = Path("/Users/vii/.gemini/antigravity/brain/cc568e2a-3acb-43bc-b1f4-e900faaf3882")
+RES = Path(__file__).resolve().parents[1] / "results"
+FIG_DIR = Path(__file__).resolve().parents[1] / "figures"
+ART_DIR = Path(os.environ["PH_ARTIFACT_DIR"]) if "PH_ARTIFACT_DIR" in os.environ else None
 
 plt.rcParams.update({
     "font.size": 9,

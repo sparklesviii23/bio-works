@@ -17,8 +17,8 @@ from scipy import stats
 
 warnings.filterwarnings("ignore")
 
-PH_AUDIT = Path("/Users/vii/Projects/bio/ph-audit")
-RES_DIR = Path("/Users/vii/Projects/bio/ph-positive-frontiers/results")
+PH_AUDIT = Path(os.environ.get("PH_AUDIT_DIR", str(Path.home() / "Projects/bio/ph-audit"))) if not (Path(__file__).resolve().parents[2] / "pulmonary-hypertension/cache").exists() else (Path(__file__).resolve().parents[2] / "pulmonary-hypertension")
+RES_DIR = Path(__file__).resolve().parents[1] / "results"
 os.chdir(PH_AUDIT)
 sys.path.insert(0, str(PH_AUDIT / "src"))
 

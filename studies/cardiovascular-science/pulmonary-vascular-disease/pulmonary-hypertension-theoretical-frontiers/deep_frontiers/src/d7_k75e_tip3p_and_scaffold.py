@@ -15,6 +15,7 @@ Outputs:
   - results/d7_k75e_explicit_tip3p_md.csv
 """
 from __future__ import annotations
+import os
 
 import time
 from pathlib import Path
@@ -24,8 +25,8 @@ import openmm as mm
 from openmm import app, unit
 from pdbfixer import PDBFixer
 
-PDB_DIR = Path("/Users/vii/Projects/bio/ph-positive-frontiers/structures/atomistic_md")
-OUT = Path("/Users/vii/Projects/bio/ph-theoretical-lab/deep_frontiers")
+PDB_DIR = Path(os.environ.get("PH_PDB_DIR", str(Path.home() / "Projects/bio/ph-positive-frontiers/structures/atomistic_md")))
+OUT = Path(__file__).resolve().parents[1]
 FS_PDB = OUT / "structures" / "2B0U.pdb"
 RES = OUT / "results"
 RES.mkdir(parents=True, exist_ok=True)

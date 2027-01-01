@@ -3,7 +3,7 @@
 Q3 — Causal Inference: Cause vs Bystander for our Top BMPR2 Shield / Driver Genes
 Uses 4 REAL human empirical causal filters (ZERO invented data!):
   1. Real GTEx v11 SuSiE fine-mapped eQTLs (Lung, Artery_Aorta, Heart_Left_Ventricle, Whole_Blood)
-     from /Users/vii/Projects/bio/ph-audit/cache/genetics/GTEx_Analysis_v11_eQTL_SuSiE.tar
+     from cache/genetics/GTEx_Analysis_v11_eQTL_SuSiE.tar
   2. Real n=467 paired human GTEx Lung + Whole-Blood expression (paired_tpm.npy):
      - Blood-vs-Lung accessibility correlation (Spearman & Pearson)
      - Covariate-adjusted healthy Lung sex effect (adjusting AGE, RIN, SMTSISCH)
@@ -17,6 +17,7 @@ Outputs:
   - figures/fig2_q3_causal_vs_bystander.png
 """
 from __future__ import annotations
+import os
 
 import io
 import tarfile
@@ -29,7 +30,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 
-OUT = Path("/Users/vii/Projects/bio/ph-theoretical-lab/open_frontiers")
+OUT = Path(__file__).resolve().parents[1]
 RES = OUT / "results"
 FIG = OUT / "figures"
 RES.mkdir(parents=True, exist_ok=True)
@@ -48,7 +49,7 @@ TARGET_SET = set(TARGET_GENES)
 # -----------------------------------------------------------------------------
 # 1. REAL GTEx v11 SuSiE FINE-MAPPED eQTLs
 # -----------------------------------------------------------------------------
-tar_path = "/Users/vii/Projects/bio/ph-audit/cache/genetics/GTEx_Analysis_v11_eQTL_SuSiE.tar"
+tar_path = str(Path(os.environ.get("PH_AUDIT_DIR", str(Path.home() / "Projects/bio/ph-audit"))) / "cache/genetics/GTEx_Analysis_v11_eQTL_SuSiE.tar")
 tissues = ["Lung", "Artery_Aorta", "Heart_Left_Ventricle", "Whole_Blood"]
 eqtl_rows = []
 print("Reading GTEx v11 SuSiE eQTL parquets ...", flush=True)
@@ -82,9 +83,9 @@ eqtl_df.to_csv(RES / "q3_gtex_v11_susie_eqtls.csv", index=False)
 # 2. REAL n=467 PAIRED HUMAN GTEx LUNG + WHOLE-BLOOD EXPRESSION
 # -----------------------------------------------------------------------------
 print("Analyzing n=467 paired GTEx Lung & Whole-Blood ...", flush=True)
-tpm = np.load("/Users/vii/Projects/bio/ph-audit/cache/gtex/paired_tpm.npy", mmap_mode="r")
-cov = pd.read_csv("/Users/vii/Projects/bio/ph-audit/cache/gtex/covariates.csv")
-feat = pd.read_csv("/Users/vii/Projects/bio/ph-audit/cache/gtex/features.csv")
+tpm = np.load(str(Path(os.environ.get("PH_AUDIT_DIR", str(Path.home() / "Projects/bio/ph-audit"))) / "cache/gtex/paired_tpm.npy"), mmap_mode="r")
+cov = pd.read_csv(str(Path(os.environ.get("PH_AUDIT_DIR", str(Path.home() / "Projects/bio/ph-audit"))) / "cache/gtex/covariates.csv"))
+feat = pd.read_csv(str(Path(os.environ.get("PH_AUDIT_DIR", str(Path.home() / "Projects/bio/ph-audit"))) / "cache/gtex/features.csv"))
 
 # Map gene symbols -> index (pick highest mean Lung TPM if duplicate symbol)
 sym_to_idx = {}
@@ -167,8 +168,8 @@ bl_df.to_csv(RES / "q3_gtex_467_blood_lung_sex.csv", index=False)
 # -----------------------------------------------------------------------------
 # 3. STITCH CONVERGENCE + eQTL + PAIRED GTEX + OPENTARGETS -> CAUSAL TRIAGE
 # -----------------------------------------------------------------------------
-conv = pd.read_csv("/Users/vii/Projects/bio/ph-theoretical-lab/results/bmpr2_shield_genomewide_convergence.csv")
-ot = pd.read_csv("/Users/vii/Projects/bio/ph-theoretical-lab/results/bmpr2_shield_top24_opentargets_drugs.csv")
+conv = pd.read_csv(Path(__file__).resolve().parents[2] / "results/bmpr2_shield_genomewide_convergence.csv")
+ot = pd.read_csv(Path(__file__).resolve().parents[2] / "results/bmpr2_shield_top24_opentargets_drugs.csv")
 
 triage_rows = []
 for g in TARGET_GENES:
@@ -190,8 +191,8 @@ for g in TARGET_GENES:
 
     bl_r = bl_df[bl_df["gene"] == g].iloc[0]
     ot_sub = ot[ot["gene"] == g]
-    lof_oe = float(ot_sub["lof_oe"].iloc[0]) if len(ot_sub) else np.nan
-    n_drugs = int(ot_sub["n_drugs_returned"].iloc[0]) if len(ot_sub) else 0
+    lof_oe = float(ot_sub["lof_oe"].iloc[0]) if (len(ot_sub) and pd.notna(ot_sub["lof_oe"].iloc[0])) else np.nan
+    n_drugs = int(ot_sub["n_drugs_returned"].iloc[0]) if (len(ot_sub) and pd.notna(ot_sub["n_drugs_returned"].iloc[0])) else 0
     drugs = str(ot_sub["top_clinical_drugs"].iloc[0]) if len(ot_sub) else ""
 
     # Transparent, falsifiable causal triage scoring
@@ -258,7 +259,7 @@ fig.patch.set_facecolor("white")
 gs = gridspec.GridSpec(2, 2, figure=fig, left=0.075, right=0.97, top=0.875, bottom=0.072, hspace=0.35, wspace=0.25)
 
 fig.suptitle(
-    "Question 3: Cause vs. Bystander — Stress-Testing Our 'Protective Shield' Genes",
+    "Causal Triage of Candidate BMPR2 Modifiers (GTEx v11 SuSiE and Paired Lung/Blood)",
     fontsize=16.0, fontweight="bold", color="#0F172A", y=0.968,
 )
 fig.text(
@@ -303,10 +304,10 @@ for g, (dx, dy) in offsets.items():
         )
 ax.set_xlim(-2.55, 1.95); ax.set_ylim(-8.3, 7.3)
 ax.axhline(0, color="#334155", lw=1.0, ls="--"); ax.axvline(0, color="#334155", lw=1.0, ls="--")
-ax.text(0.03, 0.96, "Q2: Mixed\n(late-only?)", transform=ax.transAxes, fontsize=7.2, color="#64748B", va="top")
-ax.text(0.97, 0.19, "Q1 (top-right): Shield\nQ3 (bot-left): Driver", transform=ax.transAxes, fontsize=7.1, color="#1E8449", ha="right", va="bottom", fontweight="bold",
+ax.text(0.03, 0.96, "Mixed sign\n(stage-dependent)", transform=ax.transAxes, fontsize=7.2, color="#64748B", va="top")
+ax.text(0.97, 0.19, "Top-right: Protective\nBottom-left: Driver", transform=ax.transAxes, fontsize=7.1, color="#1E8449", ha="right", va="bottom", fontweight="bold",
         bbox=dict(boxstyle="round,pad=0.22", facecolor="white", edgecolor="#CBD5E1", alpha=0.9))
-ax.text(0.97, 0.04, "Q4: Disproved (BIRC3 fails!)", transform=ax.transAxes, fontsize=7.1, color="#C0392B", ha="right", va="bottom", fontweight="bold")
+ax.text(0.97, 0.04, "Opposite sign (BIRC3 fails)", transform=ax.transAxes, fontsize=7.1, color="#C0392B", ha="right", va="bottom", fontweight="bold")
 ax.set_xlabel("Pre-Disease Healthy vs Sick BMPR2 Carriers (Z_carriers)", fontsize=9.1, color="#334155")
 ax.set_ylabel("7 Independent PH Lung/Vessel/RV Cohorts (Z_val)", fontsize=9.1, color="#334155")
 ax.set_title("A. Same-Direction Check: Pre-Disease vs End-Stage\n(Separates true early shifts from late-stage reactions)", fontsize=10.9, fontweight="bold", color="#0F172A", pad=9)

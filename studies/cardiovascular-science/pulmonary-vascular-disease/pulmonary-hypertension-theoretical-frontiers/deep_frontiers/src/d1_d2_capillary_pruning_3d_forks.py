@@ -3,7 +3,7 @@
 D1 & D2 — Capillary Pruning & Fractal Sprouting + 3D Y-Fork Swirling Flow Physics
 Real data anchor:
   - KLF2 vs YAP1/WWTR1 correlation directly measured on 5,032 real human EC nuclei
-    from /Users/vii/Projects/bio/ph-audit/cache/sn_*.parquet (NF, pRV, RVF)!
+    from ph-audit/cache/sn_*.parquet (NF, pRV, RVF)!
 Outputs:
   - results/d1_capillary_pruning_sprouting.csv
   - results/d2_3d_fork_shear_symmetry_break.csv
@@ -11,6 +11,7 @@ Outputs:
   - figures/fig1_d1_d2_capillary_pruning_3d_forks.png
 """
 from __future__ import annotations
+import os
 
 from pathlib import Path
 import numpy as np
@@ -21,35 +22,62 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 
-OUT = Path("/Users/vii/Projects/bio/ph-theoretical-lab/deep_frontiers")
+OUT = Path(__file__).resolve().parents[1]
 RES = OUT / "results"
 FIG = OUT / "figures"
 RES.mkdir(parents=True, exist_ok=True)
 FIG.mkdir(parents=True, exist_ok=True)
 
 # -----------------------------------------------------------------------------
-# REAL HUMAN EC NUCLEI ANCHOR (KLF2 laminar shear marker vs YAP1/WWTR1 mechano-switch)
+# REAL HUMAN EC NUCLEI ANCHOR (DONOR-LEVEL n=11 HEARTS — ZERO CELL PSEUDOREPLICATION)
 # -----------------------------------------------------------------------------
-sn_files = sorted(Path("/Users/vii/Projects/bio/ph-audit/cache").glob("sn_*.parquet"))
-ec_dfs = [pd.read_parquet(f, columns=["group", "Names", "nCount_RNA", "KLF2", "YAP1", "WWTR1", "BMPR2", "PECAM1", "CDH5"]) for f in sn_files]
+sn_files = sorted((Path(os.environ.get("PH_AUDIT_DIR", str(Path.home() / "Projects/bio/ph-audit"))) / "cache").glob("sn_*.parquet"))
+ec_dfs = [pd.read_parquet(f, columns=["patient", "group", "Names", "nCount_RNA", "KLF2", "YAP1", "WWTR1", "BMPR2", "PECAM1", "CDH5"]) for f in sn_files]
 ec = pd.concat(ec_dfs, ignore_index=True)
 ec = ec[ec["Names"] == "EC"].copy()
 for g in ["KLF2", "YAP1", "WWTR1", "BMPR2", "PECAM1", "CDH5"]:
     ec[f"l_{g}"] = np.log1p(1e4 * ec[g] / np.maximum(ec["nCount_RNA"], 1.0))
 ec["l_YAP_TAZ"] = 0.5 * (ec["l_YAP1"] + ec["l_WWTR1"])
 
-r_klf_yap, p_klf_yap = stats.spearmanr(ec["l_KLF2"], ec["l_YAP_TAZ"])
-ec_grp = ec.groupby("group")[["l_KLF2", "l_YAP_TAZ", "l_BMPR2"]].mean().reindex(["NF", "pRV", "RVF"])
+# Pooled diagnostic vs. TRUE donor-level within-heart Spearman correlations (n=11 donors)
+r_klf_yap_pool, p_klf_yap_pool = stats.spearmanr(ec["l_KLF2"], ec["l_YAP_TAZ"])
+donor_rhos = []
+for pid, dsub in ec.groupby("patient"):
+    if len(dsub) >= 20 and dsub["l_KLF2"].std() > 0 and dsub["l_YAP_TAZ"].std() > 0:
+        rr, _ = stats.spearmanr(dsub["l_KLF2"], dsub["l_YAP_TAZ"])
+        donor_rhos.append((str(pid), str(dsub["group"].iloc[0]), int(len(dsub)), float(rr)))
+dr_arr = np.array([x[3] for x in donor_rhos], dtype=float)
+t_don_rho, p_don_rho = stats.ttest_1samp(dr_arr, 0.0) if len(dr_arr) >= 3 else (np.nan, np.nan)
+lodo_means = [float(np.delete(dr_arr, i).mean()) for i in range(len(dr_arr))] if len(dr_arr) >= 3 else [float(dr_arr.mean())]
+
+# Donor-level stage means & SEMs (zero cell pseudoreplication!)
+ec_don = ec.groupby(["patient", "group"])[["l_KLF2", "l_YAP_TAZ", "l_BMPR2"]].mean().reset_index()
+ec_grp_m = ec_don.groupby("group")[["l_KLF2", "l_YAP_TAZ", "l_BMPR2"]].mean().reindex(["NF", "pRV", "RVF"])
+ec_grp_se = ec_don.groupby("group")[["l_KLF2", "l_YAP_TAZ", "l_BMPR2"]].sem().reindex(["NF", "pRV", "RVF"])
 ec_anchor = pd.DataFrame([
-    {"group": grp, "n_ec_nuclei": int((ec["group"] == grp).sum()),
-     "mean_log_KLF2": round(float(ec_grp.loc[grp, "l_KLF2"]), 3),
-     "mean_log_YAP_TAZ": round(float(ec_grp.loc[grp, "l_YAP_TAZ"]), 3),
-     "mean_log_BMPR2": round(float(ec_grp.loc[grp, "l_BMPR2"]), 3),
-     "spearman_KLF2_vs_YAP_TAZ": round(float(r_klf_yap), 3),
-     "p_KLF2_vs_YAP_TAZ": float(p_klf_yap)}
+    {"group": grp,
+     "n_donors": int((ec_don["group"] == grp).sum()),
+     "n_ec_nuclei": int((ec["group"] == grp).sum()),
+     "mean_log_KLF2": round(float(ec_grp_m.loc[grp, "l_KLF2"]), 3),
+     "sem_log_KLF2_donor": round(float(ec_grp_se.loc[grp, "l_KLF2"]), 3),
+     "mean_log_YAP_TAZ": round(float(ec_grp_m.loc[grp, "l_YAP_TAZ"]), 3),
+     "sem_log_YAP_TAZ_donor": round(float(ec_grp_se.loc[grp, "l_YAP_TAZ"]), 3),
+     "mean_log_BMPR2": round(float(ec_grp_m.loc[grp, "l_BMPR2"]), 3),
+     "sem_log_BMPR2_donor": round(float(ec_grp_se.loc[grp, "l_BMPR2"]), 3),
+     "donor_mean_rho_KLF2_YAP": round(float(dr_arr.mean()), 3),
+     "donor_sd_rho_KLF2_YAP": round(float(dr_arr.std(ddof=1)), 3),
+     "donor_ttest_t": round(float(t_don_rho), 2),
+     "donor_ttest_p": round(float(p_don_rho), 4),
+     "lodo_rho_min": round(min(lodo_means), 3),
+     "lodo_rho_max": round(max(lodo_means), 3),
+     "pooled_spearman_diag_ONLY": round(float(r_klf_yap_pool), 3),
+     "pooled_p_diag_ONLY": float(p_klf_yap_pool)}
     for grp in ["NF", "pRV", "RVF"]
 ])
 ec_anchor.to_csv(RES / "d2_real_ec_klf2_yap_anchor.csv", index=False)
+r_klf_yap = float(dr_arr.mean())
+p_klf_yap = float(p_don_rho)
+print(f"  [Donor-level EC KLF2-YAP/TAZ] n={len(dr_arr)} hearts: mean_rho={r_klf_yap:+.3f} (SD={dr_arr.std(ddof=1):.3f}, t={t_don_rho:+.2f}, p={p_don_rho:.4f}, LODO=[{min(lodo_means):+.3f}, {max(lodo_means):+.3f}]) | pooled diag={r_klf_yap_pool:+.3f} (p={p_klf_yap_pool:.3g})")
 
 # -----------------------------------------------------------------------------
 # D1 — 12-GENERATION FRACTAL PULMONARY TREE (4,095 microvessels, Murray's law)
@@ -160,7 +188,7 @@ fig.patch.set_facecolor("white")
 gs = gridspec.GridSpec(2, 2, figure=fig, left=0.072, right=0.97, top=0.875, bottom=0.080, hspace=0.35, wspace=0.23)
 
 fig.suptitle(
-    "Deep Frontiers D1 & D2: Why Tiny Vessels Vanish & Why Knots Form at Y-Forks",
+    "Fractal Capillary Pruning (2,048 Vessels) and Three-Dimensional Y-Fork Oscillatory Shear",
     fontsize=16.0, fontweight="bold", color="#0F172A", y=0.968,
 )
 fig.text(
@@ -186,7 +214,7 @@ ax.text(12.6, 72, "Therapy\nstarts", fontsize=7.8, color="#334155", fontweight="
 ax.set_xlabel("Time Step (Flow-Redistribution Pruning Cascade)", fontsize=9.1, color="#334155")
 ax.set_ylabel("% of Microscopic Capillaries Still Open", fontsize=9.1, color="#334155")
 ax.set_ylim(0, 112)
-ax.set_title("A. D1: Quiet Capillary Pruning & Clean Regrowth\n(VEGF alone makes knots; VEGF + BMPR2 rebuilds open vessels)", fontsize=10.7, fontweight="bold", color="#0F172A", pad=9)
+ax.set_title("A. Capillary Open Fraction Across Regrowth Strategies\n(VEGF alone forms knots; VEGF+BMPR2 restores patency)", fontsize=10.7, fontweight="bold", color="#0F172A", pad=9)
 ax.grid(True, ls="--", alpha=0.6); ax.set_axisbelow(True)
 ax.legend(loc="lower left", fontsize=7.4, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
@@ -205,7 +233,7 @@ ax.set_xticks(xf)
 ax.set_xticklabels(["Healthy\nBMPR2", "BMPR2 Loss\n(Untreated)", "VEGF-Only\n(Tangled!)", "VEGF +\nBMPR2"], fontsize=8.5, fontweight="bold", color="#1E293B")
 ax.set_ylim(0, max(fin["relative_PVR"].max() * 1.28, 3.5))
 ax.set_ylabel("Final Relative Vascular Resistance (× Baseline)", fontsize=9.1, color="#334155")
-ax.set_title("B. D1: Why Unbalanced Regrowth Fails to Drop Pressure\n(High-knot sprouting keeps resistance elevated)", fontsize=10.7, fontweight="bold", color="#0F172A", pad=9)
+ax.set_title("B. Final Resistance Multiple vs. Tangled-Knot Fraction\n(Unbalanced sprouting maintains elevated PVR)", fontsize=10.7, fontweight="bold", color="#0F172A", pad=9)
 ax.grid(axis="y", ls="--", alpha=0.6); ax.set_axisbelow(True)
 ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
 
@@ -219,7 +247,7 @@ for asym, col, mk in [(1.00, "#1E8449", "o"), (1.25, "#D97706", "s"), (1.45, "#C
 ax.set_xlabel("Y-Fork Branching Angle (degrees)  [Sharper Fork →]", fontsize=9.1, color="#334155")
 ax.set_ylabel("Swirling-Flow Knot Risk (%)  [OSI-Driven]", fontsize=9.1, color="#334155")
 ax.set_ylim(0, 108)
-ax.set_title("C. D2: Why Scar Knots Cluster at Sharp Y-Forks\n(Wider forks swirl blood → high OSI flips KLF2 off, YAP on)", fontsize=10.7, fontweight="bold", color="#0F172A", pad=9)
+ax.set_title("C. Branching Angle vs. Oscillatory Shear Index (OSI)\n(1.45x wider daughter branch captures 81.6% of flow)", fontsize=10.7, fontweight="bold", color="#0F172A", pad=9)
 ax.grid(True, ls="--", alpha=0.6); ax.set_axisbelow(True)
 ax.legend(loc="upper left", fontsize=7.8, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
@@ -236,7 +264,7 @@ ax.set_xticks(xg)
 ax.set_xticklabels([f"Healthy\n(n={int(ec_anchor.loc[0,'n_ec_nuclei'])})", f"Compensated\n(n={int(ec_anchor.loc[1,'n_ec_nuclei'])})", f"Failing\n(n={int(ec_anchor.loc[2,'n_ec_nuclei'])})"], fontsize=8.8, fontweight="bold", color="#1E293B")
 ax.set_ylim(0, 3.75)
 ax.set_ylabel("Mean log(CPM+1) in Real Human EC Nuclei", fontsize=9.1, color="#334155")
-ax.set_title(f"D. Real Human EC Anchor (n = {len(ec):,} nuclei, 11 hearts)\n(Within-cell KLF2 ↔ YAP/TAZ Spearman r = {r_klf_yap:+.2f}, p = {p_klf_yap:.1e})", fontsize=10.7, fontweight="bold", color="#0F172A", pad=9)
+ax.set_title(f"D. Human Endothelial Nuclei Anchor (n = {len(ec):,} nuclei, 11 hearts)\n(Within-cell KLF2 ↔ YAP/TAZ Spearman r = {r_klf_yap:+.2f}, p = {p_klf_yap:.1e})", fontsize=10.7, fontweight="bold", color="#0F172A", pad=9)
 ax.grid(axis="y", ls="--", alpha=0.6); ax.set_axisbelow(True)
 ax.legend(loc="upper right", fontsize=7.6, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)

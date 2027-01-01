@@ -8,10 +8,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 
-OUT = Path("/Users/vii/Projects/bio/ph-theoretical-lab/open_frontiers")
+OUT = Path(__file__).resolve().parents[1]
 RES = OUT / "results"
 FIG = OUT / "figures"
-W8_MD = Path("/Users/vii/Projects/bio/ph-positive-frontiers/results/w8_3_1ns_md_saltbridge_stability.csv")
+W8_MD = Path(__file__).resolve().parents[3] / "pulmonary-hypertension-positive-frontiers/results/w8_3_1ns_md_saltbridge_stability.csv"
 
 ov_df = pd.read_csv(RES / "q4_interface_footprint_overlap.csv")
 scr_df = pd.read_csv(RES / "q4_3site_openmm_gbn2_screen.csv")
@@ -29,7 +29,7 @@ fig.patch.set_facecolor("white")
 gs = gridspec.GridSpec(2, 2, figure=fig, left=0.075, right=0.97, top=0.875, bottom=0.078, hspace=0.35, wspace=0.25)
 
 fig.suptitle(
-    "Question 4: Proving the 3D BMP9 Geometric Pareto Wall (OpenMM GPU)",
+    "Three-Dimensional ActRIIA-BMP9 Epitope Overlap and F102A Explicit-Solvent MD",
     fontsize=16.0, fontweight="bold", color="#0F172A", y=0.968,
 )
 fig.text(
@@ -53,7 +53,7 @@ ax.set_yticks(yo)
 ax.set_yticklabels(sub_o["lig2"].str.replace("_", "\n"), fontsize=8.8, fontweight="bold", color="#1E293B")
 ax.set_xlim(0, 1.12)
 ax.set_xlabel("Binding Footprint Similarity to Activin A (1.0 = identical pocket)", fontsize=9.0, color="#334155")
-ax.set_title("A. Why BMP9 Is So Hard: Pocket Overlap Map\n(BMP9 shares 78% of Activin A residues vs 67% for BMP10)", fontsize=10.7, fontweight="bold", color="#0F172A", pad=9)
+ax.set_title("A. Receptor Footprint Overlap Across Five Crystal Complexes\n(BMP9 shares 77.8% of Activin A residues vs. 66.7% for BMP10)", fontsize=10.7, fontweight="bold", color="#0F172A", pad=9)
 ax.grid(axis="x", linestyle="--", alpha=0.6); ax.set_axisbelow(True)
 ax.legend(loc="lower right", fontsize=8.0, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
@@ -91,7 +91,7 @@ ax.text(0.98, 0.06, "Note: Static GBn2 hits must\npass moving TIP3P water MD!\n(
 ax.set_xlim(-22, 9.0); ax.set_ylim(-18, 10.8)
 ax.set_xlabel("BMP10 Selectivity vs Activin A  (ΔΔΔE, kcal/mol →)", fontsize=9.0, color="#334155")
 ax.set_ylabel("BMP9 Selectivity vs Activin A  (ΔΔΔE, kcal/mol →)", fontsize=9.0, color="#334155")
-ax.set_title("B. 19-Variant 3rd-Site Screen (AMBER14 + GBn2)\n(+K75E charged bonus lead flagged; V74N/S & K95Q/A backfire)", fontsize=10.7, fontweight="bold", color="#0F172A", pad=9)
+ax.set_title("B. 19-Variant Third-Site Implicit-Solvent Screen (AMBER14+GBn2)\n(Static candidates including F102A and K75E prior to saline MD)", fontsize=10.7, fontweight="bold", color="#0F172A", pad=9)
 ax.grid(True, linestyle="--", alpha=0.6); ax.set_axisbelow(True)
 ax.legend(loc="upper left", fontsize=7.8, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
@@ -117,7 +117,7 @@ ax.axhline(0, color="#334155", lw=1.0)
 ax.set_xticks(xv); ax.set_xticklabels(v_lbls, fontsize=8.5, fontweight="bold", color="#1E293B")
 ax.set_ylim(-50, 26)
 ax.set_ylabel("Δ Heavy-Atom Contacts vs WT (explicit TIP3P water)", fontsize=8.9, color="#334155")
-ax.set_title("C. Moving-Water Verdict: Neutral F102A Fails vs I83N+Y51S\n(BMP9 stayed flat at +0 while Activin A lost −9 contacts!)", fontsize=10.7, fontweight="bold", color="#0F172A", pad=9)
+ax.set_title("C. Explicit Saline MD: F102A Fails vs. I83N+Y51S\n(BMP9 unchanged at +0.4 contacts; Activin A drops −8.9)", fontsize=10.7, fontweight="bold", color="#0F172A", pad=9)
 ax.grid(axis="y", linestyle="--", alpha=0.6); ax.set_axisbelow(True)
 ax.legend(loc="lower left", fontsize=7.8, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
@@ -133,7 +133,7 @@ for b, p, d in zip(b_sb, sb_pcts, sb_dists):
 ax.set_xticks(xv); ax.set_xticklabels(v_lbls, fontsize=8.5, fontweight="bold", color="#1E293B")
 ax.set_ylim(0, 128)
 ax.set_ylabel("% Time BMP9 ARG14–GLU33 Latch Closed (<4.0 A)", fontsize=8.9, color="#334155")
-ax.set_title("D. BMP9 Sticky Latch Unbroken Across 1→2→3 Sites\n(Proves ActRIIA point wall → test K75E or new scaffold!)", fontsize=10.7, fontweight="bold", color="#0F172A", pad=9)
+ax.set_title("D. Persistent BMP9 ARG14-GLU33 Salt-Bridge Closure\n(86.7-100% closed across 1-, 2-, and 3-site ActRIIA variants)", fontsize=10.7, fontweight="bold", color="#0F172A", pad=9)
 ax.grid(axis="y", linestyle="--", alpha=0.6); ax.set_axisbelow(True)
 ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
 

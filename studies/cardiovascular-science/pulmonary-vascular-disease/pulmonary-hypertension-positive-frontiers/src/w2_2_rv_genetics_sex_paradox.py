@@ -21,6 +21,7 @@ Deepens Frontier 2 (Topics 9, 10, 14, 17, 21, 25):
          Capillary CA4/ANGPT2, Fibrotic/Oxidative OSMR/NOX4, Epigenetic KDM3A) +
          sex-hormone receptors (ESR1, ESR2, GPER1, AR, CYP1B1)!
 """
+import os
 
 import gzip
 import math
@@ -36,8 +37,8 @@ from statsmodels.stats.multitest import multipletests
 
 warnings.filterwarnings("ignore")
 
-PH_AUDIT = Path("/Users/vii/Projects/bio/ph-audit")
-OUT_DIR = Path("/Users/vii/Projects/bio/ph-positive-frontiers")
+PH_AUDIT = next((p for p in [Path(os.environ.get("PH_AUDIT_DIR", "/nonexistent")), Path(__file__).resolve().parents[2] / "pulmonary-hypertension", Path.home() / "Projects/bio/ph-audit"] if (p / "cache/geo/GSE272776_gene_fpkm.txt.gz").exists()), Path.home() / "Projects/bio/ph-audit")
+OUT_DIR = Path(__file__).resolve().parents[1]
 RES_DIR = OUT_DIR / "results"
 
 
@@ -97,22 +98,20 @@ def part1_dual_organ_pa_rv_targets():
     les_lib = les_df.sum(axis=0)
     les_expr = np.log2(les_df.div(les_lib, axis=1) * 1e6 + 1.0)
     titles_les, chars_les, _ = load_series_matrix_expr("GSE256539")
-    # Map DCC sample titles -> plexiform vs control vessels
-    plex_cols, nonplex_cols = [], []
-    if len(titles_les) == len(les_expr.columns):
-        for c, t in zip(les_expr.columns, titles_les):
-            if re.search(r"plex", t, re.I):
-                plex_cols.append(c)
-            elif re.search(r"^control", t, re.I):
-                nonplex_cols.append(c)
-    else:
-        # Match by GeoMx ROI metadata in characteristics (if counts differ)
-        for c, t in zip(les_expr.columns, titles_les[:len(les_expr.columns)]):
-            if re.search(r"plex", t, re.I):
-                plex_cols.append(c)
-            elif re.search(r"control", t, re.I):
-                nonplex_cols.append(c)
-    print(f"Loaded GSE256539 human plexiform lesions: {les_expr.shape[0]} genes, cols={len(les_expr.columns)}, titles={len(titles_les)}, Plex={len(plex_cols)}, Ctrl={len(nonplex_cols)}")
+    # Collapse GSE256539 GeoMx ROIs to biological donors (zero ROI pseudoreplication!)
+    plx_by_don, ctr_by_don = {}, {}
+    for c, t in zip(les_expr.columns, titles_les[:len(les_expr.columns)]):
+        parts = t.split("-")
+        don = parts[2] if len(parts) > 2 else c
+        if re.search(r"^(IPAH-Plx|.*plex)", t, re.I):
+            plx_by_don.setdefault(f"{don}__Plx", []).append(c)
+        elif re.search(r"^control-intima", t, re.I):
+            ctr_by_don.setdefault(f"{don}__Ctrl", []).append(c)
+    les_don_dict = {dk: les_expr[cl].mean(axis=1) for dk, cl in {**plx_by_don, **ctr_by_don}.items()}
+    les_expr = pd.DataFrame(les_don_dict)
+    plex_cols = sorted(plx_by_don.keys())
+    nonplex_cols = sorted(ctr_by_don.keys())
+    print(f"Loaded GSE256539 human plexiform lesions (DONOR-COLLAPSED): {les_expr.shape[0]} genes, Plex donors={len(plex_cols)}, Ctrl donors={len(nonplex_cols)}")
 
     # Evaluate all 114 replicated RV genes + key Angiogenic/Epigenetic leads (CA4, ANGPT2, VEGFA, KDM3A, MPC1)
     extra_leads = ["CA4", "ANGPT2", "VEGFA", "KDM3A", "MPC1", "BDH1", "PDHA1"]

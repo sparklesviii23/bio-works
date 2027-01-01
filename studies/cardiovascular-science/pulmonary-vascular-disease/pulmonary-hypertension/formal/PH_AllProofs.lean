@@ -7,8 +7,14 @@
   claim IDs via `formal/claim_theorem_map.csv`.
 
   Compiled with:
-    /Users/vii/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean \
-      /Users/vii/Projects/bio/ph-audit/formal/PH_AllProofs.lean
+    lean \
+      formal/PH_AllProofs.lean
+
+  Epistemic Scope:
+    Each theorem certifies a deductive mathematical consequence of the stated
+    model hypotheses over any strictly ordered field K (including R and Q).
+    Formal verification proves logical soundness of the derivation — NOT
+    empirical biological existence, causal instrument validity, or clinical outcomes.
 -/
 
 namespace PHAllProofs

@@ -261,7 +261,7 @@ def main() -> None:
     fig = plt.figure(figsize=(16.5, 10.8))
     gs = GridSpec(2, 2, figure=fig, hspace=0.40, wspace=0.44)
     fig.suptitle(
-        "Wall 5 — Solving the Two Most Common Types of PH (Left-Heart Backup & Scarred Lungs)",
+        "Group 2 (PH-LHD) and Group 3 (Lung-Disease PH): Capillary Pressure and Oxygenation Physics",
         fontsize=15.3, fontweight="bold", color=PALETTE["navy"], y=0.98,
     )
     fig.text(
@@ -285,7 +285,7 @@ def main() -> None:
     ax.set_xticklabels(["None", "Pure\nartery pill", "Unload\nLA only", "Balanced\nA+V", "BEST:\nLA+A+V+\nremod"], fontsize=8.0)
     ax.set_ylim(-8.5, 6.2)
     ax.set_ylabel("Change in capillary pressure (mmHg)\n(NEGATIVE = safer lungs)")
-    ax.set_title("A. Group 2 (Left-Heart PH): Why Artery Pills Flood the Lungs")
+    ax.set_title("A. Group 2 PH: Capillary Pressure Shift Under Arterial Vasodilation")
     ax.legend(loc="lower left", fontsize=7.8)
     style_axes_clean(ax)
 
@@ -299,7 +299,7 @@ def main() -> None:
     ax.set_yticklabels(["No treatment", "Pure artery pill", "Unload LA only", "Balanced A+V", "BEST: LA + A+V + anti-remod"], fontsize=8.2)
     ax.set_xlim(0, 115)
     ax.set_xlabel("% of 5,000 virtual patients in high-edema danger zone")
-    ax.set_title("B. Group 2: Only Left-Heart Unloading + Balanced Flow Clears Danger")
+    ax.set_title("B. Group 2 PH: Left-Atrial Unloading and Balanced Arterial-Venous Therapy")
     ax.legend(loc="lower right", fontsize=8.2)
     style_axes_clean(ax)
 
@@ -324,7 +324,7 @@ def main() -> None:
             bbox=dict(boxstyle="round,pad=0.28", fc=PALETTE["red_soft"], ec=PALETTE["red"]))
     ax.set_xlabel("Change in lung-vessel resistance (% — left is better)")
     ax.set_ylabel("Change in blood oxygen (mmHg — up is better)")
-    ax.set_title("C. Group 3 (COPD / Scarring): 5,000 Virtual Lungs")
+    ax.set_title("C. Group 3 PH (COPD / ILD): Simulated Arterial Oxygenation (n = 5,000)")
     ax.legend(loc="lower right", fontsize=7.6)
     style_axes_clean(ax)
 
@@ -338,7 +338,7 @@ def main() -> None:
     ax.set_yticks(y)
     ax.set_yticklabels([f"{r['study']} {int(r['year'])} ({r['group']})" for _, r in oxy_s.iterrows()], fontsize=8.0)
     ax.set_xlabel("Oxygen change effect size (right = better, left = worse)")
-    ax.set_title("D. Real Published Trials: Mixed Results Confirm the V/Q Knife-Edge")
+    ax.set_title("D. Published Group 3 Trials: Oxygenation Trade-Offs (V/Q Matching)")
     style_axes_clean(ax)
 
     save_figure(fig, "wall5_group2_group3_simulator.png")

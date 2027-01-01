@@ -24,6 +24,7 @@ Outputs:
   - results/w8_3_1ns_md_saltbridge_stability.csv
 """
 from __future__ import annotations
+import os
 
 import math
 import time
@@ -37,8 +38,8 @@ import openmm as mm
 from openmm import app, unit
 from pdbfixer import PDBFixer
 
-PDB_DIR = Path("/Users/vii/Projects/bio/ph-positive-frontiers/structures/atomistic_md")
-OUT_DIR = Path("/Users/vii/Projects/bio/ph-positive-frontiers/results")
+PDB_DIR = Path(os.environ.get("PH_PDB_DIR", str(Path.home() / "Projects/bio/ph-positive-frontiers/structures/atomistic_md"))) if not (Path(__file__).resolve().parents[1] / "structures/atomistic_md").exists() else (Path(__file__).resolve().parents[1] / "structures/atomistic_md")
+OUT_DIR = Path(__file__).resolve().parents[1] / "results"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 KB_KCAL = 0.001987204259

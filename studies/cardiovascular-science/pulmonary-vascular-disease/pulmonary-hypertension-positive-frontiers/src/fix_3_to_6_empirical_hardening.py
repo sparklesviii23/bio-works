@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import os
 """
 FIXES 3, 4, 5, AND 6 — PURE EMPIRICAL STATISTICAL HARDENING:
   - FIX 3 (ASPIRE): Replaces leaky all-future walk_last with STRICT zero-leakage Landmarking
@@ -24,8 +25,8 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score, brier_score_loss
 from sklearn.preprocessing import StandardScaler
 
-RES = Path("/Users/vii/Projects/bio/ph-positive-frontiers/results")
-PH_AUDIT = Path("/Users/vii/Projects/bio/ph-audit")
+RES = Path(__file__).resolve().parents[1] / "results"
+PH_AUDIT = Path(os.environ.get("PH_AUDIT_DIR", str(Path.home() / "Projects/bio/ph-audit"))) if not (Path(__file__).resolve().parents[2] / "pulmonary-hypertension/cache").exists() else (Path(__file__).resolve().parents[2] / "pulmonary-hypertension")
 
 
 def fix_3_aspire_strict_landmarking():

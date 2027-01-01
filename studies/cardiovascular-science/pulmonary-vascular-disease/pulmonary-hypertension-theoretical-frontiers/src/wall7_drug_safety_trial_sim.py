@@ -243,7 +243,7 @@ def main() -> None:
     fig = plt.figure(figsize=(16.8, 10.8))
     gs = GridSpec(2, 2, figure=fig, hspace=0.40, wspace=0.48)
     fig.suptitle(
-        "Wall 7 — Building a Safer Drug, Predicting Bleeding & Testing Protocols Virtually First",
+        "Ligand-Trap Selectivity, Adaptive Dosing Schedules, and Ancestry-Stratified Safety",
         fontsize=15.3, fontweight="bold", color=PALETTE["navy"], y=0.98,
     )
     fig.text(
@@ -276,7 +276,7 @@ def main() -> None:
                 arrowprops=dict(arrowstyle="->", color="white", lw=1.2))
     ax.set_xlabel("Site 2 tweak strength (e.g., Pos 95 / outer rim)")
     ax.set_ylabel("Site 1 tweak strength (Pos 83, e.g., I83N)")
-    ax.set_title("A. Why 2 Small Tweaks Beat 1 (Dimers Multiply Selectivity!)")
+    ax.set_title("A. Bivalent Dimer Selectivity Scaling (One vs. Two Substitutions)")
     cbar = fig.colorbar(im, ax=ax, shrink=0.92)
     cbar.set_label("Apparent BMP9/10 sparing\n(log10 fold — 2.5 = 300×)", fontsize=8.3)
 
@@ -297,7 +297,7 @@ def main() -> None:
     ax.set_xticklabels(labels, fontsize=9.0)
     ax.set_ylim(0, 56)
     ax.set_ylabel("Patients affected (%)")
-    ax.set_title("B. Ground-Truth Check: Virtual Trial Matches Real Side Effects")
+    ax.set_title("B. Calibration Against Posted ZENITH Trial Adverse-Event Rates")
     ax.legend(loc="upper right", fontsize=7.6)
     style_axes_clean(ax)
 
@@ -316,7 +316,7 @@ def main() -> None:
     ax.set_xticklabels(short_p, fontsize=8.0)
     ax.set_ylim(0, 56)
     ax.set_ylabel("Patients (%)")
-    ax.set_title("C. Virtual Phase 3 Trial (10,000 Patients): Safety vs. Efficacy")
+    ax.set_title("C. Simulated 24-Month Trial (n = 10,000): Net Alive and Bleed-Free")
     ax.legend(loc="upper right", fontsize=7.6)
     style_axes_clean(ax)
 
@@ -333,7 +333,7 @@ def main() -> None:
     ax.set_yticklabels([s.split(" (")[0].replace("Upfront triple", "Triple") for s in d_ord["protocol"]], fontsize=8.5)
     ax.set_xlim(0, 125)
     ax.set_xlabel("% of patients doing well & staying on drug safely (24 mo)")
-    ax.set_title("D. Best Overall Winner Across All 4 Ancestry Groups")
+    ax.set_title("D. Stability Across Four Simulated Ancestry Groups")
     style_axes_clean(ax)
 
     save_figure(fig, "wall7_drug_safety_trial_simulator.png")

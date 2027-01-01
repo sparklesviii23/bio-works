@@ -192,7 +192,7 @@ def main() -> None:
     fig = plt.figure(figsize=(15.5, 10.6))
     gs = GridSpec(2, 2, figure=fig, hspace=0.38, wspace=0.28)
     fig.suptitle(
-        "Wall 4 — The Sex Paradox: Same Hormones, Opposite Effects in Lung vs. Right Heart",
+        "Sex-Stratified Incidence and Survival: Two-Compartment Hormone Metabolism Model",
         fontsize=15.5, fontweight="bold", color=PALETTE["navy"], y=0.98,
     )
     fig.text(
@@ -216,7 +216,7 @@ def main() -> None:
     ax.set_xticklabels(cats, fontsize=8.8)
     ax.set_ylim(0, 88)
     ax.set_ylabel("Percentage (%)")
-    ax.set_title("A. Real Paradox Matched: More Women Sick, More Men Die")
+    ax.set_title("A. Calibration Against ASPIRE Sex-Stratified Incidence and Mortality")
     ax.legend(loc="upper right", fontsize=8.4)
     style_axes_clean(ax)
 
@@ -251,7 +251,7 @@ def main() -> None:
     ax.set_xticklabels(short_names, fontsize=8.2)
     ax.set_ylim(0, 72)
     ax.set_ylabel("Percentage (%)")
-    ax.set_title("C. Opposite-Organ Trap: Blanket Blockers Hurt the Heart")
+    ax.set_title("C. Non-Selective Estrogen Blockade Removes Ventricular Protection")
     ax.legend(loc="lower left", fontsize=7.8)
     style_axes_clean(ax)
 
@@ -274,7 +274,7 @@ def main() -> None:
     ax.set_yticklabels(d2["intervention"], fontsize=8.2)
     ax.set_xlim(0, max(d2["total_deaths_per_10k"]) * 1.25)
     ax.set_xlabel("Total PH deaths per 10,000 adults over 5 yrs (LOWER = BETTER)")
-    ax.set_title("D. Smart Targeting Wins: Block Lung Danger, Keep Heart Shield")
+    ax.set_title("D. Selective CYP1B1 Inhibition With Preserved ER-beta Signaling")
     style_axes_clean(ax)
 
     save_figure(fig, "wall4_sex_paradox_simulator.png")

@@ -11,6 +11,7 @@ Outputs:
   - results/d8_cell_specific_pah_genetic_mr.csv
 """
 from __future__ import annotations
+import os
 
 import json
 import subprocess
@@ -18,13 +19,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-OUT = Path("/Users/vii/Projects/bio/ph-theoretical-lab/deep_frontiers")
+OUT = Path(__file__).resolve().parents[1]
 RES = OUT / "results"
 RES.mkdir(parents=True, exist_ok=True)
 
 # 1. Real single-cell specificity across 60,790 human nuclei
 genes_sc = ["PECAM1", "CDH5", "VWF", "KLF2", "BMPR2", "ACVRL1", "ENG", "ID1", "YAP1", "LOXL2", "TNNT2", "BIRC3", "CYP1B1", "ESR1", "ESR2"]
-files = sorted(Path("/Users/vii/Projects/bio/ph-audit/cache").glob("sn_*.parquet"))
+files = sorted((Path(os.environ.get("PH_AUDIT_DIR", str(Path.home() / "Projects/bio/ph-audit"))) / "cache").glob("sn_*.parquet"))
 df = pd.concat([pd.read_parquet(f, columns=["Names", "nCount_RNA"] + genes_sc) for f in files], ignore_index=True)
 nc = np.maximum(df["nCount_RNA"].values, 1.0)
 for g in genes_sc:
@@ -52,7 +53,7 @@ sc_df = pd.DataFrame(sc_rows).sort_values("EC_enrichment_vs_bulk", ascending=Fal
 sc_df.to_csv(RES / "d8_real_snrna_celltype_dilution.csv", index=False)
 
 # 2. Live OpenTargets v4 PAH (MONDO_0015924) joined with Q3 GTEx v11 SuSiE eQTLs
-q3 = pd.read_csv("/Users/vii/Projects/bio/ph-theoretical-lab/open_frontiers/results/q3_causal_shield_triage.csv")
+q3 = pd.read_csv(Path(__file__).resolve().parents[2] / "open_frontiers/results/q3_causal_shield_triage.csv")
 q_str = '{ disease(efoId: "MONDO_0015924") { associatedTargets(page: {index: 0, size: 1500}) { rows { target { approvedSymbol } score datatypeScores { id score } } } } }'
 ot_map = {}
 try:

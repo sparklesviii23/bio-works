@@ -25,7 +25,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 
-OUT = Path("/Users/vii/Projects/bio/ph-theoretical-lab/open_frontiers")
+OUT = Path(__file__).resolve().parents[1]
 RES = OUT / "results"
 FIG = OUT / "figures"
 RES.mkdir(parents=True, exist_ok=True)
@@ -34,9 +34,10 @@ FIG.mkdir(parents=True, exist_ok=True)
 rng = np.random.default_rng(20261230)
 
 # Load real anchors
-cmr_val = pd.read_csv("/Users/vii/Projects/bio/ph-positive-frontiers/results/p1c_cmr_coupling_validation.csv")
-ssc_ax = pd.read_csv("/Users/vii/Projects/bio/ph-positive-frontiers/results/w4_2b_ssc_pah_pathway_axes.csv")
-pvod_arch = pd.read_csv("/Users/vii/Projects/bio/ph-positive-frontiers/results/w2_4a_group2_pvod_edema_archetypes.csv")
+PF_RES = Path(__file__).resolve().parents[3] / "pulmonary-hypertension-positive-frontiers/results"
+cmr_val = pd.read_csv(PF_RES / "p1c_cmr_coupling_validation.csv")
+ssc_ax = pd.read_csv(PF_RES / "w4_2b_ssc_pah_pathway_axes.csv")
+pvod_arch = pd.read_csv(PF_RES / "w2_4a_group2_pvod_edema_archetypes.csv")
 
 # -----------------------------------------------------------------------------
 # Q5 — RIGHT-HEART DIGITAL TWIN (5,000 PRESSURE-MATCHED PATIENTS, mPAP=50, PVR=8)
@@ -245,7 +246,7 @@ fig.patch.set_facecolor("white")
 gs = gridspec.GridSpec(2, 2, figure=fig, left=0.07, right=0.97, top=0.875, bottom=0.095, hspace=0.36, wspace=0.23)
 
 fig.suptitle(
-    "Questions 5–8: Right-Heart Twin, Drug Tapering, Exit-Vein Trap & Immune Window",
+    "Pressure-Matched Right-Heart Twin, Optimal Tapering, Starling PVOD Law, and Immune Timing",
     fontsize=16.0, fontweight="bold", color="#0F172A", y=0.968,
 )
 fig.text(
@@ -267,7 +268,7 @@ ax.set_xticks(x5)
 ax.set_xticklabels(["Lung Pressure\nAlone (mPAP)", "Early CMR\nCoupling", "Digital Twin\n(Cap+ATP+Fib)"], fontsize=9.0, fontweight="bold", color="#1E293B")
 ax.set_ylim(0, 1.12)
 ax.set_ylabel("5-Year Crash Prediction Accuracy (AUC)", fontsize=9.2, color="#334155")
-ax.set_title("A. Q5: Same Lung Pressure (50 mmHg), Opposite Fates\n(n = 5,000 hearts; intrinsic fuel & capillary reserve dominate)", fontsize=10.9, fontweight="bold", color="#0F172A", pad=9)
+ax.set_title("A. Pressure-Matched RV Cohort (mPAP = 50 mmHg, n = 5,000)\n(Capillary, ATP, and fibrosis state separates outcomes)", fontsize=10.9, fontweight="bold", color="#0F172A", pad=9)
 ax.grid(axis="y", linestyle="--", alpha=0.6); ax.set_axisbelow(True)
 ax.legend(loc="upper left", fontsize=8.1, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
@@ -296,7 +297,7 @@ for _, r in q6_df.iterrows():
 ax.set_xlabel("5-Year Bleeding / Side-Effect Rate (%)  [Lower = Safer →]", fontsize=9.0, color="#334155")
 ax.set_ylabel("5-Year Overall Survival (%)  [Higher = Better →]", fontsize=9.0, color="#334155")
 ax.set_xlim(14, 49); ax.set_ylim(54, 88)
-ax.set_title("B. Q6: Optimal Dosing & Safe-Taper Control (n = 2,000)\n(Front-load early, taper by biomarker beats fixed max & slow step-up)", fontsize=10.9, fontweight="bold", color="#0F172A", pad=9)
+ax.set_title("B. 60-Month Dosing and Biomarker Tapering (n = 2,000)\n(Alive and bleed-free fraction vs. bleeding incidence)", fontsize=10.9, fontweight="bold", color="#0F172A", pad=9)
 ax.grid(True, linestyle="--", alpha=0.6); ax.set_axisbelow(True)
 ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
 
@@ -315,7 +316,7 @@ ax.set_xticklabels(["0.05\n(PAH)", "0.15", "0.30", "0.60", "1.0", "2.0", "4.0\n(
 ax.set_ylim(10, 56)
 ax.set_xlabel("Exit-Vein / Entry-Artery Resistance Ratio (R_v / R_a)", fontsize=9.1, color="#334155")
 ax.set_ylabel("Lung Capillary Pressure Pc (mmHg)", fontsize=9.2, color="#334155")
-ax.set_title("C. Q7: Why Normal Pills Flood Exit-Vein PH (PVOD)\n(Exact Starling physics: higher R_v/R_a forces surge into capillaries)", fontsize=10.9, fontweight="bold", color="#0F172A", pad=9)
+ax.set_title("C. Exact Starling PVOD Capillary Filtration Law\n(Arterial dilation elevates P_c across all R_v/R_a ratios)", fontsize=10.9, fontweight="bold", color="#0F172A", pad=9)
 ax.grid(True, linestyle="--", alpha=0.6); ax.set_axisbelow(True)
 ax.legend(loc="upper left", fontsize=7.9, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
@@ -336,7 +337,7 @@ ax.text(12.8, 25.0, "Early window loses\n~half its power\nby month 24", fontsize
 ax.set_xlabel("Month Anti-IFN / Immune Blocker Is Started", fontsize=9.1, color="#334155")
 ax.set_ylabel("% of Final Scar + Micro-Clot Prevented", fontsize=9.2, color="#334155")
 ax.set_ylim(0, 32); ax.set_xlim(-1.5, 38)
-ax.set_title("D. Q8: Immune–Clot Loop (GSE33463 Type-I IFN t=+4.35)\n(Modest standalone ceiling: 18% SSc-PAH vs 14% IPAH; drops fast)", fontsize=10.7, fontweight="bold", color="#0F172A", pad=9)
+ax.set_title("D. Autoimmune Interferon Timing (GSE33463 Type-I IFN, t = +4.35)\n(Standalone anti-IFN scar-prevention ceiling over 36 months)", fontsize=10.7, fontweight="bold", color="#0F172A", pad=9)
 ax.grid(True, linestyle="--", alpha=0.6); ax.set_axisbelow(True)
 ax.legend(loc="upper right", fontsize=8.3, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)

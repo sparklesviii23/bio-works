@@ -2,7 +2,7 @@
 
 [Bio Works](../../../../README.md#study-index)　✦　[Run the checks](#verification)　✦　[Credit and reuse](#credit-and-reuse)
 
-**[Research paper · 186 pages](output/pdf/PH-Research.pdf)**　 /　 **[Methods · 17 pages](output/pdf/PH-Methods.pdf)**　 /　 [40 questions](results/topics.csv)　 /　 [481 claims](results/claims.csv)
+**[Research paper · 187 pages](output/pdf/PH-Research.pdf)**　 /　 **[Methods · 17 pages](output/pdf/PH-Methods.pdf)**　 /　 [40 questions](results/topics.csv)　 /　 [481 claims](results/claims.csv)
 
 **How much work does the right side of the heart do to move blood through the lungs?** Two pressure records can have the same average and very different pulses. The paper asks what can be learned from the average, what requires the full pressure trace and how well the models fit recorded measurements.
 
@@ -98,7 +98,7 @@ Matching files establish repeatability for those inputs. Independent biological 
 
 ## Complete RNA and formal proof updates
 
-All 142 of 142 raw small-RNA files are now processed in [mirna_whole_orientation.csv](results/mirna_whole_orientation.csv) and [mirna_whole_tests.csv](results/mirna_whole_tests.csv).
+All 142 of 142 raw small-RNA files are processed in [mirna_whole_orientation.csv](results/mirna_whole_orientation.csv) and [mirna_whole_tests.csv](results/mirna_whole_tests.csv), with all 142/142 intermediate JSON records exposed in `derived/whole/` and `derived/first_check/` (summing identically to `2,111,389,468` reads, `68,509,749` prefix reads, `20,695` `miR-550a-3p`, and `0` `miR-550b-2-5p`).
 The sequence `hsa-miR-550a-3p` matches 20,695 exact starts while `hsa-miR-550b-2-5p` matches zero (`p = 0.00012` per total reads; `p = 0.00008` per panel reads; `supplied_minus_whole` `p = 0.352`).
 All 154 proof claims across the 38 proof-bearing topics are also formalized with zero `sorry` and zero custom axioms in [PH_AllProofs.lean](formal/PH_AllProofs.lean) (see [claim_theorem_map.csv](formal/claim_theorem_map.csv)).
 

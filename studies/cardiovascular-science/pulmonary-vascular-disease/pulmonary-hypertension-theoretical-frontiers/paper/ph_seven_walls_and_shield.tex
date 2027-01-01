@@ -22,7 +22,7 @@
 \definecolor{warnbar}{HTML}{C2410C}
 
 \hypersetup{
-  pdftitle={Pulmonary hypertension: multi-scale models of vascular remodeling, right-heart failure, Group 2/3 and PVOD hemodynamics, and nine-cohort BMPR2 modifier discovery},
+  pdftitle={Pulmonary hypertension: multi-scale models of vascular remodeling, right-heart failure, Group 2/3 and PVOD hemodynamics, and seven-dataset BMPR2 modifier analysis},
   pdfauthor={Pomirleanu Vlad-Andrei},
   pdfsubject={Pulmonary hypertension, mechanistic simulation, BMPR2 penetrance, sex paradox, Group 2 and Group 3 PH, PVOD, Lean 4},
   pdfkeywords={pulmonary hypertension, BMPR2, right ventricle, sex paradox, PVOD, sotatercept, Lean 4}
@@ -51,7 +51,7 @@
 \newcommand{\code}[1]{\texttt{\small #1}}
 \emergencystretch=2em
 
-\title{\textbf{\color{ink}Pulmonary Hypertension: Multi-Scale Models of Vascular Remodeling, Right-Heart Failure, Group~2/3 and \code{PVOD} Hemodynamics, and Nine-Cohort \textit{BMPR2} Modifier Discovery}}
+\title{\textbf{\color{ink}Pulmonary Hypertension: Multi-Scale Models of Vascular Remodeling, Right-Heart Failure, Group~2/3 and \code{PVOD} Hemodynamics, and Seven-Dataset \textit{BMPR2} Modifier Analysis}}
 \author{Pomirleanu Vlad-Andrei\thanks{Computational theoretical study anchored to public human archives, posted clinical trial data, and formal Lean~4 proofs. No wet-lab or clinical trial results are claimed. Nothing in this paper is medical advice.}}
 \date{}
 
@@ -60,16 +60,16 @@
 
 \begin{abstract}
 Seven major clinical and biological questions limit treatment of pulmonary hypertension: permanent vessel scarring, right-ventricular failure, incomplete \code{BMPR2} penetrance, sex-stratified mortality differences, left-heart and chronic-lung-disease pulmonary hypertension, delayed diagnosis with pulmonary veno-occlusive disease (\code{PVOD}) overlap, and ligand-trap bleeding risk.
-This paper investigates all seven mechanisms using parameterized simulators anchored to public human datasets, posted trial tables, and seven main Lean~4 theorems.
-Every parameter carries an explicit provenance tag.
+This paper investigates all seven mechanisms using parameterized simulators anchored to public human datasets, posted trial tables, and eight main Lean~4 theorems (including correlated Stouffer variance inflation).
+Every parameter carries an explicit provenance tag, and findings are grouped under a four-tier epistemic hierarchy separating deductive model laws, computational simulation behavior, human observational associations, and unproven causal or clinical proof.
 An automated 24-check self-audit passes with zero failures.
 
 The models identify clear structural trade-offs.
 First, single drugs achieve $0.0\%$ near-cure in stiff scarred vessels, whereas a three-step order (unlock scar, clear cells, regrow branches) lowers resistance by $75\%$.
 Second, a three-target right-heart regimen gains $+7.4$ ejection-fraction points at fixed pressure and $+12.1$ points with moderate unloading.
-Third, a nine-cohort cross-study analysis of $16{,}006$ human genes finds significant concordance ($630$ observed versus $552.8$ null hits, $p = 0.0005$).
-The genes \code{PDE8A} and \code{LTBP1} rise in affected samples in all nine cohorts, while \code{TMEM38A}, \code{TSPAN7}, \code{GJA4}, \code{RIMKLA}, and \code{TNNT2} remain higher in healthy samples.
-An older small-sample candidate, \code{BIRC3}, fails validation across cohorts.
+Third, a re-engineered cross-study analysis of $16{,}006$ human genes collapses \code{GSE256539} regions to donor means ($5$ control vs.\ $11$ IPAH donors, removing $1.24\times$ median $|Z|$ inflation), pairs \code{GSE79613} within $3$ independent families, enforces one contrast per independent dataset ($7$ datasets, $0$ shared controls), and applies a $9\times 9$ covariance matrix $\Sigma$ ($\text{VIF} = 1.276$, $\sqrt{9} = 3.00 \to 3.39$) for split contrasts.
+Under these corrections, global carrier-to-tissue permutation enrichment dissolves ($723$ observed vs.\ $726.6$ null hits, $1.00\times$, $p = 0.5747$), and zero genes pass standalone carrier FDR ($q_{\mathrm{carriers}} < 0.05$; $80\%$ MDES $d = 1.62$--$2.14$).
+A total of $189$ genes reach nominal carrier concordance alongside independent-5 FDR (including \code{TM7SF2} and \code{ITSN1}), whereas \code{PDE8A} ($p_{\mathrm{carriers}} = 0.061$, $q_{\mathrm{indep,7}} = 3.0{\times}10^{-8}$) and \code{LTBP1} ($p_{\mathrm{carriers}} = 0.304$, $q_{\mathrm{indep,7}} = 2.0{\times}10^{-4}$) represent multi-tissue PAH remodeling associations whose causal role in incomplete \code{BMPR2} penetrance remains unestablished.
 These models clarify mechanisms and prioritize inexpensive wet-lab tests.
 They do not establish cures in living patients.
 \end{abstract}
@@ -295,7 +295,7 @@ A hypothetical $\ge 300\times$ two-site selective trap lowers epistaxis from $48
 \toprule
 Order & Experiment & Cost band & What it tests or falsifies \\
 \midrule
-1 & SPR binding plate on \code{ActRIIA} variants & \$10k--\$25k & Measures real \code{Activin A / BMP9 / BMP10} affinity \\
+1 & SPR assay (\code{WT}, \code{I83N}, \code{I83N+Y51S}, \code{Follistatin}) & \$10k--\$25k & Measures real \code{Activin A / BMP9 / BMP10} affinity \\
 2 & Human EC \code{pSMAD1/5/8} vs.\ \code{pSMAD2/3} dish & \$15k--\$35k & Verifies protective signaling stays active \\
 3 & Human heart-cell / thin-slice 3-target test & \$30k--\$75k & Tests fixed-pressure synergy before animals \\
 4 & Stiff-gel vs.\ soft-gel sequential vessel assay & \$25k--\$60k & Tests whether unlock-first order clears cells \\
@@ -305,35 +305,43 @@ Order & Experiment & Cost band & What it tests or falsifies \\
 \end{table}
 
 % ==============================================================================
-\section{Nine-Cohort Human \code{BMPR2} Modifier Discovery}
+\section{Seven-Independent-Dataset Human \code{BMPR2} Modifier Analysis}
 % ==============================================================================
 
 \plainbox{
-Instead of guessing protective genes from one small family study, this analysis integrates 16{,}006 genes across nine real human lung, vessel, and heart cohorts.
-Two genes shift in the disease direction in all nine studies, while an older candidate fails under broader testing.
+An earlier unadjusted nine-comparison scan treated multiple tissue regions from the same lung as separate patients and counted shared control groups twice.
+Re-engineering the analysis to average each donor once, pair each family once, and account for shared-control covariance removes artificial inflation.
+The data reveal strong multi-tissue disease-remodeling signals, but direct evidence in healthy gene carriers remains too small to prove any single gene causes incomplete penetrance.
 }
 
-Cross-cohort Stouffer integration spans \code{GSE79613} (iPSC-EC carriers), \code{GSE10767} (B-cell carriers), \code{GSE117261} (FPAH and IPAH), \code{GSE113439} (PAH lung), \code{GSE256539} (plexiform and obliterative lesions), \code{GSE240921} (RV), and \code{GSE345645} (RV).
-Against $2{,}000$ gene-label permutations, $630$ strong concordant genes appear versus $552.8$ expected by chance ($1.14\times$ enrichment, $p = 0.0005$).
+The re-engineered pipeline integrates seven strictly independent GEO datasets (\code{GSE79613} paired across $3$ independent families after averaging \code{Fam1}'s three HPAH lines; \code{GSE10767}, $3$ unaffected carriers vs.\ $4$ PAH B-cell donors; \code{GSE117261}, $25$ control vs.\ $37$ combined FPAH+IPAH lungs; \code{GSE113439}, $11$ control vs.\ $14$ PAH lungs; \code{GSE256539}, collapsed from $36/39/37$ GeoMx ROIs to $5$ control vs.\ $11$ IPAH lung donors; \code{GSE240921}, $13$ compensated vs.\ $14$ failing RVs; and \code{GSE345645}, $78$ pRV vs.\ $35$ RVF RVs).
+Collapsing \code{GSE256539} ROIs to donors reduces median $|Z|$ from $1.17$ to $0.95$ ($1.24\times$ inflation removed).
+For the split nine-contrast view (\code{L1}/\code{L2} sharing $25$ controls; \code{V1}/\code{V2} sharing $5$ control and $11$ IPAH donors), a $9\times 9$ correlation matrix $\Sigma$ ($\rho_{L1,L2} = 0.557$, $\rho_{V1,V2} = 0.688$) yields $\text{VIF} = 1.276$ ($\sqrt{9} = 3.000 \to \sqrt{\mathbf{1}^T \Sigma \mathbf{1}} = 3.389$).
+
+Under the strict seven-independent-dataset test, $2{,}000$ permutations yield $723$ concordant hits versus $726.6$ expected by chance ($1.00\times$, $p = 0.5747$), replacing the earlier inflated $p = 0.0005$ result.
+Direct carrier cohorts remain severely underpowered ($0$ genes pass $q_{\mathrm{carriers}} < 0.05$; $80\%$ MDES $d = 1.62$ for \code{GSE79613} and $2.14$ for \code{GSE10767}).
+Accordingly, results separate into Tier~1 ($189$ genes with nominal $p_{\mathrm{carriers}} < 0.05$ and independent-5 $q < 0.05$) versus Tier~2 ($1{,}616$ multi-tissue PAH associations with matching carrier sign but $p_{\mathrm{carriers}} \ge 0.05$).
 
 \begin{table}[H]
 \centering
-\small
-\caption{Top protective modifier candidates ($+Z$), top vulnerability drivers ($-Z$), and classic candidate audit across nine cohorts.}
-\begin{tabularx}{\textwidth}{l r r r l X}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Donor-level, covariance-adjusted audit across $7$ independent datasets and $9$ contrasts ($16{,}006$ genes).}
+\begin{tabularx}{\textwidth}{l r r r r r r X}
 \toprule
-Gene & $Z_{\mathrm{carr}}$ & $Z_{\mathrm{meta,9}}$ & $q_{\mathrm{meta,9}}$ & Role & OpenTargets drug / honest note \\
+Gene & $Z_{\mathrm{carr}}$ & $p_{\mathrm{carr}}$ & $Z_{\mathrm{indep,7}}$ & $q_{\mathrm{indep,7}}$ & $Z_{\mathrm{cov,9}}$ & $q_{\mathrm{cov,9}}$ & Evidence tier / honest note \\
 \midrule
-\code{TMEM38A} & $+0.83$ & $+5.36$ & $2.3{\times}10^{-5}$ & Modifier (7/7) & No drug posted; calcium-channel helper \\
-\code{TSPAN7} & $+1.17$ & $+5.24$ & $3.4{\times}10^{-5}$ & Modifier (8/9) & High LoF constraint ($o/e = 0.057$) \\
-\code{TNNT2} & $+1.00$ & $+4.61$ & $3.5{\times}10^{-4}$ & Modifier (7/7) & Levosimendan (Phase~4) \\
-\code{GJA4} & $+1.08$ & $+4.57$ & $3.8{\times}10^{-4}$ & Modifier (7/9) & Connexin-37 vessel communication \\
-\code{RIMKLA} & $+0.88$ & $+4.57$ & $3.8{\times}10^{-4}$ & Modifier (7/7) & Re-discovered independently \\
-\code{PDE8A} & $-1.22$ & $-6.69$ & $1.0{\times}10^{-7}$ & Driver (9/9) & Dipyridamole, pentoxifylline, flavoxate \\
-\code{LTBP1} & $-1.14$ & $-6.46$ & $1.9{\times}10^{-7}$ & Driver (9/9) & Matrix TGF-$\beta$ tether (shared across scarring \& dosing) \\
-\code{XAF1} & $-1.14$ & $-6.46$ & $1.9{\times}10^{-7}$ & Driver (9/9) & Apoptosis / interferon axis \\
-\code{HBA2} & $-2.03$ & $-7.05$ & $2.9{\times}10^{-8}$ & Caveat & Likely RBC / hypoxia lung signal \\
-\code{BIRC3} & $+0.14$ & $-2.38$ & $0.087$ & Failed & Opposite sign in 6 of 9 cohorts \\
+\code{TM7SF2} & $+2.65$ & $0.008$ & $+5.01$ & $2.0{\times}10^{-4}$ & $+4.85$ & $5.4{\times}10^{-4}$ & Tier~1 (nominal carrier + indep-5 FDR) \\
+\code{ITSN1} & $-2.27$ & $0.023$ & $-5.59$ & $3.6{\times}10^{-5}$ & $-4.92$ & $4.5{\times}10^{-4}$ & Tier~1 (nominal carrier + indep-5 FDR) \\
+\code{FUZ} & $+2.10$ & $0.036$ & $+4.12$ & $2.2{\times}10^{-3}$ & $+3.76$ & $8.1{\times}10^{-3}$ & Tier~1 (nominal carrier + indep-5 FDR) \\
+\code{S100A6} & $+2.19$ & $0.029$ & $+4.10$ & $2.2{\times}10^{-3}$ & $+3.56$ & $1.2{\times}10^{-2}$ & Tier~1 (nominal carrier + indep-5 FDR) \\
+\code{TARS2} & $+2.35$ & $0.019$ & $+3.99$ & $3.0{\times}10^{-3}$ & $+3.75$ & $8.1{\times}10^{-3}$ & Tier~1 (nominal carrier + indep-5 FDR) \\
+\code{PDE8A} & $-1.88$ & $0.061$ & $-7.04$ & $3.0{\times}10^{-8}$ & $-6.61$ & $6.0{\times}10^{-7}$ & Tier~2 (multi-tissue assoc.; penetrance unproven) \\
+\code{LTBP1} & $-1.03$ & $0.304$ & $-5.04$ & $2.0{\times}10^{-4}$ & $-5.47$ & $8.0{\times}10^{-5}$ & Tier~2 (multi-tissue assoc.; penetrance unproven) \\
+\code{SNAP25} & $-1.87$ & $0.061$ & $-5.79$ & $2.8{\times}10^{-5}$ & $-5.87$ & $1.8{\times}10^{-5}$ & Tier~2 (MR null in \code{GCST007228}) \\
+\code{CA4} & $-0.78$ & $0.438$ & $+4.12$ & $2.2{\times}10^{-3}$ & $+4.10$ & $3.6{\times}10^{-3}$ & Tier~2 (endothelial remodeling loss) \\
+\code{ID1} & $-0.10$ & $0.921$ & $+2.97$ & $3.0{\times}10^{-2}$ & $+2.95$ & $4.3{\times}10^{-2}$ & Tier~2 (canonical BMP target) \\
+\code{BIRC3} & $+0.06$ & $0.954$ & $-2.65$ & $5.8{\times}10^{-2}$ & $-2.29$ & $1.36{\times}10^{-1}$ & Failed / inconsistent \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -341,16 +349,32 @@ Gene & $Z_{\mathrm{carr}}$ & $Z_{\mathrm{meta,9}}$ & $q_{\mathrm{meta,9}}$ & Rol
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{../figures/bmpr2_shield_discovery.png}
-\caption{Nine-cohort human \code{BMPR2} incomplete-penetrance modifier and vulnerability-driver analysis across $16{,}006$ genes ($2{,}000$ permutations, $p = 0.0005$).}
+\caption{Donor-level, $\Sigma$-adjusted seven-independent-dataset \code{BMPR2} modifier analysis across $16{,}006$ genes, explicitly separating direct carrier power from multi-tissue PAH remodeling association (indep-7 permutation $p = 0.5747$).}
 \end{figure}
 
 \limitbox{
-Cross-cohort gene correlation cannot distinguish true upstream cause from downstream disease response.
-The OpenTargets drugs listed for \code{PDE8A} and \code{TNNT2} are repurposing leads for cell testing, not proven pulmonary hypertension therapies.
-The hemoglobin gene \code{HBA2} is explicitly flagged as a probable red-blood-cell or hypoxia signal.
+Global concordance enrichment vanishes once pseudoreplication and shared controls are removed ($p = 0.5747$).
+Neither \code{PDE8A} ($p_{\mathrm{carriers}} = 0.061$) nor \code{LTBP1} ($p_{\mathrm{carriers}} = 0.304$) achieves nominal significance in direct carrier comparisons; their combined statistics are driven primarily by non-carrier lung, vessel, and RV cohorts.
+Their causal contribution to incomplete \code{BMPR2} penetrance therefore remains unestablished.
+Larger unaffected-versus-affected carrier family WGS/RNA cohorts are required to test penetrance causality.
 }
 
 % ==============================================================================
+\section{External Disjoint Replication, Random-Effects Heterogeneity, and Penetrance Calibration}
+
+Three independent follow-up audits tested the robustness of the donor-level modifier rankings, the human penetrance curve, and public dataset independence:
+\begin{itemize}
+  \item \emph{Random-effects heterogeneity (7 independent datasets):} DerSimonian--Laird modeling yields low-to-moderate heterogeneity for \code{SNAP25} ($I^2 = 0\%$, $Z_{\mathrm{RE}} = -5.44$, $p = 5.3 \times 10^{-8}$), \code{PDE8A} ($I^2 = 33.3\%$, $Z_{\mathrm{RE}} = -4.95$, $p = 7.5 \times 10^{-7}$), \code{TM7SF2} ($I^2 = 34.6\%$, $Z_{\mathrm{RE}} = +3.79$, $p = 1.5 \times 10^{-4}$), and \code{TARS2} ($I^2 = 31.3\%$), but high heterogeneity for \code{PRX} ($I^2 = 78\%$), \code{CA4} ($I^2 = 81\%$), \code{BIRC3} ($I^2 = 79\%$), \code{SOX17} ($I^2 = 75\%$), and \code{ACVRL1} ($I^2 = 81\%$).
+  \item \emph{Strictly disjoint external replication (\code{GSE254617}, $n = 80$ new PHBI donors):} After excluding $68$ exact \code{PHBI\_\#\#\#} donors shared with \code{GSE117261} (and documenting $22/23$ exact sample duplication between \code{GSE113439} and \code{GSE53408}, $r = 0.99917\text{--}0.99933$), cross-platform genome-wide concordance with \code{GSE117261} remains strong ($r = +0.600$). Sex- and batch-adjusted tests replicate \code{ASPN} ($p_{\mathrm{adj}} = 2.3 \times 10^{-14}$), \code{ANGPT2} ($8.6 \times 10^{-9}$), \code{SNAP25} ($4.3 \times 10^{-7}$), \code{LTBP1} ($1.0 \times 10^{-5}$; \code{PVOD} $p = 0.006$), \code{TMEM38A} ($4.6 \times 10^{-5}$), \code{EDN1} ($6.0 \times 10^{-5}$), \code{NOX4} ($3.2 \times 10^{-4}$), \code{PRX} ($6.7 \times 10^{-4}$), \code{ITSN1} ($1.1 \times 10^{-3}$; \code{PVOD} $p = 0.0049$), \code{CA4} ($0.014$), \code{PDE8A} ($0.024$; \code{PVOD} $p = 9.0 \times 10^{-6}$), and \code{TM7SF2} ($0.037$), while \code{FUZ} ($0.99$), \code{TARS2} ($0.18$), \code{BIRC3} ($0.39$), \code{BMPR2} ($0.24$), \code{SOX17} ($0.73$), and \code{OSMR} ($0.97$) fail to replicate.
+  \item \emph{Empirical \code{BMPR2} cure-fraction curve and ClinGen v2.0.0:} Fitting sex-stratified Weibull cure-fraction curves to published lifetime penetrance anchors (\code{Larkin~2012}, \code{Evans~2016}) gives female $\pi = 0.414$, male $\pi = 0.138$, $\lambda = 40.3$\,yr, and $k = 2.66$ ($3.00\times$ sex ratio). The official ClinGen PH VCEP \code{BMPR2} v2.0.0 specification (\code{Zenodo~21434642}, approved \code{2026-01-30}) contains $28$ active ACMG/AMP criterion codes ($78$ rule mentions).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/v5_external_disjoint_replication_and_heterogeneity.png}
+\caption{DerSimonian--Laird random-effects heterogeneity ($I^2$), zero-overlap out-of-sample lung signature AUC, cross-cohort $t$-statistic concordance (exposing the $22/23$ \code{GSE113439}/\code{GSE53408} duplication), and live human EC hemodynamic stress (\code{GSE303084}, $n = 72$).}
+\end{figure}
+
 \section{Formal Verification and Closing Boundary}
 % ==============================================================================
 
@@ -359,8 +383,8 @@ Every core inequality underlying the seven mechanistic models was written into L
 If even one algebraic step failed, the compiler would refuse to finish.
 }
 
-\code{formal/PHTheoreticalLaws.lean} compiles cleanly in Lean~4 (\code{v4.36.0}) with zero errors, zero warnings, zero \code{sorry} placeholders, and zero custom axioms (seven main domain laws plus ordered-field helper lemmas).
-These proofs verify internal mathematical consistency of the conditional models.
-They do not replace biological measurements in real cells, real binding plates, or real patient trials.
+\code{formal/PHTheoreticalLaws.lean} compiles cleanly in Lean~4 (\code{v4.36.0}) with zero errors, zero warnings, zero \code{sorry} placeholders, and zero custom axioms (nine main domain laws, including \code{correlated\_stouffer\_variance\_inflation} and \code{random\_effects\_heterogeneity\_widens\_variance}, plus ordered-field helper lemmas; $25$ total declarations).
+These proofs certify deductive consistency of the stated mathematical propositions.
+They do not establish empirical biological existence, instrument validity, or patient outcomes.
 
 \end{document}

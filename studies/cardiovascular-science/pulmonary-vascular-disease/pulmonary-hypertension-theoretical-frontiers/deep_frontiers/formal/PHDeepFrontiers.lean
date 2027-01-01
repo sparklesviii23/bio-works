@@ -1,6 +1,12 @@
 /-
-  PHDeepFrontiers.lean — 8 Machine-Verified Laws for the 8 Deeper PH Theoretical Frontiers (D1–D8)
+  PHDeepFrontiers.lean — 10 Machine-Verified Laws for Deeper PH Theoretical Models
   Zero-dependency Lean 4 (no Mathlib, compiles in <1s).
+
+  Epistemic Scope:
+    Each theorem certifies a deductive mathematical consequence of the stated
+    model hypotheses over any strictly ordered field K (including R and Q).
+    Formal verification proves logical soundness of the derivation — NOT
+    empirical biological truth, causal instrument validity, or clinical efficacy.
 -/
 
 namespace PHDeepFrontiers
@@ -106,5 +112,23 @@ theorem d8_celltype_dilution_attenuates_bulk_signal
     (hd : F.zero <' d) (hf : f <' F.one) :
     (f ⊗ d) <' (F.one ⊗ d) :=
   F.mul_lt_mul_of_pos_right d hd hf
+
+/-- B1: Weak-Instrument Variance Inflation in Two-Sample MR.
+    For outcome variance v_o > 0 and instrument strengths 0 < F_weak < F_strong,
+    the Wald-ratio MR variance proxy v_o / F strictly decreases with stronger instruments. -/
+theorem b1_wald_mr_variance_scales_with_inv_f
+    (v_o F_weak F_strong : α)
+    (hv : F.zero <' v_o) (hw : F.zero <' F_weak) (hF : F_weak <' F_strong) :
+    (v_o ⊘ F_strong) <' (v_o ⊘ F_weak) :=
+  F.div_lt_div_of_pos_left hv hw hF
+
+/-- B4: Follistatin Wrist-Domain Selectivity Margin.
+    When Activin A interaction energy is strictly more favorable (more negative)
+    than BMP9 or BMP10 (E_ActA < E_BMP), the selectivity margin E_BMP - E_ActA is positive. -/
+theorem b4_follistatin_wrist_selectivity_margin
+    (E_ActA E_BMP : α)
+    (h : E_ActA <' E_BMP) :
+    F.zero <' (E_BMP ⊖ E_ActA) :=
+  F.sub_pos_of_lt h
 
 end PHDeepFrontiers

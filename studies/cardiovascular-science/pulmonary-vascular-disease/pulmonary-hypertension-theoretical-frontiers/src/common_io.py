@@ -2,6 +2,7 @@
 for the Pulmonary Hypertension Theoretical & In-Silico Research Laboratory.
 """
 from __future__ import annotations
+import os
 
 import gzip
 import sqlite3
@@ -16,15 +17,15 @@ import numpy as np
 import pandas as pd
 
 # Read-only upstream roots (NEVER write to these!)
-PH_AUDIT = Path("/Users/vii/Projects/bio/ph-audit")
+PH_AUDIT = Path(os.environ.get("PH_AUDIT_DIR", str(Path.home() / "Projects/bio/ph-audit")))
 GEO_DIR = PH_AUDIT / "cache" / "geo"
 CACHE_DIR = PH_AUDIT / "cache"
 PH_AUDIT_RES = PH_AUDIT / "results"
-FRONTIERS_RES = Path("/Users/vii/Projects/bio/ph-positive-frontiers/results")
-FRONTIERS_STRUCT = Path("/Users/vii/Projects/bio/ph-positive-frontiers/structures/atomistic_md")
+FRONTIERS_RES = Path(__file__).resolve().parents[2] / "pulmonary-hypertension-positive-frontiers/results" if (Path(__file__).resolve().parents[2] / "pulmonary-hypertension-positive-frontiers/results").exists() else (Path.home() / "Projects/bio/ph-positive-frontiers/results")
+FRONTIERS_STRUCT = Path(os.environ.get("PH_PDB_DIR", str(Path.home() / "Projects/bio/ph-positive-frontiers/structures/atomistic_md")))
 
 # Lab output roots
-LAB_ROOT = Path("/Users/vii/Projects/bio/ph-theoretical-lab")
+LAB_ROOT = Path(__file__).resolve().parents[1]
 RESULTS_DIR = LAB_ROOT / "results"
 FIGURES_DIR = LAB_ROOT / "figures"
 FORMAL_DIR = LAB_ROOT / "formal"

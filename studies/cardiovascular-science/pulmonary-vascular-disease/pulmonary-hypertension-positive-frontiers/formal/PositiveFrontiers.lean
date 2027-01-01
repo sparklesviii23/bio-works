@@ -964,5 +964,78 @@ theorem bidirectional_fep_hysteresis_identity
       OrderedField.add_comm (-dg_true) dg_true, OrderedField.add_neg,
       OrderedField.zero_add, ← OrderedField.sub_eq]
 
+-- ============================================================================
+-- THEOREM 27 (B2): Multi-Cohort Stouffer Variance Contraction
+-- ============================================================================
+/-- Adding independent RV validation cohorts (0 < k_old < k_new) strictly contracts
+    the mean-effect variance v / k when v > 0. -/
+theorem stouffer_meta_variance_contraction
+    (v k_old k_new : K) (hv : 𝟎 < v) (ho : 𝟎 < k_old) (hk : k_old < k_new) :
+    v / k_new < v / k_old := by
+  have hn : 𝟎 < k_new := OrderedField.lt_of_lt_of_le ho (OrderedField.le_of_lt hk)
+  rw [OrderedField.div_lt_iff hn, div_mul_eq v k_old k_new (OrderedField.ne_of_gt ho),
+      OrderedField.lt_div_iff ho]
+  exact OrderedField.mul_lt_mul_of_pos_left hv hk
+
+-- ============================================================================
+-- THEOREM 28 (B3): Staged Polar-to-Polar BAR Cycle Closure
+-- ============================================================================
+/-- In a 3-stage alchemical schedule (discharge qA, soft-core LJ swap, recharge qB),
+    total bidirectional hysteresis equals the exact sum of the three stage residuals;
+    when each stage closes (f_i + r_i = 0), total hysteresis vanishes exactly. -/
+theorem staged_bar_total_cycle_closure
+    (f1 f2 f3 r1 r2 r3 : K) :
+    (f1 + f2 + f3) + (r1 + r2 + r3) = (f1 + r1) + (f2 + r2) + (f3 + r3) := by
+  have swap4 : ∀ a b c d : K, (a + b) + (c + d) = (a + c) + (b + d) := by
+    intro a b c d
+    rw [OrderedField.add_assoc a b (c + d),
+        ← OrderedField.add_assoc b c d,
+        OrderedField.add_comm b c,
+        OrderedField.add_assoc c b d,
+        ← OrderedField.add_assoc a c (b + d)]
+  calc (f1 + f2 + f3) + (r1 + r2 + r3)
+      = ((f1 + f2) + (r1 + r2)) + (f3 + r3) := swap4 (f1 + f2) f3 (r1 + r2) r3
+    _ = ((f1 + r1) + (f2 + r2)) + (f3 + r3) := by rw [swap4 f1 f2 r1 r2]
+
+-- ============================================================================
+-- THEOREM 29 (B5): Explicit-Solvent Misfolding vs. Catalytic Stability Separation
+-- ============================================================================
+/-- When a destabilizing misfolding variant crosses a structural disruption threshold
+    (d_cat < d_crit < d_misfold), the destabilizing disruption strictly exceeds the
+    catalytic variant disruption with positive separation margin. -/
+theorem explicit_folding_vs_catalytic_separation
+    (d_cat d_crit d_misfold : K) (h1 : d_cat < d_crit) (h2 : d_crit < d_misfold) :
+    d_cat < d_misfold ∧ 𝟎 < d_misfold - d_cat := by
+  have hlt : d_cat < d_misfold := OrderedField.lt_of_lt_of_le h1 (OrderedField.le_of_lt h2)
+  exact ⟨hlt, sub_pos_of_lt hlt⟩
+
+-- ============================================================================
+-- THEOREM 30 (V3): Pulsatile Hydraulic Power Strictly Exceeds Steady Mean Power
+-- ============================================================================
+/-- Under steady mean hydraulic power P0 * Q0 and positive-resistance cardiac
+    harmonic modes (P1, Q1, cos1 > 0 and P2 * Q2 * cos2 >= 0), the time-averaged
+    pulsatile oscillatory power (P1*Q1*cos1 + P2*Q2*cos2) / (1 + 1) is strictly
+    positive, so total RV hydraulic power strictly exceeds 0D steady Poiseuille power. -/
+theorem pulsatile_power_strictly_exceeds_steady_mean_power
+    (P0 Q0 P1 Q1 c1 w2 : K)
+    (hP1 : 𝟎 < P1) (hQ1 : 𝟎 < Q1) (hc1 : 𝟎 < c1) (hw2 : 𝟎 ≤ w2) :
+    𝟎 < ((P1 * Q1 * c1 + w2) / (𝟏 + 𝟏)) ∧
+    P0 * Q0 < P0 * Q0 + ((P1 * Q1 * c1 + w2) / (𝟏 + 𝟏)) := by
+  have h2_pos : 𝟎 < 𝟏 + 𝟏 := OrderedField.add_pos OrderedField.zero_lt_one OrderedField.zero_lt_one
+  have h1_pos : 𝟎 < P1 * Q1 * c1 := OrderedField.mul_pos (OrderedField.mul_pos hP1 hQ1) hc1
+  have hnum_pos : 𝟎 < P1 * Q1 * c1 + w2 := by
+    have h := OrderedField.add_le_add_left (P1 * Q1 * c1) hw2
+    rw [add_zero] at h
+    exact OrderedField.lt_of_lt_of_le h1_pos h
+  have hosc_pos : 𝟎 < (P1 * Q1 * c1 + w2) / (𝟏 + 𝟏) := by
+    rw [OrderedField.lt_div_iff h2_pos]
+    have h0 : 𝟎 * (𝟏 + 𝟏) = 𝟎 := by rw [OrderedField.mul_comm, mul_zero]
+    rw [h0]; exact hnum_pos
+  have htot : P0 * Q0 < P0 * Q0 + ((P1 * Q1 * c1 + w2) / (𝟏 + 𝟏)) := by
+    have h := OrderedField.add_lt_add_left (P0 * Q0) hosc_pos
+    rw [add_zero] at h
+    exact h
+  exact ⟨hosc_pos, htot⟩
+
 end Proofs
 end PHPositiveFrontiers

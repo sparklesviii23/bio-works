@@ -51,9 +51,18 @@ def main() -> None:
     rng = np.random.default_rng(102)
     prov = ProvenanceLog("Wall2_RV_Healing")
 
-    # 1. Load real single-nucleus human RV dataset (61,398 nuclei!)
+    # 1. Load real single-nucleus human RV dataset (61,398 nuclei across n=11 independent hearts!)
     sn = pd.read_parquet(CACHE_DIR / "snrna_labels.parquet")
-    sn_ct = pd.crosstab(sn["group"], sn["Names"], normalize="index") * 100.0
+    pat_col = "patient" if "patient" in sn.columns else ("orig.ident" if "orig.ident" in sn.columns else None)
+    if pat_col:
+        don_ct = pd.crosstab([sn[pat_col], sn["group"]], sn["Names"], normalize="index") * 100.0
+        don_ct_reset = don_ct.reset_index()
+        sn_ct = don_ct_reset.drop(columns=[pat_col]).groupby("group").mean()
+        sn_ct_se = don_ct_reset.drop(columns=[pat_col]).groupby("group").sem()
+        sn_ct_se.to_csv(RESULTS_DIR / "wall2_snrna_celltypes_donor_sem.csv")
+        prov.add("snrna_aggregation", f"donor-level ({sn[pat_col].nunique()} hearts)", "EMPIRICAL", "Per-donor cell-type % averaged across hearts (zero cell pseudoreplication)")
+    else:
+        sn_ct = pd.crosstab(sn["group"], sn["Names"], normalize="index") * 100.0
     sn_counts = sn.groupby(["group", "Names"]).size().reset_index(name="n_nuclei")
     sn_ct.to_csv(RESULTS_DIR / "wall2_snrna_celltypes.csv")
     prov.add("snrna_total_nuclei", len(sn), "EMPIRICAL", "snrna_labels.parquet (human RV free wall)")
@@ -196,7 +205,7 @@ def main() -> None:
     fig = plt.figure(figsize=(16.8, 10.8))
     gs = GridSpec(2, 2, figure=fig, hspace=0.40, wspace=0.52)
     fig.suptitle(
-        "Wall 2 — Why One Heart Drug Isn't Enough to Rescue a Failing Right Heart",
+        "Right-Ventricular Failure: Single-Pathway Versus Multi-Target Support at Fixed Load",
         fontsize=15.5, fontweight="bold", color=PALETTE["navy"], y=0.98,
     )
     fig.text(
@@ -276,7 +285,7 @@ def main() -> None:
     ax.set_yticklabels(ds["treatment"], fontsize=8.0)
     ax.set_xlim(-10.0, 29.0)
     ax.set_xlabel("Change in right-heart pumping strength over 12 mo (RVEF points)")
-    ax.set_title("D. Virtual Trial (5,000 Failing Hearts): Load-Free Rescue")
+    ax.set_title("D. Simulated Right-Ventricle Cohort (n = 5,000): Fixed-Pressure Rescue")
     style_axes_clean(ax)
 
     save_figure(fig, "wall2_rv_healing_simulator.png")

@@ -1,10 +1,12 @@
-cohort,dataset,n_pos,n_neg,layer
-C1_iPSC_Carriers,GSE79613,3,5,Direct BMPR2 carriers (EC)
-C2_Bcell_Carriers,GSE10767,3,4,Direct BMPR2 carriers (B-cell)
-L1_Lung_FPAH,GSE117261,25,5,Human Lung (Ctrl vs Heritable FPAH)
-L2_Lung_IPAH,GSE117261,25,32,Human Lung (Ctrl vs IPAH)
-L3_Lung_PAH,GSE113439,11,14,Human Lung (Ctrl vs PAH)
-V1_Vessel_Plex,GSE256539,36,39,Microdissected vessel (Ctrl vs Plexiform)
-V2_Vessel_Oblit,GSE256539,36,37,Microdissected vessel (Ctrl vs Obliterative)
-R1_RV_240921,GSE240921,13,14,Human RV (Compensated vs Failing)
-R2_RV_345645,GSE345645,78,35,Human RV (Preserved pRV vs Failing RVF)
+contrast,dataset,in_indep7,unit,n_pos,n_neg,layer
+C1_iPSC_Carriers,GSE79613,True,family (paired),3,3,"Direct BMPR2 carriers (iPSC-EC, 3 families)"
+C2_Bcell_Carriers,GSE10767,True,donor,3,4,Direct BMPR2 carriers (B-cell)
+L1_Lung_FPAH,GSE117261,False,donor,25,5,Human Lung (Ctrl vs FPAH; shares 25 ctrl)
+L2_Lung_IPAH,GSE117261,False,donor,25,32,Human Lung (Ctrl vs IPAH; shares 25 ctrl)
+I3_GSE117261_LungAllPAH,GSE117261,True,donor,25,37,Human Lung (Ctrl vs FPAH+IPAH; unique)
+L3_Lung_PAH,GSE113439,True,donor,11,14,Human Lung (Ctrl vs PAH)
+V1_Vessel_Plex,GSE256539,False,donor,5,11,Microdissected vessel (donor-mean Ctrl vs Plex)
+V2_Vessel_Oblit,GSE256539,False,donor,5,11,Microdissected vessel (donor-mean Ctrl vs Oblit)
+I5_GSE256539_VesselDonor,GSE256539,True,donor,5,11,Microdissected vessel (donor-mean Ctrl vs All Lesion)
+R1_RV_240921,GSE240921,True,donor,13,14,Human RV (Compensated vs Failing)
+R2_RV_345645,GSE345645,True,donor,78,35,Human RV (Preserved pRV vs Failing RVF)

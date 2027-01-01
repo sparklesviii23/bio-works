@@ -376,7 +376,36 @@ Supplied counts&Sum for the sample&419,887,729,184&0.000252\\
 \end{tabular}
 \end{table}
 
-% WHOLE_FILE_RESULTS
+\subsubsection{Complete whole-file verification across all 142 raw small RNA files}
+
+All 142 of 142 raw compressed sequencing files were subsequently retrieved and scanned in full, yielding 2,111,389,468 complete reads (68,509,749 in the initial 8\,MiB prefixes and 2,042,879,719 in the independent later remainders).
+Table~\ref{tab:wholefile} summarizes the exact-start orientation counts and balanced primary permutation contrasts ($n=64$, 35 cases, 29 controls, 5 strata, 25,000 permutations).
+Across all 142 files, release 22 \gene{hsa-miR-550a-3p} matches 20,695 exact read starts (\code{A22\_start}) and 20,731 in-read occurrences (\code{A22\_window}), whereas \gene{hsa-miR-550b-2-5p} matches zero reads in both rules.
+The reduction in \gene{hsa-miR-550a-3p} remains consistent across whole files and independent later remainders, and the paired bias test (\code{supplied\_minus\_whole}) detects no systematic counting difference ($\Delta=-0.027$, $p=0.352$, $q=0.469$).
+
+\begin{table}[htbp]
+\centering
+\caption{Complete whole-file small RNA verification across all 142 raw ENA files ($n=64$ balanced primary comparison, 25,000 permutations).}
+\label{tab:wholefile}
+\begin{tabular}{llrrr}
+\toprule
+Period&Measure / denominator&Hits or $\Delta$&Perm.\ $p$&BH $q$\\
+\midrule
+Whole (142 files)&A22\_start vs.\ B22\_start&20,695 vs.\ 0&---&---\\
+Whole (142 files)&A22\_window vs.\ B22\_window&20,731 vs.\ 0&---&---\\
+Later remainder&A22\_start vs.\ B22\_start&19,978 vs.\ 0&---&---\\
+Whole (142 files)&hsa-miR-550a-3p, total reads&$-0.703$&0.00012&0.0145\\
+Whole (142 files)&hsa-miR-550a-3p, panel reads&$-0.866$&0.00008&0.0058\\
+Later remainder&hsa-miR-550a-3p, total reads&$-0.715$&0.00004&0.0087\\
+Later remainder&hsa-miR-550a-3p, panel reads&$-0.879$&0.00004&0.0029\\
+Paired bias check&supplied\_minus\_whole&$-0.027$&0.35191&0.4692\\
+Paired bias check&supplied\_minus\_later&$-0.015$&0.61478&0.6148\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This complete scan resolves the orientation ambiguity in the archived reads without relying on file prefixes.
+It does not determine whether the lower \gene{hsa-miR-550a-3p} abundance causes vascular protection or reflects disease state.
 
 \subsubsection{Alternative blood measurements}
 

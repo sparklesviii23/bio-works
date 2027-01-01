@@ -11,6 +11,7 @@ Outputs:
   - figures/fig3_d5_d6_biventricular_unified_ph.png
 """
 from __future__ import annotations
+import os
 
 import json
 import subprocess
@@ -23,7 +24,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 
-OUT = Path("/Users/vii/Projects/bio/ph-theoretical-lab/deep_frontiers")
+OUT = Path(__file__).resolve().parents[1]
 RES = OUT / "results"
 FIG = OUT / "figures"
 RES.mkdir(parents=True, exist_ok=True)
@@ -58,7 +59,7 @@ def eval_rescue(name: str, d_rv_vol: float, d_map: float, d_pvr: float):
 
 d5_df = pd.DataFrame([
     eval_rescue("Unrescued Acute Stress", 0.0, 0.0, 0.0),
-    eval_rescue("Fluid Bolus (BACKFIRES!)", +0.42, -4.0, +0.05),
+    eval_rescue("Fluid Bolus (Worsens)", +0.42, -4.0, +0.05),
     eval_rescue("Vasopressor Only (MAP ↑)", 0.0, +24.0, 0.0),
     eval_rescue("Inhaled RV Unload Only", -0.14, +4.0, -0.22),
     eval_rescue("Pressor + Unload + Gentle Diuresis", -0.24, +24.0, -0.22),
@@ -119,8 +120,9 @@ ot_df = pd.DataFrame(ot_rows)
 ot_df.to_csv(RES / "d6_opentargets_pah_genes.csv", index=False)
 
 # 2. Real n=467 paired GTEx human Lung co-expression matrix across the 14 PH genes!
-tpm = np.load("/Users/vii/Projects/bio/ph-audit/cache/gtex/paired_tpm.npy", mmap_mode="r")
-feat = pd.read_csv("/Users/vii/Projects/bio/ph-audit/cache/gtex/features.csv")
+_PHA = Path(os.environ.get("PH_AUDIT_DIR", str(Path.home() / "Projects/bio/ph-audit")))
+tpm = np.load(_PHA / "cache/gtex/paired_tpm.npy", mmap_mode="r")
+feat = pd.read_csv(_PHA / "cache/gtex/features.csv")
 g_mat = {}
 for g in g_names:
     hits = feat.index[feat["symbol"] == g].tolist()
@@ -171,7 +173,7 @@ fig.patch.set_facecolor("white")
 gs = gridspec.GridSpec(2, 2, figure=fig, left=0.072, right=0.97, top=0.875, bottom=0.080, hspace=0.35, wspace=0.25)
 
 fig.suptitle(
-    "Deep Frontiers D5 & D6: Right-Heart Squeezing & '1 Disease vs. 5 Diseases?'",
+    "Biventricular Septal Compression and 14-Gene Pulmonary Co-Expression Structure",
     fontsize=16.0, fontweight="bold", color="#0F172A", y=0.968,
 )
 fig.text(
@@ -183,7 +185,7 @@ fig.text(
 # Panel A: D5 Septal-Shift Crash Curve
 ax = fig.add_subplot(gs[0, 0])
 ax.set_facecolor("#F8F9FA")
-ax.plot(ratios_grid, curve_fluid, color="#C0392B", lw=2.8, ls="--", label="Fluid Bolus (BACKFIRES!)")
+ax.plot(ratios_grid, curve_fluid, color="#C0392B", lw=2.8, ls="--", label="Fluid Bolus (Worsens)")
 ax.plot(ratios_grid, curve_none, color="#D97706", lw=2.5, label="Unrescued Acute Stress")
 ax.plot(ratios_grid, curve_combo, color="#1E8449", lw=2.8, label="Pressor + Unload + Diuresis")
 ax.axvline(0.75, color="#475569", ls=":", lw=1.2)
@@ -191,7 +193,7 @@ ax.text(0.77, 88, "Septum bows\ninto left heart", fontsize=7.6, color="#334155",
 ax.set_xlabel("RV / LV Pressure Ratio (P_RV / P_LV)  [Higher = More Bulge →]", fontsize=9.0, color="#334155")
 ax.set_ylabel("Shock / Arrhythmia Crash Probability (%)", fontsize=9.1, color="#334155")
 ax.set_ylim(0, 105)
-ax.set_title("A. D5: Right-Heart Bulge Squeezing the Left Heart\n(Giving IV fluids raises RV stretch & makes shock explode!)", fontsize=10.6, fontweight="bold", color="#0F172A", pad=9)
+ax.set_title("A. Pericardial Septal-Shift Decompensation Curve\n(Shock/arrhythmia risk vs. P_RV/P_LV ratio, n = 3,000)", fontsize=10.6, fontweight="bold", color="#0F172A", pad=9)
 ax.grid(True, ls="--", alpha=0.6); ax.set_axisbelow(True)
 ax.legend(loc="center left", fontsize=7.9, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
@@ -201,14 +203,14 @@ ax = fig.add_subplot(gs[0, 1])
 ax.set_facecolor("#F8F9FA")
 s_ord = d5_df.sort_values("shock_arrhythmia_pct", ascending=True).reset_index(drop=True)
 ys = np.arange(len(s_ord))
-scols = ["#1E8449" if "Pressor + Unload" in s else ("#C0392B" if "BACKFIRES" in s else "#2471A3") for s in s_ord["scenario"]]
+scols = ["#1E8449" if "Pressor + Unload" in s else ("#C0392B" if "Worsens" in s else "#2471A3") for s in s_ord["scenario"]]
 ax.barh(ys, s_ord["shock_arrhythmia_pct"], height=0.60, color=scols, edgecolor="white")
 for i, r in s_ord.iterrows():
     ax.text(r["shock_arrhythmia_pct"] + 1.4, i, f"{r['shock_arrhythmia_pct']:.0f}%  (LV {r['mean_LV_fill_pct']:.0f}%)", va="center", fontsize=7.8, fontweight="bold", color="#0F172A")
 ax.set_yticks(ys); ax.set_yticklabels(s_ord["scenario"], fontsize=7.9, fontweight="bold", color="#1E293B")
 ax.set_xlim(0, 110)
 ax.set_xlabel("Mean Crash / Arrhythmia Risk (%) across n = 3,000 Hearts", fontsize=9.0, color="#334155")
-ax.set_title("B. D5: Emergency Rescue Physics Comparison\n(Why 'pressor + unload' saves lives & fluids kill)", fontsize=10.6, fontweight="bold", color="#0F172A", pad=9)
+ax.set_title("B. Acute Rescue Strategy Comparison (P_RV/P_LV > 0.90)\n(Vasopressor + inhaled unloading + gentle diuresis)", fontsize=10.6, fontweight="bold", color="#0F172A", pad=9)
 ax.grid(axis="x", ls="--", alpha=0.6); ax.set_axisbelow(True)
 ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)
 
@@ -241,7 +243,7 @@ ax.plot(xp, np.cumsum(pvals), color="#1E8449", lw=2.3, marker="o", ms=5, label="
 ax.set_xticks(xp); ax.set_xticklabels([f"PC{i}" for i in xp], fontsize=8.6, fontweight="bold", color="#1E293B")
 ax.set_ylim(0, 108)
 ax.set_ylabel("% Variance Across 14 Major PH Genes", fontsize=9.1, color="#334155")
-ax.set_title("D. D6 Verdict: Hybrid! One Core + Distinct Sub-Diseases\n(Not 100% one bottleneck — ion/PVOD/identity split onto PC2–4)", fontsize=10.5, fontweight="bold", color="#0F172A", pad=9)
+ax.set_title("D. PCA Variance Explained: Shared Core vs. Orthogonal Subtypes\n(EIF2AK4, GDF2, and ABCC8 decouple from lung BMPR2)", fontsize=10.5, fontweight="bold", color="#0F172A", pad=9)
 ax.grid(axis="y", ls="--", alpha=0.6); ax.set_axisbelow(True)
 ax.legend(loc="center right", fontsize=8.0, frameon=True, facecolor="white", edgecolor="#CBD5E1")
 ax.spines["top"].set_visible(False); ax.spines["right"].set_visible(False)

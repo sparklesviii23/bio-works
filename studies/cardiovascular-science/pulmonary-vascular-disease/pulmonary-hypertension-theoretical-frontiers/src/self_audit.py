@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automated Hostile Self-Audit for `/Users/vii/Projects/bio/ph-theoretical-lab/`.
+"""Automated self-audit for this study directory.
 Verifies:
   1. All 7 walls + master ledger CSVs exist, are non-empty, and contain ZERO NaN/Inf in critical numeric columns.
   2. Every wall has an explicit provenance file with EMPIRICAL data rows.
@@ -11,17 +11,18 @@ Verifies:
   5. Lean 4 formal proofs compile cleanly with exit 0, ZERO `sorry`, and ZERO custom `axiom`!
 """
 from __future__ import annotations
+import shutil
 
 import subprocess
 from pathlib import Path
 import numpy as np
 import pandas as pd
 
-LAB = Path("/Users/vii/Projects/bio/ph-theoretical-lab")
+LAB = Path(__file__).resolve().parents[1]
 RES = LAB / "results"
 FIG = LAB / "figures"
 LEAN_FILE = LAB / "formal" / "PHTheoreticalLaws.lean"
-LEAN_BIN = Path("/Users/vii/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean")
+LEAN_BIN = next((p for p in [Path.home() / ".elan/toolchains/leanprover--lean4---v4.36.0/bin/lean", Path(shutil.which("lean") or "/nonexistent")] if p.exists()), Path("lean"))
 
 checks = []
 

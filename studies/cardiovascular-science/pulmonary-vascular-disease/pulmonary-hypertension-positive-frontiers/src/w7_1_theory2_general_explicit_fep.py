@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import os
 """
 Wave 7 — THEORY 2 BATTLE-TEST & HOSTILE-AUDIT-HARDENED EXPLICIT-SOLVENT TIP3P FEP/BAR ENGINE
 
@@ -32,8 +33,8 @@ import openmm as mm
 from openmm import app, unit
 from pdbfixer import PDBFixer
 
-PDB_DIR = Path("/Users/vii/Projects/bio/ph-positive-frontiers/structures/atomistic_md")
-OUT_DIR = Path("/Users/vii/Projects/bio/ph-positive-frontiers/results")
+PDB_DIR = Path(os.environ.get("PH_PDB_DIR", str(Path.home() / "Projects/bio/ph-positive-frontiers/structures/atomistic_md"))) if not (Path(__file__).resolve().parents[1] / "structures/atomistic_md").exists() else (Path(__file__).resolve().parents[1] / "structures/atomistic_md")
+OUT_DIR = Path(__file__).resolve().parents[1] / "results"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 KB_KCAL = 0.001987204259

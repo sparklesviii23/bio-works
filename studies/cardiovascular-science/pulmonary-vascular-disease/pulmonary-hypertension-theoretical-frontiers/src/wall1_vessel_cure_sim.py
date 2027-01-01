@@ -147,20 +147,27 @@ def main() -> None:
     rng = np.random.default_rng(42)
     prov = ProvenanceLog("Wall1_Vessel_Cure")
 
-    # 1. Load real human microdissected PAH vessel data (GSE256539)
-    expr, meta = load_gse256539_microdissected()
+    # 1. Load real human microdissected PAH vessel data (GSE256539) — COLLAPSED TO DONOR MEANS FIRST!
+    expr_roi, meta = load_gse256539_microdissected()
+    n_total_roi = expr_roi.shape[1]
+    reg_roi = meta["region"].values
+    donor_keys = [f"{d}__{r}" for d, r in zip(meta["donor"].values, reg_roi)]
+    expr = expr_roi.copy()
+    expr.columns = donor_keys
+    expr = expr.T.groupby(level=0).mean().T
+    reg = np.array([c.split("__")[1] for c in expr.columns])
     n_total = expr.shape[1]
-    reg = meta["region"].values
 
     m_ctrl = reg == "Control_IntimaMedia"
     m_im = reg == "IPAH_IntimaMedia"
     m_oblit = reg == "IPAH_Obliterative"
     m_plex = reg == "IPAH_Plexiform"
 
-    prov.add("GSE256539_n_rois", n_total, "EMPIRICAL", "GSE256539 series matrix (human GeoMx WTA)")
-    prov.add("GSE256539_n_ctrl_IM", int(m_ctrl.sum()), "EMPIRICAL", "Control Intima+Media ROIs")
-    prov.add("GSE256539_n_ipah_oblit", int(m_oblit.sum()), "EMPIRICAL", "IPAH Obliterative lesion ROIs")
-    prov.add("GSE256539_n_ipah_plex", int(m_plex.sum()), "EMPIRICAL", "IPAH Plexiform lesion ROIs")
+    prov.add("GSE256539_n_rois_raw", n_total_roi, "EMPIRICAL", "GSE256539 series matrix raw GeoMx WTA ROIs (collapsed to donor means)")
+    prov.add("GSE256539_n_donor_region_units", n_total, "EMPIRICAL", "Donor x region collapsed units (zero ROI pseudoreplication)")
+    prov.add("GSE256539_n_ctrl_IM", int(m_ctrl.sum()), "EMPIRICAL", "Control Intima+Media biological donors")
+    prov.add("GSE256539_n_ipah_oblit", int(m_oblit.sum()), "EMPIRICAL", "IPAH Obliterative lesion biological donors")
+    prov.add("GSE256539_n_ipah_plex", int(m_plex.sum()), "EMPIRICAL", "IPAH Plexiform lesion biological donors")
 
     # Compute real empirical axis z-scores across lesion stages
     z_mat = zscore_axis(expr, MATRIX_GENES)
@@ -378,7 +385,7 @@ def main() -> None:
     fig = plt.figure(figsize=(16.5, 10.8))
     gs = GridSpec(2, 2, figure=fig, hspace=0.40, wspace=0.44)
     fig.suptitle(
-        "Wall 1 — Why Single Drugs Can't Cure Scarred Lung Vessels (and How a 3-Step Plan Unlocks Them)",
+        "Fibrotic Pulmonary Vascular Remodeling: Single Agents Versus Sequential Three-Step Therapy",
         fontsize=15.5, fontweight="bold", color=PALETTE["navy"], y=0.98,
     )
     fig.text(
@@ -424,7 +431,7 @@ def main() -> None:
                 arrowprops=dict(arrowstyle="->", lw=1.0))
     ax.set_xlabel("Scar-unlocking strength (%)")
     ax.set_ylabel("Lesion-blocking strength (%)")
-    ax.set_title("B. The 'Lock-In Trap': You Need BOTH Keys to Unlock a Vessel")
+    ax.set_title("B. Coupled Matrix-Cell Feedback Phase Diagram")
     cbar = fig.colorbar(im, ax=ax, shrink=0.92)
     cbar.set_label("Lung resistance after 24 mo\n(lower = healthier, Wood Units)", fontsize=8.8)
 
@@ -475,7 +482,7 @@ def main() -> None:
     ax.set_yticklabels([r.replace("3-Step Sequential: ", "3-Step:\n").replace("Anti-lesion only (stop growth)", "Stop growth only") for r in dplot["regimen"]], fontsize=8.5)
     ax.set_xlim(0, 128)
     ax.set_xlabel("% of 5,000 virtual severe-PAH vessels reaching near-cure")
-    ax.set_title("D. Virtual Trial (5,000 Vessels): Why Order Matters")
+    ax.set_title("D. Simulated Lesion Cohort (n = 5,000): Treatment Sequence Comparison")
     style_axes_clean(ax)
 
     save_figure(fig, "wall1_vessel_cure_simulator.png")

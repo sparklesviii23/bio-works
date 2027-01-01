@@ -34,8 +34,8 @@ from sklearn.metrics import roc_auc_score
 
 warnings.filterwarnings("ignore")
 
-PH_AUDIT = Path("/Users/vii/Projects/bio/ph-audit")
-RES_DIR = Path("/Users/vii/Projects/bio/ph-positive-frontiers/results")
+PH_AUDIT = next((p for p in [Path(os.environ.get("PH_AUDIT_DIR", "/nonexistent")), Path(__file__).resolve().parents[2] / "pulmonary-hypertension", Path.home() / "Projects/bio/ph-audit"] if (p / "cache/geo/GSE113439_series_matrix.txt.gz").exists()), Path.home() / "Projects/bio/ph-audit")
+RES_DIR = Path(__file__).resolve().parents[1] / "results"
 os.chdir(PH_AUDIT)
 sys.path.insert(0, str(PH_AUDIT / "src"))
 
@@ -151,9 +151,23 @@ def load_all_4_human_lung_cohorts():
             if line.startswith("!Sample_title"):
                 titles = [x.strip().strip('"') for x in line.rstrip("\n").split("\t")[1:]]
                 break
-    plx = [c for c, t in zip(les_expr.columns, titles) if t.startswith(("IPAH-Plx", "IPAH-Oblit"))]
-    ctr = [c for c, t in zip(les_expr.columns, titles) if t.startswith("Control-Intima+Media")]
-    cohorts["GSE256539_Vessels"] = (les_expr[plx + ctr], np.array([1] * len(plx) + [0] * len(ctr)))
+    plx_keys = {}
+    ctr_keys = {}
+    for c, t in zip(les_expr.columns, titles):
+        parts = t.split("-")
+        don = parts[2] if len(parts) > 2 else c
+        if t.startswith(("IPAH-Plx", "IPAH-Oblit")):
+            plx_keys.setdefault(f"{don}__IPAH", []).append(c)
+        elif t.startswith("Control-Intima+Media"):
+            ctr_keys.setdefault(f"{don}__Ctrl", []).append(c)
+    # Collapse GeoMx ROIs to donor means (zero ROI pseudoreplication!)
+    don_cols = {}
+    for dk, cols_l in {**plx_keys, **ctr_keys}.items():
+        don_cols[dk] = les_expr[cols_l].mean(axis=1)
+    les_don = pd.DataFrame(don_cols)
+    plx_d = sorted(plx_keys.keys())
+    ctr_d = sorted(ctr_keys.keys())
+    cohorts["GSE256539_Vessels_Donor"] = (les_don[plx_d + ctr_d], np.array([1] * len(plx_d) + [0] * len(ctr_d)))
     return cohorts
 
 

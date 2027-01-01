@@ -51,25 +51,39 @@ def main() -> None:
     cols_fpah = [c for c in df79.columns if "HPAH" in c]
 
     # Key candidate protective-modifier genes from the BMPR2 / survival / apoptosis literature
+    # Use TRUE 3-family paired contrast (averaging Fam1's 3 HPAH lines FIRST — zero triple-counting!)
     mod_genes = ["BMPR2", "BIRC3", "ID1", "ID3", "SMAD1", "SMAD5", "ENG", "ACVRL1", "SOX17", "KDR", "APLN", "STAT3", "HIF1A", "EPAS1", "TGFB1", "KCNK3"]
     emp_rows = []
     for g in mod_genes:
         if g not in df79.index:
             continue
-        vc = df79.loc[g, cols_carr].astype(float).values
-        vf = df79.loc[g, cols_fpah].astype(float).values
+        fam_c, fam_f = [], []
+        for fam in ("Fam1", "Fam2", "Fam3"):
+            fc = [c for c in cols_carr if c.startswith(fam)]
+            fh = [c for c in cols_fpah if c.startswith(fam)]
+            if fc and fh:
+                fam_c.append(float(df79.loc[g, fc].astype(float).mean()))
+                fam_f.append(float(df79.loc[g, fh].astype(float).mean()))
+        fam_d = np.array(fam_c) - np.array(fam_f)
         vt = df79.loc[g, cols_ctrl].astype(float).values
-        t_stat, p_val = stats.ttest_ind(vc, vf, equal_var=False)
+        t_stat, p_val = stats.ttest_1samp(fam_d, 0.0) if len(fam_d) >= 2 else (np.nan, np.nan)
+        # Also compute ungrouped Welch only as diagnostic column
+        t_un, p_un = stats.ttest_ind(df79.loc[g, cols_carr].astype(float).values, df79.loc[g, cols_fpah].astype(float).values, equal_var=False)
         emp_rows.append({
             "gene": g,
-            "unaffected_carrier_mean": float(vc.mean()),
-            "affected_fpah_mean": float(vf.mean()),
+            "unaffected_carrier_mean": float(np.mean(fam_c)),
+            "affected_fpah_mean": float(np.mean(fam_f)),
             "healthy_ctrl_mean": float(vt.mean()),
-            "carrier_minus_fpah": float(vc.mean() - vf.mean()),
+            "carrier_minus_fpah": float(fam_d.mean()),
+            "paired_family_t": float(t_stat),
+            "paired_family_p": float(p_val),
             "welch_t": float(t_stat),
             "p_val": float(p_val),
-            "n_carrier": len(vc),
-            "n_fpah": len(vf),
+            "ungrouped_welch_t_diag": float(t_un),
+            "ungrouped_p_diag": float(p_un),
+            "n_families": int(len(fam_d)),
+            "n_carrier": len(cols_carr),
+            "n_fpah": len(cols_fpah),
         })
     df_emp = pd.DataFrame(emp_rows).sort_values("p_val")
     df_emp.to_csv(RESULTS_DIR / "wall3_empirical_carriers.csv", index=False)
@@ -206,7 +220,7 @@ def main() -> None:
     fig = plt.figure(figsize=(15.5, 10.6))
     gs = GridSpec(2, 2, figure=fig, hspace=0.38, wspace=0.28)
     fig.suptitle(
-        "Wall 3 — Why 4 Out of 5 People Born With the PH Gene Stay Healthy",
+        "Incomplete BMPR2 Penetrance: Intrinsic Modifiers Versus Environmental Trigger Exposure",
         fontsize=15.5, fontweight="bold", color=PALETTE["navy"], y=0.98,
     )
     fig.text(
@@ -223,7 +237,7 @@ def main() -> None:
     ax.fill_between(ages, cum_m, cum_f, color=PALETTE["purple"], alpha=0.10)
     ax.set_xlabel("Age (years)")
     ax.set_ylabel("% of carriers who have developed PH")
-    ax.set_title("A. Lifetime Risk Across 50,000 Virtual Carriers (2nd-Hit Model)")
+    ax.set_title("A. Lifetime Penetrance Across 50,000 Simulated Carriers")
     ax.legend(loc="upper left", fontsize=8.5)
     style_axes_clean(ax)
 
@@ -246,7 +260,7 @@ def main() -> None:
     ax.set_xticklabels(["Mild\n(half dose)", "Misfolded\n(stuck in cell)", "Broken\nswitch"], fontsize=9.2)
     ax.set_ylabel("Share of carriers (%)")
     ax.set_ylim(0, 114)
-    ax.set_title("B. Inside the 'Healthy 80%': Truly Protected vs. Just Lucky")
+    ax.set_title("B. Unaffected Carriers: High-Modifier Versus Low-Exposure Fractions")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=1, fontsize=8.0)
     style_axes_clean(ax)
 
@@ -262,7 +276,7 @@ def main() -> None:
     ax.set_xlabel("Higher in healthy carriers  ← 0 →  Higher in sick relatives\n(wait: green = HIGHER in healthy carriers)")
     # Clarify sign explicitly: carrier_minus_fpah > 0 means HIGHER in healthy carriers!
     ax.set_xlabel("Log2 expression: Healthy carrier minus sick relative\n(Green = higher in healthy carriers; Purple/Orange = higher in sick)")
-    ax.set_title("C. Real Family Cells (GSE79613, Small n=3 vs 5 — Clue Only!)")
+    ax.set_title("C. Human Carrier iPSC-EC Cohort (GSE79613, 3-Family Paired, df=2)")
     style_axes_clean(ax)
 
     # Panel D: Prevention Frontier — how big a backup boost cuts lifetime risk below 2%?
@@ -276,7 +290,7 @@ def main() -> None:
     ax.set_xlabel("Extra healthy BMPR2 signaling added (% of normal level)")
     ax.set_ylabel("Lifetime risk of developing PH (%)")
     ax.set_ylim(0, max(38.0, float(df_prev["pah_risk_female_wt_rescue_pct"].max()) + 4))
-    ax.set_title("D. Preventive Shield: Even a Small Backup Boost Slashes Risk")
+    ax.set_title("D. Sensitivity to Restored Backup BMPR2 Signaling")
     ax.legend(loc="upper right", fontsize=8.3)
     style_axes_clean(ax)
 
