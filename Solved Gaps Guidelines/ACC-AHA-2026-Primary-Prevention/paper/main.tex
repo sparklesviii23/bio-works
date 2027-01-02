@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={What can be recovered from published cardiovascular prevention studies?}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\setcounter{secnumdepth}{0}
+\newcommand{\src}[2]{\href{https://pubmed.ncbi.nlm.nih.gov/#1/}{#2}}
+\newcommand{\entry}[1]{{\color{teal}\small #1}\par}
+\emergencystretch=3em
+\begin{document}
+\entry{Cardiovascular prevention / Partial results / 2 January 2027}
+\section*{What can be recovered from published cardiovascular prevention studies?}
+\textbf{Abstract.} In a trial of postpartum care, the smallest difference in attendance compatible with the reported counts is 30 percentage points. For blood pressure control the corresponding lower bound is $-2.86$ points. Three additional controlled readings among the 23 missing in the intervention arm would suffice to settle the direction of the sample difference irrespective of the nine missing controls. In a separate validation of cardiovascular risk equations, the minimum denominators implied by one pair of reported percentages exceed the size of the risk group by 597. The adjacent group admits 29 denominators. These two examples concern different problems. An incomplete table can admit several answers. An internally incompatible table can admit none.
+
+\subsection{Scope}
+The \href{https://doi.org/10.1161/CIR.0000000000001498}{2026 ACC/AHA primary prevention guideline} identifies questions about care transitions, risk prediction and preventive treatment. Eleven questions were selected from a wider inventory because a calculation was possible from public summaries and the distinction between the requested and the measured outcome mattered clinically. Identifiers refer to the accompanying ledger. The selection was made after inspection of the reports. This is an exploratory reanalysis. No pooled treatment effect across these questions is intended.
+
+\subsection{An elementary observation}
+Suppose $a_j$ successes are observed in arm $j$, with $m_j$ outcomes absent among $n_j$ assigned. For a binary outcome defined for every participant the completed difference belongs to
+\[
+ \left[\frac{a_1}{n_1}-\frac{a_0+m_0}{n_0},\
+       \frac{a_1+m_1}{n_1}-\frac{a_0}{n_0}\right].
+\]
+Both ends are attained by assigning opposite outcomes to the two missing groups. With equal arm sizes $n$, at least $a_0+m_0-a_1+1$ additional successes in arm 1 suffice for strict positivity, provided this number lies between zero and $m_1$. A negative requirement means the sign is already fixed. A requirement above $m_1$ is infeasible.
+
+These are finite sample bounds. They contain no allowance for sampling variation. In particular, positivity for all completions would settle the sign of a descriptive comparison only. The calculations below use the original reports for counts, retain published model estimates separately and make no assumptions about missingness unless stated.
+
+\newpage
+\entry{G49 / Transition from obstetric to primary care}
+\section{Two outcomes in the same 140 participants}
+The \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC13451979/}{postpartum navigation trial, Table 2}, assigned 70 participants to each arm after a hypertensive pregnancy. An intervention combined coaching, navigation and home monitoring. The visit outcome was attendance in the first year. Control required home blood pressure below $130/80$ mm Hg at twelve months.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Outcome & Intervention & Usual care & Completed difference (points)\\
+\midrule
+Attendance & $49/69$ & $27/69$ & $[30.00,32.86]$\\
+Pressure control & $26/47$ & $19/61$ & $[-2.86,42.86]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For attendance, assigning the missing visit in favour of usual care leaves $49-28=21$ additional attendees. For pressure control let $x$ and $y$ count successes among the unobserved participants in intervention and usual care. The comparison is
+\[
+ \Delta(x,y)=(7+x-y)/70,\qquad 0\leq x\leq23,\quad 0\leq y\leq9.
+\]
+Only six integer pairs give $\Delta\leq0$. They satisfy $x=0,\ y\geq7$ or $x=1,\ y\geq8$ or $(x,y)=(2,9)$. The 240 pairs need not be equally probable. Counting the pairs gives no probability of a treatment benefit.
+
+\textbf{A recoverable observation.} If three of the missing intervention participants were confirmed to have controlled pressure at the prespecified time, $7+3-9=1$ would remain even in the least favourable case. Two would allow a tie. A later pressure reading cannot replace a missing twelve-month measurement without further assumptions.
+
+The complete-case difference was 24.17 points. The report also gives a longitudinal systolic difference of $-5.6$ mm Hg (95\% interval $-9.4$ to $-1.7$). The latter uses a continuous endpoint and a longitudinal model. Its interpretation is separate from the binary completion problem. The trial describes differential follow-up. Neither a mechanism of attrition nor mediation through visits follows from these margins.
+
+A \src{39012630}{second trial} estimated an adjusted 18.7-point increase in visit completion by four months. A \src{43133969}{community health worker pilot} recorded scheduling. The three observations refer to different stages or periods of care. Combining them as a single attendance rate would discard that distinction.
+
+\newpage
+\entry{G09 / PREVENT calibration}
+\section{An integer check on the risk bands}
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12441873/}{Lee and colleagues, Tables 1 and 2}, partitioned participants by baseline PREVENT risk and by subsequent statin dispensing. Their methods describe crude incidence as the proportion experiencing an event. Table 2 also uses a person-year heading. The calculation here is conditional on the proportion definition. It does not apply to a rate with person-time in its denominator or to a fitted competing-risk estimate.
+
+For $e$ events reported as $p$ percent to one decimal place, an admissible denominator $d$ satisfies
+\[
+ p-0.05\leq100e/d<p+0.05.
+\]
+If $U$ and $V$ are the admissible sets for two disjoint exhaustive groups of total size $N$, the first denominator must lie in $U\cap(N-V)$. Conversely each integer in this intersection supplies a completion. This proves necessity and sufficiency given these margins.
+\begin{center}
+\begin{tabular}{llrrr}
+\toprule
+Band & Dispensing & Events & Printed \% & Admissible $d$\\
+\midrule
+$5$ to $<7.5\%$ & None &686&8.2&8316--8417\\
+$N=28\,317$ & Any &793&3.8&20598--21146\\
+\midrule
+$7.5$ to $<10\%$ & None &525&13.5&3875--3903\\
+$N=14\,509$ & Any &646&6.1&10505--10677\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first band the smallest sum is $28\,914$. It exceeds the total by 597. The printed interval $8.6$--$9.9\%$ also excludes the printed $8.2\%$. No replacement value is assumed. The calculation establishes an incompatibility under the stated convention. Clarification of the denominators and estimation method would distinguish a transcription discrepancy from a different estimand.
+
+In the second band all 29 candidate first denominators work. For a sensitivity calculation, hold 525 observed events fixed and take the printed mean prediction $0.086$ literally. For $d$ never exposed, the average untreated risk among eventual users required to match that mean is
+\[
+ (0.086\cdot14509-525)/(14509-d)=6.797\%\ \text{to}\ 6.815\%.
+\]
+The narrow range reflects rounding of denominators alone. It is not a confidence interval. Dispensing was assessed until the event or end of observation. Early events can therefore affect group membership. The expression cannot identify the effect of prescribing a statin or establish calibration under universal nonuse.
+
+\newpage
+\entry{G47 and B56 / Withdrawal and initiation of statins}
+\section{The time and outcome specified by a margin}
+In \src{43001742}{STREAM}, stopping treatment shortened restricted mean time free of death, nonfatal infarction or nonfatal ischemic stroke by 2.0 weeks over two years (95\% interval for the loss, 0.3 to 3.7). The prespecified margin was 5.2 weeks. Write $S_c,S_s$ for the event-free curves under continuation and stopping. With a 104-week convention,
+\[
+ 104^{-1}\int_0^{104}(S_c-S_s)\,dt=2/104=0.0192 .
+\]
+Thus the average gap was approximately 1.92 percentage points (0.29 to 3.56). The gap at week 104 cannot be recovered from this integral. The observed proportions $119/938$ and $87/942$ differ by 3.45 points over available follow-up. They are not fixed-time cumulative incidence estimates.
+
+In \href{https://doi.org/10.1016/j.lanhl.2026.100884}{SAGA/SITE, Table 2}, three-year mortality was available for 484 of 521 stopping and 604 of 639 continuing. There were 35 and 48 deaths. The multiply imputed difference was $-0.68$ points ($-3.95$ to $2.60$), within the prespecified five-point margin. With unrestricted missing outcomes the completed difference ranges from $-6.27$ to $6.31$ points. If none of the 35 missing continuers died, at least 31 of 37 missing participants stopping would have to die for the completed point difference to exceed five points. This extreme scenario concerns the point estimate. It is a different test from crossing the margin with a confidence limit.
+
+\subsection{An endpoint that the initiation trial does not give}
+In \src{42670961}{STAREE}, 297 of 4984 atorvastatin participants and 412 of 4987 placebo participants experienced the vascular composite. Death, dementia or persistent disability occurred in 637 and 676. For counts $a,b$ the number experiencing either composite lies between $\max(a,b)$ and $\min(n,a+b)$. Nesting and disjointness attain the limits in the absence of further information. Applied to these margins, the crude difference for the union lies between $-9.04$ and $5.18$ percentage points, approximately. Cardiovascular deaths are shared by definition, so known overlap could tighten these outer bounds.
+
+The reported vascular hazard ratio was 0.70 (0.61 to 0.82). Disability-free survival gave 0.94 (0.84 to 1.05). The trial enrolled adults aged 70 and above. An age-specific survival effect after 75 remains a separate question. Initiation and withdrawal were kept apart throughout.
+
+\newpage
+\entry{G34, G06 and B55 / Differences of related estimates}
+\section{When the covariance is unavailable}
+If intervals $[l_i,u_i]$ cover two parameters individually with probability at least 0.95, both cover with probability at least 0.90 by the union bound. On this event the difference belongs to $[l_1-u_0,u_1-l_0]$. The argument requires no independence. Coverage is nominal when the published intervals are approximate. It applies to a fixed comparison and supplies no correction for selecting endpoints after inspection.
+
+\subsection{Pulse after oral nicotine}
+In \src{43252773}{NICOTUNE}, 20 adults completed placebo, 6 mg and 14 mg sessions. At 20 minutes the placebo-referenced differences in heart rate were 8.9 (5.7 to 12.1) and 18.3 (13.9 to 22.7) beats per minute. Provided both contrasts use the same reference and scale, their difference is 9.4. The conservative interval is $[1.8,17.0]$ beats per minute, or $[1.7,17.1]$ allowing for rounding at both ends. This comparison concerns the two products at one time. Delivered dose differs between formulations, as shown in a \src{38841367}{separate exposure experiment}. Neither linearity nor long-term vascular risk follows.
+
+\subsection{Air filtration}
+A \src{40767818}{home filtration trial} reported a 3.0 mm Hg systolic reduction relative to sham among participants starting a period at or above 120 mm Hg. The reported moderation test gave $P=0.03$. A \src{41988923}{bedroom trial} recorded overall home means of 127.0 and 126.5 mm Hg. These summaries cannot estimate a common interaction. Even granting a common measurement scale and a transported higher-pressure effect of $-3$, a higher-pressure fraction $p$ would require a remaining-group contrast $(0.5+3p)/(1-p)$. At $p=1/2$ this is $+4$ mm Hg. This example illustrates the missing information. It is not an estimate of harm. A second within-trial interaction with its paired uncertainty would permit a comparison.
+
+\subsection{Frailty and absolute event rates}
+A \src{38055194}{veterans cohort} reported weighted differences for major cardiovascular events of $-13.8$ ($-16.2$ to $-11.4$) and $-9.1$ ($-9.7$ to $-8.5$) per 1000 person-years for frail and nonfrail adults starting statins versus nonusers. Their additive contrast is $-4.7$ with a nominal conservative 90\% interval $[-7.7,-1.7]$. The corresponding ratios of printed rates are 0.865 and 0.850. Similar proportional associations can coexist with different absolute differences. Confounding remains possible in both groups.
+
+\newpage
+\entry{B76, B61, G12 and G04 / What a decision requires}
+\section{Four distinctions}
+\textbf{Tolerance and efficacy.} A \src{37401465}{SPRINT subgroup analysis} found no statistically significant interaction between frailty and intensive pressure control for serious adverse events. The reported interaction for cardiovascular death ($P=0.01$) concerns efficacy. Dividing the two mortality hazard ratios gives $0.91/0.30=3.03$. The conservative interval obtained from their marginal intervals is $[0.52/0.59,1.60/0.16]=[0.88,10.00]$. Its width illustrates what is lost without the fitted interaction. The published test is preferable. A bound on excess intolerance would require safety-specific intervals and a clinical margin. SPRINT included patients with prior cardiovascular disease.
+
+\textbf{Aspirin.} The \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC6439678/}{corrected synthesis by Zheng and Roddick} reported 4.1 fewer cardiovascular events and 4.7 additional major bleeds per 1000 participants. If one bleed is assigned loss $w$ relative to one vascular event, the additive point balance is $4.1-4.7w$. It changes sign at $w=0.872$. This is a property of the pooled estimates. The calculation does not determine the weight appropriate for a patient or a threshold for selecting treatment.
+
+\textbf{Who changes treatment category.} In a \src{43025043}{MESA comparison}, statin recommendations fell from 55.2\% to 50.4\%. Let $L$ lose and $G$ gain a recommendation, expressed as proportions. The margins imply $L-G=0.048$ and $0.048\leq L\leq0.496$ before rounding. The reported 4.9\% event fraction among those losing a recommendation would place their contribution between 0.24 and 2.43 percentage points of the whole cohort using those margins alone. Risk-category movement and treatment eligibility are distinct. A cross-tabulation resolves the latter. These events cannot be attributed to a policy change.
+
+\textbf{Screening intervals.} A \src{39081880}{Chinese cohort model} compared six-, three- and two-year intervals by ascending risk with uniform three-year screening. For every 100 high-risk person-years missed under uniform screening, the model leaves 82.1 (78.1 to 86.9). Local transition rates and uptake determine whether that comparison transfers to another setting.
+
+\subsection{Conclusion}
+The visit result survives arbitrary completion. The pressure-control result requires only a small amount of additional information to settle its direction. The calibration example requires clarification of an existing table. Neither problem is resolved by a larger pooled sample of unlike outcomes. The accompanying program reproduces the arithmetic from published summaries. Clinical effects beyond these observations remain open.
+\end{document}
