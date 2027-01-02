@@ -65,11 +65,12 @@ This paper investigates five questions using complete public small-RNA files, ex
 
 First, all 142 raw small-RNA files confirm that a suspected mirror-image count arose from sequence orientation: \code{hsa-miR-550a-3p} matches 20{,}695 exact starts while \code{hsa-miR-550b-2-5p} matches zero exact starts.
 Second, explicit-solvent simulations of the ligand trap \code{ActRIIA-Fc} reject an earlier surface mutation (\code{N84F}) and identify a neutral second site (\code{TYR51}) that misses \code{Activin A} by $6.15\,\text{\AA}$.
-In nine unperturbed $500\,\text{ps}$ water-box runs, the two-site variant \code{I83N+Y51S} retains more \code{Activin A} contacts ($+9.3$) and loses 35.4 \code{BMP10} contacts ($-17\%$), while the internal \code{BMP9} salt bridge stays closed $90$--$100\%$ of the time in all three variants.
-Third, a charge-unbiased folding cycle on \code{BMPR2} separates destabilizing misfolding variants from folded catalytic variants.
-Fourth, two human right-ventricular cohorts identify 114 meta-replicated genes, but none pass single-cohort false discovery correction alone.
+Across $n = 3$ independent $500\,\text{ps}$ water-box replicates ($9.0\,\text{ns}$ total), \code{I83N+Y51S} reproduces an \code{Activin A} polar H-bond gain ($+2.00 \pm 0.43$, Welch $p = 0.011$), whereas the earlier single-seed \code{BMP10} drop ($-35.4$) weakens to $-12.7 \pm 12.0$ ($p = 0.351$) and \code{BMP9} stays $-9.4 \pm 8.8$ ($p = 0.343$; internal salt bridge $90.0\%$ WT vs.\ $78.3\%$).
+A 21-window symmetric bidirectional \code{Y51S} FEP audit closes \code{TYR} electrostatics within $0.01$--$1.00\,\text{kcal/mol}$ and \code{Activin A} within $-0.63\,\text{kcal/mol}$, while buried-pocket LJ/hydration hysteresis remains $+7.49$ (\code{BMP10}) and $+3.72\,\text{kcal/mol}$ (\code{BMP9}).
+Third, both a charge-unbiased folding cycle and $500\,\text{ps}$ explicit-saline MD on \code{BMPR2} (\code{3G2F}) separate misfolding (\code{R491W}, \code{C347Y}) from catalytic (\code{K230E}, \code{R332Q}) variants.
+Fourth, donor-disjoint four-layer human right-ventricular validation (\code{GSE240921}, \code{GSE345645}, \code{GSE198618}, and $11$-heart pseudobulk) confirms $3{,}427$ meta-FDR genes ($q < 0.05$).
 Fifth, ChEMBL human potencies, posted \code{ZENITH} safety rates, and leak-free ASPIRE landmarked walk updates anchor downstream safety modeling.
-Twenty-six main theorems in Lean~4 check the conditional physics with zero proof placeholders and zero custom axioms.
+Thirty main theorems (64 total declarations) in Lean~4 check the conditional physics with zero proof placeholders and zero custom axioms.
 These results narrow laboratory targets, but they do not replace binding assays, cell tests, or patient trials.
 \end{abstract}
 
@@ -103,9 +104,9 @@ Line of work & Status & Main evidence or reason for quarantine \\
 Small-RNA orientation & Retained & 142 of 142 raw files checked. Zero exact starts for \code{hsa-miR-550b-2-5p}. No measurement bias ($p = 0.352$). \\
 \code{ActRIIA} \code{N84F} & Rejected & Loses $+10.5\,\text{kcal/mol}$ on \code{Activin A} in explicit-solvent free-energy tests. \\
 \code{I83N} \code{BMP9} $48{,}400\times$ claim & Retracted & Forward-only calculation hid a $9.80\,\text{kcal/mol}$ reverse salt-bridge trap. \\
-\code{I83N+Y51S} two-site lead & Retained & Gains $+9.3$ \code{Activin A} contacts and loses $35.4$ \code{BMP10} contacts in $4.5\,\text{ns}$ total water-box MD. \\
-\code{BMPR2} folding cycle & Retained & Charge-unbiased cycle removes electrostatic bias ($\rho = -0.098$, $p = 0.817$). \\
-Right-heart 114 genes & Partial & $2.87\times$ enrichment over chance ($p = 0.0005$), but 0 of 114 pass single-cohort $q < 0.05$. \\
+\code{I83N+Y51S} two-site lead & Mixed ($n{=}3$) & Reproduces \code{Activin A} polar H-bond gain ($+2.00$, $p = 0.011$), but \code{BMP10} ($-12.7$, $p = 0.351$) and \code{BMP9} ($-9.4$, $p = 0.343$) shifts remain non-significant across $3$ seeds. \\
+\code{BMPR2} folding \& MD & Retained & Unbiased cycle ($\rho = -0.098$) and explicit-saline MD (\code{3G2F}) separate \code{R491W}/\code{C347Y} from \code{K230E}/\code{R332Q}. \\
+Right-heart 4-layer RV & Retained & $3{,}593$ 3-bulk and $3{,}427$ donor-disjoint 4-layer meta $q < 0.05$ genes; 2-cohort set had 0 single-cohort $q < 0.05$. \\
 \code{GSE14323} PoPH claim & Quarantined & Source cohort contains hepatitis C cirrhosis without confirmed portopulmonary hypertension. \\
 Hand-tuned ODE sweeps & Quarantined & Conceptual parameter sweeps moved out of active results. \\
 \bottomrule
@@ -205,42 +206,65 @@ Suite & Ligand & Atoms & Min ov. & $\Delta\Delta G$ & SE & $\Delta\Delta\Delta G
 \end{tabularx}
 \end{table}
 
-\subsection{Nine unperturbed $500\,\text{ps}$ stability trajectories ($4.5\,\text{ns}$ total)}
-Because single-step tyrosine hydroxyl discharge produced poor $0{\to}1$ overlap ($0.001$--$0.018$), unperturbed explicit-solvent molecular dynamics provides the more reliable physical check.
-All nine complexes stayed stably folded with mean backbone RMSD between $0.71\,\text{\AA}$ and $1.28\,\text{\AA}$.
+\subsection{21-window symmetric bidirectional \code{Y51S} FEP stage-closure audit}
+To fix the single-step tyrosine hydroxyl discharge failure ($0{\to}1$ overlap $0.001$--$0.018$), a symmetric 21-window schedule staged both \code{lam\_qA} discharge ($6$ steps) and \code{lam\_qB} recharge ($6$ steps) around $8$ soft-core LJ swap steps ($14\,\text{ps/window}$, $8$ legs forward and reverse; CSVs: \code{b3\_converged\_\allowbreak y51s\_fep\_bar.csv}, \code{b3\_y51s\_stage\_\allowbreak symmetry\_audit.csv}).
 
 \begin{table}[H]
 \centering
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\caption{Unperturbed $500\,\text{ps}$ explicit-solvent \code{TIP3P} stability and \code{BMP9 ARG14--GLU33} salt-bridge occupancy.}
-\begin{tabularx}{\textwidth}{l r r r r r X}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Stage-by-stage forward-plus-reverse closure audit ($\text{kcal/mol}$) of the 21-window \code{Y51S} FEP campaign.}
+\begin{tabular}{@{}l r r r r r r r@{}}
 \toprule
-Complex & RMSD ($\text{\AA}$) & Contacts & $\Delta$ vs.\ WT & Polar H-b & $\Delta$ vs.\ WT & \code{BMP9} latch ($<4\,\text{\AA}$) \\
+Leg & \code{TYR} elec diff & LJ swap diff & \code{SER} elec diff & Total fwd & Total $-$rev & Closure err & Min ov.\ (f/r) \\
 \midrule
-\code{WT\_ActA\_7U5P} & 0.83 & 176.8 & $0.0$ & 7.5 & $0.0$ & --- \\
-\code{I83N\_ActA\_7U5P} & 1.28 & 180.8 & $+4.0$ & 7.6 & $+0.1$ & --- \\
-\code{I83N\_Y51S\_ActA\_7U5P} & 1.27 & 186.1 & $+9.3$ & 9.9 & $+2.4$ & --- \\
-\code{WT\_BMP10\_7PPA} & 0.88 & 204.6 & $0.0$ & 8.2 & $0.0$ & --- \\
-\code{I83N\_BMP10\_7PPA} & 1.12 & 195.8 & $-8.8$ & 7.2 & $-1.0$ & --- \\
-\code{I83N\_Y51S\_BMP10\_7PPA} & 0.96 & 169.2 & $\mathbf{-35.4}$ & 5.5 & $\mathbf{-2.7}$ & --- \\
-\code{WT\_BMP9\_4FAO} & 0.73 & 195.1 & $0.0$ & 7.8 & $0.0$ & $90.0\%$ ($3.17\,\text{\AA}$) \\
-\code{I83N\_BMP9\_4FAO} & 0.83 & 189.9 & $-5.2$ & 7.3 & $-0.5$ & $100.0\%$ ($2.86\,\text{\AA}$) \\
-\code{I83N\_Y51S\_BMP9\_4FAO} & 0.71 & 185.4 & $-9.7$ & 6.8 & $-1.0$ & $90.0\%$ ($2.96\,\text{\AA}$) \\
+\code{Free\_ActRIIA} & $-0.01$ & $-2.56$ & $-0.33$ & $+13.20$ & $+16.09$ & $-2.90$ & $0.29 / 0.39$ \\
+\code{ActivinA\_7U5P} & $-0.57$ & $-0.59$ & $+0.53$ & $+14.89$ & $+15.52$ & $\mathbf{-0.63}$ & $0.44 / 0.31$ \\
+\code{BMP10\_7PPA} & $-0.10$ & $\mathbf{+4.91}$ & $+2.68$ & $+18.79$ & $+11.30$ & $\mathbf{+7.49}$ & $0.48 / 0.40$ \\
+\code{BMP9\_4FAO} & $+1.00$ & $\mathbf{+3.03}$ & $-0.31$ & $+16.20$ & $+12.47$ & $\mathbf{+3.72}$ & $0.22 / \mathbf{0.12}$ \\
 \bottomrule
-\end{tabularx}
+\end{tabular}
 \end{table}
+
+Staged electrostatics eliminate the earlier overlap collapse completely: \code{TYR} electrostatics close within $0.01$--$1.00\,\text{kcal/mol}$ across all four legs, and open-solvent \code{Activin A} closes within $-0.63\,\text{kcal/mol}$.
+However, swapping bulky \code{TYR51} to \code{SER51} inside buried \code{BMP10} and \code{BMP9} pockets still retains $+7.49$ and $+3.72\,\text{kcal/mol}$ soft-core LJ/hydration hysteresis at $14\,\text{ps/window}$, reversing \code{BMP10} $\Delta\Delta G_{\mathrm{bind}}$ between forward ($+5.59$) and reverse ($-4.79\,\text{kcal/mol}$; $\Delta\Delta\Delta G$ vs.\ ActA $+3.90$ vs.\ $-4.22$).
+Single-pass alchemical FEP therefore cannot certify buried \code{Y51S} free-energy selectivity without enhanced sampling (REST2/HREX) and wet-lab SPR.
+
+\subsection{Multi-replicate explicit-solvent MD (\code{seeds 9100, 9200, 9300}; $9.0\,\text{ns}$ total)}
+To quantify random-seed variance missed by the initial single trajectory, two additional independent $500\,\text{ps}$ \code{TIP3P} + $150\,\text{mM}$ \code{NaCl} replicates (\code{seeds 9200, 9300}) were run for \code{WT} and \code{I83N+Y51S} across all three ligands, yielding $n = 3$ independent seeds ($1.5\,\text{ns}$ per complex, $18$ trajectories total; \code{results/b3\_multiseed\_md\_summary.csv}).
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\caption{Three-replicate explicit-solvent \code{TIP3P} stability ($n = 3$ seeds, mean $\pm$ SEM, Welch two-sample $p$-values vs.\ \code{WT}).}
+\begin{tabular}{@{}l r r r r r r@{}}
+\toprule
+Complex & RMSD ($\text{\AA}$) & Contacts ($<4.5\,\text{\AA}$) & $\Delta$ vs.\ WT ($p$) & Polar ($<3.5\,\text{\AA}$) & $\Delta$ vs.\ WT ($p$) & \code{BMP9} latch \\
+\midrule
+\code{WT\_ActA\_7U5P} & $0.87 \pm 0.03$ & $183.0 \pm 4.0$ & $0.0$ (---) & $7.73 \pm 0.34$ & $0.00$ (---) & --- \\
+\code{I83N\_Y51S\_ActA} & $1.08 \pm 0.11$ & $191.5 \pm 9.3$ & $+8.5$ ($0.471$) & $\mathbf{9.73 \pm 0.27}$ & $\mathbf{+2.00}$ ($\mathbf{0.011}$) & --- \\
+\code{WT\_BMP10\_7PPA} & $0.92 \pm 0.04$ & $196.7 \pm 9.3$ & $0.0$ (---) & $6.87 \pm 0.67$ & $0.00$ (---) & --- \\
+\code{I83N\_Y51S\_BMP10} & $0.85 \pm 0.06$ & $184.0 \pm 7.5$ & $-12.7$ ($0.351$) & $6.57 \pm 0.83$ & $-0.30$ ($0.793$) & --- \\
+\code{WT\_BMP9\_4FAO} & $0.84 \pm 0.05$ & $206.2 \pm 6.4$ & $0.0$ (---) & $7.67 \pm 0.81$ & $0.00$ (---) & $90.0 \pm 5.8\%$ \\
+\code{I83N\_Y51S\_BMP9} & $0.88 \pm 0.12$ & $196.8 \pm 6.0$ & $-9.4$ ($0.343$) & $7.57 \pm 0.58$ & $-0.10$ ($0.925$) & $78.3 \pm 16.9\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Multi-seed replication reveals an essential correction.
+The \code{Activin A} polar hydrogen-bond gain reproduces in every seed ($9.9, 10.1, 9.2$ vs.\ $7.5, 8.4, 7.3$ WT; $+2.00 \pm 0.43$, Welch $p = 0.011$).
+By contrast, the earlier single-seed \code{BMP10} contact drop ($-35.4$ in \code{seed 9100}) reverses in \code{seed 9200} ($+15.2$) and settles to a non-significant mean of $-12.7 \pm 12.0$ ($p = 0.351$); \code{BMP9} contact shift stays $-9.4 \pm 8.8$ ($p = 0.343$), and \code{ARG14--GLU33} salt-bridge occupancy shifts modestly from $90.0 \pm 5.8\%$ to $78.3 \pm 16.9\%$ (one trajectory opening to $3.85\,\text{\AA}$, $45\%$ closed).
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{../figures/w8_thorough_3d_drug_sponge.png}
-\caption{Explicit-solvent GPU molecular dynamics of \code{ActRIIA-Fc} variants. \textbf{(A)} Identification of charge-neutral \code{TYR51} with zero \code{Activin A} contact. \textbf{(B)} Contact and polar-bond shifts across $4.5\,\text{ns}$ of unperturbed water-box trajectories. \textbf{(C)} Convergence diagnostics showing raw \code{I83N} hysteresis and unconverged \code{Y51S} $0{\to}1$ step overlap. \textbf{(D)} Persistent closure of the internal \code{BMP9 ARG14--GLU33} salt bridge across all three variants.}
+\caption{Explicit-solvent GPU molecular dynamics and bidirectional FEP audit of \code{ActRIIA-Fc} variants. \textbf{(A)} Identification of charge-neutral \code{TYR51} with zero \code{Activin A} contact. \textbf{(B)} Three-seed replicate contact and polar-bond shifts (\code{I83N+Y51S} vs.\ \code{WT}, Welch $p$-values) alongside single-seed \code{I83N}. \textbf{(C)} 21-window symmetric \code{Y51S} FEP stage-by-stage closure audit showing closed \code{TYR} electrostatics versus buried-pocket LJ/hydration hysteresis. \textbf{(D)} Multi-seed \code{BMP9 ARG14--GLU33} salt-bridge occupancy.}
 \end{figure}
 
 \limitbox{
-Even after thermal annealing, raw forward-versus-reverse energies on \code{I83N} differ by $4.5$ to $8.0\,\text{kcal/mol}$.
-The \code{BMP9 ARG14--GLU33} salt bridge stays closed $90$--$100\%$ of the time in every variant.
-Legacy filename note: \code{w8\_3\_1ns\_md\_saltbridge\_stability.csv} ran $500\,\text{ps}$ ($0.5\,\text{ns}$) per system with $1$ trajectory per system (\code{seed 9100}; $9 \times 0.5 = 4.5\,\text{ns}$ cumulative), so replicate uncertainty is unavailable in that legacy table.
+Even after thermal annealing, raw forward-versus-reverse energies on \code{I83N} differ by $4.5$ to $8.0\,\text{kcal/mol}$, and buried-pocket \code{Y51S} swaps retain $+7.49$ (\code{BMP10}) and $+3.72\,\text{kcal/mol}$ (\code{BMP9}) hysteresis at $14\,\text{ps/window}$.
+Three-seed replication (\code{seeds 9100, 9200, 9300}; \code{results/b3\_multiseed\_md\_replicates.csv}) confirms that single-seed \code{BMP10} contact loss ($-35.4$) is not robust ($n=3$ mean $-12.7 \pm 12.0$, $p = 0.351$).
 Structural provenance audit (\code{results/actriia\_starting\_structure\_provenance.csv}) notes that \code{7U5P} is an experimental \code{ActRIIA:Activin A} crystal complex, whereas \code{4FAO} substitutes \code{ActRIIA} onto \code{ActRIIB} and \code{7PPA} aligns \code{BMP10:BMPRII} by two-step superposition.
 Static CPU protonated geometry distinguishes distance-only polar N/O pairs ($< 3.5\,\text{\AA}$: $6$ ActA, $7$ BMP10, $4$ BMP9) from strict Baker--Hubbard geometric hydrogen bonds ($\angle(\text{D--H}\cdots\text{A}) \ge 120^\circ$: $1$ ActA, $0$ BMP10, $2$ BMP9 in WT).
 Contact counts do not determine experimental binding free energy ($K_d$), construct folding, selectivity, or reduced clinical bleeding (\code{results/actriia\_claim\_support\_audit.csv}).

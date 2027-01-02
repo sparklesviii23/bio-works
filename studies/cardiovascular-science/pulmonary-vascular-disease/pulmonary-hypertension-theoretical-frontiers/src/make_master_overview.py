@@ -70,7 +70,7 @@ def main() -> None:
     )
     fig.text(
         0.5, 0.935,
-        "200,000+ virtual patients, vessels, hearts & lungs  •  Anchored to real human biopsies, scans & trials  •  8/8 Lean 4 proofs compiled with zero errors",
+        "200,000+ virtual patients, vessels, hearts & lungs  •  Anchored to real human biopsies, scans & trials  •  9/9 Lean 4 proofs compiled with zero errors",
         ha="center", fontsize=10.2, color=PALETTE["slate"],
     )
 

@@ -163,25 +163,129 @@ def run_suite_21(tag: str, sign: float, state_a_muts, state_b_muts, seed: int):
     return rows, all_w
 
 
+def write_stage_symmetry_audit(win_csv: Path, out_csv: Path) -> pd.DataFrame:
+    wdf = pd.read_csv(win_csv)
+    wdf["p0"] = wdf["pair"].astype(str).str.split("->").str[0].astype(int)
+
+    def ssum(suite: str, leg: str, lo: int, hi: int) -> float:
+        sub = wdf[(wdf["suite"] == suite) & (wdf["leg"] == leg) & (wdf["p0"] >= lo) & (wdf["p0"] <= hi)]
+        return float(sub["dG_BAR_kcal"].sum())
+
+    rows = []
+    for leg in ("Free_ActRIIA", "ActivinA_7U5P", "BMP10_7PPA", "BMP9_4FAO"):
+        f1, f2, f3 = ssum("Y51S_21w_fwd", leg, 0, 5), ssum("Y51S_21w_fwd", leg, 6, 13), ssum("Y51S_21w_fwd", leg, 14, 19)
+        r1, r2, r3 = ssum("Y51S_21w_rev", leg, 0, 5), ssum("Y51S_21w_rev", leg, 6, 13), ssum("Y51S_21w_rev", leg, 14, 19)
+        rows.append({
+            "leg": leg,
+            "tyr_elec_fwd": round(f1, 3),
+            "tyr_elec_neg_rev": round(-r3, 3),
+            "tyr_elec_diff": round(f1 + r3, 3),
+            "lj_fwd": round(f2, 3),
+            "lj_neg_rev": round(-r2, 3),
+            "lj_diff": round(f2 + r2, 3),
+            "ser_elec_fwd": round(f3, 3),
+            "ser_elec_neg_rev": round(-r1, 3),
+            "ser_elec_diff": round(f3 + r1, 3),
+            "total_fwd": round(f1 + f2 + f3, 3),
+            "total_neg_rev": round(-(r1 + r2 + r3), 3),
+            "total_closure_err": round((f1 + f2 + f3) + (r1 + r2 + r3), 3),
+        })
+    sdf = pd.DataFrame(rows)
+    sdf.to_csv(out_csv, index=False)
+    return sdf
+
+
+def write_multiseed_summary(rep_csv: Path, out_csv: Path) -> pd.DataFrame:
+    from scipy.stats import ttest_ind
+
+    rdf = pd.read_csv(rep_csv)
+    rows = []
+    for lig in ("ActA_7U5P", "BMP10_7PPA", "BMP9_4FAO"):
+        wt_sub = rdf[rdf["system"] == f"WT_{lig}"]
+        mut_sub = rdf[rdf["system"] == f"I83N_Y51S_{lig}"]
+        for variant, sub in (("WT", wt_sub), ("I83N_Y51S", mut_sub)):
+            sys_name = f"{variant}_{lig}"
+            n = len(sub)
+
+            def ms(col: str):
+                vals = pd.to_numeric(sub[col], errors="coerce").dropna().values
+                if len(vals) == 0:
+                    return (np.nan, np.nan)
+                m = float(np.mean(vals))
+                se = float(np.std(vals, ddof=1) / math.sqrt(len(vals))) if len(vals) > 1 else 0.0
+                return (round(m, 3), round(se, 3))
+
+            rmsd_m, rmsd_se = ms("mean_rmsd_A")
+            c_m, c_se = ms("mean_contacts_4p5A")
+            p_m, p_se = ms("mean_polar_3p5A")
+            sb_m, sb_se = ms("sb_mean_A")
+            sbp_m, sbp_se = ms("sb_pct_closed_lt4A")
+
+            d_c = round(float(mut_sub["mean_contacts_4p5A"].mean() - wt_sub["mean_contacts_4p5A"].mean()), 3) if variant == "I83N_Y51S" else 0.0
+            d_p = round(float(mut_sub["mean_polar_3p5A"].mean() - wt_sub["mean_polar_3p5A"].mean()), 3) if variant == "I83N_Y51S" else 0.0
+            p_c = float(ttest_ind(mut_sub["mean_contacts_4p5A"], wt_sub["mean_contacts_4p5A"], equal_var=False).pvalue) if (variant == "I83N_Y51S" and len(wt_sub) > 1 and len(mut_sub) > 1) else np.nan
+            p_pol = float(ttest_ind(mut_sub["mean_polar_3p5A"], wt_sub["mean_polar_3p5A"], equal_var=False).pvalue) if (variant == "I83N_Y51S" and len(wt_sub) > 1 and len(mut_sub) > 1) else np.nan
+
+            rows.append({
+                "system": sys_name,
+                "variant": variant,
+                "ligand": lig,
+                "n_seeds": n,
+                "total_ns": round(float(pd.to_numeric(sub["sim_ps"], errors="coerce").sum()) / 1000.0, 2),
+                "mean_rmsd_A": rmsd_m,
+                "sem_rmsd_A": rmsd_se,
+                "mean_contacts_4p5A": c_m,
+                "sem_contacts_4p5A": c_se,
+                "delta_contacts_vs_WT": d_c,
+                "welch_p_contacts_vs_WT": round(p_c, 6) if np.isfinite(p_c) else np.nan,
+                "mean_polar_3p5A": p_m,
+                "sem_polar_3p5A": p_se,
+                "delta_polar_vs_WT": d_p,
+                "welch_p_polar_vs_WT": round(p_pol, 6) if np.isfinite(p_pol) else np.nan,
+                "sb_mean_A": sb_m,
+                "sb_sem_A": sb_se,
+                "sb_pct_closed_lt4A": sbp_m,
+                "sb_pct_sem_lt4A": sbp_se,
+            })
+    sdf = pd.DataFrame(rows)
+    sdf.to_csv(out_csv, index=False)
+    return sdf
+
+
 def main():
     t_all = time.time()
     print("=== B3: CONVERGED 21-WINDOW BIDIRECTIONAL Y51S FEP/BAR + MULTI-SEED MD ===", flush=True)
 
-    fep_rows, win_rows = [], []
-    # Forward: I83N + Y51 -> I83N + S51
-    r_fwd, w_fwd = run_suite_21("Y51S_21w_fwd", +1.0, ["ILE-83-ASN"], ["ILE-83-ASN", "TYR-51-SER"], seed=8401)
-    fep_rows.extend(r_fwd); win_rows.extend(w_fwd)
-    pd.DataFrame(fep_rows).to_csv(RES / "b3_converged_y51s_fep_bar.csv", index=False)
-    pd.DataFrame(win_rows).to_csv(RES / "b3_converged_y51s_window_diagnostics.csv", index=False)
+    fep_csv = RES / "b3_converged_y51s_fep_bar.csv"
+    win_csv = RES / "b3_converged_y51s_window_diagnostics.csv"
+    stage_csv = RES / "b3_y51s_stage_symmetry_audit.csv"
 
-    # Reverse: I83N + S51 -> I83N + Y51
-    r_rev, w_rev = run_suite_21("Y51S_21w_rev", -1.0, ["ILE-83-ASN", "TYR-51-SER"], ["ILE-83-ASN"], seed=8502)
-    fep_rows.extend(r_rev); win_rows.extend(w_rev)
-    pd.DataFrame(fep_rows).to_csv(RES / "b3_converged_y51s_fep_bar.csv", index=False)
-    pd.DataFrame(win_rows).to_csv(RES / "b3_converged_y51s_window_diagnostics.csv", index=False)
+    if fep_csv.exists() and win_csv.exists() and len(pd.read_csv(fep_csv)) >= 6:
+        print(f"Loading existing converged 21-window FEP results from {fep_csv.name} (skipping 2h FEP rerun) ...", flush=True)
+        fdf = pd.read_csv(fep_csv)
+    else:
+        fep_rows, win_rows = [], []
+        # Forward: I83N + Y51 -> I83N + S51
+        r_fwd, w_fwd = run_suite_21("Y51S_21w_fwd", +1.0, ["ILE-83-ASN"], ["ILE-83-ASN", "TYR-51-SER"], seed=8401)
+        fep_rows.extend(r_fwd); win_rows.extend(w_fwd)
+        pd.DataFrame(fep_rows).to_csv(fep_csv, index=False)
+        pd.DataFrame(win_rows).to_csv(win_csv, index=False)
+
+        # Reverse: I83N + S51 -> I83N + Y51
+        r_rev, w_rev = run_suite_21("Y51S_21w_rev", -1.0, ["ILE-83-ASN", "TYR-51-SER"], ["ILE-83-ASN"], seed=8502)
+        fep_rows.extend(r_rev); win_rows.extend(w_rev)
+        fdf = pd.DataFrame(fep_rows)
+        fdf.to_csv(fep_csv, index=False)
+        pd.DataFrame(win_rows).to_csv(win_csv, index=False)
+
+    # Save stage-by-stage symmetry audit
+    stage_df = write_stage_symmetry_audit(win_csv, stage_csv)
+    print("\n=== B3 STAGE-BY-STAGE SYMMETRY AUDIT (kcal/mol) ===", flush=True)
+    for r in stage_df.itertuples(index=False):
+        print(f"  {r.leg:14s}: TYR diff={r.tyr_elec_diff:+.2f} | LJ diff={r.lj_diff:+.2f} | "
+              f"SER diff={r.ser_elec_diff:+.2f} | TOTAL closure={r.total_closure_err:+.2f}", flush=True)
 
     # Print hysteresis check
-    fdf = pd.DataFrame(fep_rows)
     print("\n=== B3 BIDIRECTIONAL Y51S CONVERGENCE CHECK ===", flush=True)
     for lig in ("ActivinA_7U5P", "BMP10_7PPA", "BMP9_4FAO"):
         rf = fdf[(fdf["ligand"] == lig) & (fdf["direction"] == "fwd")].iloc[0]
@@ -195,14 +299,25 @@ def main():
 
     # Multi-replicate unperturbed 500 ps MD (seeds 9200, 9300) for WT and I83N_Y51S
     # Combine with existing seed 9100 from w8_3_1ns_md_saltbridge_stability.csv!
+    rep_csv = RES / "b3_multiseed_md_replicates.csv"
     rep_rows = []
+    seen_keys = set()
+    if rep_csv.exists():
+        existing = pd.read_csv(rep_csv)
+        for r in existing.to_dict(orient="records"):
+            rep_rows.append(r)
+            seen_keys.add((str(r["system"]), int(r["seed"])))
+
     w8_path = RES / "w8_3_1ns_md_saltbridge_stability.csv"
     if w8_path.exists():
         old = pd.read_csv(w8_path)
         for r in old.to_dict(orient="records"):
-            if str(r["complex"]).startswith(("WT_", "I83N_Y51S_")):
+            sys_name = str(r["system"])
+            if sys_name.startswith(("WT_", "I83N_Y51S_")) and (sys_name, 9100) not in seen_keys:
                 r["seed"] = 9100
                 rep_rows.append(r)
+                seen_keys.add((sys_name, 9100))
+    pd.DataFrame(rep_rows).to_csv(rep_csv, index=False)
 
     for seed in (9200, 9300):
         for variant, muts in [("WT", None), ("I83N_Y51S", ["ILE-83-ASN", "TYR-51-SER"])]:
@@ -211,10 +326,24 @@ def main():
                 ("BMP10_7PPA", "verified_ActRIIA_BMP10_7PPA.pdb"),
                 ("BMP9_4FAO", "verified_ActRIIA_BMP9_4FAO.pdb"),
             ]:
-                row = w8.run_stability_md_500ps(f"{variant}_{lig}", pdb_fn, muts, sim_ps=500.0, seed=seed)
+                sys_name = f"{variant}_{lig}"
+                if (sys_name, seed) in seen_keys:
+                    print(f"  [SKIP] {sys_name} seed={seed} already present", flush=True)
+                    continue
+                print(f"\n>>> [B3 MD] {sys_name} (seed={seed}, 500 ps TIP3P+150mM NaCl) ...", flush=True)
+                row = w8.run_stability_md_500ps(sys_name, pdb_fn, muts, sim_ps=500.0, seed=seed)
                 row["seed"] = seed
                 rep_rows.append(row)
-                pd.DataFrame(rep_rows).to_csv(RES / "b3_multiseed_md_replicates.csv", index=False)
+                seen_keys.add((sys_name, seed))
+                pd.DataFrame(rep_rows).to_csv(rep_csv, index=False)
+
+    summary_csv = RES / "b3_multiseed_md_summary.csv"
+    sum_df = write_multiseed_summary(rep_csv, summary_csv)
+    print("\n=== B3 MULTI-SEED MD SUMMARY (n=3 seeds, 1.5 ns/complex) ===", flush=True)
+    for r in sum_df.itertuples(index=False):
+        print(f"  {r.system:22s}: contacts={r.mean_contacts_4p5A:.1f}+/-{r.sem_contacts_4p5A:.1f} (d={r.delta_contacts_vs_WT:+.1f}, p={r.welch_p_contacts_vs_WT}) | "
+              f"polar={r.mean_polar_3p5A:.2f}+/-{r.sem_polar_3p5A:.2f} (d={r.delta_polar_vs_WT:+.2f}, p={r.welch_p_polar_vs_WT}) | "
+              f"sb={r.sb_pct_closed_lt4A}%", flush=True)
 
     print(f"\n=== B3 COMPLETE in {(time.time()-t_all)/60:.1f} min ===", flush=True)
 
