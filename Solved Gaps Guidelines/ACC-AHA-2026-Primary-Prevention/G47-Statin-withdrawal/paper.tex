@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage{booktabs,amsmath,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\setcounter{secnumdepth}{0}
+\begin{document}
+{\color{teal} G47 \quad Statin discontinuation \quad 2 January 2027}
+\section{What can two event counts exclude?}
+In older adults stopping statins, do the published three-year counts for myocardial infarction and nonfatal stroke establish the direction of the difference for either event combined? The answer is no when only the component margins are known. A separate calculation gives simultaneous uncertainty limits for the two individual outcomes.
+
+\subsection{Data}
+\href{https://doi.org/10.1016/j.lanhl.2026.100884}{SAGA/SITE, Table 2} reports 521 participants assigned to stop and 639 to continue in the primary analysis population aged at least 75 without prior atherosclerotic disease. The comparison below concerns recorded events in that population. Differences are stopping minus continuing, in percentage points.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Outcome & Stop & Continue & Difference & Simultaneous interval\\
+\midrule
+Myocardial infarction &11&9& $+0.70$ & $[-2.18,3.74]$\\
+Nonfatal stroke &14&12& $+0.81$ & $[-2.44,4.21]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Counting distinct participants}
+For $a$ people with one outcome and $b$ with the other, the overlap $x$ can range from $\max(0,a+b-n)$ to $\min(a,b)$. Every integer in this interval gives four nonnegative cell counts $x,a-x,b-x,n-a-b+x$. The number with either outcome is $a+b-x$. Thus the stopping group permits 14 through 25 affected participants, the continuing group 12 through 21. Across the 120 pairs of overlaps the extreme differences are
+\[
+ 100(14/521-21/639)=-0.599,\qquad
+ 100(25/521-12/639)=2.921.
+\]
+Both extremes are attainable using these margins alone. A broader composite includes other events. It cannot simply replace this union. Participant cross-tabulations or other joint constraints could narrow the range. These are sample bounds.
+
+\subsection{Sampling uncertainty}
+For each of four arm-specific proportions a two-sided 98.75\% Clopper--Pearson interval was computed, allowing 0.00625 per tail. Subtracting opposite endpoints gives the displayed intervals with simultaneous coverage of at least 95\% under binomial sampling within each arm. The union bound needs no independence between endpoints. Neither interval excludes a one-point excess. The procedure is conservative and does not address unrecorded events, competing mortality or post-randomization selection.
+
+The noninferiority margin in SAGA/SITE concerned mortality. \href{https://pubmed.ncbi.nlm.nih.gov/43001742/}{STREAM} used restricted mean event-free time over two years. Neither margin is a separate three-year safety limit for either component. No inference about an individual's decision to stop treatment follows.
+\end{document}

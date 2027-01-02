@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,amsmath,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt}\setcounter{secnumdepth}{0}
+\begin{document}
+{\color{teal} G44 \quad Primary prevention \quad 2 January 2027}
+\section{Competing mortality and ten-year risk in older adults}
+How much does the estimated probability of death from heart or cerebrovascular disease change if deaths from other causes are censored? In five US examination cycles the difference rose from 0.30 percentage points at ages 65--69 to 8.36 points at ages 80 and above. The ordering was the same in two nonoverlapping periods.
+
+\subsection{Population}
+The public \href{https://www.cdc.gov/nchs/linked-data/mortality-files/index.html}{NHANES linked mortality files} through December 2019 were joined to the 1999--2008 demographic and medical questionnaire files by participant number. Participants were examined, eligible for linkage, aged at least 65, had positive examination weights and answered no to all five questions on heart failure, coronary disease, angina, heart attack and stroke (MCQ160B--F). These exclusions describe self-reported history.
+
+Follow-up began at examination and included month 120. Among 4,463 participants, 1,678 deaths occurred within this interval. In 524 the underlying cause was coded 001 or 005 in the \href{https://www.cdc.gov/nchs/data/datalinkage/public-use-linked-mortality-files-data-dictionary.pdf}{NCHS codebook}. No participant classified as alive had less than 120 months of follow-up.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Age & Deaths of interest / sample & Observed & Censored & Difference & SE of difference\\
+\midrule
+65--69 & 63 / 1278 & 4.60 & 4.90 & 0.30 & 0.06\\
+70--74 & 73 / 1185 & 5.26 & 5.88 & 0.63 & 0.11\\
+75--79 & 99 / 805 & 11.64 & 14.35 & 2.71 & 0.45\\
+80 and over & 289 / 1195 & 23.85 & 32.21 & 8.36 & 0.74\\
+\midrule
+All & 524 / 4463 & 10.30 & 11.88 & 1.57 & 0.12\\
+\bottomrule
+\end{tabular}
+\end{center}
+Counts are unweighted. Risks are percentages. Differences and standard errors are in percentage points, computed before rounding. Observed denotes cumulative incidence. Censored denotes one minus Kaplan--Meier survival with other deaths treated as censoring.
+
+\subsection{A classification consequence}
+For a high-risk rule defined by risk at least $c$, the two group estimates assign different labels exactly when $c$ exceeds the observed value and is no greater than the censored value. For example, at an illustrative 30\% cutoff the oldest group crosses under censoring in the pooled data and in both periods separately. This cutoff was chosen after inspection. It has no proposed clinical use.
+\newpage
+{\color{teal} G44 \quad Estimation and checks}
+\section{Why the estimates separate}
+Let $Y_j$ be the weighted number alive at the start of month $j$, $d_j$ the weighted deaths of interest and $r_j$ other weighted deaths. Put
+\[
+ S_j=\prod_{k<j}\left(1-\frac{d_k+r_k}{Y_k}\right),\qquad
+ T_j=\prod_{k<j}\left(1-\frac{d_k}{Y_k}\right).
+\]
+The two estimates are $\sum S_jd_j/Y_j$ and $\sum T_jd_j/Y_j$ through month 120. Each factor in the second product is at least its counterpart in the first. Consequently
+\[
+ D=\sum_{j=0}^{120}(T_j-S_j)d_j/Y_j\geq0.
+\]
+Only the sign follows algebraically. The magnitude depends on the ordering and relative frequencies of deaths. With complete follow-up, $S_j=Y_j/Y_0$, and the first estimate reduces to the weighted fraction experiencing the event. This equality was checked for every group and replicate.
+
+\subsection{Design and sensitivity}
+Four-year examination weights for 1999--2002 were multiplied by 0.4. Two-year weights for each subsequent cycle were multiplied by 0.2. Within each masked stratum of $m$ primary sampling units, one unit at a time was omitted and the remaining units multiplied by $m/(m-1)$. The variance estimate sums squared deviations of the paired difference from its full estimate with factor $(m-1)/m$ within stratum. The calculation retains the full design for domains.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Difference in points & 65--69 & 70--74 & 75--79 & 80 and over\\
+\midrule
+1999--2002 & 0.37 & 1.04 & 2.97 & 9.29\\
+2003--2008 & 0.25 & 0.41 & 2.49 & 7.87\\
+Unweighted, all cycles & 0.38 & 0.79 & 2.61 & 8.39\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the oldest group, estimates were 25.53\% and 34.82\% in the earlier period and 22.82\% and 30.69\% in the later one. An independent implementation with the R survival package reproduced all five pooled pairs.
+
+\subsection{Interpretation}
+The observed cumulative incidence answers the historical question of death from these causes before any competing death. The censored functional does not identify survival under an intervention eliminating other causes. Public files include disclosure-protected follow-up and cause information. Linkage selection, age top-coding, self-report and changes in treatment limit transport. The comparison cannot quantify individual PREVENT reclassification, nonfatal events or treatment benefit.
+\end{document}

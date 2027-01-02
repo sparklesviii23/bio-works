@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage{amsmath,booktabs,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\setcounter{secnumdepth}{0}
+\begin{document}
+{\color{teal} G49 \quad Postpartum care \quad 2 January 2027}
+\section{Which postpartum outcome survives every completion of follow-up?}
+After a hypertensive pregnancy, a trial assigned 70 participants to care navigation, coaching and home monitoring and 70 to usual care. The question is whether the direction of each reported difference persists for every assignment of the missing binary outcomes. Attendance does. Blood pressure control does not.
+
+\subsection{Observations}
+Counts are from \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC13451979/}{Table 2 of the randomized trial}. Attendance meant a primary care visit in the first year. Control required home pressure below $130/80$ mm Hg at twelve months. Differences are intervention minus usual care in percentage points.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Outcome & Intervention & Usual care & Completed range\\
+\midrule
+Attendance & 49/69 & 27/69 & $[30.00,32.86]$\\
+Blood pressure control & 26/47 & 19/61 & $[-2.86,42.86]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Assume the binary outcome is defined for everyone assigned. If the observed success counts are $a,b$ and the missing counts $m,k$, the smallest difference is $(a-b-k)/70$ and the largest is $(a+m-b)/70$. Assigning every missing success to one arm and every missing failure to the other attains each extreme.
+
+\subsection{A minimal follow-up result}
+Let $x,y$ denote additional controlled readings in intervention and usual care. Then
+\[
+ 70\Delta=7+x-y,\qquad 0\le x\le23,\quad 0\le y\le9.
+\]
+A nonpositive result requires $y\ge7+x$. The six pairs are $(0,7),(0,8),(0,9),(1,8),(1,9),(2,9)$. Three confirmed successes in the intervention arm therefore suffice to establish a strictly positive difference regardless of the missing usual-care outcomes. Two allow a tie. Confirmations must concern the original twelve-month endpoint. The 240 pairs have no assigned probabilities.
+
+\subsection{A check on attendance}
+Even if the additional usual-care participant attended and the additional intervention participant did not, the difference remains $21/70$. Across all four completions the largest two-sided Fisher exact $P$ value is 0.000626 rounded upward, using probability ordering conditional on the margins. For pressure control the maximum is 1. This is a sensitivity check on completed tables. It does not reconstruct the trial's adjusted analysis or its randomization scheme.
+
+The ranges describe the enrolled sample. They do not measure sampling uncertainty or identify the mechanism of missing follow-up. A positive effect on mean pressure and uncertainty about the sign of a threshold comparison can coexist.
+\end{document}
