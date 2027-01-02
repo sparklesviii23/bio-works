@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.79in]{geometry}
+\usepackage{booktabs,amsmath,amssymb,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\setcounter{secnumdepth}{0}
+\emergencystretch=3em
+\begin{document}
+{\color{teal} G15 \quad Family history of myocardial infarction \quad 2 January 2027}
+\section{How much ranking information remains after the second affected relative?}
+Among periods with a positive first-degree family history of myocardial infarction, distinguishing one affected relative from two or more retained 99.81\% of the ranking gain obtained by keeping three positive count categories. The gain is measured against a binary history in the same Danish registry margins. Its absolute size is modest.
+
+\subsection{Data and comparison}
+\href{https://doi.org/10.1371/journal.pone.0125896}{Ranthe et al., Table 2} report first myocardial infarctions and corresponding person-time by number of affected relatives. History was updated over time. One person could contribute time to several categories.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Affected first-degree relatives & Events & Thousand person-years & Rate per 1,000 years\\
+\midrule
+One &6569&5409&1.21\\
+Two &749&249&3.01\\
+Three or more &44&8&5.50\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two rows contain 10.77\% of these events and 4.54\% of exposure time. The positive rows sum to 5,666 thousand person-years, compared with 5,665 in Table 1. Adding Table 2's negative row gives 100,136 thousand, whereas Table 1 gives 104,136 thousand for identifiable first-degree relatives. The larger discrepancy cannot be reconciled by rounding alone. All calculations condition on the three displayed positive rows.
+
+\subsection{Result}
+Draw an event and a unit of follow-up independently from the positive rows. Score one when the event has a higher count, one half for a tie, and zero otherwise. For event counts $e_i$ and times $t_i$, the gain over the constant score of one half is
+\[
+  \frac{\sum_{i>j}(e_i t_j-e_j t_i)}{2(\sum e_i)(\sum t_i)}.
+\]
+Merging the last two rows removes only the term comparing those rows. The ranking probability falls from 0.531238 to 0.531179. The additional gain from the third category is 0.0000595. If each displayed time varies by half a thousand person-years, the retained share ranges from 99.794\% to 99.825\%. For fixed event counts this share is a ratio of linear functions with positive denominator throughout the box. Holding two coordinates fixed gives a monotone or constant function of the third. The eight corners therefore suffice.
+
+\subsection{Interpretation}
+The retained fraction concerns the gain over a binary history under this particular ordering. It is sensitive to the rarity of the third category. The calculation does not estimate an adjusted survival C statistic, incremental performance beyond PREVENT or the value of family information for a particular patient. Age, family size, ascertainment and calendar period could affect both the count and event rate.
+\end{document}

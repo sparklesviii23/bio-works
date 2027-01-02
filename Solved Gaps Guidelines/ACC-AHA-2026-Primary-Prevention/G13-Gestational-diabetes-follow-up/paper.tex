@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage{booktabs,amsmath,amssymb,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\setcounter{secnumdepth}{0}
+\emergencystretch=3em
+\begin{document}
+{\color{teal} G13 \quad Primary care after pregnancy \quad 2 January 2027}
+\section{A lower bound for attendance after gestational diabetes}
+A randomized trial of default appointment scheduling, tailored messages and reminders reported primary care attendance for participants with diabetes, pooling diagnoses before and during pregnancy. The published subgroup sizes suffice to determine the direction of the crude comparison for gestational diabetes alone. The smallest possible attendance difference is 30.82 percentage points in favour of the intervention.
+
+\subsection{Data and assumption}
+\href{https://doi.org/10.1001/jamanetworkopen.2024.22500}{Clapp et al., Supplement 2, eTables 4 and 5} report subgroup counts in the analytical sample of 353 participants. The primary outcome was a visit for routine or chronic primary care within four months of the estimated due date. The calculation assumes that the two diabetes categories in eTable 4 partition the diabetes population in eTable 5. Their sizes sum exactly to the reported totals in both arms. Only denominators are taken from the diabetes testing rows. A test and a visit are different outcomes.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ & Intervention & Control\\
+\midrule
+All diabetes, visits / participants &21/31&9/38\\
+Pregestational diabetes, participants &4&10\\
+Gestational diabetes, participants &27&28\\
+Possible visits in gestational diabetes &17--21&0--9\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $x,y$ be the visits among participants with pregestational diabetes in intervention and control. Then $0\le x\le4$ and $0\le y\le9$. All 50 integer pairs are feasible given these margins. The difference is
+\[
+  \Delta(x,y)=\frac{21-x}{27}-\frac{9-y}{28}.
+\]
+It is smallest at $(4,0)$ and largest at $(0,9)$, giving $[30.82,77.78]$ percentage points. The largest two-sided Fisher exact $P$ value across these tables is 0.03149. This unadjusted sensitivity calculation is exploratory. It omits randomization strata and multiplicity.
+
+\subsection{Comparison with hypertension}
+The corresponding crude difference for the combined chronic or pregnancy-related hypertension group was $16/31-7/26=24.69$ points. The gestational diabetes difference exceeds it by at least 6.13 points in the reported sample. This ordering of the two crude differences requires no independence between overlapping groups.
+
+The ordering does not establish a population interaction. Pregnancy-related hypertension alone cannot be separated from chronic hypertension using these counts. No inference about blood pressure control, diabetes prevention or subsequent cardiovascular events follows.
+\end{document}

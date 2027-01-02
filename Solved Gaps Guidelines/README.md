@@ -4,6 +4,6 @@
 
 ### [Primary prevention of cardiovascular disease · ACC/AHA 2026](ACC-AHA-2026-Primary-Prevention/)
 
-Three studies answer specific questions about mortality, statin withdrawal and postpartum care. Each includes the paper, its source, the analysis and a second calculation in R.
+Nine studies cover childhood blood pressure, risk reassessment, risk markers, postpartum care, family history, diet, competing mortality and statin withdrawal. Each gives a specific result, its limits, a paper and two implementations.
 
-Results apply to the populations and outcomes stated in each paper. The collection makes no claim of guideline endorsement or peer review.
+The collection makes no claim of guideline endorsement or peer review.

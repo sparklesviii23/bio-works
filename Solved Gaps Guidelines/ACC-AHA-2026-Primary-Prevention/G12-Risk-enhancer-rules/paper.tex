@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage{booktabs,amsmath,amssymb,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\setcounter{secnumdepth}{0}
+\emergencystretch=3em
+\begin{document}
+{\color{teal} G12 \quad Risk enhancers and PREVENT \quad 2 January 2027}
+\section{Can an additional risk marker improve a fixed classification rule?}
+Among 3,025 MESA participants below 5\% predicted risk, 66 had an observed atherosclerotic cardiovascular event. Consider adding a flag whenever at least one marker on a chosen list is recorded positive. At a 5\% utility threshold, 47 of the 63 possible lists necessarily decrease the empirical decision score relative to leaving the classification unchanged. Fifteen allow both signs from the published margins. The remaining list contains only the ankle--brachial index and gives a small positive difference based on two events.
+
+\subsection{Which participants changed classification?}
+\href{https://doi.org/10.1016/j.jacadv.2026.103485}{Murphy et al., Table 2 and Supplemental Table 4} compare two score thresholds in 6,098 participants. The earlier threshold was 7.5\% using the pooled cohort equations. The later one was 5\% using PREVENT. The cells below give recorded events over participants. These numbers describe score rules regardless of actual prescriptions.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ & PREVENT below 5\% & PREVENT at least 5\%\\
+\midrule
+Earlier rule below threshold &41/2519&12/215\\
+Earlier rule at or above threshold &25/506&288/2858\\
+\bottomrule
+\end{tabular}
+\end{center}
+The net fall of 291 flags comprises 506 lost and 215 gained. In total 721 people changed groups. The change in captured events was $12-25=-13$. There were 278 fewer flags among people without a recorded event.
+
+\subsection{Six possible additions}
+Table 3 of the same report gives the following positive counts among participants below the PREVENT threshold. An unavailable value does not trigger a flag in the policy examined here.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Recorded finding & With event & Without event\\
+\midrule
+High-sensitivity C-reactive protein $\ge2$ mg/L &38&1318\\
+Ankle--brachial index below 0.9 &2&35\\
+Family history of early disease &24&749\\
+Lipoprotein(a) above 50 mg/dL &19&562\\
+Apolipoprotein B above 120 mg/dL &15&595\\
+Menopause before age 45 &6&277\\
+\bottomrule
+\end{tabular}
+\end{center}
+The published counts permit different patterns of co-occurrence. Adding the six columns of individual findings would count some people more than once.
+
+\newpage
+{\color{teal} G12 \quad Bounds from incomplete cross-tabulations}
+\section{The most favourable overlap}
+Let $T$ and $F$ denote additional flagged participants with and without a recorded event. Give one captured event unit value and each other flag cost $p/(1-p)$. The incremental decision score per 1,000 participants is
+\[
+  D_p=\frac{1000}{6098}\left(T-\frac{p}{1-p}F\right).
+\]
+At $p=0.05$, one captured event balances 19 other flags. On this scale the change from the earlier rule to PREVENT alone is $1000(-13+278/19)/6098=0.268$ per 1,000. The marker analysis takes the PREVENT classification as fixed.
+
+For a selected list let $a_j,b_j$ be the two positive counts in row $j$. Within the event group the union lies between $\max a_j$ and $\min(66,\sum a_j)$. Within the other group the limits are $\max b_j$ and $\min(2959,\sum b_j)$. Nesting sets attains each minimum. Assigning disjoint blocks until the group fills, then wrapping around, attains each maximum. The two groups may be arranged separately given these margins alone. Subtract opposite extrema to bound $D_p$.
+
+Every list containing high-sensitivity C-reactive protein has $F\ge1318$. Even capturing all 66 events cannot balance those flags since $19(66)=1254$. The best possible difference for the six-marker list is therefore $-0.552$ per 1,000. Its lower limit is $-19.307$. By contrast, the family history and lipoprotein(a) pair permits $-7.379$ to $+0.587$.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Utility threshold & Always negative & Both signs possible & Always positive\\
+\midrule
+3\% &6&53&4\\
+5\% &47&15&1\\
+7.5\% &61&2&0\\
+10\% &63&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only the cost weight changes across rows. The number of selected lists is a count of rules, with no probability interpretation. The R check constructs both extreme allocations for all 252 comparisons.
+
+\subsection{Scope}
+These are descriptive scores using recorded events. Treatment during follow-up, incomplete observation, sampling error and marker availability complicate inference about untreated risk. Test costs are omitted. The result concerns automatic flags on any positive finding. It cannot determine the benefit of treatment, weighted prediction models, or individualized clinical review.
+\end{document}

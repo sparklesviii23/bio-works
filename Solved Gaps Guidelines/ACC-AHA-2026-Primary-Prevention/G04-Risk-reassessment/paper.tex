@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage{booktabs,amsmath,amssymb,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\setcounter{secnumdepth}{0}
+\emergencystretch=3em
+\begin{document}
+{\color{teal} G04 \quad Cardiovascular risk reassessment \quad 2 January 2027}
+\section{Crossing a risk threshold before the first return}
+A schedule may reduce time spent at high risk without reducing the fraction of people who enter that state before their first return. This distinction can be quantified in a reconstruction of the China Kadoorie Biobank model. Among initially lower-risk adults, the estimated fraction crossing before the first scheduled return was 12.66\% under uniform three-year reassessment and 18.16\% under a six-, three- and two-year schedule. The increase was concentrated in the largest group.
+
+\subsection{Question and source}
+\href{https://doi.org/10.1016/j.lanwpc.2024.101140}{Sun et al., Table 1 and supplementary eFigure 4C} provide population weights and transition parameters for a Chinese population aged 30--79. The underlying analysis used 28,624 participants with repeated surveys. Define a crossing as first entry into estimated ten-year atherosclerotic cardiovascular disease risk of at least 10\%, before either an event or death from another cause. A subsequent reversal leaves the first crossing intact.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Initial risk & Weight (millions) & Return (years) & Uniform three years & Varied return\\
+\midrule
+Below 5\% & 427.40 &6&2.62\%&12.00\%\\
+5 to below 7.5\% &90.16 &3&25.23\%&25.23\%\\
+7.5 to below 10\% &61.46 &2&64.06\%&50.66\%\\
+\midrule
+Weighted &579.02&&12.66\%&18.16\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The change corresponds to about 55 additional first crossings per 1,000 initially below threshold. The return for the upper group is earlier and its crossing probability falls by 13.41 points. The larger lower group waits three additional years. Both differences reflect the length of the observation window stipulated by each schedule.
+
+\subsection{Reconstruction}
+The displayed mean waiting times in the three states are 10.3, 2.9 and 2.3 years. Exit percentages are transcribed in order of increasing baseline risk.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+State & Up & Down & Event & Other death & Sum\\
+\midrule
+1 &96.0&0&2.6&1.0&99.6\\
+2 &89.3&7.9&1.9&0.7&99.8\\
+3 &86.0&10.7&2.1&0.6&99.4\\
+\bottomrule
+\end{tabular}
+\end{center}
+The displayed rows fall short of 100\%. The central reconstruction divides each entry by its row sum. The reason for the shortfall is unknown. The next page examines alternatives.
+
+\newpage
+{\color{teal} G04 \quad First passage under competing exits}
+\section{Calculation and sensitivity}
+Write $F_i(t)$ for the probability of reaching the threshold by $t$ from state $i$. With constant rates, mean waiting times $m_i$ and normalized upward and downward exit shares $u_i,d_i$, conditioning on the first infinitesimal interval gives
+\[
+ m_iF_i'(t)=u_iF_{i+1}(t)+d_iF_{i-1}(t)-F_i(t).
+\]
+Here $F_4=1$, $F_0=0$ and $F_i(0)=0$ for the three transient states. Event and death exits contribute zero. A direct jump to the threshold adds its exit share on the right. Only the first crossing is counted.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Handling of unassigned share & Uniform & Varied & Difference (points)\\
+\midrule
+Proportional normalization &12.66\%&18.16\%&5.50\\
+All to terminal exit &12.57\%&17.99\%&5.42\\
+All to threshold &12.77\%&18.31\%&5.54\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{An outer sensitivity range}
+A separate calculation allows the reported waiting times and transition shares to vary inside their displayed marginal limits. In order of increasing risk, waiting times range over $[10.1,10.6]$, $[2.8,3.0]$, $[2.2,2.4]$. Upward percentages range over $[95.1,96.5]$, $[87.9,90.3]$, $[84.3,87.5]$. Downward percentages are zero, $[7.0,8.9]$ and $[9.3,12.4]$. Remaining exits are terminal in this calculation.
+
+Uniformization at rate one per year replaces each step by the map $v_i+(u_iv_{i+1}+d_iv_{i-1}-v_i)/m_i$. For feasible parameters it is monotone in the input probabilities. Its extrema over the parameter box at fixed inputs occur at corners, since it is separately affine in $u_i,d_i,1/m_i$. Including infeasible corners only widens the enclosure. Each step is clipped to $[0,1]$ and weighted by the Poisson probability of that step count, through 80 steps. The omitted mass at six years is below $10^{-50}$.
+
+The middle stratum cancels. Using opposite bounds for the other two differences gives an outer range of $+3.70$ to $+7.10$ points, rounded outward. This sensitivity range has no joint confidence level. An independent Runge--Kutta implementation checked all three central contrasts.
+
+\subsection{Interpretation}
+The published comparison concerns unidentified high-risk person-time over ten years. The present comparison ends at the first return, which occurs at different times. It cannot rank schedules by prevented events, cost or overall benefit. The results are model estimates, with no direct observation of crossing dates.
+\end{document}

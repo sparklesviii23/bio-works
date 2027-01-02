@@ -1,0 +1,33 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage{booktabs,amsmath,amssymb,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\setcounter{secnumdepth}{0}
+\emergencystretch=3em
+\begin{document}
+{\color{teal} G29 \quad Brief dietary assessment \quad 2 January 2027}
+\section{How many low-quality diets would a brief screen miss?}
+Among 3,344 adults in an external validation sample, the Brief Diet Quality Assessment Tool missed between 528 and 535 people with a low reference score under ordinary rounding of the reported accuracy measures. Among those classified as having a higher-quality diet, the proportion below the reference cutoff was 35.51\% to 36.22\%.
+
+\subsection{Reconstruction}
+\href{https://doi.org/10.1186/s12966-019-0821-6}{Lafrenière et al., abstract and Table 6} evaluated a three- to six-question decision tree in French-speaking adults in Quebec. The reference was an Alternate Healthy Eating Index score below 65 of 110 derived from a web food-frequency questionnaire. Let $a,b,c,d$ denote true positives, false positives, false negatives and true negatives respectively.
+
+The five fractions $a/(a+c)$, $d/(b+d)$, $(a+d)/3344$, $a/(a+b)$ and $d/(c+d)$ were reported as 73.0\%, 69.0\%, 71.3\%, 77\% and 64\%. For a displayed fraction $k/s$ the admissible interval is $[(k-0.5)/s,(k+0.5)/s)$. Enumeration of all integer tables with the stated total gives the following marginal ranges.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Source precision & Tables & $a$ & $b$ & $c$ & $d$\\
+\midrule
+Abstract and Table 6 & 17 &1426--1443&424--431&528--535&942--959\\
+Table 6 alone &5796&1408--1463&417--438&521--544&925--971\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two rows use different precision for the first three measures. Limits across columns need not occur in the same table. The calculation assumes one unweighted sample and common definitions. It does not recover unique counts.
+
+\subsection{When would the screen reduce classification loss?}
+Assign a false positive unit loss and a missed case loss $r$. Screening incurs $b+rc$, flagging everyone incurs $b+d$, and flagging nobody incurs $r(a+c)$. Hence the screen has lower loss than both uniform strategies precisely when $b/a<r<d/c$. Across all 17 tables the common open interval has endpoints 0.302244 and 1.760748 approximately. With Table 6 alone the endpoints are 0.307153 and 1.739777. Equal costs fall inside both intervals. A missed case costing twice a false positive falls outside both.
+
+These results describe classification against a questionnaire in one sample. They omit assessment costs, consequences of referral, sampling variation and error in the reference diet. They cannot establish effectiveness in primary care. Independent Python and R enumerations agree on both table counts and the cell ranges.
+\end{document}

@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage{booktabs,amsmath,amssymb,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=teal}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\setcounter{secnumdepth}{0}
+\emergencystretch=3em
+\begin{document}
+{\color{teal} G01 \quad Childhood cardiovascular health \quad 2 January 2027}
+\section{How many children would be identified at a fixed capacity?}
+Among 5,359 children in Generation R, 227 met the study definition of high blood pressure at ages 9--10. If 1,000 places for additional assessment were available, ranking by published risk bands at ages 5--6 would identify 101.15 to 105.51 of these children in expectation. Ranking at age one would identify 48.17 to 81.07. These conditional results allow all five placements of a group without a recorded age-specific body mass index.
+
+\subsection{Data and endpoint}
+\href{https://doi.org/10.1136/bmjopen-2018-023912}{Hamoen et al., Table 5} report model categories among children with an observed age-specific BMI standard deviation score. The outcome was systolic or diastolic pressure at or above the study's 95th percentile, based on the last three of four measurements at one visit. Each entry below gives outcomes over children. Subtraction from the common cohort totals recovers the last row.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Predicted risk & Age one & Age three & Ages 5--6\\
+\midrule
+Below 5\% & 73/2845 & 79/2723 & 76/3624\\
+5 to below 10\% & 46/682 & 35/484 & 51/752\\
+10 to below 15\% & 20/151 & 7/112 & 25/188\\
+At least 15\% & 9/41 & 12/36 & 35/141\\
+Outside the age table & 79/1640 & 94/2004 & 40/654\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Calculation}
+Rank the four measured groups from highest to lowest predicted risk. Insert the remaining children as a single block in any position. Within each group use a uniform lottery. If group $j$ has $e_j$ outcomes among $n_j$ children and $s_j$ children precede it, the expected count selected at capacity $k$ equals
+\[
+ Y(k)=\sum_j \frac{e_j}{n_j}\min\{n_j,\max(0,k-s_j)\}.
+\]
+Each child's probability of selection is the fraction of that child's group admitted. Linearity of expectation gives the formula without information on membership across ages. There are five possible curves at each age. The smallest value at one age exceeds the largest at another precisely when every allowed ordering at the first beats every ordering at the second.
+
+\newpage
+{\color{teal} G01 \quad Capacity and coverage}
+\section{Where the comparison holds}
+For each integer capacity from zero to 5,359 the five curves were compared at each age. The ordering of unmeasured children could differ between ages. The complete sets of capacities with strict separation were as follows.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Comparison & Inclusive range of places\\
+\midrule
+Ages 5--6 above age one & 766--2037\\
+Ages 5--6 above age three & 729--2466\\
+Ages 5--6 above both & 766--2037\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At 1,000 places, even the least favourable later ordering exceeds the most favourable age-one ordering by 20.08 expected cases. Outside the reported ranges the strict guarantee fails. At a capacity of one, for instance, the top age-three band contains 12 outcomes among 36 children, compared with 35 among 141 at ages 5--6. A claim of superiority at every capacity would be false.
+
+\subsection{Reaching half the observed outcomes}
+Solving $Y(k)\ge227/2$ gives the smallest number of places needed to reach half the outcomes in expectation. The column index counts measured bands placed ahead of the unmeasured group.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Age & 0 & 1 & 2 & 3 & 4\\
+\midrule
+One &1914&1914&1914&1674&2375\\
+Three &2159&2159&2159&1901&2683\\
+Five to six &1183&1183&1183&1122&1201\\
+\bottomrule
+\end{tabular}
+\end{center}
+The least favourable later ordering requires 473 fewer places than the most favourable age-one ordering. The comparison applies to this finite cohort and the specified block policies. It does not cover individualized ranking among unmeasured children.
+
+\subsection{Scope}
+These are retrospective yields from a model development cohort. The age tables differ in coverage, and the published model used imputation for predictors. The advantage cannot be attributed solely to age. No allowance is made for attrition before the outcome visit, model fitting, sampling variation or benefits of intervening sooner. The findings cannot establish a diagnosis of sustained hypertension or justify delaying care.
+
+The Python program uses rational arithmetic. The R check independently interpolates cumulative counts at every capacity. Neither calculation requires participant identifiers.
+\end{document}
